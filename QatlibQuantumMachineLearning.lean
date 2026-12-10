@@ -7,3 +7,4 @@ public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.MaskedLikeliho
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.PauliOverlap
 public import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient

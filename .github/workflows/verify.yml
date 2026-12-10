@@ -36,6 +36,22 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/qml-meta"
           "$RUNNER_TEMP/qml-meta/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
       - run: python3 -B scripts/check.py lint
+      - name: Read the fixed public research sources
+        uses: actions/checkout@v7
+        with:
+          repository: quantum-atlas-ai/quantum-machine-learning
+          ref: d2b777875305d442aca1f478cb954c91ac137ae9
+          path: .lake/research-origin
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            QuantumMachineLearning/Concepts/Probability/PositiveDeficit.lean
+            QuantumMachineLearning/Papers/LearningExperiments21/ConventionalPauliLearning.lean
+            QuantumMachineLearning/Papers/LearningExperiments21/ConventionalSampleBound.lean
+            QuantumMachineLearning/Papers/LearningExperiments21/MaskedLikelihood.lean
+            QuantumMachineLearning/Papers/LearningExperiments21/PauliOverlap.lean
+            QuantumMachineLearning/Papers/InformationBounds21/WorstCasePauliLowerBound.lean
+      - run: python3 -B scripts/check_provenance.py
       - uses: leanprover/lean-action@v1.7.1
         with:
           auto-config: false

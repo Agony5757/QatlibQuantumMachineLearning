@@ -25,11 +25,18 @@
     },
     {
       "id": "c002",
-      "locator": "Theorem 2, Eq. (9)",
-      "statement": "For a unitary 2-design target ensemble, the variance of a partial derivative equals twice the generator variance in the ansatz state times the centered trace-square of the observable divided by 2^(2n)-1.",
-      "status": "open",
-      "lean": [],
-      "gap": "The general second-moment contraction and its gradient model remain open."
+      "locator": "Theorem 2, Eq. (9), finite exact design case",
+      "statement": "For a finite exact unitary 2-design target ensemble and a differentiable unitary ansatz, the variance of the actual partial derivative is twice the pure evolved-state generator variance times the centered trace-square of the observable divided by d²−1, with d the Hilbert-space dimension.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_design_gradient_variance",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
+          "statement": "theorem finite_design_gradient_variance {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N] (weight : J → ℝ)\n    (target : J → Matrix.unitaryGroup N ℂ)\n    (hm₁ : MatchesFirstMoment weight target) (hm₂ : MatchesSecondMoment weight target)\n    (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)\n    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1)\n    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)\n      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ) :\n    let g := fun s => deriv (fun t => learningCost H (pureDensity ψ) (U t) (target s)) θ\n    (∑ s, weight s * (g s)^2) - (∑ s, weight s * g s)^2 =\n      2 * traceCoefficient H * generatorVariance G ((U θ : Matrix N N ℂ).mulVec ψ)",
+          "note": "The unitary ansatz entries have the actual local Hermitian-generator derivative. The first and second Haar moments of the finite target design give the centered variance formula without using the incorrect additive numerator printed in Eq. (A3)."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c003",
@@ -38,12 +45,20 @@
       "status": "open",
       "lean": [],
       "gap": "The dimension-dependent variance bound remains open."
+    },
+    {
+      "id": "c004",
+      "locator": "Proposition 1 and Theorem 2, Haar integral formulation",
+      "statement": "The same mean and variance formulas hold for the continuous Haar target measure and for target probability measures matching its two conjugation moments.",
+      "status": "open",
+      "lean": [],
+      "gap": "The Lean proof currently takes a finite weighted sum rather than a Bochner integral."
     }
   ],
   "status": "selected_scope_checked_locally",
   "evidence": {
-    "lean_commit": "de172bdda852722f2d7eb75175f64a0955ab32ec",
-    "consumer_path": "verification/ScramblerGradientConsumer.lean"
+    "lean_commit": "f5705087bb60f354a1f5ec23c7255d79ea1287ca",
+    "consumer_path": "verification/ScramblerSecondMomentConsumer.lean"
   },
   "errata": [
     {
@@ -62,6 +77,48 @@
       "assessment": {
         "status": "confirmed",
         "basis": "For dimension d ≥ 2, substituting A=C=I and B=D=0 gives zero for the integral but d/(d²−1) on the printed right-hand side."
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The squared commutator tangent of a normalized pure density has trace twice the pure-state generator variance.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_tangent_square",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance",
+        "statement": "theorem trace_tangent_square {N : Type*} [Fintype N] [DecidableEq N] (G : Matrix N N ℂ) (χ : N → ℂ)\n    (hχ : star χ ⬝ᵥ χ = 1) :\n    ((densityTangent G (pureDensity χ)) ^ 2).trace =\n      2 * (((pureDensity χ * G ^ 2).trace) - ((pureDensity χ * G).trace) ^ 2)",
+        "note": "The squared commutator tangent of a normalized pure density has trace twice the pure-state generator variance."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The commutator tangent of any finite-dimensional density matrix is traceless.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_tangent_zero",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance",
+        "statement": "theorem trace_tangent_zero {N : Type*} [Fintype N] (G P : Matrix N N ℂ) : (densityTangent G P).trace = 0",
+        "note": "The commutator tangent of any finite-dimensional density matrix is traceless."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "For a traceless matrix tested against a target-conjugated observable, Eq. (A1) leaves the crossed term with coefficient (Tr(H²)−Tr(H)²/d)/(d²−1).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceless_trace_second_moment",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
+        "statement": "theorem traceless_trace_second_moment {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N] (weight : J → ℝ)\n    (target : J → Matrix.unitaryGroup N ℂ) (hm : MatchesSecondMoment weight target)\n    (H B : Matrix N N ℂ) (hB : B.trace = 0) :\n    (∑ s, let V := (target s : Matrix N N ℂ);\n           (weight s : ℂ) * (V * H * V.conjTranspose * B).trace ^ 2) =\n      (((H ^ 2).trace - H.trace ^ 2 / Fintype.card N) /\n        ((Fintype.card N : ℂ)^2 - 1)) * (B ^ 2).trace",
+        "note": "For a traceless matrix tested against a target-conjugated observable, Eq. (A1) leaves the crossed term with coefficient (Tr(H²)−Tr(H)²/d)/(d²−1)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "The real Born response to the pure-state commutator tangent has second moment twice the centered observable coefficient times the generator variance.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.target_response_second_moment",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
+        "statement": "theorem target_response_second_moment {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N] (weight : J → ℝ)\n    (target : J → Matrix.unitaryGroup N ℂ) (hm : MatchesSecondMoment weight target)\n    (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)\n    (χ : N → ℂ) (hχ : star χ ⬝ᵥ χ = 1) :\n    (∑ s, let V := (target s : Matrix N N ℂ);\n      weight s * (V * H * V.conjTranspose * densityTangent G (pureDensity χ)).trace.re ^ 2) =\n      2 * traceCoefficient H * generatorVariance G χ",
+        "note": "The real Born response to the pure-state commutator tangent has second moment twice the centered observable coefficient times the generator variance."
       }
     }
   ]

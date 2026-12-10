@@ -30,8 +30,8 @@
     },
     {
       "id": "c002",
-      "locator": "Theorem 2, Eq. (9)",
-      "statement": "For a unitary 2-design target ensemble, the variance of a partial derivative equals twice the generator variance in the ansatz state times the centered trace-square of the observable divided by 2^(2n)-1.",
+      "locator": "Theorem 2, Eq. (9), finite exact design case",
+      "statement": "For a finite exact unitary 2-design target ensemble and a differentiable unitary ansatz, the variance of the actual partial derivative is twice the pure evolved-state generator variance times the centered trace-square of the observable divided by d²−1, with d the Hilbert-space dimension.",
       "aspects": [
         "math"
       ]
@@ -45,6 +45,14 @@
         "asymptotic",
         "resource"
       ]
+    },
+    {
+      "id": "c004",
+      "locator": "Proposition 1 and Theorem 2, Haar integral formulation",
+      "statement": "The same mean and variance formulas hold for the continuous Haar target measure and for target probability measures matching its two conjugation moments.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "theorem_bindings": [
@@ -54,9 +62,69 @@
       "claims": [
         "c001"
       ]
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_design_gradient_variance",
+      "claims": [
+        "c002"
+      ],
+      "note": "The unitary ansatz entries have the actual local Hermitian-generator derivative. The first and second Haar moments of the finite target design give the centered variance formula without using the incorrect additive numerator printed in Eq. (A3)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_tangent_square",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "The squared commutator tangent of a normalized pure density has trace twice the pure-state generator variance."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_tangent_zero",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "The commutator tangent of any finite-dimensional density matrix is traceless."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceless_trace_second_moment",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "For a traceless matrix tested against a target-conjugated observable, Eq. (A1) leaves the crossed term with coefficient (Tr(H²)−Tr(H)²/d)/(d²−1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.target_response_second_moment",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "The real Born response to the pure-state commutator tangent has second moment twice the centered observable coefficient times the generator variance."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The squared commutator tangent of a normalized pure density has trace twice the pure-state generator variance.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "The commutator tangent of any finite-dimensional density matrix is traceless.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "For a traceless matrix tested against a target-conjugated observable, Eq. (A1) leaves the crossed term with coefficient (Tr(H²)−Tr(H)²/d)/(d²−1).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "The real Born response to the pure-state commutator tangent has second moment twice the centered observable coefficient times the generator variance.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
   "errata": [
     {
       "id": "e001",
@@ -80,13 +148,18 @@
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C",
+      "rank": "B-",
       "target": "Barren plateaus for learning a random target unitary.",
-      "boundary": "Proposition 1 is proved for finite weighted ensembles satisfying the first conjugation moment, which is implied by an exact 2-design. The continuous target formulation and Theorem 2 remain open.",
+      "boundary": "The target-side mean and the exact target gradient variance are proved for finite weighted exact designs and the actual unitary ansatz derivative. A model with continuous Haar targets, the approximate-design extensions and the asymptotic concentration guarantee remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero",
           "note": "For the actual real Born cost of a differentiable ansatz slice, the first unitary design moment makes the finite weighted mean cost constant. Consequently the weighted sum of exact derivatives vanishes.",
+          "coverage": "full"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_design_gradient_variance",
+          "note": "The unitary ansatz entries have the actual local Hermitian-generator derivative. The first and second Haar moments of the finite target design give the centered variance formula without using the incorrect additive numerator printed in Eq. (A3).",
           "coverage": "full"
         }
       ]
@@ -99,7 +172,7 @@
     "resource": {
       "rank": "D",
       "target": "Resources for training with the target concentration bound.",
-      "boundary": "The proof currently establishes the mean gradient identity only."
+      "boundary": "The mean and variance are now explicit for exact finite designs. The asymptotic concentration and resource statements remain open."
     },
     "circuit": {
       "rank": "not_applicable",
@@ -108,7 +181,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "de172bdda852722f2d7eb75175f64a0955ab32ec",
-    "note": "Proposition 1 is proved for finite weighted ensembles satisfying the first conjugation moment, which is implied by an exact 2-design. The continuous target formulation and Theorem 2 remain open."
+    "library_commit": "f5705087bb60f354a1f5ec23c7255d79ea1287ca",
+    "note": "The target-side mean and the exact target gradient variance are proved for finite weighted exact designs and the actual unitary ansatz derivative. A model with continuous Haar targets, the approximate-design extensions and the asymptotic concentration guarantee remain open."
   }
 }

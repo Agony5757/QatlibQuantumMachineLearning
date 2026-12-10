@@ -495,6 +495,22 @@
     "statement": "theorem min_axis_accuracy_le_optimum : ∀ {S : Type u_1} {J : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
     "statement_sha256": "51d8c444424306504bb6cf4499845f0dfa236a3b60259f475fad6a5f71ddfa8a"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_design_gradient_variance": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
+    "note": "Theorem 2, Eq. (9), for a finite unitary design. The parameter\nderivative is supplied on the unitary ansatz itself as the usual\nHermitian-generator equation. Both the evolved state and the\ncentered variance of the exact cost derivatives are computed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem finite_design_gradient_variance : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun s =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                      θ;\n                  ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 =\n                    2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
+    "statement_sha256": "44e84f14f074eda9cfaccf9d6e5b091ac9137502ef766b8d2be430983aaa6ac2"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/MeanGradient.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient",
@@ -510,5 +526,65 @@
     ],
     "statement": "theorem mean_cost_deriv_zero : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    ∀ (H ρ : Matrix N N ℂ),\n      ρ.trace = 1 →\n        ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (g : J → ℝ),\n          (∀ (j : J),\n              HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H ρ (U t) (target j))\n                (g j) θ) →\n            ∑ j, weight j * g j = 0",
     "statement_sha256": "cfc6176365bd5206028688c7edee30b18d5472a48f7e53b4ac9dd939fc3935a7"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.target_response_second_moment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
+    "note": "The target-side second moment of the actual Born response to a\npure-state generator, using its conjugation-moment definition.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem target_response_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (χ : N → ℂ),\n            star χ ⬝ᵥ χ = 1 →\n              (∑ s,\n                  have V := ↑(target s);\n                  weight s *\n                    (V * H * V.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace.re ^\n                      2) =\n                2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
+    "statement_sha256": "deec705225a0d8efd9dd0ef53ceedd6926a0f19624aa1146c9c0d2c5f0d125bd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_tangent_square": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/PureVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance",
+    "note": "The trace of the squared density tangent equals twice the centered\nsecond moment of the generator in the pure state. This is the\npure-state contraction used in the variance formula of Theorem 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem trace_tangent_square : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ) (χ : N → ℂ),\n  star χ ⬝ᵥ χ = 1 →\n    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ) ^\n          2).trace =\n      2 *\n        ((QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ * G ^ 2).trace -\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ * G).trace ^ 2)",
+    "statement_sha256": "ee9d1f49675f8a6bce6283860dd03b57da376a72b6dc9e0d69650f3a4bd0f079"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_tangent_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/PureVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance",
+    "note": "The commutator tangent preserves trace, as required in the\nsecond-moment contraction against a randomized observable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem trace_tangent_zero : ∀ {N : Type u_1} [inst : Fintype N] (G P : Matrix N N ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G P).trace = 0",
+    "statement_sha256": "56fbdf439f1d155c12f13384c39c7041d8c6908d555ef2e4e8fb5e0bcb0614c5"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceless_trace_second_moment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
+    "note": "The exact two-copy contraction of Eq. (A1). If the tested matrix is\ntraceless, only the crossed coefficient survives in the mean square.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem traceless_trace_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 →\n        (∑ s,\n            have V := ↑(target s);\n            ↑(weight s) * (V * H * V.conjTranspose * B).trace ^ 2) =\n          ((H ^ 2).trace - H.trace ^ 2 / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B ^ 2).trace",
+    "statement_sha256": "70dd4d0f4cf5f60548a69c122e744d704c30bf51fe4a3cfb741447feb2294c30"
   }
 }

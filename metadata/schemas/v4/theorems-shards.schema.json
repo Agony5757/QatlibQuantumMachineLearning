@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "format": {
+      "const": "qatlib-theorem-shards-v1"
+    },
+    "schema_version": {
+      "const": 4
+    },
+    "shards": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "file": {
+            "pattern": "^theorems/[0-9a-f]\\.json$",
+            "type": "string"
+          },
+          "prefix": {
+            "pattern": "^[0-9a-f]$",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prefix",
+          "file",
+          "sha256",
+          "count"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16,
+      "minItems": 16,
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "count",
+    "shards"
+  ],
+  "title": "Physical theorem index shard descriptor",
+  "type": "object"
+}

@@ -1,0 +1,77 @@
+{
+  "$id": "https://qatlas.example/schemas/v4/manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "coverage_review_bases": {
+      "description": "Exact historical library commits still referenced by unchanged Paper coverage reviews. Derived from the verified prior release, not a list of current library pins.",
+      "items": {
+        "pattern": "^[0-9a-f]{40}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "excluded_papers": {
+      "additionalProperties": {
+        "const": "source_unavailable"
+      },
+      "description": "Explicitly deferred paper metadata IDs; their Lean declarations remain in the exact theorem index and no claim coverage is fabricated.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+      },
+      "type": "object"
+    },
+    "libraries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": "string"
+          },
+          "lean_toolchain": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "namespace": {
+            "enum": [
+              "Qatlib",
+              "QatlibDev",
+              "QatlibQuantumMachineLearning"
+            ]
+          },
+          "repository": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "namespace",
+          "commit",
+          "lean_toolchain"
+        ],
+        "type": "object"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 4
+    },
+    "transition_sha256": {
+      "description": "Digest of the checked external transition receipt for this exact release.",
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "libraries"
+  ],
+  "title": "Metadata release/view pin",
+  "type": "object"
+}

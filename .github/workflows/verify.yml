@@ -1,0 +1,69 @@
+name: Verify domain library
+on:
+  push:
+    branches: [main, 'work/**']
+    paths:
+      - '**.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'metadata/**'
+      - 'scripts/**'
+      - 'workflow/**'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: "1"
+      LAKE_JOBS: "2"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare Python
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qml-meta"
+          "$RUNNER_TEMP/qml-meta/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
+      - run: python3 -B scripts/check.py lint
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: python3 -B scripts/check.py cache
+      - run: lake build
+      - run: python3 -B scripts/check.py audit
+      - run: lake --no-build lean verification/SignedPauliConsumer.lean
+      - name: Read pinned Metadata code
+        uses: actions/checkout@v7
+        with:
+          repository: quantum-atlas-ai/qatlib-metadata
+          ref: 0072e04454e57e14cbed7e3cdf62c8eeb9e83b5f
+          path: .lake/reference-metadata
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            python/
+            metadata/schemas/v4/
+            metadata/papers/ExpLearnHuang21.json
+            metadata/papers/InfoLearnHKP21.json
+      - name: Rebuild and compare Metadata and work identities
+        run: |
+          "$RUNNER_TEMP/qml-meta/bin/python" -B scripts/export_metadata.py --reference .lake/reference-metadata
+          "$RUNNER_TEMP/qml-meta/bin/python" -B scripts/check_work_identities.py --reference .lake/reference-metadata
+          git diff --exit-code -- metadata
+          test -z "$(git ls-files --others --exclude-standard metadata)"

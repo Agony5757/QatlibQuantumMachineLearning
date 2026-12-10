@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "relation": {
+      "additionalProperties": false,
+      "description": "A curated semantic edge. Internal targets resolve to stable Paper, Claim, Concept or Foundation IDs. A real citation outside this corpus is identified by a stable external reference and bibliographic evidence, not an unfinished internal record. Code-generated imports and used_by are derived, never manually copied.",
+      "properties": {
+        "kind": {
+          "description": "Semantic kind of the edge; only actual semantic relations may be registered.",
+          "enum": [
+            "cites",
+            "extends",
+            "corrects",
+            "related"
+          ]
+        },
+        "locator": {
+          "description": "Locator of the relation evidence inside the fixed source.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "note": {
+          "description": "Short description of the relation.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "description": "Stable Paper, Claim, Concept or Foundation ID of the relation endpoint.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "kind"
+      ],
+      "title": "QAtlas Semantic Relation (schema v4)",
+      "type": "object"
+    }
+  },
+  "$id": "https://qatlas.example/schemas/v4/unit.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Unscored public semantic knowledge module: identity, reader-facing introduction, domain membership and mapping to real Lean modules. Only Concepts and Foundations are handled by this schema. No goal-rank, block scores, task state or forced claim bindings exist here; related papers, imports and used_by are derived from the real Lean graph.",
+  "properties": {
+    "domains": {
+      "description": "Domain IDs resolvable in domains.json; a unit may belong to several domains, and no membership is an empty array.",
+      "items": {
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "id": {
+      "description": "Globally unique unit name, at most 15 characters.",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,14}$",
+      "type": "string"
+    },
+    "level": {
+      "description": "Semantic level of the unit.",
+      "enum": [
+        "Concepts",
+        "Foundations"
+      ]
+    },
+    "modules": {
+      "description": "Real Lean modules of the unit; empty while the unit has no promoted code.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "description": "File of the module.",
+            "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)/[^\\s]+\\.lean$",
+            "type": "string"
+          },
+          "module": {
+            "description": "Real Lean module name of the unit.",
+            "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)\\.[A-Za-z0-9_.]+$",
+            "type": "string"
+          },
+          "summary": {
+            "description": "Module introduction consistent with the source docstring.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "module",
+          "file"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "relations": {
+      "description": "Semantic relations to other units, papers or claims.",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "description": "Reader-facing introduction of the unit; must be consistent with the module docstrings.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "title": {
+      "description": "Human-readable unit title.",
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "level",
+    "title",
+    "domains",
+    "modules"
+  ],
+  "title": "QAtlas Concepts/Foundations Unit (schema v4)",
+  "type": "object"
+}

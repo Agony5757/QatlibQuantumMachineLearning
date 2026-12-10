@@ -1,0 +1,733 @@
+{
+  "$defs": {
+    "claim": {
+      "additionalProperties": false,
+      "description": "Original source mathematical assertion. Best-effort extraction is required, not exhaustive certification. Claims may have zero matched theorems.",
+      "properties": {
+        "aspects": {
+          "items": {
+            "enum": [
+              "math",
+              "asymptotic",
+              "circuit",
+              "resource"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "id": {
+          "pattern": "^c[0-9]{3,5}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "theorem",
+            "lemma",
+            "proposition",
+            "corollary",
+            "algorithm",
+            "circuit",
+            "bound",
+            "counterexample"
+          ]
+        },
+        "locator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "statement",
+        "aspects"
+      ],
+      "type": "object"
+    },
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "asymptotic": {
+          "$ref": "#/$defs/coverage-dimension"
+        },
+        "circuit": {
+          "$ref": "#/$defs/coverage-dimension"
+        },
+        "math": {
+          "$ref": "#/$defs/coverage-dimension"
+        },
+        "resource": {
+          "$ref": "#/$defs/coverage-dimension"
+        }
+      },
+      "required": [
+        "math",
+        "asymptotic",
+        "circuit",
+        "resource"
+      ],
+      "type": "object"
+    },
+    "coverage-dimension": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rank": {
+                "pattern": "^[ABCD]"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "boundary"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rank": {
+                "pattern": "^[ABC]"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "covered_by": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "covered_by"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rank": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "covered_by": {
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "boundary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "covered_by": {
+          "items": {
+            "$ref": "#/$defs/coverage-evidence"
+          },
+          "type": "array"
+        },
+        "rank": {
+          "enum": [
+            "A+",
+            "A",
+            "A-",
+            "B+",
+            "B",
+            "B-",
+            "C+",
+            "C",
+            "C-",
+            "D+",
+            "D",
+            "D-",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "rank"
+      ],
+      "type": "object"
+    },
+    "coverage-evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "coverage": {
+          "enum": [
+            "full",
+            "equivalent",
+            "restricted",
+            "partial_support",
+            "generalization"
+          ]
+        },
+        "file": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "fqn": {
+          "pattern": "^[^\\s]+$",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "fqn"
+      ],
+      "type": "object"
+    },
+    "erratum": {
+      "additionalProperties": false,
+      "description": "A confirmed defect, boundary or counterexample in the fixed source, together with its verified propagation and repair state. Errata are active paper-level data; Zoo crosswalks and historical calibration snapshots are read-only research archives and never enter this structure.",
+      "properties": {
+        "assessment": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "description": "Basis of the assessment.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "description": "Verification status of the finding in the fixed source.",
+              "enum": [
+                "confirmed",
+                "documented",
+                "no_defect"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "basis"
+          ],
+          "type": "object"
+        },
+        "claims": {
+          "description": "Affected source claims; empty only for version-level problems that cannot be attributed to a claim.",
+          "items": {
+            "pattern": "^c[0-9]{3,5}$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "classification": {
+          "description": "Nature of the finding in the fixed source.",
+          "enum": [
+            "counterexample",
+            "boundary",
+            "typo",
+            "superseded"
+          ]
+        },
+        "id": {
+          "description": "Paper-scoped stable erratum key, e.g. e001.",
+          "pattern": "^e[0-9]{3,5}$",
+          "type": "string"
+        },
+        "lean_evidence": {
+          "description": "Real Lean declarations backing the finding; never converted into coverage.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "file": {
+                "description": "File of the declaration.",
+                "pattern": "^(QatlibDev|Qatlib|QatlibQuantumMachineLearning)/([^./\\\\\\s]+/)*[^./\\\\\\s]+\\.lean(?![\\s\\S])",
+                "type": "string"
+              },
+              "fqn": {
+                "description": "Lean declaration realizing the counterexample, boundary or correction.",
+                "pattern": "^[^\\s]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "fqn",
+              "file"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "propagation": {
+          "description": "Only source-checked propagation edges with resolvable targets; never guesses.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_url": {
+                "description": "Public URL of the source-checked evidence for this edge.",
+                "pattern": "^https://[^ ]+$",
+                "type": "string"
+              },
+              "kind": {
+                "description": "How the downstream record relates to the finding.",
+                "enum": [
+                  "repeated",
+                  "cited_as_fact",
+                  "corrected",
+                  "unaffected"
+                ]
+              },
+              "locator": {
+                "description": "Locator inside the downstream record.",
+                "minLength": 1,
+                "type": "string"
+              },
+              "target": {
+                "description": "Stable Paper or Claim ID of the downstream record; must resolve.",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "target",
+              "kind",
+              "locator",
+              "evidence_url"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "repair": {
+          "additionalProperties": false,
+          "properties": {
+            "locator": {
+              "description": "Locator of the repair inside the target.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "description": "Repair state of the source text itself; Lean-side fixes are expressed by proofs and receipts.",
+              "enum": [
+                "unrepaired",
+                "corrected_in_vor",
+                "erratum_published"
+              ]
+            },
+            "target": {
+              "description": "Where the repair lives, e.g. the erratum document.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "evidence_urls": {
+              "description": "Public evidence URLs supporting the finding.",
+              "items": {
+                "pattern": "^https://[^ ]+$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "locator": {
+              "description": "Locator of the finding inside the fixed source.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "locator",
+            "evidence_urls"
+          ],
+          "type": "object"
+        },
+        "summary": {
+          "description": "Short conclusion of the defect or boundary.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "claims",
+        "classification",
+        "summary",
+        "source",
+        "assessment"
+      ],
+      "title": "QAtlas Erratum (schema v4)",
+      "type": "object"
+    },
+    "relation": {
+      "additionalProperties": false,
+      "description": "A curated semantic edge. Internal targets resolve to stable Paper, Claim, Concept or Foundation IDs. A real citation outside this corpus is identified by a stable external reference and bibliographic evidence, not an unfinished internal record. Code-generated imports and used_by are derived, never manually copied.",
+      "properties": {
+        "kind": {
+          "description": "Semantic kind of the edge; only actual semantic relations may be registered.",
+          "enum": [
+            "cites",
+            "extends",
+            "corrects",
+            "related"
+          ]
+        },
+        "locator": {
+          "description": "Locator of the relation evidence inside the fixed source.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "note": {
+          "description": "Short description of the relation.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "description": "Stable Paper, Claim, Concept or Foundation ID of the relation endpoint.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "kind"
+      ],
+      "title": "QAtlas Semantic Relation (schema v4)",
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "description": "Fixed source read during correspondence and claim extraction; the exact artifact SHA-256 is required.",
+      "properties": {
+        "commit": {
+          "description": "Upstream commit for software sources.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "edition": {
+          "description": "Edition for textbook sources.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind of the fixed source.",
+          "enum": [
+            "paper",
+            "textbook",
+            "lecture_notes",
+            "software"
+          ]
+        },
+        "sha256": {
+          "description": "Digest of exact source artifact read, when available.",
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "supplements": {
+          "description": "Separately published source supplements read for claims; each exact original artifact is pinned independently.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "title": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "url": {
+                "pattern": "^https://\\S+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "url": {
+          "description": "Publicly resolvable source URL when it exists; a book or offline source may be identified by its fixed edition.",
+          "pattern": "^https://\\S+$",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "supplemental-result": {
+      "additionalProperties": false,
+      "properties": {
+        "aspects": {
+          "items": {
+            "enum": [
+              "math",
+              "asymptotic",
+              "circuit",
+              "resource"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "basis": {
+          "additionalProperties": false,
+          "properties": {
+            "locator": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "note": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "id": {
+          "pattern": "^s[0-9]{3,5}$",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "aspects"
+      ],
+      "type": "object"
+    },
+    "theorem-binding": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "supplemental"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "claims": {
+                "maxItems": 0,
+                "type": "array"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "supplemental"
+            ]
+          }
+        }
+      ],
+      "description": "Per-paper declaration → original claim set. A nonempty set references c-keys. A confirmed empty set requires an s-key. Unresolved mappings are migration work items, not v4 records.",
+      "properties": {
+        "claims": {
+          "items": {
+            "pattern": "^c[0-9]{3,5}$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "fqn": {
+          "pattern": "^[^\\s]+$",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "supplemental": {
+          "pattern": "^s[0-9]{3,5}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fqn",
+        "claims"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://qatlas.example/schemas/v4/paper.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One file per paper/source. Original claims are mandatory as data, but completeness is not a gate. Only paper-level coverage is rated.",
+  "properties": {
+    "arxiv_id": {
+      "description": "Optional arXiv identifier; the arXiv version is pinned by source.url.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "authors": {
+      "description": "Author list.",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "cite_key": {
+      "description": "Valid key for generated BibTeX and Lean documentation references.",
+      "pattern": "^[A-Za-z0-9_.:+/-]+$",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/claim"
+      },
+      "type": "array"
+    },
+    "coverage_claims": {
+      "$ref": "#/$defs/coverage"
+    },
+    "coverage_review": {
+      "additionalProperties": false,
+      "properties": {
+        "library_commit": {
+          "description": "Exact mathematical library revision at the last semantic assessment of this Paper; an unchanged Paper may retain a historical review base recorded by the release transition.",
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "note": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "const": "reviewed"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "doi": {
+      "description": "Optional DOI identifier.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "errata": {
+      "items": {
+        "$ref": "#/$defs/erratum"
+      },
+      "type": "array"
+    },
+    "id": {
+      "description": "Stable paper ID; retired keys are never reused.",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,14}$",
+      "type": "string"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/source",
+      "description": "Fixed source; claims are read from this edition, not restated from the Lean code."
+    },
+    "summary": {
+      "description": "Structured reader-facing introduction: research problem, methods and main results; never impersonates proof coverage.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "supplemental_results": {
+      "items": {
+        "$ref": "#/$defs/supplemental-result"
+      },
+      "type": "array"
+    },
+    "theorem_bindings": {
+      "items": {
+        "$ref": "#/$defs/theorem-binding"
+      },
+      "type": "array"
+    },
+    "title": {
+      "description": "Source title.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "venue": {
+      "description": "Publication venue; omitted when unknown.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "year": {
+      "description": "Publication year.",
+      "pattern": "^[0-9]{4}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "authors",
+    "year",
+    "cite_key",
+    "source",
+    "claims",
+    "theorem_bindings",
+    "supplemental_results",
+    "errata",
+    "relations",
+    "coverage_claims",
+    "coverage_review"
+  ],
+  "type": "object"
+}

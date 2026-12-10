@@ -105,4 +105,24 @@ theorem min_axis_accuracy_le_optimum [Nonempty S] [Nonempty J]
     exact accuracy_le_one _ _
   · exact ⟨(w,bias), rfl⟩
 
+
+/-- The best empirical score on one coordinate, with either orientation. -/
+noncomputable def coordinateAccuracy (features : S → J → ℝ) (label : S → Bool) (j : J) : ℝ :=
+  sSup (Set.range fun params : ℝ × Bool =>
+    empiricalAccuracy label (axisRule features j params.1 params.2))
+
+omit [Fintype J] in
+/-- The single-coordinate score is bounded by the full axis search. -/
+theorem coordinate_accuracy_le_minimum [Nonempty S]
+    (features : S → J → ℝ) (label : S → Bool) (j : J) :
+    coordinateAccuracy features label j ≤ minAxisAccuracy features label := by
+  unfold coordinateAccuracy minAxisAccuracy
+  apply csSup_le (Set.range_nonempty _)
+  rintro value ⟨⟨threshold, flip⟩, rfl⟩
+  apply le_csSup
+  · use 1
+    rintro x ⟨params, rfl⟩
+    exact accuracy_le_one _ _
+  · exact ⟨(j, threshold, flip), rfl⟩
+
 end QatlibQuantumMachineLearning.Papers.KernelAccuracy

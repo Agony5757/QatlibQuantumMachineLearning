@@ -1,0 +1,68 @@
+{
+  "track": "D02",
+  "arxiv_id": "2009.14808v3",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/abs/2009.14808v3",
+    "version": "v3",
+    "sha256": "98b5216134b4e955cfd861bdbc90ccf5674830a23019f0755ab5d4309c55e17d"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Proposition 1, Eq. (6), finite design case",
+      "statement": "For a finite ensemble of targets forming a unitary 2-design, the target mean of each partial derivative of the learning cost is zero.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero",
+          "statement": "theorem mean_cost_deriv_zero {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N] (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ)\n    (hdesign : MatchesFirstMoment weight target) (H ρ : Matrix N N ℂ)\n    (hρ : ρ.trace = 1) (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (g : J → ℝ)\n    (hgrad : ∀ j, HasDerivAt (fun t => learningCost H ρ (U t) (target j)) (g j) θ) :\n    ∑ j, weight j * g j = 0",
+          "note": "For the actual real Born cost of a differentiable ansatz slice, the first unitary design moment makes the finite weighted mean cost constant. Consequently the weighted sum of exact derivatives vanishes."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Theorem 2, Eq. (9)",
+      "statement": "For a unitary 2-design target ensemble, the variance of a partial derivative equals twice the generator variance in the ansatz state times the centered trace-square of the observable divided by 2^(2n)-1.",
+      "status": "open",
+      "lean": [],
+      "gap": "The general second-moment contraction and its gradient model remain open."
+    },
+    {
+      "id": "c003",
+      "locator": "Corollary 3, Eqs. (10)–(11)",
+      "statement": "For the specified layered ansatz, if Tr(H²) = O(2^n) and the operator norm of the squared parameter generator is O(1), target gradient variance scales as O(2^(-n)).",
+      "status": "open",
+      "lean": [],
+      "gap": "The dimension-dependent variance bound remains open."
+    }
+  ],
+  "status": "selected_scope_checked_locally",
+  "evidence": {
+    "lean_commit": "de172bdda852722f2d7eb75175f64a0955ab32ec",
+    "consumer_path": "verification/ScramblerGradientConsumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "The additive trace terms as printed in the first numerator of (A3) are not a valid second moment.",
+      "source": {
+        "locator": "Appendix A, Eq. (A3)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.14808v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For dimension d ≥ 2, substituting A=C=I and B=D=0 gives zero for the integral but d/(d²−1) on the printed right-hand side."
+      }
+    }
+  ]
+}

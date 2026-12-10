@@ -2,12 +2,16 @@
 
 import argparse
 import json
+from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 
 
 NAMESPACE = 'QatlibQuantumMachineLearning'
 SCHEMA_DIR = Path('metadata/schemas/v4')
+
+from check import IMPORT
 
 
 def adapt_schema(value):
@@ -22,6 +26,71 @@ def adapt_schema(value):
         for original in ('(Qatlib|QatlibDev)', '(QatlibDev|Qatlib)'):
             result['pattern'] = result['pattern'].replace(original, original[:-1] + '|' + NAMESPACE + ')')
     return result
+
+
+def _read(path):
+    return json.loads(Path(path).read_text())
+
+
+def verify_retained_reviews(compiled):
+    from qatlib_metadata.common import registry_map
+
+    manifest = _read("metadata/manifest.json")
+    bases = set(manifest.get("coverage_review_bases", []))
+    if not bases:
+        return
+    receipt_path = Path("metadata/transition.json")
+    if sha256(receipt_path.read_bytes()).hexdigest() != manifest["transition_sha256"]:
+        raise SystemExit("Metadata transition receipt digest differs from the manifest")
+    receipt = _read(receipt_path)
+    expected_code = next(lib["commit"] for lib in manifest["libraries"] if lib["namespace"] == NAMESPACE)
+    if receipt["candidate_library_commit"] != expected_code:
+        raise SystemExit("Transition receipt is for a different Lean snapshot")
+
+    @lru_cache(maxsize=None)
+    def previous(path):
+        return subprocess.check_output(["git", "show", f"{receipt['base_metadata_commit']}:{path}"])
+
+    @lru_cache(maxsize=None)
+    def identical_source_closure(path):
+        # The printed type can change when an unrelated FQN adds a shorter
+        # name in the export environment. Compilation of the source module,
+        # however, only sees its own import closure and fixed build settings.
+        local = Path(path)
+        if not local.is_file() or local.read_bytes() != previous(path):
+            return False
+        return all(identical_source_closure(dep.replace(".", "/") + ".lean")
+                   for dep in IMPORT.findall(local.read_text())
+                   if dep.startswith(NAMESPACE + "."))
+
+    fixed_build_inputs = all(Path(path).read_bytes() == previous(path)
+                             for path in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"))
+    previous_theorems = json.loads(previous("metadata/theorems.json"))
+    declarations, _ = registry_map(compiled)
+    reused = {}
+    printed_changes = set()
+    for path in sorted(Path("metadata/papers").glob("*.json")):
+        paper = _read(path)
+        review = paper["coverage_review"]["library_commit"]
+        if review not in bases:
+            continue
+        data = path.read_bytes()
+        if data != previous(path):
+            raise SystemExit(f"{path}: changed record cannot keep its historical review")
+        for binding in paper["theorem_bindings"]:
+            fqn = binding["fqn"]
+            old = previous_theorems[fqn]
+            new = declarations.get(fqn)
+            if new is None or new["file"] != old["file"] or new["module"] != old["module"]:
+                raise SystemExit(f"{path}: changed Lean binding requires review: {fqn}")
+            if new["statement"] != old["statement"]:
+                if not fixed_build_inputs or not identical_source_closure(new["file"]):
+                    raise SystemExit(f"{path}: changed Lean binding requires review: {fqn}")
+                printed_changes.add(fqn)
+        reused[paper["id"]] = sha256(data).hexdigest()
+    if reused != receipt["retained_papers"]:
+        raise SystemExit("Transition receipt does not match the retained Paper records")
+    print(f"METADATA_RETAINED_REVIEWS_OK papers={len(reused)} unchanged_source_reprints={len(printed_changes)}")
 
 
 def main():
@@ -59,6 +128,7 @@ def main():
         extra_lean_paths=[*dependencies, *args.lean_path])
     if not args.registry_only:
         registry = registry_file(out)
+        verify_retained_reviews(registry)
         write_indexes(root, registry)
         findings = validate_tree(root, registry=registry)
         if findings:

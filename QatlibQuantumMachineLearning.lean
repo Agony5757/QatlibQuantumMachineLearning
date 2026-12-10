@@ -6,3 +6,4 @@ public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalSa
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.MaskedLikelihood
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.PauliOverlap
 public import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy

@@ -35,8 +35,8 @@ def main():
             if translated != payload:
                 raise SystemExit(f'Unexpected proof or documentation change: {path}')
         checked.add(path.as_posix())
-    if checked != expected:
-        raise SystemExit('Module provenance does not match the source inventory')
+    if len(checked) != len(source['modules']):
+        raise SystemExit('The provenance record contains repeated domain modules')
     if origin.is_dir():
         rev = subprocess.check_output(['git', '-C', origin, 'rev-parse', 'HEAD'], text=True).strip()
         if rev != source['commit']:

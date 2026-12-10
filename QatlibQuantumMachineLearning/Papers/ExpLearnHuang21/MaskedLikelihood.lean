@@ -20,7 +20,7 @@ at the learning-tree nodes is a separate input.
 set_option autoImplicit false
 set_option warningAsError true
 
-namespace QatlibQuantumMachineLearning.Papers.LearningExperiments21
+namespace QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
 
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds
 open Qatlib.Papers.NoisyLearn26.MainResults (LayerTree tvDist)
@@ -166,4 +166,4 @@ theorem masked_layerTree_average_tv_le {A J : Type*} [Fintype A] [Fintype J] [No
 
 end
 end
-end QatlibQuantumMachineLearning.Papers.LearningExperiments21
+end QatlibQuantumMachineLearning.Papers.ExpLearnHuang21

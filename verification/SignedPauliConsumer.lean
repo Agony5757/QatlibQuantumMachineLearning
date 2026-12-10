@@ -1,10 +1,10 @@
 module
 
-import QatlibQuantumMachineLearning.Papers.InformationBounds21.WorstCasePauliLowerBound
+import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
 
 open Matrix
-open QatlibQuantumMachineLearning.Papers.LearningExperiments21
-open QatlibQuantumMachineLearning.Papers.InformationBounds21
+open QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
+open QatlibQuantumMachineLearning.Papers.InfoLearnHKP21
 open Qatlib.Foundations.PureStateMath (Reg)
 open Qatlib.Concepts.PauliClifford.PauliBasis (pauliWord)
 open scoped Classical ComplexOrder

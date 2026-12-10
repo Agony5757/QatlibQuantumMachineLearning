@@ -1,6 +1,6 @@
 module
 
-public import QatlibQuantumMachineLearning.Papers.LearningExperiments21.ConventionalPauliLearning
+public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalPauliLearning
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -14,7 +14,7 @@ use both the entire transcript and that label.
 set_option autoImplicit false
 set_option warningAsError true
 
-namespace QatlibQuantumMachineLearning.Papers.LearningExperiments21
+namespace QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
 
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds (FinDist)
 open Qatlib.Papers.NoisyLearn26.MainResults (tvDist)
@@ -228,4 +228,4 @@ theorem conventional_pauli_estimation_bound {n t : ℕ} {O : Type*} [Fintype O] 
 
 end
 end
-end QatlibQuantumMachineLearning.Papers.LearningExperiments21
+end QatlibQuantumMachineLearning.Papers.ExpLearnHuang21

@@ -1,6 +1,6 @@
 module
 
-public import QatlibQuantumMachineLearning.Papers.LearningExperiments21.ConventionalSampleBound
+public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalSampleBound
 
 /-!
 # Classical lower bound for simultaneous signed Pauli prediction
@@ -15,10 +15,10 @@ transcript lower bound shared with arXiv:2112.00778v1.
 set_option autoImplicit false
 set_option warningAsError true
 
-namespace QatlibQuantumMachineLearning.Papers.InformationBounds21
+namespace QatlibQuantumMachineLearning.Papers.InfoLearnHKP21
 
 open Matrix
-open QatlibQuantumMachineLearning.Papers.LearningExperiments21
+open QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
 open Qatlib.Foundations.PureStateMath (Reg)
 open Qatlib.Concepts.PauliClifford.PauliBasis (pauliWord)
 open scoped Classical ComplexOrder
@@ -40,4 +40,4 @@ public theorem conventional_signed_pauli_sample_bound {n t : ℕ} {O : Type*} [F
   intro leaf hleaf
   exact decide_eq_true ⟨a.val, (of_decide_eq_true hleaf).trans (abs_abs_sub_abs_le_abs_sub _ _)⟩
 
-end QatlibQuantumMachineLearning.Papers.InformationBounds21
+end QatlibQuantumMachineLearning.Papers.InfoLearnHKP21

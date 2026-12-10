@@ -1,7 +1,7 @@
 module
 
-public import QatlibQuantumMachineLearning.Papers.LearningExperiments21.MaskedLikelihood
-public import QatlibQuantumMachineLearning.Papers.LearningExperiments21.PauliOverlap
+public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.MaskedLikelihood
+public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.PauliOverlap
 public import Qatlib.Papers.QMatching02.MainResults.OptimalityCriterion
 
 /-!
@@ -15,7 +15,7 @@ signed Pauli alternatives, and the sign is hidden before any observations.
 set_option autoImplicit false
 set_option warningAsError true
 
-namespace QatlibQuantumMachineLearning.Papers.LearningExperiments21
+namespace QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
 
 open Matrix
 open Qatlib.Foundations.PureStateMath (Reg)
@@ -263,4 +263,4 @@ theorem conventional_pauli_average_tv_le {n t : ℕ} {O : Type*} [Fintype O]
 
 end
 end
-end QatlibQuantumMachineLearning.Papers.LearningExperiments21
+end QatlibQuantumMachineLearning.Papers.ExpLearnHuang21

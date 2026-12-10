@@ -18,7 +18,7 @@ supplies the algebraic identity.
 set_option autoImplicit false
 set_option warningAsError true
 
-namespace QatlibQuantumMachineLearning.Papers.LearningExperiments21
+namespace QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
 
 open Matrix
 open Qatlib.Foundations.PureStateMath (Reg)
@@ -126,4 +126,4 @@ theorem nonidentity_pauli_overlap_sum_le {n : â„•} (A : Matrix (Reg n) (Reg n) â
 
 end
 end
-end QatlibQuantumMachineLearning.Papers.LearningExperiments21
+end QatlibQuantumMachineLearning.Papers.ExpLearnHuang21

@@ -38,12 +38,11 @@
     },
     {
       "id": "c003",
-      "locator": "Corollary 3, Eqs. (10)–(11)",
-      "statement": "For the specified layered ansatz, if Tr(H²) = O(2^n) and the operator norm of the squared parameter generator is O(1), target gradient variance scales as O(2^(-n)).",
+      "locator": "Corollary 3, Eqs. (10)–(11), and App. B, Eqs. (B9)–(B11), finite exact design case",
+      "statement": "For finite exact designs of normalized targets, the variance of the actual gradient with respect to a layered unitary parameter is O(2^(-n)) when Tr(H²) is O(2^n) and the squared local generator has bounded operator norm.",
       "aspects": [
         "math",
-        "asymptotic",
-        "resource"
+        "asymptotic"
       ]
     },
     {
@@ -93,6 +92,43 @@
       "claims": [],
       "supplemental": "s004",
       "note": "The real Born response to the pure-state commutator tangent has second moment twice the centered observable coefficient times the generator variance."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_le",
+      "claims": [],
+      "note": "For a normalized input, the pure-state generator variance is bounded above by the operator norm of its square, as in Eq. (B11).",
+      "supplemental": "s005"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_nonneg",
+      "claims": [],
+      "note": "For a Hermitian generator and a unit vector, Cauchy–Schwarz gives nonnegativity of the pure-state variance.",
+      "supplemental": "s006"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.variance_formula_le",
+      "claims": [],
+      "note": "For dimension at least two, the exact variance expression is bounded by four times the trace of the squared observable and the operator norm of the squared generator divided by dimension squared.",
+      "supplemental": "s007"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.conjugate_generator_sq_norm",
+      "claims": [],
+      "note": "Unitary conjugation preserves the square norm used to transfer the local bound in Eq. (B11) to the effective generator.",
+      "supplemental": "s008"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_le",
+      "claims": [],
+      "note": "Under explicit trace and norm bounds the actual finite-design variance is bounded by 4AB divided by the Hilbert-space dimension.",
+      "supplemental": "s009"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_bigO",
+      "claims": [
+        "c003"
+      ],
+      "note": "For the actual finite-design gradient, the eventual trace and local generator bounds imply variance O(2^(-n)). The effective generator is a unitary conjugate of the local one."
     }
   ],
   "supplemental_results": [
@@ -123,6 +159,41 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s005",
+      "statement": "For a normalized input, the pure-state generator variance is bounded above by the operator norm of its square, as in Eq. (B11).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s006",
+      "statement": "For a Hermitian generator and a unit vector, Cauchy–Schwarz gives nonnegativity of the pure-state variance.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s007",
+      "statement": "For dimension at least two, the exact variance expression is bounded by four times the trace of the squared observable and the operator norm of the squared generator divided by dimension squared.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s008",
+      "statement": "Unitary conjugation preserves the square norm used to transfer the local bound in Eq. (B11) to the effective generator.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s009",
+      "statement": "Under explicit trace and norm bounds the actual finite-design variance is bounded by 4AB divided by the Hilbert-space dimension.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [
@@ -150,7 +221,7 @@
     "math": {
       "rank": "B-",
       "target": "Barren plateaus for learning a random target unitary.",
-      "boundary": "The target-side mean and the exact target gradient variance are proved for finite weighted exact designs and the actual unitary ansatz derivative. A model with continuous Haar targets, the approximate-design extensions and the asymptotic concentration guarantee remain open.",
+      "boundary": "The exact target mean, variance and O(2^(-n)) gradient variance under bounded local generator and linear observable-square trace are proved for finite weighted exact designs. Continuous Haar targets and approximate-design extensions remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero",
@@ -161,18 +232,30 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_design_gradient_variance",
           "note": "The unitary ansatz entries have the actual local Hermitian-generator derivative. The first and second Haar moments of the finite target design give the centered variance formula without using the incorrect additive numerator printed in Eq. (A3).",
           "coverage": "full"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_bigO",
+          "coverage": "restricted",
+          "note": "For the actual finite-design gradient, the eventual trace and local generator bounds imply variance O(2^(-n)). The effective generator is a unitary conjugate of the local one."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
+      "rank": "B",
       "target": "Exponential gradient concentration in system size.",
-      "boundary": "The variance scaling in Corollary 3 remains open."
+      "boundary": "Corollary 3 is proved for finite weighted exact designs, actual unitary-ansatz derivatives, and the stated eventual bounds. The continuous and approximate-design extensions remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_bigO",
+          "coverage": "restricted",
+          "note": "For the actual finite-design gradient, the eventual trace and local generator bounds imply variance O(2^(-n)). The effective generator is a unitary conjugate of the local one."
+        }
+      ]
     },
     "resource": {
       "rank": "D",
       "target": "Resources for training with the target concentration bound.",
-      "boundary": "The mean and variance are now explicit for exact finite designs. The asymptotic concentration and resource statements remain open."
+      "boundary": "Gradient variance scaling is checked for finite exact designs. No training, query, or shot complexity bound is proved here."
     },
     "circuit": {
       "rank": "not_applicable",
@@ -181,7 +264,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "f5705087bb60f354a1f5ec23c7255d79ea1287ca",
-    "note": "The target-side mean and the exact target gradient variance are proved for finite weighted exact designs and the actual unitary ansatz derivative. A model with continuous Haar targets, the approximate-design extensions and the asymptotic concentration guarantee remain open."
+    "library_commit": "6344cbe204017a52006d4320cc351d7ae605ce1b",
+    "note": "The exact target mean, variance and O(2^(-n)) gradient variance under bounded local generator and linear observable-square trace are proved for finite weighted exact designs. Continuous Haar targets and approximate-design extensions remain open."
   }
 }

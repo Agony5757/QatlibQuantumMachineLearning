@@ -40,11 +40,18 @@
     },
     {
       "id": "c003",
-      "locator": "Corollary 3, Eqs. (10)–(11)",
-      "statement": "For the specified layered ansatz, if Tr(H²) = O(2^n) and the operator norm of the squared parameter generator is O(1), target gradient variance scales as O(2^(-n)).",
-      "status": "open",
-      "lean": [],
-      "gap": "The dimension-dependent variance bound remains open."
+      "locator": "Corollary 3, Eqs. (10)–(11), and App. B, Eqs. (B9)–(B11), finite exact design case",
+      "statement": "For finite exact designs of normalized targets, the variance of the actual gradient with respect to a layered unitary parameter is O(2^(-n)) when Tr(H²) is O(2^n) and the squared local generator has bounded operator norm.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_bigO",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+          "statement": "theorem finite_gradient_variance_bigO\n    {I K : ℕ → Type*} [∀ n, Fintype (I n)] [∀ n, DecidableEq (I n)] [∀ n, Fintype (K n)]\n    (hdim : ∀ n, Fintype.card (I n) = 2 ^ n)\n    (weight : ∀ n, K n → ℝ) (target : ∀ n, K n → Matrix.unitaryGroup (I n) ℂ)\n    (hw : ∀ n j, 0 ≤ weight n j) (hs : ∀ n, ∑ j, weight n j = 1)\n    (hm₁ : ∀ n, MatchesFirstMoment (weight n) (target n))\n    (hm₂ : ∀ n, MatchesSecondMoment (weight n) (target n))\n    (H G : ∀ n, Matrix (I n) (I n) ℂ)\n    (hH : ∀ n, (H n).IsHermitian) (hG : ∀ n, (G n).IsHermitian)\n    (U : ∀ n, ℝ → Matrix.unitaryGroup (I n) ℂ) (θ : ℕ → ℝ)\n    (ψ : ∀ n, I n → ℂ) (hψ : ∀ n, star (ψ n) ⬝ᵥ ψ n = 1)\n    (hU : ∀ n i j, HasDerivAt (fun t => (U n t : Matrix (I n) (I n) ℂ) i j)\n      (((-Complex.I) • G n * (U n (θ n) : Matrix (I n) (I n) ℂ)) i j) (θ n))\n    (V : ∀ n, Matrix.unitaryGroup (I n) ℂ) (localGen : ∀ n, Matrix (I n) (I n) ℂ)\n    (heffective : ∀ n, G n = (V n : Matrix (I n) (I n) ℂ) * localGen n *\n      (V n : Matrix (I n) (I n) ℂ).conjTranspose)\n    (A B : ℝ) (hscale : ∀ᶠ n in Filter.atTop,\n      ((H n)^2).trace.re ≤ A * (2 : ℝ)^n ∧ ‖(localGen n)^2‖ ≤ B) :\n    let g := fun n s => deriv (fun t =>\n      learningCost (H n) (pureDensity (ψ n)) (U n t) (target n s)) (θ n)\n    (fun n => (∑ s, weight n s * (g n s)^2) - (∑ s, weight n s * g n s)^2)\n      =O[Filter.atTop] (fun n : ℕ => ((2 : ℝ)^n)⁻¹)",
+          "note": "For the actual finite-design gradient, the eventual trace and local generator bounds imply variance O(2^(-n)). The effective generator is a unitary conjugate of the local one."
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c004",
@@ -57,7 +64,7 @@
   ],
   "status": "selected_scope_checked_locally",
   "evidence": {
-    "lean_commit": "f5705087bb60f354a1f5ec23c7255d79ea1287ca",
+    "lean_commit": "6344cbe204017a52006d4320cc351d7ae605ce1b",
     "consumer_path": "verification/ScramblerSecondMomentConsumer.lean"
   },
   "errata": [
@@ -119,6 +126,56 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
         "statement": "theorem target_response_second_moment {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N] (weight : J → ℝ)\n    (target : J → Matrix.unitaryGroup N ℂ) (hm : MatchesSecondMoment weight target)\n    (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)\n    (χ : N → ℂ) (hχ : star χ ⬝ᵥ χ = 1) :\n    (∑ s, let V := (target s : Matrix N N ℂ);\n      weight s * (V * H * V.conjTranspose * densityTangent G (pureDensity χ)).trace.re ^ 2) =\n      2 * traceCoefficient H * generatorVariance G χ",
         "note": "The real Born response to the pure-state commutator tangent has second moment twice the centered observable coefficient times the generator variance."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "For a normalized input, the pure-state generator variance is bounded above by the operator norm of its square, as in Eq. (B11).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+        "statement": "theorem generator_variance_le {N : Type*} [Fintype N] [DecidableEq N] (G : Matrix N N ℂ) (χ : N → ℂ)\n    (hχ : star χ ⬝ᵥ χ = 1) :\n    generatorVariance G χ ≤ ‖G ^ 2‖",
+        "note": "For a normalized input, the pure-state generator variance is bounded above by the operator norm of its square, as in Eq. (B11)."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "For a Hermitian generator and a unit vector, Cauchy–Schwarz gives nonnegativity of the pure-state variance.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_nonneg",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+        "statement": "theorem generator_variance_nonneg {N : Type*} [Fintype N] [DecidableEq N] (G : Matrix N N ℂ) (hG : G.IsHermitian)\n    (χ : N → ℂ) (hχ : star χ ⬝ᵥ χ = 1) :\n    0 ≤ generatorVariance G χ",
+        "note": "For a Hermitian generator and a unit vector, Cauchy–Schwarz gives nonnegativity of the pure-state variance."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "For dimension at least two, the exact variance expression is bounded by four times the trace of the squared observable and the operator norm of the squared generator divided by dimension squared.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.variance_formula_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+        "statement": "theorem variance_formula_le {N : Type*} [Fintype N] [DecidableEq N] (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)\n    (χ : N → ℂ) (hχ : star χ ⬝ᵥ χ = 1) (hd : 2 ≤ Fintype.card N) :\n    2 * traceCoefficient H * generatorVariance G χ ≤\n      4 * (H ^ 2).trace.re * ‖G ^ 2‖ / (Fintype.card N : ℝ) ^ 2",
+        "note": "For dimension at least two, the exact variance expression is bounded by four times the trace of the squared observable and the operator norm of the squared generator divided by dimension squared."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "Unitary conjugation preserves the square norm used to transfer the local bound in Eq. (B11) to the effective generator.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.conjugate_generator_sq_norm",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+        "statement": "theorem conjugate_generator_sq_norm {N : Type*} [Fintype N] [DecidableEq N] (V : Matrix.unitaryGroup N ℂ) (G : Matrix N N ℂ) :\n    ‖((V : Matrix N N ℂ) * G * (V : Matrix N N ℂ).conjTranspose) ^ 2‖ = ‖G ^ 2‖",
+        "note": "Unitary conjugation preserves the square norm used to transfer the local bound in Eq. (B11) to the effective generator."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "Under explicit trace and norm bounds the actual finite-design variance is bounded by 4AB divided by the Hilbert-space dimension.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+        "statement": "theorem finite_gradient_variance_le {N : Type*} [Fintype N] [DecidableEq N] {J : Type*} [Fintype J] (weight : J → ℝ)\n    (target : J → Matrix.unitaryGroup N ℂ)\n    (hm₁ : MatchesFirstMoment weight target) (hm₂ : MatchesSecondMoment weight target)\n    (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)\n    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1)\n    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)\n      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ)\n    (hd : 2 ≤ Fintype.card N) (A B : ℝ)\n    (htrace : (H ^ 2).trace.re ≤ A * (Fintype.card N : ℝ)) (hnorm : ‖G ^ 2‖ ≤ B) :\n    let g := fun s => deriv (fun t => learningCost H (pureDensity ψ) (U t) (target s)) θ\n    (∑ s, weight s * (g s)^2) - (∑ s, weight s * g s)^2 ≤\n      4 * A * B / (Fintype.card N : ℝ)",
+        "note": "Under explicit trace and norm bounds the actual finite-design variance is bounded by 4AB divided by the Hilbert-space dimension."
       }
     }
   ]

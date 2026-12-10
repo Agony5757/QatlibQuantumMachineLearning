@@ -495,6 +495,21 @@
     "statement": "theorem min_axis_accuracy_le_optimum : ∀ {S : Type u_1} {J : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
     "statement_sha256": "51d8c444424306504bb6cf4499845f0dfa236a3b60259f475fad6a5f71ddfa8a"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.conjugate_generator_sq_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+    "note": "The squared operator norm of a local generator is invariant under the\nunitary conjugation defining its effective generator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem conjugate_generator_sq_norm : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (V : ↥𝐔[N]) (G : Matrix N N ℂ),\n  ‖(↑V * G * (↑V).conjTranspose) ^ 2‖ = ‖G ^ 2‖",
+    "statement_sha256": "1d6ac2157ce04c47c864ebbf7d9fc03348e4bf72f4846f0be85c8b614f9ad241"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_design_gradient_variance": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
@@ -510,6 +525,67 @@
     ],
     "statement": "theorem finite_design_gradient_variance : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun s =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                      θ;\n                  ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 =\n                    2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
     "statement_sha256": "44e84f14f074eda9cfaccf9d6e5b091ac9137502ef766b8d2be430983aaa6ac2"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_bigO": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+    "note": "Corollary 3 for finite exact designs. With square trace bounded linearly in\nthe dimension and bounded local generator norm, the actual gradient variance is O(2⁻ⁿ).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem finite_gradient_variance_bigO : ∀ {I : ℕ → Type u_3} {K : ℕ → Type u_4} [inst : (n : ℕ) → Fintype (I n)] [inst_1 : (n : ℕ) → DecidableEq (I n)]\n  [inst_2 : (n : ℕ) → Fintype (K n)],\n  (∀ (n : ℕ), Fintype.card (I n) = 2 ^ n) →\n    ∀ (weight : (n : ℕ) → K n → ℝ) (target : (n : ℕ) → K n → ↥𝐔[I n]),\n      (∀ (n : ℕ) (j : K n), 0 ≤ weight n j) →\n        (∀ (n : ℕ), ∑ j, weight n j = 1) →\n          (∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment (weight n) (target n)) →\n            (∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment (weight n) (target n)) →\n              ∀ (H G : (n : ℕ) → Matrix (I n) (I n) ℂ),\n                (∀ (n : ℕ), (H n).IsHermitian) →\n                  (∀ (n : ℕ), (G n).IsHermitian) →\n                    ∀ (U : (n : ℕ) → ℝ → ↥𝐔[I n]) (θ : ℕ → ℝ) (ψ : (n : ℕ) → I n → ℂ),\n                      (∀ (n : ℕ), star (ψ n) ⬝ᵥ ψ n = 1) →\n                        (∀ (n : ℕ) (i j : I n),\n                            HasDerivAt (fun t => ↑(U n t) i j) ((-Complex.I • G n * ↑(U n (θ n))) i j) (θ n)) →\n                          ∀ (V : (n : ℕ) → ↥𝐔[I n]) (localGen : (n : ℕ) → Matrix (I n) (I n) ℂ),\n                            (∀ (n : ℕ), G n = ↑(V n) * localGen n * (↑(V n)).conjTranspose) →\n                              ∀ (A B : ℝ),\n                                (∀ᶠ (n : ℕ) in Filter.atTop, (H n ^ 2).trace.re ≤ A * 2 ^ n ∧ ‖localGen n ^ 2‖ ≤ B) →\n                                  have g := fun n s =>\n                                    deriv\n                                      (fun t =>\n                                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost (H n)\n                                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity (ψ n)) (U n t)\n                                          (target n s))\n                                      (θ n);\n                                  (fun n =>\n                                      ∑ s, weight n s * g n s ^ 2 - (∑ s, weight n s * g n s) ^ 2) =O[Filter.atTop]\n                                    fun n => (2 ^ n)⁻¹",
+    "statement_sha256": "413f256b674cd542482a08448ec93753282c7b23f56e4e818a00b6a2d5e45fa8"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+    "note": "A finite exact design has bounded centered gradient variance when the observable\nsquare trace is at most dimension times A and the generator square norm is at most B.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem finite_gradient_variance_le : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] {J : Type u_2} [inst_2 : Fintype J] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  2 ≤ Fintype.card N →\n                    ∀ (A B : ℝ),\n                      (H ^ 2).trace.re ≤ A * ↑(Fintype.card N) →\n                        ‖G ^ 2‖ ≤ B →\n                          have g := fun s =>\n                            deriv\n                              (fun t =>\n                                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                              θ;\n                          ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 ≤ 4 * A * B / ↑(Fintype.card N)",
+    "statement_sha256": "4093dc60fffc1ceaa64fa568bcb1b7b3a90cfe9ad08f69ceb75c43d74879abec"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+    "note": "The pure-state generator variance is at most the squared-generator operator norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem generator_variance_le : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ) (χ : N → ℂ),\n  star χ ⬝ᵥ χ = 1 → QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ ≤ ‖G ^ 2‖",
+    "statement_sha256": "1c4106eebd91794c27508526999947a6b07e4fa93191df8bdc79eab3906e54c8"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+    "note": "The variance of a Hermitian generator in a normalized pure state is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem generator_variance_nonneg : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (χ : N → ℂ), star χ ⬝ᵥ χ = 1 → 0 ≤ QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
+    "statement_sha256": "71df0b631803bd211918773af30b83001a65d6e96cb1498c14edf08a2b2b01e9"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/MeanGradient.lean",
@@ -586,5 +662,20 @@
     ],
     "statement": "theorem traceless_trace_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 →\n        (∑ s,\n            have V := ↑(target s);\n            ↑(weight s) * (V * H * V.conjTranspose * B).trace ^ 2) =\n          ((H ^ 2).trace - H.trace ^ 2 / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B ^ 2).trace",
     "statement_sha256": "70dd4d0f4cf5f60548a69c122e744d704c30bf51fe4a3cfb741447feb2294c30"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.variance_formula_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",
+    "note": "The exact variance coefficient of Eq. (9) is bounded by four times the\nobservable square trace and generator square norm divided by the dimension squared.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem variance_formula_le : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (H G : Matrix N N ℂ),\n  H.IsHermitian →\n    G.IsHermitian →\n      ∀ (χ : N → ℂ),\n        star χ ⬝ᵥ χ = 1 →\n          2 ≤ Fintype.card N →\n            2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ ≤\n              4 * (H ^ 2).trace.re * ‖G ^ 2‖ / ↑(Fintype.card N) ^ 2",
+    "statement_sha256": "f4a497d7887247f08db5cdb8055c8647e09dbfea6079a25a9be584cb96ef4845"
   }
 }

@@ -62,42 +62,143 @@
         "c001"
       ],
       "note": "The finite empirical score optimized over all feature-axis thresholds and either label orientation is bounded by the optimum over all affine classifiers. The proof handles tied feature values in the flipped case."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinate_accuracy_le_minimum",
+      "claims": [],
+      "note": "The single-coordinate score is bounded by the full axis search.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.choose_ratio_le_pow",
+      "claims": [],
+      "note": "The hypergeometric miss fraction is bounded by the corresponding\nwith-replacement miss probability.",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "The exact hit probability in Eq. (18). The numerator for misses is the\nnumber of size-t subsets of the below-threshold axes."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage",
+      "claims": [
+        "c003"
+      ],
+      "note": "The quantile coverage guarantee in Theorem 3, for uniform sampling\nwithout replacement from a nonempty set of axes."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
+      "claims": [
+        "c004"
+      ],
+      "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff",
+      "claims": [
+        "c003"
+      ],
+      "note": "The sampled estimator reaches the target exactly when a sampled axis does."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum",
+      "claims": [
+        "c002"
+      ],
+      "note": "The sampled accuracy is below the full axis accuracy, and hence below\nthe full linear accuracy, as in the deterministic part of Theorem 2."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "The single-coordinate score is bounded by the full axis search.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "The hypergeometric miss fraction is bounded by the corresponding\nwith-replacement miss probability.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
   "errata": [],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "C+",
+      "rank": "B",
       "target": "Certified accuracy inequalities for real feature maps.",
-      "boundary": "Theorem 1 is proved for the actual finite-sample accuracy objective and both orientations. Subsampling and quantile coverage remain open.",
+      "boundary": "Theorem 1 and the deterministic part of Theorem 2 hold for actual empirical coordinate accuracies on finite nonempty samples. Theorem 3 and Corollary 1 cover the exact hit probability, its lower bound, and the logarithmic threshold for uniform fixed-size axis subsets. Expected-accuracy monotonicity and the paper's adaptive heuristics remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.min_axis_accuracy_le_optimum",
           "coverage": "full",
           "note": "The finite empirical score optimized over all feature-axis thresholds and either label orientation is bounded by the optimum over all affine classifiers. The proof handles tied feature values in the flipped case."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq",
+          "coverage": "full",
+          "note": "The exact hit probability in Eq. (18). The numerator for misses is the\nnumber of size-t subsets of the below-threshold axes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage",
+          "coverage": "full",
+          "note": "The quantile coverage guarantee in Theorem 3, for uniform sampling\nwithout replacement from a nonempty set of axes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
+          "coverage": "full",
+          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff",
+          "coverage": "full",
+          "note": "The sampled estimator reaches the target exactly when a sampled axis does."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum",
+          "coverage": "partial_support",
+          "note": "The sampled accuracy is below the full axis accuracy, and hence below\nthe full linear accuracy, as in the deterministic part of Theorem 2."
         }
       ]
     },
     "asymptotic": {
-      "rank": "D",
+      "rank": "B",
       "target": "Sample-size dependence on the accuracy threshold and failure probability.",
-      "boundary": "The sample-size corollary has no proof in this edition."
+      "boundary": "The logarithmic threshold for a known positive lower bound on the good-axis fraction is proved with the exact finite-population restriction. Adaptive pilot estimation of the fraction is open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
+          "coverage": "full",
+          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+        }
+      ]
     },
     "circuit": {
       "rank": "not_applicable",
       "reason": "The accuracy results take real-valued features as inputs and do not specify a theorem about implementing the embedding circuit."
     },
     "resource": {
-      "rank": "D",
+      "rank": "C",
       "target": "Number of sampled Pauli directions and estimation guarantees.",
-      "boundary": "The without-replacement estimator and its resource guarantees remain open."
+      "boundary": "The number of distinct feature axes needed for the target hit probability is explicit. The proof does not count quantum measurement shots or state copies.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
+          "coverage": "full",
+          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "4c0304d94d0dbe3bce07ea6edbd193516a763585",
-    "note": "Compared the Lean statement with arXiv:2512.20588v1 Theorem 1 and the definitions of the two scores. For the flipped rule, a finite-sample threshold witness preserves the original strict inequality at ties."
+    "library_commit": "65c0b46c53118d762557b1a15d7cb97710f21b68",
+    "note": "Theorem 1 and the deterministic part of Theorem 2 hold for actual empirical coordinate accuracies on finite nonempty samples. Theorem 3 and Corollary 1 cover the exact hit probability, its lower bound, and the logarithmic threshold for uniform fixed-size axis subsets. Expected-accuracy monotonicity and the paper's adaptive heuristics remain open."
   }
 }

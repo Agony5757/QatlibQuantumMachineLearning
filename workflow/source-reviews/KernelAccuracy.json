@@ -1,0 +1,110 @@
+{
+  "paper_id": "2512.20588v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2512.20588v1",
+    "version": "v1",
+    "sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c"
+  },
+  "status": "without_replacement_checked_locally",
+  "evidence": {
+    "lean_commit": "65c0b46c53118d762557b1a15d7cb97710f21b68",
+    "consumer_path": "verification/KernelQuantileConsumer.lean"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Theorem 1, Eqs. (9)–(14)",
+      "statement": "The generalized minimum accuracy of a binary dataset in a finite real feature space is a lower bound on the best empirical accuracy attainable by linear classifiers in that feature space.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.min_axis_accuracy_le_optimum",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy",
+          "statement": "theorem min_axis_accuracy_le_optimum : ∀ {S : Type u_1} {J : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
+          "note": "Theorem 1 of the minimum-accuracy paper. On a nonempty finite dataset and\na nonempty finite feature space, the generalized minimum accuracy is a lower\nbound on the optimal empirical accuracy of a linear classifier."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Theorem 2",
+      "statement": "Restricting the search to any subset of Pauli-feature axes yields a lower bound on the full generalized minimum accuracy.",
+      "status": "partial",
+      "gap": "The deterministic inequality is proved for nonempty samples. Monotonicity of expected accuracy as sample size increases is open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+          "statement": "theorem sampled_axis_accuracy_le_optimum : ∀ {J : Type u_1} {S : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool) (sample : Finset J) (hSample : sample.Nonempty),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore sample hSample\n        (QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label) ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
+          "note": "The sampled accuracy is below the full axis accuracy, and hence below\nthe full linear accuracy, as in the deterministic part of Theorem 2."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Theorem 3 and Eq. (18)",
+      "statement": "Uniform sampling of t feature axes without replacement hits an axis at or above the target accuracy with probability at least one minus the t-th power of the fraction of axes below that target.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+          "statement": "theorem axis_hit_probability_eq : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  ∀ t ≤ axes.card,\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t =\n      1 - ↑({j ∈ axes | ¬good j}.card.choose t) / ↑(axes.card.choose t)",
+          "note": "The exact hit probability in Eq. (18). The numerator for misses is the\nnumber of size-t subsets of the below-threshold axes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+          "statement": "theorem axis_quantile_coverage : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  axes.Nonempty →\n    ∀ t ≤ axes.card,\n      1 - (1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction axes good) ^ t ≤\n        QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t",
+          "note": "The quantile coverage guarantee in Theorem 3, for uniform sampling\nwithout replacement from a nonempty set of axes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+          "statement": "theorem le_sampled_axis_score_iff : ∀ {J : Type u_1} (sample : Finset J) (hSample : sample.Nonempty) (score : J → ℝ) (η : ℝ),\n  η ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore sample hSample score ↔\n    ∃ j ∈ sample, η ≤ score j",
+          "note": "The sampled estimator reaches the target exactly when a sampled axis does."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Corollary 1",
+      "statement": "A lower bound on the fraction of acceptable axes gives a logarithmic sample count in the inverse failure probability for reaching the target accuracy.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+          "statement": "theorem axis_quantile_coverage_of_log_samples : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  axes.Nonempty →\n    ∀ {p δ : ℝ},\n      0 < p →\n        0 < δ →\n          p ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction axes good →\n            ∀ t ≤ axes.card,\n              Real.log (1 / δ) / p ≤ ↑t →\n                1 - δ ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t",
+          "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The single-coordinate score is bounded by the full axis search.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinate_accuracy_le_minimum",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy",
+        "statement": "theorem coordinate_accuracy_le_minimum : ∀ {S : Type u_1} {J : Type u_2} [inst : Fintype S] [Nonempty S] (features : S → J → ℝ) (label : S → Bool) (j : J),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label j ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label",
+        "note": "The single-coordinate score is bounded by the full axis search."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The hypergeometric miss fraction is bounded by the corresponding\nwith-replacement miss probability.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.choose_ratio_le_pow",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+        "statement": "theorem choose_ratio_le_pow : ∀ {m d t : ℕ}, 0 < d → m ≤ d → t ≤ d → ↑(m.choose t) / ↑(d.choose t) ≤ (↑m / ↑d) ^ t",
+        "note": "The hypergeometric miss fraction is bounded by the corresponding\nwith-replacement miss probability."
+      }
+    }
+  ]
+}

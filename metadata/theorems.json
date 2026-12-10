@@ -479,6 +479,100 @@
     "statement": "theorem conventional_signed_pauli_sample_bound : ∀ {n t : ℕ} {O : Type u_1} [inst : Fintype O],\n  0 < n →\n    ∀ (policy : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalPauliPolicy n t O)\n      (estimate : (Fin n → Fin 4) → (Fin t → O) → ℝ) (δ : ℝ),\n      (∀ (ρ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (hρ : ρ.PosSemidef) (htr : ρ.trace = 1),\n          (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.acceptanceProb\n              (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.layerTreeLaw (policy.learningTree ρ hρ htr))\n              fun leaf =>\n              decide\n                (∃ a,\n                  1 / 4 ≤ |estimate a leaf - (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord a * ρ).trace.re|)) ≤\n            δ) →\n        (1 - 2 * δ) * (2 ^ n + 1) / (9 / 10) ^ 2 ≤ ↑t",
     "statement_sha256": "d760368ebe23651bd0d9df3abd1dbe4e8b7c96c06228b5ff24772a4dfbeb9908"
   },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+    "note": "The exact hit probability in Eq. (18). The numerator for misses is the\nnumber of size-t subsets of the below-threshold axes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernelAccuracy"
+      }
+    ],
+    "statement": "theorem axis_hit_probability_eq : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  ∀ t ≤ axes.card,\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t =\n      1 - ↑({j ∈ axes | ¬good j}.card.choose t) / ↑(axes.card.choose t)",
+    "statement_sha256": "dea6575853ac47b63ca0015ea5ac9fdb8acc5668fed3e0c3a7b3ead96042f1ab"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+    "note": "The quantile coverage guarantee in Theorem 3, for uniform sampling\nwithout replacement from a nonempty set of axes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernelAccuracy"
+      }
+    ],
+    "statement": "theorem axis_quantile_coverage : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  axes.Nonempty →\n    ∀ t ≤ axes.card,\n      1 - (1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction axes good) ^ t ≤\n        QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t",
+    "statement_sha256": "218fdb697f47bbfad40fbd01db480fd383f0738cd5ffa0c11a6655608a086525"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_quantile_coverage_of_log_samples": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+    "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernelAccuracy"
+      }
+    ],
+    "statement": "theorem axis_quantile_coverage_of_log_samples : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  axes.Nonempty →\n    ∀ {p δ : ℝ},\n      0 < p →\n        0 < δ →\n          p ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction axes good →\n            ∀ t ≤ axes.card,\n              Real.log (1 / δ) / p ≤ ↑t →\n                1 - δ ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t",
+    "statement_sha256": "048cfc95671f46e84b75da6397912c963ccd9e4fa0235f421787c2579ab2f489"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.choose_ratio_le_pow": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+    "note": "The hypergeometric miss fraction is bounded by the corresponding\nwith-replacement miss probability.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem choose_ratio_le_pow : ∀ {m d t : ℕ}, 0 < d → m ≤ d → t ≤ d → ↑(m.choose t) / ↑(d.choose t) ≤ (↑m / ↑d) ^ t",
+    "statement_sha256": "abda8d04da63f27a17d818d6b27922d4611e476771b3206e727235ae9d8b9dad"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinate_accuracy_le_minimum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/MinimumAccuracy.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy",
+    "note": "The single-coordinate score is bounded by the full axis search.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem coordinate_accuracy_le_minimum : ∀ {S : Type u_1} {J : Type u_2} [inst : Fintype S] [Nonempty S] (features : S → J → ℝ) (label : S → Bool) (j : J),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label j ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label",
+    "statement_sha256": "57e6bc8c43396ee2458ea48592c8e35ec1b314985d6030cfff13776b82977e8e"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.le_sampled_axis_score_iff": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+    "note": "The sampled estimator reaches the target exactly when a sampled axis does.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernelAccuracy"
+      }
+    ],
+    "statement": "theorem le_sampled_axis_score_iff : ∀ {J : Type u_1} (sample : Finset J) (hSample : sample.Nonempty) (score : J → ℝ) (η : ℝ),\n  η ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore sample hSample score ↔\n    ∃ j ∈ sample, η ≤ score j",
+    "statement_sha256": "223d13f4c025f25c75d7ba6d436e5b9a0f08f028f76b7c599272e83a1130cf54"
+  },
   "QatlibQuantumMachineLearning.Papers.KernelAccuracy.min_axis_accuracy_le_optimum": {
     "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/MinimumAccuracy.lean",
     "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy",
@@ -494,6 +588,22 @@
     ],
     "statement": "theorem min_axis_accuracy_le_optimum : ∀ {S : Type u_1} {J : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
     "statement_sha256": "51d8c444424306504bb6cf4499845f0dfa236a3b60259f475fad6a5f71ddfa8a"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
+    "note": "The sampled accuracy is below the full axis accuracy, and hence below\nthe full linear accuracy, as in the deterministic part of Theorem 2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "KernelAccuracy"
+      }
+    ],
+    "statement": "theorem sampled_axis_accuracy_le_optimum : ∀ {J : Type u_1} {S : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool) (sample : Finset J) (hSample : sample.Nonempty),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore sample hSample\n        (QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label) ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
+    "statement_sha256": "ee1c81a586105663e77b6c48c25e1ba17df4a33f7447901941153f248e2ac067"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.conjugate_generator_sq_norm": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",

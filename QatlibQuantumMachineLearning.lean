@@ -9,3 +9,4 @@ public import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliL
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.MinimumAccuracy
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment

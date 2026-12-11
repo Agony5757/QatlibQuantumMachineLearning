@@ -1,6 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DensityTwirl
+import QatlibQuantumMachineLearning.Concepts.Probability.VarianceOrder
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-! Centered gradient variance comparisons for approximate unitary designs. -/
@@ -13,54 +14,6 @@ open MeasureTheory
 open scoped Matrix Matrix.Norms.Elementwise ComplexOrder Kronecker
 
 namespace QatlibQuantumMachineLearning.Papers.ScramblerGrad
-
-private theorem centered_square {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
-    (g : X → ℝ) (hg : Continuous g) (a : ℝ) :
-    (∫ x, (g x - a)^2 ∂μ) =
-      ((∫ x, (g x)^2 ∂μ) - (∫ x, g x ∂μ)^2) + ((∫ x, g x ∂μ) - a)^2 := by
-  have h1 : Integrable g μ :=
-    hg.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have h2 : Integrable (fun x => (g x)^2) μ :=
-    (hg.pow 2).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hsub : Integrable (fun x => (g x)^2 - (2 * a) * g x) μ :=
-    h2.sub (h1.const_mul (2 * a))
-  calc
-    _ = ∫ x, (g x)^2 - (2 * a) * g x + a^2 ∂μ :=
-      integral_congr_ae (Filter.Eventually.of_forall fun x => by ring)
-    _ = _ := by
-      rw [integral_add hsub (integrable_const (a^2)),
-        integral_sub h2 (h1.const_mul (2 * a)), integral_const_mul]
-      simp only [integral_const, Measure.real, measure_univ, ENNReal.toReal_one, one_smul]
-      ring
-
-private theorem centered_variance_order {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [MeasurableSpace X] [BorelSpace X] (μ ν : Measure X)
-    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (g : X → ℝ) (hg : Continuous g)
-    (ε : ℝ)
-    (h : ∀ a : ℝ, (1 - ε) * (∫ x, (g x - a)^2 ∂μ) ≤ ∫ x, (g x - a)^2 ∂ν ∧
-      (∫ x, (g x - a)^2 ∂ν) ≤ (1 + ε) * (∫ x, (g x - a)^2 ∂μ)) :
-    let v (ρ : Measure X) := (∫ x, (g x)^2 ∂ρ) - (∫ x, g x ∂ρ)^2
-    (1 - ε) * v μ ≤ v ν ∧ v ν ≤ (1 + ε) * v μ := by
-  intro v
-  have hLower := (h (∫ x, g x ∂ν)).1
-  have hUpper := (h (∫ x, g x ∂μ)).2
-  rw [centered_square μ g hg, centered_square ν g hg, sub_self, zero_pow (by decide), add_zero]
-    at hLower
-  rw [centered_square μ g hg, centered_square ν g hg, sub_self, zero_pow (by decide), add_zero]
-    at hUpper
-  refine ⟨?_, ?_⟩
-  · by_cases hε : ε ≤ 1
-    · exact (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (sq_nonneg _))
-        (sub_nonneg.mpr hε)).trans hLower
-    · have hv (ρ : Measure X) [IsProbabilityMeasure ρ] : 0 ≤ v ρ := by
-        have heq := centered_square ρ g hg (∫ x, g x ∂ρ)
-        rw [sub_self, zero_pow (by decide), add_zero] at heq
-        dsimp only [v]
-        rw [← heq]
-        exact integral_nonneg (fun _ => sq_nonneg _)
-      exact (mul_nonpos_of_nonpos_of_nonneg (by linarith) (hv μ)).trans (hv ν)
-  · exact (le_add_of_nonneg_right (sq_nonneg _)).trans hUpper
 
 section Choi
 
@@ -202,6 +155,52 @@ private theorem qubit_shift_lift (H K : Matrix (Fin 2) (Fin 2) ℂ) (c : ℝ)
   rw [hPoly, hAdj, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
   ring
 
+private theorem continuous_learning_gradient {N : Type*} [Fintype N] [DecidableEq N]
+    (H G : Matrix N N ℂ) (hG : G.IsHermitian)
+    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ) :
+    Continuous (fun v => deriv (fun t => learningCost H (pureDensity ψ) (U t) v) θ) := by
+  let K := densityTangent G (pureDensity ((U θ : Matrix N N ℂ).mulVec ψ))
+  let x (v : Matrix.unitaryGroup N ℂ) : ℂ :=
+    ((v : Matrix N N ℂ) * H * (v : Matrix N N ℂ).conjTranspose * K).trace
+  have hentry (i j : N) :
+      Continuous (fun v : Matrix.unitaryGroup N ℂ => (v : Matrix N N ℂ) i j) :=
+    (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val)
+  have hx : Continuous x := by
+    simp only [x, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
+    refine continuous_finsetSum _ (fun i _ => continuous_finsetSum _ (fun j _ => ?_))
+    exact (continuous_finsetSum _ (fun k _ =>
+      (continuous_finsetSum _ (fun l _ => (hentry i l).mul continuous_const)).mul
+        (hentry j k).star)).mul continuous_const
+  have hValue (v : Matrix.unitaryGroup N ℂ) :
+      deriv (fun t => learningCost H (pureDensity ψ) (U t) v) θ = (x v).re :=
+    (learning_cost_hasDerivAt H G hG U θ ψ hU v).deriv
+  rw [funext hValue]
+  exact Complex.continuous_re.comp hx
+
+/-- If the target probability measure lies between the stated multiples of
+normalized Haar as a measure, the actual learning gradient satisfies the
+same centered variance comparison in any finite dimension. -/
+theorem measure_order_gradient_variance
+    {N : Type*} [Fintype N] [DecidableEq N]
+    [MeasurableSpace (Matrix.unitaryGroup N ℂ)] [BorelSpace (Matrix.unitaryGroup N ℂ)]
+    (ν : Measure (Matrix.unitaryGroup N ℂ)) [IsProbabilityMeasure ν]
+    (ε : ℝ) (hε : 0 ≤ ε) (hε₁ : ε ≤ 1)
+    (hLo : ENNReal.ofReal (1 - ε) • normalizedUnitaryHaar ≤ ν)
+    (hHi : ν ≤ ENNReal.ofReal (1 + ε) • normalizedUnitaryHaar)
+    (H G : Matrix N N ℂ) (hG : G.IsHermitian) (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ) :
+    let g := fun v => deriv (fun t => learningCost H (pureDensity ψ) (U t) v) θ
+    let var (μ : Measure (Matrix.unitaryGroup N ℂ)) :=
+      (∫ v, (g v)^2 ∂μ) - (∫ v, g v ∂μ)^2
+    (1 - ε) * var normalizedUnitaryHaar ≤ var ν ∧ var ν ≤ (1 + ε) * var normalizedUnitaryHaar := by
+  let : CompactSpace (Matrix.unitaryGroup N ℂ) :=
+    isCompact_iff_compactSpace.mp complex_unitary_isCompact
+  exact QatlibQuantumMachineLearning.Concepts.Probability.centered_variance_of_measure_bounds
+    normalizedUnitaryHaar ν _ (continuous_learning_gradient H G hG U θ ψ hU) ε hε hε₁ hLo hHi
+
 /-- Under (F2) of Appendix F, the centered variance of the actual
 one-qubit learning gradient lies between the Haar variance times
 `1 - ε` and the Haar variance times `1 + ε`. -/
@@ -231,21 +230,11 @@ theorem qubit_strong_design_gradient_variance
   have hg_real (v) : (g v : ℂ) = x v := by
     rw [hg_value]
     exact generator_trace_response_is_real H G hH hG ((U θ : Matrix (Fin 2) (Fin 2) ℂ).mulVec ψ) v
-  have hg_cont : Continuous g := by
-    have hentry (i j : Fin 2) :
-        Continuous (fun v : Matrix.unitaryGroup (Fin 2) ℂ => (v : Matrix (Fin 2) (Fin 2) ℂ) i j) :=
-      (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val)
-    have hx : Continuous x := by
-      simp only [x, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.conjTranspose_apply]
-      refine continuous_finsetSum _ (fun i _ => continuous_finsetSum _ (fun j _ => ?_))
-      exact (continuous_finsetSum _ (fun k _ =>
-        (continuous_finsetSum _ (fun l _ => (hentry i l).mul continuous_const)).mul
-          (hentry j k).star)).mul continuous_const
-    rw [funext hg_value]
-    exact Complex.continuous_re.comp hx
+  have hg_cont : Continuous g := continuous_learning_gradient H G hG U θ ψ hU
   let : CompactSpace (Matrix.unitaryGroup (Fin 2) ℂ) :=
     isCompact_iff_compactSpace.mp complex_unitary_isCompact
-  refine centered_variance_order normalizedUnitaryHaar ν g hg_cont ε ?_
+  refine QatlibQuantumMachineLearning.Concepts.Probability.centered_variance_order
+    normalizedUnitaryHaar ν g hg_cont ε ?_
   intro c
   let z := fun q => star (qubit_shift_coefficient H K c q)
   have hLift (v : Matrix.unitaryGroup (Fin 2) ℂ) :

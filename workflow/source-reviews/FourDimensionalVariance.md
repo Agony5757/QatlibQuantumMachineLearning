@@ -56,3 +56,13 @@ $$
 $$
 
 The Lean theorem `two_qubit_walsh_upper_variance_counterexample` gives a positive approximation parameter \(t\epsilon_0\) below any prescribed positive tolerance. Both counterexamples use the same physical two-qubit cost. The one-qubit variance bound remains valid in its stated scope. [Lean proof](../../QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshUpperVariance.lean)
+
+## A sufficient condition in every finite dimension
+
+For \(0\le \epsilon\le 1\), suppose the target probability law \(\nu\) satisfies
+
+$$
+(1-\epsilon)H(A)\ \le\ \nu(A)\ \le\ (1+\epsilon)H(A)
+$$
+
+for every measurable set \(A\), with \(H\) the normalized Haar law. This compares the expectation of every nonnegative squared deviation \((g-a)^2\) between the two laws. Choosing each law's own mean as the center yields the same factors for the centered variances. The Lean theorem `measure_order_gradient_variance` applies this measure hypothesis to the original learning cost in any finite dimension. Appendix F assumes the order on two-copy channels in (F2). [Lean result](../../QatlibQuantumMachineLearning/Papers/ScramblerGrad/ApproximateVariance.lean)

@@ -49,3 +49,19 @@ example [MeasurableSpace (Matrix.unitaryGroup (Fin 4) ℂ)]
   obtain ⟨ε, ν, _, hp, he, _, hν, _, _, _, hvar⟩ :=
     two_qubit_walsh_upper_variance_counterexample (1 / 100) (by norm_num)
   exact ⟨ε, ν, hp, he, hν, hvar⟩
+
+example [MeasurableSpace (Matrix.unitaryGroup (Fin 4) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Fin 4) ℂ)]
+    (ν : Measure (Matrix.unitaryGroup (Fin 4) ℂ)) [IsProbabilityMeasure ν]
+    (hlo : ENNReal.ofReal (1 - 1 / 5) • normalizedUnitaryHaar ≤ ν)
+    (hhi : ν ≤ ENNReal.ofReal (1 + 1 / 5) • normalizedUnitaryHaar)
+    (H G : Matrix (Fin 4) (Fin 4) ℂ) (hG : G.IsHermitian)
+    (U : ℝ → Matrix.unitaryGroup (Fin 4) ℂ) (θ : ℝ) (ψ : Fin 4 → ℂ)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix (Fin 4) (Fin 4) ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix (Fin 4) (Fin 4) ℂ)) i j) θ) :
+    let g := fun v => deriv (fun t => learningCost H (pureDensity ψ) (U t) v) θ
+    let var (μ : Measure (Matrix.unitaryGroup (Fin 4) ℂ)) :=
+      (∫ v, (g v)^2 ∂μ) - (∫ v, g v ∂μ)^2
+    var ν ≤ (1 + 1 / 5) * var normalizedUnitaryHaar := by
+  exact (measure_order_gradient_variance ν (1 / 5) (by norm_num) (by norm_num)
+    hlo hhi H G hG U θ ψ hU).2

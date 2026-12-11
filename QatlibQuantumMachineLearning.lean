@@ -2,6 +2,7 @@ module
 
 public import QatlibQuantumMachineLearning.Concepts.PauliOverlap.Parseval
 public import QatlibQuantumMachineLearning.Concepts.Probability.PositiveDeficit
+public import QatlibQuantumMachineLearning.Concepts.Probability.VarianceOrder
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalPauliLearning
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalSampleBound
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.MaskedLikelihood

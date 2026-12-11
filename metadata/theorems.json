@@ -730,6 +730,37 @@
     "statement": "theorem average_replacement_prediction : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {S : Type u_2} {J : Type u_3}\n  [inst_3 : Fintype S] (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (inputs : S → MState I) (obs : J → HermitianMat I ℂ) (out : MState I) (guess : S → J → ℝ) {ε : ℝ},\n        0 ≤ ε →\n          (∀ (j : J), ∑ s, p s * (guess s j - inner ℝ (obs j) ↑((CPTPMap.replacement out) (inputs s))) ^ 2 ≤ ε ^ 2) →\n            ∀ (j : J), |∑ s, p s * guess s j - inner ℝ (obs j) ↑out| ≤ ε",
     "statement_sha256": "025299207916096725582ea7c9f44f448ca299f8eec08243148e264911d050f4"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_pauli_batch_prediction": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CalibratedPauliPrediction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CalibratedPauliPrediction",
+    "note": "The calibrated finite Algorithm 1 predictor attains the specified\nmean-square target simultaneously for the batch. The training cost is\none query for each observable and each sample index, with tolerance\none half of the calibrated coefficient accuracy.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem calibrated_pauli_batch_prediction : ∀ {n : ℕ} {J : Type u_1} [inst : Fintype J] [Nonempty J]\n  [inst_2 : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [inst_4 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure ν],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) ν ν) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : J → HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ∀ (j : J), ‖↑(O j)‖ ≤ 1) (ε δ : ℝ),\n          0 < ε →\n            0 < δ →\n              have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n              have scale := ∑ j, QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm (O j);\n              have accuracy := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k scale ε;\n              have τ := accuracy / 2;\n              let S :=\n                Fin\n                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k (Fintype.card J)\n                    accuracy δ);\n              have μ :=\n                MeasureTheory.Measure.pi fun x =>\n                  MeasureTheory.Measure.pi fun x =>\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n              ∀ (reply : J → (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ),\n                (∀ (hτ : 0 ≤ τ) (j : J)\n                    (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery (O j) ⋯ τ hτ\n                          (draw s)).accepts\n                      E (reply j draw s)) →\n                  μ.real\n                      {draw |\n                        ∃ j,\n                          ε ^ 2 <\n                            ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                              (inner ℝ (O j) ↑(E ρ) -\n                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k\n                                      accuracy\n                                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm (O j))\n                                      (draw j) (reply j (draw j)))\n                                    ρ) ^\n                                2 ∂ν} ≤\n                    δ",
+    "statement_sha256": "8d6f8d4654b313d1f6291c5d52b8ef076cac1472f820bf23e67c0d546696b9e1"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_pauli_degree_tail_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CalibratedPauliPrediction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CalibratedPauliPrediction",
+    "note": "The logarithmic degree cut-off leaves at most half of the squared\nprediction-error budget in the high-degree tail.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s049"
+      }
+    ],
+    "statement": "theorem calibrated_pauli_degree_tail_le : ∀ (ε : ℝ),\n  0 < ε → (2 / 3) ^ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε + 1) ≤ ε ^ 2 / 2",
+    "statement_sha256": "74f503d241e0a6e78cc9837286601f38c4393660ec4057f1afd53921562ebcff"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.card_low_degree_pauli_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliTrainingResources.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
@@ -1051,6 +1082,37 @@
     ],
     "statement": "theorem measured_predictor_detects_pauli_preparation : ∀ {n : ℕ} {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n))\n  (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n), chosen = some a → a ∈ C) →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n          (guess : X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n              (CPTPMap.replacement\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n              input guess →\n            ((∃ a ∈ C, 3 * ε / 2 < ∫ (x : X), guess x a ∂μ) ↔ chosen.isSome = true)",
     "statement_sha256": "e8a7bdb931d7acf47c910f56f5673c1d2100c75cde5be8e015199e63bbe85d00"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.measured_seed_adaptive_pauli_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/MeasuredSeedQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredSeedQueries",
+    "note": "The adaptive lower bound for an arbitrary distribution of learner\nseeds. Only the transcript decision events for the fixed admissible\noracles need to be measurable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s050"
+      }
+    ],
+    "statement": "theorem measured_seed_adaptive_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : MeasurableSpace S] (seedMeasure : MeasureTheory.Measure S)\n  [MeasureTheory.IsProbabilityMeasure seedMeasure]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S),\n  (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (test.query s i history).tolerance = τ) →\n    have nullBad :=\n      {s | test.decide s (test.transcript s QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply) = true};\n    have alternativeBad := fun a =>\n      {s |\n        test.decide s\n            (test.transcript s\n              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.compatibleReply\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))) =\n          false};\n    MeasurableSet nullBad →\n      seedMeasure.real nullBad ≤ δ →\n        (∀ a ∈ C, MeasurableSet (alternativeBad a)) →\n          (∀ a ∈ C, seedMeasure.real (alternativeBad a) ≤ δ) → ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "0b119c8a9335976f92edbddb6495d0ab220db118a4312d47d15521912875a0ad"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.measured_seed_shadow_pauli_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/MeasuredSeedQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredSeedQueries",
+    "note": "The lower bound of the prediction task holds for arbitrary input and\nrandom-seed probability spaces. The learner's own mean-square guarantee\nunder admissible replies implies the testing guarantee.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem measured_seed_shadow_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} {X : Type u_2} [inst : MeasurableSpace S] [inst_1 : MeasurableSpace X]\n  (seedMeasure : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure seedMeasure] (μ : MeasureTheory.Measure X)\n  [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ),\n  0 < ε →\n    ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (query :\n        S →\n          (i : Fin t) →\n            (Fin ↑i → ℝ) →\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n      (predict : S → (Fin t → ℝ) → X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n      (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (query s i history).tolerance = τ) →\n        have test := QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictionTest μ C ε query predict;\n        (∀\n            (oracle :\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                  (Qatlib.Foundations.PureStateMath.Reg n) →\n                ℝ),\n            MeasurableSet {s | test.decide s (test.transcript s oracle) = true}) →\n          (∀ (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n              (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n),\n                  chosen = some a → a ∈ C) →\n                ∀\n                  (oracle :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n) →\n                      ℝ),\n                  (∀\n                      (q :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                          (Qatlib.Foundations.PureStateMath.Reg n)),\n                      q.accepts\n                        (CPTPMap.replacement\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n                        (oracle q)) →\n                    seedMeasure.real\n                        {s |\n                          ¬QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n                              (CPTPMap.replacement\n                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n                              input (predict s (test.transcript s oracle))} ≤\n                      δ) →\n            ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "5a480dbd7186043ddb8dc38479821afe6154f81bbdb7b40f5cb204e5fece315a"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_expectation_abs_le_one": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/EmpiricalReply.lean",
@@ -1613,6 +1675,21 @@
     "statement": "theorem training_channel_expectation_eq : ∀ {n : ℕ} (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (sample : Fin n → Fin 3 × Bool),\n  inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample)) =\n    ∑ p,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p sample",
     "statement_sha256": "858c43be0122ef7cce886e069d3eee7da6d32b8e228fd8abdb1fc4fe590bb28f"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.transcript_eq_of_agreement": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/AdaptiveQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries",
+    "note": "An alternative oracle agreeing with the queries along a fixed\nreference transcript produces that same adaptive transcript.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s051"
+      }
+    ],
+    "statement": "theorem transcript_eq_of_agreement : ∀ {n t : ℕ} {S : Type u_1} (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S)\n  (s : S)\n  (reference oracle :\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n) → ℝ),\n  (∀ (i : Fin t),\n      have q := test.query s i fun j => test.transcript s reference ⟨↑j, ⋯⟩;\n      oracle q = reference q) →\n    ∀ (i : Fin t), test.transcript s oracle i = test.transcript s reference i",
+    "statement_sha256": "87f432719d73e9983c0ec411f6a546f7792400704fdeab9f2179e39bd1b6f99f"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.complex_unitary_isCompact": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
@@ -1946,8 +2023,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem normalized_haar_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n            star ψ ⬝ᵥ ψ = 1 →\n              (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                have g := fun v =>\n                  deriv\n                    (fun t =>\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                    θ;\n                ∫ (v : ↥𝐔[N]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                    (∫ (v : ↥𝐔[N]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^ 2 =\n                  2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
-    "statement_sha256": "099d6e0bbaff0bfe1377f9050651bcdc1b7e27ba0db7b578be897c4975ab184e"
+    "statement": "theorem normalized_haar_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  1 < Fintype.card N →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n            star ψ ⬝ᵥ ψ = 1 →\n              (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                have g := fun v =>\n                  deriv\n                    (fun t =>\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                    θ;\n                ∫ (v : ↥(Matrix.unitaryGroup N ℂ)),\n                      g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                    (∫ (v : ↥(Matrix.unitaryGroup N ℂ)),\n                        g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                      2 =\n                  2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
+    "statement_sha256": "51b8c762f10f41fe45807dc5893df2c78a9a264ec515d9eb9318d7b68198f391"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_matches_first_moment": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarFirstMoment.lean",
@@ -1976,8 +2053,8 @@
         "supplemental": "s028"
       }
     ],
-    "statement": "theorem normalized_haar_matches_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
-    "statement_sha256": "f145be80df7344f41a4f85af7efcc0fe85ff868b18439047955e9fd757ef5453"
+    "statement": "theorem normalized_haar_matches_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  1 < Fintype.card N →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "1a126423a0fc0cd4030c44718a667d9654ca5b5b7fd9c26a4168ab6a298f286c"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_mean_gradient_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarFirstMoment.lean",
@@ -2067,8 +2144,8 @@
         "supplemental": "s033"
       }
     ],
-    "statement": "theorem repeated_coefficient_eq_sum : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (T : Matrix (N × N) (N × N) ℂ) (a b : N),\n  a ≠ b →\n    (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n      (∀ (k : N × N), k ≠ (a, a) → T (a, a) k = 0) →\n        (∀ (k : N × N), k ≠ (a, b) → k ≠ (b, a) → T k (a, b) = 0) → T (a, a) (a, a) = T (a, b) (a, b) + T (b, a) (a, b)",
-    "statement_sha256": "9ac437261908d3f28de06ce6843852d59e34a035de0eacfb1f6d57b75b382ebe"
+    "statement": "theorem repeated_coefficient_eq_sum : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (T : Matrix (N × N) (N × N) ℂ) (a b : N),\n  a ≠ b →\n    (∀ (u : ↥(Matrix.unitaryGroup N ℂ)), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n      (∀ (k : N × N), k ≠ (a, a) → T (a, a) k = 0) →\n        (∀ (k : N × N), k ≠ (a, b) → k ≠ (b, a) → T k (a, b) = 0) → T (a, a) (a, a) = T (a, b) (a, b) + T (b, a) (a, b)",
+    "statement_sha256": "c27e877f61359bd88da2c44e7cdaa9673f93cc4d11f898dc598d1b8b8a3fd40f"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.square_trace_response": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",

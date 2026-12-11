@@ -109,7 +109,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The calibrated batch theorem obtains the squared target error of Eq. (30) for the actual thresholded predictor, at an explicit degree, shared tolerance, and sufficient number of queries per observable. The conclusions include arbitrary probability distributions with the specified local Clifford symmetries. The original bounded-degree parameter specialization and computational running-time statement in Eq. (31) remain open.",
+      "gap": "The actual thresholded predictor meets Eq. (30) with a tolerance uniform over the observable list, using a finite Pauli-degree bound. Lean proves the logarithmic degree and finite power bounds on inverse tolerance and total queries. These yield the query and tolerance rates of Eq. (31) by asymptotic comparison for fixed locality, n at least two, and error bounded away from one. The comparison as a big-O theorem and the computational running time remain open.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -152,6 +152,24 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CalibratedPauliPrediction",
           "statement": "theorem calibrated_pauli_batch_prediction : ∀ {n : ℕ} {J : Type u_1} [inst : Fintype J] [Nonempty J]\n  [inst_2 : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [inst_4 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure ν],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) ν ν) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : J → HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ∀ (j : J), ‖↑(O j)‖ ≤ 1) (ε δ : ℝ),\n          0 < ε →\n            0 < δ →\n              have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n              have scale := ∑ j, QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm (O j);\n              have accuracy := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k scale ε;\n              have τ := accuracy / 2;\n              let S :=\n                Fin\n                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k (Fintype.card J)\n                    accuracy δ);\n              have μ :=\n                MeasureTheory.Measure.pi fun x =>\n                  MeasureTheory.Measure.pi fun x =>\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n              ∀ (reply : J → (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ),\n                (∀ (hτ : 0 ≤ τ) (j : J)\n                    (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery (O j) ⋯ τ hτ\n                          (draw s)).accepts\n                      E (reply j draw s)) →\n                  μ.real\n                      {draw |\n                        ∃ j,\n                          ε ^ 2 <\n                            ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                              (inner ℝ (O j) ↑(E ρ) -\n                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k\n                                      accuracy\n                                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm (O j))\n                                      (draw j) (reply j (draw j)))\n                                    ρ) ^\n                                2 ∂ν} ≤\n                    δ",
           "note": "The calibrated finite Algorithm 1 predictor attains the specified\nmean-square target simultaneously for the batch. The training cost is\none query for each observable and each sample index, with tolerance\none half of the calibrated coefficient accuracy."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_inverse_tolerance_sq_le_pow",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+          "statement": "theorem calibrated_local_inverse_tolerance_sq_le_pow : ∀ (n k κ : ℕ) (ε : ℝ),\n  0 < ε →\n    1 /\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n              (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε /\n            2) ^\n          2 ≤\n      128 * (6 * ↑(max n 1)) ^ (5 * k + 2 * κ) / ε ^ 2",
+          "note": "The inverse squared tolerance of the local predictor has a power\nbound in the register size, with exponent linear in the two degrees."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_pauli_batch_prediction",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+          "statement": "theorem calibrated_local_pauli_batch_prediction : ∀ {n κ : ℕ} {J : Type u_1} [inst : Fintype J] [Nonempty J]\n  [inst_2 : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [inst_4 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure ν],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) ν ν) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : J → HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ∀ (j : J), ‖↑(O j)‖ ≤ 1),\n          (∀ (j : J), O j ∈ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ) →\n            ∀ (ε δ : ℝ),\n              0 < ε →\n                0 < δ →\n                  have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n                  have accuracy :=\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                      (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε;\n                  have τ := accuracy / 2;\n                  let S :=\n                    Fin\n                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k (Fintype.card J)\n                        accuracy δ);\n                  have μ :=\n                    MeasureTheory.Measure.pi fun x =>\n                      MeasureTheory.Measure.pi fun x =>\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n                  ∀ (reply : J → (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ),\n                    (∀ (hτ : 0 ≤ τ) (j : J)\n                        (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery (O j) ⋯ τ hτ\n                              (draw s)).accepts\n                          E (reply j draw s)) →\n                      μ.real\n                          {draw |\n                            ∃ j,\n                              ε ^ 2 <\n                                ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                                  (inner ℝ (O j) ↑(E ρ) -\n                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k\n                                          accuracy\n                                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n                                            (O j))\n                                          (draw j) (reply j (draw j)))\n                                        ρ) ^\n                                    2 ∂ν} ≤\n                        δ",
+          "note": "For a batch of κ-local observables, all queries use a common\ntolerance depending on n, κ, and ε, independently of the batch length.\nThe batch length still enters the logarithmic confidence allocation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_query_count_le_pow",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+          "statement": "theorem calibrated_local_query_count_le_pow : ∀ (n k κ observables : ℕ) (ε δ : ℝ),\n  0 < ε →\n    observables *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n            (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n          δ ≤\n      observables *\n        max 1\n          ⌈max 0\n                (2 *\n                  Real.log\n                    (2 * ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n k) /\n                      (δ / ↑observables))) *\n              (128 * (6 * ↑(max n 1)) ^ (5 * k + 2 * κ) / ε ^ 2)⌉₊",
+          "note": "The local predictor uses one query per observable and draw. In the\ntotal budget, the number of observables also enters the confidence\nlogarithm, and the degree-dependent overhead is bounded by one power."
         }
       ]
     },
@@ -681,10 +699,80 @@
         "statement": "theorem transcript_eq_of_agreement : ∀ {n t : ℕ} {S : Type u_1} (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S)\n  (s : S)\n  (reference oracle :\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n) → ℝ),\n  (∀ (i : Fin t),\n      have q := test.query s i fun j => test.transcript s reference ⟨↑j, ⋯⟩;\n      oracle q = reference q) →\n    ∀ (i : Fin t), test.transcript s oracle i = test.transcript s reference i",
         "note": "An alternative oracle agreeing with the queries along a fixed\nreference transcript produces that same adaptive transcript."
       }
+    },
+    {
+      "id": "s052",
+      "note": "A polynomial bound in the two Pauli word counts and in 3^k\nfor the inverse squared query tolerance of the local predictor.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_inverse_tolerance_sq_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+        "statement": "theorem calibrated_local_inverse_tolerance_sq_le : ∀ (n k κ : ℕ) (ε : ℝ),\n  0 < ε →\n    1 /\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n              (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε /\n            2) ^\n          2 ≤\n      8 * ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n k) * (3 ^ k) ^ 2 *\n          (2 + 2 * 3 ^ k * ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ^ 2 /\n        ε ^ 2",
+        "note": "A polynomial bound in the two Pauli word counts and in 3^k\nfor the inverse squared query tolerance of the local predictor."
+      }
+    },
+    {
+      "id": "s053",
+      "note": "For a uniform bound on the observable Pauli one-norms, the calibrated\nfinite Algorithm 1 predictor attains the specified\nmean-square target simultaneously for the batch. The training cost is\none query for each observable and each sample index, with tolerance\none half of the calibrated coefficient accuracy.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_pauli_batch_prediction_of_scale",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CalibratedPauliPrediction",
+        "statement": "theorem calibrated_pauli_batch_prediction_of_scale : ∀ {n : ℕ} {J : Type u_1} [inst : Fintype J] [Nonempty J]\n  [inst_2 : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [inst_4 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure ν],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) ν ν) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : J → HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ∀ (j : J), ‖↑(O j)‖ ≤ 1) (scale : ℝ),\n          (∀ (j : J), QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm (O j) ≤ scale) →\n            ∀ (ε δ : ℝ),\n              0 < ε →\n                0 < δ →\n                  have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n                  have accuracy :=\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k scale ε;\n                  have τ := accuracy / 2;\n                  let S :=\n                    Fin\n                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k (Fintype.card J)\n                        accuracy δ);\n                  have μ :=\n                    MeasureTheory.Measure.pi fun x =>\n                      MeasureTheory.Measure.pi fun x =>\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n                  ∀ (reply : J → (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ),\n                    (∀ (hτ : 0 ≤ τ) (j : J)\n                        (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery (O j) ⋯ τ hτ\n                              (draw s)).accepts\n                          E (reply j draw s)) →\n                      μ.real\n                          {draw |\n                            ∃ j,\n                              ε ^ 2 <\n                                ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                                  (inner ℝ (O j) ↑(E ρ) -\n                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k\n                                          accuracy\n                                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n                                            (O j))\n                                          (draw j) (reply j (draw j)))\n                                        ρ) ^\n                                    2 ∂ν} ≤\n                        δ",
+        "note": "For a uniform bound on the observable Pauli one-norms, the calibrated\nfinite Algorithm 1 predictor attains the specified\nmean-square target simultaneously for the batch. The training cost is\none query for each observable and each sample index, with tolerance\none half of the calibrated coefficient accuracy."
+      }
+    },
+    {
+      "id": "s054",
+      "note": "For ε at most one, the chosen degree grows at most logarithmically\nwith the reciprocal of the requested error.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_pauli_degree_lt_log",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+        "statement": "theorem calibrated_pauli_degree_lt_log : ∀ (ε : ℝ),\n  0 < ε →\n    ε ≤ 1 →\n      ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε) <\n        (Real.log 2 + 2 * Real.log (1 / ε)) / Real.log (3 / 2) + 1",
+        "note": "For ε at most one, the chosen degree grows at most logarithmically\nwith the reciprocal of the requested error."
+      }
+    },
+    {
+      "id": "s055",
+      "note": "An observable in the κ-local Pauli subspace has zero overlap with\nevery Pauli word of weight strictly greater than κ.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.inner_pauli_eq_zero_of_degree",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+        "statement": "theorem inner_pauli_eq_zero_of_degree : ∀ {n κ : ℕ} {O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  O ∈ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ →\n    ∀ (p : Fin n → Fin 4),\n      κ < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p →\n        inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p) O = 0",
+        "note": "An observable in the κ-local Pauli subspace has zero overlap with\nevery Pauli word of weight strictly greater than κ."
+      }
+    },
+    {
+      "id": "s056",
+      "note": "If an observable has operator norm at most one and Pauli support of\nweight at most κ, its Pauli one-norm is bounded uniformly by the number\nof Pauli strings of weight at most κ.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_pauli_one_norm_le_of_degree",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+        "statement": "theorem observable_pauli_one_norm_le_of_degree : ∀ {n κ : ℕ} (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ‖↑O‖ ≤ 1 →\n    (∀ (p : Fin n → Fin 4),\n        κ < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p →\n          inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p) O = 0) →\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm O ≤\n        ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)",
+        "note": "If an observable has operator norm at most one and Pauli support of\nweight at most κ, its Pauli one-norm is bounded uniformly by the number\nof Pauli strings of weight at most κ."
+      }
+    },
+    {
+      "id": "s057",
+      "note": "A single power bounds the number of low-degree features.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_feature_cap_le_pow",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+        "statement": "theorem pauli_feature_cap_le_pow : ∀ (n k : ℕ), QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n k ≤ (6 * max n 1) ^ k",
+        "note": "A single power bounds the number of low-degree features."
+      }
+    },
+    {
+      "id": "s058",
+      "note": "An explicit sum of real multiples of Pauli words supported on at\nmost κ sites gives a member of the κ-local Pauli subspace.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_smul_mem_degree",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
+        "statement": "theorem sum_pauli_smul_mem_degree : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (p : I → Fin n → Fin 4) (coeff : I → ℝ),\n  (∀ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight (p i) ≤ κ) →\n    ∑ i ∈ terms, coeff i • QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable (p i) ∈\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ",
+        "note": "An explicit sum of real multiples of Pauli words supported on at\nmost κ sites gives a member of the κ-local Pauli subspace."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "5721a56c977c01fd2f22761b27028a8673cd9f3d",
-    "consumer_path": "verification/ProcessShadowAccuracyConsumer.lean"
+    "lean_commit": "5fd98d304098489215450c02b2e7ef3b4f2c3a29",
+    "consumer_path": "verification/LocalObservableBudgetConsumer.lean"
   }
 }

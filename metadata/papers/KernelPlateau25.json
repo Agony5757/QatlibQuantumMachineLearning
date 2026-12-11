@@ -1,0 +1,202 @@
+{
+  "arxiv_id": "2501.07433",
+  "authors": [
+    "Pranav Kairon",
+    "Jonas Jäger",
+    "Roman V. Krems"
+  ],
+  "cite_key": "KernelPlateau25",
+  "claims": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c001",
+      "locator": "§II, PDF pp. 3–4, Eq. (1), Fig. 1",
+      "statement": "For a common pure reference and data-conditioned unitaries, fidelity kernel κ(x,x′) equals both tr(ρ(x)ρ(x′)) and the all-zero Born probability of the composed circuit U(x)†U(x′)."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "id": "c002",
+      "locator": "Definitions 1–2, §II, PDF pp. 4–5, Eqs. (2)–(3)",
+      "statement": "Deterministic concentration uniformly bounds deviations from the kernel mean by an exponentially decaying envelope. Probabilistic concentration uses Chebyshev with an exponentially decaying variance proxy; the deterministic bound implies that tail criterion."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "id": "c003",
+      "locator": "Definitions 3–4, §II, PDF pp. 5–7, Eqs. (4)–(7)",
+      "statement": "In the source QNN cost, a gradient barren plateau is modeled by exponentially small partial-derivative variance. Cost concentration instead bounds the centered per-input cost variance, with a Chebyshev tail and a narrow gorge when a local minimum stays inverse-polynomial below the mean."
+    },
+    {
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "id": "c004",
+      "locator": "§III, PDF p. 7, Eqs. (8)–(9), footnote 1",
+      "statement": "With the same ansatz, reference projector observable and variational parameter replaced by a second input coordinate, circuit composition recovers the fidelity kernel. Conditional kernel concentration comes from the law induced by the data through the ansatz."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c005",
+      "locator": "Lemma 1, §III, PDF p. 8, Eqs. (10)–(11); App. A.1, p. 19, Eqs. (A1)–(A9)",
+      "statement": "The source states that uniform conditional variance at most F yields joint variance at most 2F for a symmetric f(X,Y). Under independent identically distributed inputs this follows from a product variance bound, symmetry, and the per-input estimate."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c006",
+      "locator": "Lemma 2, §III, PDF p. 8, Eqs. (12)–(13); App. A.1, p. 20, Eqs. (A10)–(A17)",
+      "statement": "If conditional variance on the second input is uniformly at least G, the total variance is at least G by total variance and nonnegative variance of the conditional mean."
+    },
+    {
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "id": "c007",
+      "locator": "Theorem 1, §III, PDF pp. 8–9, Eqs. (14)–(17); App. A.2, pp. 20–21, Eqs. (A18)–(A25)",
+      "statement": "In the constructed same-ansatz fidelity kernel with O=ρ₀ and transported conditional law, an exponential upper bound F on QNN cost variance transfers to joint kernel variance ≤2F and an inverse-polynomial lower bound G transfers to variance ≥G."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c008",
+      "locator": "§III, PDF p. 9, Eqs. (18)–(19)",
+      "statement": "The reference projector on all zeros equals the uniform sum of tensor products of identity and Z; other computational-basis projectors have corresponding signs. This gives the source global measurement in Pauli coordinates."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c009",
+      "locator": "§III.A, PDF pp. 11–13, Eq. (20), Fig. 7",
+      "statement": "For S independent repeats estimating an overlap κ of a fixed pair, the count is Binomial(S,κ), the unbiased proportion has variance κ(1−κ)/S≤1/(4S), and an outer random-pair law adds the mean conditional shot variance to the ideal pair variance."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c011",
+      "locator": "§III.A–IV, PDF pp. 12–14",
+      "statement": "The kernel construction exploits semantic permutation invariance from an equivariant ansatz, under the dataset premise that coordinate permutation does not change meaning. The discussion limits benefit of a nonconcentrated kernel to the stated experiments and transfer theorem."
+    }
+  ],
+  "coverage_claims": {
+    "asymptotic": {
+      "boundary": "Do not extrapolate empirical scaling to a universal theorem. Neither displayed bound excludes all intermediate scalings for unrelated families.",
+      "covered_by": [],
+      "rank": "D",
+      "target": "Transfer exponential cost-variance concentration and inverse-polynomial cost-variance lower bounds as the qubit number n varies, using the same family and a matched data law."
+    },
+    "circuit": {
+      "boundary": "The library contains no formalized circuit-level result: neither the all-zero Born-probability identity of Eq. (1), the ansatz composition of Eq. (9), the Pauli decomposition of ρ0, nor the BP-free and ZZ benchmark circuits are represented. The two available variance lemmas are generic finite-distribution bounds for independent inputs and do not by themselves establish the circuit construction or the conditional law it induces.",
+      "covered_by": [],
+      "rank": "D",
+      "target": "Use the same feature ansatz, with the variational block replaced by the second embedding U†(x) and observable O=ρ0, to build the composed circuit U(x)†U(x′) whose all-zero computational-basis probability reproduces the fidelity kernel, and retain the two native benchmark circuit families (the BP-free permutation-equivariant ansatz and the ZZ feature map) in that construction."
+    },
+    "math": {
+      "boundary": "Finite independent variance bounds are verified for Lemmas 1 and 2 under their respective product-law hypotheses. Transport of the actual ansatz distributions in Theorem 1, full finite-shot variance accounting, and the dependent-input version of the upper bound are outside this evidence.",
+      "covered_by": [
+        {
+          "coverage": "restricted",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelPlateau25/Upstream.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelPlateau25.product_variance_bound",
+          "note": "Lemma 1, Eq. (11), for independent draws from the same finite law. The checked application estimates each coordinate variance by F using symmetry."
+        },
+        {
+          "coverage": "restricted",
+          "file": "QatlibQuantumMachineLearning/Papers/KernelPlateau25/Upstream.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelPlateau25.total_variance_split",
+          "note": "Lemma 2, Eq. (13), for independent draws from finite laws. The checked application bounds the mean conditional variance below by G and drops the nonnegative variance of the conditional mean."
+        }
+      ],
+      "rank": "C",
+      "target": "Prove the fidelity-kernel/observable trace equality, conditional/joint variance inequalities and matched-law transfer, including the finite-shot variance identity."
+    },
+    "resource": {
+      "boundary": "The paper gives a sampling unit and moment estimate, with no general hardware gate-count theorem or shot lower bound independent of the Bernoulli mean.",
+      "covered_by": [],
+      "rank": "D",
+      "target": "Certify S computational-basis shots per matrix element and their conditional and aggregate sampling variance for the original kernel experiment, including the reported finite S settings."
+    }
+  },
+  "coverage_review": {
+    "library_commit": "2dbd16860bec574c7074bfaca8d8dbc1a9770572",
+    "status": "reviewed",
+    "note": "Thin domain wrapper delegating directly to pinned upstream Qatlib@5d52b36c declarations matching qatlib-metadata@v4.0.4 (2 re-exported theorems)."
+  },
+  "doi": "10.1103/6hbr-kj64",
+  "errata": [
+    {
+      "assessment": {
+        "basis": "Take one fair Bernoulli variable B, X=Y=B, and f(x,y)=x+y. Every conditional variance is zero, while f(X,Y)=2B has joint variance 1. The covariance step (A4)–(A5) retains weights p(y|x) that depend on the variable over which variance is taken.",
+        "status": "confirmed"
+      },
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "id": "e001",
+      "repair": {
+        "status": "unrepaired"
+      },
+      "source": {
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2501.07433v4",
+          "https://arxiv.org/pdf/2501.07433v4#page=8"
+        ],
+        "locator": "§III, Lemma 1, Eqs. (10)–(11), PDF p. 8; Appendix A.1, Eqs. (A3)–(A6), PDF p. 19"
+      },
+      "summary": "The printed variance upper bound in Lemma 1 fails for dependent inputs, even with identical marginals and symmetric f."
+    }
+  ],
+  "id": "KernelPlateau25",
+  "relations": [
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 15, bibliography [12].",
+      "target": "BarrenPlateau18"
+    },
+    {
+      "kind": "cites",
+      "note": "Fixed PDF p. 16, bibliography [28].",
+      "target": "QmlDataPower20"
+    }
+  ],
+  "source": {
+    "kind": "paper",
+    "sha256": "e6dded91e0b3f68c19d77a3f10d2e1544253e4d97be9ef8051cdd6a269296b61",
+    "url": "https://arxiv.org/pdf/2501.07433v4",
+    "version": "v4"
+  },
+  "summary": "This paper establishes a conditional correspondence between exponential concentration (EC) of quantum fidelity kernels and barren plateaus (BP) in variational quantum algorithms. Using a data-embedding unitary U(x) on a common pure reference state, it identifies the fidelity kernel with Tr(ρ(x)ρ(x′)) and with the all-zero Born probability of the composed circuit U(x)†U(x′). The authors build a kernel from the same QNN ansatz by replacing the variational block with a second data embedding and choosing the reference-state projector as observable; QNN cost-variance bounds then transfer to the kernel-entry variance, with an exponentially small upper bound F giving Var ≤ 2F and an inverse-polynomial lower bound G giving Var ≥ G. The result is explicitly restricted to the same ansatz, the matched data-induced law and O = ρ0, and is not a global equivalence for unrelated circuits. Numerical experiments benchmark a BP-free permutation-equivariant ansatz against the ZZ feature map on MNIST and four synthetic datasets, and a binomial model of finite-shot estimation yields an additive shot-noise term E[κ(1−κ)]/S ≤ 1/(4S). The conclusion notes that an EC-free kernel need not by itself provide a quantum advantage.",
+  "supplemental_results": [],
+  "theorem_bindings": [
+    {
+      "claims": [
+        "c005"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelPlateau25.product_variance_bound"
+    },
+    {
+      "claims": [
+        "c006"
+      ],
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernelPlateau25.total_variance_split"
+    }
+  ],
+  "title": "Equivalence between exponential concentration in quantum machine learning kernels and barren plateaus in variational algorithms",
+  "venue": "Phys. Rev. A 114, 022417 (2026)",
+  "year": "2025"
+}

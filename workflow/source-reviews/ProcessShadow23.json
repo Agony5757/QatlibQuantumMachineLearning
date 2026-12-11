@@ -109,7 +109,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The actual thresholded predictor meets Eq. (30) with a tolerance uniform over the observable list, using a finite Pauli-degree bound. Lean proves the logarithmic degree and finite power bounds on inverse tolerance and total queries. These yield the query and tolerance rates of Eq. (31) by asymptotic comparison for fixed locality, n at least two, and error bounded away from one. The comparison as a big-O theorem remains open. The sparse coefficient loop and truncated evaluation are equivalent to the original formulas. The counted post-query work assumes the sparse supports, sample lookup and filter constants are available. End-to-end implementation cost and target-state feature access remain open.",
+      "gap": "The actual thresholded predictor meets Eq. (30) with a tolerance uniform over the observable list, using a finite Pauli-degree bound. The explicit source-form resource inequalities separate the confidence logarithm and a register-size power with exponent linear in the calibrated degree. They yield the query and tolerance rates of Eq. (31) for fixed locality in the small-error regime. The counted post-query training work adds a finite local-operations factor. The big-O presentation, end-to-end time, and target-state feature access remain open.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -188,6 +188,24 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
           "statement": "theorem sparse_pauli_training_ops_le : ∀ (n k observables samples : ℕ),\n  0 < samples →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparsePauliTrainingOps n k observables samples ≤\n      observables * samples * ((6 * max n 1) ^ k * (2 * k + 9))",
           "note": "For the post-query training loop, the counted work is bounded by\nthe total query count times a factor polynomial in the retained Pauli\nword count and linear in the cut-off. Support enumeration, producing\nthe degree-dependent constants and the oracle work are separate."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_inverse_tolerance_sq_source_pow",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling",
+          "statement": "theorem calibrated_local_inverse_tolerance_sq_source_pow : ∀ (n κ : ℕ) (ε : ℝ),\n  0 < ε →\n    have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n    1 /\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n              (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε /\n            2) ^\n          2 ≤\n      128 * (6 * ↑(max n 1)) ^ (6 * k + 2 * κ + 1)",
+          "note": "The source-form inverse squared tolerance has only a single\nregister-size power at the calibrated logarithmic degree."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_query_count_source_log",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling",
+          "statement": "theorem calibrated_local_query_count_source_log : ∀ (n κ observables : ℕ) (ε δ : ℝ),\n  2 ≤ n →\n    0 < observables →\n      0 < ε →\n        0 < δ →\n          δ ≤ 1 →\n            have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n            observables *\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                    (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n                  δ ≤\n              observables * max 1 ⌈256 * Real.log (2 * ↑n * ↑observables / δ) * (6 * ↑(max n 1)) ^ (7 * k + 2 * κ + 1)⌉₊",
+          "note": "The calibrated total query count is bounded by the source\nconfidence factor times one register-size power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_training_count_source_log",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling",
+          "statement": "theorem calibrated_local_training_count_source_log : ∀ (n κ observables : ℕ) (ε δ : ℝ),\n  2 ≤ n →\n    0 < observables →\n      0 < ε →\n        0 < δ →\n          δ ≤ 1 →\n            have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n            have S :=\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                  (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n                δ;\n            have Q :=\n              observables *\n                max 1 ⌈256 * Real.log (2 * ↑n * ↑observables / δ) * (6 * ↑(max n 1)) ^ (7 * k + 2 * κ + 1)⌉₊;\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparsePauliTrainingOps n k observables S ≤\n              Q * ((6 * max n 1) ^ k * (2 * k + 9))",
+          "note": "At the calibrated sample size, the cost of the sparse post-query\nloop is bounded by the source-form query budget times the per-word\nlocal arithmetic factor."
         }
       ]
     },
@@ -810,7 +828,7 @@
     }
   ],
   "evidence": {
-    "lean_commit": "ea1296911bbe4317883bb7e7fd6921c05ea2d985",
-    "consumer_path": "verification/SparseTrainingCostConsumer.lean"
+    "lean_commit": "830cf31764c812a29c74d5d9ad83ba1bf40cd0ff",
+    "consumer_path": "verification/PaperQueryScalingConsumer.lean"
   }
 }

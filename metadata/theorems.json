@@ -761,6 +761,22 @@
     "statement": "theorem calibrated_local_inverse_tolerance_sq_le_pow : ∀ (n k κ : ℕ) (ε : ℝ),\n  0 < ε →\n    1 /\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n              (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε /\n            2) ^\n          2 ≤\n      128 * (6 * ↑(max n 1)) ^ (5 * k + 2 * κ) / ε ^ 2",
     "statement_sha256": "f36453342acbf59ef2e137338e016962b984081281be906949a697abcea9eaa5"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_inverse_tolerance_sq_source_pow": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PaperQueryScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling",
+    "note": "The source-form inverse squared tolerance has only a single\nregister-size power at the calibrated logarithmic degree.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem calibrated_local_inverse_tolerance_sq_source_pow : ∀ (n κ : ℕ) (ε : ℝ),\n  0 < ε →\n    have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n    1 /\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n              (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε /\n            2) ^\n          2 ≤\n      128 * (6 * ↑(max n 1)) ^ (6 * k + 2 * κ + 1)",
+    "statement_sha256": "57f925da8754e3f525ababfb941aace29f51fc9ef7157bc09d143c7c3f52710f"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_pauli_batch_prediction": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalObservableBudget.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
@@ -792,6 +808,38 @@
     ],
     "statement": "theorem calibrated_local_query_count_le_pow : ∀ (n k κ observables : ℕ) (ε δ : ℝ),\n  0 < ε →\n    observables *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n            (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n          δ ≤\n      observables *\n        max 1\n          ⌈max 0\n                (2 *\n                  Real.log\n                    (2 * ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n k) /\n                      (δ / ↑observables))) *\n              (128 * (6 * ↑(max n 1)) ^ (5 * k + 2 * κ) / ε ^ 2)⌉₊",
     "statement_sha256": "e0fe3700449876256247b205c9d99db9f7f47043db4a5a85bdb1a1ec67c797c6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_query_count_source_log": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PaperQueryScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling",
+    "note": "The calibrated total query count is bounded by the source\nconfidence factor times one register-size power.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem calibrated_local_query_count_source_log : ∀ (n κ observables : ℕ) (ε δ : ℝ),\n  2 ≤ n →\n    0 < observables →\n      0 < ε →\n        0 < δ →\n          δ ≤ 1 →\n            have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n            observables *\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                    (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n                  δ ≤\n              observables * max 1 ⌈256 * Real.log (2 * ↑n * ↑observables / δ) * (6 * ↑(max n 1)) ^ (7 * k + 2 * κ + 1)⌉₊",
+    "statement_sha256": "ec58af7e9bc78ca4f8f571d2da95f3adef23279bda6e3f74d029d9c31c40431f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_training_count_source_log": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PaperQueryScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling",
+    "note": "At the calibrated sample size, the cost of the sparse post-query\nloop is bounded by the source-form query budget times the per-word\nlocal arithmetic factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem calibrated_local_training_count_source_log : ∀ (n κ observables : ℕ) (ε δ : ℝ),\n  2 ≤ n →\n    0 < observables →\n      0 < ε →\n        0 < δ →\n          δ ≤ 1 →\n            have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n            have S :=\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                  (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n                δ;\n            have Q :=\n              observables *\n                max 1 ⌈256 * Real.log (2 * ↑n * ↑observables / δ) * (6 * ↑(max n 1)) ^ (7 * k + 2 * κ + 1)⌉₊;\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparsePauliTrainingOps n k observables S ≤\n              Q * ((6 * max n 1) ^ k * (2 * k + 9))",
+    "statement_sha256": "e3016d6b71c0d404a0ed2c6404e595b596f58780f2d49f5f40533a21aa6fad36"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_pauli_batch_prediction": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CalibratedPauliPrediction.lean",
@@ -1933,8 +1981,8 @@
         "supplemental": "s020"
       }
     ],
-    "statement": "theorem complex_unitary_isCompact : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N], IsCompact ↑(Matrix.unitaryGroup N ℂ)",
-    "statement_sha256": "8aa706649050d2a9ec093ac46edf621d1c749e2e4d7b7fa1182afc11ec1069cd"
+    "statement": "theorem complex_unitary_isCompact : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N], IsCompact ↑𝐔[N]",
+    "statement_sha256": "edd484a0c2ea1fadd15febf5387fb1bf3299a5e11696f7f41d6a621ada65f744"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.conjugate_generator_sq_norm": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
@@ -1948,8 +1996,8 @@
         "supplemental": "s008"
       }
     ],
-    "statement": "theorem conjugate_generator_sq_norm : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (V : ↥(Matrix.unitaryGroup N ℂ)) (G : Matrix N N ℂ),\n  ‖(↑V * G * (↑V).conjTranspose) ^ 2‖ = ‖G ^ 2‖",
-    "statement_sha256": "f0cc0e13cfefb90c1fdc6c74c9f3753698028118d1fccd9e0d19cfe19a97de7e"
+    "statement": "theorem conjugate_generator_sq_norm : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (V : ↥𝐔[N]) (G : Matrix N N ℂ),\n  ‖(↑V * G * (↑V).conjTranspose) ^ 2‖ = ‖G ^ 2‖",
+    "statement_sha256": "1d6ac2157ce04c47c864ebbf7d9fc03348e4bf72f4846f0be85c8b614f9ad241"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.contract_haar_second_entries": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2009,8 +2057,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem finite_design_gradient_variance : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥(Matrix.unitaryGroup N ℂ)),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun s =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                      θ;\n                  ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 =\n                    2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
-    "statement_sha256": "d7fb86320a5ee1e9cc88fa3b022801cddf47ab1541138569efd8a20f869d40ec"
+    "statement": "theorem finite_design_gradient_variance : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun s =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                      θ;\n                  ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 =\n                    2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
+    "statement_sha256": "44e84f14f074eda9cfaccf9d6e5b091ac9137502ef766b8d2be430983aaa6ac2"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_bigO": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
@@ -2025,8 +2073,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem finite_gradient_variance_bigO : ∀ {I : ℕ → Type u_3} {K : ℕ → Type u_4} [inst : (n : ℕ) → Fintype (I n)] [inst_1 : (n : ℕ) → DecidableEq (I n)]\n  [inst_2 : (n : ℕ) → Fintype (K n)],\n  (∀ (n : ℕ), Fintype.card (I n) = 2 ^ n) →\n    ∀ (weight : (n : ℕ) → K n → ℝ) (target : (n : ℕ) → K n → ↥(Matrix.unitaryGroup (I n) ℂ)),\n      (∀ (n : ℕ) (j : K n), 0 ≤ weight n j) →\n        (∀ (n : ℕ), ∑ j, weight n j = 1) →\n          (∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment (weight n) (target n)) →\n            (∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment (weight n) (target n)) →\n              ∀ (H G : (n : ℕ) → Matrix (I n) (I n) ℂ),\n                (∀ (n : ℕ), (H n).IsHermitian) →\n                  (∀ (n : ℕ), (G n).IsHermitian) →\n                    ∀ (U : (n : ℕ) → ℝ → ↥(Matrix.unitaryGroup (I n) ℂ)) (θ : ℕ → ℝ) (ψ : (n : ℕ) → I n → ℂ),\n                      (∀ (n : ℕ), star (ψ n) ⬝ᵥ ψ n = 1) →\n                        (∀ (n : ℕ) (i j : I n),\n                            HasDerivAt (fun t => ↑(U n t) i j) ((-Complex.I • G n * ↑(U n (θ n))) i j) (θ n)) →\n                          ∀ (V : (n : ℕ) → ↥(Matrix.unitaryGroup (I n) ℂ)) (localGen : (n : ℕ) → Matrix (I n) (I n) ℂ),\n                            (∀ (n : ℕ), G n = ↑(V n) * localGen n * (↑(V n)).conjTranspose) →\n                              ∀ (A B : ℝ),\n                                (∀ᶠ (n : ℕ) in Filter.atTop, (H n ^ 2).trace.re ≤ A * 2 ^ n ∧ ‖localGen n ^ 2‖ ≤ B) →\n                                  have g := fun n s =>\n                                    deriv\n                                      (fun t =>\n                                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost (H n)\n                                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity (ψ n)) (U n t)\n                                          (target n s))\n                                      (θ n);\n                                  (fun n =>\n                                      ∑ s, weight n s * g n s ^ 2 - (∑ s, weight n s * g n s) ^ 2) =O[Filter.atTop]\n                                    fun n => (2 ^ n)⁻¹",
-    "statement_sha256": "25f737075d04cbe3701b91c1e2cef8b92865d25fa62eb0b7a9ee0ff35d462c84"
+    "statement": "theorem finite_gradient_variance_bigO : ∀ {I : ℕ → Type u_3} {K : ℕ → Type u_4} [inst : (n : ℕ) → Fintype (I n)] [inst_1 : (n : ℕ) → DecidableEq (I n)]\n  [inst_2 : (n : ℕ) → Fintype (K n)],\n  (∀ (n : ℕ), Fintype.card (I n) = 2 ^ n) →\n    ∀ (weight : (n : ℕ) → K n → ℝ) (target : (n : ℕ) → K n → ↥𝐔[I n]),\n      (∀ (n : ℕ) (j : K n), 0 ≤ weight n j) →\n        (∀ (n : ℕ), ∑ j, weight n j = 1) →\n          (∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment (weight n) (target n)) →\n            (∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment (weight n) (target n)) →\n              ∀ (H G : (n : ℕ) → Matrix (I n) (I n) ℂ),\n                (∀ (n : ℕ), (H n).IsHermitian) →\n                  (∀ (n : ℕ), (G n).IsHermitian) →\n                    ∀ (U : (n : ℕ) → ℝ → ↥𝐔[I n]) (θ : ℕ → ℝ) (ψ : (n : ℕ) → I n → ℂ),\n                      (∀ (n : ℕ), star (ψ n) ⬝ᵥ ψ n = 1) →\n                        (∀ (n : ℕ) (i j : I n),\n                            HasDerivAt (fun t => ↑(U n t) i j) ((-Complex.I • G n * ↑(U n (θ n))) i j) (θ n)) →\n                          ∀ (V : (n : ℕ) → ↥𝐔[I n]) (localGen : (n : ℕ) → Matrix (I n) (I n) ℂ),\n                            (∀ (n : ℕ), G n = ↑(V n) * localGen n * (↑(V n)).conjTranspose) →\n                              ∀ (A B : ℝ),\n                                (∀ᶠ (n : ℕ) in Filter.atTop, (H n ^ 2).trace.re ≤ A * 2 ^ n ∧ ‖localGen n ^ 2‖ ≤ B) →\n                                  have g := fun n s =>\n                                    deriv\n                                      (fun t =>\n                                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost (H n)\n                                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity (ψ n)) (U n t)\n                                          (target n s))\n                                      (θ n);\n                                  (fun n =>\n                                      ∑ s, weight n s * g n s ^ 2 - (∑ s, weight n s * g n s) ^ 2) =O[Filter.atTop]\n                                    fun n => (2 ^ n)⁻¹",
+    "statement_sha256": "413f256b674cd542482a08448ec93753282c7b23f56e4e818a00b6a2d5e45fa8"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_gradient_variance_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
@@ -2040,8 +2088,8 @@
         "supplemental": "s009"
       }
     ],
-    "statement": "theorem finite_gradient_variance_le : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] {J : Type u_2} [inst_2 : Fintype J] (weight : J → ℝ)\n  (target : J → ↥(Matrix.unitaryGroup N ℂ)),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  2 ≤ Fintype.card N →\n                    ∀ (A B : ℝ),\n                      (H ^ 2).trace.re ≤ A * ↑(Fintype.card N) →\n                        ‖G ^ 2‖ ≤ B →\n                          have g := fun s =>\n                            deriv\n                              (fun t =>\n                                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                              θ;\n                          ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 ≤ 4 * A * B / ↑(Fintype.card N)",
-    "statement_sha256": "474f7055af556534d662984b8d9381485167f1c96d9a0b942f2e09ff0dbddafc"
+    "statement": "theorem finite_gradient_variance_le : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] {J : Type u_2} [inst_2 : Fintype J] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  2 ≤ Fintype.card N →\n                    ∀ (A B : ℝ),\n                      (H ^ 2).trace.re ≤ A * ↑(Fintype.card N) →\n                        ‖G ^ 2‖ ≤ B →\n                          have g := fun s =>\n                            deriv\n                              (fun t =>\n                                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                              θ;\n                          ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 ≤ 4 * A * B / ↑(Fintype.card N)",
+    "statement_sha256": "4093dc60fffc1ceaa64fa568bcb1b7b3a90cfe9ad08f69ceb75c43d74879abec"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_trace_response_is_real": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2055,8 +2103,8 @@
         "supplemental": "s012"
       }
     ],
-    "statement": "theorem generator_trace_response_is_real : ∀ {N : Type u_2} [inst : Fintype N] [inst_1 : DecidableEq N] (H G : Matrix N N ℂ),\n  H.IsHermitian →\n    G.IsHermitian →\n      ∀ (χ : N → ℂ) (V : ↥(Matrix.unitaryGroup N ℂ)),\n        ↑(↑V * H * (↑V).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace.re =\n          (↑V * H * (↑V).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace",
-    "statement_sha256": "cefba335411603ecbd6a617d6748651392c67fc4334669eba342482ebbe219cd"
+    "statement": "theorem generator_trace_response_is_real : ∀ {N : Type u_2} [inst : Fintype N] [inst_1 : DecidableEq N] (H G : Matrix N N ℂ),\n  H.IsHermitian →\n    G.IsHermitian →\n      ∀ (χ : N → ℂ) (V : ↥𝐔[N]),\n        ↑(↑V * H * (↑V).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace.re =\n          (↑V * H * (↑V).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace",
+    "statement_sha256": "bbda6b27f85ed5a037abe9bb45abf885c281a3d59c73ae3b064c987a49800f91"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_variance_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
@@ -2100,8 +2148,8 @@
         "supplemental": "s021"
       }
     ],
-    "statement": "theorem instIsMulLeftInvariantSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar.IsMulLeftInvariant",
-    "statement_sha256": "bd8d4f47af2ccb5f01abd13e682273861119d83a75798e41c3d5f67baec67a5f"
+    "statement": "theorem instIsMulLeftInvariantSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar.IsMulLeftInvariant",
+    "statement_sha256": "1960347605587f30f5daf57de347f6edeeeb31a9e47eb8270fdade6d05bd6d62"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.instIsProbabilityMeasureSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
@@ -2115,8 +2163,8 @@
         "supplemental": "s022"
       }
     ],
-    "statement": "theorem instIsProbabilityMeasureSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  MeasureTheory.IsProbabilityMeasure QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
-    "statement_sha256": "d0b470ed976a60c89edbe85f71b762f28c82efffe47f503a72ddf6476bd4d9ae"
+    "statement": "theorem instIsProbabilityMeasureSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  MeasureTheory.IsProbabilityMeasure QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "a36002910a8e311b2fa6dcc3b6ec57c36398cb8cd295462e860d5e05d2e501a0"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integrable_haar_conjugation_entry": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
@@ -2130,8 +2178,8 @@
         "supplemental": "s023"
       }
     ],
-    "statement": "theorem integrable_haar_conjugation_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)] (H : Matrix N N ℂ) (i j : N),\n  MeasureTheory.Integrable (fun v => (↑v * H * (↑v).conjTranspose) i j)\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
-    "statement_sha256": "47b0202f614a6ca2e1854db404f5f507e04a0d806bc2d002f4b8bffa181a201c"
+    "statement": "theorem integrable_haar_conjugation_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (H : Matrix N N ℂ) (i j : N),\n  MeasureTheory.Integrable (fun v => (↑v * H * (↑v).conjTranspose) i j)\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "c77def1506194d417c59568ac0d2a45cec8d5b7c23c80b0c8346d532f2389961"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integrable_haar_two_copy_entry": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
@@ -2145,8 +2193,8 @@
         "supplemental": "s024"
       }
     ],
-    "statement": "theorem integrable_haar_two_copy_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)] (i j a b : N × N),\n  MeasureTheory.Integrable\n    (fun v =>\n      have W := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑v ↑v;\n      W i a * star (W j b))\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
-    "statement_sha256": "45d82114e4bd66f367ea578a54d3d480dd0637c1c4480ae53b89073d7db3afa1"
+    "statement": "theorem integrable_haar_two_copy_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (i j a b : N × N),\n  MeasureTheory.Integrable\n    (fun v =>\n      have W := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑v ↑v;\n      W i a * star (W j b))\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "60977dc3f8d680de6c2c261b1486b0a7fed7f5135865b14c42ad3d1bd27b8d5f"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integral_traceless_response_eq_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
@@ -2160,8 +2208,8 @@
         "supplemental": "s013"
       }
     ],
-    "statement": "theorem integral_traceless_response_eq_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  {μ : MeasureTheory.Measure ↥(Matrix.unitaryGroup N ℂ)},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 → ∫ (v : ↥(Matrix.unitaryGroup N ℂ)), (↑v * H * (↑v).conjTranspose * B).trace.re ∂μ = 0",
-    "statement_sha256": "51358f15658dc61348b3526618388d717749c7e2633599e9aeed4602f68f0bef"
+    "statement": "theorem integral_traceless_response_eq_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  {μ : MeasureTheory.Measure ↥𝐔[N]},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (H B : Matrix N N ℂ), B.trace = 0 → ∫ (v : ↥𝐔[N]), (↑v * H * (↑v).conjTranspose * B).trace.re ∂μ = 0",
+    "statement_sha256": "4104aa0422d2a55765b3717c74b6020097b0fc65fee648ee2389ecbcbfbfb420"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integral_traceless_trace_second_moment": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
@@ -2175,8 +2223,8 @@
         "supplemental": "s014"
       }
     ],
-    "statement": "theorem integral_traceless_trace_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  {μ : MeasureTheory.Measure ↥(Matrix.unitaryGroup N ℂ)},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 →\n        ∫ (v : ↥(Matrix.unitaryGroup N ℂ)), (↑v * H * (↑v).conjTranspose * B).trace ^ 2 ∂μ =\n          ((H ^ 2).trace - H.trace ^ 2 / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B ^ 2).trace",
-    "statement_sha256": "4d3bffda6ef404e2b98e14850112893bce7041fe15f0343b84ea9e35166ea4b1"
+    "statement": "theorem integral_traceless_trace_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  {μ : MeasureTheory.Measure ↥𝐔[N]},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 →\n        ∫ (v : ↥𝐔[N]), (↑v * H * (↑v).conjTranspose * B).trace ^ 2 ∂μ =\n          ((H ^ 2).trace - H.trace ^ 2 / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B ^ 2).trace",
+    "statement_sha256": "73c06f99b427b4a50e8902f9a7fd0dbcdff661d19d41e4f0d952a6d3436c84ba"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.learning_cost_hasDerivAt": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2190,8 +2238,8 @@
         "supplemental": "s015"
       }
     ],
-    "statement": "theorem learning_cost_hasDerivAt : ∀ {N : Type u_2} [inst : Fintype N] [inst_1 : DecidableEq N] (H G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n      (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∀ (V : ↥(Matrix.unitaryGroup N ℂ)),\n          HasDerivAt\n            (fun t =>\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) V)\n            (↑V * H * (↑V).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ((↑(U θ)).mulVec ψ))).trace.re\n            θ",
-    "statement_sha256": "37cd9340221287925db579d0200428c7a62f4d02446b2bdfb7604898aafabf00"
+    "statement": "theorem learning_cost_hasDerivAt : ∀ {N : Type u_2} [inst : Fintype N] [inst_1 : DecidableEq N] (H G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n      (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∀ (V : ↥𝐔[N]),\n          HasDerivAt\n            (fun t =>\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) V)\n            (↑V * H * (↑V).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ((↑(U θ)).mulVec ψ))).trace.re\n            θ",
+    "statement_sha256": "1f13eab29c9f97cc9ab5f354014fc04e5d61364870851ffd20a37119d15e36c7"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/MeanGradient.lean",
@@ -2206,8 +2254,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem mean_cost_deriv_zero : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥(Matrix.unitaryGroup N ℂ)),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    ∀ (H ρ : Matrix N N ℂ),\n      ρ.trace = 1 →\n        ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (g : J → ℝ),\n          (∀ (j : J),\n              HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H ρ (U t) (target j))\n                (g j) θ) →\n            ∑ j, weight j * g j = 0",
-    "statement_sha256": "ffa50b5b5706329162f528a3dc2efbb8d901cc650adb6633cb9f46ec38f88121"
+    "statement": "theorem mean_cost_deriv_zero : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    ∀ (H ρ : Matrix N N ℂ),\n      ρ.trace = 1 →\n        ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (g : J → ℝ),\n          (∀ (j : J),\n              HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H ρ (U t) (target j))\n                (g j) θ) →\n            ∑ j, weight j * g j = 0",
+    "statement_sha256": "cfc6176365bd5206028688c7edee30b18d5472a48f7e53b4ac9dd939fc3935a7"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_design_gradient_variance": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
@@ -2222,8 +2270,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem measure_design_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  (μ : MeasureTheory.Measure ↥(Matrix.unitaryGroup N ℂ)) [MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun v =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                      θ;\n                  ∫ (v : ↥(Matrix.unitaryGroup N ℂ)), g v ^ 2 ∂μ - (∫ (v : ↥(Matrix.unitaryGroup N ℂ)), g v ∂μ) ^ 2 =\n                    2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
-    "statement_sha256": "9e50d5f441f5a046734081a8cf3870fc82680c1528028c9fbb8b425abf64cfcc"
+    "statement": "theorem measure_design_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  (μ : MeasureTheory.Measure ↥𝐔[N]) [MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun v =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                      θ;\n                  ∫ (v : ↥𝐔[N]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[N]), g v ∂μ) ^ 2 =\n                    2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
+    "statement_sha256": "a979c4568c72fc5221ce65efc467e93a336b9dc67924688682d5679f70263895"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_design_mean_gradient_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
@@ -2238,8 +2286,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem measure_design_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  (μ : MeasureTheory.Measure ↥(Matrix.unitaryGroup N ℂ)) [MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (H G : Matrix N N ℂ),\n      G.IsHermitian →\n        ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n          (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n            ∫ (v : ↥(Matrix.unitaryGroup N ℂ)),\n                deriv\n                  (fun t =>\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                  θ ∂μ =\n              0",
-    "statement_sha256": "2c1c741c4dff35d026d01864ae74b6f3922b5c3fdf3fda79bc8899710f718bf0"
+    "statement": "theorem measure_design_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  (μ : MeasureTheory.Measure ↥𝐔[N]) [MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (H G : Matrix N N ℂ),\n      G.IsHermitian →\n        ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n          (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n            ∫ (v : ↥𝐔[N]),\n                deriv\n                  (fun t =>\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                  θ ∂μ =\n              0",
+    "statement_sha256": "62dab6a13cab1d4a34467e1c4b53e1f68b2c6c43511dc1005bbc425f7f2e0d60"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_gradient_variance": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarSecondMoment.lean",
@@ -2254,8 +2302,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem normalized_haar_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  1 < Fintype.card N →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n            star ψ ⬝ᵥ ψ = 1 →\n              (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                have g := fun v =>\n                  deriv\n                    (fun t =>\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                    θ;\n                ∫ (v : ↥(Matrix.unitaryGroup N ℂ)),\n                      g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                    (∫ (v : ↥(Matrix.unitaryGroup N ℂ)),\n                        g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                      2 =\n                  2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
-    "statement_sha256": "51b8c762f10f41fe45807dc5893df2c78a9a264ec515d9eb9318d7b68198f391"
+    "statement": "theorem normalized_haar_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n            star ψ ⬝ᵥ ψ = 1 →\n              (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                have g := fun v =>\n                  deriv\n                    (fun t =>\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                    θ;\n                ∫ (v : ↥𝐔[N]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                    (∫ (v : ↥𝐔[N]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^ 2 =\n                  2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
+    "statement_sha256": "099d6e0bbaff0bfe1377f9050651bcdc1b7e27ba0db7b578be897c4975ab184e"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_matches_first_moment": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarFirstMoment.lean",
@@ -2269,8 +2317,8 @@
         "supplemental": "s025"
       }
     ],
-    "statement": "theorem normalized_haar_matches_first_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
-    "statement_sha256": "524c9878783870a2b0a4f1ad9b79908202f9287d158476816be6530caabe3ce1"
+    "statement": "theorem normalized_haar_matches_first_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "30538dbd9352f5df110043903b0399ea623f88954ad3e9d2bab4755c667be970"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_matches_second_moment": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarSecondMoment.lean",
@@ -2284,8 +2332,8 @@
         "supplemental": "s028"
       }
     ],
-    "statement": "theorem normalized_haar_matches_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  1 < Fintype.card N →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
-    "statement_sha256": "1a126423a0fc0cd4030c44718a667d9654ca5b5b7fd9c26a4168ab6a298f286c"
+    "statement": "theorem normalized_haar_matches_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "f145be80df7344f41a4f85af7efcc0fe85ff868b18439047955e9fd757ef5453"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_mean_gradient_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarFirstMoment.lean",
@@ -2300,8 +2348,8 @@
         "paper_id": "ScramblerGrad"
       }
     ],
-    "statement": "theorem normalized_haar_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)] (H G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥(Matrix.unitaryGroup N ℂ)) (θ : ℝ) (ψ : N → ℂ),\n      (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∫ (v : ↥(Matrix.unitaryGroup N ℂ)),\n            deriv\n              (fun t =>\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n              θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          0",
-    "statement_sha256": "12fc8e7de0cd2b5e1e0f40d1a53ce2e460529573742990575aea3c658c408d71"
+    "statement": "theorem normalized_haar_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (H G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n      (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∫ (v : ↥𝐔[N]),\n            deriv\n              (fun t =>\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n              θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          0",
+    "statement_sha256": "6a5c30bc1f915c210862d642dbbb7849b42aa8a9e10203df3b5b0f8b7f6b5967"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_coefficients": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopySymmetry.lean",
@@ -2315,8 +2363,8 @@
         "supplemental": "s029"
       }
     ],
-    "statement": "theorem normalized_haar_two_copy_coefficients : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)],\n  1 < Fintype.card N →\n    ∀ (K : Matrix (N × N) (N × N) ℂ) (α β : ℂ),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K =\n          α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap →\n        have d := ↑(Fintype.card N);\n        have traceSwap := (K * QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace;\n        α = (K.trace - traceSwap / d) / (d ^ 2 - 1) ∧ β = (traceSwap - K.trace / d) / (d ^ 2 - 1)",
-    "statement_sha256": "89be10633b978e5a6e979dceb707abf95624d337f9f9854112526be98aa2462a"
+    "statement": "theorem normalized_haar_two_copy_coefficients : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (K : Matrix (N × N) (N × N) ℂ) (α β : ℂ),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K =\n          α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap →\n        have d := ↑(Fintype.card N);\n        have traceSwap := (K * QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace;\n        α = (K.trace - traceSwap / d) / (d ^ 2 - 1) ∧ β = (traceSwap - K.trace / d) / (d ^ 2 - 1)",
+    "statement_sha256": "454f01754db4bbeb9b9488fc82e6d2b65aff637d0beb440f40938902be6cedfb"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_fixed": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopySymmetry.lean",
@@ -2330,8 +2378,8 @@
         "supplemental": "s030"
       }
     ],
-    "statement": "theorem normalized_haar_two_copy_fixed : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)] (u : ↥(Matrix.unitaryGroup N ℂ)) (K : Matrix (N × N) (N × N) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u\n      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K) =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K",
-    "statement_sha256": "f925f6c664fed531445878260d41a1f415d0bbad7eb5478e4e248cccb401c247"
+    "statement": "theorem normalized_haar_two_copy_fixed : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (u : ↥𝐔[N]) (K : Matrix (N × N) (N × N) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u\n      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K) =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K",
+    "statement_sha256": "8ba67f84e3481ba16647d86c43476d0ce0ad10e5d9e2967215140694e3d359cf"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_swap_trace": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopySymmetry.lean",
@@ -2345,8 +2393,8 @@
         "supplemental": "s031"
       }
     ],
-    "statement": "theorem normalized_haar_two_copy_swap_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace =\n    (K * QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace",
-    "statement_sha256": "85f6911c5db87ab990e012dcb0f46b5ca4aff2a88987ed83a2d3786045eb7362"
+    "statement": "theorem normalized_haar_two_copy_swap_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace =\n    (K * QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace",
+    "statement_sha256": "05e29bb5b930d4dd0410fef1e216e77020791ac2828eaad34b60f47d8bc907f9"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_trace": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopySymmetry.lean",
@@ -2360,8 +2408,8 @@
         "supplemental": "s032"
       }
     ],
-    "statement": "theorem normalized_haar_two_copy_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  [inst_3 : BorelSpace ↥(Matrix.unitaryGroup N ℂ)] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K).trace =\n    K.trace",
-    "statement_sha256": "dce8bae2a329faac2ca5c69f51a86229adaf02b77748250d69b9d4f1225890d1"
+    "statement": "theorem normalized_haar_two_copy_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K).trace =\n    K.trace",
+    "statement_sha256": "6e1f2f8208401e7a6f4640fbaa478af7f93bc042208308d7dea7ed30f6a96719"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.repeated_coefficient_eq_sum": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopyMixing.lean",
@@ -2375,8 +2423,8 @@
         "supplemental": "s033"
       }
     ],
-    "statement": "theorem repeated_coefficient_eq_sum : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (T : Matrix (N × N) (N × N) ℂ) (a b : N),\n  a ≠ b →\n    (∀ (u : ↥(Matrix.unitaryGroup N ℂ)), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n      (∀ (k : N × N), k ≠ (a, a) → T (a, a) k = 0) →\n        (∀ (k : N × N), k ≠ (a, b) → k ≠ (b, a) → T k (a, b) = 0) → T (a, a) (a, a) = T (a, b) (a, b) + T (b, a) (a, b)",
-    "statement_sha256": "c27e877f61359bd88da2c44e7cdaa9673f93cc4d11f898dc598d1b8b8a3fd40f"
+    "statement": "theorem repeated_coefficient_eq_sum : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (T : Matrix (N × N) (N × N) ℂ) (a b : N),\n  a ≠ b →\n    (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n      (∀ (k : N × N), k ≠ (a, a) → T (a, a) k = 0) →\n        (∀ (k : N × N), k ≠ (a, b) → k ≠ (b, a) → T k (a, b) = 0) → T (a, a) (a, a) = T (a, b) (a, b) + T (b, a) (a, b)",
+    "statement_sha256": "9ac437261908d3f28de06ce6843852d59e34a035de0eacfb1f6d57b75b382ebe"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.square_trace_response": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2420,8 +2468,8 @@
         "supplemental": "s004"
       }
     ],
-    "statement": "theorem target_response_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥(Matrix.unitaryGroup N ℂ)),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (χ : N → ℂ),\n            star χ ⬝ᵥ χ = 1 →\n              (∑ s,\n                  have V := ↑(target s);\n                  weight s *\n                    (V * H * V.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace.re ^\n                      2) =\n                2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
-    "statement_sha256": "62c7e9a52999f7c84fd1ff1166724aa01b896e0ab517f21bd60de08d09fe68cc"
+    "statement": "theorem target_response_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (χ : N → ℂ),\n            star χ ⬝ᵥ χ = 1 →\n              (∑ s,\n                  have V := ↑(target s);\n                  weight s *\n                    (V * H * V.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace.re ^\n                      2) =\n                2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
+    "statement_sha256": "deec705225a0d8efd9dd0ef53ceedd6926a0f19624aa1146c9c0d2c5f0d125bd"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_swap_mul": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2480,8 +2528,8 @@
         "supplemental": "s003"
       }
     ],
-    "statement": "theorem traceless_trace_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥(Matrix.unitaryGroup N ℂ)),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 →\n        (∑ s,\n            have V := ↑(target s);\n            ↑(weight s) * (V * H * V.conjTranspose * B).trace ^ 2) =\n          ((H ^ 2).trace - H.trace ^ 2 / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B ^ 2).trace",
-    "statement_sha256": "f43328733b59cdc997a53b9de7a4efc32ea14bc704468ef42f863f3b832f46fd"
+    "statement": "theorem traceless_trace_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H B : Matrix N N ℂ),\n      B.trace = 0 →\n        (∑ s,\n            have V := ↑(target s);\n            ↑(weight s) * (V * H * V.conjTranspose * B).trace ^ 2) =\n          ((H ^ 2).trace - H.trace ^ 2 / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B ^ 2).trace",
+    "statement_sha256": "70dd4d0f4cf5f60548a69c122e744d704c30bf51fe4a3cfb741447feb2294c30"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_copy_invariant_decomposition": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopySupport.lean",
@@ -2495,8 +2543,8 @@
         "supplemental": "s034"
       }
     ],
-    "statement": "theorem two_copy_invariant_decomposition : ∀ {N : Type u_1} [inst : DecidableEq N] [inst_1 : Fintype N],\n  1 < Fintype.card N →\n    ∀ (T : Matrix (N × N) (N × N) ℂ),\n      (∀ (u : ↥(Matrix.unitaryGroup N ℂ)), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n        ∃ α β, T = α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap",
-    "statement_sha256": "b7351bc90909a9208807a411d352ab10c8bbe06f0c6a880e76cc59af7591a638"
+    "statement": "theorem two_copy_invariant_decomposition : ∀ {N : Type u_1} [inst : DecidableEq N] [inst_1 : Fintype N],\n  1 < Fintype.card N →\n    ∀ (T : Matrix (N × N) (N × N) ℂ),\n      (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n        ∃ α β, T = α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap",
+    "statement_sha256": "ea4930d537e0fc345b64f671271d69fd953defd595c483b108d180fe9b7a2768"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_copy_twirl_measure_apply": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
@@ -2510,8 +2558,8 @@
         "supplemental": "s019"
       }
     ],
-    "statement": "theorem two_copy_twirl_measure_apply : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥(Matrix.unitaryGroup N ℂ)]\n  {μ : MeasureTheory.Measure ↥(Matrix.unitaryGroup N ℂ)},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (K : Matrix (N × N) (N × N) ℂ) (i j : N × N),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure μ K i j =\n        (K.trace - (∑ a, K a a.swap) / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * 1 i j +\n          (∑ a, K a a.swap - K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) *\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap i j",
-    "statement_sha256": "4fec56a2de6b962951cbc41c2d17c2e5c409812557a691c5021f469a836850e7"
+    "statement": "theorem two_copy_twirl_measure_apply : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  {μ : MeasureTheory.Measure ↥𝐔[N]},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (K : Matrix (N × N) (N × N) ℂ) (i j : N × N),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure μ K i j =\n        (K.trace - (∑ a, K a a.swap) / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * 1 i j +\n          (∑ a, K a a.swap - K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) *\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap i j",
+    "statement_sha256": "3e6fa12cf559c1fac7bd20128b7d6c0f3b81781007a503a7ba353af62873883b"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.unitary_entry_norm_le_one": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
@@ -2525,8 +2573,8 @@
         "supplemental": "s026"
       }
     ],
-    "statement": "theorem unitary_entry_norm_le_one : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (u : ↥(Matrix.unitaryGroup N ℂ)) (i j : N), ‖↑u i j‖ ≤ 1",
-    "statement_sha256": "98bd22afa4a2b224bfa4eda87833474000ba1704121765ca52af6121edbc7882"
+    "statement": "theorem unitary_entry_norm_le_one : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (u : ↥𝐔[N]) (i j : N), ‖↑u i j‖ ≤ 1",
+    "statement_sha256": "f04fcd30a6aad2cf60fc26f14f8499b3c04e4ac5b2c577b26c029a6c3435eedd"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.variance_formula_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",

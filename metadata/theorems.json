@@ -2106,6 +2106,21 @@
     "statement": "theorem contract_haar_second_entries : ∀ {N : Type u_2} [inst : Fintype N] [inst_1 : DecidableEq N] (K : Matrix (N × N) (N × N) ℂ) (i j : N × N),\n  ∑ a, ∑ b, K a b * QatlibQuantumMachineLearning.Papers.ScramblerGrad.haarSecondEntry i j a b =\n    (K.trace - (∑ a, K a a.swap) / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * 1 i j +\n      (∑ a, K a a.swap - K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap i j",
     "statement_sha256": "97aacf401c35f52d54d9a1fda88a3cb6331d761adb391ab30ee4fa0b081aab6a"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.diagonal_reference_pure_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "The joint pure-state expectation of a diagonal reference observable\nis a weighted sum of the expectations on the unnormalized vector slices.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s047"
+      }
+    ],
+    "statement": "theorem diagonal_reference_pure_expectation : ∀ {N : Type u_1} {R : Type u_2} [inst : Fintype N] [inst_1 : Fintype R] [inst_2 : DecidableEq R] (A : Matrix N N ℂ)\n  (w : R → ℂ) (ψ : N × R → ℂ),\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A (Matrix.diagonal w) *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ).trace =\n    ∑ r, w r * (A * QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity fun i => ψ (i, r)).trace",
+    "statement_sha256": "990f13aaa34fd284a9600cb2dbef5d61908891f10c8ebb447d8b31c640531e25"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilated_learning_cost_hasDerivAt": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DilatedVariance.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance",
@@ -2120,6 +2135,21 @@
     ],
     "statement": "theorem dilated_learning_cost_hasDerivAt : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] (H : Matrix S S ℂ) (G : Matrix (S × D) (S × D) ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : S × D → ℂ),\n      (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∀ (v : ↥𝐔[S]),\n          HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost H ψ (U t) v)\n            (↑v * H * (↑v).conjTranspose *\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity\n                        ((↑(U θ)).mulVec ψ))).traceRight).trace.re\n            θ",
     "statement_sha256": "7e9715017db2b022e72be10c252e91b299ddd664ef56e0e069298620da92b2b3"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ensemble_abs_weight_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/CircuitNormalization.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.CircuitNormalization",
+    "note": "The absolute weight of the reference-expanded ensemble is at most the\nlargest absolute reference eigenvalue when the training weights sum to one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s048"
+      }
+    ],
+    "statement": "theorem ensemble_abs_weight_le : ∀ {I : Type u_3} [inst : Fintype I] (p w : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) → ∑ i, p i = 1 → ∀ (W : ℝ), (∀ (i : I), |w i| ≤ W) → ∑ i, |p i * w i| ≤ W",
+    "statement_sha256": "833eb324d104e520247e3474c0b04b540b7a3bb1fb466af4c345ccfb99a25411"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.exchange_trace": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2197,6 +2227,21 @@
     ],
     "statement": "theorem finite_gradient_variance_le : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] {J : Type u_2} [inst_2 : Fintype J] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n      ∀ (H G : Matrix N N ℂ),\n        H.IsHermitian →\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n              star ψ ⬝ᵥ ψ = 1 →\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  2 ≤ Fintype.card N →\n                    ∀ (A B : ℝ),\n                      (H ^ 2).trace.re ≤ A * ↑(Fintype.card N) →\n                        ‖G ^ 2‖ ≤ B →\n                          have g := fun s =>\n                            deriv\n                              (fun t =>\n                                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) (target s))\n                              θ;\n                          ∑ s, weight s * g s ^ 2 - (∑ s, weight s * g s) ^ 2 ≤ 4 * A * B / ↑(Fintype.card N)",
     "statement_sha256": "4093dc60fffc1ceaa64fa568bcb1b7b3a90cfe9ad08f69ceb75c43d74879abec"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_reference_cost_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "An ensemble of product reference observables expands into a single\nnormalized ensemble indexed by the original term and its reference\neigenvector. This cost equality holds for every ansatz and target unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s049"
+      }
+    ],
+    "statement": "theorem finite_reference_cost_expansion : ∀ {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq R] {S : Type u_3} {D : Type u_4} [inst_2 : Fintype S]\n  [inst_3 : DecidableEq S] [inst_4 : Fintype D] [inst_5 : DecidableEq D] {I : Type u_5} [inst_6 : Fintype I]\n  [Nonempty (S × D)] (p : I → ℝ),\n  (∀ (i : I), 0 ≤ p i) →\n    ∑ i, p i = 1 →\n      ∀ (H : I → Matrix S S ℂ) (K : I → Matrix R R ℂ) (hK : ∀ (i : I), (K i).IsHermitian) (ψ : I → (S × D) × R → ℂ),\n        (∀ (i : I), ‖WithLp.toLp 2 (ψ i)‖ = 1) →\n          ∃ q φ,\n            (∀ (ir : I × R), 0 ≤ q ir) ∧\n              ∑ ir, q ir = 1 ∧\n                (∀ (ir : I × R), star (φ ir) ⬝ᵥ φ ir = 1) ∧\n                  ∀ (u : ↥𝐔[S × D]) (v : ↥𝐔[S]),\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.productReferenceEnsembleCost p H K ψ u v =\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedEnsembleCost\n                        (fun ir => q ir * ⋯.eigenvalues ir.2) (fun ir => H ir.1) φ u v",
+    "statement_sha256": "678ade282038b24f91b4690c3d62d96e529bf3654743be37e9975ba64f0c1a42"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.generator_trace_response_is_real": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
@@ -2335,6 +2380,38 @@
     ],
     "statement": "theorem haar_mean_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  [inst_6 : BorelSpace ↥𝐔[S]] (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R))\n  (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (B : I → Matrix (S × R) (S × R) ℂ),\n  (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n    ∫ (V : ↥𝐔[S]),\n        deriv\n          (fun t =>\n            ∑ i,\n              p i * QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n          θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      0",
     "statement_sha256": "819628acadc211c43dab164df01aa2df643ebcfd7df776020d811f50165b98ec"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_normalized_ensemble_variance_dim_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/CircuitNormalization.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.CircuitNormalization",
+    "note": "Equation (C12) with its paper weights and generator-square budget.\nThe effective generator is a unitary conjugate of the local generator\nat the point being differentiated.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem haar_normalized_ensemble_variance_dim_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] {I : Type u_3} [inst_4 : Fintype I] [inst_5 : MeasurableSpace ↥𝐔[S]]\n  [inst_6 : BorelSpace ↥𝐔[S]],\n  1 < Fintype.card S →\n    ∀ (p w : I → ℝ) (H : I → Matrix S S ℂ),\n      (∀ (i : I), (H i).IsHermitian) →\n        ∀ (G₀ G : Matrix (S × D) (S × D) ℂ),\n          G.IsHermitian →\n            ∀ (V : ↥𝐔[S × D]),\n              G = ↑V * G₀ * (↑V).conjTranspose →\n                ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : I → S × D → ℂ),\n                  (∀ (i : I), star (ψ i) ⬝ᵥ ψ i = 1) →\n                    (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                      ∀ (A T W L : ℝ),\n                        0 ≤ T →\n                          (∀ (i : I), ‖(H i).trace‖ ≤ A * ↑(Fintype.card S)) →\n                            (∀ (i j : I), ‖(H i * H j).trace‖ ≤ T * ↑(Fintype.card S)) →\n                              (∀ (i : I), 0 ≤ p i) →\n                                ∑ i, p i = 1 →\n                                  (∀ (i : I), |w i| ≤ W) →\n                                    ‖G₀ ^ 2‖ ≤ L →\n                                      have g := fun v =>\n                                        deriv\n                                          (fun t =>\n                                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedEnsembleCost\n                                              (fun i => p i * w i) H ψ (U t) v)\n                                          θ;\n                                      ∫ (v : ↥𝐔[S]),\n                                            g v ^\n                                              2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                                          (∫ (v : ↥𝐔[S]),\n                                              g\n                                                v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                                            2 ≤\n                                        8 * W ^ 2 * (T + A ^ 2) * L / ↑(Fintype.card S)",
+    "statement_sha256": "ac26b97541fc7c9b37bd04602541cb1e9069ac4d03e33572d22f15aa45ce8ae3"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_product_reference_variance_dim_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "The actual product-reference cost in Eq. (C3) satisfies the\ndimension-dependent Haar gradient variance bound via its finite\neigenbasis expansion.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem haar_product_reference_variance_dim_le : ∀ {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq R] {S : Type u_3} {D : Type u_4} [inst_2 : Fintype S]\n  [inst_3 : DecidableEq S] [inst_4 : Fintype D] [inst_5 : DecidableEq D] {I : Type u_5} [inst_6 : Fintype I]\n  [Nonempty (S × D)] [inst_8 : MeasurableSpace ↥𝐔[S]] [inst_9 : BorelSpace ↥𝐔[S]],\n  1 < Fintype.card S →\n    ∀ (p : I → ℝ),\n      (∀ (i : I), 0 ≤ p i) →\n        ∑ i, p i = 1 →\n          ∀ (H : I → Matrix S S ℂ),\n            (∀ (i : I), (H i).IsHermitian) →\n              ∀ (K : I → Matrix R R ℂ) (hK : ∀ (i : I), (K i).IsHermitian) (G₀ G : Matrix (S × D) (S × D) ℂ),\n                G.IsHermitian →\n                  ∀ (V₀ : ↥𝐔[S × D]),\n                    G = ↑V₀ * G₀ * (↑V₀).conjTranspose →\n                      ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : I → (S × D) × R → ℂ),\n                        (∀ (i : I), ‖WithLp.toLp 2 (ψ i)‖ = 1) →\n                          (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                            ∀ (A T W L : ℝ),\n                              0 ≤ T →\n                                (∀ (i : I), ‖(H i).trace‖ ≤ A * ↑(Fintype.card S)) →\n                                  (∀ (i j : I), ‖(H i * H j).trace‖ ≤ T * ↑(Fintype.card S)) →\n                                    (∀ (i : I) (r : R), |⋯.eigenvalues r| ≤ W) →\n                                      ‖G₀ ^ 2‖ ≤ L →\n                                        have g := fun v =>\n                                          deriv\n                                            (fun t =>\n                                              QatlibQuantumMachineLearning.Papers.ScramblerGrad.productReferenceEnsembleCost\n                                                p H K ψ (U t) v)\n                                            θ;\n                                        ∫ (v : ↥𝐔[S]),\n                                              g v ^\n                                                2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                                            (∫ (v : ↥𝐔[S]),\n                                                g\n                                                  v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                                              2 ≤\n                                          8 * W ^ 2 * (T + A ^ 2) * L / ↑(Fintype.card S)",
+    "statement_sha256": "87234b014b5863c1db88d9fba13718f76482bfdaeee7dfe716aab94ea82ac2ab"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_reference_differentiation_commutes": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
@@ -2704,6 +2781,36 @@
     "statement": "theorem normalized_haar_two_copy_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K).trace =\n    K.trace",
     "statement_sha256": "6e1f2f8208401e7a6f4640fbaa478af7f93bc042208308d7dea7ed30f6a96719"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_reference_slices": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "Replace every unnormalized vector slice by a unit vector and its\nprobability. A zero slice uses any fixed unit vector of the system.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s050"
+      }
+    ],
+    "statement": "theorem normalized_reference_slices : ∀ {N : Type u_1} {R : Type u_2} [inst : Fintype N] [inst_1 : Fintype R] [DecidableEq N] [Nonempty N] (ψ : N × R → ℂ),\n  ‖WithLp.toLp 2 ψ‖ = 1 →\n    ∃ p φ,\n      (∀ (r : R), 0 ≤ p r) ∧\n        ∑ r, p r = 1 ∧\n          (∀ (r : R), ‖WithLp.toLp 2 (φ r)‖ = 1) ∧\n            ∀ (r : R),\n              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity fun i => ψ (i, r)) =\n                p r • QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity (φ r)",
+    "statement_sha256": "3e773a306a36f24d58c15ef0633c7f0f5f9fbb8edd6a5e2c38ecda604b9c8208"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.product_reference_cost_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "A product measurement in Eq. (C3) has the same actual cost as its\nnormalized finite expansion in Eq. (C12), uniformly in the target\nand the dilated unitary ansatz.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s051"
+      }
+    ],
+    "statement": "theorem product_reference_cost_expansion : ∀ {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq R] {S : Type u_3} {D : Type u_4} [inst_2 : Fintype S]\n  [inst_3 : DecidableEq S] [inst_4 : Fintype D] [inst_5 : DecidableEq D] [Nonempty (S × D)] (H : Matrix S S ℂ)\n  (K : Matrix R R ℂ) (hK : K.IsHermitian) (ψ : (S × D) × R → ℂ),\n  ‖WithLp.toLp 2 ψ‖ = 1 →\n    ∃ p φ,\n      (∀ (r : R), 0 ≤ p r) ∧\n        ∑ r, p r = 1 ∧\n          (∀ (r : R), ‖WithLp.toLp 2 (φ r)‖ = 1) ∧\n            ∀ (u : ↥𝐔[S × D]) (v : ↥𝐔[S]),\n              have U := ↑u;\n              have V := ↑v;\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        (U.conjTranspose * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (V * H * V.conjTranspose) 1 * U)\n                        K *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ).trace.re =\n                ∑ r,\n                  p r * hK.eigenvalues r *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost H (φ r) u v",
+    "statement_sha256": "6c6fe0100863ca2e62ce725dcff95a31e5bd419c272358f21dc614f0122dbdc5"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.reduced_density_tangent_norm_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReducedTangent.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent",
@@ -2764,6 +2871,21 @@
     "statement": "theorem reduced_tangent_product_trace_norm_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : Fintype D] [inst_2 : DecidableEq (S × D)]\n  (G : Matrix (S × D) (S × D) ℂ),\n  G.IsHermitian →\n    ∀ (χ ψ : S × D → ℂ),\n      ‖WithLp.toLp 2 χ‖ = 1 →\n        ‖WithLp.toLp 2 ψ‖ = 1 →\n          ‖((QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).traceRight *\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ)).traceRight).trace‖ ≤\n            4 * ‖Matrix.toEuclideanCLM G‖ ^ 2",
     "statement_sha256": "c9510ff210653910dc6894aecb59f6c3bf295c5eed5ca2e8edb3a6de18a22837"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.reference_slice_norm_sq_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "The squared norms of the vector slices are the probabilities of the\northogonal reference outcomes, before selecting any nonzero normalization.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s052"
+      }
+    ],
+    "statement": "theorem reference_slice_norm_sq_sum : ∀ {N : Type u_1} {R : Type u_2} [inst : Fintype N] [inst_1 : Fintype R] (ψ : N × R → ℂ),\n  ∑ r, ‖WithLp.toLp 2 fun i => ψ (i, r)‖ ^ 2 = ‖WithLp.toLp 2 ψ‖ ^ 2",
+    "statement_sha256": "a4587a0c57ed1822759af786ceeff2d59f3aee5354133d415b8afb4eb40e35b2"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.repeated_coefficient_eq_sum": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopyMixing.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopyMixing",
@@ -2778,6 +2900,51 @@
     ],
     "statement": "theorem repeated_coefficient_eq_sum : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (T : Matrix (N × N) (N × N) ℂ) (a b : N),\n  a ≠ b →\n    (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n      (∀ (k : N × N), k ≠ (a, a) → T (a, a) k = 0) →\n        (∀ (k : N × N), k ≠ (a, b) → k ≠ (b, a) → T k (a, b) = 0) → T (a, a) (a, a) = T (a, b) (a, b) + T (b, a) (a, b)",
     "statement_sha256": "9ac437261908d3f28de06ce6843852d59e34a035de0eacfb1f6d57b75b382ebe"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_reference_weight_abs_unbounded": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/CircuitNormalization.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.CircuitNormalization",
+    "note": "A signed two-term decomposition can have total weight one and\narbitrarily large total absolute weight.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s053"
+      }
+    ],
+    "statement": "theorem signed_reference_weight_abs_unbounded : ∀ (B : ℝ), ∃ q, ∑ i, q i = 1 ∧ B < ∑ i, |q i|",
+    "statement_sha256": "6e2cb392ac229e3c6c40ac7407fcb395b3b0905b1ddbbd4ca1b654af3b98d0c8"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.spectral_reference_normalized_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "The normalized version of the reference eigenbasis expansion.\nThe probability and conditional state of each reference outcome are fixed\nbefore selecting the system observable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s054"
+      }
+    ],
+    "statement": "theorem spectral_reference_normalized_expectation : ∀ {N : Type u_1} {R : Type u_2} [inst : Fintype N] [inst_1 : Fintype R] [inst_2 : DecidableEq R] [DecidableEq N]\n  [Nonempty N] (H : Matrix R R ℂ) (hH : H.IsHermitian) (ψ : N × R → ℂ),\n  ‖WithLp.toLp 2 ψ‖ = 1 →\n    ∃ p φ,\n      (∀ (r : R), 0 ≤ p r) ∧\n        ∑ r, p r = 1 ∧\n          (∀ (r : R), ‖WithLp.toLp 2 (φ r)‖ = 1) ∧\n            ∀ (A : Matrix N N ℂ),\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A H *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ).trace =\n                ∑ r,\n                  ↑(p r) * ↑(hH.eigenvalues r) *\n                    (A * QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity (φ r)).trace",
+    "statement_sha256": "359a0911d5aa9979a1d9559ace353cc5d5770d28f0d23a95cd550117e4ffa210"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.spectral_reference_pure_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
+    "note": "A Hermitian reference observable can be expanded in its orthogonal\neigenbasis. Cross terms from distinct reference eigenvectors disappear\nwithout requiring the conditional system vectors to be orthogonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s055"
+      }
+    ],
+    "statement": "theorem spectral_reference_pure_expectation : ∀ {N : Type u_1} {R : Type u_2} [inst : Fintype N] [inst_1 : Fintype R] [inst_2 : DecidableEq R]\n  [inst_3 : DecidableEq N] (A : Matrix N N ℂ) (H : Matrix R R ℂ) (hH : H.IsHermitian) (ψ : N × R → ℂ),\n  have E := ↑hH.eigenvectorUnitary;\n  have χ := (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 E.conjTranspose).mulVec ψ;\n  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A H *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ).trace =\n    ∑ r,\n      ↑(hH.eigenvalues r) * (A * QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity fun i => χ (i, r)).trace",
+    "statement_sha256": "0c523ba84a3cf8a73b6bb226fc3071652c952c81f1de9f4b01b1a4a2c12ae2ff"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.square_trace_response": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",

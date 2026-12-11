@@ -11,4 +11,6 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
   (target_then_ansatz_replacement_deriv V).deriv
 
 #check mean_reference_cost_deriv_zero
+#check haar_mean_reference_cost_deriv_zero
+#check haar_reference_differentiation_commutes
 #check haar_target_then_ansatz_mean_deriv_eq_one

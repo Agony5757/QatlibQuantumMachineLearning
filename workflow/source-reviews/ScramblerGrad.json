@@ -57,7 +57,7 @@
       "id": "c004",
       "locator": "Proposition 1 and Theorem 2, Haar integral formulation",
       "statement": "The same mean and variance formulas hold for the continuous Haar target measure and for target probability measures matching its two conjugation moments.",
-      "status": "partial",
+      "status": "proved",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_design_gradient_variance",
@@ -76,15 +76,21 @@
           "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarFirstMoment",
           "statement": "theorem normalized_haar_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (H G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n      (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∫ (v : ↥𝐔[N]),\n            deriv\n              (fun t =>\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n              θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          0",
           "note": "Proposition 1 for targets drawn from the normalized Haar measure on the\ncomplex unitary group. The integrand is the actual derivative of the cost."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_gradient_variance",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarSecondMoment",
+          "statement": "theorem normalized_haar_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n            star ψ ⬝ᵥ ψ = 1 →\n              (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                have g := fun v =>\n                  deriv\n                    (fun t =>\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                    θ;\n                ∫ (v : ↥𝐔[N]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                    (∫ (v : ↥𝐔[N]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^ 2 =\n                  2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G ((↑(U θ)).mulVec ψ)",
+          "note": "Equation (9) for the actual unitary ansatz and a target drawn from\nthe normalized Haar probability measure on the complex unitary group."
         }
       ],
-      "gap": "For normalized Haar, the first conjugation moment and Proposition 1 are proved. The Haar integrands for Eq. (A1) are integrable. The second raw matrix-entry equality and the corresponding normalized-Haar specialization of Eq. (9) remain open."
+      "gap": ""
     }
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "d83954fb905edf741e16dbee1ca3e0735ee1b0a2",
-    "consumer_path": "verification/HaarFirstMomentConsumer.lean"
+    "lean_commit": "8199300eff2afe52b78d53808633af5e2c5131d5",
+    "consumer_path": "verification/HaarSecondMomentConsumer.lean"
   },
   "errata": [
     {
@@ -365,6 +371,86 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
         "statement": "theorem unitary_entry_norm_le_one : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (u : ↥𝐔[N]) (i j : N), ‖↑u i j‖ ≤ 1",
         "note": "Each entry of a unitary matrix has norm at most one, as its column has\ntotal squared norm one."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "A unitary can mix any two distinct coordinates. A linear combination of\nthe identity and the transposition has nonzero entries in both positions.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.exists_mixing_unitary",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopyMixing",
+        "statement": "theorem exists_mixing_unitary : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (a b : N), a ≠ b → ∃ u, ↑u a a * ↑u a b ≠ 0",
+        "note": "A unitary can mix any two distinct coordinates. A linear combination of\nthe identity and the transposition has nonzero entries in both positions."
+      }
+    },
+    {
+      "id": "s028",
+      "note": "The entrywise two-copy moment of the normalized Haar probability\nmeasure equals the direct and crossed coefficients in Eq. (A1).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_matches_second_moment",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarSecondMoment",
+        "statement": "theorem normalized_haar_matches_second_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "The entrywise two-copy moment of the normalized Haar probability\nmeasure equals the direct and crossed coefficients in Eq. (A1)."
+      }
+    },
+    {
+      "id": "s029",
+      "note": "Once the two-copy Haar twirl lies in the span of the identity and copy\nswap, its coefficients are forced by preservation of the two traces.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_coefficients",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopySymmetry",
+        "statement": "theorem normalized_haar_two_copy_coefficients : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (K : Matrix (N × N) (N × N) ℂ) (α β : ℂ),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K =\n          α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap →\n        have d := ↑(Fintype.card N);\n        have traceSwap := (K * QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace;\n        α = (K.trace - traceSwap / d) / (d ^ 2 - 1) ∧ β = (traceSwap - K.trace / d) / (d ^ 2 - 1)",
+        "note": "Once the two-copy Haar twirl lies in the span of the identity and copy\nswap, its coefficients are forced by preservation of the two traces."
+      }
+    },
+    {
+      "id": "s030",
+      "note": "The normalized Haar two-copy twirl is fixed by conjugation by every\nKronecker square of a unitary, by left invariance of Haar measure.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_fixed",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopySymmetry",
+        "statement": "theorem normalized_haar_two_copy_fixed : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (u : ↥𝐔[N]) (K : Matrix (N × N) (N × N) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u\n      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K) =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K",
+        "note": "The normalized Haar two-copy twirl is fixed by conjugation by every\nKronecker square of a unitary, by left invariance of Haar measure."
+      }
+    },
+    {
+      "id": "s031",
+      "note": "The trace paired with the copy swap is also preserved by the Haar twirl.\nThis is the second invariant needed to recover its scalar coefficients.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_swap_trace",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopySymmetry",
+        "statement": "theorem normalized_haar_two_copy_swap_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace =\n    (K * QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap).trace",
+        "note": "The trace paired with the copy swap is also preserved by the Haar twirl.\nThis is the second invariant needed to recover its scalar coefficients."
+      }
+    },
+    {
+      "id": "s032",
+      "note": "Averaging the two-copy conjugation under normalized Haar preserves trace.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_two_copy_trace",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopySymmetry",
+        "statement": "theorem normalized_haar_two_copy_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K).trace =\n    K.trace",
+        "note": "Averaging the two-copy conjugation under normalized Haar preserves trace."
+      }
+    },
+    {
+      "id": "s033",
+      "note": "Mixing two coordinates identifies the repeated-index coefficient as the\nsum of the direct and exchanged coefficients. Only one matrix entry of the\ncommutation relation is needed.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.repeated_coefficient_eq_sum",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopyMixing",
+        "statement": "theorem repeated_coefficient_eq_sum : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (T : Matrix (N × N) (N × N) ℂ) (a b : N),\n  a ≠ b →\n    (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n      (∀ (k : N × N), k ≠ (a, a) → T (a, a) k = 0) →\n        (∀ (k : N × N), k ≠ (a, b) → k ≠ (b, a) → T k (a, b) = 0) → T (a, a) (a, a) = T (a, b) (a, b) + T (b, a) (a, b)",
+        "note": "Mixing two coordinates identifies the repeated-index coefficient as the\nsum of the direct and exchanged coefficients. Only one matrix entry of the\ncommutation relation is needed."
+      }
+    },
+    {
+      "id": "s034",
+      "note": "A matrix fixed by every two-copy unitary conjugation lies in the linear\nspan of the identity and the swap of the two copies.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_copy_invariant_decomposition",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopySupport",
+        "statement": "theorem two_copy_invariant_decomposition : ∀ {N : Type u_1} [inst : DecidableEq N] [inst_1 : Fintype N],\n  1 < Fintype.card N →\n    ∀ (T : Matrix (N × N) (N × N) ℂ),\n      (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n        ∃ α β, T = α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap",
+        "note": "A matrix fixed by every two-copy unitary conjugation lies in the linear\nspan of the identity and the swap of the two copies."
       }
     }
   ]

@@ -904,6 +904,1197 @@
     "statement": "theorem haar_entryPair_eq : ∀ (n : Type u_1) [inst : Fintype n] [inst_1 : DecidableEq n] (a b i j : n),\n  ∫ (V : ↥𝐔[n]), ↑V i a * star (↑V j b) ∂Qatlib.Papers.Trainability23.HaarAverages.haarUnitaryGroup n =\n    if i = j then (Matrix.single a b 1).trace / ↑(Fintype.card n) else 0",
     "statement_sha256": "4b6d658a3103bbed3a733f17243a6c88d6d4be62f3dacc3a392ba8062e0c784b"
   },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_one_sub_cos_le_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Elementary bound `|1 - cos u| ≤ u²` for all real `u`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem abs_one_sub_cos_le_sq : ∀ (u : ℝ), |1 - Real.cos u| ≤ u ^ 2",
+    "statement_sha256": "cc445436ab312b798c5e4a0c8b4bbf140c642e2c8d7e60fa0b3f1f6d50895cd7"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_pureFidelity_ket0_sub_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Unitary Frobenius distance controls `|0⟩`-fidelity differences with Lipschitz constant `2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem abs_pureFidelity_ket0_sub_le : ∀ {U V : Matrix (Fin 2) (Fin 2) ℂ},\n  U ∈ 𝐔[Fin 2] →\n    V ∈ 𝐔[Fin 2] →\n      |QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n              (U.mulVec QatlibQuantumMachineLearning.Papers.DataReupload19.ket0)\n              QatlibQuantumMachineLearning.Papers.DataReupload19.ket0 -\n            QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n              (V.mulVec QatlibQuantumMachineLearning.Papers.DataReupload19.ket0)\n              QatlibQuantumMachineLearning.Papers.DataReupload19.ket0| ≤\n        2 * QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (U - V)",
+    "statement_sha256": "25cc6b5455bdbb2660efc51d894494f171f0bd86a0192d96d9aa85be9b681d4d"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_sin_sub_self_le_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Elementary bound `|sin u - u| ≤ u²` for all real `u`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem abs_sin_sub_self_le_sq : ∀ (u : ℝ), |Real.sin u - u| ≤ u ^ 2",
+    "statement_sha256": "0672e87b0179b50dceccfbbaf149b31ddf4b7b3d5bd343227f4649499ec9a641"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.affine_fidelity_loss_hasDerivAt_weight": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (28) affine weight/bias gradient rule: for an affine angle `t ↦ θ + w * x`,\nthe derivative with respect to the weight `w` equals `x` times the parameter-shift gradient\nwith respect to the bias `θ`, and the single-sample squared fidelity loss `(1/2)(1 - F)²`\nhas derivative `-(1 - F) · ∂F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem affine_fidelity_loss_hasDerivAt_weight : ∀ (N : ℕ) (k : Fin N) (c : Fin 3) (φ : Fin N → Fin 3 → ℝ) (ψ₀ ψL : Fin 2 → ℂ) (θ w x : ℝ),\n  φ k c = θ + w * x →\n    have F := fun u =>\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n        ((QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit N\n              (Function.update φ k (Function.update (φ k) c u))).mulVec\n          ψ₀)\n        ψL;\n    have dF := 1 / 2 * (F (θ + w * x + Real.pi / 2) - F (θ + w * x - Real.pi / 2));\n    HasDerivAt (fun w' => 1 / 2 * (1 - F (θ + w' * x)) ^ 2) (-(1 - F (θ + w * x)) * (dF * x)) w",
+    "statement_sha256": "20ea4549477a20bbac986147af2022e928372661b6d4141c1cde4c661fec39cf"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector_norm_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Every normalized single-qubit state has unit-length Bloch vector `‖r(ψ)‖² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem blochVector_norm_sq : ∀ {ψ : Fin 2 → ℂ}, star ψ ⬝ᵥ ψ = 1 → ∑ k, QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector ψ k ^ 2 = 1",
+    "statement_sha256": "a83a27c063ac0a15cc5e4cfe6a231df6243541e30ddd8c5fafaaca59c252c965"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.eq12_unhalved_discrepancy": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Erratum witness for Eq. (12) of arXiv:1907.02085v3: at `(φ₁, φ₂, φ₃) = (π, 0, 0)`,\nthe unhalved product `exp(i φ₁ σ_y) = cos(π) I + i sin(π) σ_y = -I` has trace `-2`,\nwhereas Eqs. (14)–(16) (i.e. `su2EulerExp π 0 0`) have trace `2 cos(π/2) = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem eq12_unhalved_discrepancy : (↑(Real.cos Real.pi) • 1 +\n      (Complex.I * ↑(Real.sin Real.pi)) • QatlibQuantumMachineLearning.Papers.DataReupload19.pauliY).trace ≠\n  (QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp Real.pi 0 0).trace",
+    "statement_sha256": "b9acb58667af113e52cd0cba28a50c5d1f31e0284da6f4ec069e844bc2830d68"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Every affine single-qubit data-reuploading circuit is unitary (`∈ U(2)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem evalAffineCircuit_mem_unitaryGroup : ∀ {m : ℕ} (layers : List (QatlibQuantumMachineLearning.Papers.DataReupload19.AffineReuploadLayer m)) (x : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit layers x ∈ 𝐔[Fin 2]",
+    "statement_sha256": "71384f7f9f33579ac7ff39435e1a03c8fa84a2b38211151ce320ebf81e2847ee"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost_eq_zero_iff": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Eq. (7) fidelity cost vanishes iff every sample achieves unit fidelity with its target label.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem fidelityCost_eq_zero_iff : ∀ {N : ℕ} (ψ label : Fin N → Fin 2 → ℂ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost ψ label = 0 ↔\n    ∀ (i : Fin N), QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (ψ i) (label i) = 1",
+    "statement_sha256": "c198858172b2b07f98939259db2ef2f3de2f68f01e0ee630cb8afda6fd775a15"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Eq. (7) fidelity cost is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem fidelityCost_nonneg : ∀ {N : ℕ} (ψ label : Fin N → Fin 2 → ℂ), 0 ≤ QatlibQuantumMachineLearning.Papers.DataReupload19.fidelityCost ψ label",
+    "statement_sha256": "24caebef34b27f298c46d130a17da64f95b4621814704c1787f01b4e147e07ae"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_add_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Triangle inequality for the `2 × 2` Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_add_le : ∀ (A B : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A + B) ≤\n    QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A +\n      QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm B",
+    "statement_sha256": "5c7b974f45d91bf87432a77d96126fe94cc5c9605a8f162fdc600f728d3fd433"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_conjTranspose": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Conjugate-transpose invariance of the Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_conjTranspose : ∀ (A : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A.conjTranspose =\n    QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A",
+    "statement_sha256": "6398cc08aba313046b474e394beaa055091de6b55d15e26c34c3081472ba8c74"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_le_two_mul_of_entry_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "If every entry of `A` has norm at most `M ≥ 0`, then `frobNorm A ≤ 2 * M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_le_two_mul_of_entry_le : ∀ {A : Matrix (Fin 2) (Fin 2) ℂ} {M : ℝ},\n  0 ≤ M → (∀ (i j : Fin 2), ‖A i j‖ ≤ M) → QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A ≤ 2 * M",
+    "statement_sha256": "a180a1b7f2a1f1d568971188ea498e36298b68f10db180d781880edf611564e9"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_sub_mul_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Unitary product stability: `‖A₁ A₂ - B₁ B₂‖_F ≤ ‖A₁ - B₁‖_F + ‖A₂ - B₂‖_F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_mul_sub_mul_le : ∀ {A₁ A₂ B₁ B₂ : Matrix (Fin 2) (Fin 2) ℂ},\n  A₁ ∈ 𝐔[Fin 2] →\n    B₂ ∈ 𝐔[Fin 2] →\n      QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A₁ * A₂ - B₁ * B₂) ≤\n        QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A₁ - B₁) +\n          QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A₂ - B₂)",
+    "statement_sha256": "1a3df7cb3974463d629aa661072d888423b2057028558617750be1a7f847e1e7"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_unitary_left": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Left unitary invariance of the Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_mul_unitary_left : ∀ {U : Matrix (Fin 2) (Fin 2) ℂ},\n  U ∈ 𝐔[Fin 2] →\n    ∀ (A : Matrix (Fin 2) (Fin 2) ℂ),\n      QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (U * A) =\n        QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A",
+    "statement_sha256": "86b3f2edf0b17824b8e54556d7dc7843f8307be6c03503032cf0d21fabc3db32"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_mul_unitary_right": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Right unitary invariance of the Frobenius norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_mul_unitary_right : ∀ {U : Matrix (Fin 2) (Fin 2) ℂ},\n  U ∈ 𝐔[Fin 2] →\n    ∀ (A : Matrix (Fin 2) (Fin 2) ℂ),\n      QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A * U) =\n        QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A",
+    "statement_sha256": "1786c80137ef56e461d3fb58606ad93ff0e428ad00bc869e637195d1c7ef36d4"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "`frobNorm` is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_nonneg : ∀ (A : Matrix (Fin 2) (Fin 2) ℂ), 0 ≤ QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A",
+    "statement_sha256": "4f64f6a5b0e0b1087a571604794a8a7f63f6ce28c8332251f52aea07a87f70a1"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pairedCosBlock_sub_rotX": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Uniform second-order Frobenius error bound for the paired cosine block:\n`‖pairedCosBlock φ t - R_x(t cos φ)‖_F ≤ 2 t²` for all `φ, t ∈ ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_pairedCosBlock_sub_rotX : ∀ (φ t : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pairedCosBlock φ t -\n        QatlibQuantumMachineLearning.Papers.DataReupload19.rotX (t * Real.cos φ)) ≤\n    2 * t ^ 2",
+    "statement_sha256": "ffc861b7a9e01aba9a5232fbb8d9df7eb5e905dfaffbf98023e3b6922937c591"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_pow_sub_pow_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Unitary power telescoping: `‖A^r - B^r‖_F ≤ r · ‖A - B‖_F`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_pow_sub_pow_le : ∀ {A B : Matrix (Fin 2) (Fin 2) ℂ},\n  A ∈ 𝐔[Fin 2] →\n    B ∈ 𝐔[Fin 2] →\n      ∀ (r : ℕ),\n        QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A ^ r - B ^ r) ≤\n          ↑r * QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm (A - B)",
+    "statement_sha256": "91e8f418f41f3ffeb651ee7cffb70e9d3065605037b7dbfbf21a1b594bcd1163"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm_trotterReuploadCircuit_sub_rotX": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Uniform Trotter error bound: for any cosine polynomial `terms` and step count `r ≥ 1`,\nthe single-qubit affine data-reuploading circuit `trotterReuploadCircuit terms r` uniformly\napproximates `R_x(evalCosPoly terms x)` over all `x : Fin m → ℝ` at rate `O(1 / r)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem frobNorm_trotterReuploadCircuit_sub_rotX : ∀ {m : ℕ} (terms : List (ℝ × (Fin m → ℝ) × ℝ)) {r : ℕ},\n  0 < r →\n    ∀ (x : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm\n          (QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit\n              (QatlibQuantumMachineLearning.Papers.DataReupload19.trotterReuploadCircuit terms r) x -\n            QatlibQuantumMachineLearning.Papers.DataReupload19.rotX\n              (QatlibQuantumMachineLearning.Papers.DataReupload19.evalCosPoly terms x)) ≤\n        2 * (List.map (fun t => t.1 ^ 2) terms).sum / ↑r",
+    "statement_sha256": "6ea718b7e2b95c988e9f38a4cd0c055330b824fc3ba0b4a58c1748bc2860a0f4"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi1": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (31) + exact parameter-shift rule for `φ₁` in any sandwiched gate\n`L * U(φ₁, φ₂, φ₃) * R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hasDerivAt_fidelity_parameter_shift_phi1 : ∀ (L R : Matrix (Fin 2) (Fin 2) ℂ) (ψ₀ ψL : Fin 2 → ℂ) (φ₁ φ₂ φ₃ : ℝ),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n        ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler t φ₂ φ₃ * R).mulVec ψ₀) ψL)\n    (1 / 2 *\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler (φ₁ + Real.pi / 2) φ₂ φ₃ * R).mulVec ψ₀)\n          ψL -\n        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler (φ₁ - Real.pi / 2) φ₂ φ₃ * R).mulVec ψ₀)\n          ψL))\n    φ₁",
+    "statement_sha256": "3bdf4db20202bc16a8e69804b7cac526f8ad4218d0dc1171a181bd71ef1a2ba3"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi2": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (31) + exact parameter-shift rule for `φ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hasDerivAt_fidelity_parameter_shift_phi2 : ∀ (L R : Matrix (Fin 2) (Fin 2) ℂ) (ψ₀ ψL : Fin 2 → ℂ) (φ₁ φ₂ φ₃ : ℝ),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n        ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ t φ₃ * R).mulVec ψ₀) ψL)\n    (1 / 2 *\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ (φ₂ + Real.pi / 2) φ₃ * R).mulVec ψ₀)\n          ψL -\n        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ (φ₂ - Real.pi / 2) φ₃ * R).mulVec ψ₀)\n          ψL))\n    φ₂",
+    "statement_sha256": "c20be0a66ab2c2ea930bd43e50fcd872591aec24850439ad31f3fdfc43c29f72"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_fidelity_parameter_shift_phi3": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (31) + exact parameter-shift rule for `φ₃`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hasDerivAt_fidelity_parameter_shift_phi3 : ∀ (L R : Matrix (Fin 2) (Fin 2) ℂ) (ψ₀ ψL : Fin 2 → ℂ) (φ₁ φ₂ φ₃ : ℝ),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n        ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ t * R).mulVec ψ₀) ψL)\n    (1 / 2 *\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ (φ₃ + Real.pi / 2) * R).mulVec ψ₀)\n          ψL -\n        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ (φ₃ - Real.pi / 2) * R).mulVec ψ₀)\n          ψL))\n    φ₃",
+    "statement_sha256": "c75e1c7c40b617cc9322078fb39779195afe612177367ebb1f685fb75bb30de9"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi1": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (32) for `φ₁`: `∂_{φ₁} U(φ₁, φ₂, φ₃) = (1/2) U(φ₁ + π, φ₂, φ₃)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hasDerivAt_su2Euler_phi1 : ∀ (φ₁ φ₂ φ₃ : ℝ) (i j : Fin 2),\n  HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler t φ₂ φ₃ i j)\n    (1 / 2 * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler (φ₁ + Real.pi) φ₂ φ₃ i j) φ₁",
+    "statement_sha256": "88c66b963a103eb987dff8cdf9186cfd130766763f51456c1ed5f25bca1f06c4"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi2": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (32) for `φ₂`: `∂_{φ₂} U(φ₁, φ₂, φ₃) = (1/2) U(φ₁, φ₂ + π, φ₃)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hasDerivAt_su2Euler_phi2 : ∀ (φ₁ φ₂ φ₃ : ℝ) (i j : Fin 2),\n  HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ t φ₃ i j)\n    (1 / 2 * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ (φ₂ + Real.pi) φ₃ i j) φ₂",
+    "statement_sha256": "ba766746ce704feeeb51a1c461022efb204561c3ff32d22a1d6f05e4859a8af0"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hasDerivAt_su2Euler_phi3": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Appendix A Eq. (32) for `φ₃`: `∂_{φ₃} U(φ₁, φ₂, φ₃) = (1/2) U(φ₁, φ₂, φ₃ + π)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hasDerivAt_su2Euler_phi3 : ∀ (φ₁ φ₂ φ₃ : ℝ) (i j : Fin 2),\n  HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ t i j)\n    (1 / 2 * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ (φ₃ + Real.pi) i j) φ₃",
+    "statement_sha256": "e53f9c13b20de37c96f403059c10e77c84307aceeab7832c6542c0d32b4bceab"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.hornik_cosine_uat": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Section 3.1 (Eqs. 10–11, Hornik trigonometric UAT): finite cosine sums are uniformly dense\nin `C([0, 1]^m, ℝ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem hornik_cosine_uat : ∀ (m : ℕ) (f : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m → ℝ),\n  Continuous f →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ∃ terms,\n          ∀ (x : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m),\n            |(QatlibQuantumMachineLearning.Papers.DataReupload19.evalCosPoly terms fun i => ↑(x i)) - f x| < ε",
+    "statement_sha256": "9e03797491f1a71562d22cc34539d6ce724c3ee212dd30568c9f407d218031f5"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ket0_ket1_orth": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|0⟩` and `|1⟩` are orthogonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ket0_ket1_orth : star QatlibQuantumMachineLearning.Papers.DataReupload19.ket0 ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ket1 =\n  0",
+    "statement_sha256": "d72286ac142f6165013c45cf66dc946adce0e53d76f22d79e236e2c1849b977f"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ket0_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|0⟩` is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ket0_norm : star QatlibQuantumMachineLearning.Papers.DataReupload19.ket0 ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ket0 =\n  1",
+    "statement_sha256": "88480b0ea6350f684d39fc199d309e93ee9823d2b0e7f2b681df78f170051d3c"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ket1_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|1⟩` is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ket1_norm : star QatlibQuantumMachineLearning.Papers.DataReupload19.ket1 ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ket1 =\n  1",
+    "statement_sha256": "ef52b2f28e2b7502e07308d85580d52c75502913668c8bd2b0271cd16063a36a"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinusI_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|-i⟩` is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ketMinusI_norm : star QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinusI ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinusI =\n  1",
+    "statement_sha256": "6cb9d23489d2c87abdfcaf26270ff18c44ad05576719d1316fea69ec25e55cc7"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|-⟩` is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ketMinus_norm : star QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus =\n  1",
+    "statement_sha256": "49a2e1b968410db167d445789c1316a9ec8f94d60203d949b2bab664fb5ff5e0"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlusI_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|+i⟩` is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ketPlusI_norm : star QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlusI ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlusI =\n  1",
+    "statement_sha256": "522366944e00ce880c01a70b41ad37de0d90edaedeb52e4f45c492961f11f8a7"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus_ketMinus_orth": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|+⟩` and `|-⟩` are orthogonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ketPlus_ketMinus_orth : star QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus =\n  0",
+    "statement_sha256": "0c1ee8cc2dae2a43b05c445a358e3e017eb0001f224a2b56f0b0febf7cf0e370"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`|+⟩` is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem ketPlus_norm : star QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus ⬝ᵥ\n    QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus =\n  1",
+    "statement_sha256": "175416e4aca823e1bd8ff7abf31b8c669504c70434d6b8631a4a679486341c83"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.norm_entry_le_frobNorm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "Entrywise bound `‖A i j‖ ≤ frobNorm A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem norm_entry_le_frobNorm : ∀ (A : Matrix (Fin 2) (Fin 2) ℂ) (i j : Fin 2), ‖A i j‖ ≤ QatlibQuantumMachineLearning.Papers.DataReupload19.frobNorm A",
+    "statement_sha256": "adb06dfa3b55787e8bfab75cc8148c250f79e568e0b313842508fec22aba9ff1"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.octaLabelState_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Every octahedral label state is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem octaLabelState_norm : ∀ (i : Fin 6),\n  star (QatlibQuantumMachineLearning.Papers.DataReupload19.octaLabelState i) ⬝ᵥ\n      QatlibQuantumMachineLearning.Papers.DataReupload19.octaLabelState i =\n    1",
+    "statement_sha256": "0a8d550d0aff71eaf75c6673ad92db46308791810ca55af411c352f4d7fc0145"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.one_sub_pureFidelity_eq_bloch_dist_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Pure-state fidelity satisfies `1 - F(ψ, φ) = ‖r(ψ) - r(φ)‖² / 4` for normalized states.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem one_sub_pureFidelity_eq_bloch_dist_sq : ∀ {ψ φ : Fin 2 → ℂ},\n  star ψ ⬝ᵥ ψ = 1 →\n    star φ ⬝ᵥ φ = 1 →\n      1 - QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ =\n        (∑ k,\n            (QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector ψ k -\n                QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector φ k) ^\n              2) /\n          4",
+    "statement_sha256": "c0b6d066abcfcc4ca67c7148b8bb36aa8e308c60d7c9d01fcef7824f7cce3820"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pairedCosBlock_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "`pairedCosBlock φ t` is unitary for all real `φ, t`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pairedCosBlock_mem_unitaryGroup : ∀ (φ t : ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.pairedCosBlock φ t ∈ 𝐔[Fin 2]",
+    "statement_sha256": "b3106c08fbe1612bfbc0ada740db4538e992e7365570e4f422fb062041001263"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_add_orth_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Completeness on a single qubit: fidelities to any orthonormal pair sum to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_add_orth_eq_one : ∀ {ψ φ₀ φ₁ : Fin 2 → ℂ},\n  star ψ ⬝ᵥ ψ = 1 →\n    star φ₀ ⬝ᵥ φ₀ = 1 →\n      star φ₁ ⬝ᵥ φ₁ = 1 →\n        star φ₀ ⬝ᵥ φ₁ = 0 →\n          QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ₀ +\n              QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ₁ =\n            1",
+    "statement_sha256": "983c3c71ce850ecd841c9e3c0d21eded8967cc353766ade5292e8e834ebddbac"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_bloch_dot": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Exact Bloch-sphere fidelity identity: for normalized states `ψ, φ`,\n`F(ψ, φ) = (1 + r(ψ) · r(φ)) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_eq_bloch_dot : ∀ {ψ φ : Fin 2 → ℂ},\n  star ψ ⬝ᵥ ψ = 1 →\n    star φ ⬝ᵥ φ = 1 →\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ =\n        (1 +\n            ∑ k,\n              QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector ψ k *\n                QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector φ k) /\n          2",
+    "statement_sha256": "05bac5d6ffec5aa44b2bd7421c98b3d6ffad68d96d9faa06e93e1427b1a9e5ac"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_one_iff_bloch_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Normalized states have fidelity `1` iff their Bloch vectors coincide.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_eq_one_iff_bloch_eq : ∀ {ψ φ : Fin 2 → ℂ},\n  star ψ ⬝ᵥ ψ = 1 →\n    star φ ⬝ᵥ φ = 1 →\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ = 1 ↔\n        QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector ψ =\n          QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector φ)",
+    "statement_sha256": "9e88bfe0645c63f6f04e0864b73e57fed134630033b42b71d03f5276972b37a5"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_eq_zero_iff_bloch_neg": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Normalized states are orthogonal (`F = 0`) iff their Bloch vectors are antipodal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_eq_zero_iff_bloch_neg : ∀ {ψ φ : Fin 2 → ℂ},\n  star ψ ⬝ᵥ ψ = 1 →\n    star φ ⬝ᵥ φ = 1 →\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ = 0 ↔\n        QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector φ =\n          -QatlibQuantumMachineLearning.Papers.DataReupload19.blochVector ψ)",
+    "statement_sha256": "80763ab19853529bccfff999fb259a00a0efcea77da8f7ee6355229a17e87734"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Pure-state fidelity of normalized states lies in `[0, 1]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_le_one : ∀ {ψ φ : Fin 2 → ℂ},\n  star ψ ⬝ᵥ ψ = 1 → star φ ⬝ᵥ φ = 1 → QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ ≤ 1",
+    "statement_sha256": "9d109cda6800e336b263e01bd4df4592d99ff4ab3ea2d92fbf2f080c1e903ff9"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Pure-state fidelity is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_nonneg : ∀ (ψ φ : Fin 2 → ℂ), 0 ≤ QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ",
+    "statement_sha256": "92d85ab8dd21ea62ff13ee6b67c60d8c15c900718c64355a6edab4bc2479c10c"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity_unitary": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Unitary operators preserve pure-state fidelity.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem pureFidelity_unitary : ∀ {U : Matrix (Fin 2) (Fin 2) ℂ},\n  U ∈ 𝐔[Fin 2] →\n    ∀ (ψ φ : Fin 2 → ℂ),\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (U.mulVec ψ) (U.mulVec φ) =\n        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity ψ φ",
+    "statement_sha256": "20dc361c28182035e183c924b398972d8e2632dd5096c3f5cb6942d343c4ea12"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_fidelity_parameter_shift": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Multi-layer exact parameter-shift rule (Appendix A Eqs. 31–32): for any layer `k : Fin N`\nand coordinate `c : Fin 3`, the partial derivative of output fidelity with respect to angle\n`φ k c` equals `(1/2)(F(φ + (π/2) e_{k,c}) - F(φ - (π/2) e_{k,c}))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem reuploadCircuit_fidelity_parameter_shift : ∀ (N : ℕ) (k : Fin N) (c : Fin 3) (φ : Fin N → Fin 3 → ℝ) (ψ₀ ψL : Fin 2 → ℂ),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n        ((QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit N\n              (Function.update φ k (Function.update (φ k) c t))).mulVec\n          ψ₀)\n        ψL)\n    (1 / 2 *\n      (QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit N\n                (Function.update φ k (Function.update (φ k) c (φ k c + Real.pi / 2)))).mulVec\n            ψ₀)\n          ψL -\n        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n          ((QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit N\n                (Function.update φ k (Function.update (φ k) c (φ k c - Real.pi / 2)))).mulVec\n            ψ₀)\n          ψL))\n    (φ k c)",
+    "statement_sha256": "249f958deb664aa7f209d5fd13312bb3cd36adacfb4d60c7816cae59fd2f19a9"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Every `N`-layer data-reuploading circuit is unitary (`∈ U(2)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem reuploadCircuit_mem_unitaryGroup : ∀ (N : ℕ) (φ : Fin N → Fin 3 → ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit N φ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "6a74c03127fdfb77e12ecc52ea6319716f76d4d5b481397981ef9e70bf27d9ee"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit_split": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Layer-splitting factorization (Appendix A): isolating any layer `k` of an `N`-layer\nre-uploading circuit writes the circuit as `L * U_k * R` with fixed unitaries `L, R ∈ U(2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem reuploadCircuit_split : ∀ (N : ℕ) (k : Fin N) (φ : Fin N → Fin 3 → ℝ),\n  ∃ L R,\n    L ∈ 𝐔[Fin 2] ∧\n      R ∈ 𝐔[Fin 2] ∧\n        ∀ (v : Fin 3 → ℝ),\n          QatlibQuantumMachineLearning.Papers.DataReupload19.reuploadCircuit N (Function.update φ k v) =\n            L * QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler (v 0) (v 1) (v 2) * R",
+    "statement_sha256": "d764a33b5a53a5285a141fe6853a6418cd8786d9e01529063a79966a2879ccc0"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_eq_su2Euler": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "`rotX θ` is an exact instance of `su2Euler θ (-π/2) (π/2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotX_eq_su2Euler : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.rotX θ =\n    QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler θ (-(Real.pi / 2)) (Real.pi / 2)",
+    "statement_sha256": "ee67485a5295cc50c242612585748f8da7571cf7e551392f95bd206f594d3954"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`rotX θ` is unitary for every real angle `θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotX_mem_unitaryGroup : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.rotX θ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "8fbc2869a47c074a60506c6c1246d42a167f8e6bafa3bc757bcc294e6d11d9fa"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Group homomorphism law `rotX a * rotX b = rotX (a + b)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotX_mul : ∀ (a b : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.rotX a *\n      QatlibQuantumMachineLearning.Papers.DataReupload19.rotX b =\n    QatlibQuantumMachineLearning.Papers.DataReupload19.rotX (a + b)",
+    "statement_sha256": "69c820b1927aa463d07efb0486b867c176e1374fe6dace4c8098b8f6a9f025d3"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotX_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`rotX 0 = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotX_zero : QatlibQuantumMachineLearning.Papers.DataReupload19.rotX 0 = 1",
+    "statement_sha256": "dc70cc96a1492ffe36d1d4815f22dc42ca65a7f92b1cd11f74563ff155a4a300"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotY_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`rotY θ` is unitary for every real angle `θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotY_mem_unitaryGroup : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.rotY θ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "3df10bf5edde7ed676a765c08dd0181fe014722179d5015591b8eebe732baae1"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZPlus_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`rotZPlus θ` is unitary for every real angle `θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotZPlus_mem_unitaryGroup : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.rotZPlus θ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "237c8aaa6ff4800c8afe19064d2336fed6e5f74de6de3100117fc1fb748a91b1"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_eq_su2Euler": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "`rotZ φ` is an exact instance of `su2Euler 0 (-φ) 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotZ_eq_su2Euler : ∀ (φ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ φ =\n    QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler 0 (-φ) 0",
+    "statement_sha256": "8fc1a7f9b8424175198e06bf95b596c21d675ed8c0d5227cf476c35dbb1fd287"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`rotZ θ` is unitary for every real angle `θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotZ_mem_unitaryGroup : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ θ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "dcf8d3d48ebe2ed6925f7446391358e7ab1a4516e86620f129d4a587f27d8c2d"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Group homomorphism law `rotZ a * rotZ b = rotZ (a + b)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotZ_mul : ∀ (a b : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ a *\n      QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ b =\n    QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ (a + b)",
+    "statement_sha256": "6f6ffe650397f0743bac50a75849c69503439a7e3238ff9f41bc35de7cf58b21"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "`rotZ 0 = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem rotZ_zero : QatlibQuantumMachineLearning.Papers.DataReupload19.rotZ 0 = 1",
+    "statement_sha256": "9f4c154e31fbffd1190795c239c9560bda400dd6c7b0cdf34a1d9f114d630ff8"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_real": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "**Section 3.2 Universal Approximation Theorem (weighted fidelity, real-valued targets)**:\nFor every dimension `m : ℕ`, every continuous real-valued function `f : [0, 1]^m → ℝ`, and\nevery `ε > 0`, there exist scalar output weights `α > 0`, `β : ℝ` and a finite single-qubit\naffine data-reuploading circuit `layers` such that\n`|α · F(U(x) |0⟩, |0⟩) + β - f(x)| < ε` uniformly for all `x ∈ [0, 1]^m`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem single_qubit_reupload_uat_real : ∀ (m : ℕ) (f : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m → ℝ),\n  Continuous f →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ∃ α β layers,\n          0 < α ∧\n            ∀ (x : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m),\n              |α *\n                        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n                          ((QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit layers fun i =>\n                                ↑(x i)).mulVec\n                            QatlibQuantumMachineLearning.Papers.DataReupload19.ket0)\n                          QatlibQuantumMachineLearning.Papers.DataReupload19.ket0 +\n                      β -\n                    f x| <\n                ε",
+    "statement_sha256": "8231939ae3f55d4d1243c5f5fa496e68b081f3bf907dfb31d215c99ff46f4d99"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.single_qubit_reupload_uat_unit_interval": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
+    "note": "**Section 3.2 Universal Approximation Theorem (unweighted fidelity)**:\nFor every dimension `m : ℕ`, every continuous function `f : [0, 1]^m → [0, 1]`, and every\n`ε > 0`, there exists a finite single-qubit affine data-reuploading circuit `layers` (composed\nsolely of `su2Euler` gates with affine input angles) such that\n`|F(U(x) |0⟩, |0⟩) - f(x)| < ε` uniformly for all `x ∈ [0, 1]^m`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem single_qubit_reupload_uat_unit_interval : ∀ (m : ℕ) (f : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m → ℝ),\n  Continuous f →\n    (∀ (x : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m), 0 ≤ f x) →\n      (∀ (x : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m), f x ≤ 1) →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∃ layers,\n              ∀ (x : QatlibQuantumMachineLearning.Papers.DataReupload19.UnitCube m),\n                |QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n                        ((QatlibQuantumMachineLearning.Papers.DataReupload19.evalAffineCircuit layers fun i =>\n                              ↑(x i)).mulVec\n                          QatlibQuantumMachineLearning.Papers.DataReupload19.ket0)\n                        QatlibQuantumMachineLearning.Papers.DataReupload19.ket0 -\n                      f x| <\n                  ε",
+    "statement_sha256": "6a2d93c67e6045774c4ad904cedd31b9403ce81170656e4e1d9d30547d8321d9"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_cannot_separate_bloch_xor": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Section 2.1 concrete Bloch-sphere XOR limitation: no single-qubit unitary `U ∈ U(2)`\ncan separate `{|0⟩, |1⟩}` from `{|+⟩, |-⟩}` via a single fidelity threshold.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem single_upload_cannot_separate_bloch_xor : ∀ {ψL : Fin 2 → ℂ} {U : Matrix (Fin 2) (Fin 2) ℂ},\n  U ∈ 𝐔[Fin 2] →\n    star ψL ⬝ᵥ ψL = 1 →\n      ∀ (τ : ℝ),\n        ¬(QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n                (U.mulVec QatlibQuantumMachineLearning.Papers.DataReupload19.ket0) ψL >\n              τ ∧\n            QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n                  (U.mulVec QatlibQuantumMachineLearning.Papers.DataReupload19.ket1) ψL >\n                τ ∧\n              QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n                    (U.mulVec QatlibQuantumMachineLearning.Papers.DataReupload19.ketPlus) ψL ≤\n                  τ ∧\n                QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n                    (U.mulVec QatlibQuantumMachineLearning.Papers.DataReupload19.ketMinus) ψL ≤\n                  τ)",
+    "statement_sha256": "2922b3c08836f772f5495c38b0de00d27e1cce4ae022e8fdf00096b4147281a8"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.single_upload_no_antipodal_xor": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Section 2.1 no-go theorem (general antipodal XOR): no single-qubit unitary `U ∈ U(2)`,\nnormalized label state `ψL`, and fidelity threshold `τ` can strictly separate one orthonormal\npair `{a₀, a₁}` above `τ` from another orthonormal pair `{b₀, b₁}` at or below `τ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem single_upload_no_antipodal_xor : ∀ {a₀ a₁ b₀ b₁ ψL : Fin 2 → ℂ} {U : Matrix (Fin 2) (Fin 2) ℂ},\n  U ∈ 𝐔[Fin 2] →\n    star a₀ ⬝ᵥ a₀ = 1 →\n      star a₁ ⬝ᵥ a₁ = 1 →\n        star a₀ ⬝ᵥ a₁ = 0 →\n          star b₀ ⬝ᵥ b₀ = 1 →\n            star b₁ ⬝ᵥ b₁ = 1 →\n              star b₀ ⬝ᵥ b₁ = 0 →\n                star ψL ⬝ᵥ ψL = 1 →\n                  ∀ (τ : ℝ),\n                    ¬(QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (U.mulVec a₀) ψL > τ ∧\n                        QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (U.mulVec a₁) ψL > τ ∧\n                          QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (U.mulVec b₀) ψL ≤ τ ∧\n                            QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (U.mulVec b₁) ψL ≤ τ)",
+    "statement_sha256": "09bcaeb4c64bec7ca52f97dfcf1a00b88f9e3cb90990cd005e903d8c69ccae4e"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp_pauli_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Equations (13)–(16): exact Pauli expansion of `su2EulerExp φ₁ φ₂ φ₃`, showing\nthe scalar part `cos((φ₂+φ₃)/2) cos(φ₁/2)` and Pauli coefficients\n`sin((φ₂-φ₃)/2) sin(φ₁/2)`, `cos((φ₂-φ₃)/2) sin(φ₁/2)`, `sin((φ₂+φ₃)/2) cos(φ₁/2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2EulerExp_pauli_expansion : ∀ (φ₁ φ₂ φ₃ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.su2EulerExp φ₁ φ₂ φ₃ =\n    ↑(Real.cos ((φ₂ + φ₃) / 2) * Real.cos (φ₁ / 2)) • 1 +\n      Complex.I •\n        (↑(Real.sin ((φ₂ - φ₃) / 2) * Real.sin (φ₁ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.pauliX +\n            ↑(Real.cos ((φ₂ - φ₃) / 2) * Real.sin (φ₁ / 2)) •\n              QatlibQuantumMachineLearning.Papers.DataReupload19.pauliY +\n          ↑(Real.sin ((φ₂ + φ₃) / 2) * Real.cos (φ₁ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.pauliZ)",
+    "statement_sha256": "acced1a250e451289a1db39423337c91913eb0aa0295a6179fdac471e50b6888"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_det_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Every `su2Euler φ₁ φ₂ φ₃` has determinant 1 (`∈ SU(2)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2Euler_det_eq_one : ∀ (φ₁ φ₂ φ₃ : ℝ), (QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ φ₃).det = 1",
+    "statement_sha256": "6e139e4872ccb04565566a5e00be7de1dfd2d86a5097f31c96423954f9e984ad"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_eq_prod": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Eq. (29) factors as `rotZPlus φ₃ * rotY φ₁ * rotZPlus φ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2Euler_eq_prod : ∀ (φ₁ φ₂ φ₃ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ φ₃ =\n    QatlibQuantumMachineLearning.Papers.DataReupload19.rotZPlus φ₃ *\n        QatlibQuantumMachineLearning.Papers.DataReupload19.rotY φ₁ *\n      QatlibQuantumMachineLearning.Papers.DataReupload19.rotZPlus φ₂",
+    "statement_sha256": "e54c80b7685003131096fb32a4eeeb85dbb6eb9ba555788a1cc050383886cedd"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Every `su2Euler φ₁ φ₂ φ₃` is unitary (`∈ U(2)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2Euler_mem_unitaryGroup : ∀ (φ₁ φ₂ φ₃ : ℝ), QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ φ₃ ∈ 𝐔[Fin 2]",
+    "statement_sha256": "e551eae11b0b9a1342cee8d8982c950716a9886ff98c2879599a0c570a19d403"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi1": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Harmonic shift decomposition of `su2Euler` in `φ₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2Euler_shift_phi1 : ∀ (φ₁ φ₂ φ₃ δ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler (φ₁ + δ) φ₂ φ₃ =\n    ↑(Real.cos (δ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ φ₃ +\n      ↑(Real.sin (δ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler (φ₁ + Real.pi) φ₂ φ₃",
+    "statement_sha256": "5772f9aa1301c255b5873ffe89d06955a8857af23bf4cfa9a76820152c70497e"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi2": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Harmonic shift decomposition of `su2Euler` in `φ₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2Euler_shift_phi2 : ∀ (φ₁ φ₂ φ₃ δ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ (φ₂ + δ) φ₃ =\n    ↑(Real.cos (δ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ φ₃ +\n      ↑(Real.sin (δ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ (φ₂ + Real.pi) φ₃",
+    "statement_sha256": "504883461b3323c817e2ec337de8d97bef846582f62a191a03c3eb491d522bd4"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler_shift_phi3": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/BackpropShift.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift",
+    "note": "Harmonic shift decomposition of `su2Euler` in `φ₃`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem su2Euler_shift_phi3 : ∀ (φ₁ φ₂ φ₃ δ : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ (φ₃ + δ) =\n    ↑(Real.cos (δ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ φ₃ +\n      ↑(Real.sin (δ / 2)) • QatlibQuantumMachineLearning.Papers.DataReupload19.su2Euler φ₁ φ₂ (φ₃ + Real.pi)",
+    "statement_sha256": "ba7cbb7e1c954f81856a8b3cf0cc5ececd98a34ff311dfc6f59f09aaeaa069d0"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_fidelity_ne": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Pairwise fidelity of distinct 4-class tetrahedral label states equals `1/3` (Section 2.3, Fig. 3).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem tetraLabelState_fidelity_ne : ∀ {i j : Fin 4},\n  i ≠ j →\n    QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n        (QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState i)\n        (QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState j) =\n      1 / 3",
+    "statement_sha256": "834002ba248451dd696ed5a14fb04d33365369c96aa69df581c0a76b713f9365"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Every tetrahedral label state is normalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem tetraLabelState_norm : ∀ (i : Fin 4),\n  star (QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState i) ⬝ᵥ\n      QatlibQuantumMachineLearning.Papers.DataReupload19.tetraLabelState i =\n    1",
+    "statement_sha256": "2960aa13d121a8cb3e17672e12b98119839e55e94704cc848f7bf388e88f8395"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.unitary_dotProduct": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Unitary operators preserve the Euclidean inner product of state vectors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem unitary_dotProduct : ∀ {U : Matrix (Fin 2) (Fin 2) ℂ}, U ∈ 𝐔[Fin 2] → ∀ (ψ φ : Fin 2 → ℂ), star (U.mulVec ψ) ⬝ᵥ U.mulVec φ = star ψ ⬝ᵥ φ",
+    "statement_sha256": "c6787dc7587aea5c682b049df34cc8459f800d8bba24759d93552ff3ce4584f1"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_eq_zero_iff": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Eq. (9) weighted fidelity cost vanishes iff `α_c F(ψ_i, φ_c) = δ_{c, y_i}` for all `i, c`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem weightedFidelityCost_eq_zero_iff : ∀ {N C : ℕ} (α : Fin C → ℝ) (ψ : Fin N → Fin 2 → ℂ) (label : Fin C → Fin 2 → ℂ) (y : Fin N → Fin C),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost α ψ label y = 0 ↔\n    ∀ (i : Fin N) (c : Fin C),\n      α c * QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity (ψ i) (label c) = if c = y i then 1 else 0",
+    "statement_sha256": "aec41186ddbdeb7001d3fe4eeb1a437b74c035c238e9a1bece74c1fbbcba9642"
+  },
+  "QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/SU2Geometry.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry",
+    "note": "Eq. (9) weighted fidelity cost is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DataReupload19"
+      }
+    ],
+    "statement": "theorem weightedFidelityCost_nonneg : ∀ {N C : ℕ} (α : Fin C → ℝ) (ψ : Fin N → Fin 2 → ℂ) (label : Fin C → Fin 2 → ℂ) (y : Fin N → Fin C),\n  0 ≤ QatlibQuantumMachineLearning.Papers.DataReupload19.weightedFidelityCost α ψ label y",
+    "statement_sha256": "2a15eea7fba8c8e695928377db7fdaaf368279561dab3b6a2cefe22c1a9d96b8"
+  },
   "QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalPauliPolicy.complete": {
     "file": "QatlibQuantumMachineLearning/Papers/ExpLearnHuang21/ConventionalPauliLearning.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.ConventionalPauliLearning",

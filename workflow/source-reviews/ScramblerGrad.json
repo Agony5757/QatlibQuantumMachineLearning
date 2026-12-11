@@ -132,13 +132,13 @@
       "locator": "Appendix C, Theorem 5 and Eq. (C5)",
       "statement": "For the layered ansatz and source bounds on the measurement traces, reference eigenvalues and local generator, the generalized gradient variance is O(2^(-n)).",
       "status": "open",
-      "gap": "The generalized second moment and its dimension-dependent bound remain open.",
+      "gap": "The bilinear Haar contraction is proved for general trace responses. Erratum e003 identifies a sign error in the printed transition-vector substitution. The dimension-dependent upper bound for the actual reference-system derivative remains open.",
       "lean": []
     }
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "7fcb623bfcf6b1a7f5c5afda6b0183e3cafd4527",
+    "lean_commit": "d87a1fa51313bd801e233da5785c76d9cc9759b8",
     "consumer_path": "verification/GeneralizedCostConsumer.lean"
   },
   "errata": [
@@ -181,6 +181,30 @@
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one",
           "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ChannelOrderCounterexample.lean"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "The printed transition factor in (C15) and (C16) gives the wrong signed off-diagonal Haar term.",
+      "source": {
+        "locator": "Appendix C, Eqs. (C14)–(C17)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.14808v3#page=11"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For both observables Pauli Z, generator Pauli X, and output states |0⟩ and i|1⟩, the actual normalized-Haar cross term is −4/3 while the printed expression gives +4/3. The checked replacement uses the product trace of the two traceless tangents. The asymptotic variance bound itself remains open."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_cross_term_differs_from_printed_C15",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/CrossTermCounterexample.lean"
         }
       ]
     }
@@ -544,6 +568,36 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample",
         "statement": "theorem target_then_ansatz_replacement_deriv : ∀ (V : ↥𝐔[Bool]),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.targetThenAnsatzExpectation\n        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubitSign.kronecker 1)\n        (MState.pure (Ket.basis false ⊗ᵠ Ket.basis ()))\n        (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ScramblerGrad.phaseState t)) V)\n    1 0",
         "note": "A replacing ansatz realizes a nonzero gradient in Eq. (C1) for\nevery target unitary, even with a pure product training example."
+      }
+    },
+    {
+      "id": "s037",
+      "note": "With trivial ancilla and reference, both observables Z, generator X,\nand output states |0⟩ and i|1⟩, the actual Haar cross term is −4/3.\nThe printed off-diagonal transition factor in Eq. (C15) instead gives +4/3.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_cross_term_differs_from_printed_C15",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample",
+        "statement": "theorem haar_cross_term_differs_from_printed_C15 : ∀ [inst : MeasurableSpace ↥𝐔[Bool]] [inst_1 : BorelSpace ↥𝐔[Bool]],\n  have Z := Matrix.diagonal fun i => if i = true then -1 else 1;\n  have X := Matrix.of fun a b => if a = b then 0 else 1;\n  have χ := Matrix.single false true (-Complex.I);\n  have P := Matrix.single false false 1;\n  have Q := Matrix.single true true 1;\n  ∫ (V : ↥𝐔[Bool]),\n        (↑V * Z * (↑V).conjTranspose * QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent X P).trace *\n          (↑V * Z * (↑V).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent X\n                Q).trace ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      -(4 / 3) ∧\n    2 * (((Z * Z).trace - Z.trace ^ 2 / 2) / 3) * ((χ * X ^ 2).trace * χ.trace - (χ * X).trace ^ 2) = 4 / 3",
+        "note": "With trivial ancilla and reference, both observables Z, generator X,\nand output states |0⟩ and i|1⟩, the actual Haar cross term is −4/3.\nThe printed off-diagonal transition factor in Eq. (C15) instead gives +4/3."
+      }
+    },
+    {
+      "id": "s038",
+      "note": "The crossed second moment for actual normalized Haar, retaining both\nobservables and both tangents separately.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_traceless_cross_moment",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarSecondMoment",
+        "statement": "theorem haar_traceless_cross_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (H K B C : Matrix N N ℂ),\n      B.trace = 0 →\n        ∫ (v : ↥𝐔[N]),\n            (↑v * H * (↑v).conjTranspose * B).trace *\n              (↑v * K * (↑v).conjTranspose *\n                  C).trace ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          ((H * K).trace - H.trace * K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B * C).trace",
+        "note": "The crossed second moment for actual normalized Haar, retaining both\nobservables and both tangents separately."
+      }
+    },
+    {
+      "id": "s039",
+      "note": "The crossed second moment of two trace responses to the same target\nuses the product trace of their actual traceless tangents. This formula is\nthe two-copy contraction before the transition-vector rewrite in Eq. (C15).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integral_traceless_cross_moment",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments",
+        "statement": "theorem integral_traceless_cross_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  {μ : MeasureTheory.Measure ↥𝐔[N]},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (H K B C : Matrix N N ℂ),\n      B.trace = 0 →\n        ∫ (v : ↥𝐔[N]), (↑v * H * (↑v).conjTranspose * B).trace * (↑v * K * (↑v).conjTranspose * C).trace ∂μ =\n          ((H * K).trace - H.trace * K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B * C).trace",
+        "note": "The crossed second moment of two trace responses to the same target\nuses the product trace of their actual traceless tangents. This formula is\nthe two-copy contraction before the transition-vector rewrite in Eq. (C15)."
       }
     }
   ]

@@ -2228,6 +2228,21 @@
     "statement": "theorem generator_variance_nonneg : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (χ : N → ℂ), star χ ⬝ᵥ χ = 1 → 0 ≤ QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
     "statement_sha256": "71df0b631803bd211918773af30b83001a65d6e96cb1498c14edf08a2b2b01e9"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_cross_term_differs_from_printed_C15": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/CrossTermCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample",
+    "note": "With trivial ancilla and reference, both observables Z, generator X,\nand output states |0⟩ and i|1⟩, the actual Haar cross term is −4/3.\nThe printed off-diagonal transition factor in Eq. (C15) instead gives +4/3.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s037"
+      }
+    ],
+    "statement": "theorem haar_cross_term_differs_from_printed_C15 : ∀ [inst : MeasurableSpace ↥𝐔[Bool]] [inst_1 : BorelSpace ↥𝐔[Bool]],\n  have Z := Matrix.diagonal fun i => if i = true then -1 else 1;\n  have X := Matrix.of fun a b => if a = b then 0 else 1;\n  have χ := Matrix.single false true (-Complex.I);\n  have P := Matrix.single false false 1;\n  have Q := Matrix.single true true 1;\n  ∫ (V : ↥𝐔[Bool]),\n        (↑V * Z * (↑V).conjTranspose * QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent X P).trace *\n          (↑V * Z * (↑V).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent X\n                Q).trace ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      -(4 / 3) ∧\n    2 * (((Z * Z).trace - Z.trace ^ 2 / 2) / 3) * ((χ * X ^ 2).trace * χ.trace - (χ * X).trace ^ 2) = 4 / 3",
+    "statement_sha256": "c2c3bafadb917d49f1c1e2471e108854c897365a94f62840f6755851791f3ab1"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_mean_reference_cost_deriv_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
@@ -2274,6 +2289,21 @@
     ],
     "statement": "theorem haar_target_then_ansatz_mean_deriv_eq_one : ∀ [inst : MeasurableSpace ↥𝐔[Bool]] [inst_1 : BorelSpace ↥𝐔[Bool]],\n  ∫ (V : ↥𝐔[Bool]),\n      deriv\n        (fun t =>\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.targetThenAnsatzExpectation\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubitSign.kronecker 1)\n            (MState.pure (Ket.basis false ⊗ᵠ Ket.basis ()))\n            (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ScramblerGrad.phaseState t)) V)\n        0 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n    1",
     "statement_sha256": "2eb431da6a771f31e33ad83e28661fec3c8c2719c00c931c6a9326c0153633f3"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_traceless_cross_moment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarSecondMoment.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarSecondMoment",
+    "note": "The crossed second moment for actual normalized Haar, retaining both\nobservables and both tangents separately.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s038"
+      }
+    ],
+    "statement": "theorem haar_traceless_cross_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  1 < Fintype.card N →\n    ∀ (H K B C : Matrix N N ℂ),\n      B.trace = 0 →\n        ∫ (v : ↥𝐔[N]),\n            (↑v * H * (↑v).conjTranspose * B).trace *\n              (↑v * K * (↑v).conjTranspose *\n                  C).trace ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          ((H * K).trace - H.trace * K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B * C).trace",
+    "statement_sha256": "6d07dff334b8a14ef0434d179e1379d8a62449d3467283f02e04d40a379dd39b"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.instIsMulLeftInvariantSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
@@ -2334,6 +2364,21 @@
     ],
     "statement": "theorem integrable_haar_two_copy_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (i j a b : N × N),\n  MeasureTheory.Integrable\n    (fun v =>\n      have W := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑v ↑v;\n      W i a * star (W j b))\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
     "statement_sha256": "60977dc3f8d680de6c2c261b1486b0a7fed7f5135865b14c42ad3d1bd27b8d5f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integral_traceless_cross_moment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments",
+    "note": "The crossed second moment of two trace responses to the same target\nuses the product trace of their actual traceless tangents. This formula is\nthe two-copy contraction before the transition-vector rewrite in Eq. (C15).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s039"
+      }
+    ],
+    "statement": "theorem integral_traceless_cross_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  {μ : MeasureTheory.Measure ↥𝐔[N]},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (H K B C : Matrix N N ℂ),\n      B.trace = 0 →\n        ∫ (v : ↥𝐔[N]), (↑v * H * (↑v).conjTranspose * B).trace * (↑v * K * (↑v).conjTranspose * C).trace ∂μ =\n          ((H * K).trace - H.trace * K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * (B * C).trace",
+    "statement_sha256": "1c535f050e4521a22f2f959e2d9f7f35c315fe63c76f459076d3acf52b859b39"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integral_traceless_response_eq_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",

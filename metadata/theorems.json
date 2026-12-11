@@ -853,6 +853,36 @@
     "statement": "theorem empirical_reply_error_le : ∀ {I : Type u_1} {S : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] [Nonempty S]\n  (E : CPTPMap I I ℂ) (q : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I)\n  (feature reply : S → ℝ) (τ : ℝ),\n  (∀ (s : S), |feature s| ≤ 1) →\n    (∀ (s : S), (q s).tolerance ≤ τ) →\n      (∀ (s : S), (q s).accepts E (reply s)) →\n        have exactReply := fun s => inner ℝ (q s).observable ↑(E (q s).input);\n        |QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply feature exactReply -\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply feature reply| ≤\n          τ",
     "statement_sha256": "c54bc4c9f7e86254297e2148a17ce9a8dd516cd211302640b6b6f4ec78f0e535"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.instIsProbabilityMeasureStabilizerDrawStabilizerDrawLaw": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries",
+    "note": "The uniform stabilizer draw has total mass one for every register size.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s020"
+      }
+    ],
+    "statement": "theorem instIsProbabilityMeasureStabilizerDrawStabilizerDrawLaw : ∀ {n : ℕ} [inst : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)],\n  MeasureTheory.IsProbabilityMeasure (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n)",
+    "statement_sha256": "de3835a4e494df5be43208c702c0efde9802e087e1bebfd506bd9fd428b7a79c"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.integral_stabilizer_draw": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries",
+    "note": "The expectation with respect to one stabilizer draw is its finite\nuniform average.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s021"
+      }
+    ],
+    "statement": "theorem integral_stabilizer_draw : ∀ {n : ℕ} [inst : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  (f : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n → ℝ),\n  ∫ (sample : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n),\n      f sample ∂QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n =\n    (∑ sample, f sample) / 6 ^ n",
+    "statement_sha256": "9eadfe2779fe82829b9de0f088e68f7710dddbb04f7ccc5abafef28a6a448876"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mean_error_le_of_mean_square": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
@@ -1083,6 +1113,68 @@
     "statement": "theorem single_qubit_stabilizer_moment : ∀ (p q : Fin 4),\n  (∑ choice,\n        inner ℝ\n            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable\n              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauli p))\n            ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleQubitStabilizer choice.1 choice.2) *\n          inner ℝ\n            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable\n              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauli q))\n            ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleQubitStabilizer choice.1 choice.2)) /\n      6 =\n    if p = q then if p = 0 then 1 else 1 / 3 else 0",
     "statement_sha256": "70d2e508f69defe05d99c8a709e93c67283aebea485ac5132831110f13d875fe"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizer_channel_recovers_pauli_coefficient": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingState.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState",
+    "note": "Equation (45) for the actual channel and the uniform product of six\nlocal stabilizer states. The expected product of the Pauli feature and\nthe output response equals the attenuated Heisenberg coefficient.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem stabilizer_channel_recovers_pauli_coefficient : ∀ {n : ℕ} (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (p : Fin n → Fin 4),\n  (∑ sample,\n        inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p)\n            ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample) *\n          inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample))) /\n      6 ^ n =\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p * (1 / 3) ^ {i | p i ≠ 0}.card",
+    "statement_sha256": "114e58a819013891e568f4b6b620d06b7e5ab4622ef9f3dc840205dcbf3b3690"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizer_training_failure_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries",
+    "note": "Using actual independently sampled stabilizer inputs, the estimator\nsimultaneously approximates all selected attenuated Pauli coefficients.\nEach reply only needs to satisfy the stated QPStat tolerance.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem stabilizer_training_failure_le : ∀ {n : ℕ} [inst : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)] {S : Type u_1}\n  {L : Type u_2} [inst_2 : Fintype S] [Nonempty S] [inst_4 : Fintype L]\n  (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ‖↑O‖ ≤ 1) (p : L → Fin n → Fin 4)\n  (reply : (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ) (accuracy τ : ℝ)\n  (hτ : 0 ≤ τ),\n  0 ≤ accuracy - τ →\n    (∀ (ω : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery O hO τ hτ (ω s)).accepts E\n          (reply ω s)) →\n      have μ :=\n        MeasureTheory.Measure.pi fun x => QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n      have feature := fun l ω s =>\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature (p l) (ω s);\n      have coefficient := fun l =>\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O (p l) *\n          (1 / 3) ^ {i | p l i ≠ 0}.card;\n      μ.real\n          {ω |\n            ∃ l,\n              accuracy <\n                |coefficient l -\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply (feature l ω) (reply ω)|} ≤\n        ↑(Fintype.card L) * (2 * Real.exp (-↑(Fintype.card S) * (accuracy - τ) ^ 2 / 2))",
+    "statement_sha256": "968e9cc9f5a79a08e3e984abd44846781d6644a3746fe7acdc64338748e08b0b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizer_training_state_entry": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingState.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState",
+    "note": "Each computational-basis entry of the training state is the product of\nthe respective one-qubit density-matrix entries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s022"
+      }
+    ],
+    "statement": "theorem stabilizer_training_state_entry : ∀ {n : ℕ} (sample : Fin n → Fin 3 × Bool) (x y : Qatlib.Foundations.PureStateMath.Reg n),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample).m x y =\n    ∏ i,\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleQubitStabilizer (sample i).1 (sample i).2).m\n        (fun x_1 => x i) fun x => y i",
+    "statement_sha256": "89c5461dffccb8e53c0b05d24ddfcf8c5867eb9623dfa9629ddaa11cbfb68f2b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizer_training_state_feature": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingState.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState",
+    "note": "The Born expectation of a Pauli word on a physical stabilizer training\nstate is the product of its local features.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s023"
+      }
+    ],
+    "statement": "theorem stabilizer_training_state_feature : ∀ {n : ℕ} (p : Fin n → Fin 4) (sample : Fin n → Fin 3 × Bool),\n  inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p)\n      ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample) =\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p sample",
+    "statement_sha256": "0352c405c60ff7cef3d1265fae5a87c62dc11f15ab25ce3c6569c4b08a4734b6"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_reply_shift_sq_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
@@ -1097,6 +1189,21 @@
     ],
     "statement": "theorem sum_pauli_reply_shift_sq_le : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1),\n  ∑ a,\n      (inner ℝ q.observable\n            ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                q.input) -\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q) ^\n        2 ≤\n    (3 * ε) ^ 2",
     "statement_sha256": "430ae82ceba5ff402cb0d50ba7ac47906ece919c7edeb399d72a0bebf026f3b0"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.training_channel_expectation_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingState.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState",
+    "note": "The actual channel output expectation on a training state is the Pauli\nexpansion of the evolved observable against the physical product features.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s024"
+      }
+    ],
+    "statement": "theorem training_channel_expectation_eq : ∀ {n : ℕ} (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (sample : Fin n → Fin 3 × Bool),\n  inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample)) =\n    ∑ p,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p sample",
+    "statement_sha256": "858c43be0122ef7cce886e069d3eee7da6d32b8e228fd8abdb1fc4fe590bb28f"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.complex_unitary_isCompact": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",

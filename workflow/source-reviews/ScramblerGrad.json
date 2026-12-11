@@ -191,7 +191,7 @@
       "locator": "Appendix F, Eqs. (F1)–(F4) and concluding paragraph",
       "statement": "For a target distribution satisfying (F2), the gradient variance agrees with the exact-design case up to the multiplicative approximation factor stated in Appendix F.",
       "status": "partial",
-      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexamples e006 refute the lower factor at epsilon 3/8 and the upper factor at arbitrarily small positive epsilon. The final variance comparison fails under (F2) in dimension four.",
+      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexamples e006 refute the lower factor at epsilon 3/8 and the upper factor at arbitrarily small positive epsilon. The final variance comparison fails under (F2) in dimension four. Measure domination by the same numerical factors yields a centered variance theorem in any fixed finite dimension (s109). Its hypotheses bound the target probability measure on every measurable set.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubit_strong_design_gradient_variance",
@@ -204,7 +204,7 @@
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "942c4f8dd4248c45c8433f0c065ca0987816a3b8",
+    "lean_commit": "4aa7bb54bd513efc32be69df0a4c2fa117f93fba",
     "consumer_path": "verification/ApproximateVarianceConsumer.lean"
   },
   "errata": [
@@ -1455,6 +1455,16 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshUpperVariance",
         "statement": "theorem two_qubit_walsh_upper_variance_counterexample : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]] (δ : ℝ),\n  0 < δ →\n    have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n    have var := fun μ => ∫ (x : ↥𝐔[Fin 4]), g x ^ 2 ∂μ - (∫ (x : ↥𝐔[Fin 4]), g x ∂μ) ^ 2;\n    ∃ ε ν T,\n      0 < ε ∧\n        ε < δ ∧\n          ε ≤ 3 / 16 ∧\n            MeasureTheory.IsProbabilityMeasure ν ∧\n              (∀ (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n                  T M = QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure ν M) ∧\n                (T -\n                      (1 - ↑ε) •\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl).IsCompletelyPositive ∧\n                  ((1 + ↑ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl -\n                        T).IsCompletelyPositive ∧\n                    (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar < var ν",
         "note": "Even arbitrarily close to the exact-design condition, the strong\ntwo-copy CP sandwich in Appendix F does not bound the actual two-qubit\ngradient variance above by `1 + ε` times its Haar value."
+      }
+    },
+    {
+      "id": "s109",
+      "note": "If the target probability measure lies between the stated multiples of\nnormalized Haar as a measure, the actual learning gradient satisfies the\nsame centered variance comparison in any finite dimension.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_order_gradient_variance",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateVariance",
+        "statement": "theorem measure_order_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (ν : MeasureTheory.Measure ↥𝐔[N]) [MeasureTheory.IsProbabilityMeasure ν] (ε : ℝ),\n  0 ≤ ε →\n    ε ≤ 1 →\n      ENNReal.ofReal (1 - ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤ ν →\n        ν ≤ ENNReal.ofReal (1 + ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar →\n          ∀ (H G : Matrix N N ℂ),\n            G.IsHermitian →\n              ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun v =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                      θ;\n                  have var := fun μ => ∫ (v : ↥𝐔[N]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[N]), g v ∂μ) ^ 2;\n                  (1 - ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤ var ν ∧\n                    var ν ≤ (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "If the target probability measure lies between the stated multiples of\nnormalized Haar as a measure, the actual learning gradient satisfies the\nsame centered variance comparison in any finite dimension."
       }
     }
   ]

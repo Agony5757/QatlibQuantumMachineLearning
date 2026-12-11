@@ -8,6 +8,24 @@
     "statement": "theorem sum_sq_pauli_overlaps : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  A.IsHermitian →\n    ∑ a, (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord a * A).trace.re ^ 2 = 2 ^ n * (A * A).trace.re",
     "statement_sha256": "9f1fdd31a278cb765fc60919ceab52c9245f1071455ca5f5db7f08b649e3562b"
   },
+  "QatlibQuantumMachineLearning.Concepts.Probability.centered_variance_of_measure_bounds": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/VarianceOrder.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.VarianceOrder",
+    "note": "Pointwise bounds on measures give the same multiplicative bounds on the\ncentered variance of every continuous real-valued response.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem centered_variance_of_measure_bounds : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X]\n  (μ ν : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν]\n  (g : X → ℝ),\n  Continuous g →\n    ∀ (ε : ℝ),\n      0 ≤ ε →\n        ε ≤ 1 →\n          ENNReal.ofReal (1 - ε) • μ ≤ ν →\n            ν ≤ ENNReal.ofReal (1 + ε) • μ →\n              have v := fun ρ => ∫ (x : X), g x ^ 2 ∂ρ - (∫ (x : X), g x ∂ρ) ^ 2;\n              (1 - ε) * v μ ≤ v ν ∧ v ν ≤ (1 + ε) * v μ",
+    "statement_sha256": "c05f59e9e91a648f138ea0af0bddbf4606a38d01618c1f8fd82b82ab448dce90"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.centered_variance_order": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/VarianceOrder.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.VarianceOrder",
+    "note": "A multiplicative comparison of expected squares around every center\nalso compares the variances around the respective means.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem centered_variance_order : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X]\n  (μ ν : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν]\n  (g : X → ℝ),\n  Continuous g →\n    ∀ (ε : ℝ),\n      (∀ (a : ℝ),\n          (1 - ε) * ∫ (x : X), (g x - a) ^ 2 ∂μ ≤ ∫ (x : X), (g x - a) ^ 2 ∂ν ∧\n            ∫ (x : X), (g x - a) ^ 2 ∂ν ≤ (1 + ε) * ∫ (x : X), (g x - a) ^ 2 ∂μ) →\n        have v := fun ρ => ∫ (x : X), g x ^ 2 ∂ρ - (∫ (x : X), g x ∂ρ) ^ 2;\n        (1 - ε) * v μ ≤ v ν ∧ v ν ≤ (1 + ε) * v μ",
+    "statement_sha256": "a5912602e20eabfd43d910a0270a8e7c4c724ed55b3f79a0cb1fe93de26277b4"
+  },
   "QatlibQuantumMachineLearning.Concepts.Probability.half_abs_mass_sub_eq_positive_deficit": {
     "file": "QatlibQuantumMachineLearning/Concepts/Probability/PositiveDeficit.lean",
     "module": "QatlibQuantumMachineLearning.Concepts.Probability.PositiveDeficit",
@@ -2924,6 +2942,21 @@
     ],
     "statement": "theorem measure_normalized_ensemble_variance_dim_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] {I : Type u_3} [inst_4 : Fintype I] [inst_5 : MeasurableSpace ↥𝐔[S]] [BorelSpace ↥𝐔[S]]\n  (μ : MeasureTheory.Measure ↥𝐔[S]) [MeasureTheory.IsFiniteMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (p w : I → ℝ) (H : I → Matrix S S ℂ),\n      (∀ (i : I), (H i).IsHermitian) →\n        ∀ (G₀ G : Matrix (S × D) (S × D) ℂ),\n          G.IsHermitian →\n            ∀ (V : ↥𝐔[S × D]),\n              G = ↑V * G₀ * (↑V).conjTranspose →\n                ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : I → S × D → ℂ),\n                  (∀ (i : I), star (ψ i) ⬝ᵥ ψ i = 1) →\n                    (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                      ∀ (A T W L : ℝ),\n                        0 ≤ T →\n                          (∀ (i : I), ‖(H i).trace‖ ≤ A * ↑(Fintype.card S)) →\n                            (∀ (i j : I), ‖(H i * H j).trace‖ ≤ T * ↑(Fintype.card S)) →\n                              (∀ (i : I), 0 ≤ p i) →\n                                ∑ i, p i = 1 →\n                                  (∀ (i : I), |w i| ≤ W) →\n                                    ‖G₀ ^ 2‖ ≤ L →\n                                      have g := fun v =>\n                                        deriv\n                                          (fun t =>\n                                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedEnsembleCost\n                                              (fun i => p i * w i) H ψ (U t) v)\n                                          θ;\n                                      ∫ (v : ↥𝐔[S]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[S]), g v ∂μ) ^ 2 ≤\n                                        8 * W ^ 2 * (T + A ^ 2) * L / ↑(Fintype.card S)",
     "statement_sha256": "d2e189a31f4e347bc1f92f8b0b39d3e453716b666636e469003695c76c3217de"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_order_gradient_variance": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ApproximateVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateVariance",
+    "note": "If the target probability measure lies between the stated multiples of\nnormalized Haar as a measure, the actual learning gradient satisfies the\nsame centered variance comparison in any finite dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s109"
+      }
+    ],
+    "statement": "theorem measure_order_gradient_variance : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (ν : MeasureTheory.Measure ↥𝐔[N]) [MeasureTheory.IsProbabilityMeasure ν] (ε : ℝ),\n  0 ≤ ε →\n    ε ≤ 1 →\n      ENNReal.ofReal (1 - ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤ ν →\n        ν ≤ ENNReal.ofReal (1 + ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar →\n          ∀ (H G : Matrix N N ℂ),\n            G.IsHermitian →\n              ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n                (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have g := fun v =>\n                    deriv\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                      θ;\n                  have var := fun μ => ∫ (v : ↥𝐔[N]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[N]), g v ∂μ) ^ 2;\n                  (1 - ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤ var ν ∧\n                    var ν ≤ (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "116212be2ca3523bccfd3f54f9fe19b4b938c3581244d3fcdc77a848228edcf3"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_product_reference_variance_dim_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReferenceDecomposition.lean",

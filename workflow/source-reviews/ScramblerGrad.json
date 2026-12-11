@@ -98,14 +98,32 @@
       "id": "c006",
       "locator": "Appendix C, Proposition 4, Eqs. (C3)–(C7)",
       "statement": "With the ansatz applied first and the inverse target second, the average derivative of the generalized weighted cost with a reference system vanishes for a unitary 2-design.",
-      "status": "partial",
-      "gap": "Lean proves the finite weighted exact-design case, already using just the first design moment and allowing a dissipative ansatz. Interchange with continuous target-averaging is open.",
+      "status": "proved",
+      "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_reference_cost_deriv_zero",
           "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
           "statement": "theorem mean_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype J] {I : Type u_4} [inst_5 : Fintype I] (weight : J → ℝ) (V : J → ↥𝐔[S]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight V →\n    ∀ (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R)) (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (g : J → ℝ),\n      (∀ (j : J),\n          HasDerivAt\n            (fun t =>\n              ∑ i,\n                p i *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) (V j))\n            (g j) θ) →\n        ∑ j, weight j * g j = 0",
           "note": "For a differentiable weighted training cost in the order used\nin (C3)–(C7), the mean gradient is zero. Any finite first-moment design\nsuffices, and the ansatz channel may be dissipative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_mean_reference_cost_deriv_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+          "statement": "theorem haar_mean_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  [inst_6 : BorelSpace ↥𝐔[S]] (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R))\n  (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (B : I → Matrix (S × R) (S × R) ℂ),\n  (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n    ∫ (V : ↥𝐔[S]),\n        deriv\n          (fun t =>\n            ∑ i,\n              p i * QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n          θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      0",
+          "note": "In the order of Eqs. (C3)–(C7), the mean derivative of the actual\ncost vanishes on normalized Haar targets for a differentiable CPTP\nansatz that acts only on the training system."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_reference_differentiation_commutes",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+          "statement": "theorem haar_reference_differentiation_commutes : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  [inst_6 : BorelSpace ↥𝐔[S]] (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R))\n  (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (B : I → Matrix (S × R) (S × R) ℂ),\n  (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n    deriv\n        (fun t =>\n          ∫ (V : ↥𝐔[S]),\n            ∑ i,\n              p i *\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t)\n                  V ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar)\n        θ =\n      ∫ (V : ↥𝐔[S]),\n        deriv\n          (fun t =>\n            ∑ i,\n              p i * QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n          θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+          "note": "The two sides of the differentiation step in Eq. (C6) agree\non normalized Haar. Averaging first gives a constant cost; taking the\nactual derivative first and averaging gives the same zero separately."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_reference_cost_deriv_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+          "statement": "theorem measure_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  (μ : MeasureTheory.Measure ↥𝐔[S]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R)) (E : ℝ → CPTPMap S S ℂ) (θ : ℝ)\n      (B : I → Matrix (S × R) (S × R) ℂ),\n      (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n        ∫ (V : ↥𝐔[S]),\n            deriv\n              (fun t =>\n                ∑ i,\n                  p i *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n              θ ∂μ =\n          0",
+          "note": "If the matrix entries of the actual output of each training state\nare differentiable, the target-averaged derivative in the channel order\nof Eqs. (C3)–(C7) vanishes under any first-moment target measure."
         }
       ]
     },
@@ -120,7 +138,7 @@
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "f3ebd360ed55e35d9182487477a0124e0b4c858a",
+    "lean_commit": "7fcb623bfcf6b1a7f5c5afda6b0183e3cafd4527",
     "consumer_path": "verification/GeneralizedCostConsumer.lean"
   },
   "errata": [

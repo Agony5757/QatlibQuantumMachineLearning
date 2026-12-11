@@ -2228,6 +2228,38 @@
     "statement": "theorem generator_variance_nonneg : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (χ : N → ℂ), star χ ⬝ᵥ χ = 1 → 0 ≤ QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
     "statement_sha256": "71df0b631803bd211918773af30b83001a65d6e96cb1498c14edf08a2b2b01e9"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_mean_reference_cost_deriv_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+    "note": "In the order of Eqs. (C3)–(C7), the mean derivative of the actual\ncost vanishes on normalized Haar targets for a differentiable CPTP\nansatz that acts only on the training system.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem haar_mean_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  [inst_6 : BorelSpace ↥𝐔[S]] (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R))\n  (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (B : I → Matrix (S × R) (S × R) ℂ),\n  (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n    ∫ (V : ↥𝐔[S]),\n        deriv\n          (fun t =>\n            ∑ i,\n              p i * QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n          θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      0",
+    "statement_sha256": "819628acadc211c43dab164df01aa2df643ebcfd7df776020d811f50165b98ec"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_reference_differentiation_commutes": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+    "note": "The two sides of the differentiation step in Eq. (C6) agree\non normalized Haar. Averaging first gives a constant cost; taking the\nactual derivative first and averaging gives the same zero separately.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem haar_reference_differentiation_commutes : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  [inst_6 : BorelSpace ↥𝐔[S]] (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R))\n  (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (B : I → Matrix (S × R) (S × R) ℂ),\n  (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n    deriv\n        (fun t =>\n          ∫ (V : ↥𝐔[S]),\n            ∑ i,\n              p i *\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t)\n                  V ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar)\n        θ =\n      ∫ (V : ↥𝐔[S]),\n        deriv\n          (fun t =>\n            ∑ i,\n              p i * QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n          θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "a4f6a601f750d0426de6b792ad9198b66cd9323c96b08e76f7848ff0941ae4d1"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ChannelOrderCounterexample.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample",
@@ -2411,6 +2443,22 @@
     ],
     "statement": "theorem measure_design_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  (μ : MeasureTheory.Measure ↥𝐔[N]) [MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (H G : Matrix N N ℂ),\n      G.IsHermitian →\n        ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n          (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n            ∫ (v : ↥𝐔[N]),\n                deriv\n                  (fun t =>\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                  θ ∂μ =\n              0",
     "statement_sha256": "62dab6a13cab1d4a34467e1c4b53e1f68b2c6c43511dc1005bbc425f7f2e0d60"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_reference_cost_deriv_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+    "note": "If the matrix entries of the actual output of each training state\nare differentiable, the target-averaged derivative in the channel order\nof Eqs. (C3)–(C7) vanishes under any first-moment target measure.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem measure_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : MeasurableSpace ↥𝐔[S]] {I : Type u_4} [inst_5 : Fintype I]\n  (μ : MeasureTheory.Measure ↥𝐔[S]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R)) (E : ℝ → CPTPMap S S ℂ) (θ : ℝ)\n      (B : I → Matrix (S × R) (S × R) ℂ),\n      (∀ (i : I) (a b : S × R), HasDerivAt (fun t => ((E t⊗ᶜᵖCPTPMap.id) (ρ i)).m a b) (B i a b) θ) →\n        ∫ (V : ↥𝐔[S]),\n            deriv\n              (fun t =>\n                ∑ i,\n                  p i *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) V)\n              θ ∂μ =\n          0",
+    "statement_sha256": "11e027f4f558fa438777d8d46110bb77f2c2510dc4108e4a2702904956783b88"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_gradient_variance": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarSecondMoment.lean",

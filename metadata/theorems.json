@@ -605,6 +605,253 @@
     "statement": "theorem sampled_axis_accuracy_le_optimum : ∀ {J : Type u_1} {S : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool) (sample : Finset J) (hSample : sample.Nonempty),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore sample hSample\n        (QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label) ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
     "statement_sha256": "ee1c81a586105663e77b6c48c25e1ba17df4a33f7447901941153f248e2ac067"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+    "note": "theorem norm_le : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), ‖↑self.observable‖ ≤ 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem norm_le : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), ‖↑self.observable‖ ≤ 1",
+    "statement_sha256": "d63aacbe4a371e2a854f688451acf250f5048030d455f0f4a4faa29a5e814c2d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.tolerance_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+    "note": "theorem tolerance_nonneg : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), 0 ≤ self.tolerance",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem tolerance_nonneg : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), 0 ≤ self.tolerance",
+    "statement_sha256": "baee39e2e2ac490f871347f0bf6871f6acc4c94ba7b2d5f2c44e28badb5eaa53"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PredictionReduction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionReduction",
+    "note": "With source-level mean square error ε² on the observable list, the mean\npredictor separates the maximally mixed output from every planted Pauli\ndirection in the list. This is the finite-input reduction in Eqs. (37)–(41).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem average_predictor_detects_pauli_preparation : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n))\n  (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n), chosen = some a → a ∈ C) →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n          (∀ (s : S), 0 ≤ p s) →\n            ∑ s, p s = 1 →\n              ∀ (input : S → MState (Qatlib.Foundations.PureStateMath.Reg n))\n                (guess : S → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n                (∀ a ∈ C,\n                    ∑ s,\n                        p s *\n                          (guess s a -\n                              inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable ↑a)\n                                ↑((CPTPMap.replacement\n                                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε\n                                        hPhysical))\n                                    (input s))) ^\n                            2 ≤\n                      ε ^ 2) →\n                  ((∃ a ∈ C, 3 * ε / 2 < ∑ s, p s * guess s a) ↔ chosen.isSome = true)",
+    "statement_sha256": "3d8c0b9a9bbffd01200d5f112d595582ddad20f04e3b935d2ccc9341be5d78ac"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_replacement_prediction": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+    "note": "On a preparation channel, averaging a predictor over a finite input\ndistribution recovers the fixed expectation within the RMS error.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem average_replacement_prediction : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {S : Type u_2} {J : Type u_3}\n  [inst_3 : Fintype S] (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (inputs : S → MState I) (obs : J → HermitianMat I ℂ) (out : MState I) (guess : S → J → ℝ) {ε : ℝ},\n        0 ≤ ε →\n          (∀ (j : J), ∑ s, p s * (guess s j - inner ℝ (obs j) ↑((CPTPMap.replacement out) (inputs s))) ^ 2 ≤ ε ^ 2) →\n            ∀ (j : J), |∑ s, p s * guess s j - inner ℝ (obs j) ↑out| ≤ ε",
+    "statement_sha256": "025299207916096725582ea7c9f44f448ca299f8eec08243148e264911d050f4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.compatible_reply_admissible": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "The oracle that mimics the null answer where possible always returns\nan admissible reply for the specified preparation channel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem compatible_reply_admissible : ∀ {n : ℕ} (out : MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n)),\n  q.accepts (CPTPMap.replacement out) (QatlibQuantumMachineLearning.Papers.ProcessShadow23.compatibleReply out q)",
+    "statement_sha256": "94cfbef8f0252f921005023f00af2a0eeef029f8fa4c36844e3d51c19dc42cf4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizing_pauli_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliPreparation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPreparation",
+    "note": "For every physical input, each nonidentity Pauli has zero expectation\nafter applying the maximally depolarizing channel of Eq. (36).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem depolarizing_pauli_expectation : ∀ {n : ℕ} (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)\n  (input : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable ↑a)\n      ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingOutput n)) input) =\n    0",
+    "statement_sha256": "db6b533b7b7e75f97863c76e058108e23b7c191020b47ec7c6e13d83cd871adf"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "The verdict of a deterministic adaptive tester cannot change on a common\nadmissible transcript. Correctly distinguishing every alternative therefore\nrequires the stated query budget on the exact null transcript.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem deterministic_pauli_query_lower_bound : ∀ {n t : ℕ} (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (policy :\n    (i : Fin t) →\n      (Fin ↑i → ℝ) →\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (verdict : (Fin t → ℝ) → Bool) (nullTranscript : Fin t → ℝ),\n  (∀ (i : Fin t) (history : Fin ↑i → ℝ), (policy i history).tolerance = τ) →\n    (∀ (i : Fin t),\n        nullTranscript i =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (policy i fun j => nullTranscript ⟨↑j, ⋯⟩)) →\n      verdict nullTranscript = false →\n        (∀ a ∈ C,\n            ∀ (transcript : Fin t → ℝ),\n              (∀ (i : Fin t),\n                  (policy i fun j => transcript ⟨↑j, ⋯⟩).accepts\n                    (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                    (transcript i)) →\n                verdict transcript = true) →\n          ↑C.card * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "b20ea2dea04a05c3525cff9710596c590350804e630dcdd273865cbfb6ee3e2a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mean_error_le_of_mean_square": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+    "note": "The finite weighted version of the RMS-to-mean step in Eqs. (38)–(41).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem mean_error_le_of_mean_square : ∀ {S : Type u_2} [inst : Fintype S] (p guess : S → ℝ),\n  (∀ (i : S), 0 ≤ p i) →\n    ∑ i, p i = 1 → ∀ (a : ℝ) {ε : ℝ}, 0 ≤ ε → ∑ i, p i * (guess i - a) ^ 2 ≤ ε ^ 2 → |∑ i, p i * guess i - a| ≤ ε",
+    "statement_sha256": "5c107e1e75d1ee09e20ca24a5626c360161edaf88282990e7aa5da778666865e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_alternatives_rejected_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "A query with positive tolerance τ can rule out at most 9ε²/τ² Pauli\nalternatives when its reply is the exact null response.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem pauli_alternatives_rejected_bound : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  ↑{a ∈ C |\n            ¬q.accepts\n                (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q)}.card *\n      q.tolerance ^ 2 ≤\n    (3 * ε) ^ 2",
+    "statement_sha256": "2170d657eca98b04d3ae14197d1e626dc2131584fa152b538aadd82f211ca370"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_preparation_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliPreparation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPreparation",
+    "note": "For every physical input, the Pauli preparation channel in Eq. (34)\nhas expectation 3ε in the selected direction and zero in every other\nnonidentity Pauli direction, as in Eq. (35).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem pauli_preparation_expectation : ∀ {n : ℕ} (a b : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n) (ε : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (input : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable ↑a)\n      ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation b ε hε)) input) =\n    if a = b then 3 * ε else 0",
+    "statement_sha256": "30eff7aea87aa4a3db8f54383cba23547f15bb3fb4dd8caf106dc903241f4b1b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_reply_shift": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "A Pauli preparation changes a general observable's response by its\nnormalized Pauli trace overlap times the alternative's amplitude.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem pauli_reply_shift : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n) (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1),\n  inner ℝ q.observable\n        ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε)) q.input) -\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q =\n    (2 ^ n)⁻¹ * (3 * ε) * (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord ↑a * ↑q.observable).trace.re",
+    "statement_sha256": "892148e932030c465e9386089e6a7c4be6981506d664b214156e67cb811f387a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_separating_queries_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "A sequence of tolerance-τ queries that rejects the null transcript\nfor every Pauli alternative has length at least |C|τ²/(9ε²), in\nmultiplicative form. Queries may be fixed along a single adaptive path.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem pauli_separating_queries_lower_bound : ∀ {n t : ℕ} (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (queries :\n    Fin t → QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n)),\n  (∀ (i : Fin t), (queries i).tolerance = τ) →\n    (∀ a ∈ C,\n        ∃ i,\n          ¬(queries i).accepts\n              (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (queries i))) →\n      ↑C.card * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "4a3abffc2d8fe760bf6928a8e32cb29f5b2b60bb00909ae386d82b575ca1e5e8"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_word_trace_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliPreparation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPreparation",
+    "note": "Pauli words on n qubits are trace-orthogonal with normalization 2ⁿ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem pauli_word_trace_mul : ∀ {n : ℕ} (a b : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord a * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord b).trace =\n    if a = b then 2 ^ n else 0",
+    "statement_sha256": "2d09294bc079f0aa3b22766ddf89ca8fc9c394c99831caa810f4b68d3ebb2b88"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.randomized_pauli_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "Finite randomized null-transcript bound. The failure evidence for an\nalternative counts seeds on which its admissible oracle can follow the entire\nnull transcript and the verdict is still negative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem randomized_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀\n        (queries :\n          S →\n            Fin t →\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                (Qatlib.Foundations.PureStateMath.Reg n)),\n        (∀ (s : S) (i : Fin t), (queries s i).tolerance = τ) →\n          ∀ (verdict : S → Bool),\n            (∑ s, if verdict s = true then p s else 0) ≤ δ →\n              (∀ a ∈ C,\n                  (∑ s,\n                      if\n                          verdict s = false ∧\n                            ∀ (i : Fin t),\n                              (queries s i).accepts\n                                (CPTPMap.replacement\n                                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (queries s i)) then\n                        p s\n                      else 0) ≤\n                    δ) →\n                ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "e90bac791ff702a174f2d39aea2a7a7a6a008f534e272320963b441a9c3f844d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.replacement_query_iff": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+    "note": "A preparation channel admits exactly the statistical replies determined\nby its output state. Changing the input costs no extra state query.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem replacement_query_iff : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I]\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I) (out : MState I) (reply : ℝ),\n  q.accepts (CPTPMap.replacement out) reply ↔ |reply - inner ℝ q.observable ↑out| ≤ q.tolerance",
+    "statement_sha256": "33c76f76295221e59b02843b2fa56c0f1dd1cec0052b100c145b354e060f95bb"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_reply_shift_sq_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+    "note": "The squared response shifts across all nonidentity Pauli alternatives\nsum to at most 9ε² for a norm-one observable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem sum_pauli_reply_shift_sq_le : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1),\n  ∑ a,\n      (inner ℝ q.observable\n            ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                q.input) -\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q) ^\n        2 ≤\n    (3 * ε) ^ 2",
+    "statement_sha256": "430ae82ceba5ff402cb0d50ba7ac47906ece919c7edeb399d72a0bebf026f3b0"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.conjugate_generator_sq_norm": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/Concentration.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration",

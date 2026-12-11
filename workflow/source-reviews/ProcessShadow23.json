@@ -1,0 +1,203 @@
+{
+  "paper_id": "2310.02075v4",
+  "source": {
+    "url": "https://arxiv.org/abs/2310.02075v4",
+    "sha256": "09116a5ff13f27d52d386a383e8c133018ea530b67b3db180d4449d67e12b30d",
+    "kind": "paper",
+    "version": "v4"
+  },
+  "status": "finite_pauli_model_checked_locally",
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Eq. (35), p. 11",
+      "statement": "The actual Pauli preparation channel has expectation 3ε in the selected nonidentity Pauli direction and zero in every other nonidentity Pauli direction, regardless of input.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_preparation_expectation",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPreparation",
+          "statement": "theorem pauli_preparation_expectation : ∀ {n : ℕ} (a b : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n) (ε : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (input : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable ↑a)\n      ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation b ε hε)) input) =\n    if a = b then 3 * ε else 0",
+          "note": "For every physical input, the Pauli preparation channel in Eq. (34)\nhas expectation 3ε in the selected direction and zero in every other\nnonidentity Pauli direction, as in Eq. (35)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (36), p. 11",
+      "statement": "All nonidentity Pauli expectations of the maximally depolarizing channel vanish for every density-state input.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizing_pauli_expectation",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPreparation",
+          "statement": "theorem depolarizing_pauli_expectation : ∀ {n : ℕ} (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)\n  (input : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable ↑a)\n      ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingOutput n)) input) =\n    0",
+          "note": "For every physical input, each nonidentity Pauli has zero expectation\nafter applying the maximally depolarizing channel of Eq. (36)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Theorem 1, lower-bound reduction, Eqs. (37)–(41), p. 12",
+      "statement": "A predictor satisfying the distribution-average mean-square guarantee for a replacement channel can be averaged to estimate its fixed Pauli expectations and distinguish the hard alternative from the null.",
+      "status": "partial",
+      "gap": "Finite input distributions are proved. Arbitrary measurable distributions and the end-to-end randomized learner interface remain open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionReduction",
+          "statement": "theorem average_predictor_detects_pauli_preparation : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n))\n  (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n), chosen = some a → a ∈ C) →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n          (∀ (s : S), 0 ≤ p s) →\n            ∑ s, p s = 1 →\n              ∀ (input : S → MState (Qatlib.Foundations.PureStateMath.Reg n))\n                (guess : S → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n                (∀ a ∈ C,\n                    ∑ s,\n                        p s *\n                          (guess s a -\n                              inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable ↑a)\n                                ↑((CPTPMap.replacement\n                                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε\n                                        hPhysical))\n                                    (input s))) ^\n                            2 ≤\n                      ε ^ 2) →\n                  ((∃ a ∈ C, 3 * ε / 2 < ∑ s, p s * guess s a) ↔ chosen.isSome = true)",
+          "note": "With source-level mean square error ε² on the observable list, the mean\npredictor separates the maximally mixed output from every planted Pauli\ndirection in the list. This is the finite-input reduction in Eqs. (37)–(41)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_replacement_prediction",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+          "statement": "theorem average_replacement_prediction : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {S : Type u_2} {J : Type u_3}\n  [inst_3 : Fintype S] (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (inputs : S → MState I) (obs : J → HermitianMat I ℂ) (out : MState I) (guess : S → J → ℝ) {ε : ℝ},\n        0 ≤ ε →\n          (∀ (j : J), ∑ s, p s * (guess s j - inner ℝ (obs j) ↑((CPTPMap.replacement out) (inputs s))) ^ 2 ≤ ε ^ 2) →\n            ∀ (j : J), |∑ s, p s * guess s j - inner ℝ (obs j) ↑out| ≤ ε",
+          "note": "On a preparation channel, averaging a predictor over a finite input\ndistribution recovers the fixed expectation within the RMS error."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Theorem 1, Eq. (32), p. 10; Proposition 1, p. 11",
+      "statement": "For every set of M nonidentity Pauli observables, the specified mean-square recovery task has query complexity Ω(Mτ²/ε²) at tolerance τ under the source's constant success requirement.",
+      "status": "partial",
+      "gap": "The deterministic adaptive-path reduction and the finite randomized counting lower bound under explicit null and alternative failure-event control are proved. The complete randomized learning strategy and the arbitrary input-distribution model remain open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+          "statement": "theorem deterministic_pauli_query_lower_bound : ∀ {n t : ℕ} (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (policy :\n    (i : Fin t) →\n      (Fin ↑i → ℝ) →\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (verdict : (Fin t → ℝ) → Bool) (nullTranscript : Fin t → ℝ),\n  (∀ (i : Fin t) (history : Fin ↑i → ℝ), (policy i history).tolerance = τ) →\n    (∀ (i : Fin t),\n        nullTranscript i =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (policy i fun j => nullTranscript ⟨↑j, ⋯⟩)) →\n      verdict nullTranscript = false →\n        (∀ a ∈ C,\n            ∀ (transcript : Fin t → ℝ),\n              (∀ (i : Fin t),\n                  (policy i fun j => transcript ⟨↑j, ⋯⟩).accepts\n                    (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                    (transcript i)) →\n                verdict transcript = true) →\n          ↑C.card * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+          "note": "The verdict of a deterministic adaptive tester cannot change on a common\nadmissible transcript. Correctly distinguishing every alternative therefore\nrequires the stated query budget on the exact null transcript."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.randomized_pauli_query_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+          "statement": "theorem randomized_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀\n        (queries :\n          S →\n            Fin t →\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                (Qatlib.Foundations.PureStateMath.Reg n)),\n        (∀ (s : S) (i : Fin t), (queries s i).tolerance = τ) →\n          ∀ (verdict : S → Bool),\n            (∑ s, if verdict s = true then p s else 0) ≤ δ →\n              (∀ a ∈ C,\n                  (∑ s,\n                      if\n                          verdict s = false ∧\n                            ∀ (i : Fin t),\n                              (queries s i).accepts\n                                (CPTPMap.replacement\n                                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (queries s i)) then\n                        p s\n                      else 0) ≤\n                    δ) →\n                ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+          "note": "Finite randomized null-transcript bound. The failure evidence for an\nalternative counts seeds on which its admissible oracle can follow the entire\nnull transcript and the verdict is still negative."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
+      "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
+      "status": "open",
+      "gap": "The low-degree truncation and reconstruction guarantee under local Clifford invariance and the full estimator have not been proved.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "Definition 17, Eq. (27), p. 9; Proposition 1, oracle reduction, p. 11",
+      "statement": "Ignoring the input to a replacement channel, a tolerance-τ process query has the same admissible replies as a state statistical query on its fixed output.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.replacement_query_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+          "statement": "theorem replacement_query_iff : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I]\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I) (out : MState I) (reply : ℝ),\n  q.accepts (CPTPMap.replacement out) reply ↔ |reply - inner ℝ q.observable ↑out| ≤ q.tolerance",
+          "note": "A preparation channel admits exactly the statistical replies determined\nby its output state. Changing the input costs no extra state query."
+        }
+      ]
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The oracle that mimics the null answer where possible always returns\nan admissible reply for the specified preparation channel.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.compatible_reply_admissible",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+        "statement": "theorem compatible_reply_admissible : ∀ {n : ℕ} (out : MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n)),\n  q.accepts (CPTPMap.replacement out) (QatlibQuantumMachineLearning.Papers.ProcessShadow23.compatibleReply out q)",
+        "note": "The oracle that mimics the null answer where possible always returns\nan admissible reply for the specified preparation channel."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The finite weighted version of the RMS-to-mean step in Eqs. (38)–(41).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mean_error_le_of_mean_square",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+        "statement": "theorem mean_error_le_of_mean_square : ∀ {S : Type u_2} [inst : Fintype S] (p guess : S → ℝ),\n  (∀ (i : S), 0 ≤ p i) →\n    ∑ i, p i = 1 → ∀ (a : ℝ) {ε : ℝ}, 0 ≤ ε → ∑ i, p i * (guess i - a) ^ 2 ≤ ε ^ 2 → |∑ i, p i * guess i - a| ≤ ε",
+        "note": "The finite weighted version of the RMS-to-mean step in Eqs. (38)–(41)."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The query observable has operator norm at most one, as required in Definition 17.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.norm_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+        "statement": "theorem norm_le : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), ‖↑self.observable‖ ≤ 1",
+        "note": "The query observable has operator norm at most one, as required in Definition 17."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "A query with positive tolerance τ can rule out at most 9ε²/τ² Pauli\nalternatives when its reply is the exact null response.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_alternatives_rejected_bound",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+        "statement": "theorem pauli_alternatives_rejected_bound : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  ↑{a ∈ C |\n            ¬q.accepts\n                (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q)}.card *\n      q.tolerance ^ 2 ≤\n    (3 * ε) ^ 2",
+        "note": "A query with positive tolerance τ can rule out at most 9ε²/τ² Pauli\nalternatives when its reply is the exact null response."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "A Pauli preparation changes a general observable's response by its\nnormalized Pauli trace overlap times the alternative's amplitude.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_reply_shift",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+        "statement": "theorem pauli_reply_shift : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n) (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1),\n  inner ℝ q.observable\n        ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε)) q.input) -\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q =\n    (2 ^ n)⁻¹ * (3 * ε) * (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord ↑a * ↑q.observable).trace.re",
+        "note": "A Pauli preparation changes a general observable's response by its\nnormalized Pauli trace overlap times the alternative's amplitude."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "A sequence of tolerance-τ queries that rejects the null transcript\nfor every Pauli alternative has length at least |C|τ²/(9ε²), in\nmultiplicative form. Queries may be fixed along a single adaptive path.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_separating_queries_lower_bound",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+        "statement": "theorem pauli_separating_queries_lower_bound : ∀ {n t : ℕ} (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (queries :\n    Fin t → QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n)),\n  (∀ (i : Fin t), (queries i).tolerance = τ) →\n    (∀ a ∈ C,\n        ∃ i,\n          ¬(queries i).accepts\n              (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (queries i))) →\n      ↑C.card * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+        "note": "A sequence of tolerance-τ queries that rejects the null transcript\nfor every Pauli alternative has length at least |C|τ²/(9ε²), in\nmultiplicative form. Queries may be fixed along a single adaptive path."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "Pauli words on n qubits are trace-orthogonal with normalization 2ⁿ.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_word_trace_mul",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPreparation",
+        "statement": "theorem pauli_word_trace_mul : ∀ {n : ℕ} (a b : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord a * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord b).trace =\n    if a = b then 2 ^ n else 0",
+        "note": "Pauli words on n qubits are trace-orthogonal with normalization 2ⁿ."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "The squared response shifts across all nonidentity Pauli alternatives\nsum to at most 9ε² for a norm-one observable.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_reply_shift_sq_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
+        "statement": "theorem sum_pauli_reply_shift_sq_le : ∀ {n : ℕ}\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (ε : ℝ) (hε : 3 * ε ∈ Set.Icc (-1) 1),\n  ∑ a,\n      (inner ℝ q.observable\n            ↑((CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                q.input) -\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply q) ^\n        2 ≤\n    (3 * ε) ^ 2",
+        "note": "The squared response shifts across all nonidentity Pauli alternatives\nsum to at most 9ε² for a norm-one observable."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "The query tolerance is nonnegative, as required in Definition 17.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.tolerance_nonneg",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
+        "statement": "theorem tolerance_nonneg : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), 0 ≤ self.tolerance",
+        "note": "The query tolerance is nonnegative, as required in Definition 17."
+      }
+    }
+  ],
+  "evidence": {
+    "lean_commit": "2ad7b52011f5259b5a872733c37f3d32a7bf9b2e",
+    "consumer_path": "verification/PauliPreparationConsumer.lean"
+  }
+}

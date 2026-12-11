@@ -105,4 +105,53 @@ theorem pilot_fraction_can_overestimate :
     rw [same_bad, h, n]
     norm_num [Nat.choose_one_right]
 
+/-- For a singleton pilot, the retained score is its percentile threshold and the
+estimated good-axis fraction is one. The resulting uncapped plug-in budget at
+failure level `exp (-3)` is three. With two further uniform distinct draws,
+the fixed perfect-accuracy threshold is missed with probability one quarter.
+Each equally likely pair records the pilot axis and the omitted axis. -/
+theorem singleton_pilot_fixed_optimum_miss :
+    let score := coordinateAccuracy oneGoodAxis id
+    let runs := (Finset.univ : Finset (Fin 4 × Fin 4)).filter
+      (fun pair => pair.1 ≠ pair.2)
+    (∀ pilot : Fin 4,
+      goodAxisFraction {pilot} (fun axis => score pilot ≤ score axis) = 1) ∧
+    ⌈(1 : ℝ)⁻¹ * Real.log (1 / Real.exp (-3))⌉₊ = 3 ∧
+    (((runs.filter fun pair =>
+      ¬ ∃ axis ∈ (Finset.univ : Finset (Fin 4)).erase pair.2, 1 ≤ score axis).card : ℝ)
+      / runs.card = 1 / 4) ∧
+    Real.exp (-3) < 1 / 4 := by
+  classical
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro pilot
+    have keep : ({pilot} : Finset (Fin 4)).filter (fun axis =>
+        coordinateAccuracy oneGoodAxis id pilot ≤ coordinateAccuracy oneGoodAxis id axis) =
+        {pilot} := by
+      ext axis
+      simp only [Finset.mem_filter, Finset.mem_singleton]
+      exact ⟨And.left, fun equal => equal ▸ ⟨rfl, le_rfl⟩⟩
+    rw [goodAxisFraction, keep]
+    simp
+  · rw [one_div, ← Real.exp_neg, neg_neg, Real.log_exp]
+    norm_num
+  · let runs := (Finset.univ : Finset (Fin 4 × Fin 4)).filter
+      (fun pair => pair.1 ≠ pair.2)
+    have good_iff (axis : Fin 4) : 1 ≤ coordinateAccuracy oneGoodAxis id axis ↔ axis = 0 := by
+      rw [coordinate_accuracy_one_good]
+      by_cases h : axis = 0 <;> norm_num [h]
+    have miss (pair : Fin 4 × Fin 4) :
+        (¬ ∃ axis ∈ (Finset.univ : Finset (Fin 4)).erase pair.2,
+          1 ≤ coordinateAccuracy oneGoodAxis id axis) ↔ pair.2 = 0 := by
+      simp [good_iff, eq_comm]
+    have count : (runs.filter fun pair => pair.2 = 0).card = 3 := by decide
+    have total : runs.card = 12 := by decide
+    change (((runs.filter fun pair =>
+      ¬ ∃ axis ∈ (Finset.univ : Finset (Fin 4)).erase pair.2,
+        1 ≤ coordinateAccuracy oneGoodAxis id axis).card : ℝ) / runs.card = 1 / 4)
+    simp only [miss, count, total]
+    norm_num
+  · rw [Real.exp_neg, inv_lt_comm₀ (Real.exp_pos _) (by norm_num)]
+    linarith [Real.add_one_lt_exp (show (3 : ℝ) ≠ 0 by norm_num)]
+
 end QatlibQuantumMachineLearning.Papers.KernelAccuracy

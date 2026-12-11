@@ -29,3 +29,15 @@ example :
     (fun sample => if (0 : Fin 4) ∈ sample then (1 : ℝ) else 1 / 2) 2 (by decide)
     (error := 1 / 5) (by norm_num) using 1
   norm_num
+
+open scoped Classical in
+example :
+    let runs := (Finset.univ : Finset (Fin 4 × Fin 4)).filter (fun pair => pair.1 ≠ pair.2)
+    Real.exp (-3) <
+      (((runs.filter fun pair =>
+        ¬ ∃ axis ∈ (Finset.univ : Finset (Fin 4)).erase pair.2,
+          1 ≤ coordinateAccuracy oneGoodAxis id axis).card : ℝ) / runs.card) := by
+  have witness := singleton_pilot_fixed_optimum_miss
+  dsimp only at witness ⊢
+  rw [witness.2.2.1]
+  exact witness.2.2.2

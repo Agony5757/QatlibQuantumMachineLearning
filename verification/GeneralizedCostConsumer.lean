@@ -1,3 +1,4 @@
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateMeanCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance
@@ -26,6 +27,15 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check haar_product_reference_variance_dim_le
 #check finite_unitary_targets_match_second_measure
 #check finite_product_reference_variance_dim_le
+
+/-- An ordinary consumer can instantiate the approximate-design example
+with epsilon one half and obtain a mean actual derivative of one third. -/
+example [MeasurableSpace (Matrix.unitaryGroup Bool ℂ)] [BorelSpace (Matrix.unitaryGroup Bool ℂ)] :
+    ∃ ν : Measure (Matrix.unitaryGroup Bool ℂ), IsProbabilityMeasure ν ∧
+      (∫ v, deriv (fun t => qubitTiltCost t v) 0 ∂ν) = 1 / 3 := by
+  obtain ⟨ν, _, _, hν, _, _, _, _, hMean, _⟩ :=
+    strong_approx_design_nonzero_mean (1 / 2) (by norm_num) (by norm_num)
+  exact ⟨ν, hν, by simpa only [mul_one_div, mul_one, div_self (by norm_num : (2 : ℝ) ≠ 0)] using hMean⟩
 
 /-- Instantiate the actual derivative bound with (n) qubits in S and
 an independent finite dilation. The bound retains the physical (2^n) denominator. -/

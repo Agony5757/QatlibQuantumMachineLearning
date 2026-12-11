@@ -3687,6 +3687,134 @@
     "statement": "theorem total_variance_split : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y) (f : X → Y → ℝ),\n  ((p.expect fun x => q.variance (f x)) + p.variance fun x => q.expect (f x)) =\n    (p.expect fun x => q.expect fun y => f x y ^ 2) - (p.expect fun x => q.expect (f x)) ^ 2",
     "statement_sha256": "423984e9e4b07adcfc5fa59c3f1ac7891b613b3a9ae8c0409c42c0aa85ade4f9"
   },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.corollary1_three_bp_sources": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "**Corollary 1 (Eq. 65)**:\nFor a simple DLA with exact variance `Var = P_g(ρ) P_g(O) / dim(g)` satisfying `0 ≤ P_g(ρ) ≤ 1`,\n`0 ≤ P_g(O) ≤ 2^n`, and `1 ≤ dim(g)`:\n1. (Expressiveness) If `dim(g) ≥ c₀ * b^n` with `c₀ > 0`, `b > 2`, then\n   `Var ≤ (1 / c₀) * (b / 2)^(-n)`;\n2. (Initial-state generalized entanglement) If `P_g(ρ) ≤ (1 / c₀) * b^(-n)` with `c₀ > 0`, `b > 2`,\n   then `Var ≤ (1 / c₀) * (b / 2)^(-n)`;\n3. (Observable generalized nonlocality) If `P_g(O) ≤ (1 / c₀) * b^(-n)` with `c₀ > 0`, `b > 2`,\n   then `Var ≤ (1 / c₀) * b^(-n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem corollary1_three_bp_sources : ∀ (n : ℕ) {Pρ PO dimG c₀ b : ℝ},\n  0 ≤ Pρ →\n    Pρ ≤ 1 →\n      0 ≤ PO →\n        PO ≤ 2 ^ n →\n          1 ≤ dimG →\n            0 < c₀ →\n              2 < b →\n                (c₀ * b ^ n ≤ dimG → Pρ * PO / dimG ≤ 1 / c₀ * ((b / 2) ^ n)⁻¹) ∧\n                  (Pρ ≤ 1 / c₀ * (b ^ n)⁻¹ → Pρ * PO / dimG ≤ 1 / c₀ * ((b / 2) ^ n)⁻¹) ∧\n                    (PO ≤ 1 / c₀ * (b ^ n)⁻¹ → Pρ * PO / dimG ≤ 1 / c₀ * (b ^ n)⁻¹)",
+    "statement_sha256": "59a1f36552aac79f7d3a2da7b2eca8374b484b990288d3bed52906abb67db03f"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner_hermitian_eq_ofReal": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "For Hermitian matrices `X, Y`, `hsInner X Y` equals its real part coerced to `ℂ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem hsInner_hermitian_eq_ofReal : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {X Y : Matrix A A ℂ},\n  X.IsHermitian →\n    Y.IsHermitian →\n      QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner X Y =\n        ↑(QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner X Y).re",
+    "statement_sha256": "03130b0f0d2031555bdedce0a83cd105caf0859a30181bc125fd39fc7513278d"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.hsNormSq_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "For any matrix `X`, `Re Tr(Xᴴ X) = ∑_{a,b} ‖X_{ab}‖² ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem hsNormSq_nonneg : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (X : Matrix A A ℂ),\n  0 ≤ (QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner X X).re",
+    "statement_sha256": "d76a20c72728f892898673b0d66b7fe1cb8780d9b0a5f33888b2d6263ced29f5"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma1_commuting_loss_flat": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "**Lemma 1 (Eq. 41)**: If either `O` or `ρ` commutes with every unitary `U` in the support\nof an ensemble `μ` (`U ∈ unitaryGroup A ℂ`), then `ℓ_U(ρ, O) = Re Tr(ρ O)` identically,\nso `E_μ[ℓ] = Re Tr(ρ O)` and `Var_μ[ℓ] = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem lemma1_commuting_loss_flat : ∀ {A : Type u_1} {Θ : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype Θ]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Θ) (U : Θ → Matrix A A ℂ),\n  (∀ (θ : Θ), U θ ∈ 𝐔[A]) →\n    ∀ (ρ O : Matrix A A ℂ),\n      ((∀ (θ : Θ), U θ * ρ = ρ * U θ) ∨ ∀ (θ : Θ), O * U θ = U θ * O) →\n        (∀ (θ : Θ), QatlibQuantumMachineLearning.Papers.LieBarren23.vqaLoss ρ O (U θ) = (ρ * O).trace.re) ∧\n          (μ.expect fun θ => QatlibQuantumMachineLearning.Papers.LieBarren23.vqaLoss ρ O (U θ)) = (ρ * O).trace.re ∧\n            (μ.expect fun θ =>\n                (QatlibQuantumMachineLearning.Papers.LieBarren23.vqaLoss ρ O (U θ) -\n                    μ.expect fun θ' => QatlibQuantumMachineLearning.Papers.LieBarren23.vqaLoss ρ O (U θ')) ^\n                  2) =\n              0",
+    "statement_sha256": "e1981cccd1a170ab1e85533d2e503b52da7e0a30072302a9583a9ca19e5e3d77"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.lemma4_gPurity_eq_trace_and_bessel": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "**Lemma 4 & Bessel bound (Eqs. 7, 60–61, 65)**:\nFor any HS-orthonormal Hermitian basis `{B_j}_{j=1}^d` of `i g` and Hermitian operator `H`:\n1. `P_g(H) = Re Tr(H_g²)` (exact `g`-purity identity, Eq. 7 / Eq. 61);\n2. `0 ≤ P_g(H) ≤ Re Tr(H²)` (Bessel inequality `P_g(H) ≤ ‖H‖₂²`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem lemma4_gPurity_eq_trace_and_bessel : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {d : ℕ} (B : Fin d → Matrix A A ℂ),\n  (∀ (j : Fin d), (B j).IsHermitian) →\n    (∀ (j k : Fin d), QatlibQuantumMachineLearning.Papers.LieBarren23.hsInner (B j) (B k) = if j = k then 1 else 0) →\n      ∀ (H : Matrix A A ℂ),\n        H.IsHermitian →\n          QatlibQuantumMachineLearning.Papers.LieBarren23.gPurity B H =\n              (QatlibQuantumMachineLearning.Papers.LieBarren23.gProj B H *\n                    QatlibQuantumMachineLearning.Papers.LieBarren23.gProj B H).trace.re ∧\n            0 ≤ QatlibQuantumMachineLearning.Papers.LieBarren23.gPurity B H ∧\n              QatlibQuantumMachineLearning.Papers.LieBarren23.gPurity B H ≤ (H * H).trace.re",
+    "statement_sha256": "f984d713079508a42c1ca1e2ea350b5ef2d5cabc6d599e35938aa627e8644360"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem1_reductive_dla_mean_and_var": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "**Theorem 1 & Proposition 1 (Eqs. 8–10, 40)**:\nSuppose the loss decomposes across the reductive DLA ideals `g = g_1 ⊕ ... ⊕ g_{k-1} ⊕ g_k` as\n`ℓ(θ) = c_center + ∑_j ℓ_j(θ)`, where the center contribution `c_center` is constant, each simple\nideal component `ℓ_j` has zero mean (`E[ℓ_j] = 0`) and exact second moment\n`E[ℓ_j²] = P_{g_j}(ρ) P_{g_j}(O) / dim(g_j)`, and distinct simple ideals are uncorrelated\n(`E[ℓ_j ℓ_l] = 0` for `j ≠ l`). Then:\n1. `E[ℓ] = c_center` (vanishing when `c_center = 0`, i.e., centerless DLA);\n2. `Var[ℓ] = ∑_j P_{g_j}(ρ) P_{g_j}(O) / dim(g_j)` (Eq. 9).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem theorem1_reductive_dla_mean_and_var : ∀ {Θ : Type u_1} [inst : Fintype Θ] {k : ℕ} (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Θ) (cCenter : ℝ)\n  (comp : Fin k → Θ → ℝ) (Pρ PO dimG : Fin k → ℝ),\n  (∀ (j : Fin k), μ.expect (comp j) = 0) →\n    (∀ (j : Fin k), (μ.expect fun θ => comp j θ ^ 2) = Pρ j * PO j / dimG j) →\n      (∀ (j l : Fin k), j ≠ l → (μ.expect fun θ => comp j θ * comp l θ) = 0) →\n        have loss := fun θ => cCenter + ∑ j, comp j θ;\n        μ.expect loss = cCenter ∧ (μ.expect fun θ => (loss θ - μ.expect loss) ^ 2) = ∑ j, Pρ j * PO j / dimG j",
+    "statement_sha256": "d8b70e2bab388378845c3e531cab98d4c4d221b4e34131906975c5cb5f2b8660"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.theorem3_approx_design_variance_diff": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "**Theorem 3 (Eqs. 87–91)**:\nGiven finite-depth and Haar-`G` first and second moments `m1L, m2L, m1G, m2G` satisfying\n`|m2L - m2G| ≤ A2 * normO^2`, `|m1L - m1G| ≤ A1 * normO`, and `|m1L + m1G| ≤ 2 * normO`\n(`normO ≥ 0`), the variance deviation satisfies:\n`|(m2L - m1L^2) - (m2G - m1G^2)| ≤ (A2 + 2 * A1) * normO^2`.\nIn particular, for an `ε`-approximate `G` 2-design (`A1 ≤ ε`, `A2 ≤ ε`), the variance error is\nat most `3 * ε * normO^2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem theorem3_approx_design_variance_diff : ∀ {m1L m2L m1G m2G A1 A2 normO : ℝ},\n  0 ≤ normO →\n    |m2L - m2G| ≤ A2 * normO ^ 2 →\n      |m1L - m1G| ≤ A1 * normO → |m1L + m1G| ≤ 2 * normO → |m2L - m1L ^ 2 - (m2G - m1G ^ 2)| ≤ (A2 + 2 * A1) * normO ^ 2",
+    "statement_sha256": "11c8d9a628890f23127eaf024d026bbabdad550e328eadbe2be26963a3ecd195"
+  },
+  "QatlibQuantumMachineLearning.Papers.LieBarren23.trace_mul_hermitian_real": {
+    "file": "QatlibQuantumMachineLearning/Papers/LieBarren23/DLAVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance",
+    "note": "Trace of the product of two Hermitian matrices is real: `star (Tr(X Y)) = Tr(X Y)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LieBarren23"
+      }
+    ],
+    "statement": "theorem trace_mul_hermitian_real : ∀ {A : Type u_1} [inst : Fintype A] [DecidableEq A] {X Y : Matrix A A ℂ},\n  X.IsHermitian → Y.IsHermitian → star (X * Y).trace = (X * Y).trace",
+    "statement_sha256": "7f78a85f1a492931f2263d7829f00ff43d88692df6f817677609df3539d10e54"
+  },
   "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent_isHermitian": {
     "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
     "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
@@ -4647,6 +4775,234 @@
     ],
     "statement": "theorem trace_pauliWord_mul : ∀ {n : ℕ} (u w : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord u * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w).trace =\n    if u = w then 2 ^ n else 0",
     "statement_sha256": "946589e7475d78a21eb4839c20bb038c1cd5ea2ad845de5d86ff5d618a1add3e"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.abs_dotProduct_le_vecNorm_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Cauchy–Schwarz inequality `|v ⬝ᵥ h| ≤ ‖v‖ * ‖h‖` on `Fin m → ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem abs_dotProduct_le_vecNorm_mul : ∀ {m : ℕ} (v h : Fin m → ℝ),\n  |v ⬝ᵥ h| ≤\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v *\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h",
+    "statement_sha256": "016c8e24943175072fcbb90cd64b648a21946e9cb90e55c8fb8c1add757a0908"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.corollary1_orthogonal_compose_contractive": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "**Corollary 1 (Eq. 18)**:\nIf `M` contracts coherence norm by `r` (`‖M v‖ ≤ r ‖v‖`) and `O` is orthogonal\n(`‖O v‖ = ‖v‖` for all `v`), then both `M O` and `O M` contract coherence norm by `r`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem corollary1_orthogonal_compose_contractive : ∀ {m : ℕ} (M O : Matrix (Fin m) (Fin m) ℝ) {r : ℝ},\n  (∀ (v : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n    (∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (O.mulVec v) =\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n      ∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((M * O).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ∧\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((O * M).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "f4e087ed420aa36595b3ac36d3f7453aa3d023ce2137ea0f7237de7f018513b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredCoherence_decomp": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Exact affine decomposition `v_L = Ω_L ... Ω_1 v_0 + d_L` (Eq. 43a).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem layeredCoherence_decomp : ∀ {m : ℕ} (L : ℕ) (Ω : Fin L → Matrix (Fin m) (Fin m) ℝ) (c : Fin L → Fin m → ℝ) (v0 : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredCoherence L Ω c v0 =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredHomog L Ω v0 +\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredShift L Ω c",
+    "statement_sha256": "c39b5de530bf6c19af3103c72ff980d0622a7aebbcb70a302bf11172fb5e532c"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredHomog_norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Homogeneous contraction bound `‖Ω_L ... Ω_1 v_0‖ ≤ p^L ‖v_0‖` when each layer contracts by `p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c004"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem layeredHomog_norm_le : ∀ {m : ℕ} {p : ℝ},\n  0 ≤ p →\n    ∀ (L : ℕ) (Ω : Fin L → Matrix (Fin m) (Fin m) ℝ),\n      (∀ (l : Fin L) (v : Fin m → ℝ),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((Ω l).mulVec v) ≤\n            p * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n        ∀ (v0 : Fin m → ℝ),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n              (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredHomog L Ω v0) ≤\n            p ^ L * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v0",
+    "statement_sha256": "a7939c18e11c2ef41313274a6fe0b72d4522d97beb23656ab3f999b02cd48c50"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredShift_norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Geometric series upper bound on the accumulated non-unital shift `d_L` (Eq. 50):\nif `‖Ω_l v‖ ≤ p ‖v‖` (`0 ≤ p < 1`) and `‖c_l‖ ≤ C_d`, then\n`‖d_L‖ ≤ C_d * (1 - p^L) / (1 - p) ≤ C_d / (1 - p)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem layeredShift_norm_le : ∀ {m : ℕ} {p Cd : ℝ},\n  0 ≤ p →\n    p < 1 →\n      0 ≤ Cd →\n        ∀ (L : ℕ) (Ω : Fin L → Matrix (Fin m) (Fin m) ℝ) (c : Fin L → Fin m → ℝ),\n          (∀ (l : Fin L) (v : Fin m → ℝ),\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((Ω l).mulVec v) ≤\n                p * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n            (∀ (l : Fin L), QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (c l) ≤ Cd) →\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n                    (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredShift L Ω c) ≤\n                  Cd * (1 - p ^ L) / (1 - p) ∧\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n                    (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredShift L Ω c) ≤\n                  Cd / (1 - p)",
+    "statement_sha256": "681d5808c27bb9765e39f14d25c511fe0613e8745479b40b73fae103e52c078f"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.lemma3_hs_contractive_iff_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "**Lemma 3 (Eq. 17c–d)**:\nAn affine map `v ↦ M v + c` is `r`-contractive in coherence norm (`‖(M v₁ + c) - (M v₂ + c)‖ ≤ r ‖v₁ - v₂‖`\nfor all `v₁, v₂`) if and only if the linear part `M` satisfies `‖M v‖ ≤ r ‖v‖` for all `v`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem lemma3_hs_contractive_iff_linear : ∀ {m : ℕ} (M : Matrix (Fin m) (Fin m) ℝ) (c : Fin m → ℝ) (r : ℝ),\n  (∀ (v₁ v₂ : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v₁ -\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v₂) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (v₁ - v₂)) ↔\n    ∀ (v : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "b135ae42f0c3d65e372665a225becce0047d07a9b13f821204051d739f3b2c39"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_lemma2_unital_zero_shift_and_purity": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "**Proposition 1 & Lemma 2 (Eqs. 14b, 16a–b)**:\n1. For any unital channel (`N(I) = I`) and traceless nice operator basis `{F_i}` (`Tr(F_i) = 0`),\n   the affine shift vector vanishes: `c_i = (1 / d) Tr(F_i N(I)) = 0`;\n2. Given purity `P = 1 / d + ‖v‖²`, purity nonincrease `P' ≤ P` is equivalent to coherence-norm\n   nonincrease `‖v'‖ ≤ ‖v‖`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem prop1_lemma2_unital_zero_shift_and_purity : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {m : ℕ} (d : ℝ) (F : Fin m → Matrix A A ℂ),\n  (∀ (i : Fin m), (F i).trace = 0) →\n    ∀ (NI : Matrix A A ℂ),\n      NI = 1 →\n        ∀ (v v' : Fin m → ℝ),\n          (∀ (i : Fin m), 1 / d * (F i * NI).trace.re = 0) ∧\n            (1 / d + QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v' ≤\n                1 / d + QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v ↔\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v' ≤\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v)",
+    "statement_sha256": "6e6b8c7f77699f8ae1d07498c37048401d20cfc462cad5278d6de18b57238999"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem1_and_nils_interval": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "**Theorem 1 & Corollary 2 (Noise-Induced Limit Set, Eqs. 48, 50–52)**:\nFor cost `C(θ) = c0 + v_L ⬝ᵥ h` and shift center `C_L = c0 + d_L ⬝ᵥ h`, under per-layer\ncontraction `p ∈ [0, 1)` and shift bound `‖c_l‖ ≤ C_d`:\n1. `|C(θ) - C_L| ≤ ‖h‖ * p^L * ‖v_0‖` (exponential concentration onto `C_L`, Theorem 1);\n2. `C_L ∈ [c0 - Λ_∞, c0 + Λ_∞]` where `Λ_∞ = ‖h‖ * C_d / (1 - p)` (NILS interval, Corollary 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem theorem1_and_nils_interval : ∀ {m L : ℕ} {p Cd : ℝ},\n  0 ≤ p →\n    p < 1 →\n      0 ≤ Cd →\n        ∀ (Ω : Fin L → Matrix (Fin m) (Fin m) ℝ) (c : Fin L → Fin m → ℝ),\n          (∀ (l : Fin L) (v : Fin m → ℝ),\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((Ω l).mulVec v) ≤\n                p * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n            (∀ (l : Fin L), QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (c l) ≤ Cd) →\n              ∀ (v0 h : Fin m → ℝ) (c0 : ℝ),\n                have vL := QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredCoherence L Ω c v0;\n                have dL := QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredShift L Ω c;\n                have Λinf := QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h * Cd / (1 - p);\n                |c0 + vL ⬝ᵥ h - (c0 + dL ⬝ᵥ h)| ≤\n                    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h *\n                      (p ^ L * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v0) ∧\n                  c0 - Λinf ≤ c0 + dL ⬝ᵥ h ∧ c0 + dL ⬝ᵥ h ≤ c0 + Λinf",
+    "statement_sha256": "8158904a470c584aee59b1e08f2044181b21661f44ddbbb882622f479418dedd"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem2_unital_nibp_gradient_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "**Theorem 2 (Eqs. 60–64)**:\nFor unital contractive circuits (`c_l = 0` on both parameter-shifted branches `Ω⁺, Ω⁻` with\ncontraction factor `r ∈ [0, 1)` and `‖v_0‖ ≤ 1`), the parameter-shift gradient\n`g = (1 / 2) ((v_L⁺ - v_L⁻) ⬝ᵥ h)` satisfies `|g| ≤ ‖h‖ * r^L`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem theorem2_unital_nibp_gradient_bound : ∀ {m L : ℕ} {r : ℝ},\n  0 ≤ r →\n    ∀ (Ωp Ωm : Fin L → Matrix (Fin m) (Fin m) ℝ),\n      (∀ (l : Fin L) (v : Fin m → ℝ),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((Ωp l).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n        (∀ (l : Fin L) (v : Fin m → ℝ),\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((Ωm l).mulVec v) ≤\n              r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n          ∀ (v0 h : Fin m → ℝ),\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v0 ≤ 1 →\n              |1 / 2 *\n                    (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredHomog L Ωp v0 -\n                        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredHomog L Ωm v0) ⬝ᵥ\n                      h| ≤\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h * r ^ L",
+    "statement_sha256": "dfcdf163e6d2c763b71360ffb361218904fec621b4118ad5af88259f83bac1ea"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem3_nonunital_late_layer_decomp": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "**Theorem 3 (Eqs. 76–79)**:\nSplitting the parameter-shift coherence difference at layer `l` after suffix transformation `T_tail`\ninto initial-state memory `w̃_L = T_tail *ᵥ (ΔΩ *ᵥ w_pre)` and accumulated non-unital shift signal\n`ẽ_L = T_tail *ᵥ (ΔΩ *ᵥ d_pre)`:\n1. The initial-state contribution vanishes exponentially `‖w̃_L‖ ≤ 2 p^L` whenever\n   `‖T_tail v‖ ≤ p_tail ‖v‖`, `‖ΔΩ v‖ ≤ 2 p_l ‖v‖`, `‖w_pre‖ ≤ p_pre`, with `p_tail * p_l * p_pre = p^L`;\n2. If the tail layers preserve singular value lower bound `‖T_tail v‖ ≥ σ_tail ‖v‖`, the\n   shift-driven late-layer gradient vector obeys `‖ẽ_L‖ ≥ σ_tail ‖ΔΩ *ᵥ d_pre‖` and\n   `‖ṽ_L‖ ≥ σ_tail ‖ΔΩ *ᵥ d_pre‖ - 2 p^L`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem theorem3_nonunital_late_layer_decomp : ∀ {m : ℕ} (T_tail ΔΩ : Matrix (Fin m) (Fin m) ℝ) (w_pre d_pre : Fin m → ℝ) {p_tail p_l p_pre σ_tail : ℝ},\n  0 ≤ p_tail →\n    0 ≤ p_l →\n      (∀ (v : Fin m → ℝ),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T_tail.mulVec v) ≤\n            p_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n        (∀ (v : Fin m → ℝ),\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (ΔΩ.mulVec v) ≤\n              2 * p_l * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm w_pre ≤ p_pre →\n            (∀ (v : Fin m → ℝ),\n                σ_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ≤\n                  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T_tail.mulVec v)) →\n              have wTilde := T_tail.mulVec (ΔΩ.mulVec w_pre);\n              have eTilde := T_tail.mulVec (ΔΩ.mulVec d_pre);\n              have vTilde := T_tail.mulVec (ΔΩ.mulVec (w_pre + d_pre));\n              vTilde = wTilde + eTilde ∧\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm wTilde ≤ 2 * (p_tail * p_l * p_pre) ∧\n                  σ_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (ΔΩ.mulVec d_pre) ≤\n                      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm eTilde ∧\n                    σ_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (ΔΩ.mulVec d_pre) -\n                        2 * (p_tail * p_l * p_pre) ≤\n                      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm vTilde",
+    "statement_sha256": "b9c56cb3a070d82adc319b32993bb5f3805fc037ef607e9bd39bf0542934a7ce"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Coherence-vector norm squared is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem vecNormSq_nonneg : ∀ {m : ℕ} (v : Fin m → ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v",
+    "statement_sha256": "680f6809752dd9ec7dc61cd0414a626986c9f4431dc6656c93feeb0f8e6ef5d8"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm_add_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Triangle inequality `‖u + v‖ ≤ ‖u‖ + ‖v‖` for coherence vectors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003",
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem vecNorm_add_le : ∀ {m : ℕ} (u v : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (u + v) ≤\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm u +\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "9062fad2e27c5cfdf208225169fbefaaf4787babb74225691b1eec9231c57c56"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Coherence-vector norm is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem vecNorm_nonneg : ∀ {m : ℕ} (v : Fin m → ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "3662567e5a0f4b54e0081b1f0ea86ce6340e55e3a03a26600c2a3bb970f6c108"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm_sub_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
+    "note": "Subtraction triangle inequality `‖u - v‖ ≤ ‖u‖ + ‖v‖`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem vecNorm_sub_le : ∀ {m : ℕ} (u v : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (u - v) ≤\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm u +\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "9d9ffed273a4661729cc6c09d7225c5a808a1f30fdcd5ee9b5e1113bd6240d1a"
   },
   "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts": {
     "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
@@ -9463,5 +9819,357 @@
     ],
     "statement": "theorem weighted_rank_one_kernel_sub_psd : ∀ {α : Type u_1} {A : Type u_2} [inst : TopologicalSpace α] [CompactSpace α] [inst_2 : MeasurableSpace α] [BorelSpace α]\n  [inst_4 : Fintype A] (μ : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure μ] (w z : α → ℝ),\n  Continuous w →\n    Continuous z →\n      (∀ (a : α), w a ≤ z a) →\n        ∀ (x : α → A → ℂ),\n          (∀ (i : A), Continuous fun a => x a i) →\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.weightedRankOneKernel μ z x -\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.weightedRankOneKernel μ w x).PosSemidef",
     "statement_sha256": "f912b9b2fd4b7a669d82ab10e618c59a4a48c3e9d30b9cfc6c002e14c9bc657f"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.add_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "theorem add_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X Y : Matrix A A ℂ),\n  self.opNorm (X + Y) ≤ self.opNorm X + self.opNorm Y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem add_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X Y : Matrix A A ℂ),\n  self.opNorm (X + Y) ≤ self.opNorm X + self.opNorm Y",
+    "statement_sha256": "8838775d0ddfe1994ca186f714ab799918f50fd4d674f7f9faf987e826066d9c"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.comm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "Commutator norm bound `‖[X, Y]‖ ≤ 2 ‖X‖ ‖Y‖`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem comm_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (N : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X Y : Matrix A A ℂ),\n  N.opNorm (QatlibQuantumMachineLearning.Papers.SmallInitBP24.comm X Y) ≤ 2 * N.opNorm X * N.opNorm Y",
+    "statement_sha256": "f9ebce540e4f913d5e3f3154ddd5c8fdc2ba0ac55c07eb28279b6a4b9d3dfab2"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.conjTranspose_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "theorem conjTranspose_eq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ),\n  self.opNorm X.conjTranspose = self.opNorm X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem conjTranspose_eq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ),\n  self.opNorm X.conjTranspose = self.opNorm X",
+    "statement_sha256": "09e3b6814bdd53e539745643a5a6db45d904d3eecf5d004b8879551e57054a6c"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.conj_diff_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "Sandwich perturbation bound `‖Uᴴ B U - Ũᴴ B̃ Ũ‖ ≤ ‖B‖ ‖U - Ũ‖ + ‖B - B̃‖ + ‖B̃‖ ‖U - Ũ‖`\nfor unitaries with `‖U‖ = ‖Ũ‖ = 1` (Eq. A.19 helper).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem conj_diff_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (N : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (U Utilde B Btilde : Matrix A A ℂ),\n  N.opNorm U = 1 →\n    N.opNorm Utilde = 1 →\n      N.opNorm (U.conjTranspose * B * U - Utilde.conjTranspose * Btilde * Utilde) ≤\n        (N.opNorm B + N.opNorm Btilde) * N.opNorm (U - Utilde) + N.opNorm (B - Btilde)",
+    "statement_sha256": "1d3dd348cfdb3c830e4d5dd3cd4fba1b5ab8b15f11fed3ce91f903acf185a49c"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.mul_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "theorem mul_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X Y : Matrix A A ℂ),\n  self.opNorm (X * Y) ≤ self.opNorm X * self.opNorm Y",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem mul_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X Y : Matrix A A ℂ),\n  self.opNorm (X * Y) ≤ self.opNorm X * self.opNorm Y",
+    "statement_sha256": "e803c1b64d29bc1fab417b2bd5ca496ce8d97dab41da087ba9dcda0e13c9bf34"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.neg_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "theorem neg_eq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ),\n  self.opNorm (-X) = self.opNorm X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem neg_eq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ),\n  self.opNorm (-X) = self.opNorm X",
+    "statement_sha256": "73e5015db86b203e08ab2b20fcc21160ca96bff9e1e0cc22fee1e11f60f85eda"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "theorem nonneg : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ), 0 ≤ self.opNorm X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem nonneg : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ), 0 ≤ self.opNorm X",
+    "statement_sha256": "0ec2590bfe3ae3c8e45e7379e17d7e9cef4ef680eb88029f0d6dd9b2f10eeedf"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.smul_I_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "theorem smul_I_eq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ),\n  self.opNorm (Complex.I • X) = self.opNorm X",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem smul_I_eq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (self : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X : Matrix A A ℂ),\n  self.opNorm (Complex.I • X) = self.opNorm X",
+    "statement_sha256": "2e3154b8f9e87ba03298c39d0273e094aa7a4890db4127d652a90aa8d32299ee"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.sub_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "Subtractive triangle inequality `‖X - Y‖ ≤ ‖X‖ + ‖Y‖` for a `MatrixOpNorm`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem sub_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A]\n  (N : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm A) (X Y : Matrix A A ℂ),\n  N.opNorm (X - Y) ≤ N.opNorm X + N.opNorm Y",
+    "statement_sha256": "e192dda93ef579c1a1295d44d5a58a6089fc8ba944a7ebc85efd288be8b1d1b4"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.abs_sub_le_of_deriv_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "One-variable Lipschitz bound from bounded derivative on `[0, T]` via the Mean Value Theorem.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem abs_sub_le_of_deriv_bound : ∀ {f f' : ℝ → ℝ} {T M : ℝ},\n  0 ≤ T →\n    0 ≤ M →\n      ContinuousOn f (Set.Icc 0 T) →\n        (∀ t ∈ Set.Ioo 0 T, HasDerivAt f (f' t) t) → (∀ t ∈ Set.Ioo 0 T, |f' t| ≤ M) → |f T - f 0| ≤ M * T",
+    "statement_sha256": "6bf4fbb4d8be1343466299d9c5e75dd01192b86dfb06afabcc1cb7276dc7f933"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_conj_involutive": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "Involutive conjugation `CZ * (CZ * X * CZ) * CZ = X` and adjacent cancellation `CZ * CZ = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem cz_conj_involutive : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (CZ X : Matrix A A ℂ),\n  CZ * CZ = 1 → CZ * (CZ * X * CZ) * CZ = X",
+    "statement_sha256": "13b1c3bb234d067707e3092be6b08dad099ff9878f9c1e4237d2eba85b6c4c95"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.cz_pair_cancellation_identity": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "**Section II (Fig. 1)**: For any involutive entangling layer `CZ` (`CZ * CZ = 1`) commuting\nwith a diagonal single-qubit `RZ` layer `D` (`CZ * D = D * CZ`), two consecutive HEA blocks\n`(CZ * D₂ * R₂) * (CZ * D₁ * R₁)` simplify to `(D₂ * (CZ * R₂ * CZ)) * (D₁ * R₁)`, eliminating\nthe unparameterized `CZ` gates and replacing `R₂` by its conjugated local rotation `CZ * R₂ * CZ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem cz_pair_cancellation_identity : ∀ {A : Type u_1} [inst : Fintype A] [DecidableEq A] (CZ D₁ D₂ R₁ R₂ : Matrix A A ℂ),\n  CZ * D₂ = D₂ * CZ → CZ * D₂ * R₂ * (CZ * D₁ * R₁) = D₂ * (CZ * R₂ * CZ) * (D₁ * R₁)",
+    "statement_sha256": "697d694c5609164a4dc5cd852e54315e1fbcb44c94c7c6f43de0c41914b74f85"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA1_gradient_perturbation_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "**Lemma A.1 (Eqs. A.7–A.10)**:\nLet `A(t₁, t₂)` denote the two-time effective gradient function with `A(0, 0) = i Tr(ρ₀ [G, O])`.\nIf `|∂₁ A(t₁, tB)| ≤ 2 K Q` for `t₁ ∈ (0, tA)` and `|∂₂ A(0, t₂)| ≤ 2 K Q` for `t₂ ∈ (0, tB)`\n(with `tA, tB, K, Q ≥ 0`), then:\n1. `|A(tA, tB) - A(0, 0)| ≤ 2 K Q (tA + tB)` (Eq. A.10);\n2. Whenever `tA + tB ≤ |A(0, 0)| / (4 K Q)` (`K Q > 0`), `|A(tA, tB)| ≥ |A(0, 0)| / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem lemmaA1_gradient_perturbation_bound : ∀ (A dA1 dA2 : ℝ → ℝ → ℝ) {tA tB K Q : ℝ},\n  0 ≤ tA →\n    0 ≤ tB →\n      0 ≤ K →\n        0 ≤ Q →\n          ContinuousOn (fun t₁ => A t₁ tB) (Set.Icc 0 tA) →\n            (∀ t₁ ∈ Set.Ioo 0 tA, HasDerivAt (fun s => A s tB) (dA1 t₁ tB) t₁) →\n              (∀ t₁ ∈ Set.Ioo 0 tA, |dA1 t₁ tB| ≤ 2 * K * Q) →\n                ContinuousOn (fun t₂ => A 0 t₂) (Set.Icc 0 tB) →\n                  (∀ t₂ ∈ Set.Ioo 0 tB, HasDerivAt (fun s => A 0 s) (dA2 0 t₂) t₂) →\n                    (∀ t₂ ∈ Set.Ioo 0 tB, |dA2 0 t₂| ≤ 2 * K * Q) →\n                      |A tA tB - A 0 0| ≤ 2 * K * Q * (tA + tB) ∧\n                        (2 * K * Q * (tA + tB) ≤ |A 0 0| / 2 → |A 0 0| / 2 ≤ |A tA tB|)",
+    "statement_sha256": "61e62389ad4e52cb004a3bddefb629a1ea94b40413b7d70d3cbea4cc749b3ce9"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.lemmaA3_unitary_approx_commutator_error": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "**Lemma A.3 (Eqs. A.18–A.20)**:\nFor a state `ρ` with `‖Tr(ρ X)‖ ≤ ‖X‖` for all `X`, operators `A, O`, and unitaries\n`U₁, U₂, Ũ₁, Ũ₂` (each with operator norm `1`) satisfying `‖U₁ - Ũ₁‖ ≤ ε` and `‖U₂ - Ũ₂‖ ≤ ε`:\n`‖i Tr(U₁ ρ U₁ᴴ [A, U₂ᴴ O U₂]) - i Tr(Ũ₁ ρ Ũ₁ᴴ [A, Ũ₂ᴴ O Ũ₂])‖ ≤ 8 ε ‖A‖ ‖O‖`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem lemmaA3_unitary_approx_commutator_error : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M]\n  (N : QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm M) (ρ A O U₁ U₂ U₁' U₂' : Matrix M M ℂ) {ε : ℝ},\n  (∀ (X : Matrix M M ℂ), ‖(ρ * X).trace‖ ≤ N.opNorm X) →\n    N.opNorm U₁ = 1 →\n      N.opNorm U₂ = 1 →\n        N.opNorm U₁' = 1 →\n          N.opNorm U₂' = 1 →\n            N.opNorm (U₁ - U₁') ≤ ε →\n              N.opNorm (U₂ - U₂') ≤ ε →\n                ‖Complex.I *\n                        (U₁ * ρ * U₁.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.SmallInitBP24.comm A\n                              (U₂.conjTranspose * O * U₂)).trace -\n                      Complex.I *\n                        (U₁' * ρ * U₁'.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.SmallInitBP24.comm A\n                              (U₂'.conjTranspose * O * U₂')).trace‖ ≤\n                  8 * ε * N.opNorm A * N.opNorm O",
+    "statement_sha256": "3d0176950d4c7da60d8754fb2aa401f80844d37d968a09abead3b3efa5e9e88f"
+  },
+  "QatlibQuantumMachineLearning.Papers.SmallInitBP24.theorem1_and_A1_any_depth_no_bp": {
+    "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",
+    "note": "**Theorem A.1 & Theorem 1 (Eqs. A.16–A.17)**:\nFor any depth `p ≥ 1` and qubit count `N ≥ 1`, if every layer angle satisfies `0 ≤ θ_{i,j} ≤ γ / (p N)`\nthen:\n1. The summed per-layer maximum angle obeys `∑_{i=1}^p θ_max^(i) ≤ γ / N` (independent of depth `p`);\n2. Combining the effective-Hamiltonian gradient lower bound `|∂_eff| ≥ g / 2` (Lemma A.1) with the\n   unitary approximation error `|∂_circ - ∂_eff| ≤ 8 ε ‖G‖ ‖O‖ ≤ g / 4` (Lemma A.3) yields the\n   depth-independent constant lower bound `|∂_circ| ≥ g / 4`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SmallInitBP24"
+      }
+    ],
+    "statement": "theorem theorem1_and_A1_any_depth_no_bp : ∀ {p N : ℕ},\n  0 < p →\n    0 < N →\n      ∀ {γ g dCirc dEff ε normG normO : ℝ} (θmax : Fin p → ℝ),\n        (∀ (i : Fin p), θmax i ≤ γ / (↑p * ↑N)) →\n          g / 2 ≤ |dEff| →\n            |dCirc - dEff| ≤ 8 * ε * normG * normO →\n              8 * ε * normG * normO ≤ g / 4 → ∑ i, θmax i ≤ γ / ↑N ∧ g / 4 ≤ |dCirc|",
+    "statement_sha256": "7559ba88f3f385a5f1d7b5dd674164b304e4c391d8bcfb645b90776a0e17b915"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.lemma414_no_three_term_exp": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Lemma 4.14 (exact exponential form, p. 59)**:\nNo real `ξ₁, ξ₂, ξ₃, α, β, γ` satisfy `ξ₁ + ξ₂ + ξ₃ = 0`, `∑ ξ_j e^{i α_j} = i`,\nand `∑ ξ_j e^{2 i α_j} = 2i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem lemma414_no_three_term_exp : ∀ (ξ₁ ξ₂ ξ₃ α β γ : ℝ),\n  ↑ξ₁ + ↑ξ₂ + ↑ξ₃ = 0 →\n    ↑ξ₁ * Complex.exp (Complex.I * ↑α) + ↑ξ₂ * Complex.exp (Complex.I * ↑β) + ↑ξ₃ * Complex.exp (Complex.I * ↑γ) =\n        Complex.I →\n      ↑ξ₁ * Complex.exp (2 * Complex.I * ↑α) + ↑ξ₂ * Complex.exp (2 * Complex.I * ↑β) +\n            ↑ξ₃ * Complex.exp (2 * Complex.I * ↑γ) =\n          2 * Complex.I →\n        False",
+    "statement_sha256": "d4d83b31a8e46a252b6e1a912f32e26a4c9d42913cc1f7632c5eab743cbb3407"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.lemma414_no_three_term_unit_circle": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Lemma 4.14 (p. 59, fully algebraic machine-checked proof without Mathematica)**:\nThere exist NO real numbers `ξ₁, ξ₂, ξ₃` and unit-circle complex numbers `a, b, c`\n(`a * star a = 1`, `b * star b = 1`, `c * star c = 1`, e.g. `a = e^{i α}, b = e^{i β}, c = e^{i γ}`)\nsatisfying the 3-term Vandermonde shift system:\n- `ξ₁ + ξ₂ + ξ₃ = 0`\n- `ξ₁ a + ξ₂ b + ξ₃ c = i`\n- `ξ₁ a² + ξ₂ b² + ξ₃ c² = 2i`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem lemma414_no_three_term_unit_circle : ∀ (ξ₁ ξ₂ ξ₃ : ℝ) (a b c : ℂ),\n  a * star a = 1 →\n    b * star b = 1 →\n      c * star c = 1 →\n        ↑ξ₁ + ↑ξ₂ + ↑ξ₃ = 0 →\n          ↑ξ₁ * a + ↑ξ₂ * b + ↑ξ₃ * c = Complex.I → ↑ξ₁ * a ^ 2 + ↑ξ₂ * b ^ 2 + ↑ξ₃ * c ^ 2 = 2 * Complex.I → False",
+    "statement_sha256": "9066e23d176a1ce30621bb461a3fa6d53d8231ecb85f66cdc0708d32a813118a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.theorem411_anselmetti_four_term_shift_rule": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Theorem 4.11 (Anselmetti 4-term rule, corrected `ξ₂` denominator sign, p. 55)**:\nFor any 3-eigenvalue generator `{-lam, 0, lam}` (2-harmonic cost `C(θ)`) and shifts `α₁, α₂`\nwith `D = sin(2 lam α₁) sin(lam α₂) - sin(lam α₁) sin(2 lam α₂) ≠ 0`, setting\n`ξ₁ = (2 sin(lam α₂) - sin(2 lam α₂)) / (2 D)` and\n`ξ₂ = (sin(2 lam α₁) - 2 sin(lam α₁)) / (2 D)`\nyields the exact 4-term parameter-shift rule\n`C'(θ) = lam * (ξ₁ (C(θ + α₁) - C(θ - α₁)) + ξ₂ (C(θ + α₂) - C(θ - α₂)))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem theorem411_anselmetti_four_term_shift_rule : ∀ (c₀ c₁ c₂ s₁ s₂ lam α₁ α₂ θ : ℝ),\n  Real.sin (2 * lam * α₁) * Real.sin (lam * α₂) - Real.sin (lam * α₁) * Real.sin (2 * lam * α₂) ≠ 0 →\n    have D := Real.sin (2 * lam * α₁) * Real.sin (lam * α₂) - Real.sin (lam * α₁) * Real.sin (2 * lam * α₂);\n    have ξ₁ := (2 * Real.sin (lam * α₂) - Real.sin (2 * lam * α₂)) / (2 * D);\n    have ξ₂ := (Real.sin (2 * lam * α₁) - 2 * Real.sin (lam * α₁)) / (2 * D);\n    have C := QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.harmonicCost c₀ ![c₁, c₂] ![s₁, s₂] lam;\n    HasDerivAt C (lam * (ξ₁ * (C (θ + α₁) - C (θ - α₁)) + ξ₂ * (C (θ + α₂) - C (θ - α₂)))) θ",
+    "statement_sha256": "343a6fe0b8451b8fd7869412561a8f506437f2d1531c2d8dcbeaf25ebc8380a3"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.theorem411_printed_xi2_sign_erratum": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Erratum `e001` witness on PDF p. 55 (Theorem 4.11 printed `ξ₂` denominator sign)**:\nAt `lam = 1`, `α₁ = π / 4`, `α₂ = 3 π / 4`, the printed formula\n`ξ₂_printed = (sin(2 α₁) - 2 sin(α₁)) / (2 (sin(α₁) sin(2 α₂) - sin(2 α₁) sin(α₂)))`\nhas the opposite denominator sign from `ξ₁`, yielding\n`ξ₁ sin(2 α₁) + ξ₂_printed sin(2 α₂) = 1 / √2 ≠ 1` (whereas the corrected common denominator\nsatisfies both equations exactly).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem theorem411_printed_xi2_sign_erratum : have α₁ := Real.pi / 4;\nhave α₂ := 3 * Real.pi / 4;\nhave ξ₁ :=\n  (2 * Real.sin α₂ - Real.sin (2 * α₂)) / (2 * (Real.sin (2 * α₁) * Real.sin α₂ - Real.sin α₁ * Real.sin (2 * α₂)));\nhave ξ₂_printed :=\n  (Real.sin (2 * α₁) - 2 * Real.sin α₁) / (2 * (Real.sin α₁ * Real.sin (2 * α₂) - Real.sin (2 * α₁) * Real.sin α₂));\nξ₁ * Real.sin (2 * α₁) + ξ₂_printed * Real.sin (2 * α₂) ≠ 1",
+    "statement_sha256": "5ad55efe2c53dfd1b54dad04f6f3c6c3b85b78cbb6b8a705b8a937c2b0f20018"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.theorem413_general_2n_shift_rule": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Theorem 4.13 (p. 57)**:\nFor any `n`-harmonic expectation `C(θ)` with base frequency `lam`, whenever shifts `α : Fin n → ℝ`\nand weights `ξ : Fin n → ℝ` solve the discrete sine system\n`∑_j ξ_j sin((k + 1) lam α_j) = (k + 1) / 2` for all `k : Fin n`,\nthe `2n`-term parameter-shift rule holds identically:\n`C'(θ) = lam * ∑_j ξ_j (C(θ + α_j) - C(θ - α_j))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem theorem413_general_2n_shift_rule : ∀ {n : ℕ} (c₀ : ℝ) (c s α ξ : Fin n → ℝ) (lam θ : ℝ),\n  (∀ (k : Fin n), ∑ j, ξ j * Real.sin (↑(↑k + 1) * lam * α j) = ↑(↑k + 1) / 2) →\n    HasDerivAt (QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.harmonicCost c₀ c s lam)\n      (lam *\n        ∑ j,\n          ξ j *\n            (QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.harmonicCost c₀ c s lam (θ + α j) -\n              QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.harmonicCost c₀ c s lam (θ - α j)))\n      θ",
+    "statement_sha256": "9a256af63a8300314188264f3dcd965bbdf374cb595781d2eaa1ab6e1fa98f91"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.theorem416_anselmetti_nogo": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Theorem 4.16 (Anselmetti's No-Go Conjecture, p. 61)**:\nFor any nonzero frequency `lam ≠ 0` (covering `CRZ(θ)` and every unitary `e^{i θ H}` whose\nHermitian generator `H` has eigenvalues `{-lam, 0, lam}`), there is NO 3-term real parameter-shift\nrule `(ξ₁, ξ₂, ξ₃, α, β, γ)` that differentiates all 2-harmonic expectations\n`C(θ) = c₀ + c₁ cos(lam θ) + s₁ sin(lam θ) + c₂ cos(2 lam θ) + s₂ sin(2 lam θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem theorem416_anselmetti_nogo : ∀ {lam : ℝ},\n  lam ≠ 0 →\n    ∀ (ξ₁ ξ₂ ξ₃ α β γ : ℝ),\n      (∀ (c₀ c₁ c₂ s₁ s₂ θ : ℝ),\n          have C := QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.harmonicCost c₀ ![c₁, c₂] ![s₁, s₂] lam;\n          HasDerivAt C (ξ₁ * C (θ + α) + ξ₂ * C (θ + β) + ξ₃ * C (θ + γ)) θ) →\n        False",
+    "statement_sha256": "5443c19bd2b74515ae374add191dfa953cad4de3f80334cf17e49579ca21ee3e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.theorem48_two_term_shift_rule": {
+    "file": "QatlibQuantumMachineLearning/Papers/ZXWShiftQML22/ShiftNoGoAndBP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP",
+    "note": "**Theorem 4.8 (Schuld et al. / Eq. 4.6)**:\nFor any 2-eigenvalue generator expectation `C(θ) = c₀ + c₁ cos(Δ θ) + s₁ sin(Δ θ)` and any shift\nangle `α` with `sin(Δ α) ≠ 0`, the derivative equals `(Δ / (2 sin(Δ α))) (C(θ + α) - C(θ - α))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ZXWShiftQML22"
+      }
+    ],
+    "statement": "theorem theorem48_two_term_shift_rule : ∀ (c₀ c₁ s₁ Δ α θ : ℝ),\n  Real.sin (Δ * α) ≠ 0 →\n    have C := fun t => c₀ + c₁ * Real.cos (Δ * t) + s₁ * Real.sin (Δ * t);\n    HasDerivAt C (Δ / (2 * Real.sin (Δ * α)) * (C (θ + α) - C (θ - α))) θ",
+    "statement_sha256": "f8d9d2116bdb5b4ead84915c427594c7b83ac68b0728e85e7ba40287e64f2e24"
   }
 }

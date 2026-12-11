@@ -112,4 +112,14 @@ theorem learned_pauli_prediction_eq_low_sum {n : ℕ} {S : Type*} [Fintype S]
   intro p _
   by_cases hp : pauliWeight p ≤ k <;> simp [hp, learnedPauliCoefficient]
 
+/-- The Algorithm 1 predictor can sum over the generated low-weight list.
+This evaluates the same predictor on the physical target state. -/
+theorem learned_pauli_prediction_eq_enumerated {n : ℕ} {S : Type*} [Fintype S]
+    (k : ℕ) (accuracy scale : ℝ) (draw : S → StabilizerDraw n) (reply : S → ℝ)
+    (ρ : MState (Reg n)) :
+    pauliPrediction (learnedPauliCoefficient k accuracy scale draw reply) ρ =
+      (((enumeratePauliWords n k).1).map (fun p =>
+        learnedPauliCoefficient k accuracy scale draw reply p * pauliStateFeature p ρ)).sum := by
+  rw [sum_enumerated_pauli_words, learned_pauli_prediction_eq_low_sum]
+
 end QatlibQuantumMachineLearning.Papers.ProcessShadow23

@@ -1,0 +1,14 @@
+import QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponLowerBound
+
+set_option autoImplicit false
+
+open QatlibQuantumMachineLearning.Papers.ProperQPAC24
+
+#check @lemmaB1_telescoping_product
+#check @lemmaB1_mgf_bound
+#check @lemmaB1_strict_below_threshold
+#check @lemmaB2_hypergeometric_hoeffding_bound
+#check @lemmaB3_classical_failure_lower_bound
+#check @lemma42_proper_pac_to_qpcc_reduction
+#check @theorem14_qpcc_sample_lower_bound
+#check @corollary43_proper_pac_explicit_omega

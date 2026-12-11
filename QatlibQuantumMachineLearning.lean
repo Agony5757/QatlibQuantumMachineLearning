@@ -38,6 +38,7 @@ public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.UniformResourc
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarFirstMoment
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarSecondMoment
@@ -48,4 +49,5 @@ public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment

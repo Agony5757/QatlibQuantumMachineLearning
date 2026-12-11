@@ -1,7 +1,10 @@
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost
 
+open scoped BigOperators Matrix
+open MeasureTheory
 open QatlibQuantumMachineLearning.Papers.ScramblerGrad
 
 /-- The witness exposes a derivative of one to an ordinary importer
@@ -17,3 +20,33 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check haar_target_then_ansatz_mean_deriv_eq_one
 #check haar_traceless_cross_moment
 #check haar_cross_term_differs_from_printed_C15
+
+/-- Instantiate the actual derivative bound with (n) qubits in S and
+an independent finite dilation. The bound retains the physical (2^n) denominator. -/
+example {n : ℕ} (hn : 1 < 2 ^ n)
+    {D I : Type} [Fintype D] [DecidableEq D] [Fintype I]
+    [MeasurableSpace (Matrix.unitaryGroup (Fin n → Bool) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Fin n → Bool) ℂ)]
+    (q : I → ℝ) (H : I → Matrix (Fin n → Bool) (Fin n → Bool) ℂ)
+    (hH : ∀ i, (H i).IsHermitian)
+    (G : Matrix ((Fin n → Bool) × D) ((Fin n → Bool) × D) ℂ) (hG : G.IsHermitian)
+    (U : ℝ → Matrix.unitaryGroup ((Fin n → Bool) × D) ℂ)
+    (θ : ℝ) (ψ : I → (Fin n → Bool) × D → ℂ) (hψ : ∀ i, star (ψ i) ⬝ᵥ ψ i = 1)
+    (hU : ∀ i j, HasDerivAt
+      (fun t => (U t : Matrix ((Fin n → Bool) × D) ((Fin n → Bool) × D) ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix ((Fin n → Bool) × D) ((Fin n → Bool) × D) ℂ)) i j) θ)
+    (A T W L : ℝ) (hT : 0 ≤ T)
+    (hTrace : ∀ i, ‖(H i).trace‖ ≤ A * (2:ℝ) ^ n)
+    (hPair : ∀ i j, ‖(H i * H j).trace‖ ≤ T * (2:ℝ) ^ n)
+    (hWeight : ∑ i, |q i| ≤ W)
+    (hGenerator : ‖Matrix.toEuclideanCLM (n := (Fin n → Bool) × D) (𝕜 := ℂ) G‖ ^ 2 ≤ L) :
+    let g := fun v => deriv (fun t => dilatedEnsembleCost q H ψ (U t) v) θ
+    (∫ v, g v ^ 2 ∂normalizedUnitaryHaar) - (∫ v, g v ∂normalizedUnitaryHaar)^2 ≤
+      (8 * W^2 * (T + A^2) * L) / (2:ℝ) ^ n := by
+  have hcard : Fintype.card (Fin n → Bool) = 2 ^ n := by
+    simp
+  have hd : 1 < Fintype.card (Fin n → Bool) := hcard ▸ hn
+  have res := haar_dilated_ensemble_variance_dim_le hd q H hH G hG U θ ψ hψ hU A T W L hT
+    (by simpa only [hcard, Nat.cast_pow, Nat.cast_ofNat] using hTrace)
+    (by simpa only [hcard, Nat.cast_pow, Nat.cast_ofNat] using hPair) hWeight hGenerator
+  simpa only [hcard, Nat.cast_pow, Nat.cast_ofNat] using res

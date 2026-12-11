@@ -47,11 +47,11 @@ def main():
                     central['library'] != 'Qatlib'):
                 raise SystemExit(f'Invalid central implementation for {work["id"]}')
             a = read(args.reference / central['paper_path'])
-            if (any(a[key] != b[key] for key in ('arxiv_id', 'doi', 'authors', 'title')) or
+            if (any(a.get(key) != b.get(key) for key in ('arxiv_id', 'doi', 'authors', 'title')) or
                     a['source']['sha256'] != b['source']['sha256']):
                 raise SystemExit(f'Paper identity or fixed source differs across implementations: {path}')
         identity = 'arxiv:' + b['arxiv_id']
-        aliases = ['doi:' + b['doi'].casefold()]
+        aliases = ['doi:' + b['doi'].casefold()] if b.get('doi') else []
         edition = b['arxiv_id'] + b['source']['version']
         if (work['id'] != identity or work['aliases'] != aliases or
                 work['source_version'] != edition or

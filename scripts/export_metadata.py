@@ -129,6 +129,20 @@ def main():
         extra_lean_paths=[*dependencies, *args.lean_path])
     if not args.registry_only:
         registry = registry_file(out)
+        upstream_path = Path('metadata/upstream.json')
+        if upstream_path.is_file():
+            from upstream_metadata import export_upstream
+
+            upstream = export_upstream(
+                reference,
+                _read('workflow/baseline.json'),
+                _read('lake-manifest.json'),
+                _read('metadata/manifest.json'),
+                _read(upstream_path),
+                [*dependencies, *args.lean_path],
+            )
+            for key in ('declarations', 'modules'):
+                registry[key].extend(upstream[key])
         verify_retained_reviews(registry)
         write_indexes(root, registry)
         findings = validate_tree(root, registry=registry)

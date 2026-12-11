@@ -3,6 +3,7 @@ import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexam
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.LayeredGenerator
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition
 
 open scoped BigOperators Matrix
@@ -27,6 +28,7 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check haar_product_reference_variance_dim_le
 #check finite_unitary_targets_match_second_measure
 #check finite_product_reference_variance_dim_le
+#check finite_layered_reference_variance_dim_le
 
 /-- An ordinary consumer can instantiate the approximate-design example
 with epsilon one half and obtain a mean actual derivative of one third. -/

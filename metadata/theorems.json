@@ -3710,6 +3710,21 @@
     "statement": "theorem two_qubit_flat_gradient : ∀ (v : ↥𝐔[Fin 4]),\n  deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0 =\n    ‖↑v 0 0‖ ^ 2 - ‖↑v 1 0‖ ^ 2",
     "statement_sha256": "751c645bf1d67ea9c70a5f944dc6782488a11be9db76fad0a02b01b68ed58ed7"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_haar_mean_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/FlatUnitaryGradient.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient",
+    "note": "The actual two-qubit witness gradient has Haar mean zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s107"
+      }
+    ],
+    "statement": "theorem two_qubit_flat_haar_mean_zero : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]],\n  ∫ (v : ↥𝐔[Fin 4]),\n      deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v)\n        0 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n    0",
+    "statement_sha256": "4aa1a9465fa2d95f8d048e078e0408607af4c0f58494f13e93ecbedaf8a9d83e"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_haar_variance": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/FlatUnitaryGradient.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient",
@@ -3754,6 +3769,21 @@
     ],
     "statement": "theorem two_qubit_haar_twirl_measure : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]] (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl M =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar M",
     "statement_sha256": "5a40c3e2379a82760acf69bdfcb79e885173891308d4f76a20395e6927983fd4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_upper_variance_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshUpperVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshUpperVariance",
+    "note": "Even arbitrarily close to the exact-design condition, the strong\ntwo-copy CP sandwich in Appendix F does not bound the actual two-qubit\ngradient variance above by `1 + ε` times its Haar value.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s108"
+      }
+    ],
+    "statement": "theorem two_qubit_walsh_upper_variance_counterexample : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]] (δ : ℝ),\n  0 < δ →\n    have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n    have var := fun μ => ∫ (x : ↥𝐔[Fin 4]), g x ^ 2 ∂μ - (∫ (x : ↥𝐔[Fin 4]), g x ∂μ) ^ 2;\n    ∃ ε ν T,\n      0 < ε ∧\n        ε < δ ∧\n          ε ≤ 3 / 16 ∧\n            MeasureTheory.IsProbabilityMeasure ν ∧\n              (∀ (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n                  T M = QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure ν M) ∧\n                (T -\n                      (1 - ↑ε) •\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl).IsCompletelyPositive ∧\n                  ((1 + ↑ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl -\n                        T).IsCompletelyPositive ∧\n                    (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar < var ν",
+    "statement_sha256": "850d7527a66f2b6580df79da4e979c101d1b64c439c4ff1aa7ebb762e78a9001"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_variance_counterexample": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshChoiOrder.lean",

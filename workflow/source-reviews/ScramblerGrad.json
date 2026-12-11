@@ -191,7 +191,7 @@
       "locator": "Appendix F, Eqs. (F1)–(F4) and concluding paragraph",
       "statement": "For a target distribution satisfying (F2), the gradient variance agrees with the exact-design case up to the multiplicative approximation factor stated in Appendix F.",
       "status": "partial",
-      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexample e006 refutes the lower comparison at epsilon 3/8. The upper comparison in general dimension remains open.",
+      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexamples e006 refute the lower factor at epsilon 3/8 and the upper factor at arbitrarily small positive epsilon. The final variance comparison fails under (F2) in dimension four.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubit_strong_design_gradient_variance",
@@ -204,7 +204,7 @@
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "e8a9f26d971ae706f8210620379b21e4e1f77938",
+    "lean_commit": "942c4f8dd4248c45c8433f0c065ca0987816a3b8",
     "consumer_path": "verification/ApproximateVarianceConsumer.lean"
   },
   "errata": [
@@ -353,7 +353,7 @@
         "c009"
       ],
       "classification": "counterexample",
-      "summary": "The lower multiplicative variance comparison in Appendix F fails for a two-qubit strong approximate design.",
+      "summary": "Both multiplicative variance comparisons in Appendix F fail on strong approximate two-qubit designs.",
       "source": {
         "locator": "Appendix F, Eqs. (F1)–(F2) and concluding paragraph",
         "evidence_urls": [
@@ -362,12 +362,16 @@
       },
       "assessment": {
         "status": "confirmed",
-        "basis": "The normalized ensemble of phase-permuted Walsh targets satisfies both complete-positivity inequalities (F2) at epsilon 3/8. The same physical unitary learning cost has centered gradient variance 0 for this ensemble and 1/10 for Haar, contradicting the lower factor 5/8. The reciprocal-factor lower reading also fails. The upper bound at general dimension remains open."
+        "basis": "The normalized ensemble of phase-permuted Walsh targets satisfies both complete-positivity inequalities (F2) at epsilon 3/8. The same physical unitary learning cost has centered gradient variance 0 for this ensemble and 1/10 for Haar, contradicting the lower factor 5/8. The reciprocal-factor lower reading also fails. For the same cost, smoothing the Walsh law with Haar restricted to an identity neighborhood gives an absolutely continuous law with small second moment. A nonnegative affine complement against Haar obeys (F2) at an arbitrarily small positive epsilon and has centered variance strictly above the Haar variance times 1 + epsilon."
       },
       "lean_evidence": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_variance_counterexample",
           "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshChoiOrder.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_upper_variance_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshUpperVariance.lean"
         }
       ]
     }
@@ -1431,6 +1435,26 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
         "statement": "theorem walsh_twirl_measure : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]]\n  (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl M =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble M",
         "note": "The Kraus sum is the physical two-copy twirl integrated over the normalized Walsh law."
+      }
+    },
+    {
+      "id": "s107",
+      "note": "The actual two-qubit witness gradient has Haar mean zero.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_haar_mean_zero",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient",
+        "statement": "theorem two_qubit_flat_haar_mean_zero : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]],\n  ∫ (v : ↥𝐔[Fin 4]),\n      deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v)\n        0 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n    0",
+        "note": "The actual two-qubit witness gradient has Haar mean zero."
+      }
+    },
+    {
+      "id": "s108",
+      "note": "Even arbitrarily close to the exact-design condition, the strong\ntwo-copy CP sandwich in Appendix F does not bound the actual two-qubit\ngradient variance above by `1 + ε` times its Haar value.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_upper_variance_counterexample",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshUpperVariance",
+        "statement": "theorem two_qubit_walsh_upper_variance_counterexample : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]] (δ : ℝ),\n  0 < δ →\n    have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n    have var := fun μ => ∫ (x : ↥𝐔[Fin 4]), g x ^ 2 ∂μ - (∫ (x : ↥𝐔[Fin 4]), g x ∂μ) ^ 2;\n    ∃ ε ν T,\n      0 < ε ∧\n        ε < δ ∧\n          ε ≤ 3 / 16 ∧\n            MeasureTheory.IsProbabilityMeasure ν ∧\n              (∀ (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n                  T M = QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure ν M) ∧\n                (T -\n                      (1 - ↑ε) •\n                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl).IsCompletelyPositive ∧\n                  ((1 + ↑ε) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl -\n                        T).IsCompletelyPositive ∧\n                    (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar < var ν",
+        "note": "Even arbitrarily close to the exact-design condition, the strong\ntwo-copy CP sandwich in Appendix F does not bound the actual two-qubit\ngradient variance above by `1 + ε` times its Haar value."
       }
     }
   ]

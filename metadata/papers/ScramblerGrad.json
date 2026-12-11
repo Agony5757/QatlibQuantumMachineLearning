@@ -864,6 +864,18 @@
       "claims": [],
       "supplemental": "s106",
       "note": "The Kraus sum is the physical two-copy twirl integrated over the normalized Walsh law."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_haar_mean_zero",
+      "claims": [],
+      "supplemental": "s107",
+      "note": "The actual two-qubit witness gradient has Haar mean zero."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_upper_variance_counterexample",
+      "claims": [],
+      "supplemental": "s108",
+      "note": "Even arbitrarily close to the exact-design condition, the strong\ntwo-copy CP sandwich in Appendix F does not bound the actual two-qubit\ngradient variance above by `1 + ε` times its Haar value."
     }
   ],
   "supplemental_results": [
@@ -1608,6 +1620,20 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s107",
+      "statement": "The actual two-qubit witness gradient has Haar mean zero.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s108",
+      "statement": "Even arbitrarily close to the exact-design condition, the strong two-copy CP sandwich in Appendix F does not bound the actual two-qubit gradient variance above by `1 + ε` times its Haar value.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [
@@ -1756,7 +1782,7 @@
         "c009"
       ],
       "classification": "counterexample",
-      "summary": "The lower multiplicative variance comparison in Appendix F fails for a two-qubit strong approximate design.",
+      "summary": "Both multiplicative variance comparisons in Appendix F fail on strong approximate two-qubit designs.",
       "source": {
         "locator": "Appendix F, Eqs. (F1)–(F2) and concluding paragraph",
         "evidence_urls": [
@@ -1765,12 +1791,16 @@
       },
       "assessment": {
         "status": "confirmed",
-        "basis": "The normalized ensemble of phase-permuted Walsh targets satisfies both complete-positivity inequalities (F2) at epsilon 3/8. The same physical unitary learning cost has centered gradient variance 0 for this ensemble and 1/10 for Haar, contradicting the lower factor 5/8. The reciprocal-factor lower reading also fails. The upper bound at general dimension remains open."
+        "basis": "The normalized ensemble of phase-permuted Walsh targets satisfies both complete-positivity inequalities (F2) at epsilon 3/8. The same physical unitary learning cost has centered gradient variance 0 for this ensemble and 1/10 for Haar, contradicting the lower factor 5/8. The reciprocal-factor lower reading also fails. For the same cost, smoothing the Walsh law with Haar restricted to an identity neighborhood gives an absolutely continuous law with small second moment. A nonnegative affine complement against Haar obeys (F2) at an arbitrarily small positive epsilon and has centered variance strictly above the Haar variance times 1 + epsilon."
       },
       "lean_evidence": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_variance_counterexample",
           "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshChoiOrder.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_upper_variance_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshUpperVariance.lean"
         }
       ]
     }
@@ -1780,7 +1810,7 @@
     "math": {
       "rank": "B-",
       "target": "Barren plateaus for learning a random target unitary.",
-      "boundary": "The unitary-ansatz gradient means and variances in Proposition 1 and Theorem 2 are proved for finite weighted exact designs and normalized Haar. Appendix C's ansatz-then-inverse-target order has finite-design and normalized-Haar zero-gradient theorems for an arbitrary CPTP ansatz and genuine reference system. The continuous proof differentiates the output state pointwise before averaging. It also proves that the averaged cost is constant, so both sides of (C6) agree by independent identities. The literal channel order of (C1) has a checked Haar counterexample, tracked as e002. The crossed second moment of matrix trace responses is proved, and e003 checks an error in the off-diagonal transition factor of (C15). Theorem 5 has the dimension bound 8 W² (T + A²) L / dim(S) for a finite positive normalized ensemble of product reference measurements in (C3), including the entangled pure-state spectral reduction to (C12). It applies to Haar and finite exact weighted 2-designs via the raw second moment condition. Signed normalization alone gives no absolute-weight bound. Appendix F has a counterexample e004 to its exact zero-mean statement even under the strong CP-order criterion. The exact finite design bound now derives the effective generator for an elementary exponential layer with an arbitrary fixed unitary prefix and suffix. With the trace bounds on the factors used in (C20), the signed normalization admits the growing-variance counterexample e005. The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexample e006 refutes the lower comparison at epsilon 3/8. The upper comparison in general dimension remains open.",
+      "boundary": "The unitary-ansatz gradient means and variances in Proposition 1 and Theorem 2 are proved for finite weighted exact designs and normalized Haar. Appendix C's ansatz-then-inverse-target order has finite-design and normalized-Haar zero-gradient theorems for an arbitrary CPTP ansatz and genuine reference system. The continuous proof differentiates the output state pointwise before averaging. It also proves that the averaged cost is constant, so both sides of (C6) agree by independent identities. The literal channel order of (C1) has a checked Haar counterexample, tracked as e002. The crossed second moment of matrix trace responses is proved, and e003 checks an error in the off-diagonal transition factor of (C15). Theorem 5 has the dimension bound 8 W² (T + A²) L / dim(S) for a finite positive normalized ensemble of product reference measurements in (C3), including the entangled pure-state spectral reduction to (C12). It applies to Haar and finite exact weighted 2-designs via the raw second moment condition. Signed normalization alone gives no absolute-weight bound. Appendix F has a counterexample e004 to its exact zero-mean statement even under the strong CP-order criterion. The exact finite design bound now derives the effective generator for an elementary exponential layer with an arbitrary fixed unitary prefix and suffix. With the trace bounds on the factors used in (C20), the signed normalization admits the growing-variance counterexample e005. The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexamples e006 refute the lower factor at epsilon 3/8 and the upper factor at arbitrarily small positive epsilon. The final variance comparison fails under (F2) in dimension four.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero",
@@ -1903,7 +1933,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "e8a9f26d971ae706f8210620379b21e4e1f77938",
-    "note": "The unitary-ansatz gradient means and variances in Proposition 1 and Theorem 2 are proved for finite weighted exact designs and normalized Haar. Appendix C's ansatz-then-inverse-target order has finite-design and normalized-Haar zero-gradient theorems for an arbitrary CPTP ansatz and genuine reference system. The continuous proof differentiates the output state pointwise before averaging. It also proves that the averaged cost is constant, so both sides of (C6) agree by independent identities. The literal channel order of (C1) has a checked Haar counterexample, tracked as e002. The crossed second moment of matrix trace responses is proved, and e003 checks an error in the off-diagonal transition factor of (C15). Theorem 5 has the dimension bound 8 W² (T + A²) L / dim(S) for a finite positive normalized ensemble of product reference measurements in (C3), including the entangled pure-state spectral reduction to (C12). It applies to Haar and finite exact weighted 2-designs via the raw second moment condition. Signed normalization alone gives no absolute-weight bound. Appendix F has a counterexample e004 to its exact zero-mean statement even under the strong CP-order criterion. The exact finite design bound now derives the effective generator for an elementary exponential layer with an arbitrary fixed unitary prefix and suffix. With the trace bounds on the factors used in (C20), the signed normalization admits the growing-variance counterexample e005. The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexample e006 refutes the lower comparison at epsilon 3/8. The upper comparison in general dimension remains open."
+    "library_commit": "942c4f8dd4248c45c8433f0c065ca0987816a3b8",
+    "note": "The unitary-ansatz gradient means and variances in Proposition 1 and Theorem 2 are proved for finite weighted exact designs and normalized Haar. Appendix C's ansatz-then-inverse-target order has finite-design and normalized-Haar zero-gradient theorems for an arbitrary CPTP ansatz and genuine reference system. The continuous proof differentiates the output state pointwise before averaging. It also proves that the averaged cost is constant, so both sides of (C6) agree by independent identities. The literal channel order of (C1) has a checked Haar counterexample, tracked as e002. The crossed second moment of matrix trace responses is proved, and e003 checks an error in the off-diagonal transition factor of (C15). Theorem 5 has the dimension bound 8 W² (T + A²) L / dim(S) for a finite positive normalized ensemble of product reference measurements in (C3), including the entangled pure-state spectral reduction to (C12). It applies to Haar and finite exact weighted 2-designs via the raw second moment condition. Signed normalization alone gives no absolute-weight bound. Appendix F has a counterexample e004 to its exact zero-mean statement even under the strong CP-order criterion. The exact finite design bound now derives the effective generator for an elementary exponential layer with an arbitrary fixed unitary prefix and suffix. With the trace bounds on the factors used in (C20), the signed normalization admits the growing-variance counterexample e005. The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexamples e006 refute the lower factor at epsilon 3/8 and the upper factor at arbitrarily small positive epsilon. The final variance comparison fails under (F2) in dimension four."
   }
 }

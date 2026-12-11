@@ -6,10 +6,10 @@
     "version": "v1",
     "sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c"
   },
-  "status": "fixed_size_pilot_confidence_and_singleton_completion_checked_locally",
+  "status": "general_pilot_two_stage_capped_and_calibrated_analysis_checked_locally",
   "evidence": {
-    "lean_commit": "347277052a27b6fedfe2401a98523d57459e235a",
-    "consumer_path": "verification/KernelPilotConfidenceConsumer.lean"
+    "lean_commit": "26ec6d9b6f4efb845e41dfd6dd7febe45a9e45d7",
+    "consumer_path": "verification/KernelPilotTwoStageConsumer.lean"
   },
   "core_targets": [
     {
@@ -204,6 +204,156 @@
         "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
         "statement": "theorem singleton_pilot_fixed_optimum_miss : have score :=\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.oneGoodAxis id;\nhave runs := {pair | pair.1 ≠ pair.2};\n(∀ (pilot : Fin 4),\n    (QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction {pilot} fun axis => score pilot ≤ score axis) =\n      1) ∧\n  ⌈1⁻¹ * Real.log (1 / Real.exp (-3))⌉₊ = 3 ∧\n    ↑{pair ∈ runs | ¬∃ axis ∈ Finset.univ.erase pair.2, 1 ≤ score axis}.card / ↑runs.card = 1 / 4 ∧\n      Real.exp (-3) < 1 / 4",
         "note": "For a singleton pilot, the retained score is its percentile threshold and the\nestimated good-axis fraction is one. The resulting uncapped plug-in budget at\nfailure level `exp (-3)` is three. With two further uniform distinct draws,\nthe fixed perfect-accuracy threshold is missed with probability one quarter.\nEach equally likely pair records the pilot axis and the omitted axis."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Every valid order statistic (`rank < pilot.card`) of `score` on `pilot`\nequals `score j` for some `j ∈ pilot`; in particular, whenever all pilot axes\nshare score `v`, every valid order statistic (including the 75th percentile)\nequals `v`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_order_statistic_eq_of_const",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem pilot_order_statistic_eq_of_const : ∀ {J : Type u_1} (pilot : Finset J) (score : J → ℝ),\n  ∀ rank < pilot.card,\n    ∀ {v : ℝ},\n      (∀ j ∈ pilot, score j = v) →\n        QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotOrderStatistic pilot score rank = v",
+        "note": "Every valid order statistic (`rank < pilot.card`) of `score` on `pilot`\nequals `score j` for some `j ∈ pilot`; in particular, whenever all pilot axes\nshare score `v`, every valid order statistic (including the 75th percentile)\nequals `v`."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "The tail function `twoStageScoreTailProb` equals the exact two-stage average\nindicator of the event `η ≤ sampledAxisScore (pilot ∪ extra) _ score` whenever\n`0 < m` (non-vacuous on the source domain `1 ≤ m ≤ axes.card`).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_score_tail_eq_final_event",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_score_tail_eq_final_event : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (score : J → ℝ) (m : ℕ),\n  0 < m →\n    ∀ (budget : Finset J → ℕ) (η : ℝ),\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageScoreTailProb axes score m budget η =\n        (∑ pilot ∈ Finset.powersetCard m axes,\n            have extraSize :=\n              QatlibQuantumMachineLearning.Papers.KernelAccuracy.effectiveTotalBudget axes.card m (budget pilot) - m;\n            have completions := Finset.powersetCard extraSize (axes \\ pilot);\n            ↑{extra ∈ completions |\n                    ∃ (hNe : (pilot ∪ extra).Nonempty),\n                      η ≤\n                        QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore (pilot ∪ extra) hNe\n                          score}.card /\n              ↑completions.card) /\n          ↑(Finset.powersetCard m axes).card",
+        "note": "The tail function `twoStageScoreTailProb` equals the exact two-stage average\nindicator of the event `η ≤ sampledAxisScore (pilot ∪ extra) _ score` whenever\n`0 < m` (non-vacuous on the source domain `1 ≤ m ≤ axes.card`)."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "Exact conditional miss formula for the two-stage procedure: only pilots\ndrawn entirely from the below-threshold axes contribute a nonzero miss\nprobability in the completion stage.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_miss_probability_eq",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_miss_probability_eq : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good],\n  ∀ m ≤ axes.card,\n    ∀ (budget : Finset J → ℕ),\n      have bad := {j ∈ axes | ¬good j};\n      1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget =\n        (∑ pilot ∈ Finset.powersetCard m bad,\n            ↑((bad.card - m).choose\n                  (QatlibQuantumMachineLearning.Papers.KernelAccuracy.effectiveTotalBudget axes.card m (budget pilot) -\n                    m)) /\n              ↑((axes.card - m).choose\n                  (QatlibQuantumMachineLearning.Papers.KernelAccuracy.effectiveTotalBudget axes.card m (budget pilot) -\n                    m))) /\n          ↑(axes.card.choose m)",
+        "note": "Exact conditional miss formula for the two-stage procedure: only pilots\ndrawn entirely from the below-threshold axes contribute a nonzero miss\nprobability in the completion stage."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "When the budget is constant at `t` (`m ≤ t ≤ axes.card`), two-stage uniform\nsampling without replacement has the exact same hit probability as single-stage\nuniform sampling of size `t`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_constant_budget_eq",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_constant_budget_eq : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good] {m t : ℕ},\n  m ≤ t →\n    t ≤ axes.card →\n      (QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m fun x => t) =\n        QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t",
+        "note": "When the budget is constant at `t` (`m ≤ t ≤ axes.card`), two-stage uniform\nsampling without replacement has the exact same hit probability as single-stage\nuniform sampling of size `t`."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "Increasing the completion budget pointwise on every pilot cannot decrease\nthe two-stage hit probability.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_hit_mono_budget",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_hit_mono_budget : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good],\n  ∀ m ≤ axes.card,\n    ∀ {budget₁ budget₂ : Finset J → ℕ},\n      (∀ pilot ∈ Finset.powersetCard m axes, budget₁ pilot ≤ budget₂ pilot) →\n        QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget₁ ≤\n          QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget₂",
+        "note": "Increasing the completion budget pointwise on every pilot cannot decrease\nthe two-stage hit probability."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "Any two-stage rule whose budget is capped at `cap` (`m ≤ cap ≤ axes.card`)\nhas hit probability at most the single-stage hit probability at size `cap`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_capped_hit_le",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_capped_hit_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good] {m cap : ℕ},\n  m ≤ cap →\n    cap ≤ axes.card →\n      ∀ (budget : Finset J → ℕ),\n        (∀ pilot ∈ Finset.powersetCard m axes, budget pilot ≤ cap) →\n          QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget ≤\n            QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good cap",
+        "note": "Any two-stage rule whose budget is capped at `cap` (`m ≤ cap ≤ axes.card`)\nhas hit probability at most the single-stage hit probability at size `cap`."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "Any two-stage rule capped at `cap` has miss probability at least the\nexact hypergeometric miss fraction at size `cap`, which is strictly positive\nwhenever at least `cap` below-threshold axes exist.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_capped_miss_ge",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_capped_miss_ge : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good] {m cap : ℕ},\n  m ≤ cap →\n    cap ≤ axes.card →\n      ∀ (budget : Finset J → ℕ),\n        (∀ pilot ∈ Finset.powersetCard m axes, budget pilot ≤ cap) →\n          ↑({j ∈ axes | ¬good j}.card.choose cap) / ↑(axes.card.choose cap) ≤\n            1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget",
+        "note": "Any two-stage rule capped at `cap` has miss probability at least the\nexact hypergeometric miss fraction at size `cap`, which is strictly positive\nwhenever at least `cap` below-threshold axes exist."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "When a single axis satisfies `good` and the budget is capped at a fraction\n`c` of the population (`cap ≤ c * axes.card`), any two-stage pilot rule misses\nthat axis with probability at least `1 - c`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_proportional_cap_single_good_miss_ge",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_proportional_cap_single_good_miss_ge : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good],\n  axes.Nonempty →\n    (Finset.filter good axes).card = 1 →\n      ∀ {m cap : ℕ},\n        m ≤ cap →\n          cap ≤ axes.card →\n            ∀ {c : ℝ},\n              ↑cap ≤ c * ↑axes.card →\n                ∀ (budget : Finset J → ℕ),\n                  (∀ pilot ∈ Finset.powersetCard m axes, budget pilot ≤ cap) →\n                    1 - c ≤\n                      1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget",
+        "note": "When a single axis satisfies `good` and the budget is capped at a fraction\n`c` of the population (`cap ≤ c * axes.card`), any two-stage pilot rule misses\nthat axis with probability at least `1 - c`."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "For any pilot size `m` and rank `r` (for example `r = ⌈m / 4⌉` for the 75th\npercentile), the exact probability that at least `r` pilot axes achieve score at\nleast `η` equals `pilotUpperTail`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_order_stat_exceedance_eq",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem pilot_order_stat_exceedance_eq : ∀ {J : Type u_1} [DecidableEq J] (axes : Finset J) (score : J → ℝ) (η : ℝ) (m r : ℕ),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotUpperTail axes.card {j ∈ axes | η ≤ score j}.card m r =\n    ↑{pilot ∈ Finset.powersetCard m axes | r ≤ {j ∈ pilot | η ≤ score j}.card}.card / ↑(Finset.powersetCard m axes).card",
+        "note": "For any pilot size `m` and rank `r` (for example `r = ⌈m / 4⌉` for the 75th\npercentile), the exact probability that at least `r` pilot axes achieve score at\nleast `η` equals `pilotUpperTail`."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "General two-stage calibration decomposition: if a good-pilot event fails\nwith probability at most `α`, and every good pilot that has not already hit\n`good` allocates an effective total budget at least `t₀`, then the two-stage\nmiss probability is at most `α` plus the hypergeometric miss probability at\nsize `t₀`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_miss_le_of_good_pilot",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_miss_le_of_good_pilot : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good] {m t₀ : ℕ},\n  m ≤ t₀ →\n    t₀ ≤ axes.card →\n      ∀ (budget : Finset J → ℕ) (goodPilot : Finset J → Prop) [inst_2 : DecidablePred goodPilot] {α : ℝ},\n        ↑{pilot ∈ Finset.powersetCard m axes | ¬goodPilot pilot}.card / ↑(Finset.powersetCard m axes).card ≤ α →\n          (∀ pilot ∈ Finset.powersetCard m axes,\n              goodPilot pilot →\n                (¬∃ j ∈ pilot, good j) →\n                  t₀ ≤\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.effectiveTotalBudget axes.card m\n                      (budget pilot)) →\n            1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget ≤\n              α + ↑({j ∈ axes | ¬good j}.card.choose t₀) / ↑(axes.card.choose t₀)",
+        "note": "General two-stage calibration decomposition: if a good-pilot event fails\nwith probability at most `α`, and every good pilot that has not already hit\n`good` allocates an effective total budget at least `t₀`, then the two-stage\nmiss probability is at most `α` plus the hypergeometric miss probability at\nsize `t₀`."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "Uncapped calibrated two-stage guarantee: combining the exact hypergeometric\nlower confidence bound (`α` error budget) with Corollary 1's logarithmic budget\n(`δ` error budget) achieves total miss probability at most `α + δ` for any\npilot size `m ≤ axes.card` and any nonempty set of good axes.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_calibrated_guarantee",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_calibrated_guarantee : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good],\n  axes.Nonempty →\n    (Finset.filter good axes).Nonempty →\n      ∀ m ≤ axes.card,\n        ∀ {α : ℚ},\n          0 ≤ α →\n            ∀ {δ : ℝ},\n              0 < δ →\n                have goodSet := Finset.filter good axes;\n                have budget := fun pilot =>\n                  QatlibQuantumMachineLearning.Papers.KernelAccuracy.calibratedTwoStageBudget axes.card m\n                    (pilot ∩ goodSet).card α δ;\n                1 - ↑α - δ ≤\n                  QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget",
+        "note": "Uncapped calibrated two-stage guarantee: combining the exact hypergeometric\nlower confidence bound (`α` error budget) with Corollary 1's logarithmic budget\n(`δ` error budget) achieves total miss probability at most `α + δ` for any\npilot size `m ≤ axes.card` and any nonempty set of good axes."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "Capped calibrated two-stage guarantee: capping `calibratedTwoStageBudget` at\n`cap` (`m ≤ cap ≤ axes.card`) bounds the miss probability by `α` plus the\nhypergeometric miss tail at `min cap (max m ⌈log(1/δ) / p⌉₊)`. In particular,\nwhen `⌈log(1/δ) / p⌉₊ ≤ cap`, the uncapped `1 - α - δ` guarantee is preserved.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.two_stage_calibrated_capped_guarantee",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem two_stage_calibrated_capped_guarantee : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (good : J → Prop) [inst_1 : DecidablePred good],\n  axes.Nonempty →\n    (Finset.filter good axes).Nonempty →\n      ∀ {m cap : ℕ},\n        m ≤ cap →\n          cap ≤ axes.card →\n            ∀ {α : ℚ},\n              0 ≤ α →\n                ∀ (δ : ℝ),\n                  have goodSet := Finset.filter good axes;\n                  have budget := fun pilot =>\n                    min cap\n                      (QatlibQuantumMachineLearning.Papers.KernelAccuracy.calibratedTwoStageBudget axes.card m\n                        (pilot ∩ goodSet).card α δ);\n                  have tEff :=\n                    min cap\n                      (max m\n                        ⌈Real.log (1 / δ) /\n                            QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction axes good⌉₊);\n                  1 - QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability axes good m budget ≤\n                    ↑α + ↑({j ∈ axes | ¬good j}.card.choose tEff) / ↑(axes.card.choose tEff)",
+        "note": "Capped calibrated two-stage guarantee: capping `calibratedTwoStageBudget` at\n`cap` (`m ≤ cap ≤ axes.card`) bounds the miss probability by `α` plus the\nhypergeometric miss tail at `min cap (max m ⌈log(1/δ) / p⌉₊)`. In particular,\nwhen `⌈log(1/δ) / p⌉₊ ≤ cap`, the uncapped `1 - α - δ` guarantee is preserved."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "On the `2^n` computational basis states with parity labels, the `n`-qubit\nPauli expectation feature map has accuracy `1` on the unique axis `Z^{⊗ n}` and\naccuracy exactly `1 / 2` on all remaining `4^n - 1` Pauli axes.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinate_accuracy_pauli_parity",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem coordinate_accuracy_pauli_parity : ∀ {n : ℕ} (w : Fin n → Fin 4),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.pauliBasisFeature\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.parityLabel w =\n    if w = QatlibQuantumMachineLearning.Papers.KernelAccuracy.allZWord n then 1 else 1 / 2",
+        "note": "On the `2^n` computational basis states with parity labels, the `n`-qubit\nPauli expectation feature map has accuracy `1` on the unique axis `Z^{⊗ n}` and\naccuracy exactly `1 / 2` on all remaining `4^n - 1` Pauli axes."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "General `m`-pilot and capped-budget miss formula for the Section 5.3\nplug-in rule on the `n`-qubit Pauli parity dataset: for `0 < m ≤ cap ≤ 4^n`,\nany `δ : ℝ`, and any threshold rule `chooseThreshold` returning at most `1 / 2`\non constant-`1 / 2` pilots (covering `pilotOrderStatistic`, including the 75th\npercentile), every pilot missing `Z^{⊗ n}` estimates `p̂ = 1`, and the exact\ntwo-stage probability of missing `Z^{⊗ n}` equals `(4^n - t_eff) / 4^n` where\n`t_eff = min cap (max m ⌈log(1 / δ)⌉₊)`. On the non-degenerate source regime\n`n ≥ 1`, `1 ≤ m < 4^n`, `0 < δ < 1`, this yields a strict violation whenever\n`t_eff < (1 - δ) * 4^n`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.parity_pauli_general_pilot_miss",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem parity_pauli_general_pilot_miss : ∀ {n m cap : ℕ},\n  0 < m →\n    m ≤ cap →\n      cap ≤ 4 ^ n →\n        ∀ (δ : ℝ) (chooseThreshold : Finset (Fin n → Fin 4) → ℝ),\n          (∀ (pilot : Finset (Fin n → Fin 4)),\n              pilot.Nonempty →\n                (∀ w ∈ pilot,\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n                        QatlibQuantumMachineLearning.Papers.KernelAccuracy.pauliBasisFeature\n                        QatlibQuantumMachineLearning.Papers.KernelAccuracy.parityLabel w =\n                      1 / 2) →\n                  chooseThreshold pilot ≤ 1 / 2) →\n            have score :=\n              QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n                QatlibQuantumMachineLearning.Papers.KernelAccuracy.pauliBasisFeature\n                QatlibQuantumMachineLearning.Papers.KernelAccuracy.parityLabel;\n            have budget :=\n              QatlibQuantumMachineLearning.Papers.KernelAccuracy.plugInTwoStageBudget score chooseThreshold δ cap;\n            have tEff := min cap (max m ⌈Real.log (1 / δ)⌉₊);\n            (∀ pilot ∈ Finset.powersetCard m Finset.univ,\n                QatlibQuantumMachineLearning.Papers.KernelAccuracy.allZWord n ∉ pilot →\n                  (QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction pilot fun w =>\n                      chooseThreshold pilot ≤ score w) =\n                    1) ∧\n              1 -\n                  QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability Finset.univ\n                    (fun w => 1 ≤ score w) m budget =\n                ↑(4 ^ n - tEff) / ↑(4 ^ n)",
+        "note": "General `m`-pilot and capped-budget miss formula for the Section 5.3\nplug-in rule on the `n`-qubit Pauli parity dataset: for `0 < m ≤ cap ≤ 4^n`,\nany `δ : ℝ`, and any threshold rule `chooseThreshold` returning at most `1 / 2`\non constant-`1 / 2` pilots (covering `pilotOrderStatistic`, including the 75th\npercentile), every pilot missing `Z^{⊗ n}` estimates `p̂ = 1`, and the exact\ntwo-stage probability of missing `Z^{⊗ n}` equals `(4^n - t_eff) / 4^n` where\n`t_eff = min cap (max m ⌈log(1 / δ)⌉₊)`. On the non-degenerate source regime\n`n ≥ 1`, `1 ≤ m < 4^n`, `0 < δ < 1`, this yields a strict violation whenever\n`t_eff < (1 - δ) * 4^n`."
+      }
+    },
+    {
+      "id": "s024",
+      "note": "Whenever `t_eff = min cap (max m ⌈log(1 / δ)⌉₊)` satisfies\n`t_eff < (1 - δ) * 4^n`, the Section 5.3 plug-in two-stage rule on the `n`-qubit\nPauli parity dataset misses the optimal axis with probability strictly greater\nthan `δ`, violating the nominal failure bound at arbitrary pilot size `m` and\noptional cap `cap`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.parity_pauli_general_pilot_exceeds_delta",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage",
+        "statement": "theorem parity_pauli_general_pilot_exceeds_delta : ∀ {n m cap : ℕ},\n  0 < m →\n    m ≤ cap →\n      cap ≤ 4 ^ n →\n        ∀ (δ : ℝ) (chooseThreshold : Finset (Fin n → Fin 4) → ℝ),\n          (∀ (pilot : Finset (Fin n → Fin 4)),\n              pilot.Nonempty →\n                (∀ w ∈ pilot,\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n                        QatlibQuantumMachineLearning.Papers.KernelAccuracy.pauliBasisFeature\n                        QatlibQuantumMachineLearning.Papers.KernelAccuracy.parityLabel w =\n                      1 / 2) →\n                  chooseThreshold pilot ≤ 1 / 2) →\n            ↑(min cap (max m ⌈Real.log (1 / δ)⌉₊)) < (1 - δ) * ↑(4 ^ n) →\n              have score :=\n                QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n                  QatlibQuantumMachineLearning.Papers.KernelAccuracy.pauliBasisFeature\n                  QatlibQuantumMachineLearning.Papers.KernelAccuracy.parityLabel;\n              have budget :=\n                QatlibQuantumMachineLearning.Papers.KernelAccuracy.plugInTwoStageBudget score chooseThreshold δ cap;\n              δ <\n                1 -\n                  QatlibQuantumMachineLearning.Papers.KernelAccuracy.twoStageHitProbability Finset.univ\n                    (fun w => 1 ≤ score w) m budget",
+        "note": "Whenever `t_eff = min cap (max m ⌈log(1 / δ)⌉₊)` satisfies\n`t_eff < (1 - δ) * 4^n`, the Section 5.3 plug-in two-stage rule on the `n`-qubit\nPauli parity dataset misses the optimal axis with probability strictly greater\nthan `δ`, violating the nominal failure bound at arbitrary pilot size `m` and\noptional cap `cap`."
       }
     }
   ]

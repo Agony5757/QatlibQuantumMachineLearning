@@ -631,6 +631,51 @@
     "statement": "theorem pilot_fraction_can_overestimate : let good := fun axis =>\n  1 ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.oneGoodAxis id axis;\n{0} ∈ Finset.powersetCard 1 Finset.univ ∧\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction {0} good = 1 ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction Finset.univ good = 1 / 4 ∧\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability Finset.univ good 1 = 1 / 4",
     "statement_sha256": "00376e04a80177e28967a5d059730bcd803ea3d084fd6bba604bff23d076275a"
   },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_lower_count_adaptive_threshold_error_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotConfidence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+    "note": "A simultaneous pilot confidence bound remains valid for a threshold chosen\nfrom the same sampled axes. Divide the error budget by the population size\nplus one, which bounds the number of distinct threshold sets.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem pilot_lower_count_adaptive_threshold_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (score : J → ℝ) (chooseThreshold : Finset J → ℝ),\n  ∀ m ≤ axes.card,\n    ∀ {error : ℚ},\n      0 ≤ error →\n        have pool := Finset.powersetCard m axes;\n        have budget := error / ↑(axes.card + 1);\n        ↑{sample ∈ pool |\n                  have good := {x ∈ axes | chooseThreshold sample ≤ score x};\n                  good.card <\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerCount axes.card m (sample ∩ good).card\n                      budget}.card /\n            ↑pool.card ≤\n          error",
+    "statement_sha256": "a3d61f18a7d0fb3aa4d1afbabaf1f78cb474d57d76846c6009447b305dae143c"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_lower_count_error_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotConfidence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+    "note": "Under a uniform size-`m` pilot without replacement and a fixed population\nof good axes, the inferred lower count exceeds the true count with fraction\nat most `error` of all possible pilot subsets.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem pilot_lower_count_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes good : Finset J),\n  good ⊆ axes →\n    ∀ m ≤ axes.card,\n      ∀ {error : ℚ},\n        0 ≤ error →\n          have pool := Finset.powersetCard m axes;\n          ↑{sample ∈ pool |\n                    good.card <\n                      QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerCount axes.card m\n                        (sample ∩ good).card error}.card /\n              ↑pool.card ≤\n            error",
+    "statement_sha256": "f2935f078ef3f8d9c91300d16d2b20f138bb1da844f4f3725e3b22df3ddbe080"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_lower_fraction_adaptive_threshold_error_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotConfidence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+    "note": "The multiplicity-adjusted lower fraction has the same error guarantee\nwhen the score threshold is selected after viewing the sample.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem pilot_lower_fraction_adaptive_threshold_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (score : J → ℝ) (chooseThreshold : Finset J → ℝ),\n  ∀ m ≤ axes.card,\n    ∀ {error : ℚ},\n      0 ≤ error →\n        have pool := Finset.powersetCard m axes;\n        have budget := error / ↑(axes.card + 1);\n        ↑{sample ∈ pool |\n                  have good := {x ∈ axes | chooseThreshold sample ≤ score x};\n                  ↑good.card / ↑axes.card <\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerFraction axes.card m\n                      (sample ∩ good).card budget}.card /\n            ↑pool.card ≤\n          error",
+    "statement_sha256": "a7ba1aa3eafd26a2c43776197cea6a4de41eddae36664e1fdc1018ce765e96c8"
+  },
   "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_target_le_final_score": {
     "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotFraction.lean",
     "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
@@ -645,6 +690,21 @@
     ],
     "statement": "theorem pilot_target_le_final_score : ∀ {J : Type u_1} {pilot final : Finset J},\n  pilot ⊆ final →\n    ∀ (nonempty : final.Nonempty) (score : J → ℝ) (η : ℝ),\n      (∃ j ∈ pilot, η ≤ score j) →\n        η ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore final nonempty score",
     "statement_sha256": "2f871945c839159978336aeb9c430235aeafe38056fc5912d7ed4d9861e5ffb6"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_upper_tail_eq_frequency": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotConfidence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+    "note": "The count formula for the upper tail equals the fraction of all\nwithout-replacement subsets having at least the observed number of good axes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem pilot_upper_tail_eq_frequency : ∀ {J : Type u_1} [inst : DecidableEq J] (axes good : Finset J),\n  good ⊆ axes →\n    ∀ (m x : ℕ),\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotUpperTail axes.card good.card m x =\n        ↑{sample ∈ Finset.powersetCard m axes | x ≤ (sample ∩ good).card}.card / ↑(Finset.powersetCard m axes).card",
+    "statement_sha256": "8ad3b4dee3016c4698b92ee1fbb76f1ba9227b144952ab1c3d62d726d15134e6"
   },
   "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum": {
     "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",

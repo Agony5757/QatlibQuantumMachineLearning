@@ -6,10 +6,10 @@
     "version": "v1",
     "sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c"
   },
-  "status": "fixed_size_and_pilot_boundary_checked_locally",
+  "status": "fixed_size_and_pilot_confidence_checked_locally",
   "evidence": {
-    "lean_commit": "b019d8b773c7c2a1eddcb859f9639d77f6db50f6",
-    "consumer_path": "verification/KernelPilotConsumer.lean"
+    "lean_commit": "f600cb7c0df21a5f66a4ad448ab1941dc150acaf",
+    "consumer_path": "verification/KernelPilotConfidenceConsumer.lean"
   },
   "core_targets": [
     {
@@ -154,6 +154,46 @@
         "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
         "statement": "theorem pilot_fraction_can_overestimate : let good := fun axis =>\n  1 ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.oneGoodAxis id axis;\n{0} ∈ Finset.powersetCard 1 Finset.univ ∧\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction {0} good = 1 ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction Finset.univ good = 1 / 4 ∧\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability Finset.univ good 1 = 1 / 4",
         "note": "For a binary dataset with four axes and one perfect axis, a possible\none-element pilot has a good-axis fraction of one, while the population has\nfraction one quarter. The uniform pilot draws this perfect axis with\nprobability one quarter."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The count formula for the upper tail equals the fraction of all\nwithout-replacement subsets having at least the observed number of good axes.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_upper_tail_eq_frequency",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+        "statement": "theorem pilot_upper_tail_eq_frequency : ∀ {J : Type u_1} [inst : DecidableEq J] (axes good : Finset J),\n  good ⊆ axes →\n    ∀ (m x : ℕ),\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotUpperTail axes.card good.card m x =\n        ↑{sample ∈ Finset.powersetCard m axes | x ≤ (sample ∩ good).card}.card / ↑(Finset.powersetCard m axes).card",
+        "note": "The count formula for the upper tail equals the fraction of all\nwithout-replacement subsets having at least the observed number of good axes."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "Under a uniform size-`m` pilot without replacement and a fixed population\nof good axes, the inferred lower count exceeds the true count with fraction\nat most `error` of all possible pilot subsets.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_lower_count_error_le",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+        "statement": "theorem pilot_lower_count_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes good : Finset J),\n  good ⊆ axes →\n    ∀ m ≤ axes.card,\n      ∀ {error : ℚ},\n        0 ≤ error →\n          have pool := Finset.powersetCard m axes;\n          ↑{sample ∈ pool |\n                    good.card <\n                      QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerCount axes.card m\n                        (sample ∩ good).card error}.card /\n              ↑pool.card ≤\n            error",
+        "note": "Under a uniform size-`m` pilot without replacement and a fixed population\nof good axes, the inferred lower count exceeds the true count with fraction\nat most `error` of all possible pilot subsets."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "A simultaneous pilot confidence bound remains valid for a threshold chosen\nfrom the same sampled axes. Divide the error budget by the population size\nplus one, which bounds the number of distinct threshold sets.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_lower_count_adaptive_threshold_error_le",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+        "statement": "theorem pilot_lower_count_adaptive_threshold_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (score : J → ℝ) (chooseThreshold : Finset J → ℝ),\n  ∀ m ≤ axes.card,\n    ∀ {error : ℚ},\n      0 ≤ error →\n        have pool := Finset.powersetCard m axes;\n        have budget := error / ↑(axes.card + 1);\n        ↑{sample ∈ pool |\n                  have good := {x ∈ axes | chooseThreshold sample ≤ score x};\n                  good.card <\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerCount axes.card m (sample ∩ good).card\n                      budget}.card /\n            ↑pool.card ≤\n          error",
+        "note": "A simultaneous pilot confidence bound remains valid for a threshold chosen\nfrom the same sampled axes. Divide the error budget by the population size\nplus one, which bounds the number of distinct threshold sets."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "The multiplicity-adjusted lower fraction has the same error guarantee\nwhen the score threshold is selected after viewing the sample.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_lower_fraction_adaptive_threshold_error_le",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
+        "statement": "theorem pilot_lower_fraction_adaptive_threshold_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (score : J → ℝ) (chooseThreshold : Finset J → ℝ),\n  ∀ m ≤ axes.card,\n    ∀ {error : ℚ},\n      0 ≤ error →\n        have pool := Finset.powersetCard m axes;\n        have budget := error / ↑(axes.card + 1);\n        ↑{sample ∈ pool |\n                  have good := {x ∈ axes | chooseThreshold sample ≤ score x};\n                  ↑good.card / ↑axes.card <\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerFraction axes.card m\n                      (sample ∩ good).card budget}.card /\n            ↑pool.card ≤\n          error",
+        "note": "The multiplicity-adjusted lower fraction has the same error guarantee\nwhen the score threshold is selected after viewing the sample."
       }
     }
   ]

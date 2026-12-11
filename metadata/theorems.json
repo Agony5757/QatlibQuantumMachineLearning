@@ -730,6 +730,22 @@
     "statement": "theorem average_replacement_prediction : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {S : Type u_2} {J : Type u_3}\n  [inst_3 : Fintype S] (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (inputs : S → MState I) (obs : J → HermitianMat I ℂ) (out : MState I) (guess : S → J → ℝ) {ε : ℝ},\n        0 ≤ ε →\n          (∀ (j : J), ∑ s, p s * (guess s j - inner ℝ (obs j) ↑((CPTPMap.replacement out) (inputs s))) ^ 2 ≤ ε ^ 2) →\n            ∀ (j : J), |∑ s, p s * guess s j - inner ℝ (obs j) ↑out| ≤ ε",
     "statement_sha256": "025299207916096725582ea7c9f44f448ca299f8eec08243148e264911d050f4"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_few_body_pauli_batch_prediction": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/FewBodyObservables.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.FewBodyObservables",
+    "note": "For observables written as sums of actual few-body Hermitian terms,\nAlgorithm 1 attains the source mean-square target with confidence\nat least one minus δ using the uniform local query calibration.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem calibrated_few_body_pauli_batch_prediction : ∀ {n κ : ℕ} {J : Type u_1} [inst : Fintype J] [Nonempty J]\n  [inst_2 : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [inst_4 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure ν],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) ν ν) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : J → HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ∀ (j : J), ‖↑(O j)‖ ≤ 1)\n          {I : J → Type u_2} (terms : (j : J) → Finset (I j)) (sites : (j : J) → I j → Finset (Fin n))\n          (localObs : (j : J) → (i : I j) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites j i).card) ℂ),\n          (∀ (j : J), ∀ i ∈ terms j, (sites j i).card ≤ κ) →\n            (∀ (j : J),\n                O j =\n                  ∑ i ∈ terms j,\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites j i) (localObs j i)) →\n              ∀ (ε δ : ℝ),\n                0 < ε →\n                  0 < δ →\n                    have k := QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n                    have accuracy :=\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                        (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε;\n                    have τ := accuracy / 2;\n                    let S :=\n                      Fin\n                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k (Fintype.card J)\n                          accuracy δ);\n                    have μ :=\n                      MeasureTheory.Measure.pi fun x =>\n                        MeasureTheory.Measure.pi fun x =>\n                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n                    ∀ (reply : J → (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ),\n                      (∀ (hτ : 0 ≤ τ) (j : J)\n                          (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery (O j) ⋯ τ hτ\n                                (draw s)).accepts\n                            E (reply j draw s)) →\n                        μ.real\n                            {draw |\n                              ∃ j,\n                                ε ^ 2 <\n                                  ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                                    (inner ℝ (O j) ↑(E ρ) -\n                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k\n                                            accuracy\n                                            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n                                              (O j))\n                                            (draw j) (reply j (draw j)))\n                                          ρ) ^\n                                      2 ∂ν} ≤\n                          δ",
+    "statement_sha256": "051c34bd1813b73ce1d765fff0e380086153639823058461e863282d326e33df"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_inverse_tolerance_sq_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalObservableBudget.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
@@ -1010,6 +1026,21 @@
     "statement": "theorem deterministic_pauli_query_lower_bound : ∀ {n t : ℕ} (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1)\n  (policy :\n    (i : Fin t) →\n      (Fin ↑i → ℝ) →\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n  (verdict : (Fin t → ℝ) → Bool) (nullTranscript : Fin t → ℝ),\n  (∀ (i : Fin t) (history : Fin ↑i → ℝ), (policy i history).tolerance = τ) →\n    (∀ (i : Fin t),\n        nullTranscript i =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (policy i fun j => nullTranscript ⟨↑j, ⋯⟩)) →\n      verdict nullTranscript = false →\n        (∀ a ∈ C,\n            ∀ (transcript : Fin t → ℝ),\n              (∀ (i : Fin t),\n                  (policy i fun j => transcript ⟨↑j, ⋯⟩).accepts\n                    (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                    (transcript i)) →\n                verdict transcript = true) →\n          ↑C.card * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
     "statement_sha256": "b20ea2dea04a05c3525cff9710596c590350804e630dcdd273865cbfb6ee3e2a"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedded_few_body_in_degree": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/FewBodyObservables.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.FewBodyObservables",
+    "note": "A general Hermitian few-body observable embedded by the identity\nhas Pauli degree bounded by the number of sites on which it acts.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s061"
+      }
+    ],
+    "statement": "theorem embedded_few_body_in_degree : ∀ {n κ : ℕ} (sites : Finset (Fin n)) (A : HermitianMat (Qatlib.Foundations.PureStateMath.Reg sites.card) ℂ),\n  sites.card ≤ κ →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody sites A ∈\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ",
+    "statement_sha256": "3c7dbbc579a76a527c4102c545470a78624a3afba7aa2469086f0356dab53517"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_mean_deviation_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/EmpiricalConcentration.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.EmpiricalConcentration",
@@ -1100,6 +1131,21 @@
     ],
     "statement": "theorem exists_pauli_conjugation_separating : ∀ {p q : Fin 4},\n  p ≠ q →\n    ∃ axis,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis p *\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis q =\n        -1",
     "statement_sha256": "a0311d45b796d97e642ec3f4b61f5bc4b3b63936e7fbf70d51332eb481001fac"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.extend_pauli_support_entries": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliSupportReduction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliSupportReduction",
+    "note": "After splitting the register, extending a Pauli word by identities\nis its tensor product with the identity on the complementary sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s062"
+      }
+    ],
+    "statement": "theorem extend_pauli_support_entries : ∀ {n : ℕ} (sites : Finset (Fin n)) (p : Fin sites.card → Fin 4) (x y : Qatlib.Foundations.PureStateMath.Reg n),\n  Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p) x y =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) 1\n      ((QatlibQuantumMachineLearning.Papers.ProcessShadow23.splitPauliSupport sites) x)\n      ((QatlibQuantumMachineLearning.Papers.ProcessShadow23.splitPauliSupport sites) y)",
+    "statement_sha256": "2c947ea2e65081fabd62d6bf4efe5a1b8c539771e28df4d96c721a0eb0aa6f88"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.inner_pauli_eq_zero_of_degree": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalObservableBudget.lean",
@@ -1558,6 +1604,21 @@
     "statement": "theorem pauli_truncated_prediction_mean_square_le : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure μ],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) μ μ) →\n    (∀ (p : Fin n → Fin 4), AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ) →\n      (∀ (p : Fin n → Fin 4),\n          ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ∂μ ≤\n            (2 / 3) ^ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p) →\n        ∀ (coefficient predicted : (Fin n → Fin 4) → ℝ) (k : ℕ) (ε : ℝ),\n          0 ≤ ε →\n            (∀ (p : Fin n → Fin 4),\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                  |coefficient p - predicted p| ≤ ε) →\n              (∀ (p : Fin n → Fin 4),\n                  k < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p → predicted p = 0) →\n                ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction coefficient ρ -\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction predicted ρ) ^\n                      2 ∂μ ≤\n                  ∑ p,\n                    if QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k then ε ^ 2\n                    else (2 / 3) ^ (k + 1) * coefficient p ^ 2",
     "statement_sha256": "e1a06a8489753bf3ce4e80866c489d2abae46b3ca7452b51d0c72d7635ec62f3"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_weight_extend_le_card": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/FewBodyObservables.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.FewBodyObservables",
+    "note": "Extending by identities creates no active site in the complement.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s063"
+      }
+    ],
+    "statement": "theorem pauli_weight_extend_le_card : ∀ {n : ℕ} (sites : Finset (Fin n)) (p : Fin sites.card → Fin 4),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p) ≤\n    sites.card",
+    "statement_sha256": "1418bd6dc04c4c2b9198b1b5c2429e6c0b3d4f5badcdff82705b4c5eda3078d4"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_word_axis_cycle": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CliffordAxisCycle.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordAxisCycle",
@@ -1848,6 +1909,21 @@
     ],
     "statement": "theorem stabilizer_training_state_feature : ∀ {n : ℕ} (p : Fin n → Fin 4) (sample : Fin n → Fin 3 × Bool),\n  inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p)\n      ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample) =\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p sample",
     "statement_sha256": "0352c405c60ff7cef3d1265fae5a87c62dc11f15ab25ce3c6569c4b08a4734b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_embedded_few_body_in_degree": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/FewBodyObservables.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.FewBodyObservables",
+    "note": "The Pauli-degree bound also holds for a finite sum of arbitrary\nHermitian terms on supports of at most κ sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s064"
+      }
+    ],
+    "statement": "theorem sum_embedded_few_body_in_degree : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    ∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i) ∈\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ",
+    "statement_sha256": "bf67b384dc485adafa2c84f8027c3add1fa12e35bf1d6ff362148ba9707e7657"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_feature_squares_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliPredictionError.lean",

@@ -28,7 +28,9 @@ noncomputable def AdaptiveProcessTest.transcript {n t : ℕ} {S : Type*}
 termination_by i.val
 decreasing_by exact j.isLt
 
-private theorem transcript_eq_of_agreement {n t : ℕ} {S : Type*}
+/-- An alternative oracle agreeing with the queries along a fixed
+reference transcript produces that same adaptive transcript. -/
+theorem transcript_eq_of_agreement {n t : ℕ} {S : Type*}
     (test : AdaptiveProcessTest n t S) (s : S)
     (reference oracle : ProcessQuery (Reg n) → ℝ)
     (agree : ∀ i, let q := test.query s i fun j =>

@@ -809,6 +809,38 @@
         "c005"
       ],
       "note": "For any canonical sparse Pauli word, `evalSparseStabilizerFeature` computes\nthe exact physical stabilizer feature `stabilizerWordFeature` in `3 * w.length + 1`\noperations (independent of `n`)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.build_degree_table_spec",
+      "claims": [],
+      "note": "`buildDegreeTable k` produces exact `(3^j, (3^j)⁻¹, √(3^j))` for every\n`j ≤ k` in `4 * k + 2` operations.",
+      "supplemental": "s082"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.predict_sparse_pauli_spec",
+      "claims": [],
+      "note": "Exact value and operation counts for `predictSparsePauli` on any sparse\nmodel whose words have weight at most `k`.",
+      "supplemental": "s083"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.predict_sparse_pauli_approx_error_le",
+      "claims": [],
+      "note": "Approximate target-state feature-read sensitivity (corresponding to p. 13,\nlines 780–783 of arXiv:2310.02075v4, where `tr(P ρ)` may be supplied by\nclassical shadows or `QStat_ρ` queries): if every retained sparse Pauli feature\nis read within additive error `η`, the prediction changes by at most `η` times\nthe `ℓ₁` norm of the retained model coefficients.",
+      "supplemental": "s084"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.run_sparse_pauli_training_spec",
+      "claims": [
+        "c005"
+      ],
+      "note": "End-to-end correctness and operation-count specification of\n`runSparsePauliTraining` paired with `predictSparsePauli` for one few-body\nHermitian observable:\n1. Exact prediction on any target state `ρ` equals `pauliPrediction (learnedPauliCoefficient ...) ρ`.\n2. Training operations are explicitly bounded by input-list materialization +\n   preprocessing + sparse enumeration + degree-table generation + sparse sample\n   accumulation/filtering (including per-word `samples.length` traversal).\n3. Each prediction performs at most `|W_k|` external feature reads and at most\n   `(k + 4) * (k + 1) * (3 * max n 1)^k` classical operations (Lemma 3's `O(k (3n)^k)`)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_few_body_end_to_end_theorem1",
+      "claims": [
+        "c005"
+      ],
+      "note": "Unified end-to-end Theorem 1 & Lemma 3 theorem for Algorithm 1 on sums of\nfew-body Hermitian observables with bounded locality `κ` and bounded qubit\ndegree `c` (allowing at most `c` empty-support constant terms per observable,\nand enforcing `S ≥ 1` samples per observable):\na single uniform constant `C(κ, c) > 0` simultaneously bounds\n1. Eq. (30) average-case squared prediction error of the actual end-to-end\n   sparse pipeline `predictSparsePauli (runSparsePauliTraining ...).1` when\n   supplied with exact target-state Pauli features `tr(P ρ)` (for approximate\n   target-state features with additive error `η`, an additional error of at most\n   `η · ∑|coeff|` applies by `predict_sparse_pauli_approx_error_le`);\n2. Eq. (31) total `QPStat_E` query count `N = M * S`;\n3. Eq. (31) inverse squared query tolerance `1 / τ²`;\n4. Total end-to-end classical training operations across all `M` observables\n   under the unit-cost RAM / real arithmetic model (including input-list\n   materialization, few-body `‖O_j‖_{Pauli,1}` local coefficient expansion,\n   canonical sparse grouping, direct sparse enumeration, degree-table\n   generation, sparse stabilizer feature evaluation, per-word `samples.length`\n   traversal, and double-threshold filtering) by `N · R`;\n5. Per-prediction external target-state feature reads (`≤ R`) and classical\n   prediction operations (explicitly bounded both by Lemma 3's\n   `(k + 4)(k + 1)(3n)^k` and by `R`), where `R = exp(C · log n · log(1 / ε))`.\nInternal work of the `QPStat_E` oracle, random stabilizer-state generation, and\nthe external target-state feature provider (`readFeature`) are treated as\nblack-box boundaries and excluded from the classical operation counter."
     }
   ],
   "supplemental_results": [
@@ -1385,20 +1417,43 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s082",
+      "statement": "Iterative construction of the degree-dependent constant table j -> (3^j, 3^(-j), sqrt(3^j)) for j <= k succeeds exactly in 4*k + 2 arithmetic operations under the unit-cost RAM model.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "s083",
+      "statement": "Counted sparse prediction on any compact model of weight at most k evaluates the exact linear predictor while separating external target-state feature reads (|model|), site reads (<= (k + 1)|model|), arithmetic (2|model|), and total classical operations (<= (k + 4)|model|).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "s084",
+      "statement": "Approximate target-state feature-read sensitivity: if each retained sparse Pauli feature tr(P rho) is supplied within additive error eta (e.g., via classical shadows or QStat_rho), prediction error shifts by at most eta times the l1 norm of retained model coefficients.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "1dbd08bc5a07853eafc62ee956a900e07e70ccd7",
-    "note": "Core claims c001–c004 and c006 are covered; c005 now includes compact canonical sparse Pauli representation, counted local coefficient expansion, counted internal sparse-word grouping for ||O||_{Pauli,1}, qubit-degree term counting, direct shift-free sparse low-weight enumeration, and O(weight) sparse stabilizer evaluation under a unit-cost RAM/real-arithmetic model. End-to-end training/prediction composition and unified runtime scaling remain for the concluding step."
+    "library_commit": "59096b7a4933c2e1c246af3029ca7ea03ebc99b2",
+    "note": "Core claims c001–c004 and c006 are covered; c005 is now unified end-to-end across training and Lemma 3 prediction in calibrated_few_body_end_to_end_theorem1 (with s072–s084) under the unit-cost RAM and exact real-arithmetic model, charging input materialization, few-body ||O||_{Pauli,1} preprocessing, direct sparse enumeration, degree-table construction, sparse stabilizer accumulation/filtering, and target-feature prediction. Black-box QPStat_E work, random-state generation, target-feature provider internal cost, bit-level precision, and approximate-feature error composition (bounded separately in s084) remain explicit boundaries."
   },
   "coverage_claims": {
     "math": {
       "rank": "B-",
       "target": "Worst-case and average-case shadow process learning with QPStat.",
-      "boundary": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. Compact canonical sparse Pauli words biject onto dense low-weight Pauli strings, counted monomial local expansion and sparse grouping evaluate ||O||_{Pauli,1} identically to the mathematical definition, direct sparse enumeration reproduces all low-weight sums, and sparse stabilizer feature evaluation matches stabilizerWordFeature exactly. End-to-end training-plus-prediction wiring remains open.",
+      "boundary": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) end-to-end for the actual sparse Algorithm 1 pipeline (runSparsePauliTraining paired with predictSparsePauli) on sums of few-body Hermitian terms of locality <= kappa and qubit degree <= c (allowing up to c empty-support constants, with S >= 1), using actual stabilizer queries, counted ||O||_{Pauli,1} preprocessing, iterative degree-table generation, and both source thresholds (calibrated_few_body_end_to_end_theorem1). Eq. (30) uses exact target-state Pauli features tr(P rho); approximate feature reads with additive error eta shift predictions by at most eta * sum|coeff| (predict_sparse_pauli_approx_error_le, s084).",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation",
@@ -1574,13 +1629,23 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.eval_sparse_stabilizer_feature_spec",
           "note": "For any canonical sparse Pauli word, `evalSparseStabilizerFeature` computes\nthe exact physical stabilizer feature `stabilizerWordFeature` in `3 * w.length + 1`\noperations (independent of `n`)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.run_sparse_pauli_training_spec",
+          "note": "End-to-end correctness and operation-count specification of\n`runSparsePauliTraining` paired with `predictSparsePauli` for one few-body\nHermitian observable:\n1. Exact prediction on any target state `ρ` equals `pauliPrediction (learnedPauliCoefficient ...) ρ`.\n2. Training operations are explicitly bounded by input-list materialization +\n   preprocessing + sparse enumeration + degree-table generation + sparse sample\n   accumulation/filtering (including per-word `samples.length` traversal).\n3. Each prediction performs at most `|W_k|` external feature reads and at most\n   `(k + 4) * (k + 1) * (3 * max n 1)^k` classical operations (Lemma 3's `O(k (3n)^k)`)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_few_body_end_to_end_theorem1",
+          "note": "Unified end-to-end Theorem 1 & Lemma 3 theorem for Algorithm 1 on sums of\nfew-body Hermitian observables with bounded locality `κ` and bounded qubit\ndegree `c` (allowing at most `c` empty-support constant terms per observable,\nand enforcing `S ≥ 1` samples per observable):\na single uniform constant `C(κ, c) > 0` simultaneously bounds\n1. Eq. (30) average-case squared prediction error of the actual end-to-end\n   sparse pipeline `predictSparsePauli (runSparsePauliTraining ...).1` when\n   supplied with exact target-state Pauli features `tr(P ρ)` (for approximate\n   target-state features with additive error `η`, an additional error of at most\n   `η · ∑|coeff|` applies by `predict_sparse_pauli_approx_error_le`);\n2. Eq. (31) total `QPStat_E` query count `N = M * S`;\n3. Eq. (31) inverse squared query tolerance `1 / τ²`;\n4. Total end-to-end classical training operations across all `M` observables\n   under the unit-cost RAM / real arithmetic model (including input-list\n   materialization, few-body `‖O_j‖_{Pauli,1}` local coefficient expansion,\n   canonical sparse grouping, direct sparse enumeration, degree-table\n   generation, sparse stabilizer feature evaluation, per-word `samples.length`\n   traversal, and double-threshold filtering) by `N · R`;\n5. Per-prediction external target-state feature reads (`≤ R`) and classical\n   prediction operations (explicitly bounded both by Lemma 3's\n   `(k + 4)(k + 1)(3n)^k` and by `R`), where `R = exp(C · log n · log(1 / ε))`.\nInternal work of the `QPStat_E` oracle, random stabilizer-state generation, and\nthe external target-state feature provider (`readFeature`) are treated as\nblack-box boundaries and excluded from the classical operation counter."
         }
       ]
     },
     "asymptotic": {
       "rank": "C",
       "target": "Query-complexity lower and upper bounds in Eqs. (31)–(32).",
-      "boundary": "Lean proves the logarithmic cut-off, the source confidence factor, and a uniform exponential constant for query count, inverse squared tolerance and counted sparse training overhead. The constant depends only on locality in the small-error regime. The end-to-end computing model remains open.",
+      "boundary": "Lean proves the adaptive query lower bound Eq. (32) and the unified end-to-end Theorem 1 & Lemma 3 upper bound (calibrated_few_body_end_to_end_theorem1): for fixed locality kappa and qubit degree c, a single uniform constant C(kappa, c) > 0 governs Eq. (31) query count N = M*S, inverse squared tolerance 1/tau^2, total end-to-end classical training operations <= N * exp(C * log n * log(1/epsilon)), and per-prediction classical operations <= (k+4)(k+1)(3n)^k <= exp(C * log n * log(1/epsilon)) in the regime n >= 2, 0 < epsilon <= 1/2, 0 < delta <= 1. The runtime bound holds under the unit-cost RAM / real-arithmetic model with black-box QPStat_E and target-feature oracles.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1641,6 +1706,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
           "coverage": "restricted",
           "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_few_body_end_to_end_theorem1",
+          "note": "Unified end-to-end Theorem 1 & Lemma 3 theorem for Algorithm 1 on sums of\nfew-body Hermitian observables with bounded locality `κ` and bounded qubit\ndegree `c` (allowing at most `c` empty-support constant terms per observable,\nand enforcing `S ≥ 1` samples per observable):\na single uniform constant `C(κ, c) > 0` simultaneously bounds\n1. Eq. (30) average-case squared prediction error of the actual end-to-end\n   sparse pipeline `predictSparsePauli (runSparsePauliTraining ...).1` when\n   supplied with exact target-state Pauli features `tr(P ρ)` (for approximate\n   target-state features with additive error `η`, an additional error of at most\n   `η · ∑|coeff|` applies by `predict_sparse_pauli_approx_error_le`);\n2. Eq. (31) total `QPStat_E` query count `N = M * S`;\n3. Eq. (31) inverse squared query tolerance `1 / τ²`;\n4. Total end-to-end classical training operations across all `M` observables\n   under the unit-cost RAM / real arithmetic model (including input-list\n   materialization, few-body `‖O_j‖_{Pauli,1}` local coefficient expansion,\n   canonical sparse grouping, direct sparse enumeration, degree-table\n   generation, sparse stabilizer feature evaluation, per-word `samples.length`\n   traversal, and double-threshold filtering) by `N · R`;\n5. Per-prediction external target-state feature reads (`≤ R`) and classical\n   prediction operations (explicitly bounded both by Lemma 3's\n   `(k + 4)(k + 1)(3n)^k` and by `R`), where `R = exp(C · log n · log(1 / ε))`.\nInternal work of the `QPStat_E` oracle, random stabilizer-state generation, and\nthe external target-state feature provider (`readFeature`) are treated as\nblack-box boundaries and excluded from the classical operation counter."
         }
       ]
     },
@@ -1651,7 +1721,7 @@
     "resource": {
       "rank": "C",
       "target": "Complexity in queries at fixed tolerance.",
-      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. Under a unit-cost RAM and real/complex arithmetic model (charging O(1) per random-access lookup and arithmetic step), compact canonical sparse Pauli storage, monomial local Pauli coefficient expansion (including basis-list and local-word generation), internal sparse-word comparisons and list traversals during grouping for ||O||_{Pauli,1}, Theorem 1's qubit-degree bound (<= c*n nonempty terms plus empty-support constants), direct shift-free sparse low-weight enumeration within 3*(n+1)*|W_k| steps, and O(weight) sparse stabilizer feature evaluation are explicitly counted (s072–s081). Combining these counted components with degree-constant generation, counted target-state feature-read prediction (Lemma 3), and one unified end-to-end runtime theorem remains open; black-box QPStat oracle work and bit-level arithmetic precision stay outside the classical operation model.",
+      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw (S >= 1) at uniform tolerance under fixed locality kappa and qubit degree c (allowing up to c empty-support constants per observable). Under a unit-cost RAM and real/complex arithmetic model (charging O(1) per Fin.snoc table extension, random-access lookup, and arithmetic step), the entire classical Algorithm 1 pipeline is explicitly counted end-to-end (s072–s084, run_sparse_pauli_training_spec, calibrated_few_body_end_to_end_theorem1): input-list materialization (terms.toList and List.finRange/map), monomial local Pauli expansion, canonical sparse grouping for ||O||_{Pauli,1}, direct shift-free sparse enumeration (<= 3*(n+1)*|W_k|), iterative degree-table construction (4*k + 2), sparse stabilizer feature evaluation, per-word samples.length traversal, double-threshold filtering, and Lemma 3 prediction with separated feature-read, site-read, and arithmetic counters (<= (k+4)(k+1)(3n)^k). External QPStat_E oracle work, random stabilizer-state generation, target-state feature-provider internal costs, and bit-level arithmetic precision remain outside the classical operation counter.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1777,6 +1847,16 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.eval_sparse_stabilizer_feature_spec",
           "note": "For any canonical sparse Pauli word, `evalSparseStabilizerFeature` computes\nthe exact physical stabilizer feature `stabilizerWordFeature` in `3 * w.length + 1`\noperations (independent of `n`)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.run_sparse_pauli_training_spec",
+          "note": "End-to-end correctness and operation-count specification of\n`runSparsePauliTraining` paired with `predictSparsePauli` for one few-body\nHermitian observable:\n1. Exact prediction on any target state `ρ` equals `pauliPrediction (learnedPauliCoefficient ...) ρ`.\n2. Training operations are explicitly bounded by input-list materialization +\n   preprocessing + sparse enumeration + degree-table generation + sparse sample\n   accumulation/filtering (including per-word `samples.length` traversal).\n3. Each prediction performs at most `|W_k|` external feature reads and at most\n   `(k + 4) * (k + 1) * (3 * max n 1)^k` classical operations (Lemma 3's `O(k (3n)^k)`)."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_few_body_end_to_end_theorem1",
+          "note": "Unified end-to-end Theorem 1 & Lemma 3 theorem for Algorithm 1 on sums of\nfew-body Hermitian observables with bounded locality `κ` and bounded qubit\ndegree `c` (allowing at most `c` empty-support constant terms per observable,\nand enforcing `S ≥ 1` samples per observable):\na single uniform constant `C(κ, c) > 0` simultaneously bounds\n1. Eq. (30) average-case squared prediction error of the actual end-to-end\n   sparse pipeline `predictSparsePauli (runSparsePauliTraining ...).1` when\n   supplied with exact target-state Pauli features `tr(P ρ)` (for approximate\n   target-state features with additive error `η`, an additional error of at most\n   `η · ∑|coeff|` applies by `predict_sparse_pauli_approx_error_le`);\n2. Eq. (31) total `QPStat_E` query count `N = M * S`;\n3. Eq. (31) inverse squared query tolerance `1 / τ²`;\n4. Total end-to-end classical training operations across all `M` observables\n   under the unit-cost RAM / real arithmetic model (including input-list\n   materialization, few-body `‖O_j‖_{Pauli,1}` local coefficient expansion,\n   canonical sparse grouping, direct sparse enumeration, degree-table\n   generation, sparse stabilizer feature evaluation, per-word `samples.length`\n   traversal, and double-threshold filtering) by `N · R`;\n5. Per-prediction external target-state feature reads (`≤ R`) and classical\n   prediction operations (explicitly bounded both by Lemma 3's\n   `(k + 4)(k + 1)(3n)^k` and by `R`), where `R = exp(C · log n · log(1 / ε))`.\nInternal work of the `QPStat_E` oracle, random stabilizer-state generation, and\nthe external target-state feature provider (`readFeature`) are treated as\nblack-box boundaries and excluded from the classical operation counter."
         }
       ]
     }

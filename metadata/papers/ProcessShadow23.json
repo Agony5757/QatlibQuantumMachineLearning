@@ -181,6 +181,26 @@
         "c004"
       ],
       "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.abs_integral_sub_le_of_mean_square",
+      "claims": [],
+      "note": "The expectation of the predictor estimates its constant target with error\nat most the root mean square error, for a general probability measure.",
+      "supplemental": "s010"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.measured_predictor_detects_pauli_preparation",
+      "claims": [
+        "c003"
+      ],
+      "note": "The threshold test is correct whenever the hypothesis passes the\npaper's distribution-averaged prediction guarantee on each selected Pauli."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound",
+      "claims": [
+        "c004"
+      ],
+      "note": "The Pauli lower bound for Problem 2 with an arbitrary input probability\ndistribution and a finite weighted seed. The hypothesis is the learner's\nown distribution-averaged squared error guarantee against admissible replies."
     }
   ],
   "supplemental_results": [
@@ -246,20 +266,27 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s010",
+      "statement": "The expectation of the predictor estimates its constant target with error\nat most the root mean square error, for a general probability measure.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "d4e4ffc742db34062cfa21a13327fef2eb928012",
-    "note": "A fixed-length test with finitely many weighted seeds makes actual adaptive queries and receives replies from a common admissible oracle. Ordinary null and alternative testing guarantees imply the Pauli counting bound without a separate failure-event premise. The finite-input RMS reduction remains available separately. The proof does not yet connect an entire randomized average-case learner to this test, allow arbitrary input distributions, or verify the local-Clifford upper bound."
+    "library_commit": "c1826f739fb9c0985d60e3668d313e721bd06b94",
+    "note": "The Pauli preparation family and admissible queries are implemented using actual CPTP maps. For arbitrary input probability measures, Jensen gives the threshold test from the learner’s averaged squared error without additional queries. The finite weighted seed lower bound follows from the actual adaptive transcript and the learner’s failure guarantee. General random seed spaces and the local-Clifford upper bound remain open."
   },
   "coverage_claims": {
     "math": {
       "rank": "C",
       "target": "Worst-case and average-case shadow process learning with QPStat.",
-      "boundary": "A fixed-length test with finitely many weighted seeds makes actual adaptive queries and receives replies from a common admissible oracle. Ordinary null and alternative testing guarantees imply the Pauli counting bound without a separate failure-event premise. The finite-input RMS reduction remains available separately. The proof does not yet connect an entire randomized average-case learner to this test, allow arbitrary input distributions, or verify the local-Clifford upper bound.",
+      "boundary": "The Pauli preparation family and admissible queries are implemented using actual CPTP maps. For arbitrary input probability measures, Jensen gives the threshold test from the learner’s averaged squared error without additional queries. The finite weighted seed lower bound follows from the actual adaptive transcript and the learner’s failure guarantee. General random seed spaces and the local-Clifford upper bound remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation",
@@ -300,13 +327,23 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound",
           "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript."
+        },
+        {
+          "coverage": "full",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.measured_predictor_detects_pauli_preparation",
+          "note": "The threshold test is correct whenever the hypothesis passes the\npaper's distribution-averaged prediction guarantee on each selected Pauli."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound",
+          "note": "The Pauli lower bound for Problem 2 with an arbitrary input probability\ndistribution and a finite weighted seed. The hypothesis is the learner's\nown distribution-averaged squared error guarantee against admissible replies."
         }
       ]
     },
     "asymptotic": {
       "rank": "C",
       "target": "Query-complexity lower and upper bounds in Eqs. (31)–(32).",
-      "boundary": "The adaptive finite-seed Pauli test has the explicit bound |C|(1−2δ)τ² ≤ t(3ε)². The full prediction-to-test reduction and local-Clifford upper bound remain open.",
+      "boundary": "For the adaptive learner with a finite weighted random seed and arbitrary input probability measure, the explicit lower bound is |C|(1−2δ)τ² ≤ t(3ε)². The source upper bound and general seed spaces are open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -322,6 +359,11 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound",
           "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound",
+          "note": "The Pauli lower bound for Problem 2 with an arbitrary input probability\ndistribution and a finite weighted seed. The hypothesis is the learner's\nown distribution-averaged squared error guarantee against admissible replies."
         }
       ]
     },
@@ -332,7 +374,7 @@
     "resource": {
       "rank": "C",
       "target": "Complexity in queries at fixed tolerance.",
-      "boundary": "Counts the actual adaptive query horizon at a common tolerance under the implemented finite-seed test. Gate cost, state copies, and prediction postprocessing costs remain open.",
+      "boundary": "The threshold test uses the learner’s same query transcript at tolerance τ. State-copy implementation cost, gate cost, and prediction postprocessing time remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -348,6 +390,11 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound",
           "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound",
+          "note": "The Pauli lower bound for Problem 2 with an arbitrary input probability\ndistribution and a finite weighted seed. The hypothesis is the learner's\nown distribution-averaged squared error guarantee against admissible replies."
         }
       ]
     }

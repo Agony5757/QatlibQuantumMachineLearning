@@ -6,7 +6,7 @@
     "kind": "paper",
     "version": "v4"
   },
-  "status": "finite_adaptive_pauli_test_checked_locally",
+  "status": "arbitrary_input_measure_finite_seed_lower_bound_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -42,8 +42,8 @@
       "id": "c003",
       "locator": "Theorem 1, lower-bound reduction, Eqs. (37)–(41), p. 12",
       "statement": "A predictor satisfying the distribution-average mean-square guarantee for a replacement channel can be averaged to estimate its fixed Pauli expectations and distinguish the hard alternative from the null.",
-      "status": "partial",
-      "gap": "Finite input distributions are proved. Arbitrary measurable distributions and the end-to-end randomized learner interface remain open.",
+      "status": "proved",
+      "gap": "",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation",
@@ -56,6 +56,12 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
           "statement": "theorem average_replacement_prediction : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {S : Type u_2} {J : Type u_3}\n  [inst_3 : Fintype S] (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (inputs : S → MState I) (obs : J → HermitianMat I ℂ) (out : MState I) (guess : S → J → ℝ) {ε : ℝ},\n        0 ≤ ε →\n          (∀ (j : J), ∑ s, p s * (guess s j - inner ℝ (obs j) ↑((CPTPMap.replacement out) (inputs s))) ^ 2 ≤ ε ^ 2) →\n            ∀ (j : J), |∑ s, p s * guess s j - inner ℝ (obs j) ↑out| ≤ ε",
           "note": "On a preparation channel, averaging a predictor over a finite input\ndistribution recovers the fixed expectation within the RMS error."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.measured_predictor_detects_pauli_preparation",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction",
+          "statement": "theorem measured_predictor_detects_pauli_preparation : ∀ {n : ℕ} {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n))\n  (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n), chosen = some a → a ∈ C) →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n          (guess : X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n              (CPTPMap.replacement\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n              input guess →\n            ((∃ a ∈ C, 3 * ε / 2 < ∫ (x : X), guess x a ∂μ) ↔ chosen.isSome = true)",
+          "note": "The threshold test is correct whenever the hypothesis passes the\npaper's distribution-averaged prediction guarantee on each selected Pauli."
         }
       ]
     },
@@ -64,7 +70,7 @@
       "locator": "Theorem 1, Eq. (32), p. 10; Proposition 1, p. 11",
       "statement": "For every set of M nonidentity Pauli observables, the specified mean-square recovery task has query complexity Ω(Mτ²/ε²) at tolerance τ under the source's constant success requirement.",
       "status": "partial",
-      "gap": "A fixed-length test with finitely many weighted seeds makes actual adaptive queries and receives replies from a common admissible oracle. Ordinary null and alternative testing guarantees imply the Pauli counting bound without a separate failure-event premise. The finite-input RMS reduction remains available separately. The proof does not yet connect an entire randomized average-case learner to this test, allow arbitrary input distributions, or verify the local-Clifford upper bound.",
+      "gap": "The end-to-end result applies to arbitrary input probability measures and integrable predictions with finitely many weighted random seeds, under the source hard-state condition 0 < 3ε ≤ 1. The extension to general seed spaces is open.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -83,6 +89,12 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries",
           "statement": "theorem adaptive_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S),\n        (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (test.query s i history).tolerance = τ) →\n          (∑ s,\n                if\n                    test.decide s (test.transcript s QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply) =\n                      true then\n                  p s\n                else 0) ≤\n              δ →\n            (∀ a ∈ C,\n                ∀\n                  (oracle :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n) →\n                      ℝ),\n                  (∀\n                      (q :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                          (Qatlib.Foundations.PureStateMath.Reg n)),\n                      q.accepts\n                        (CPTPMap.replacement\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                        (oracle q)) →\n                    (∑ s, if test.decide s (test.transcript s oracle) = false then p s else 0) ≤ δ) →\n              ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
           "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction",
+          "statement": "theorem shadow_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} {X : Type u_2} [inst : Fintype S] [inst_1 : MeasurableSpace X] (μ : MeasureTheory.Measure X)\n  [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ),\n  0 < ε →\n    ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n      (∀ (s : S), 0 ≤ p s) →\n        ∑ s, p s = 1 →\n          ∀ (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n            (query :\n              S →\n                (i : Fin t) →\n                  (Fin ↑i → ℝ) →\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n))\n            (predict :\n              S → (Fin t → ℝ) → X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n            (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (query s i history).tolerance = τ) →\n              have test := QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictionTest μ C ε query predict;\n              (∀ (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n                  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n),\n                      chosen = some a → a ∈ C) →\n                    ∀\n                      (oracle :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                            (Qatlib.Foundations.PureStateMath.Reg n) →\n                          ℝ),\n                      (∀\n                          (q :\n                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                              (Qatlib.Foundations.PureStateMath.Reg n)),\n                          q.accepts\n                            (CPTPMap.replacement\n                              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n                            (oracle q)) →\n                        (∑ s,\n                            if\n                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n                                  (CPTPMap.replacement\n                                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε\n                                      hPhysical))\n                                  input (predict s (test.transcript s oracle)) then\n                              0\n                            else p s) ≤\n                          δ) →\n                ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+          "note": "The Pauli lower bound for Problem 2 with an arbitrary input probability\ndistribution and a finite weighted seed. The hypothesis is the learner's\nown distribution-averaged squared error guarantee against admissible replies."
         }
       ]
     },
@@ -200,10 +212,20 @@
         "statement": "theorem tolerance_nonneg : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), 0 ≤ self.tolerance",
         "note": "The query tolerance is nonnegative, as required in Definition 17."
       }
+    },
+    {
+      "id": "s010",
+      "note": "The expectation of the predictor estimates its constant target with error\nat most the root mean square error, for a general probability measure.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.abs_integral_sub_le_of_mean_square",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction",
+        "statement": "theorem abs_integral_sub_le_of_mean_square : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (guess : X → ℝ) (a : ℝ) {ε : ℝ},\n  0 ≤ ε →\n    MeasureTheory.Integrable guess μ →\n      MeasureTheory.Integrable (fun x => (guess x - a) ^ 2) μ →\n        ∫ (x : X), (guess x - a) ^ 2 ∂μ ≤ ε ^ 2 → |∫ (x : X), guess x ∂μ - a| ≤ ε",
+        "note": "The expectation of the predictor estimates its constant target with error\nat most the root mean square error, for a general probability measure."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "d4e4ffc742db34062cfa21a13327fef2eb928012",
-    "consumer_path": "verification/AdaptiveProcessConsumer.lean"
+    "lean_commit": "c1826f739fb9c0985d60e3668d313e721bd06b94",
+    "consumer_path": "verification/MeasuredPredictionConsumer.lean"
   }
 }

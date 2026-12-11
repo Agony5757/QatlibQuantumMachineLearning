@@ -635,6 +635,21 @@
     "statement": "theorem tolerance_nonneg : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), 0 ≤ self.tolerance",
     "statement_sha256": "baee39e2e2ac490f871347f0bf6871f6acc4c94ba7b2d5f2c44e28badb5eaa53"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.abs_integral_sub_le_of_mean_square": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/MeasuredPrediction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction",
+    "note": "The expectation of the predictor estimates its constant target with error\nat most the root mean square error, for a general probability measure.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem abs_integral_sub_le_of_mean_square : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (guess : X → ℝ) (a : ℝ) {ε : ℝ},\n  0 ≤ ε →\n    MeasureTheory.Integrable guess μ →\n      MeasureTheory.Integrable (fun x => (guess x - a) ^ 2) μ →\n        ∫ (x : X), (guess x - a) ^ 2 ∂μ ≤ ε ^ 2 → |∫ (x : X), guess x ∂μ - a| ≤ ε",
+    "statement_sha256": "d3f05635a42004ee318f3b5d3139f4dc00709b031428b59597b5ac0ed96dd661"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/AdaptiveQueries.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries",
@@ -745,6 +760,22 @@
     "statement": "theorem mean_error_le_of_mean_square : ∀ {S : Type u_2} [inst : Fintype S] (p guess : S → ℝ),\n  (∀ (i : S), 0 ≤ p i) →\n    ∑ i, p i = 1 → ∀ (a : ℝ) {ε : ℝ}, 0 ≤ ε → ∑ i, p i * (guess i - a) ^ 2 ≤ ε ^ 2 → |∑ i, p i * guess i - a| ≤ ε",
     "statement_sha256": "5c107e1e75d1ee09e20ca24a5626c360161edaf88282990e7aa5da778666865e"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.measured_predictor_detects_pauli_preparation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/MeasuredPrediction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction",
+    "note": "The threshold test is correct whenever the hypothesis passes the\npaper's distribution-averaged prediction guarantee on each selected Pauli.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem measured_predictor_detects_pauli_preparation : ∀ {n : ℕ} {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n))\n  (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n), chosen = some a → a ∈ C) →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n          (guess : X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n              (CPTPMap.replacement\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n              input guess →\n            ((∃ a ∈ C, 3 * ε / 2 < ∫ (x : X), guess x a ∂μ) ↔ chosen.isSome = true)",
+    "statement_sha256": "e8a7bdb931d7acf47c910f56f5673c1d2100c75cde5be8e015199e63bbe85d00"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_alternatives_rejected_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
@@ -852,6 +883,22 @@
     ],
     "statement": "theorem replacement_query_iff : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I]\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I) (out : MState I) (reply : ℝ),\n  q.accepts (CPTPMap.replacement out) reply ↔ |reply - inner ℝ q.observable ↑out| ≤ q.tolerance",
     "statement_sha256": "33c76f76295221e59b02843b2fa56c0f1dd1cec0052b100c145b354e060f95bb"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/MeasuredPrediction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction",
+    "note": "The Pauli lower bound for Problem 2 with an arbitrary input probability\ndistribution and a finite weighted seed. The hypothesis is the learner's\nown distribution-averaged squared error guarantee against admissible replies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem shadow_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} {X : Type u_2} [inst : Fintype S] [inst_1 : MeasurableSpace X] (μ : MeasureTheory.Measure X)\n  [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ),\n  0 < ε →\n    ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n      (∀ (s : S), 0 ≤ p s) →\n        ∑ s, p s = 1 →\n          ∀ (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n            (query :\n              S →\n                (i : Fin t) →\n                  (Fin ↑i → ℝ) →\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n))\n            (predict :\n              S → (Fin t → ℝ) → X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n            (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (query s i history).tolerance = τ) →\n              have test := QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictionTest μ C ε query predict;\n              (∀ (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n                  (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n),\n                      chosen = some a → a ∈ C) →\n                    ∀\n                      (oracle :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                            (Qatlib.Foundations.PureStateMath.Reg n) →\n                          ℝ),\n                      (∀\n                          (q :\n                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                              (Qatlib.Foundations.PureStateMath.Reg n)),\n                          q.accepts\n                            (CPTPMap.replacement\n                              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n                            (oracle q)) →\n                        (∑ s,\n                            if\n                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n                                  (CPTPMap.replacement\n                                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε\n                                      hPhysical))\n                                  input (predict s (test.transcript s oracle)) then\n                              0\n                            else p s) ≤\n                          δ) →\n                ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "c8404169cbe9521eea6b360b2d58e30975dc3337f4b8b4d4f5c5332c7a587468"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_reply_shift_sq_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",

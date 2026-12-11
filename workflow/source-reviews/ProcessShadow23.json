@@ -103,7 +103,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The actual physical tensor-product stabilizer ensemble gives Eq. (45) for CPTP maps. Independent uniform stabilizer samples with admissible, possibly correlated QPStat replies give the joint coefficient-estimation probability bound of Eqs. (48)–(52). The link from these coefficient estimates to local-Clifford-invariant low-degree prediction, and the full query and time complexity guarantee, remain open.",
+      "gap": "The stabilizer training stage verifies the joint estimation of attenuated coefficients. Local Pauli and axis-cycle invariance yield the diagonal mean-square feature decomposition and the reduced-state purity bound. For actual CPTP outputs, the verified prediction bound combines per-coefficient error on a chosen low-degree set with the exponential tail. The exact thresholding rule of Algorithm 1 and the complete query and running-time bounds remain open.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -122,6 +122,12 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries",
           "statement": "theorem stabilizer_training_failure_le : ∀ {n : ℕ} [inst : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)] {S : Type u_1}\n  {L : Type u_2} [inst_2 : Fintype S] [Nonempty S] [inst_4 : Fintype L]\n  (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ‖↑O‖ ≤ 1) (p : L → Fin n → Fin 4)\n  (reply : (S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) → S → ℝ) (accuracy τ : ℝ)\n  (hτ : 0 ≤ τ),\n  0 ≤ accuracy - τ →\n    (∀ (ω : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (s : S),\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery O hO τ hτ (ω s)).accepts E\n          (reply ω s)) →\n      have μ :=\n        MeasureTheory.Measure.pi fun x => QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw n;\n      have feature := fun l ω s =>\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature (p l) (ω s);\n      have coefficient := fun l =>\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O (p l) *\n          (1 / 3) ^ {i | p l i ≠ 0}.card;\n      μ.real\n          {ω |\n            ∃ l,\n              accuracy <\n                |coefficient l -\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply (feature l ω) (reply ω)|} ≤\n        ↑(Fintype.card L) * (2 * Real.exp (-↑(Fintype.card S) * (accuracy - τ) ^ 2 / 2))",
           "note": "Using actual independently sampled stabilizer inputs, the estimator\nsimultaneously approximates all selected attenuated Pauli coefficients.\nEach reply only needs to satisfy the stated QPStat tolerance."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.clifford_channel_prediction_error_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordMomentBound",
+          "statement": "theorem clifford_channel_prediction_error_le : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure μ],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) μ μ) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) μ μ) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (predicted : (Fin n → Fin 4) → ℝ) (k : ℕ)\n          (ε : ℝ),\n          0 ≤ ε →\n            (∀ (p : Fin n → Fin 4),\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                  |QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p - predicted p| ≤\n                    ε) →\n              (∀ (p : Fin n → Fin 4),\n                  k < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p → predicted p = 0) →\n                ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                    (inner ℝ O ↑(E ρ) -\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction predicted ρ) ^\n                      2 ∂μ ≤\n                  ∑ p,\n                    if QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k then ε ^ 2\n                    else\n                      (2 / 3) ^ (k + 1) *\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p ^ 2",
+          "note": "A low-degree coefficient approximation predicts physical channel\nexpectations on locally Clifford-invariant inputs. The error estimate\naccounts for inaccurate retained coefficients and the high-degree tail."
         }
       ]
     },
@@ -381,10 +387,180 @@
         "statement": "theorem training_channel_expectation_eq : ∀ {n : ℕ} (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (sample : Fin n → Fin 3 × Bool),\n  inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState sample)) =\n    ∑ p,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p sample",
         "note": "The actual channel output expectation on a training state is the Pauli\nexpansion of the evolved observable against the physical product features."
       }
+    },
+    {
+      "id": "s025",
+      "note": "The output expectation of an actual channel can be evaluated from the\nPauli coefficients of the Heisenberg-evolved observable and the input state.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.channel_expectation_pauli_expansion",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState",
+        "statement": "theorem channel_expectation_pauli_expansion : ∀ {n : ℕ} (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  inner ℝ O ↑(E ρ) =\n    ∑ p,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p *\n        inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p) ↑ρ",
+        "note": "The output expectation of an actual channel can be evaluated from the\nPauli coefficients of the Heisenberg-evolved observable and the input state."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "A Clifford-axis-invariant distribution has diagonal Pauli feature\nsecond moments bounded by two thirds to the power of the support size.\nThe proof averages the three axes on every support site and uses the\npurity bound of the reduced state on those sites.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.clifford_pauli_moment_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordMomentBound",
+        "statement": "theorem clifford_pauli_moment_le : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure μ],\n  (∀ (site : Fin n),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) μ μ) →\n    (∀ (p : Fin n → Fin 4), AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ) →\n      ∀ (p : Fin n → Fin 4),\n        ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ∂μ ≤\n          (2 / 3) ^ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p",
+        "note": "A Clifford-axis-invariant distribution has diagonal Pauli feature\nsecond moments bounded by two thirds to the power of the support size.\nThe proof averages the three axes on every support site and uses the\npurity bound of the reduced state on those sites."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "For distinct local labels, there is a Pauli conjugation whose signs on\nthem have product minus one.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.exists_pauli_conjugation_separating",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
+        "statement": "theorem exists_pauli_conjugation_separating : ∀ {p q : Fin 4},\n  p ≠ q →\n    ∃ axis,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis p *\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis q =\n        -1",
+        "note": "For distinct local labels, there is a Pauli conjugation whose signs on\nthem have product minus one."
+      }
+    },
+    {
+      "id": "s028",
+      "note": "Forwarding a Pauli observable through the dual of the Clifford S H\ncycles X to Y, Y to Z, and Z to X.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_axis_cycle_conjugation",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordAxisCycle",
+        "statement": "theorem pauli_axis_cycle_conjugation : ∀ (p : Fin 4),\n  (Qatlib.Concepts.GateVocabulary.GateVocab.phaseS * Qatlib.Foundations.PureStateMath.Hadamard).conjTranspose *\n        Qatlib.Concepts.GateVocabulary.GateVocab.pauliBool p *\n      (Qatlib.Concepts.GateVocabulary.GateVocab.phaseS * Qatlib.Foundations.PureStateMath.Hadamard) =\n    Qatlib.Concepts.GateVocabulary.GateVocab.pauliBool\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliAxisCycle p)",
+        "note": "Forwarding a Pauli observable through the dual of the Clifford S H\ncycles X to Y, Y to Z, and Z to X."
+      }
+    },
+    {
+      "id": "s029",
+      "note": "Under local Pauli invariance, distinct Pauli-word Born features have\nzero averaged cross-moment. The invariance comes from the Pauli subgroup\nof the local Clifford operations.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_cross_moment_eq_zero",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
+        "statement": "theorem pauli_cross_moment_eq_zero : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))),\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) μ μ) →\n    ∀ (p q : Fin n → Fin 4),\n      p ≠ q →\n        AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ →\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature q) μ →\n            ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ *\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature q ρ ∂μ =\n              0",
+        "note": "Under local Pauli invariance, distinct Pauli-word Born features have\nzero averaged cross-moment. The invariance comes from the Pauli subgroup\nof the local Clifford operations."
+      }
+    },
+    {
+      "id": "s030",
+      "note": "A Pauli feature supported inside the chosen sites can be evaluated\nafter tracing out the complement.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_feature_reduce_support",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliSupportReduction",
+        "statement": "theorem pauli_feature_reduce_support : ∀ {n : ℕ} (sites : Finset (Fin n)) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)) (p : Fin sites.card → Fin 4),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p) ρ =\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.reducePauliSupport sites ρ)",
+        "note": "A Pauli feature supported inside the chosen sites can be evaluated\nafter tracing out the complement."
+      }
+    },
+    {
+      "id": "s031",
+      "note": "A locally invariant state distribution gives the same second moment\nto a Pauli word and to its axis-cycled version.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_moment_axis_cycle_eq",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordAxisCycle",
+        "statement": "theorem pauli_moment_axis_cycle_eq : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) (site : Fin n),\n  MeasureTheory.MeasurePreserving\n      (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) μ μ →\n    ∀ (p : Fin n → Fin 4),\n      AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ →\n        ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature\n                (Function.update p site (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliAxisCycle (p site)))\n                ρ ^\n              2 ∂μ =\n          ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ∂μ",
+        "note": "A locally invariant state distribution gives the same second moment\nto a Pauli word and to its axis-cycled version."
+      }
+    },
+    {
+      "id": "s032",
+      "note": "All Pauli words with a common support have the same feature second\nmoment under invariance by the local Clifford axis cycles.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_moment_same_support",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordAxisCycle",
+        "statement": "theorem pauli_moment_same_support : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))),\n  (∀ (site : Fin n),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) μ μ) →\n    (∀ (p : Fin n → Fin 4), AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ) →\n      ∀ (p q : Fin n → Fin 4),\n        (∀ (i : Fin n), p i = 0 ↔ q i = 0) →\n          ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ∂μ =\n            ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature q ρ ^ 2 ∂μ",
+        "note": "All Pauli words with a common support have the same feature second\nmoment under invariance by the local Clifford axis cycles."
+      }
+    },
+    {
+      "id": "s033",
+      "note": "Every Pauli word, considered as a Hermitian observable, has operator\nnorm at most one.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_observable_opNorm_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries",
+        "statement": "theorem pauli_observable_opNorm_le : ∀ {n : ℕ} {p : Fin n → Fin 4}, ‖↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p)‖ ≤ 1",
+        "note": "Every Pauli word, considered as a Hermitian observable, has operator\nnorm at most one."
+      }
+    },
+    {
+      "id": "s034",
+      "note": "For a locally Pauli-invariant distribution, the prediction error\ndecomposes into a diagonal sum of squared coefficient errors, each\nweighted by its feature second moment.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_prediction_mean_square",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPredictionError",
+        "statement": "theorem pauli_prediction_mean_square : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure μ],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) μ μ) →\n    (∀ (p : Fin n → Fin 4), AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ) →\n      ∀ (coefficient predicted : (Fin n → Fin 4) → ℝ),\n        ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction coefficient ρ -\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction predicted ρ) ^\n              2 ∂μ =\n          ∑ p,\n            (coefficient p - predicted p) ^ 2 *\n              ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ∂μ",
+        "note": "For a locally Pauli-invariant distribution, the prediction error\ndecomposes into a diagonal sum of squared coefficient errors, each\nweighted by its feature second moment."
+      }
+    },
+    {
+      "id": "s035",
+      "note": "Conjugation of the state by a local Pauli transforms its word feature\nby the same sign as conjugation of the measured observable.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_state_feature_local_conjugation",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
+        "statement": "theorem pauli_state_feature_local_conjugation : ∀ {n : ℕ} (site : Fin n) (axis : Fin 4) (p : Fin n → Fin 4) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p\n      (ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) =\n    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis (p site)).re *\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ",
+        "note": "Conjugation of the state by a local Pauli transforms its word feature\nby the same sign as conjugation of the measured observable."
+      }
+    },
+    {
+      "id": "s036",
+      "note": "Given the Clifford diagonal moment bound, errors of low-degree\ncoefficients and omitted high-degree coefficients contribute separately\nto the mean-square prediction bound.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_truncated_prediction_mean_square_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPredictionError",
+        "statement": "theorem pauli_truncated_prediction_mean_square_le : ∀ {n : ℕ} [inst : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n  (μ : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n))) [MeasureTheory.IsProbabilityMeasure μ],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) μ μ) →\n    (∀ (p : Fin n → Fin 4), AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) μ) →\n      (∀ (p : Fin n → Fin 4),\n          ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ∂μ ≤\n            (2 / 3) ^ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p) →\n        ∀ (coefficient predicted : (Fin n → Fin 4) → ℝ) (k : ℕ) (ε : ℝ),\n          0 ≤ ε →\n            (∀ (p : Fin n → Fin 4),\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                  |coefficient p - predicted p| ≤ ε) →\n              (∀ (p : Fin n → Fin 4),\n                  k < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p → predicted p = 0) →\n                ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction coefficient ρ -\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction predicted ρ) ^\n                      2 ∂μ ≤\n                  ∑ p,\n                    if QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k then ε ^ 2\n                    else (2 / 3) ^ (k + 1) * coefficient p ^ 2",
+        "note": "Given the Clifford diagonal moment bound, errors of low-degree\ncoefficients and omitted high-degree coefficients contribute separately\nto the mean-square prediction bound."
+      }
+    },
+    {
+      "id": "s037",
+      "note": "Cycling one site replaces only its own Pauli label in the Heisenberg\nobservable.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_word_axis_cycle",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordAxisCycle",
+        "statement": "theorem pauli_word_axis_cycle : ∀ {n : ℕ} (site : Fin n) (p : Fin n → Fin 4),\n  (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)).conjTranspose *\n        Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p *\n      ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site) =\n    Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n      (Function.update p site (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliAxisCycle (p site)))",
+        "note": "Cycling one site replaces only its own Pauli label in the Heisenberg\nobservable."
+      }
+    },
+    {
+      "id": "s038",
+      "note": "Conjugating a whole Pauli word by one local Pauli multiplies it by the\nsign determined by the label at that site.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_word_conjugate_single_site",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
+        "statement": "theorem pauli_word_conjugate_single_site : ∀ {n : ℕ} (site : Fin n) (axis : Fin 4) (p : Fin n → Fin 4),\n  Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauli site axis) *\n        Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p *\n      Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauli site axis) =\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis (p site) •\n      Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p",
+        "note": "Conjugating a whole Pauli word by one local Pauli multiplies it by the\nsign determined by the label at that site."
+      }
+    },
+    {
+      "id": "s039",
+      "note": "Pauli Parseval and the purity bound limit the squared features on a\nnormalized state by its register dimension.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_feature_squares_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliPredictionError",
+        "statement": "theorem sum_pauli_feature_squares_le : ∀ {n : ℕ} (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  ∑ p, QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ ^ 2 ≤ 2 ^ n",
+        "note": "Pauli Parseval and the purity bound limit the squared features on a\nnormalized state by its register dimension."
+      }
+    },
+    {
+      "id": "s040",
+      "note": "Restricted Pauli features obey the purity energy bound in the number\nof retained qubits, including the case of empty support.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_features_on_support_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliSupportReduction",
+        "statement": "theorem sum_pauli_features_on_support_le : ∀ {n : ℕ} (sites : Finset (Fin n)) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  ∑ p,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p) ρ ^\n        2 ≤\n    2 ^ sites.card",
+        "note": "Restricted Pauli features obey the purity energy bound in the number\nof retained qubits, including the case of empty support."
+      }
+    },
+    {
+      "id": "s041",
+      "note": "A product of three tensor matrices has entries given by the product\nof the respective local three-factor entries.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.tensor_product_matrices_triple_apply",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
+        "statement": "theorem tensor_product_matrices_triple_apply : ∀ {n : ℕ} (a p b : Fin n → Matrix Bool Bool ℂ) (x y : Qatlib.Foundations.PureStateMath.Reg n),\n  (((Matrix.of fun u v => ∏ i, a i (u i) (v i)) * Matrix.of fun u v => ∏ i, p i (u i) (v i)) *\n        Matrix.of fun u v => ∏ i, b i (u i) (v i))\n      x y =\n    ∏ i, (a i * p i * b i) (x i) (y i)",
+        "note": "A product of three tensor matrices has entries given by the product\nof the respective local three-factor entries."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "da68fa0bb73a57b0be923997ebbb630eec1edb7f",
-    "consumer_path": "verification/ProcessShadowTrainingConsumer.lean"
+    "lean_commit": "c5d6e9c264015bac05e689975a2b2213a53c73a9",
+    "consumer_path": "verification/ProcessShadowCliffordConsumer.lean"
   }
 }

@@ -6,7 +6,7 @@
     "kind": "paper",
     "version": "v4"
   },
-  "status": "low_weight_enumeration_and_prior_query_bounds_checked_locally",
+  "status": "sparse_pauli_representation_local_expansion_grouping_and_enumeration_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -109,7 +109,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The thresholded predictor meets Eq. (30) for arbitrary embedded few-body observables under the source norm bound. A uniform constant depending only on locality gives the Eq. (31) upper query and tolerance rates and the counted post-query training overhead for n at least two and errors at most one half. For given local matrices, the exact threshold scale can be computed by grouping their expanded Pauli coefficients, with at most 4^κ rows per input term. The exact grouped scale now uses a verified insertion pass. For L expanded rows it uses at most L(L−1)/2 Pauli-word comparisons, counting a word comparison as one operation. The verified generator enumerates all low-weight words without repetition and evaluates exactly the source prediction sum. Prefix extensions and empty-word creations cost at most (n+1) times the existing low-weight count bound. The end-to-end time bound still depends on local coefficient expansion, word and sparse-support representation, list storage and traversal, oracle work, and target-state feature access.",
+      "gap": "The thresholded predictor meets Eq. (30) for arbitrary embedded few-body observables under the source norm bound. Compact canonical sparse Pauli representation, counted monomial local Pauli coefficient expansion (including basis-list and local-word generation), counted internal sparse-word comparison and grouping for ||O||_{Pauli,1}, Theorem 1's qubit-degree term bound (<= c*n nonempty terms plus empty-support constants), direct shift-free sparse low-weight enumeration (charging map/cons, flatMap, and append traversals within 3*(n+1)*|W_k|), and O(weight) sparse stabilizer feature evaluation are now formalized under a unit-cost RAM / real-arithmetic model. Wiring these components together with degree-constant table construction, counted target-state feature-read prediction (Lemma 3), and a single unified end-to-end N * 2^{O(log(n) log(1/epsilon))} runtime theorem remains for the next step.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -242,6 +242,24 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
           "statement": "theorem learned_pauli_prediction_eq_enumerated : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S] (k : ℕ) (accuracy scale : ℝ)\n  (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : S → ℝ)\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply) ρ =\n    (List.map\n        (fun p =>\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply p *\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ)\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1).sum",
           "note": "The Algorithm 1 predictor can sum over the generated low-weight list.\nThis evaluates the same predictor on the physical target state."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.counted_few_body_pauli_one_norm_spec",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+          "statement": "theorem counted_few_body_pauli_one_norm_spec : ∀ {n κ : ℕ} {I : Type u_1} [DecidableEq I] (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have res := QatlibQuantumMachineLearning.Papers.ProcessShadow23.countedFewBodyPauliOneNorm terms.toList sites A;\n    have L := terms.card * 4 ^ κ;\n    res.1 =\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) ∧\n      res.2 ≤\n        terms.card * QatlibQuantumMachineLearning.Papers.ProcessShadow23.localTermExpansionCap κ +\n            L * (L + 1) * (κ + 3) +\n          2 * L",
+          "note": "End-to-end correctness and full operation-count bound for computing\n`‖O‖_{Pauli,1}` from few-body Hermitian matrix inputs: includes local Pauli\ncoefficient expansion, canonical sparse-support construction, list\nconcatenation, internal sparse-word comparisons during grouping, and absolute\nsummation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumerate_sparse_pauli_words_spec",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+          "statement": "theorem enumerate_sparse_pauli_words_spec : ∀ (n k : ℕ),\n  have res := QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumerateSparsePauliWords n k;\n  (∀ (w : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n),\n      w ∈ res.1 ↔ QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w ∧ List.length w ≤ k) ∧\n    res.1.Nodup ∧\n      (List.map QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense res.1).Nodup ∧\n        (∀ (p : Fin n → Fin 4),\n            p ∈ List.map QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense res.1 ↔\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k) ∧\n          res.1.length = Fintype.card { p // QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k } ∧\n            res.2 ≤ 3 * (n + 1) * ((k + 1) * (3 * max n 1) ^ k)",
+          "note": "Full specification of `enumerateSparsePauliWords`: emits each canonical\ncompact sparse Pauli word of weight at most `k` once, bijects via\n`sparseWordToDense` onto all dense words of weight at most `k`, and runs within\n`3 * (n + 1) * |W_k|` operations (charging empty words, all `map`/`cons`\nextensions, `flatMap` concatenation, and outer list-append traversals)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.eval_sparse_stabilizer_feature_spec",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+          "statement": "theorem eval_sparse_stabilizer_feature_spec : ∀ {n : ℕ} {w : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n},\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w →\n    ∀ (sample : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n),\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.evalSparseStabilizerFeature w sample).1 =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w) sample ∧\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.evalSparseStabilizerFeature w sample).2 =\n          3 * List.length w + 1",
+          "note": "For any canonical sparse Pauli word, `evalSparseStabilizerFeature` computes\nthe exact physical stabilizer feature `stabilizerWordFeature` in `3 * w.length + 1`\noperations (independent of `n`)."
         }
       ]
     },
@@ -971,10 +989,110 @@
         "statement": "theorem enum_pauli_words_cost : ∀ (n k : ℕ),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).2 ≤\n    (n + 1) * (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1.length",
         "note": "The enumeration uses at most one register-length factor times its final\nlist length in empty-word and prefix-extension operations. The count does not\ninclude list copying, measurement queries, or evaluation of the retained features."
       }
+    },
+    {
+      "id": "s072",
+      "note": "For a canonical sparse Pauli word, a site is nonidentity in the dense word\nif and only if it appears in the sparse list.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_word_to_dense_ne_zero_iff",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem sparse_word_to_dense_ne_zero_iff : ∀ {n : ℕ} {w : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n},\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w →\n    ∀ (i : Fin n),\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w i ≠ 0 ↔ i ∈ List.map Prod.fst w",
+        "note": "For a canonical sparse Pauli word, a site is nonidentity in the dense word\nif and only if it appears in the sparse list."
+      }
+    },
+    {
+      "id": "s073",
+      "note": "The Pauli weight of a canonical sparse Pauli word equals its list length.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_weight_sparse_word",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem pauli_weight_sparse_word : ∀ {n : ℕ} {w : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n},\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w) =\n      List.length w",
+        "note": "The Pauli weight of a canonical sparse Pauli word equals its list length."
+      }
+    },
+    {
+      "id": "s074",
+      "note": "Canonical sparse Pauli words are uniquely determined by their dense Pauli\nword: two canonical sparse words represent the same Pauli string if and only if\nthey are list-equal.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.canonical_sparse_word_inj",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem canonical_sparse_word_inj : ∀ {n : ℕ} {w₁ w₂ : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n},\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w₁ →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w₂ →\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w₁ =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w₂ ↔\n        w₁ = w₂)",
+        "note": "Canonical sparse Pauli words are uniquely determined by their dense Pauli\nword: two canonical sparse words represent the same Pauli string if and only if\nthey are list-equal."
+      }
+    },
+    {
+      "id": "s075",
+      "note": "`compareSparsePauliWord` decides list equality (and hence dense Pauli\nequality for canonical words) in at most `min w₁.length w₂.length + 1` steps,\nindependently of the register size `n`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.compare_sparse_pauli_word_spec",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem compare_sparse_pauli_word_spec : ∀ {n : ℕ} (w₁ w₂ : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n),\n  ((QatlibQuantumMachineLearning.Papers.ProcessShadow23.compareSparsePauliWord w₁ w₂).1 = true ↔ w₁ = w₂) ∧\n    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.compareSparsePauliWord w₁ w₂).2 ≤\n      min (List.length w₁) (List.length w₂) + 1",
+        "note": "`compareSparsePauliWord` decides list equality (and hence dense Pauli\nequality for canonical words) in at most `min w₁.length w₂.length + 1` steps,\nindependently of the register size `n`."
+      }
+    },
+    {
+      "id": "s076",
+      "note": "`countedLocalPauliCoeff A p` computes the exact `localPauliCoefficient A p`\nwith explicit operation count at most `2^m * (2 * m + 8) + m + 1` (including\nconstructing the `2^m` basis bitstrings).",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.counted_local_pauli_coeff_spec",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem counted_local_pauli_coeff_spec : ∀ {m : ℕ} (A : HermitianMat (Qatlib.Foundations.PureStateMath.Reg m) ℂ) (p : Fin m → Fin 4),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.countedLocalPauliCoeff A p).1 =\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient A p ∧\n    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.countedLocalPauliCoeff A p).2 ≤ 2 ^ m * (2 * m + 8) + m + 1",
+        "note": "`countedLocalPauliCoeff A p` computes the exact `localPauliCoefficient A p`\nwith explicit operation count at most `2^m * (2 * m + 8) + m + 1` (including\nconstructing the `2^m` basis bitstrings)."
+      }
+    },
+    {
+      "id": "s077",
+      "note": "`localWordToCanonicalSparse` produces the unique canonical sparse word\nmatching `extendPauliSupport sites p`, of length at most `sites.card`, in at\nmost `sites.card * (sites.card + 3) + 1` steps.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.local_word_to_canonical_sparse_spec",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem local_word_to_canonical_sparse_spec : ∀ {n : ℕ} (sites : Finset (Fin n)) (p : Fin sites.card → Fin 4),\n  have res := QatlibQuantumMachineLearning.Papers.ProcessShadow23.localWordToCanonicalSparse sites p;\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord res.1 ∧\n    List.length res.1 ≤ sites.card ∧\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense res.1 =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p ∧\n        res.2 ≤ sites.card * (sites.card + 3) + 1",
+        "note": "`localWordToCanonicalSparse` produces the unique canonical sparse word\nmatching `extendPauliSupport sites p`, of length at most `sites.card`, in at\nmost `sites.card * (sites.card + 3) + 1` steps."
+      }
+    },
+    {
+      "id": "s078",
+      "note": "Grouping `L` sparse Pauli rows of word length at most `κ` produces at most\n`L` distinct-key rows preserving every word's summed coefficient, with total\ninternal comparison and traversal cost at most `L * (L + 1) * (κ + 3)`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.group_sparse_pauli_rows_spec",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem group_sparse_pauli_rows_spec : ∀ {n κ : ℕ} (rows : List (QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n × ℝ)),\n  (∀ r ∈ rows, List.length r.1 ≤ κ) →\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparsePauliRows rows;\n    grouped.1.length ≤ rows.length ∧\n      (List.map Prod.fst grouped.1).Nodup ∧\n        (∀ (key : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n),\n            key ∈ List.map Prod.fst grouped.1 ↔ key ∈ List.map Prod.fst rows) ∧\n          (∀ (key : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n),\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseCoeffAt key grouped.1 =\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseCoeffAt key rows) ∧\n            (∀ r ∈ grouped.1, List.length r.1 ≤ κ) ∧ grouped.2 ≤ rows.length * (rows.length + 1) * (κ + 3)",
+        "note": "Grouping `L` sparse Pauli rows of word length at most `κ` produces at most\n`L` distinct-key rows preserving every word's summed coefficient, with total\ninternal comparison and traversal cost at most `L * (L + 1) * (κ + 3)`."
+      }
+    },
+    {
+      "id": "s079",
+      "note": "Double-counting bound for Theorem 1's qubit-degree hypothesis (\"each qubit\nis acted on by at most `c` few-body terms\"): the total number of terms is at\nmost `c * n` plus the number of empty-support constant terms.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_term_count_le_of_qubit_degree",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem few_body_term_count_le_of_qubit_degree : ∀ {n c : ℕ} {I : Type u_1} [DecidableEq I] (terms : Finset I) (sites : I → Finset (Fin n)),\n  (∀ (q : Fin n), {i ∈ terms | q ∈ sites i}.card ≤ c) → terms.card ≤ c * n + {i ∈ terms | sites i = ∅}.card",
+        "note": "Double-counting bound for Theorem 1's qubit-degree hypothesis (\"each qubit\nis acted on by at most `c` few-body terms\"): the total number of terms is at\nmost `c * n` plus the number of empty-support constant terms."
+      }
+    },
+    {
+      "id": "s080",
+      "note": "Corollary when every few-body term acts on at least one qubit:\n`terms.card ≤ c * n`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_nonempty_term_count_le_of_qubit_degree",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem few_body_nonempty_term_count_le_of_qubit_degree : ∀ {n c : ℕ} {I : Type u_1} [DecidableEq I] (terms : Finset I) (sites : I → Finset (Fin n)),\n  (∀ i ∈ terms, (sites i).Nonempty) → (∀ (q : Fin n), {i ∈ terms | q ∈ sites i}.card ≤ c) → terms.card ≤ c * n",
+        "note": "Corollary when every few-body term acts on at least one qubit:\n`terms.card ≤ c * n`."
+      }
+    },
+    {
+      "id": "s081",
+      "note": "Summing any function over the compact sparse enumeration equals summing\nover all dense Pauli words of weight at most `k`.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_enumerate_sparse_pauli_words",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
+        "statement": "theorem sum_enumerate_sparse_pauli_words : ∀ {n k : ℕ} {M : Type u_1} [inst : AddCommMonoid M] (f : (Fin n → Fin 4) → M),\n  (List.map (fun w => f (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w))\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumerateSparsePauliWords n k).1).sum =\n    ∑ p with QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k, f p",
+        "note": "Summing any function over the compact sparse enumeration equals summing\nover all dense Pauli words of weight at most `k`."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "0be284a7856a5ab639b57a99e7f1eb08e4b5d903",
-    "consumer_path": "verification/ProcessShadowPredictorConsumer.lean"
+    "lean_commit": "1dbd08bc5a07853eafc62ee956a900e07e70ccd7",
+    "consumer_path": "verification/SparsePauliRepresentationConsumer.lean"
   }
 }

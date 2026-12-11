@@ -24,6 +24,8 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check spectral_reference_normalized_expectation
 #check finite_reference_cost_expansion
 #check haar_product_reference_variance_dim_le
+#check finite_unitary_targets_match_second_measure
+#check finite_product_reference_variance_dim_le
 
 /-- Instantiate the actual derivative bound with (n) qubits in S and
 an independent finite dilation. The bound retains the physical (2^n) denominator. -/

@@ -254,4 +254,58 @@ theorem measure_design_gradient_variance (μ : Measure (Matrix.unitaryGroup N �
     _ = _ := (integral_traceless_trace_second_moment hSecond H B
       (trace_tangent_zero _ _)).trans (tangent_trace_factor_eq_variance H G hH hG χ hχ)
 
+/-- A finite family of target unitaries gives the weighted sum of their
+Dirac measures. Theorems about integration require nonnegative weights. -/
+noncomputable def finiteUnitaryTargetMeasure {J : Type*} [Fintype J] (weight : J → ℝ)
+    (target : J → Matrix.unitaryGroup N ℂ) : Measure (Matrix.unitaryGroup N ℂ) :=
+  ∑ j, ENNReal.ofReal (weight j) • Measure.dirac (target j)
+
+private theorem finite_target_integrable {J E : Type*} [Fintype J]
+    [NormedAddCommGroup E] [MeasurableSingletonClass (Matrix.unitaryGroup N ℂ)]
+    (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ)
+    (f : Matrix.unitaryGroup N ℂ → E) :
+    Integrable f (finiteUnitaryTargetMeasure weight target) :=
+  integrable_finsetSum_measure.mpr fun j _ =>
+    (integrable_dirac (a := target j) (f := f) (by simp)).smul_measure ENNReal.ofReal_ne_top
+
+/-- A finite target measure's expectation is exactly the original
+weighted sum, including when target unitaries occur more than once. -/
+theorem finite_unitary_target_integral {J E : Type*} [Fintype J]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [MeasurableSingletonClass (Matrix.unitaryGroup N ℂ)]
+    (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ) (hw : ∀ j, 0 ≤ weight j)
+    (f : Matrix.unitaryGroup N ℂ → E) :
+    (∫ v, f v ∂(finiteUnitaryTargetMeasure weight target)) = ∑ j, weight j • f (target j) := by
+  unfold finiteUnitaryTargetMeasure
+  rw [integral_finsetSum_measure (fun j _ =>
+    (integrable_dirac (a := target j) (f := f) (by simp)).smul_measure ENNReal.ofReal_ne_top)]
+  simp only [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal, hw]
+
+/-- The probability measure from a normalized nonnegative finite target
+ensemble satisfies the ordinary probability mass condition. -/
+theorem finite_unitary_target_probability {J : Type*} [Fintype J] (weight : J → ℝ)
+    (target : J → Matrix.unitaryGroup N ℂ) (hw : ∀ j, 0 ≤ weight j)
+    (hmass : ∑ j, weight j = 1) :
+    IsProbabilityMeasure (finiteUnitaryTargetMeasure weight target) := by
+  constructor
+  rw [finiteUnitaryTargetMeasure, Measure.finsetSum_apply]
+  simp only [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => hw j), hmass, ENNReal.ofReal_one]
+
+/-- Discrete exact matching of the raw Haar second moment gives the
+same identity for the weighted target measure. -/
+theorem finite_unitary_targets_match_second_measure {J : Type*} [Fintype J]
+    [MeasurableSingletonClass (Matrix.unitaryGroup N ℂ)]
+    (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ) (hw : ∀ j, 0 ≤ weight j)
+    (hm : MatchesSecondMoment weight target) :
+    MatchesSecondMomentMeasure (finiteUnitaryTargetMeasure weight target) := by
+  refine ⟨hm.1, fun i j a b => ?_⟩
+  let entry (v : Matrix.unitaryGroup N ℂ) :=
+    let W := (v : Matrix N N ℂ) ⊗ₖ (v : Matrix N N ℂ)
+    W i a * star (W j b)
+  refine ⟨finite_target_integrable weight target entry, ?_⟩
+  change (∫ v, entry v ∂(finiteUnitaryTargetMeasure weight target)) = _
+  rw [finite_unitary_target_integral weight target hw entry]
+  simpa only [entry, Complex.real_smul, mul_assoc] using hm.2 i j a b
+
 end QatlibQuantumMachineLearning.Papers.ScramblerGrad

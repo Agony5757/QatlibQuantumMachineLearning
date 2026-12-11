@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 set_option autoImplicit false
 
 open scoped BigOperators Kronecker Matrix Matrix.Norms.L2Operator
+open MeasureTheory
 
 namespace QatlibQuantumMachineLearning.Papers.ScramblerGrad
 
@@ -293,6 +294,38 @@ theorem finite_reference_cost_expansion {I : Type*} [Fintype I] [Nonempty (S × 
     rw [dilatedEnsembleCost, Fintype.sum_prod_type]
     simp only [Finset.mul_sum, mul_assoc]
 
+/-- The actual bound in the product-reference case of Eq. (C3) holds
+under a finite target distribution matching the raw second Haar moment. -/
+theorem measure_product_reference_variance_dim_le {I : Type*} [Fintype I] [Nonempty (S × D)]
+    [MeasurableSpace (Matrix.unitaryGroup S ℂ)] [BorelSpace (Matrix.unitaryGroup S ℂ)]
+    (μ : Measure (Matrix.unitaryGroup S ℂ))
+    [IsFiniteMeasure μ] (hMoment : MatchesSecondMomentMeasure μ) (p : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hp' : ∑ i, p i = 1)
+    (H : I → Matrix S S ℂ) (hH : ∀ i, (H i).IsHermitian)
+    (K : I → Matrix R R ℂ) (hK : ∀ i, (K i).IsHermitian)
+    (G₀ G : Matrix (S × D) (S × D) ℂ) (hG : G.IsHermitian)
+    (V₀ : Matrix.unitaryGroup (S × D) ℂ)
+    (heffective : G = (V₀ : Matrix (S × D) (S × D) ℂ) * G₀ *
+      (V₀ : Matrix (S × D) (S × D) ℂ).conjTranspose)
+    (U : ℝ → Matrix.unitaryGroup (S × D) ℂ) (θ : ℝ) (ψ : I → (S × D) × R → ℂ)
+    (hψ : ∀ i, ‖(WithLp.toLp 2 (ψ i) : EuclideanSpace ℂ ((S × D) × R))‖ = 1)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix (S × D) (S × D) ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix (S × D) (S × D) ℂ)) i j) θ)
+    (A T W L : ℝ) (hT : 0 ≤ T)
+    (hTrace : ∀ i, ‖(H i).trace‖ ≤ A * Fintype.card S)
+    (hPair : ∀ i j, ‖(H i * H j).trace‖ ≤ T * Fintype.card S)
+    (hEigen : ∀ i r, |(hK i).eigenvalues r| ≤ W)
+    (hGenerator : ‖G₀ ^ 2‖ ≤ L) :
+    let g := fun v => deriv (fun t => productReferenceEnsembleCost p H K ψ (U t) v) θ
+    (∫ v, g v ^ 2 ∂μ) - (∫ v, g v ∂μ)^2 ≤
+      (8 * W^2 * (T + A^2) * L) / Fintype.card S := by
+  obtain ⟨q, φ, hq, hmass, hUnit, hCost⟩ := finite_reference_cost_expansion p hp hp' H K hK ψ hψ
+  dsimp only
+  simp_rw [hCost]
+  exact measure_normalized_ensemble_variance_dim_le μ hMoment q
+    (fun ir => (hK ir.1).eigenvalues ir.2) (fun ir => H ir.1) (fun ir => hH ir.1)
+    G₀ G hG V₀ heffective U θ φ hUnit hU A T W L hT (fun ir => hTrace ir.1)
+    (fun ir jr => hPair ir.1 jr.1) hq hmass (fun ir => hEigen ir.1 ir.2) hGenerator
+
 /-- The actual product-reference cost in Eq. (C3) satisfies the
 dimension-dependent Haar gradient variance bound via its finite
 eigenbasis expansion. -/
@@ -316,14 +349,42 @@ theorem haar_product_reference_variance_dim_le {I : Type*} [Fintype I] [Nonempty
     (hGenerator : ‖G₀ ^ 2‖ ≤ L) :
     let g := fun v => deriv (fun t => productReferenceEnsembleCost p H K ψ (U t) v) θ
     (∫ v, g v ^ 2 ∂normalizedUnitaryHaar) - (∫ v, g v ∂normalizedUnitaryHaar)^2 ≤
+      (8 * W^2 * (T + A^2) * L) / Fintype.card S :=
+  measure_product_reference_variance_dim_le normalizedUnitaryHaar (normalized_haar_matches_second_moment hDim) p hp hp' H hH K hK G₀ G hG V₀ heffective U θ ψ hψ hU A T W L hT
+    hTrace hPair hEigen hGenerator
+
+/-- The product-reference case of Theorem 5 for a finite weighted exact
+target 2-design, in the original discrete variance form. -/
+theorem finite_product_reference_variance_dim_le {I J : Type*}
+    [Fintype I] [Fintype J] [Nonempty (S × D)]
+    [MeasurableSpace (Matrix.unitaryGroup S ℂ)] [BorelSpace (Matrix.unitaryGroup S ℂ)]
+    (weight : J → ℝ) (target : J → Matrix.unitaryGroup S ℂ)
+    (hw : ∀ j, 0 ≤ weight j) (hw' : ∑ j, weight j = 1)
+    (hm : MatchesSecondMoment weight target) (p : I → ℝ) (hp : ∀ i, 0 ≤ p i) (hp' : ∑ i, p i = 1)
+    (H : I → Matrix S S ℂ) (hH : ∀ i, (H i).IsHermitian)
+    (K : I → Matrix R R ℂ) (hK : ∀ i, (K i).IsHermitian)
+    (G₀ G : Matrix (S × D) (S × D) ℂ) (hG : G.IsHermitian)
+    (V₀ : Matrix.unitaryGroup (S × D) ℂ)
+    (heffective : G = (V₀ : Matrix (S × D) (S × D) ℂ) * G₀ *
+      (V₀ : Matrix (S × D) (S × D) ℂ).conjTranspose)
+    (U : ℝ → Matrix.unitaryGroup (S × D) ℂ) (θ : ℝ) (ψ : I → (S × D) × R → ℂ)
+    (hψ : ∀ i, ‖(WithLp.toLp 2 (ψ i) : EuclideanSpace ℂ ((S × D) × R))‖ = 1)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix (S × D) (S × D) ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix (S × D) (S × D) ℂ)) i j) θ)
+    (A T W L : ℝ) (hT : 0 ≤ T)
+    (hTrace : ∀ i, ‖(H i).trace‖ ≤ A * Fintype.card S)
+    (hPair : ∀ i j, ‖(H i * H j).trace‖ ≤ T * Fintype.card S)
+    (hEigen : ∀ i r, |(hK i).eigenvalues r| ≤ W)
+    (hGenerator : ‖G₀ ^ 2‖ ≤ L) :
+    let g := fun v => deriv (fun t => productReferenceEnsembleCost p H K ψ (U t) v) θ
+    (∑ j, weight j * (g (target j)) ^ 2) - (∑ j, weight j * g (target j))^2 ≤
       (8 * W^2 * (T + A^2) * L) / Fintype.card S := by
-  obtain ⟨q, φ, hq, hmass, hUnit, hCost⟩ := finite_reference_cost_expansion p hp hp' H K hK ψ hψ
-  dsimp only
-  simp_rw [hCost]
-  exact haar_normalized_ensemble_variance_dim_le hDim q
-    (fun ir => (hK ir.1).eigenvalues ir.2) (fun ir => H ir.1) (fun ir => hH ir.1)
-    G₀ G hG V₀ heffective U θ φ hUnit hU A T W L hT (fun ir => hTrace ir.1)
-    (fun ir jr => hPair ir.1 jr.1) hq hmass (fun ir => hEigen ir.1 ir.2) hGenerator
+  let : IsProbabilityMeasure (finiteUnitaryTargetMeasure weight target) :=
+    finite_unitary_target_probability weight target hw hw'
+  have res := measure_product_reference_variance_dim_le (finiteUnitaryTargetMeasure weight target)
+    (finite_unitary_targets_match_second_measure weight target hw hm) p hp hp' H hH K hK
+    G₀ G hG V₀ heffective U θ ψ hψ hU A T W L hT hTrace hPair hEigen hGenerator
+  simpa only [finite_unitary_target_integral weight target hw, smul_eq_mul] using res
 
 end Circuit
 

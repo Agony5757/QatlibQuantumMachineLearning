@@ -32,7 +32,7 @@ variable {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N]
 
 /-- A finite weighted ensemble matches the raw two-copy Haar moment when each
 entry moment equals the identity-and-swap coefficient of Eq. (A1). -/
-def MatchesSecondMoment (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ) : Prop :=
+@[expose] def MatchesSecondMoment (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ) : Prop :=
   1 < Fintype.card N ∧
   ∀ i j a b : N × N,
     (∑ s, let V := (target s : Matrix N N ℂ) ⊗ₖ (target s : Matrix N N ℂ);

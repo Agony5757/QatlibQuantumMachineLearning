@@ -3094,6 +3094,22 @@
     "statement": "theorem product_reference_cost_expansion : ∀ {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq R] {S : Type u_3} {D : Type u_4} [inst_2 : Fintype S]\n  [inst_3 : DecidableEq S] [inst_4 : Fintype D] [inst_5 : DecidableEq D] [Nonempty (S × D)] (H : Matrix S S ℂ)\n  (K : Matrix R R ℂ) (hK : K.IsHermitian) (ψ : (S × D) × R → ℂ),\n  ‖WithLp.toLp 2 ψ‖ = 1 →\n    ∃ p φ,\n      (∀ (r : R), 0 ≤ p r) ∧\n        ∑ r, p r = 1 ∧\n          (∀ (r : R), ‖WithLp.toLp 2 (φ r)‖ = 1) ∧\n            ∀ (u : ↥𝐔[S × D]) (v : ↥𝐔[S]),\n              have U := ↑u;\n              have V := ↑v;\n              (Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                        (U.conjTranspose * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (V * H * V.conjTranspose) 1 * U)\n                        K *\n                      QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ).trace.re =\n                ∑ r,\n                  p r * hK.eigenvalues r *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost H (φ r) u v",
     "statement_sha256": "6c6fe0100863ca2e62ce725dcff95a31e5bd419c272358f21dc614f0122dbdc5"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubit_strong_design_gradient_variance": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ApproximateVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateVariance",
+    "note": "Under (F2) of Appendix F, the centered variance of the actual\none-qubit learning gradient lies between the Haar variance times\n`1 - ε` and the Haar variance times `1 + ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem qubit_strong_design_gradient_variance : ∀ [inst : MeasurableSpace ↥𝐔[Fin 2]] [inst_1 : BorelSpace ↥𝐔[Fin 2]] (ν : MeasureTheory.Measure ↥𝐔[Fin 2])\n  [MeasureTheory.IsProbabilityMeasure ν] (T T₀ : MatrixMap (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  (∀ (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n      T M = QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure ν M) →\n    (∀ (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n        T₀ M =\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar M) →\n      ∀ (ε : ℝ),\n        (T - ↑(1 - ε) • T₀).IsCompletelyPositive →\n          (↑(1 + ε) • T₀ - T).IsCompletelyPositive →\n            ∀ (H G : Matrix (Fin 2) (Fin 2) ℂ),\n              H.IsHermitian →\n                G.IsHermitian →\n                  ∀ (U : ℝ → ↥𝐔[Fin 2]) (θ : ℝ) (ψ : Fin 2 → ℂ),\n                    (∀ (i j : Fin 2), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                      have g := fun v =>\n                        deriv\n                          (fun t =>\n                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                          θ;\n                      have var := fun μ => ∫ (v : ↥𝐔[Fin 2]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[Fin 2]), g v ∂μ) ^ 2;\n                      (1 - ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤ var ν ∧\n                        var ν ≤ (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+    "statement_sha256": "862123f13bbc4c25a12d6a0edb25223805b2efe3b7f28150badcb38e6b6c93b1"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubit_tilt_cost_hasDerivAt": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ApproximateMeanCounterexample.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateMeanCounterexample",

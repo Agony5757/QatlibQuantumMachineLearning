@@ -190,15 +190,22 @@
       "id": "c009",
       "locator": "Appendix F, Eqs. (F1)–(F4) and concluding paragraph",
       "statement": "For a target distribution satisfying (F2), the gradient variance agrees with the exact-design case up to the multiplicative approximation factor stated in Appendix F.",
-      "status": "open",
-      "gap": "The checked counterexample addresses the mean only. The multiplicative variance comparison under (F2) remains open.",
-      "lean": []
+      "status": "partial",
+      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The variance assertion for larger dimensions remains open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubit_strong_design_gradient_variance",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateVariance",
+          "statement": "theorem qubit_strong_design_gradient_variance : ∀ [inst : MeasurableSpace ↥𝐔[Fin 2]] [inst_1 : BorelSpace ↥𝐔[Fin 2]] (ν : MeasureTheory.Measure ↥𝐔[Fin 2])\n  [MeasureTheory.IsProbabilityMeasure ν] (T T₀ : MatrixMap (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n  (∀ (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n      T M = QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure ν M) →\n    (∀ (M : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ),\n        T₀ M =\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar M) →\n      ∀ (ε : ℝ),\n        (T - ↑(1 - ε) • T₀).IsCompletelyPositive →\n          (↑(1 + ε) • T₀ - T).IsCompletelyPositive →\n            ∀ (H G : Matrix (Fin 2) (Fin 2) ℂ),\n              H.IsHermitian →\n                G.IsHermitian →\n                  ∀ (U : ℝ → ↥𝐔[Fin 2]) (θ : ℝ) (ψ : Fin 2 → ℂ),\n                    (∀ (i j : Fin 2), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                      have g := fun v =>\n                        deriv\n                          (fun t =>\n                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                          θ;\n                      have var := fun μ => ∫ (v : ↥𝐔[Fin 2]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[Fin 2]), g v ∂μ) ^ 2;\n                      (1 - ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤ var ν ∧\n                        var ν ≤ (1 + ε) * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+          "note": "Under (F2) of Appendix F, the centered variance of the actual\none-qubit learning gradient lies between the Haar variance times\n`1 - ε` and the Haar variance times `1 + ε`."
+        }
+      ]
     }
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "40e94c35bb81d6d6a348fd22a6a9b3714f8609f5",
-    "consumer_path": "verification/GeneralizedCostConsumer.lean"
+    "lean_commit": "46b2d7aa9791b2f39bad947258a5f8911b577d0c",
+    "consumer_path": "verification/ApproximateVarianceConsumer.lean"
   },
   "errata": [
     {

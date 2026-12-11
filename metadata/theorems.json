@@ -2106,6 +2106,21 @@
     "statement": "theorem contract_haar_second_entries : ∀ {N : Type u_2} [inst : Fintype N] [inst_1 : DecidableEq N] (K : Matrix (N × N) (N × N) ℂ) (i j : N × N),\n  ∑ a, ∑ b, K a b * QatlibQuantumMachineLearning.Papers.ScramblerGrad.haarSecondEntry i j a b =\n    (K.trace - (∑ a, K a a.swap) / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * 1 i j +\n      (∑ a, K a a.swap - K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) *\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap i j",
     "statement_sha256": "97aacf401c35f52d54d9a1fda88a3cb6331d761adb391ab30ee4fa0b081aab6a"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilated_learning_cost_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DilatedVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance",
+    "note": "The actual derivative of a dilated summand is the normalized-system\nobservable contracted against the reduced state tangent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s040"
+      }
+    ],
+    "statement": "theorem dilated_learning_cost_hasDerivAt : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] (H : Matrix S S ℂ) (G : Matrix (S × D) (S × D) ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : S × D → ℂ),\n      (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∀ (v : ↥𝐔[S]),\n          HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost H ψ (U t) v)\n            (↑v * H * (↑v).conjTranspose *\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity\n                        ((↑(U θ)).mulVec ψ))).traceRight).trace.re\n            θ",
+    "statement_sha256": "7e9715017db2b022e72be10c252e91b299ddd664ef56e0e069298620da92b2b3"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.exchange_trace": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment",
@@ -2242,6 +2257,68 @@
     ],
     "statement": "theorem haar_cross_term_differs_from_printed_C15 : ∀ [inst : MeasurableSpace ↥𝐔[Bool]] [inst_1 : BorelSpace ↥𝐔[Bool]],\n  have Z := Matrix.diagonal fun i => if i = true then -1 else 1;\n  have X := Matrix.of fun a b => if a = b then 0 else 1;\n  have χ := Matrix.single false true (-Complex.I);\n  have P := Matrix.single false false 1;\n  have Q := Matrix.single true true 1;\n  ∫ (V : ↥𝐔[Bool]),\n        (↑V * Z * (↑V).conjTranspose * QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent X P).trace *\n          (↑V * Z * (↑V).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent X\n                Q).trace ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      -(4 / 3) ∧\n    2 * (((Z * Z).trace - Z.trace ^ 2 / 2) / 3) * ((χ * X ^ 2).trace * χ.trace - (χ * X).trace ^ 2) = 4 / 3",
     "statement_sha256": "c2c3bafadb917d49f1c1e2471e108854c897365a94f62840f6755851791f3ab1"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_dilated_ensemble_variance_dim_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DilatedVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance",
+    "note": "The normalized-Haar gradient variance of the finite ensemble in\nEq. (C12) is bounded by an explicit constant divided by the system\ndimension under the trace, weight, and generator budgets of Theorem 5.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem haar_dilated_ensemble_variance_dim_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] {I : Type u_3} [inst_4 : Fintype I] [inst_5 : MeasurableSpace ↥𝐔[S]]\n  [inst_6 : BorelSpace ↥𝐔[S]],\n  1 < Fintype.card S →\n    ∀ (q : I → ℝ) (H : I → Matrix S S ℂ),\n      (∀ (i : I), (H i).IsHermitian) →\n        ∀ (G : Matrix (S × D) (S × D) ℂ),\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : I → S × D → ℂ),\n              (∀ (i : I), star (ψ i) ⬝ᵥ ψ i = 1) →\n                (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  ∀ (A T W L : ℝ),\n                    0 ≤ T →\n                      (∀ (i : I), ‖(H i).trace‖ ≤ A * ↑(Fintype.card S)) →\n                        (∀ (i j : I), ‖(H i * H j).trace‖ ≤ T * ↑(Fintype.card S)) →\n                          ∑ i, |q i| ≤ W →\n                            ‖Matrix.toEuclideanCLM G‖ ^ 2 ≤ L →\n                              have g := fun v =>\n                                deriv\n                                  (fun t =>\n                                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedEnsembleCost q H ψ (U t) v)\n                                  θ;\n                              ∫ (v : ↥𝐔[S]),\n                                    g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                                  (∫ (v : ↥𝐔[S]),\n                                      g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                                    2 ≤\n                                8 * W ^ 2 * (T + A ^ 2) * L / ↑(Fintype.card S)",
+    "statement_sha256": "fac2092c47b1d04b67b3d136997655999453841600aefd14146cb78a387a417b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_dilated_ensemble_variance_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DilatedVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance",
+    "note": "The variance of the actual finite-ensemble gradient is bounded by\nthe largest centered Haar observable coefficient times the squared total\nabsolute training weight and four times the squared generator norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem haar_dilated_ensemble_variance_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] {I : Type u_3} [inst_4 : Fintype I] [inst_5 : MeasurableSpace ↥𝐔[S]]\n  [inst_6 : BorelSpace ↥𝐔[S]],\n  1 < Fintype.card S →\n    ∀ (q : I → ℝ) (H : I → Matrix S S ℂ),\n      (∀ (i : I), (H i).IsHermitian) →\n        ∀ (G : Matrix (S × D) (S × D) ℂ),\n          G.IsHermitian →\n            ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : I → S × D → ℂ),\n              (∀ (i : I), star (ψ i) ⬝ᵥ ψ i = 1) →\n                (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  ∀ (M : ℝ),\n                    (∀ (i j : I),\n                        ‖((H i * H j).trace - (H i).trace * (H j).trace / ↑(Fintype.card S)) /\n                              (↑(Fintype.card S) ^ 2 - 1)‖ ≤\n                          M) →\n                      have g := fun v =>\n                        deriv\n                          (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedEnsembleCost q H ψ (U t) v)\n                          θ;\n                      ∫ (v : ↥𝐔[S]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n                          (∫ (v : ↥𝐔[S]),\n                              g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                            2 ≤\n                        (∑ i, |q i|) ^ 2 * (M * (4 * ‖Matrix.toEuclideanCLM G‖ ^ 2))",
+    "statement_sha256": "ca1588203dc50e0201429652080e6124d1f727e39af53c35d8db2be02a073e17"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_dilated_gradient_cross": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DilatedVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance",
+    "note": "Haar's crossed moment for two actual derivatives in Eq. (C12).\nThe contracted state tangents are reduced over the dilation before pairing.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s041"
+      }
+    ],
+    "statement": "theorem haar_dilated_gradient_cross : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] [inst_4 : MeasurableSpace ↥𝐔[S]] [inst_5 : BorelSpace ↥𝐔[S]],\n  1 < Fintype.card S →\n    ∀ (H K : Matrix S S ℂ),\n      H.IsHermitian →\n        K.IsHermitian →\n          ∀ (G : Matrix (S × D) (S × D) ℂ),\n            G.IsHermitian →\n              ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ ξ : S × D → ℂ),\n                (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                  have B :=\n                    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ((↑(U θ)).mulVec ψ))).traceRight;\n                  have C :=\n                    (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ((↑(U θ)).mulVec ξ))).traceRight;\n                  ∫ (v : ↥𝐔[S]),\n                      ↑(deriv\n                            (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost H ψ (U t) v)\n                            θ) *\n                        ↑(deriv\n                            (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost K ξ (U t) v)\n                            θ) ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n                    ((H * K).trace - H.trace * K.trace / ↑(Fintype.card S)) / (↑(Fintype.card S) ^ 2 - 1) *\n                      (B * C).trace",
+    "statement_sha256": "9a0e1585b9626621ec0e3aea0c2c4a5212e14a85d6db0c4b1ac1e9795fe9c88d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_dilated_gradient_cross_norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DilatedVariance.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance",
+    "note": "The covariance bound for two actual dilated gradient terms has a\ngenerator factor independent of the dilation dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s042"
+      }
+    ],
+    "statement": "theorem haar_dilated_gradient_cross_norm_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] [inst_4 : MeasurableSpace ↥𝐔[S]] [inst_5 : BorelSpace ↥𝐔[S]],\n  1 < Fintype.card S →\n    ∀ (H K : Matrix S S ℂ),\n      H.IsHermitian →\n        K.IsHermitian →\n          ∀ (G : Matrix (S × D) (S × D) ℂ),\n            G.IsHermitian →\n              ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ ξ : S × D → ℂ),\n                star ψ ⬝ᵥ ψ = 1 →\n                  star ξ ⬝ᵥ ξ = 1 →\n                    (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                      ‖∫ (v : ↥𝐔[S]),\n                            ↑(deriv\n                                  (fun t =>\n                                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost H ψ (U t) v)\n                                  θ) *\n                              ↑(deriv\n                                  (fun t =>\n                                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.dilatedLearningCost K ξ (U t) v)\n                                  θ) ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar‖ ≤\n                        ‖((H * K).trace - H.trace * K.trace / ↑(Fintype.card S)) / (↑(Fintype.card S) ^ 2 - 1)‖ *\n                          (4 * ‖Matrix.toEuclideanCLM G‖ ^ 2)",
+    "statement_sha256": "3b16ae2a15ee100f53e9d320344dca1e7e47503b0b3e002b30e51dccd078017e"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_mean_reference_cost_deriv_zero": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
@@ -2626,6 +2703,66 @@
     ],
     "statement": "theorem normalized_haar_two_copy_trace : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (K : Matrix (N × N) (N × N) ℂ),\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar K).trace =\n    K.trace",
     "statement_sha256": "6e1f2f8208401e7a6f4640fbaa478af7f93bc042208308d7dea7ed30f6a96719"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.reduced_density_tangent_norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReducedTangent.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent",
+    "note": "The reduced tangent of a pure state has Hilbert–Schmidt norm at most\ntwice the speed of its state vector times the norm of the state vector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s043"
+      }
+    ],
+    "statement": "theorem reduced_density_tangent_norm_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : Fintype D] (G : Matrix (S × D) (S × D) ℂ),\n  G.IsHermitian →\n    ∀ (χ : S × D → ℂ),\n      ‖(QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).traceRight‖ ≤\n        2 * ‖WithLp.toLp 2 (G.mulVec χ)‖ * ‖WithLp.toLp 2 χ‖",
+    "statement_sha256": "f2285c171ca01c89073d4d0521c6f2a619c60f912bcbe2a581a1b653318e2cc0"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.reduced_density_tangent_opNorm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReducedTangent.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent",
+    "note": "The reduced tangent of a normalized vector has Hilbert–Schmidt norm\nat most twice the generator's operator norm, with no dilation factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s044"
+      }
+    ],
+    "statement": "theorem reduced_density_tangent_opNorm_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : Fintype D] [inst_2 : DecidableEq (S × D)]\n  (G : Matrix (S × D) (S × D) ℂ),\n  G.IsHermitian →\n    ∀ (χ : S × D → ℂ),\n      ‖WithLp.toLp 2 χ‖ = 1 →\n        ‖(QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).traceRight‖ ≤\n          2 * ‖Matrix.toEuclideanCLM G‖",
+    "statement_sha256": "d677efbeae39326815ee474e3c6a065591d0b393f0888e4b12c3ba2b2b2c3b05"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.reduced_outer_product_norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReducedTangent.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent",
+    "note": "The Hilbert–Schmidt norm of a reduced rank-one cross term is bounded\nby the Euclidean norms of its two vectors, independently of ancilla dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s045"
+      }
+    ],
+    "statement": "theorem reduced_outer_product_norm_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : Fintype D] (x y : S × D → ℂ),\n  ‖(Matrix.vecMulVec x (star y)).traceRight‖ ≤ ‖WithLp.toLp 2 x‖ * ‖WithLp.toLp 2 y‖",
+    "statement_sha256": "96f873944c0f6ce61d1969e96a06367020e23e8a7ab4a093ea1b3682f8db66c6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.reduced_tangent_product_trace_norm_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ReducedTangent.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent",
+    "note": "Pairing two reduced pure-state tangents for the same generator costs\nat most four times its squared operator norm, independently of dilation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s046"
+      }
+    ],
+    "statement": "theorem reduced_tangent_product_trace_norm_le : ∀ {S : Type u_1} {D : Type u_2} [inst : Fintype S] [inst_1 : Fintype D] [inst_2 : DecidableEq (S × D)]\n  (G : Matrix (S × D) (S × D) ℂ),\n  G.IsHermitian →\n    ∀ (χ ψ : S × D → ℂ),\n      ‖WithLp.toLp 2 χ‖ = 1 →\n        ‖WithLp.toLp 2 ψ‖ = 1 →\n          ‖((QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).traceRight *\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ)).traceRight).trace‖ ≤\n            4 * ‖Matrix.toEuclideanCLM G‖ ^ 2",
+    "statement_sha256": "c9510ff210653910dc6894aecb59f6c3bf295c5eed5ca2e8edb3a6de18a22837"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.repeated_coefficient_eq_sum": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/HaarTwoCopyMixing.lean",

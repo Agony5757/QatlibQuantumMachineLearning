@@ -1,4 +1,4 @@
-# Two-qubit counterexample to the lower variance comparison in Appendix F
+# Two-qubit counterexamples to the variance comparison in Appendix F
 
 This calculation uses the two-copy twirl `(F1)` and the complete-positivity order `(F2)` in the fixed arXiv edition. It treats the two-sided variance interpretation of the final paragraph. The selected learning cost is the elementary unitary-ansatz cost from Eq. (4). [arXiv:2009.14808v3](https://arxiv.org/abs/2009.14808v3)
 
@@ -31,10 +31,28 @@ For two distinct pairs the entries are `s = x+y` and `a = x−y`, where `x = W�
 
 Consequently the relative Choi eigenvalues are `5/8`, `5/4`, `5/6` and `1`. The finite ensemble satisfies (F2) with `ε = 3/8`. The Choi test uses the same normalized channel as the appendix.
 
-## Violation
+## Lower comparison
 
 Haar symmetry gives zero mean. The two repeated entry moments are `1/10` each and the mixed squared-entry moment in the same column is `1/20`, as follows from its symmetric Choi block. Hence Haar variance is `1/10`. The finite-ensemble variance is zero, while the asserted lower comparison would give at least `(5/8)(1/10) = 1/16`. Mixing a fraction `t` of the finite ensemble with Haar also gives a violation for any `0 < t ≤ 1` using `ε = 3t/8`. Both mixture components have mean zero, so their variances average directly.
 
-The proof concerns the lower comparison. The upper comparison in general dimension remains open in this audit. The one-qubit Lean variance theorem concerns a different dimension and applies in its stated scope.
-
 The Lean theorem `two_qubit_walsh_variance_counterexample` certifies both complete-positivity inequalities and the two centered variances for the normalized finite ensemble at `ε = 3/8`. Its companion results identify both linear maps with the actual two-copy conjugation integrals. The adjacent Python certificate also checks the finite permutation blocks with exact rational arithmetic. [Lean proof](../../QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshChoiOrder.lean)
+
+## Upper comparison
+
+Let \(H\) be normalized Haar and \(T_\mu\) the two-copy twirl for a law \(\mu\). By continuity and the finite support of the Walsh law, choose an open neighborhood \(O\) of the identity such that \(g(XU)^2 \le 1/40\) for all \(X \in O\) and all Walsh targets \(U\). Let \(m=H(O)>0\) and \(S\) be the law of \(XU\) formed by independent draws from \(H|_O/m\) and the Walsh law. Right invariance gives \(S \le H/m\). Left invariance and averaging of completely positive maps give the original Walsh sandwich with \(\epsilon_0=3/8\) for \(T_S\).
+
+For any \(0<t\le m/2\), the measure \(R=(1+t)H-tS\) is a probability measure and \(T_R=(1+t)T_H-tT_S\). Its twirl differences satisfy
+
+$$
+T_R-(1-t\epsilon_0)T_H=t((1+\epsilon_0)T_H-T_S),\qquad
+(1+t\epsilon_0)T_H-T_R=t(T_S-(1-\epsilon_0)T_H).
+$$
+
+Write \(a=\mathbb E_S g\) and \(b=\mathbb E_S g^2\), so \(a^2\le b\le 1/40\). The excess variance over the proposed upper bound is
+
+$$
+\operatorname{Var}_R(g)-(1+t\epsilon_0)\operatorname{Var}_H(g)
+=t(1/16-b-ta^2)\ge t/40>0 .
+$$
+
+The Lean theorem `two_qubit_walsh_upper_variance_counterexample` gives a positive approximation parameter \(t\epsilon_0\) below any prescribed positive tolerance. Both counterexamples use the same physical two-qubit cost. The one-qubit variance bound remains valid in its stated scope. [Lean proof](../../QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshUpperVariance.lean)

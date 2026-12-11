@@ -1,7 +1,7 @@
 module
 
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ApproximateVariance
-import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshUpperVariance
 
 open MeasureTheory
 open QatlibQuantumMachineLearning.Papers.ScramblerGrad
@@ -38,3 +38,14 @@ example [MeasurableSpace (Matrix.unitaryGroup (Fin 4) ℂ)]
       (∫ v, (g v)^2 ∂μ) - (∫ v, g v ∂μ)^2
     var walshEnsemble < (5 / 8 : ℝ) * var normalizedUnitaryHaar := by
   exact two_qubit_walsh_variance_counterexample.2.2.2.2
+
+example [MeasurableSpace (Matrix.unitaryGroup (Fin 4) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Fin 4) ℂ)] :
+    let g := fun v => deriv (fun t => twoQubitFlatCost t v) 0
+    let var := fun μ : Measure (Matrix.unitaryGroup (Fin 4) ℂ) =>
+      (∫ v, (g v)^2 ∂μ) - (∫ v, g v ∂μ)^2
+    ∃ (ε : ℝ) (ν : Measure (Matrix.unitaryGroup (Fin 4) ℂ)),
+      0 < ε ∧ ε < 1 / 100 ∧ IsProbabilityMeasure ν ∧ (1 + ε) * var normalizedUnitaryHaar < var ν := by
+  obtain ⟨ε, ν, _, hp, he, _, hν, _, _, _, hvar⟩ :=
+    two_qubit_walsh_upper_variance_counterexample (1 / 100) (by norm_num)
+  exact ⟨ε, ν, hp, he, hν, hvar⟩

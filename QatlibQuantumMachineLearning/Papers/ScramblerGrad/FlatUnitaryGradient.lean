@@ -128,6 +128,14 @@ theorem two_qubit_flat_variance_zero [MeasurableSpace (Matrix.unitaryGroup (Fin 
   rw [integral_congr_ae hTwo, integral_congr_ae hOne]
   simp
 
+/-- The actual two-qubit witness gradient has Haar mean zero. -/
+theorem two_qubit_flat_haar_mean_zero [MeasurableSpace (Matrix.unitaryGroup (Fin 4) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Fin 4) ℂ)] :
+    (∫ v, deriv (fun t => twoQubitFlatCost t v) 0 ∂normalizedUnitaryHaar) = 0 := by
+  unfold twoQubitFlatCost
+  exact normalized_haar_mean_gradient_zero flatReadout flatGenerator flat_generator_hermitian
+    flatRotation 0 flatInput flat_rotation_deriv
+
 /-- Haar gives positive centered variance for the same two-qubit learning
 cost whose gradient vanishes on flat targets. -/
 theorem two_qubit_flat_haar_variance [MeasurableSpace (Matrix.unitaryGroup (Fin 4) ℂ)]

@@ -63,3 +63,4 @@ public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshUpperVariance

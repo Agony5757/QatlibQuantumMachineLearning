@@ -80,4 +80,16 @@ theorem normalized_haar_gradient_variance (hDim : 1 < Fintype.card N)
   measure_design_gradient_variance normalizedUnitaryHaar normalized_haar_matches_first_moment
     (normalized_haar_matches_second_moment hDim) H G hH hG U θ ψ hψ hU
 
+/-- The crossed second moment for actual normalized Haar, retaining both
+observables and both tangents separately. -/
+theorem haar_traceless_cross_moment (hDim : 1 < Fintype.card N)
+    (H K B C : Matrix N N ℂ) (hB : B.trace = 0) :
+    (∫ v : Matrix.unitaryGroup N ℂ,
+      ((v : Matrix N N ℂ) * H * (v : Matrix N N ℂ).conjTranspose * B).trace *
+      ((v : Matrix N N ℂ) * K * (v : Matrix N N ℂ).conjTranspose * C).trace
+        ∂normalizedUnitaryHaar) =
+    (((H * K).trace - H.trace * K.trace / Fintype.card N) /
+      ((Fintype.card N : ℂ)^2 - 1)) * (B * C).trace :=
+  integral_traceless_cross_moment (normalized_haar_matches_second_moment hDim) H K B C hB
+
 end QatlibQuantumMachineLearning.Papers.ScramblerGrad

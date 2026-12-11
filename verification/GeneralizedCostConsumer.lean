@@ -1,4 +1,5 @@
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost
 
 open QatlibQuantumMachineLearning.Papers.ScramblerGrad
@@ -14,3 +15,5 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check haar_mean_reference_cost_deriv_zero
 #check haar_reference_differentiation_commutes
 #check haar_target_then_ansatz_mean_deriv_eq_one
+#check haar_traceless_cross_moment
+#check haar_cross_term_differs_from_printed_C15

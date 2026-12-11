@@ -132,6 +132,63 @@ theorem two_copy_twirl_measure_apply {μ : Measure (Matrix.unitaryGroup N ℂ)}
       Finset.sum_congr rfl fun a _ => hSum a
     _ = _ := contract_haar_second_entries K i j
 
+omit [DecidableEq N] [MeasurableSpace (Matrix.unitaryGroup N ℂ)] in
+private theorem cross_exchange_trace (H K : Matrix N N ℂ) :
+    (∑ a : N × N, (H ⊗ₖ K) a a.swap) = (H * K).trace := by
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fintype.sum_prod_type]
+
+omit [MeasurableSpace (Matrix.unitaryGroup N ℂ)] in
+private theorem cross_trace_swap_mul (B C : Matrix N N ℂ) :
+    ((copySwap : Matrix (N × N) (N × N) ℂ) * (B ⊗ₖ C)).trace = (B * C).trace := by
+  rw [Matrix.trace_mul_comm B C, ← cross_exchange_trace C B]
+  simp only [Matrix.trace, Matrix.diag]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Matrix.mul_apply]
+  have hs (b : N × N) : a = b.swap ↔ b = a.swap := by
+    constructor <;> intro h <;> simpa using (congrArg Prod.swap h).symm
+  simp [copySwap, hs, mul_comm]
+
+set_option maxHeartbeats 600000 in
+/-- The crossed second moment of two trace responses to the same target
+uses the product trace of their actual traceless tangents. This formula is
+the two-copy contraction before the transition-vector rewrite in Eq. (C15). -/
+theorem integral_traceless_cross_moment
+    {μ : Measure (Matrix.unitaryGroup N ℂ)} (hMoment : MatchesSecondMomentMeasure μ)
+    (H K B C : Matrix N N ℂ) (hB : B.trace = 0) :
+    (∫ v : Matrix.unitaryGroup N ℂ,
+      ((v : Matrix N N ℂ) * H * (v : Matrix N N ℂ).conjTranspose * B).trace *
+      ((v : Matrix N N ℂ) * K * (v : Matrix N N ℂ).conjTranspose * C).trace ∂μ) =
+    (((H * K).trace - H.trace * K.trace / Fintype.card N) /
+      ((Fintype.card N : ℂ)^2 - 1)) * (B * C).trace := by
+  let T := H ⊗ₖ K
+  let d := (Fintype.card N : ℂ)
+  let α := (H.trace * K.trace - (H * K).trace / d) / (d^2 - 1)
+  let β := ((H * K).trace - H.trace * K.trace / d) / (d^2 - 1)
+  let A (v : Matrix.unitaryGroup N ℂ) :=
+    let W := (v : Matrix N N ℂ) ⊗ₖ (v : Matrix N N ℂ)
+    W * T * W.conjTranspose
+  have hTwirl : twoCopyTwirlMeasure μ T = α • 1 + β • (copySwap : Matrix (N × N) (N × N) ℂ) := by
+    ext i j
+    rw [two_copy_twirl_measure_apply hMoment T]
+    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, T, cross_exchange_trace,
+      Matrix.trace_kronecker, α, β, d]
+  have hResponse (v : Matrix.unitaryGroup N ℂ) :
+      ((v : Matrix N N ℂ) * H * (v : Matrix N N ℂ).conjTranspose * B).trace *
+      ((v : Matrix N N ℂ) * K * (v : Matrix N N ℂ).conjTranspose * C).trace =
+        (A v * (B ⊗ₖ C)).trace := by
+    dsimp only [A, T]
+    rw [Matrix.conjTranspose_kronecker, ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul,
+      ← Matrix.mul_kronecker_mul, Matrix.trace_kronecker]
+  simp_rw [hResponse]
+  calc
+    _ = (twoCopyTwirlMeasure μ T * (B ⊗ₖ C)).trace :=
+      integral_trace_product A _ (integrable_two_copy_entry hMoment T)
+    _ = _ := by
+      rw [hTwirl, add_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_add, Matrix.trace_smul,
+        Matrix.trace_smul, one_mul, Matrix.trace_kronecker, hB, zero_mul, smul_zero, zero_add,
+        smul_eq_mul, cross_trace_swap_mul]
+
 set_option maxHeartbeats 600000 in
 /-- The integral of the squared trace response follows from the raw Haar
 two-copy moment, using the same contraction as the finite design proof. -/
@@ -141,32 +198,7 @@ theorem integral_traceless_trace_second_moment {μ : Measure (Matrix.unitaryGrou
       ((v : Matrix N N ℂ) * H * (v : Matrix N N ℂ).conjTranspose * B).trace ^ 2 ∂μ) =
     (((H ^ 2).trace - H.trace ^ 2 / Fintype.card N) /
       ((Fintype.card N : ℂ)^2 - 1)) * (B ^ 2).trace := by
-  let K := H ⊗ₖ H
-  let d := (Fintype.card N : ℂ)
-  let α := (H.trace ^ 2 - (H ^ 2).trace / d) / (d^2 - 1)
-  let β := ((H ^ 2).trace - H.trace ^ 2 / d) / (d^2 - 1)
-  let A (v : Matrix.unitaryGroup N ℂ) :=
-    let W := (v : Matrix N N ℂ) ⊗ₖ (v : Matrix N N ℂ)
-    W * K * W.conjTranspose
-  have hTwirl : twoCopyTwirlMeasure μ K = α • 1 + β • (copySwap : Matrix (N × N) (N × N) ℂ) := by
-    ext i j
-    rw [two_copy_twirl_measure_apply hMoment K]
-    simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, K, exchange_trace,
-      Matrix.trace_kronecker, α, β, d, pow_two]
-  have hResponse (v : Matrix.unitaryGroup N ℂ) :
-      ((v : Matrix N N ℂ) * H * (v : Matrix N N ℂ).conjTranspose * B).trace ^ 2 =
-        (A v * (B ⊗ₖ B)).trace := by
-    dsimp only [A, K]
-    exact square_trace_response (v : Matrix N N ℂ) H B
-  calc
-    _ = ∫ v, (A v * (B ⊗ₖ B)).trace ∂μ :=
-      integral_congr_ae (μ := μ) (Filter.Eventually.of_forall hResponse)
-    _ = (twoCopyTwirlMeasure μ K * (B ⊗ₖ B)).trace :=
-      integral_trace_product A _ (integrable_two_copy_entry hMoment K)
-    _ = _ := by
-      rw [hTwirl, add_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_add, Matrix.trace_smul,
-        Matrix.trace_smul, one_mul, Matrix.trace_kronecker, hB, zero_mul, smul_zero, zero_add,
-        smul_eq_mul, trace_swap_mul]
+  simpa only [pow_two] using integral_traceless_cross_moment hMoment H H B B hB
 
 /-- Proposition 1 for a probability design. The target-averaged actual
 gradient is zero under the first matrix-entry Haar moment. -/

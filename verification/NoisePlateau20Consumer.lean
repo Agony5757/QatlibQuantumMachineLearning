@@ -1,0 +1,26 @@
+import QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction
+import QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression
+
+open QatlibQuantumMachineLearning.Papers.NoisePlateau20
+
+#check @trace_pauliWord_mul
+#check @opNorm_pauliWord_le_one
+#check @suppLemma3_unitary_preserves_identity_coeff
+#check @suppLemma3_unitary_preserves_hsNormSq
+#check @suppLemma3_hsNormSq_eq_pauli_sum
+#check @suppLemma4_tensorPauliChannel_pauliWord
+#check @tensorPauliChannel_selfAdjoint
+#check @abs_pauliChannelEigenvalue_le_pow_weight
+#check @abs_pauliChannelEigenvalue_le_of_ne_zero
+#check @tensorPauliChannel_traceless_hsNormSq_le
+#check @suppLemma8_involution_shift_commutator
+#check @suppLemma5_depolarizing_entropy_decay
+#check @suppLemma7_trace_norm_decay
+#check @opNorm_tensorPauliChannel_pauliObservable_le
+#check @lemma1_noisy_cost_concentration
+#check @theorem1_noisy_gradient_bound
+#check @pauli_mixture_depolarizing_factorization
+#check @corollary1_exponential_gradient_suppression
+#check @remark1_shared_parameter_gradient_bound
+#check @proposition1_readout_noise_attenuation
+#check @remark4_training_sum_gradient_bound

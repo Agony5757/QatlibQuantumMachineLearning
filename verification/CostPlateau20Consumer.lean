@@ -1,0 +1,23 @@
+import QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness
+import QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum
+
+open QatlibQuantumMachineLearning.Papers.CostPlateau20
+
+#check @globalProductCost_eq_zero_iff_local
+#check @hasDerivAt_globalProductCost
+#check @hasDerivAt_localProductCost
+#check @warmup_gradient_variances_eq
+#check @proposition1_global_narrow_gorge
+#check @strengthened_paley_zygmund
+#check @proposition1_local_no_narrow_gorge
+#check @proposition1_local_unit_scale
+#check @autoencoder_cost_faithfulness
+#check @autoencoder_cost_zero_iff
+#check @pauliHalfRot_mem_unitaryGroup
+#check @hasDerivAt_pauliHalfRot_cost
+#check @proposition2_oneDesign_zero_mean_gradient
+#check @single_layer_global_outer_blocks_bound
+#check @single_layer_local_variance_nonneg
+#check @corollary1_part1_exponential_decay
+#check @corollary2_log_depth_poly_lower
+#check @theorem1_part2_signed_coeff_counterexample

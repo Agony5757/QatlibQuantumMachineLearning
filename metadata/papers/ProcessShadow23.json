@@ -677,6 +677,19 @@
       "claims": [],
       "note": "Given any sparse Pauli representation, merge duplicate words before\ntaking absolute values. This computes the exact threshold scale in\nAlgorithm 1 from the input terms, including cancellations.",
       "supplemental": "s066"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_grouping_size_cost",
+      "claims": [],
+      "note": "A list of `L` sparse entries produces at most `L` groups and needs at most\n`0 + 1 + ... + (L - 1)` key tests. The count excludes computing the entries and\nthe internal cost of each key test.",
+      "supplemental": "s067"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
+      "claims": [
+        "c005"
+      ],
+      "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows."
     }
   ],
   "supplemental_results": [
@@ -1141,14 +1154,22 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s067",
+      "statement": "For L input entries, insertion grouping returns a list of length at most L and performs at most L(L−1)/2 key comparisons, counting each comparison once.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "82b1a24713e3fcc281c197902be1891ca47e02ca",
-    "note": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. The exact threshold scale for local matrix inputs is given by grouped short Pauli expansions, including duplicate-word cancellation before absolute values. End-to-end computational time remains open."
+    "library_commit": "c0e8d9c666c0ade81c7c6b8884ff0f50fc099921",
+    "note": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. The exact threshold scale for local matrix inputs is given by grouped short Pauli expansions, including duplicate-word cancellation before absolute values. The threshold preprocessor computes the exact grouped scale by insertion and bounds its word tests. End-to-end computational time remains open."
   },
   "coverage_claims": {
     "math": {
@@ -1305,6 +1326,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
           "coverage": "restricted",
           "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
+          "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows."
         }
       ]
     },
@@ -1382,7 +1408,7 @@
     "resource": {
       "rank": "C",
       "target": "Complexity in queries at fixed tolerance.",
-      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. The source-form confidence logarithm and size-dependent factors are explicit. The counted training loop uses supplied supports, sample access and prepared constants. The threshold-scale preprocessing has at most 4^κ local Pauli rows per supplied term before grouping. The grouping implementation, enumeration of retained supports, oracle work, and target feature access remain open.",
+      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. The source-form confidence logarithm and size-dependent factors are explicit. The counted training loop uses supplied supports, sample access and prepared constants. The threshold-scale preprocessing has at most 4^κ local Pauli rows per supplied term before grouping. An explicit insertion pass groups L expanded rows with at most L(L−1)/2 word equality tests. The cost of coefficient expansion and each word comparison, enumeration of retained supports, oracle work, and target feature access remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1483,6 +1509,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
           "coverage": "restricted",
           "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
+          "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows."
         }
       ]
     }

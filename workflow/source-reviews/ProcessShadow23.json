@@ -6,7 +6,7 @@
     "kind": "paper",
     "version": "v4"
   },
-  "status": "arbitrary_input_measure_finite_seed_lower_bound_checked_locally",
+  "status": "threshold_grouping_and_prior_query_bounds_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -109,7 +109,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The thresholded predictor meets Eq. (30) for arbitrary embedded few-body observables under the source norm bound. A uniform constant depending only on locality gives the Eq. (31) upper query and tolerance rates and the counted post-query training overhead for n at least two and errors at most one half. For given local matrices, the exact threshold scale can be computed by grouping their expanded Pauli coefficients, with at most 4^κ rows per input term. The end-to-end time bound, including grouping cost, oracle work and target-state feature access, remains open.",
+      "gap": "The thresholded predictor meets Eq. (30) for arbitrary embedded few-body observables under the source norm bound. A uniform constant depending only on locality gives the Eq. (31) upper query and tolerance rates and the counted post-query training overhead for n at least two and errors at most one half. For given local matrices, the exact threshold scale can be computed by grouping their expanded Pauli coefficients, with at most 4^κ rows per input term. The exact grouped scale now uses a verified insertion pass. For L expanded rows it uses at most L(L−1)/2 Pauli-word comparisons, counting a word comparison as one operation. The end-to-end time bound still depends on local coefficient expansion, representing and comparing each word, support enumeration, oracle work, and target-state feature access.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -224,6 +224,12 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
           "statement": "theorem few_body_threshold_scale_eq_grouped : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have w := fun row => QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd;\n    have c := fun row => QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        ∑ p ∈ Finset.image w entries, |∑ row ∈ entries, if p = w row then c row else 0| ∧\n      entries.card ≤ terms.card * 4 ^ κ",
           "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
+          "statement": "theorem few_body_threshold_scale_grouping_cost : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have rows :=\n      List.map\n        (fun row =>\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd,\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd))\n        entries.toList;\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        (List.map (fun row => |row.2|) grouped.1).sum ∧\n      grouped.2 ≤ ∑ i ∈ Finset.range (terms.card * 4 ^ κ), i",
+          "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows."
         }
       ]
     },
@@ -903,10 +909,20 @@
         "statement": "theorem observable_pauli_one_norm_eq_sparse : ∀ {n : ℕ} {I : Type u_1} (terms : Finset I) (w : I → Fin n → Fin 4) (c : I → ℝ),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n      (∑ i ∈ terms, c i • QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable (w i)) =\n    ∑ p ∈ Finset.image w terms, |∑ i ∈ terms, if p = w i then c i else 0|",
         "note": "Given any sparse Pauli representation, merge duplicate words before\ntaking absolute values. This computes the exact threshold scale in\nAlgorithm 1 from the input terms, including cancellations."
       }
+    },
+    {
+      "id": "s067",
+      "note": "A list of `L` sparse entries produces at most `L` groups and needs at most\n`0 + 1 + ... + (L - 1)` key tests. The count excludes computing the entries and\nthe internal cost of each key test.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_grouping_size_cost",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
+        "statement": "theorem sparse_grouping_size_cost : ∀ {K : Type u_1} {R : Type u_2} [inst : DecidableEq K] [inst_1 : AddCommMonoid R] (rows : List (K × R)),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows).1.length ≤ rows.length ∧\n    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows).2 ≤ ∑ i ∈ Finset.range rows.length, i",
+        "note": "A list of `L` sparse entries produces at most `L` groups and needs at most\n`0 + 1 + ... + (L - 1)` key tests. The count excludes computing the entries and\nthe internal cost of each key test."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "82b1a24713e3fcc281c197902be1891ca47e02ca",
+    "lean_commit": "c0e8d9c666c0ade81c7c6b8884ff0f50fc099921",
     "consumer_path": "verification/FewBodyObservablesConsumer.lean"
   }
 }

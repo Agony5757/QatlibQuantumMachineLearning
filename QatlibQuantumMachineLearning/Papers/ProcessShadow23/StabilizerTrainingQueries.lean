@@ -42,7 +42,9 @@ theorem integral_stabilizer_draw (f : StabilizerDraw n → ℝ) :
   simp [stabilizerDrawLaw, integral_smul_measure, ENNReal.toReal_inv, div_eq_mul_inv, mul_comm]
 
 omit [MeasurableSpace (StabilizerDraw n)] [MeasurableSingletonClass (StabilizerDraw n)] in
-private theorem pauli_observable_opNorm_le {p : Fin n → Fin 4} :
+/-- Every Pauli word, considered as a Hermitian observable, has operator
+norm at most one. -/
+theorem pauli_observable_opNorm_le {p : Fin n → Fin 4} :
     ‖(pauliObservable p).mat‖ ≤ 1 := by
   have h := Matrix.mem_unitaryGroup_iff'.mp (word_unitary p)
   rw [Matrix.star_eq_conjTranspose] at h

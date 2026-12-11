@@ -109,20 +109,17 @@ private theorem process_pauli_coefficient_as_complex {n : ℕ}
   simp only [← RCLike.ofReal_eq_complex_ofReal, HermitianMat.inner_eq_trace_rc]
   rfl
 
-/-- The actual channel output expectation on a training state is the Pauli
-expansion of the evolved observable against the physical product features. -/
-theorem training_channel_expectation_eq {n : ℕ} (E : CPTPMap (Reg n) (Reg n))
-    (O : HermitianMat (Reg n) ℂ) (sample : Fin n → Fin 3 × Bool) :
-    inner ℝ O (E (stabilizerTrainingState sample)).M =
-      ∑ p, processPauliCoefficient E O p * stabilizerWordFeature p sample := by
-  let ρ := stabilizerTrainingState sample
+/-- The output expectation of an actual channel can be evaluated from the
+Pauli coefficients of the Heisenberg-evolved observable and the input state. -/
+theorem channel_expectation_pauli_expansion {n : ℕ} (E : CPTPMap (Reg n) (Reg n))
+    (O : HermitianMat (Reg n) ℂ) (ρ : MState (Reg n)) :
+    inner ℝ O (E ρ).M = ∑ p, processPauliCoefficient E O p * inner ℝ (pauliObservable p) ρ.M := by
   have hDual : inner ℝ O (E ρ).M = inner ℝ (E.dual O) ρ.M := by
     calc
       _ = (E ρ).exp_val O := real_inner_comm _ _
       _ = ρ.exp_val (E.dual O) := CPTPMap.exp_val_Dual E ρ O
       _ = _ := real_inner_comm _ _
   rw [hDual]
-  simp_rw [← stabilizer_training_state_feature]
   apply Complex.ofReal_injective
   simp only [Complex.ofReal_sum, Complex.ofReal_mul, process_pauli_coefficient_as_complex]
   simp only [← RCLike.ofReal_eq_complex_ofReal, HermitianMat.inner_eq_trace_rc]
@@ -131,6 +128,15 @@ theorem training_channel_expectation_eq {n : ℕ} (E : CPTPMap (Reg n) (Reg n))
   nth_rw 1 [word_expansion (E.dual O).mat]
   rw [Finset.sum_mul, Matrix.trace_sum]
   simp only [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
+
+/-- The actual channel output expectation on a training state is the Pauli
+expansion of the evolved observable against the physical product features. -/
+theorem training_channel_expectation_eq {n : ℕ} (E : CPTPMap (Reg n) (Reg n))
+    (O : HermitianMat (Reg n) ℂ) (sample : Fin n → Fin 3 × Bool) :
+    inner ℝ O (E (stabilizerTrainingState sample)).M =
+      ∑ p, processPauliCoefficient E O p * stabilizerWordFeature p sample := by
+  simpa only [stabilizer_training_state_feature] using
+    channel_expectation_pauli_expansion E O (stabilizerTrainingState sample)
 
 /-- Equation (45) for the actual channel and the uniform product of six
 local stabilizer states. The expected product of the Pauli feature and

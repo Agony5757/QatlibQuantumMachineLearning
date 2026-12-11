@@ -17,5 +17,6 @@ public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment

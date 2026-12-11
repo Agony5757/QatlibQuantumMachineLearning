@@ -21,20 +21,22 @@ variable {J N : Type*} [Fintype J] [Fintype N] [DecidableEq N]
 @[expose] def copySwap : Matrix (N × N) (N × N) ℂ :=
   Matrix.of fun i j => if i = j.swap then 1 else 0
 
-/-- The two-copy matrix-entry moment in Eq. (A1). The identity and
-swap factors distinguish the direct and crossed index contractions.
-In dimensions greater than one these are the exact Haar coefficients. -/
+/-- The direct and crossed coefficients of the two-copy entry moment in Eq. (A1). -/
+@[expose] noncomputable def haarSecondEntry (i j a b : N × N) : ℂ :=
+  ((1 : Matrix (N × N) (N × N) ℂ) i j * (1 : Matrix (N × N) (N × N) ℂ) a b +
+    (copySwap : Matrix (N × N) (N × N) ℂ) i j * (copySwap : Matrix (N × N) (N × N) ℂ) a b) /
+    ((Fintype.card N : ℂ)^2 - 1) -
+  ((1 : Matrix (N × N) (N × N) ℂ) i j * (copySwap : Matrix (N × N) (N × N) ℂ) a b +
+    (copySwap : Matrix (N × N) (N × N) ℂ) i j * (1 : Matrix (N × N) (N × N) ℂ) a b) /
+    ((Fintype.card N : ℂ) * ((Fintype.card N : ℂ)^2 - 1))
+
+/-- A finite weighted ensemble matches the raw two-copy Haar moment when each
+entry moment equals the identity-and-swap coefficient of Eq. (A1). -/
 def MatchesSecondMoment (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ) : Prop :=
   1 < Fintype.card N ∧
   ∀ i j a b : N × N,
     (∑ s, let V := (target s : Matrix N N ℂ) ⊗ₖ (target s : Matrix N N ℂ);
-           (weight s : ℂ) * V i a * star (V j b)) =
-      ((1 : Matrix (N × N) (N × N) ℂ) i j * (1 : Matrix (N × N) (N × N) ℂ) a b +
-        (copySwap : Matrix (N × N) (N × N) ℂ) i j * (copySwap : Matrix (N × N) (N × N) ℂ) a b) /
-        ((Fintype.card N : ℂ)^2 - 1) -
-      ((1 : Matrix (N × N) (N × N) ℂ) i j * (copySwap : Matrix (N × N) (N × N) ℂ) a b +
-        (copySwap : Matrix (N × N) (N × N) ℂ) i j * (1 : Matrix (N × N) (N × N) ℂ) a b) /
-        ((Fintype.card N : ℂ) * ((Fintype.card N : ℂ)^2 - 1))
+           (weight s : ℂ) * V i a * star (V j b)) = haarSecondEntry i j a b
 
 /-- The finite weighted conjugation average on the two-copy space. -/
 noncomputable def twoCopyTwirl (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ)
@@ -77,15 +79,15 @@ private theorem direct_contract (K : Matrix (N × N) (N × N) ℂ) :
     (∑ a, ∑ b, K a b * (1 : Matrix (N × N) (N × N) ℂ) a b) = K.trace := by
   simp [Matrix.one_apply, Matrix.trace, Matrix.diag]
 
-private theorem twirl_formula (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ)
-    (hm : MatchesSecondMoment weight target) (K : Matrix (N × N) (N × N) ℂ) (i j : N × N) :
-    twoCopyTwirl weight target K i j =
+/-- Contracting the raw two-copy moments gives the common twirl formula from
+the trace and the swap trace. The formula is independent of the averaging model. -/
+theorem contract_haar_second_entries (K : Matrix (N × N) (N × N) ℂ) (i j : N × N) :
+    (∑ a, ∑ b, K a b * haarSecondEntry i j a b) =
       ((K.trace - (∑ a : N × N, K a a.swap) / Fintype.card N) /
         ((Fintype.card N : ℂ)^2 - 1)) * (1 : Matrix (N × N) (N × N) ℂ) i j +
       (((∑ a : N × N, K a a.swap) - K.trace / Fintype.card N) /
         ((Fintype.card N : ℂ)^2 - 1)) * (copySwap : Matrix (N × N) (N × N) ℂ) i j := by
-  rw [twirl_apply_sum]
-  simp_rw [hm.2]
+  unfold haarSecondEntry
   let D := (1 : Matrix (N × N) (N × N) ℂ)
   let S := (copySwap : Matrix (N × N) (N × N) ℂ)
   let d := (Fintype.card N : ℂ)
@@ -105,11 +107,27 @@ private theorem twirl_formula (weight : J → ℝ) (target : J → Matrix.unitar
   ring
 
 
-private theorem exchange_trace (H : Matrix N N ℂ) :
+private theorem twirl_formula (weight : J → ℝ) (target : J → Matrix.unitaryGroup N ℂ)
+    (hm : MatchesSecondMoment weight target) (K : Matrix (N × N) (N × N) ℂ) (i j : N × N) :
+    twoCopyTwirl weight target K i j =
+      ((K.trace - (∑ a : N × N, K a a.swap) / Fintype.card N) /
+        ((Fintype.card N : ℂ)^2 - 1)) * (1 : Matrix (N × N) (N × N) ℂ) i j +
+      (((∑ a : N × N, K a a.swap) - K.trace / Fintype.card N) /
+        ((Fintype.card N : ℂ)^2 - 1)) * (copySwap : Matrix (N × N) (N × N) ℂ) i j := by
+  rw [twirl_apply_sum]
+  simp_rw [hm.2]
+  exact contract_haar_second_entries K i j
+
+
+/-- Contracting the two-copy tensor against swapped indices gives the
+trace of the square. -/
+theorem exchange_trace (H : Matrix N N ℂ) :
     (∑ a : N × N, (H ⊗ₖ H) a a.swap) = (H ^ 2).trace := by
   simp [Matrix.trace, Matrix.diag, pow_two, Matrix.mul_apply, Fintype.sum_prod_type]
 
-private theorem trace_swap_mul (B : Matrix N N ℂ) :
+/-- The trace of the swap times the two-copy tensor equals the trace of the
+one-copy square. -/
+theorem trace_swap_mul (B : Matrix N N ℂ) :
     ((copySwap : Matrix (N × N) (N × N) ℂ) * (B ⊗ₖ B)).trace = (B ^ 2).trace := by
   rw [← exchange_trace]
   simp only [Matrix.trace, Matrix.diag]
@@ -126,6 +144,15 @@ private theorem conjugate_kronecker (M : Matrix N N ℂ) :
   ext i j
   change star (M j.1 i.1 * M j.2 i.2) = star (M j.1 i.1) * star (M j.2 i.2)
   rw [star_mul, mul_comm]
+
+omit [DecidableEq N] in
+/-- The squared trace response is the trace obtained by duplicating each
+matrix factor, including the target's conjugation. -/
+theorem square_trace_response (V H B : Matrix N N ℂ) :
+    (V * H * V.conjTranspose * B).trace ^ 2 =
+      ((V ⊗ₖ V) * (H ⊗ₖ H) * (V ⊗ₖ V).conjTranspose * (B ⊗ₖ B)).trace := by
+  rw [conjugate_kronecker, ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul,
+    ← Matrix.mul_kronecker_mul, Matrix.trace_kronecker, pow_two]
 
 /-- The exact two-copy contraction of Eq. (A1). If the tested matrix is
 traceless, only the crossed coefficient survives in the mean square. -/
@@ -155,9 +182,7 @@ theorem traceless_trace_second_moment (weight : J → ℝ)
       change (weight s : ℂ) * (A s * B).trace ^ 2 =
         (((weight s : ℂ) • ((V ⊗ₖ V) * K * (V ⊗ₖ V).conjTranspose)) * (B ⊗ₖ B)).trace
       dsimp only [K]
-      rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, conjugate_kronecker,
-        ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul,
-        Matrix.trace_kronecker, pow_two]
+      rw [Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, square_trace_response]
     _ = _ := by
       rw [he, add_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_add, Matrix.trace_smul,
         Matrix.trace_smul, one_mul, Matrix.trace_kronecker, hB, zero_mul, smul_zero, zero_add,
@@ -298,34 +323,18 @@ private theorem evolved_pure_density (V : Matrix N N ℂ) (ψ : N → ℂ) :
     V * pureDensity ψ * V.conjTranspose = pureDensity (V.mulVec ψ) := by
   rw [pureDensity, pureDensity, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, Matrix.star_mulVec]
 
-/-- Theorem 2, Eq. (9), for a finite unitary design. The parameter
-derivative is supplied on the unitary ansatz itself as the usual
-Hermitian-generator equation. Both the evolved state and the
-centered variance of the exact cost derivatives are computed. -/
-theorem finite_design_gradient_variance (weight : J → ℝ)
-    (target : J → Matrix.unitaryGroup N ℂ)
-    (hm₁ : MatchesFirstMoment weight target) (hm₂ : MatchesSecondMoment weight target)
-    (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)
-    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1)
+private theorem evolved_pure_density_hasDerivAt (G : Matrix N N ℂ) (hG : G.IsHermitian)
+    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ)
     (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)
-      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ) :
-    let g := fun s => deriv (fun t => learningCost H (pureDensity ψ) (U t) (target s)) θ
-    (∑ s, weight s * (g s)^2) - (∑ s, weight s * g s)^2 =
-      2 * traceCoefficient H * generatorVariance G ((U θ : Matrix N N ℂ).mulVec ψ) := by
+      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ)
+    (i j : N) :
+    HasDerivAt (fun t => ((U t : Matrix N N ℂ) * pureDensity ψ *
+      (U t : Matrix N N ℂ).conjTranspose) i j)
+      (densityTangent G (pureDensity ((U θ : Matrix N N ℂ).mulVec ψ)) i j) θ := by
   let V (t : ℝ) := (U t : Matrix N N ℂ)
   let χ := (V θ).mulVec ψ
   let ρ := pureDensity ψ
   let D := (-Complex.I) • G * V θ
-  have hunit : (V θ).conjTranspose * V θ = 1 := by
-    rw [← Matrix.star_eq_conjTranspose]
-    exact Matrix.mem_unitaryGroup_iff'.mp (U θ).property
-  have hχ : star χ ⬝ᵥ χ = 1 := by
-    dsimp only [χ]
-    rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, hunit,
-      Matrix.vecMul_one, hψ]
-  have hρ : ρ.trace = 1 := by
-    dsimp only [ρ, pureDensity]
-    rw [Matrix.trace_vecMulVec, dotProduct_comm, hψ]
   have hUAdj (i j : N) : HasDerivAt (fun t => (V t).conjTranspose i j) (D.conjTranspose i j) θ :=
     (Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt.comp_hasDerivAt θ (hU j i)
   have hVρ (i j : N) : HasDerivAt (fun t => (V t * ρ) i j) ((D * ρ) i j) θ := by
@@ -346,7 +355,69 @@ theorem finite_design_gradient_variance (weight : J → ℝ)
         (-Complex.I) • (G * (V θ * ρ * (V θ).conjTranspose) -
           (V θ * ρ * (V θ).conjTranspose) * G)
     simp only [Matrix.smul_mul, Matrix.mul_smul, smul_sub, neg_smul, neg_mul, sub_neg_eq_add, mul_assoc]
-  simp_rw [hmat] at hT
-  exact variance_from_state_tangent weight target hm₁ hm₂ H G ρ hH hG hρ U θ χ hχ hT
+  simpa only [hmat] using hT i j
+
+/-- The derivative of the actual learning cost at one fixed target. This
+identifies the scalar response before any averaging over targets. -/
+theorem learning_cost_hasDerivAt (H G : Matrix N N ℂ) (hG : G.IsHermitian)
+    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ)
+    (V : Matrix.unitaryGroup N ℂ) :
+    HasDerivAt (fun t => learningCost H (pureDensity ψ) (U t) V)
+      (((V : Matrix N N ℂ) * H * (V : Matrix N N ℂ).conjTranspose *
+        densityTangent G (pureDensity ((U θ : Matrix N N ℂ).mulVec ψ))).trace.re) θ := by
+  exact trace_response_deriv _ _ _ _ (evolved_pure_density_hasDerivAt G hG U θ ψ hU)
+
+/-- The trace response to a Hermitian generator on a pure state is real. -/
+theorem generator_trace_response_is_real (H G : Matrix N N ℂ) (hH : H.IsHermitian)
+    (hG : G.IsHermitian) (χ : N → ℂ) (V : Matrix.unitaryGroup N ℂ) :
+    (↑((V : Matrix N N ℂ) * H * (V : Matrix N N ℂ).conjTranspose *
+      densityTangent G (pureDensity χ)).trace.re : ℂ) =
+      ((V : Matrix N N ℂ) * H * (V : Matrix N N ℂ).conjTranspose *
+        densityTangent G (pureDensity χ)).trace := by
+  exact real_trace_product _ _ (Matrix.isHermitian_mul_mul_conjTranspose _ hH)
+    (tangent_hermitian G _ hG (pure_hermitian χ))
+
+/-- The trace factorization in Eq. (9) is independent of how the target
+ensemble is averaged. -/
+theorem tangent_trace_factor_eq_variance (H G : Matrix N N ℂ) (hH : H.IsHermitian)
+    (hG : G.IsHermitian) (χ : N → ℂ) (hχ : star χ ⬝ᵥ χ = 1) :
+    (((H ^ 2).trace - H.trace ^ 2 / Fintype.card N) /
+      ((Fintype.card N : ℂ)^2 - 1)) * (densityTangent G (pureDensity χ) ^ 2).trace =
+      ((2 * traceCoefficient H * generatorVariance G χ : ℝ) : ℂ) := by
+  push_cast
+  rw [cast_trace_coefficient H hH, cast_generator_variance G hG, trace_tangent_square G χ hχ]
+  ring
+
+/-- Theorem 2, Eq. (9), for a finite unitary design. The parameter
+derivative is supplied on the unitary ansatz itself as the usual
+Hermitian-generator equation. Both the evolved state and the
+centered variance of the exact cost derivatives are computed. -/
+theorem finite_design_gradient_variance (weight : J → ℝ)
+    (target : J → Matrix.unitaryGroup N ℂ)
+    (hm₁ : MatchesFirstMoment weight target) (hm₂ : MatchesSecondMoment weight target)
+    (H G : Matrix N N ℂ) (hH : H.IsHermitian) (hG : G.IsHermitian)
+    (U : ℝ → Matrix.unitaryGroup N ℂ) (θ : ℝ) (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1)
+    (hU : ∀ i j, HasDerivAt (fun t => (U t : Matrix N N ℂ) i j)
+      (((-Complex.I) • G * (U θ : Matrix N N ℂ)) i j) θ) :
+    let g := fun s => deriv (fun t => learningCost H (pureDensity ψ) (U t) (target s)) θ
+    (∑ s, weight s * (g s)^2) - (∑ s, weight s * g s)^2 =
+      2 * traceCoefficient H * generatorVariance G ((U θ : Matrix N N ℂ).mulVec ψ) := by
+  let V (t : ℝ) := (U t : Matrix N N ℂ)
+  let χ := (V θ).mulVec ψ
+  let ρ := pureDensity ψ
+  have hunit : (V θ).conjTranspose * V θ = 1 := by
+    rw [← Matrix.star_eq_conjTranspose]
+    exact Matrix.mem_unitaryGroup_iff'.mp (U θ).property
+  have hχ : star χ ⬝ᵥ χ = 1 := by
+    dsimp only [χ]
+    rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul, hunit,
+      Matrix.vecMul_one, hψ]
+  have hρ : ρ.trace = 1 := by
+    dsimp only [ρ, pureDensity]
+    rw [Matrix.trace_vecMulVec, dotProduct_comm, hψ]
+  exact variance_from_state_tangent weight target hm₁ hm₂ H G ρ hH hG hρ U θ χ hχ
+    (evolved_pure_density_hasDerivAt G hG U θ ψ hU)
 
 end QatlibQuantumMachineLearning.Papers.ScramblerGrad

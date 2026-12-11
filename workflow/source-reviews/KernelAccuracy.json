@@ -6,9 +6,9 @@
     "version": "v1",
     "sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c"
   },
-  "status": "fixed_size_and_pilot_confidence_checked_locally",
+  "status": "fixed_size_pilot_confidence_and_singleton_completion_checked_locally",
   "evidence": {
-    "lean_commit": "f600cb7c0df21a5f66a4ad448ab1941dc150acaf",
+    "lean_commit": "347277052a27b6fedfe2401a98523d57459e235a",
     "consumer_path": "verification/KernelPilotConfidenceConsumer.lean"
   },
   "core_targets": [
@@ -194,6 +194,16 @@
         "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence",
         "statement": "theorem pilot_lower_fraction_adaptive_threshold_error_le : ∀ {J : Type u_1} [inst : DecidableEq J] (axes : Finset J) (score : J → ℝ) (chooseThreshold : Finset J → ℝ),\n  ∀ m ≤ axes.card,\n    ∀ {error : ℚ},\n      0 ≤ error →\n        have pool := Finset.powersetCard m axes;\n        have budget := error / ↑(axes.card + 1);\n        ↑{sample ∈ pool |\n                  have good := {x ∈ axes | chooseThreshold sample ≤ score x};\n                  ↑good.card / ↑axes.card <\n                    QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilotLowerFraction axes.card m\n                      (sample ∩ good).card budget}.card /\n            ↑pool.card ≤\n          error",
         "note": "The multiplicity-adjusted lower fraction has the same error guarantee\nwhen the score threshold is selected after viewing the sample."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "For a singleton pilot, the retained score is its percentile threshold and the\nestimated good-axis fraction is one. The resulting uncapped plug-in budget at\nfailure level `exp (-3)` is three. With two further uniform distinct draws,\nthe fixed perfect-accuracy threshold is missed with probability one quarter.\nEach equally likely pair records the pilot axis and the omitted axis.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.singleton_pilot_fixed_optimum_miss",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
+        "statement": "theorem singleton_pilot_fixed_optimum_miss : have score :=\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.oneGoodAxis id;\nhave runs := {pair | pair.1 ≠ pair.2};\n(∀ (pilot : Fin 4),\n    (QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction {pilot} fun axis => score pilot ≤ score axis) =\n      1) ∧\n  ⌈1⁻¹ * Real.log (1 / Real.exp (-3))⌉₊ = 3 ∧\n    ↑{pair ∈ runs | ¬∃ axis ∈ Finset.univ.erase pair.2, 1 ≤ score axis}.card / ↑runs.card = 1 / 4 ∧\n      Real.exp (-3) < 1 / 4",
+        "note": "For a singleton pilot, the retained score is its percentile threshold and the\nestimated good-axis fraction is one. The resulting uncapped plug-in budget at\nfailure level `exp (-3)` is three. With two further uniform distinct draws,\nthe fixed perfect-accuracy threshold is missed with probability one quarter.\nEach equally likely pair records the pilot axis and the omitted axis."
       }
     }
   ]

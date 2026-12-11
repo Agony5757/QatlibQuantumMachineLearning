@@ -722,6 +722,21 @@
     "statement": "theorem sampled_axis_accuracy_le_optimum : ∀ {J : Type u_1} {S : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool) (sample : Finset J) (hSample : sample.Nonempty),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore sample hSample\n        (QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label) ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label ≤\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.optimumLinearAccuracy features label",
     "statement_sha256": "ee1c81a586105663e77b6c48c25e1ba17df4a33f7447901941153f248e2ac067"
   },
+  "QatlibQuantumMachineLearning.Papers.KernelAccuracy.singleton_pilot_fixed_optimum_miss": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/PilotFraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
+    "note": "For a singleton pilot, the retained score is its percentile threshold and the\nestimated good-axis fraction is one. The resulting uncapped plug-in budget at\nfailure level `exp (-3)` is three. With two further uniform distinct draws,\nthe fixed perfect-accuracy threshold is missed with probability one quarter.\nEach equally likely pair records the pilot axis and the omitted axis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernelAccuracy",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem singleton_pilot_fixed_optimum_miss : have score :=\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.oneGoodAxis id;\nhave runs := {pair | pair.1 ≠ pair.2};\n(∀ (pilot : Fin 4),\n    (QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction {pilot} fun axis => score pilot ≤ score axis) =\n      1) ∧\n  ⌈1⁻¹ * Real.log (1 / Real.exp (-3))⌉₊ = 3 ∧\n    ↑{pair ∈ runs | ¬∃ axis ∈ Finset.univ.erase pair.2, 1 ≤ score axis}.card / ↑runs.card = 1 / 4 ∧\n      Real.exp (-3) < 1 / 4",
+    "statement_sha256": "3eb53f20633b0e158158fcdc1fa0751f556d1606d169e7d09529878fb786f060"
+  },
   "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_full_eq_min_axis_accuracy": {
     "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/SubsetExpectation.lean",
     "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation",

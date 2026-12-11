@@ -85,12 +85,43 @@
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix C, Eq. (C1) and Proposition 4, Eq. (C4)",
+      "statement": "With the inverse target applied first and an arbitrary CPTP ansatz applied second, a target ensemble forming a unitary 2-design gives zero average gradient for the generalized cost.",
+      "status": "open",
+      "gap": "The literal order admits the replacing qubit channel in e002. Its average derivative is one.",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "Appendix C, Proposition 4, Eqs. (C3)–(C7)",
+      "statement": "With the ansatz applied first and the inverse target second, the average derivative of the generalized weighted cost with a reference system vanishes for a unitary 2-design.",
+      "status": "partial",
+      "gap": "Lean proves the finite weighted exact-design case, already using just the first design moment and allowing a dissipative ansatz. Interchange with continuous target-averaging is open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_reference_cost_deriv_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+          "statement": "theorem mean_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype J] {I : Type u_4} [inst_5 : Fintype I] (weight : J → ℝ) (V : J → ↥𝐔[S]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight V →\n    ∀ (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R)) (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (g : J → ℝ),\n      (∀ (j : J),\n          HasDerivAt\n            (fun t =>\n              ∑ i,\n                p i *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) (V j))\n            (g j) θ) →\n        ∑ j, weight j * g j = 0",
+          "note": "For a differentiable weighted training cost in the order used\nin (C3)–(C7), the mean gradient is zero. Any finite first-moment design\nsuffices, and the ansatz channel may be dissipative."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix C, Theorem 5 and Eq. (C5)",
+      "statement": "For the layered ansatz and source bounds on the measurement traces, reference eigenvalues and local generator, the generalized gradient variance is O(2^(-n)).",
+      "status": "open",
+      "gap": "The generalized second moment and its dimension-dependent bound remain open.",
+      "lean": []
     }
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "8199300eff2afe52b78d53808633af5e2c5131d5",
-    "consumer_path": "verification/HaarSecondMomentConsumer.lean"
+    "lean_commit": "f3ebd360ed55e35d9182487477a0124e0b4c858a",
+    "consumer_path": "verification/GeneralizedCostConsumer.lean"
   },
   "errata": [
     {
@@ -110,6 +141,30 @@
         "status": "confirmed",
         "basis": "For dimension d ≥ 2, substituting A=C=I and B=D=0 gives zero for the integral but d/(d²−1) on the printed right-hand side."
       }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The literal inverse-target-then-ansatz order in (C1) permits nonzero mean gradient.",
+      "source": {
+        "locator": "Appendix C, Eqs. (C1), (C3) and (C4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.14808v3#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a one-qubit replacement ansatz with diagonal probabilities (1 ± sin θ)/2, the sign measurement has expectation sin θ for every target. Its derivative at zero averages to one under normalized Haar. Equations (C3)–(C7) apply the inverse target after the ansatz."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ChannelOrderCounterexample.lean"
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -451,6 +506,26 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarTwoCopySupport",
         "statement": "theorem two_copy_invariant_decomposition : ∀ {N : Type u_1} [inst : DecidableEq N] [inst_1 : Fintype N],\n  1 < Fintype.card N →\n    ∀ (T : Matrix (N × N) (N × N) ℂ),\n      (∀ (u : ↥𝐔[N]), QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyConjugate u T = T) →\n        ∃ α β, T = α • 1 + β • QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap",
         "note": "A matrix fixed by every two-copy unitary conjugation lies in the linear\nspan of the identity and the swap of the two copies."
+      }
+    },
+    {
+      "id": "s035",
+      "note": "On actual normalized Haar targets the literal channel order of\nEq. (C1) gives mean derivative one at zero for the replacing ansatz.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample",
+        "statement": "theorem haar_target_then_ansatz_mean_deriv_eq_one : ∀ [inst : MeasurableSpace ↥𝐔[Bool]] [inst_1 : BorelSpace ↥𝐔[Bool]],\n  ∫ (V : ↥𝐔[Bool]),\n      deriv\n        (fun t =>\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.targetThenAnsatzExpectation\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubitSign.kronecker 1)\n            (MState.pure (Ket.basis false ⊗ᵠ Ket.basis ()))\n            (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ScramblerGrad.phaseState t)) V)\n        0 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n    1",
+        "note": "On actual normalized Haar targets the literal channel order of\nEq. (C1) gives mean derivative one at zero for the replacing ansatz."
+      }
+    },
+    {
+      "id": "s036",
+      "note": "A replacing ansatz realizes a nonzero gradient in Eq. (C1) for\nevery target unitary, even with a pure product training example.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.target_then_ansatz_replacement_deriv",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample",
+        "statement": "theorem target_then_ansatz_replacement_deriv : ∀ (V : ↥𝐔[Bool]),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.targetThenAnsatzExpectation\n        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubitSign.kronecker 1)\n        (MState.pure (Ket.basis false ⊗ᵠ Ket.basis ()))\n        (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ScramblerGrad.phaseState t)) V)\n    1 0",
+        "note": "A replacing ansatz realizes a nonzero gradient in Eq. (C1) for\nevery target unitary, even with a pure product training example."
       }
     }
   ]

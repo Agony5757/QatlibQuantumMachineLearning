@@ -52,6 +52,31 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix C, Eq. (C1) and Proposition 4, Eq. (C4)",
+      "statement": "With the inverse target applied first and an arbitrary CPTP ansatz applied second, a target ensemble forming a unitary 2-design gives zero average gradient for the generalized cost.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Appendix C, Proposition 4, Eqs. (C3)–(C7)",
+      "statement": "With the ansatz applied first and the inverse target second, the average derivative of the generalized weighted cost with a reference system vanishes for a unitary 2-design.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix C, Theorem 5 and Eq. (C5)",
+      "statement": "For the layered ansatz and source bounds on the measurement traces, reference eigenvalues and local generator, the generalized gradient variance is O(2^(-n)).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
     }
   ],
   "theorem_bindings": [
@@ -307,6 +332,25 @@
       "claims": [],
       "note": "For dimension at least two, the exact variance expression is bounded by four times the trace of the squared observable and the operator norm of the squared generator divided by dimension squared.",
       "supplemental": "s007"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one",
+      "claims": [],
+      "note": "On actual normalized Haar targets the literal channel order of\nEq. (C1) gives mean derivative one at zero for the replacing ansatz.",
+      "supplemental": "s035"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_reference_cost_deriv_zero",
+      "claims": [
+        "c006"
+      ],
+      "note": "For a differentiable weighted training cost in the order used\nin (C3)–(C7), the mean gradient is zero. Any finite first-moment design\nsuffices, and the ansatz channel may be dissipative."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.target_then_ansatz_replacement_deriv",
+      "claims": [],
+      "note": "A replacing ansatz realizes a nonzero gradient in Eq. (C1) for\nevery target unitary, even with a pure product training example.",
+      "supplemental": "s036"
     }
   ],
   "supplemental_results": [
@@ -547,6 +591,20 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s035",
+      "statement": "On actual normalized Haar targets the literal channel order of\nEq. (C1) gives mean derivative one at zero for the replacing ansatz.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s036",
+      "statement": "A replacing ansatz realizes a nonzero gradient in Eq. (C1) for\nevery target unitary, even with a pure product training example.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [
@@ -567,6 +625,30 @@
         "status": "confirmed",
         "basis": "For dimension d ≥ 2, substituting A=C=I and B=D=0 gives zero for the integral but d/(d²−1) on the printed right-hand side."
       }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The literal inverse-target-then-ansatz order in (C1) permits nonzero mean gradient.",
+      "source": {
+        "locator": "Appendix C, Eqs. (C1), (C3) and (C4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.14808v3#page=10"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a one-qubit replacement ansatz with diagonal probabilities (1 ± sin θ)/2, the sign measurement has expectation sin θ for every target. Its derivative at zero averages to one under normalized Haar. Equations (C3)–(C7) apply the inverse target after the ansatz."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ChannelOrderCounterexample.lean"
+        }
+      ]
     }
   ],
   "relations": [],
@@ -574,7 +656,7 @@
     "math": {
       "rank": "B-",
       "target": "Barren plateaus for learning a random target unitary.",
-      "boundary": "For any probability ensemble satisfying the integrable first and second Haar moment equations, the actual unitary-ansatz gradient has zero mean and the centered variance in Eq. (9). Normalized Haar on the compact complex unitary group satisfies both moment equations and gives both formulas without extra moment hypotheses. The finite exact-design scaling result remains available. The analytic approximate-design extension in Appendix F and the generalized training cost in Appendix C remain open.",
+      "boundary": "The unitary-ansatz gradient means and variances in Proposition 1 and Theorem 2 are proved for finite weighted exact designs and normalized Haar. Appendix C's ansatz-then-inverse-target order has a finite design zero-gradient theorem with an arbitrary CPTP ansatz and genuine reference system. The literal channel order of (C1) has a checked Haar counterexample, tracked as e002. The generalized variance in Theorem 5 and the approximate-design extension in Appendix F remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_cost_deriv_zero",
@@ -610,6 +692,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_gradient_variance",
           "coverage": "restricted",
           "note": "Equation (9) for the actual unitary ansatz and a target drawn from\nthe normalized Haar probability measure on the complex unitary group."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_reference_cost_deriv_zero",
+          "coverage": "restricted",
+          "note": "For a differentiable weighted training cost in the order used\nin (C3)–(C7), the mean gradient is zero. Any finite first-moment design\nsuffices, and the ansatz channel may be dissipative."
         }
       ]
     },
@@ -637,7 +724,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "8199300eff2afe52b78d53808633af5e2c5131d5",
-    "note": "For any probability ensemble satisfying the integrable first and second Haar moment equations, the actual unitary-ansatz gradient has zero mean and the centered variance in Eq. (9). Normalized Haar on the compact complex unitary group satisfies both moment equations and gives both formulas without extra moment hypotheses. The finite exact-design scaling result remains available. The analytic approximate-design extension in Appendix F and the generalized training cost in Appendix C remain open."
+    "library_commit": "f3ebd360ed55e35d9182487477a0124e0b4c858a",
+    "note": "The unitary-ansatz gradient means and variances in Proposition 1 and Theorem 2 are proved for finite weighted exact designs and normalized Haar. Appendix C's ansatz-then-inverse-target order has a finite design zero-gradient theorem with an arbitrary CPTP ansatz and genuine reference system. The literal channel order of (C1) has a checked Haar counterexample, tracked as e002. The generalized variance in Theorem 5 and the approximate-design extension in Appendix F remain open."
   }
 }

@@ -2228,6 +2228,21 @@
     "statement": "theorem generator_variance_nonneg : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (χ : N → ℂ), star χ ⬝ᵥ χ = 1 → 0 ≤ QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
     "statement_sha256": "71df0b631803bd211918773af30b83001a65d6e96cb1498c14edf08a2b2b01e9"
   },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_target_then_ansatz_mean_deriv_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ChannelOrderCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample",
+    "note": "On actual normalized Haar targets the literal channel order of\nEq. (C1) gives mean derivative one at zero for the replacing ansatz.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s035"
+      }
+    ],
+    "statement": "theorem haar_target_then_ansatz_mean_deriv_eq_one : ∀ [inst : MeasurableSpace ↥𝐔[Bool]] [inst_1 : BorelSpace ↥𝐔[Bool]],\n  ∫ (V : ↥𝐔[Bool]),\n      deriv\n        (fun t =>\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.targetThenAnsatzExpectation\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubitSign.kronecker 1)\n            (MState.pure (Ket.basis false ⊗ᵠ Ket.basis ()))\n            (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ScramblerGrad.phaseState t)) V)\n        0 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n    1",
+    "statement_sha256": "2eb431da6a771f31e33ad83e28661fec3c8c2719c00c931c6a9326c0153633f3"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.instIsMulLeftInvariantSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/NormalizedHaar.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
@@ -2348,6 +2363,22 @@
     ],
     "statement": "theorem mean_cost_deriv_zero : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight target →\n    ∀ (H ρ : Matrix N N ℂ),\n      ρ.trace = 1 →\n        ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (g : J → ℝ),\n          (∀ (j : J),\n              HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H ρ (U t) (target j))\n                (g j) θ) →\n            ∑ j, weight j * g j = 0",
     "statement_sha256": "cfc6176365bd5206028688c7edee30b18d5472a48f7e53b4ac9dd939fc3935a7"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.mean_reference_cost_deriv_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/GeneralizedCost.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost",
+    "note": "For a differentiable weighted training cost in the order used\nin (C3)–(C7), the mean gradient is zero. Any finite first-moment design\nsuffices, and the ansatz channel may be dissipative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "ScramblerGrad"
+      }
+    ],
+    "statement": "theorem mean_reference_cost_deriv_zero : ∀ {S : Type u_1} {R : Type u_2} {J : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype J] {I : Type u_4} [inst_5 : Fintype I] (weight : J → ℝ) (V : J → ↥𝐔[S]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMoment weight V →\n    ∀ (p : I → ℝ) (H : I → HermitianMat (S × R) ℂ) (ρ : I → MState (S × R)) (E : ℝ → CPTPMap S S ℂ) (θ : ℝ) (g : J → ℝ),\n      (∀ (j : J),\n          HasDerivAt\n            (fun t =>\n              ∑ i,\n                p i *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.ansatzThenTargetExpectation (H i) (ρ i) (E t) (V j))\n            (g j) θ) →\n        ∑ j, weight j * g j = 0",
+    "statement_sha256": "d1d80d820d413783afe309349370b6f275e5afbadd09951adb2b970beb358807"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.measure_design_gradient_variance": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ProbabilityMoments.lean",
@@ -2562,6 +2593,21 @@
     ],
     "statement": "theorem target_response_second_moment : ∀ {J : Type u_1} {N : Type u_2} [inst : Fintype J] [inst_1 : Fintype N] [inst_2 : DecidableEq N] (weight : J → ℝ)\n  (target : J → ↥𝐔[N]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n    ∀ (H G : Matrix N N ℂ),\n      H.IsHermitian →\n        G.IsHermitian →\n          ∀ (χ : N → ℂ),\n            star χ ⬝ᵥ χ = 1 →\n              (∑ s,\n                  have V := ↑(target s);\n                  weight s *\n                    (V * H * V.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.ScramblerGrad.densityTangent G\n                              (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity χ)).trace.re ^\n                      2) =\n                2 * QatlibQuantumMachineLearning.Papers.ScramblerGrad.traceCoefficient H *\n                  QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorVariance G χ",
     "statement_sha256": "deec705225a0d8efd9dd0ef53ceedd6926a0f19624aa1146c9c0d2c5f0d125bd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ScramblerGrad.target_then_ansatz_replacement_deriv": {
+    "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ChannelOrderCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexample",
+    "note": "A replacing ansatz realizes a nonzero gradient in Eq. (C1) for\nevery target unitary, even with a pure product training example.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ScramblerGrad",
+        "supplemental": "s036"
+      }
+    ],
+    "statement": "theorem target_then_ansatz_replacement_deriv : ∀ (V : ↥𝐔[Bool]),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.targetThenAnsatzExpectation\n        (QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubitSign.kronecker 1)\n        (MState.pure (Ket.basis false ⊗ᵠ Ket.basis ()))\n        (CPTPMap.replacement (QatlibQuantumMachineLearning.Papers.ScramblerGrad.phaseState t)) V)\n    1 0",
+    "statement_sha256": "42df7e9431140ab3c8fe5a3388fdfdb8e38dd623c52daef59b1d638d6ee766a5"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.trace_swap_mul": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SecondMoment.lean",

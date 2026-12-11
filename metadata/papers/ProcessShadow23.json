@@ -658,6 +658,25 @@
         "c005"
       ],
       "note": "For fixed locality, one constant gives the source's exponential\nform for the total query count, inverse tolerance, and counted sparse\ntraining overhead, uniformly over n, ε, the batch size and confidence."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedded_few_body_pauli_expansion",
+      "claims": [],
+      "note": "The embedded observable expands using only the local Pauli words\nwith identities outside the indicated sites.",
+      "supplemental": "s065"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
+      "claims": [
+        "c005"
+      ],
+      "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_pauli_one_norm_eq_sparse",
+      "claims": [],
+      "note": "Given any sparse Pauli representation, merge duplicate words before\ntaking absolute values. This computes the exact threshold scale in\nAlgorithm 1 from the input terms, including cancellations.",
+      "supplemental": "s066"
     }
   ],
   "supplemental_results": [
@@ -1108,20 +1127,34 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s065",
+      "statement": "The embedded observable expands using only the local Pauli words\nwith identities outside the indicated sites.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s066",
+      "statement": "Given any sparse Pauli representation, merge duplicate words before\ntaking absolute values. This computes the exact threshold scale in\nAlgorithm 1 from the input terms, including cancellations.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "27b13fb72a318a5fe640e02910bdf80492f0e3c8",
-    "note": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. End-to-end computational time remains open."
+    "library_commit": "82b1a24713e3fcc281c197902be1891ca47e02ca",
+    "note": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. The exact threshold scale for local matrix inputs is given by grouped short Pauli expansions, including duplicate-word cancellation before absolute values. End-to-end computational time remains open."
   },
   "coverage_claims": {
     "math": {
       "rank": "B-",
       "target": "Worst-case and average-case shadow process learning with QPStat.",
-      "boundary": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. End-to-end computational time remains open.",
+      "boundary": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. The exact threshold scale for local matrix inputs is given by grouped short Pauli expansions, including duplicate-word cancellation before absolute values. End-to-end computational time remains open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation",
@@ -1267,6 +1300,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_uniform_resource_rates",
           "coverage": "restricted",
           "note": "For fixed locality, one constant gives the source's exponential\nform for the total query count, inverse tolerance, and counted sparse\ntraining overhead, uniformly over n, ε, the batch size and confidence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
+          "coverage": "restricted",
+          "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
         }
       ]
     },
@@ -1329,6 +1367,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_uniform_resource_rates",
           "coverage": "restricted",
           "note": "For fixed locality, one constant gives the source's exponential\nform for the total query count, inverse tolerance, and counted sparse\ntraining overhead, uniformly over n, ε, the batch size and confidence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
+          "coverage": "restricted",
+          "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
         }
       ]
     },
@@ -1339,7 +1382,7 @@
     "resource": {
       "rank": "C",
       "target": "Complexity in queries at fixed tolerance.",
-      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. The source-form confidence logarithm and size-dependent factors are explicit. The counted training loop uses supplied supports, sample access and prepared constants. Enumeration, oracle work, and target feature access are open.",
+      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. The source-form confidence logarithm and size-dependent factors are explicit. The counted training loop uses supplied supports, sample access and prepared constants. The threshold-scale preprocessing has at most 4^κ local Pauli rows per supplied term before grouping. The grouping implementation, enumeration of retained supports, oracle work, and target feature access remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1435,6 +1478,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_uniform_resource_rates",
           "coverage": "restricted",
           "note": "For fixed locality, one constant gives the source's exponential\nform for the total query count, inverse tolerance, and counted sparse\ntraining overhead, uniformly over n, ε, the batch size and confidence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped",
+          "coverage": "restricted",
+          "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality."
         }
       ]
     }

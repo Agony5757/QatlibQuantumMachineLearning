@@ -1057,6 +1057,21 @@
     "statement": "theorem embedded_few_body_in_degree : ∀ {n κ : ℕ} (sites : Finset (Fin n)) (A : HermitianMat (Qatlib.Foundations.PureStateMath.Reg sites.card) ℂ),\n  sites.card ≤ κ →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody sites A ∈\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ",
     "statement_sha256": "3c7dbbc579a76a527c4102c545470a78624a3afba7aa2469086f0356dab53517"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedded_few_body_pauli_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/FewBodyObservables.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.FewBodyObservables",
+    "note": "The embedded observable expands using only the local Pauli words\nwith identities outside the indicated sites.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s065"
+      }
+    ],
+    "statement": "theorem embedded_few_body_pauli_expansion : ∀ {n : ℕ} (sites : Finset (Fin n)) (A : HermitianMat (Qatlib.Foundations.PureStateMath.Reg sites.card) ℂ),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody sites A =\n    ∑ p,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient A p •\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p)",
+    "statement_sha256": "78df278b92d716724b89933faf7071a0b55561a979f42765f65f460091448784"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_mean_deviation_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/EmpiricalConcentration.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.EmpiricalConcentration",
@@ -1162,6 +1177,22 @@
     ],
     "statement": "theorem extend_pauli_support_entries : ∀ {n : ℕ} (sites : Finset (Fin n)) (p : Fin sites.card → Fin 4) (x y : Qatlib.Foundations.PureStateMath.Reg n),\n  Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p) x y =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) 1\n      ((QatlibQuantumMachineLearning.Papers.ProcessShadow23.splitPauliSupport sites) x)\n      ((QatlibQuantumMachineLearning.Papers.ProcessShadow23.splitPauliSupport sites) y)",
     "statement_sha256": "2c947ea2e65081fabd62d6bf4efe5a1b8c539771e28df4d96c721a0eb0aa6f88"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_eq_grouped": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/SparseThresholdScale.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
+    "note": "For the local-matrix inputs, the exact threshold scale uses the\ngrouped local Pauli expansions. The number of local entries before\ngrouping is bounded by the input term count times four to the locality.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem few_body_threshold_scale_eq_grouped : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have w := fun row => QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd;\n    have c := fun row => QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        ∑ p ∈ Finset.image w entries, |∑ row ∈ entries, if p = w row then c row else 0| ∧\n      entries.card ≤ terms.card * 4 ^ κ",
+    "statement_sha256": "07b454e989f696e4fc4f6c263806c1aa0a77c88d1bdafe7e0c0ac875ffb36980"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.inner_pauli_eq_zero_of_degree": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalObservableBudget.lean",
@@ -1378,6 +1409,21 @@
     ],
     "statement": "theorem observable_expectation_abs_le_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : HermitianMat I ℂ) (ρ : MState I),\n  ‖↑P‖ ≤ 1 → |inner ℝ P ↑ρ| ≤ 1",
     "statement_sha256": "ba9251c1fae54f1ffccabcf863a612a949b682d40470dce4eee0f779f8cc698d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_pauli_one_norm_eq_sparse": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/SparseThresholdScale.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
+    "note": "Given any sparse Pauli representation, merge duplicate words before\ntaking absolute values. This computes the exact threshold scale in\nAlgorithm 1 from the input terms, including cancellations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s066"
+      }
+    ],
+    "statement": "theorem observable_pauli_one_norm_eq_sparse : ∀ {n : ℕ} {I : Type u_1} (terms : Finset I) (w : I → Fin n → Fin 4) (c : I → ℝ),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n      (∑ i ∈ terms, c i • QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable (w i)) =\n    ∑ p ∈ Finset.image w terms, |∑ i ∈ terms, if p = w i then c i else 0|",
+    "statement_sha256": "110e3de4349c7a3bdf1d50fd857f917759f21fb641d09a8a5fdc726cba3d45fe"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_pauli_one_norm_le_of_degree": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalObservableBudget.lean",

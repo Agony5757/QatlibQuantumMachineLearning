@@ -228,8 +228,8 @@
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
-          "statement": "theorem few_body_threshold_scale_grouping_cost : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have rows :=\n      List.map\n        (fun row =>\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd,\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd))\n        entries.toList;\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        (List.map (fun row => |row.2|) grouped.1).sum ∧\n      grouped.2 ≤ ∑ i ∈ Finset.range (terms.card * 4 ^ κ), i",
-          "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows."
+          "statement": "theorem few_body_threshold_scale_grouping_cost : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have rows :=\n      List.map\n        (fun row =>\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd,\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd))\n        entries.toList;\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        (List.map (fun row => |row.2|) grouped.1).sum ∧\n      grouped.2 ≤ ∑ i ∈ Finset.range rows.length, i ∧ grouped.2 ≤ ∑ i ∈ Finset.range (terms.card * 4 ^ κ), i",
+          "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows.\nThe same triangular bound also holds using the input term count times\nfour to the locality as an upper bound on that row count."
         }
       ]
     },
@@ -922,7 +922,7 @@
     }
   ],
   "evidence": {
-    "lean_commit": "c0e8d9c666c0ade81c7c6b8884ff0f50fc099921",
+    "lean_commit": "bf04f13c2bb201adfd104f3fa0cafdfca0118f8e",
     "consumer_path": "verification/FewBodyObservablesConsumer.lean"
   }
 }

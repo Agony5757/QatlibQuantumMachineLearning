@@ -744,6 +744,150 @@
     "statement": "theorem half_abs_mass_sub_eq_positive_deficit : ∀ {X : Type u_1} [inst : Fintype X] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∑ x, |p.prob x - q.prob x|) / 2 = ∑ x, max 0 (p.prob x - q.prob x)",
     "statement_sha256": "13fd868c220b05fe10be64b67ff4947f943e0abe2283e8fbd1583024273b6b40"
   },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq_eq_sum_norm_sq": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "The squared Hilbert-Schmidt norm is the sum of squared moduli of all entries.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem hsNormSq_eq_sum_norm_sq : ∀ {A : Type u_1} [inst : Fintype A] (M : Matrix A A ℂ),\n  QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq M = ∑ i, ∑ j, ‖M i j‖ ^ 2",
+    "statement_sha256": "0517d24282f5fffedba2724ab97f1972f0e5e285ca832aa7dbb6f36d7db2bb36"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "Every complex matrix has nonnegative squared Hilbert-Schmidt norm.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem hsNormSq_nonneg : ∀ {A : Type u_1} [inst : Fintype A] (M : Matrix A A ℂ),\n  0 ≤ QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq M",
+    "statement_sha256": "2a275d5324680f8767a5d50853d72da201c1c4a129276ccdd5b8601a93961777"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.isHermitian_trace_eq_ofReal": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "For a Hermitian matrix, `Tr(O)` is real, so `(O.trace) = (O.trace.re : ℂ)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem isHermitian_trace_eq_ofReal : ∀ {A : Type u_1} [inst : Fintype A] {O : Matrix A A ℂ}, O.IsHermitian → O.trace = ↑O.trace.re",
+    "statement_sha256": "bc198ab66eb79e745ebe7b77c073129a1d5b0bfda0d352db2cbad7a26f5ff1f9"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.l2_opNorm_sq_le_hsNormSq": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "The squared L2 operator norm of a complex matrix is at most its squared\nHilbert-Schmidt norm.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem l2_opNorm_sq_le_hsNormSq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (M : Matrix A A ℂ),\n  ‖M‖ ^ 2 ≤ QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq M",
+    "statement_sha256": "6757cbb72c83be98040a324df6cd4577040e73f02ec525e687e608819fbb90d7"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.partialTraceRight_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "The right partial trace preserves Hermiticity.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem partialTraceRight_isHermitian : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype B] {Q : Matrix (A × B) (A × B) ℂ},\n  Q.IsHermitian → (QatlibQuantumMachineLearning.Concepts.UnitaryDesign.partialTraceRight Q).IsHermitian",
+    "statement_sha256": "12c960e761d43956243f13089df79a17c73ecd8ed666d9a34c526a79cdd3fcb5"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.trace_mul_kronecker_one": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "Partial-trace duality: `Tr(Q (M ⊗ I_B)) = Tr_A(Tr_B(Q) M)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem trace_mul_kronecker_one : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq B]\n  (Q : Matrix (A × B) (A × B) ℂ) (M : Matrix A A ℂ),\n  (Q * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M 1).trace =\n    (QatlibQuantumMachineLearning.Concepts.UnitaryDesign.partialTraceRight Q * M).trace",
+    "statement_sha256": "4040df44f870c283b373fa5a79febb0c182ba5918fa12f443f70e784f9870cc0"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.trace_partialTraceRight": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "The trace of the right partial trace equals the full trace.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem trace_partialTraceRight : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (Q : Matrix (A × B) (A × B) ℂ),\n  (QatlibQuantumMachineLearning.Concepts.UnitaryDesign.partialTraceRight Q).trace = Q.trace",
+    "statement_sha256": "ea339a3f8cbdd7e21b5ba4593fc201fbced20dc03997005c2cf740153af1ea68"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq_add_smul_one": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "Adding a scalar multiple of the identity leaves `Δ(O)` unchanged.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessHSNormSq_add_smul_one : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] (O : Matrix A A ℂ) (c : ℂ),\n  QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq (O + c • 1) =\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O",
+    "statement_sha256": "bae0d622cf1068180d3e88cf6a2e2ae5c1dfa619c7cbbafc21b489d93087943e"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq_diagonal": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "Explicit formula for `Δ` on a real diagonal matrix.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessHSNormSq_diagonal : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] (f : A → ℝ),\n  QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq (Matrix.diagonal fun x => ↑(f x)) =\n    ∑ x, f x ^ 2 - (∑ x, f x) ^ 2 / ↑(Fintype.card A)",
+    "statement_sha256": "0c9ede660fa6117d9c7d9d172bdf39f7d805a46e20de168fb6492474f375715f"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq_eq_trace_sub": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "For a Hermitian matrix `O` on a nonempty finite index type,\n`Δ(O) = Re Tr(O²) - (Re Tr O)² / d`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessHSNormSq_eq_trace_sub : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] {O : Matrix A A ℂ},\n  O.IsHermitian →\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O =\n      (O * O).trace.re - O.trace.re ^ 2 / ↑(Fintype.card A)",
+    "statement_sha256": "a9ff1b90b9b8471d3103845e3d9deb0889a4357dbbb2a25564989e0e71c9213d"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq_kronecker_one": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "Tensoring a Hermitian matrix `O` with the identity on `B` scales `Δ` by `|B|`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessHSNormSq_kronecker_one : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] [inst_3 : Fintype B]\n  [inst_4 : DecidableEq B] [Nonempty B] {O : Matrix A A ℂ},\n  O.IsHermitian →\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) O 1) =\n      ↑(Fintype.card B) * QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O",
+    "statement_sha256": "2fb20c5e6584eba03db77d3bd1b43eaafc8d284c4d7bb6d869d21d657ff048a5"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq_le_trace_sq": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "For a Hermitian matrix `O`, `Δ(O) ≤ Re Tr(O²)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessHSNormSq_le_trace_sq : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] {O : Matrix A A ℂ},\n  O.IsHermitian → QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O ≤ (O * O).trace.re",
+    "statement_sha256": "ae66bb472762226aaf564db91ee5446eb64363fac6e341bca7ab2b3087934ace"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "The traceless squared Hilbert-Schmidt norm is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessHSNormSq_nonneg : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (O : Matrix A A ℂ),\n  0 ≤ QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O",
+    "statement_sha256": "3d0444b102de9d6e541cb7047c7ecee41076a569ddf1b2878b3869c41d92bf76"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart_add_smul_one": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "Adding a scalar multiple of the identity leaves `tracelessPart` unchanged.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessPart_add_smul_one : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] (O : Matrix A A ℂ) (c : ℂ),\n  QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart (O + c • 1) =\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart O",
+    "statement_sha256": "8b91d7f8b0a86d8dd602fc5fa5e4ccff6e5d1debb3f0b213fa8c534889f4be1b"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "The traceless part of a Hermitian matrix is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessPart_isHermitian : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {O : Matrix A A ℂ},\n  O.IsHermitian → (QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart O).IsHermitian",
+    "statement_sha256": "f03ab7afcf46c26c4d6c0a7651534e3db23ab8ae05e68c3220608a559594868f"
+  },
+  "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart_trace": {
+    "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm",
+    "note": "For a nonempty index type, `tracelessPart O` has trace zero.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tracelessPart_trace : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] (O : Matrix A A ℂ),\n  (QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessPart O).trace = 0",
+    "statement_sha256": "4425f12e59afc294508ff40638bc2ef14ba2392c99e05a1d61ae4377474739a1"
+  },
   "QatlibQuantumMachineLearning.Papers.BarrenPlateau18.haar_entryPair_eq": {
     "file": "QatlibQuantumMachineLearning/Papers/BarrenPlateau18/Upstream.lean",
     "module": "QatlibQuantumMachineLearning.Papers.BarrenPlateau18.Upstream",
@@ -1750,6 +1894,578 @@
     ],
     "statement": "theorem total_variance_split : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y) (f : X → Y → ℝ),\n  ((p.expect fun x => q.variance (f x)) + p.variance fun x => q.expect (f x)) =\n    (p.expect fun x => q.expect fun y => f x y ^ 2) - (p.expect fun x => q.expect (f x)) ^ 2",
     "statement_sha256": "423984e9e4b07adcfc5fa59c3f1ac7891b613b3a9ae8c0409c42c0aa85ade4f9"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "The tangent operator `Q` is Hermitian whenever `ρ₀` and `G` are Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem circuitGradientTangent_isHermitian : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] {ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ},\n  ρ₀.IsHermitian →\n    G.IsHermitian →\n      ∀ (Uminus' Uplus : ↥𝐔[(A × R) × E]),\n        (QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent ρ₀ G Uminus' Uplus).IsHermitian",
+    "statement_sha256": "7a3ed30a11e5a96514003c1ee32dcc3de666cc97487b1b6174df3da98aec6478"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent_trace": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "The tangent operator `Q` is traceless because it is a unitary conjugate of a commutator.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s011"
+      }
+    ],
+    "statement": "theorem circuitGradientTangent_trace : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] (ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ)\n  (Uminus' Uplus : ↥𝐔[(A × R) × E]),\n  (QatlibQuantumMachineLearning.Papers.LocalScram22.circuitGradientTangent ρ₀ G Uminus' Uplus).trace = 0",
+    "statement_sha256": "bfbafe473357ecfd826039ab930bc378cbe14ab2eb7e3dbca747c5cffb280c27"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.circuitVarianceFactor_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "The architecture factor `F` is nonnegative whenever `ρ₀` and `G` are Hermitian\nand `d_{S_O} ≥ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s015"
+      }
+    ],
+    "statement": "theorem circuitVarianceFactor_nonneg : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E],\n  1 < Fintype.card (A × R) →\n    ∀ [Nonempty A] {ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ},\n      ρ₀.IsHermitian →\n        G.IsHermitian →\n          ∀ (Uminus' Uplus : ↥𝐔[(A × R) × E]),\n            0 ≤ QatlibQuantumMachineLearning.Papers.LocalScram22.circuitVarianceFactor ρ₀ G Uminus' Uplus",
+    "statement_sha256": "5601ff7f104cf7b2d1c6a718670a56bd3ca83ef51aff0041510acb67041a639a"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_mean_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Proposition 1 (mean, Eq. E.3): when the local block `W` on `S_O = A × R` matches the\nfirst Haar moment, the expected derivative of `localCircuitCost` vanishes identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem circuit_local_gradient_mean_zero : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] [inst_6 : MeasurableSpace ↥𝐔[A × R]]\n  (μ : MeasureTheory.Measure ↥𝐔[A × R]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (O : Matrix A A ℂ) (ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ),\n      G.IsHermitian →\n        ∀ (Uminus' : ↥𝐔[(A × R) × E]) (Uplus : ℝ → ↥𝐔[(A × R) × E]) (θ : ℝ),\n          (∀ (i j : (A × R) × E), HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n            ∫ (W : ↥𝐔[A × R]),\n                deriv\n                  (fun t => QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost O ρ₀ W Uminus' (Uplus t))\n                  θ ∂μ =\n              0",
+    "statement_sha256": "db92d7c9631b7ec65a2d5d1a7c92c9c1fa448e44fa19769c5ba636ce0417d304"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_second_moment_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Proposition 1 (variance, Eq. 2.12 and Appendix E): for any unitary 2-design measure `μ`\non `S_O = A × R` with `d_{S_O} ≥ 2`, the gradient second moment (and variance) factors\nexactly as `Δ(O) * circuitVarianceFactor ρ₀ G Uminus' (Uplus θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem circuit_local_gradient_second_moment_eq : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] [Nonempty A] [Nonempty R]\n  [inst_8 : MeasurableSpace ↥𝐔[A × R]] (μ : MeasureTheory.Measure ↥𝐔[A × R]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (O : Matrix A A ℂ),\n      O.IsHermitian →\n        ∀ (ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ),\n          ρ₀.IsHermitian →\n            G.IsHermitian →\n              ∀ (Uminus' : ↥𝐔[(A × R) × E]) (Uplus : ℝ → ↥𝐔[(A × R) × E]) (θ : ℝ),\n                (∀ (i j : (A × R) × E), HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n                  ∫ (W : ↥𝐔[A × R]),\n                      deriv\n                          (fun t =>\n                            QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost O ρ₀ W Uminus' (Uplus t))\n                          θ ^\n                        2 ∂μ =\n                    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O *\n                      QatlibQuantumMachineLearning.Papers.LocalScram22.circuitVarianceFactor ρ₀ G Uminus' (Uplus θ)",
+    "statement_sha256": "4c530df3035df66101ac00245d72968686f26f6b3584d729c070fa465741607d"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.circuit_local_gradient_variance_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Proposition 1 (centered variance): combining zero mean and the exact second moment yields\n`Var_W[∂_k C_c] = Δ(O) * F` for any unitary 2-design measure `μ` on `S_O = A × R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem circuit_local_gradient_variance_eq : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] [Nonempty A] [Nonempty R]\n  [inst_8 : MeasurableSpace ↥𝐔[A × R]] (μ : MeasureTheory.Measure ↥𝐔[A × R]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n      ∀ (O : Matrix A A ℂ),\n        O.IsHermitian →\n          ∀ (ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ),\n            ρ₀.IsHermitian →\n              G.IsHermitian →\n                ∀ (Uminus' : ↥𝐔[(A × R) × E]) (Uplus : ℝ → ↥𝐔[(A × R) × E]) (θ : ℝ),\n                  (∀ (i j : (A × R) × E), HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n                    ∫ (W : ↥𝐔[A × R]),\n                          deriv\n                              (fun t =>\n                                QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost O ρ₀ W Uminus'\n                                  (Uplus t))\n                              θ ^\n                            2 ∂μ -\n                        (∫ (W : ↥𝐔[A × R]),\n                            deriv\n                              (fun t =>\n                                QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost O ρ₀ W Uminus'\n                                  (Uplus t))\n                              θ ∂μ) ^\n                          2 =\n                      QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq O *\n                        QatlibQuantumMachineLearning.Papers.LocalScram22.circuitVarianceFactor ρ₀ G Uminus' (Uplus θ)",
+    "statement_sha256": "c3fd73b4e4c6e18ba6bf5956dc16221a2276045dd889230f9a9a11f21ec3b162"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.design_avg_tracelessHSNormSq_linearXEB": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Equation (C.2) for any unitary 2-design probability measure `μ` on `U(2 |B|)`:\nthe average traceless norm squared of the linear XEB observable is exactly\n`2 / (2 |B| + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem design_avg_tracelessHSNormSq_linearXEB : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] [Nonempty B] [inst_3 : MeasurableSpace ↥𝐔[Fin 2 × B]]\n  (μ : MeasureTheory.Measure ↥𝐔[Fin 2 × B]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (ψ : Fin 2 × B → ℂ),\n      star ψ ⬝ᵥ ψ = 1 →\n        ∫ (V : ↥𝐔[Fin 2 × B]),\n            QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n              (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ) ∂μ =\n          2 / (2 * ↑(Fintype.card B) + 1)",
+    "statement_sha256": "1430fbab04f9576eeca71098f817da7ed8611e620cde5e5edbacee2882bc4014"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.gradient_chebyshev_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Chebyshev gradient concentration (Eq. 2.4) for any probability measure `μ` and real\nthreshold `δ > 0`: `μ.real {W | δ ≤ |g W|} ≤ (∫ W, (g W)² ∂μ) / δ²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem gradient_chebyshev_bound : ∀ {Ω : Type u_4} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (g : Ω → ℝ),\n  MeasureTheory.Integrable (fun ω => g ω ^ 2) μ →\n    ∀ {δ : ℝ}, 0 < δ → μ.real {ω | δ ≤ |g ω|} ≤ (∫ (ω : Ω), g ω ^ 2 ∂μ) / δ ^ 2",
+    "statement_sha256": "de995c108b360186238605f2699ee3ada66bf4e5d552d136487a1115603cc268"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Equation (C.2) under normalized Haar measure on `U(2 |B|)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem haar_avg_tracelessHSNormSq_linearXEB : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] [Nonempty B] [inst_3 : MeasurableSpace ↥𝐔[Fin 2 × B]]\n  [inst_4 : BorelSpace ↥𝐔[Fin 2 × B]] (ψ : Fin 2 × B → ℂ),\n  star ψ ⬝ᵥ ψ = 1 →\n    ∫ (V : ↥𝐔[Fin 2 × B]),\n        QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n          (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V\n            ψ) ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n      2 / (2 * ↑(Fintype.card B) + 1)",
+    "statement_sha256": "df904c39e0312aa2b1f9a91eae8764a1b46e867049e73040ab999af4483f5ddc"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.haar_avg_tracelessHSNormSq_linearXEB_qubits": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Theorem 2 (Eq. C.2) on `n ≥ 1` qubits: for `V` drawn from the normalized Haar\nmeasure on `U(2^n)`, `∫ dV Δ(O_χ(V)) = 2 / (2^n + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem haar_avg_tracelessHSNormSq_linearXEB_qubits : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ [inst : MeasurableSpace ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]] [inst_1 : BorelSpace ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]]\n      (ψ : Fin 2 × (Fin (n - 1) → Fin 2) → ℂ),\n      star ψ ⬝ᵥ ψ = 1 →\n        ∫ (V : ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]),\n            QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n              (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V\n                ψ) ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          2 / (2 ^ n + 1)",
+    "statement_sha256": "06db9060eab7c4680e34dd35200ed95798f59607d77057fd6f782035e42e19db"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBCost_eq_local_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Writing the linear XEB cost as the expectation value of the local observable\n`O_χ ⊗ I_B` (Eqs. 2.10–2.11).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem linearXEBCost_eq_local_expectation : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (V : ↥𝐔[Fin 2 × B]) (ψ : Fin 2 × B → ℂ)\n  (ρ : Matrix (Fin 2 × B) (Fin 2 × B) ℂ),\n  ρ.IsHermitian →\n    ρ.trace = 1 →\n      (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBCost V ψ fun x =>\n          (ρ * QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x).trace.re) =\n        (ρ *\n              Matrix.kroneckerMap (fun x1 x2 => x1 * x2)\n                (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ) 1).trace.re",
+    "statement_sha256": "0751e47258a580e1ebd3fa033be51bca8996a993a248f614e7a19a00984e8f02"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "The linear XEB observable `O_χ(V)` is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem linearXEBObservable_isHermitian : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (V : ↥𝐔[Fin 2 × B]) (ψ : Fin 2 × B → ℂ),\n  (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ).IsHermitian",
+    "statement_sha256": "7773720b2321b870f5318ed793d03ff87b962e1124e04c4b816803dd414ede67"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable_trace_eq_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "The linear XEB observable `O_χ(V)` is traceless for every normalized pure input `ψ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem linearXEBObservable_trace_eq_zero : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (V : ↥𝐔[Fin 2 × B]) (ψ : Fin 2 × B → ℂ),\n  star ψ ⬝ᵥ ψ = 1 → (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ).trace = 0",
+    "statement_sha256": "f0fda59d0d47a135dde9c2f314bf202e16be51a4afde5fd461ee1843039fa9b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_circuit_barren_plateau": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Theorem 2 + Proposition 1 (no-go barren plateau for learning Haar-random scramblers with\nthe local linear XEB cost function on `n ≥ 1` qubits): averaging the local-circuit gradient\nvariance over an independent `n`-qubit Haar random unitary `V` equals\n`(2 / (2^n + 1)) * circuitVarianceFactor`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem linear_xeb_circuit_barren_plateau : ∀ {R : Type u_2} {E : Type u_3} [inst : Fintype R] [inst_1 : DecidableEq R] [inst_2 : Fintype E]\n  [inst_3 : DecidableEq E] (n : ℕ),\n  1 ≤ n →\n    ∀ [Nonempty R] [inst_5 : MeasurableSpace ↥𝐔[Fin 2 × R]] [inst_6 : MeasurableSpace ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]]\n      [inst_7 : BorelSpace ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]] (μ : MeasureTheory.Measure ↥𝐔[Fin 2 × R]),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n          ∀ (ψ₀ : Fin 2 × (Fin (n - 1) → Fin 2) → ℂ),\n            star ψ₀ ⬝ᵥ ψ₀ = 1 →\n              ∀ (ρ₀ G : Matrix ((Fin 2 × R) × E) ((Fin 2 × R) × E) ℂ),\n                ρ₀.IsHermitian →\n                  G.IsHermitian →\n                    ∀ (Uminus' : ↥𝐔[(Fin 2 × R) × E]) (Uplus : ℝ → ↥𝐔[(Fin 2 × R) × E]) (θ : ℝ),\n                      (∀ (i j : (Fin 2 × R) × E),\n                          HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n                        ∫ (V : ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]),\n                            ∫ (W : ↥𝐔[Fin 2 × R]),\n                                deriv\n                                    (fun t =>\n                                      QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost\n                                        (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ₀) ρ₀ W\n                                        Uminus' (Uplus t))\n                                    θ ^\n                                  2 ∂μ -\n                              (∫ (W : ↥𝐔[Fin 2 × R]),\n                                  deriv\n                                    (fun t =>\n                                      QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost\n                                        (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ₀) ρ₀ W\n                                        Uminus' (Uplus t))\n                                    θ ∂μ) ^\n                                2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n                          2 / (2 ^ n + 1) *\n                            QatlibQuantumMachineLearning.Papers.LocalScram22.circuitVarianceFactor ρ₀ G Uminus'\n                              (Uplus θ)",
+    "statement_sha256": "05ce280f3c0a26063c27d06acb0be6a90e63eaffc8f7ab23eefe43350a061bb1"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.linear_xeb_variance_exp_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Exponential decay bound: for any polynomial-or-bounded architecture factor `F(n) ≤ C * (n+1)^k`,\n`(2 / (2^n + 1)) * F(n) ≤ 2 * F(n) * 2^(-n)`, giving explicit `O(F(n) * 2^(-n))` scaling.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem linear_xeb_variance_exp_le : ∀ (n : ℕ) {F : ℝ}, 0 ≤ F → 2 / (2 ^ n + 1) * F ≤ 2 * F / 2 ^ n",
+    "statement_sha256": "f8ce5d5e154ee22bb3d158fce7bbc0633fa2265c9277a060eec16eb11a7e56c0"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.local_circuit_cost_deriv_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "Equation (E.2): actual derivative of `localCircuitCost` with respect to an upstream\nvariational parameter `θ` equals `Re Tr_{S_O}(W Q_{S_O} W† (O ⊗ I_R))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s016"
+      }
+    ],
+    "statement": "theorem local_circuit_cost_deriv_eq : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] (O : Matrix A A ℂ)\n  (ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ),\n  G.IsHermitian →\n    ∀ (W : ↥𝐔[A × R]) (Uminus' : ↥𝐔[(A × R) × E]) (Uplus : ℝ → ↥𝐔[(A × R) × E]) (θ : ℝ),\n      (∀ (i j : (A × R) × E), HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n        deriv (fun t => QatlibQuantumMachineLearning.Papers.LocalScram22.localCircuitCost O ρ₀ W Uminus' (Uplus t)) θ =\n          (↑W * QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent ρ₀ G Uminus' (Uplus θ) *\n                  (↑W).conjTranspose *\n                Matrix.kroneckerMap (fun x1 x2 => x1 * x2) O 1).trace.re",
+    "statement_sha256": "07189505a07ebaf80e321a78ae2f59f3ec6d6483c943639e836ab50f6b6fb2e8"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta_bounds": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "For `D ≥ 1` and `d ≥ 2`, `0 ≤ η < 1` with `1 - η = (d - 1)(D² d + 1) / q`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s020"
+      }
+    ],
+    "statement": "theorem mpsEta_bounds : ∀ {D d : ℝ},\n  1 ≤ D →\n    2 ≤ d →\n      0 ≤ QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta D d ∧\n        QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta D d < 1 ∧\n          1 - QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta D d =\n            (d - 1) * (D ^ 2 * d + 1) / QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d",
+    "statement_sha256": "dbfcd0e48a4029fb26b6e19a9ba1b15dd1c9ee3e414231497375260fd5805775"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsGeneratorC4_eq_two_dim_mul_traceless": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "`C_4(G) = 2 |M| Δ(G) ≥ 0` for every Hermitian generator `G`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s018"
+      }
+    ],
+    "statement": "theorem mpsGeneratorC4_eq_two_dim_mul_traceless : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M] [Nonempty M] {G : Matrix M M ℂ},\n  G.IsHermitian →\n    QatlibQuantumMachineLearning.Papers.LocalScram22.mpsGeneratorC4 G =\n      2 * ↑(Fintype.card M) * QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq G",
+    "statement_sha256": "6a90f522341cc4bbb8d8732fc6980f2e650fad4b161d9e34bee732dd5e1c1a59"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ_pos": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "For `D ≥ 1` and `d ≥ 2`, `q = (Dd)² - 1 > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s019"
+      }
+    ],
+    "statement": "theorem mpsWeingartenQ_pos : ∀ {D d : ℝ}, 1 ≤ D → 2 ≤ d → 0 < QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d",
+    "statement_sha256": "f8232de7806d0e780c1c8384804e328a5c0fac9f670067f9966bccf451a8bfd5"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_asymptotic_factor_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Exact simplification of the large-`n` MPS variance factor in Eqs. (B.21), (B.27), (B.36):\n`-1 / d + D ξ / (1 - η) = q / (d (D² d + 1)) > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_asymptotic_factor_eq : ∀ {D d : ℝ},\n  1 ≤ D →\n    2 ≤ d →\n      -(1 / d) +\n          D * QatlibQuantumMachineLearning.Papers.LocalScram22.mpsXi D d /\n            (1 - QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta D d) =\n        QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d / (d * (D ^ 2 * d + 1))",
+    "statement_sha256": "81694b429fb6e39506ca6d57b7c8afb19cff76032d99a548af8c3d4c581de24e"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_corollaries_dichotomy": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Corollary 1 & 2 (MPS barren plateau dichotomy): if `Δ(O)` decays as `c * r^n` (with\n`Tr O = 0`), then the MPS variance decays as `O(r^n)`; conversely, if `Δ(O) ≥ c / (n+1)^k`\nand `C_4 > 0`, then the on-site MPS variance is `Ω(1 / (n+1)^k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_corollaries_dichotomy : ∀ {D d C4 : ℝ},\n  1 ≤ D →\n    2 ≤ d →\n      0 ≤ C4 →\n        (∀ (deltaO : ℕ → ℝ) (c r : ℝ),\n            (∀ (n : ℕ), 0 ≤ deltaO n) →\n              (∀ (n : ℕ), deltaO n ≤ c * r ^ n) →\n                ∀ (n : ℕ),\n                  QatlibQuantumMachineLearning.Papers.LocalScram22.mpsOnSiteBothDesignVar D d n C4 (deltaO n) 0 ≤\n                    c *\n                        (C4 * (D ^ 2 - 1 / d) /\n                          QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d ^ 2) *\n                      r ^ n) ∧\n          ∀ (deltaO : ℕ → ℝ) (c : ℝ) (k : ℕ),\n            (∀ (n : ℕ), 0 ≤ deltaO n) →\n              (∀ (n : ℕ), c / (↑n + 1) ^ k ≤ deltaO n) →\n                ∀ (n : ℕ),\n                  c *\n                        (C4 /\n                          (QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d * d * (D ^ 2 * d + 1))) /\n                      (↑n + 1) ^ k ≤\n                    QatlibQuantumMachineLearning.Papers.LocalScram22.mpsOnSiteBothDesignVar D d n C4 (deltaO n) 0",
+    "statement_sha256": "417ba5add97b9f367c6158443d818011a30196656123d2f65ebd413e2eaf8938"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_finite_factor_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Exact finite-`L` MPS transfer coefficient of Eqs. (B.19), (B.26), (B.35):\n`-1 / d + D ξ Γ_L + D² η^L = q / (d (D² d + 1)) + (D² (D² - 1) d / (D² d + 1)) η^L`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_finite_factor_eq : ∀ {D d : ℝ},\n  1 ≤ D →\n    2 ≤ d →\n      ∀ (L : ℕ),\n        -(1 / d) +\n              D * QatlibQuantumMachineLearning.Papers.LocalScram22.mpsXi D d *\n                QatlibQuantumMachineLearning.Papers.LocalScram22.mpsGamma D d L +\n            D ^ 2 * QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta D d ^ L =\n          QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d / (d * (D ^ 2 * d + 1)) +\n            D ^ 2 * (D ^ 2 - 1) * d / (D ^ 2 * d + 1) * QatlibQuantumMachineLearning.Papers.LocalScram22.mpsEta D d ^ L",
+    "statement_sha256": "f7cb71a7b9cee5bdb29e19abc493c77c3b87736d3981c6873d754be188a4e52e"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_left": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Lemma 1 (left 1-design case, Eq. A.7): if the suffix unitary `U_-` on the\ndifferentiated MPS site forms a 1-design, the mean gradient vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_lemma1_mean_zero_left : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : MeasurableSpace ↥𝐔[M]]\n  (μ : MeasureTheory.Measure ↥𝐔[M]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (ρ E G : Matrix M M ℂ),\n      G.IsHermitian →\n        ∀ (Uplus : ℝ → ↥𝐔[M]) (θ : ℝ),\n          (∀ (i j : M), HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n            ∫ (Uminus : ↥𝐔[M]),\n                deriv (fun t => QatlibQuantumMachineLearning.Papers.LocalScram22.mpsSiteCost ρ E Uminus (Uplus t))\n                  θ ∂μ =\n              0",
+    "statement_sha256": "b6f6e6a0b3d66dea7169efe8fc6bb8545d21e8a105c0a94d201ec17eb1fc10b1"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_lemma1_mean_zero_right": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Lemma 1 (right 1-design case, Eq. A.8): if the prefix unitary `U_+` on the\ndifferentiated MPS site forms a 1-design, the mean gradient vanishes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_lemma1_mean_zero_right : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M] [inst_2 : MeasurableSpace ↥𝐔[M]]\n  (μ : MeasureTheory.Measure ↥𝐔[M]),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (ρ E G : Matrix M M ℂ),\n      G.IsHermitian →\n        ∀ (Uminus : ↥𝐔[M]) (θ : ℝ) (Ucurve : ↥𝐔[M] → ℝ → ↥𝐔[M]),\n          (∀ (Uplus : ↥𝐔[M]), Ucurve Uplus θ = Uplus) →\n            (∀ (Uplus : ↥𝐔[M]) (i j : M),\n                HasDerivAt (fun t => ↑(Ucurve Uplus t) i j) ((-Complex.I • G * ↑Uplus) i j) θ) →\n              ∫ (Uplus : ↥𝐔[M]),\n                  deriv\n                    (fun t => QatlibQuantumMachineLearning.Papers.LocalScram22.mpsSiteCost ρ E Uminus (Ucurve Uplus t))\n                    θ ∂μ =\n                0",
+    "statement_sha256": "750de5344f6b272d86b6286c7633e3a2a89cf4964de8b274b0f67462e88465e9"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_site_cost_deriv_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Exact derivative of a single-site MPS cost when inserting `e^{-i G t}` between\n`U_-` and `U_+` (Eq. A.4): equals `Re Tr(U_- (-i [G, U_+ ρ U_+†]) U_-† E)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s017"
+      }
+    ],
+    "statement": "theorem mps_site_cost_deriv_eq : ∀ {M : Type u_1} [inst : Fintype M] [inst_1 : DecidableEq M] (ρ E G : Matrix M M ℂ),\n  G.IsHermitian →\n    ∀ (Uminus : ↥𝐔[M]) (Uplus : ℝ → ↥𝐔[M]) (θ : ℝ),\n      (∀ (i j : M), HasDerivAt (fun t => ↑(Uplus t) i j) ((-Complex.I • G * ↑(Uplus θ)) i j) θ) →\n        deriv (fun t => QatlibQuantumMachineLearning.Papers.LocalScram22.mpsSiteCost ρ E Uminus (Uplus t)) θ =\n          (↑Uminus *\n                    -Complex.I •\n                      (G * (↑(Uplus θ) * ρ * (↑(Uplus θ)).conjTranspose) -\n                        ↑(Uplus θ) * ρ * (↑(Uplus θ)).conjTranspose * G) *\n                  (↑Uminus).conjTranspose *\n                E).trace.re",
+    "statement_sha256": "17ec537a918fa87013207f97698cda40008c1087cd3e5f04973ad0e0c47f64f1"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem1_traceless_sandwich": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Theorem 1 (on-site exact finite-`n` sandwich bound, Eqs. 2.5 and B.35–B.37):\nfor any traceless local observable (`Tr O = 0`), `D ≥ 1`, `d ≥ 2`, `C_4 ≥ 0`, `Δ(O) ≥ 0`,\nthe MPS variance lies between two explicit `n`-independent rational functions of `(D, d)`\ntimes `Δ(O)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_theorem1_traceless_sandwich : ∀ {D d C4 deltaO : ℝ},\n  1 ≤ D →\n    2 ≤ d →\n      0 ≤ C4 →\n        0 ≤ deltaO →\n          ∀ (n : ℕ),\n            deltaO *\n                  (C4 / (QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d * d * (D ^ 2 * d + 1))) ≤\n                QatlibQuantumMachineLearning.Papers.LocalScram22.mpsOnSiteBothDesignVar D d n C4 deltaO 0 ∧\n              QatlibQuantumMachineLearning.Papers.LocalScram22.mpsOnSiteBothDesignVar D d n C4 deltaO 0 ≤\n                deltaO *\n                  (C4 * (D ^ 2 - 1 / d) / QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D d ^ 2)",
+    "statement_sha256": "62e9b0ec56a0b43382a8c5f6174beb46331739c314920d5654b4e7633b16861d"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.mps_theorem2_linear_xeb_haar_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/MPSBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds",
+    "note": "Lemma 2 + Theorem 2 (MPS linear XEB no-go theorem): averaging the exact on-site MPS\nvariance of `O_χ(V)` over an `n`-qubit Haar random unitary `V` is bounded above by\n`(2 / (2^n + 1)) * (C_4 (D² - 1/2) / (4 D² - 1)²)` — exponentially small in `n` for fixed\nbond dimension `D`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem mps_theorem2_linear_xeb_haar_bound : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ {D C4 : ℝ},\n      1 ≤ D →\n        0 ≤ C4 →\n          ∀ [inst : MeasurableSpace ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]]\n            [inst_1 : BorelSpace ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]] (ψ₀ : Fin 2 × (Fin (n - 1) → Fin 2) → ℂ),\n            star ψ₀ ⬝ᵥ ψ₀ = 1 →\n              ∫ (V : ↥𝐔[Fin 2 × (Fin (n - 1) → Fin 2)]),\n                  QatlibQuantumMachineLearning.Papers.LocalScram22.mpsOnSiteBothDesignVar D 2 n C4\n                    (QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n                      (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ₀))\n                    0 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤\n                2 / (2 ^ n + 1) *\n                  (C4 * (D ^ 2 - 1 / 2) / QatlibQuantumMachineLearning.Papers.LocalScram22.mpsWeingartenQ D 2 ^ 2)",
+    "statement_sha256": "d10af2c50b6626d7804552a0582db1b83ffb98d005956f6cba09132b78e81007"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.opNorm_sq_linearXEBObservable_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Appendix C operator-norm bound: pointwise `‖O_χ(V)‖² ≤ Δ(O_χ(V))` since `Tr(O_χ) = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem opNorm_sq_linearXEBObservable_le : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (V : ↥𝐔[Fin 2 × B]) (ψ : Fin 2 × B → ℂ),\n  star ψ ⬝ᵥ ψ = 1 →\n    ‖QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ‖ ^ 2 ≤\n      QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n        (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ)",
+    "statement_sha256": "bb68747a665a59509649ab6e02c01fb73bfd6810b2c0a2fb4c9edb9fb49d4f01"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "The reduced tangent `Q_{S_O}` is Hermitian whenever `ρ₀` and `G` are Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s014"
+      }
+    ],
+    "statement": "theorem reducedCircuitTangent_isHermitian : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] {ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ},\n  ρ₀.IsHermitian →\n    G.IsHermitian →\n      ∀ (Uminus' Uplus : ↥𝐔[(A × R) × E]),\n        (QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent ρ₀ G Uminus' Uplus).IsHermitian",
+    "statement_sha256": "02716bf226c45043b70b92907ee46e48d2efdf03f3557ae61a2e8e542dfa024d"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent_trace": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/CircuitProposition.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition",
+    "note": "The reduced tangent `Q_{S_O} = Tr_E(Q)` is traceless.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem reducedCircuitTangent_trace : ∀ {A : Type u_1} {R : Type u_2} {E : Type u_3} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype R]\n  [inst_3 : DecidableEq R] [inst_4 : Fintype E] [inst_5 : DecidableEq E] (ρ₀ G : Matrix ((A × R) × E) ((A × R) × E) ℂ)\n  (Uminus' Uplus : ↥𝐔[(A × R) × E]),\n  (QatlibQuantumMachineLearning.Papers.LocalScram22.reducedCircuitTangent ρ₀ G Uminus' Uplus).trace = 0",
+    "statement_sha256": "abe9168d60fdf7bf66fe457736e9d21d813e6ffe9114fd9c4076f9483c687359"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "The projector `|x⟩⟨x| ⊗ I_B` is Hermitian.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem subsystemProjector_isHermitian : ∀ {A : Type u_1} {B : Type u_2} [inst : DecidableEq A] [inst_1 : DecidableEq B] (x : A),\n  (QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x).IsHermitian",
+    "statement_sha256": "8882e2fae1b89a0c34641cc5cd4d96e565a07770a09cf710bc0ac9705901521f"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector_mul_self": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "The projector `|x⟩⟨x| ⊗ I_B` is idempotent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem subsystemProjector_mul_self : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype B]\n  [inst_3 : DecidableEq B] (x : A),\n  QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x *\n      QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x =\n    QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x",
+    "statement_sha256": "35745f17181547a2ad340a834156e1e05daa51050c77f256e2bee9ddfe5935b0"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_subsystemBornProb_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "For any normalized pure state `ψ`, the subsystem probabilities `p(V, x)` sum to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem sum_subsystemBornProb_eq_one : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype B]\n  [inst_3 : DecidableEq B] (V : ↥𝐔[A × B]) (ψ : A × B → ℂ),\n  star ψ ⬝ᵥ ψ = 1 → ∑ x, QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemBornProb V ψ x = 1",
+    "statement_sha256": "99bba16359f2a09a3520aa498966d16480ab0ebc9e08f65dd56fb20012debce1"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.sum_subsystemProjector": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Summing `|x⟩⟨x| ⊗ I_B` over all basis labels `x : A` gives the identity matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem sum_subsystemProjector : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : DecidableEq B],\n  ∑ x, QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x = 1",
+    "statement_sha256": "14ef50e349bbe857956a011ac0b1718431b0a05f4f9cb2a317942212bedaadaa"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_sq_le_two_trace_mul_self_fin2": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Appendix D inequality for any `2 × 2` Hermitian observable `O_E`:\n`(Tr O_E)² ≤ 2 Tr(O_E²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem trace_sq_le_two_trace_mul_self_fin2 : ∀ {O : Matrix (Fin 2) (Fin 2) ℂ}, O.IsHermitian → O.trace.re ^ 2 ≤ 2 * (O * O).trace.re",
+    "statement_sha256": "7c4e6a86da9763123a6260f575e51db3cb1d83f08be7ff674c3143297032379d"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.trace_subsystemProjector": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "The trace of `|x⟩⟨x| ⊗ I_B` equals `|B|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "LocalScram22",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem trace_subsystemProjector : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype B]\n  [inst_3 : DecidableEq B] (x : A),\n  (QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemProjector x).trace = ↑(Fintype.card B)",
+    "statement_sha256": "e92c9fd2d95582e04cbaae037f2e0819a1258455dd33a0430ee458112f5ec142"
+  },
+  "QatlibQuantumMachineLearning.Papers.LocalScram22.tracelessHSNormSq_linearXEBObservable": {
+    "file": "QatlibQuantumMachineLearning/Papers/LocalScram22/LinearXEB.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB",
+    "note": "Equation (C.1): `Δ(O_χ(V)) = 4 ∑_x p(V, x)² - 2` for every normalized pure input `ψ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "LocalScram22"
+      }
+    ],
+    "statement": "theorem tracelessHSNormSq_linearXEBObservable : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (V : ↥𝐔[Fin 2 × B]) (ψ : Fin 2 × B → ℂ),\n  star ψ ⬝ᵥ ψ = 1 →\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n        (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ) =\n      4 * ∑ x, QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemBornProb V ψ x ^ 2 - 2",
+    "statement_sha256": "27654dca51e8b9993848e32d81d7052971bbf5873f0b8d62f6617dceb49f70d0"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.norm_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",

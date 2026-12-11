@@ -717,6 +717,24 @@
     "statement": "theorem sum_sq_pauli_overlaps : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  A.IsHermitian →\n    ∑ a, (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord a * A).trace.re ^ 2 = 2 ^ n * (A * A).trace.re",
     "statement_sha256": "9f1fdd31a278cb765fc60919ceab52c9245f1071455ca5f5db7f08b649e3562b"
   },
+  "QatlibQuantumMachineLearning.Concepts.Probability.abs_eventProb_sub_le_tvDist": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Sharp event-difference bound: `|p(S) - q(S)| ≤ tvDist p q` for every event `S`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem abs_eventProb_sub_le_tvDist : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (S : Finset X),\n  |QatlibQuantumMachineLearning.Concepts.Probability.eventProb p S -\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb q S| ≤\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q",
+    "statement_sha256": "1dafd3457a7ba9260a3c7b9fb8a332bbbd353ed317c641c28a6019e244c2ab03"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.abs_expect_sub_le_tvDist": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Sharp `[0, 1]`-test expectation bound: `|E_p[f] - E_q[f]| ≤ tvDist p q`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem abs_expect_sub_le_tvDist : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (f : X → ℝ),\n  (∀ (x : X), 0 ≤ f x) →\n    (∀ (x : X), f x ≤ 1) → |p.expect f - q.expect f| ≤ Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q",
+    "statement_sha256": "3fc84e62ce7098a80c1bdb4ec57be3c06c11964d7884cccb7d10eba99449b6b0"
+  },
   "QatlibQuantumMachineLearning.Concepts.Probability.centered_variance_of_measure_bounds": {
     "file": "QatlibQuantumMachineLearning/Concepts/Probability/VarianceOrder.lean",
     "module": "QatlibQuantumMachineLearning.Concepts.Probability.VarianceOrder",
@@ -735,6 +753,42 @@
     "statement": "theorem centered_variance_order : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MeasurableSpace X] [BorelSpace X]\n  (μ ν : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν]\n  (g : X → ℝ),\n  Continuous g →\n    ∀ (ε : ℝ),\n      (∀ (a : ℝ),\n          (1 - ε) * ∫ (x : X), (g x - a) ^ 2 ∂μ ≤ ∫ (x : X), (g x - a) ^ 2 ∂ν ∧\n            ∫ (x : X), (g x - a) ^ 2 ∂ν ≤ (1 + ε) * ∫ (x : X), (g x - a) ^ 2 ∂μ) →\n        have v := fun ρ => ∫ (x : X), g x ^ 2 ∂ρ - (∫ (x : X), g x ∂ρ) ^ 2;\n        (1 - ε) * v μ ≤ v ν ∧ v ν ≤ (1 + ε) * v μ",
     "statement_sha256": "a5912602e20eabfd43d910a0270a8e7c4c724ed55b3f79a0cb1fe93de26277b4"
   },
+  "QatlibQuantumMachineLearning.Concepts.Probability.eventProb_add_compl": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Complementary event probability identity `p(S) + p(Sᶜ) = 1`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem eventProb_add_compl : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (S : Finset X),\n  QatlibQuantumMachineLearning.Concepts.Probability.eventProb p S +\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb p Sᶜ =\n    1",
+    "statement_sha256": "0395171bf52203b503682515d74fe74401f298bf3f0a07bb282489f6c0f493e2"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.eventProb_le_one": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Event probabilities are at most `1`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem eventProb_le_one : ∀ {X : Type u_1} [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (S : Finset X),\n  QatlibQuantumMachineLearning.Concepts.Probability.eventProb p S ≤ 1",
+    "statement_sha256": "a08777598250f4068a026a22820a4db25192fbb52803f286c24da770a2fd777e"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.eventProb_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Event probabilities lie in `[0, 1]`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem eventProb_nonneg : ∀ {X : Type u_1} [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (S : Finset X),\n  0 ≤ QatlibQuantumMachineLearning.Concepts.Probability.eventProb p S",
+    "statement_sha256": "b5027bda9038de60482d20747543be8e9e66ae3445ace8aaab9bc8efd3504870"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.eventProb_scheffeSet_sub_eq_tvDist": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Exact Scheffé attainment identity: `p(S(p, q)) - q(S(p, q)) = tvDist p q`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem eventProb_scheffeSet_sub_eq_tvDist : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n        (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet p q) -\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb q\n        (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet p q) =\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q",
+    "statement_sha256": "154fc6b9049ff93f86b7b7afc021ef522aa2ec835fe999e037caa832a390b256"
+  },
   "QatlibQuantumMachineLearning.Concepts.Probability.half_abs_mass_sub_eq_positive_deficit": {
     "file": "QatlibQuantumMachineLearning/Concepts/Probability/PositiveDeficit.lean",
     "module": "QatlibQuantumMachineLearning.Concepts.Probability.PositiveDeficit",
@@ -743,6 +797,150 @@
     "paper_links": [],
     "statement": "theorem half_abs_mass_sub_eq_positive_deficit : ∀ {X : Type u_1} [inst : Fintype X] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∑ x, |p.prob x - q.prob x|) / 2 = ∑ x, max 0 (p.prob x - q.prob x)",
     "statement_sha256": "13fd868c220b05fe10be64b67ff4947f943e0abe2283e8fbd1583024273b6b40"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.klDiv_eq_neg_entropy_sub_logLikelihood": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Exact relation `KL(p ‖ q) = -H(p) - L(p, q)` when `supp(p) ⊆ supp(q)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem klDiv_eq_neg_entropy_sub_logLikelihood : ∀ {X : Type u_1} [inst : Fintype X] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (x : X), 0 < p.prob x → 0 < q.prob x) →\n    QatlibQuantumMachineLearning.Concepts.Probability.klDiv p q =\n      -QatlibQuantumMachineLearning.Concepts.Probability.shannonEntropy p -\n        QatlibQuantumMachineLearning.Concepts.Probability.expectedLogLikelihood p q",
+    "statement_sha256": "fe489924f823cab2d5c0b5edbf98f8e6c7a64fea49a09639f23fae39b2046c12"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.klDiv_jointDist_eq_expect": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Exact conditional KL decomposition on joint distributions with a shared marginal `p`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem klDiv_jointDist_eq_expect : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (c₁ c₂ : X → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y),\n  (∀ (x : X) (y : Y), 0 < p.prob x → 0 < (c₁ x).prob y → 0 < (c₂ x).prob y) →\n    QatlibQuantumMachineLearning.Concepts.Probability.klDiv\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist p c₁)\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist p c₂) =\n      p.expect fun x => QatlibQuantumMachineLearning.Concepts.Probability.klDiv (c₁ x) (c₂ x)",
+    "statement_sha256": "7a18bd5e7d2b2aeb1032e3110fc06ea3dc214c30a8ef71e38c7a98f1a4733db2"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.klDiv_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "**Gibbs' inequality**: `0 ≤ KL(p ‖ q)` whenever `supp(p) ⊆ supp(q)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem klDiv_nonneg : ∀ {X : Type u_1} [inst : Fintype X] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (x : X), 0 < p.prob x → 0 < q.prob x) → 0 ≤ QatlibQuantumMachineLearning.Concepts.Probability.klDiv p q",
+    "statement_sha256": "41f3a21acabdf7548dee6a5f9a37e74dbe182c9611158d0185d15e56c61ca550"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.klDiv_self": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "`KL(p ‖ p) = 0`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem klDiv_self : ∀ {X : Type u_1} [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  QatlibQuantumMachineLearning.Concepts.Probability.klDiv p p = 0",
+    "statement_sha256": "8b7749ddada748b62eb67cb031e9af55c96d4cc778678508cc5622f5ed46d825"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.klDiv_sub_eq_logLikelihood_gap": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Exact KL–MLE gap identity:\n`KL(p ‖ q₁) - KL(p ‖ q₂) = L(p, q₂) - L(p, q₁)` when `supp(p) ⊆ supp(q₁) ∩ supp(q₂)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem klDiv_sub_eq_logLikelihood_gap : ∀ {X : Type u_1} [inst : Fintype X] (p q₁ q₂ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (x : X), 0 < p.prob x → 0 < q₁.prob x) →\n    (∀ (x : X), 0 < p.prob x → 0 < q₂.prob x) →\n      QatlibQuantumMachineLearning.Concepts.Probability.klDiv p q₁ -\n          QatlibQuantumMachineLearning.Concepts.Probability.klDiv p q₂ =\n        QatlibQuantumMachineLearning.Concepts.Probability.expectedLogLikelihood p q₂ -\n          QatlibQuantumMachineLearning.Concepts.Probability.expectedLogLikelihood p q₁",
+    "statement_sha256": "d22947dacdddaf22201b927e1241764f3a7085cd0e4ac35f2bb174133ced94c5"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.markov_finDist": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Markov's inequality for nonnegative observables on a finite distribution.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem markov_finDist : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (f : X → ℝ),\n  (∀ (x : X), 0 ≤ f x) →\n    ∀ {δ : ℝ}, 0 < δ → QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {x | δ ≤ f x} ≤ p.expect f / δ",
+    "statement_sha256": "7d7bac6421d3194ad4397997d27987b4329eb04964cb7c17a5d4d6be306089cd"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_comm": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Symmetry of total variation distance.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_comm : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q = Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist q p",
+    "statement_sha256": "bbdb7037db2ff44c3afdfa37094d9bbf860431ba4b3c5fcf4d401eed4ad809cd"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_eq_sum_pos_deficit": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Total variation equals the sum of positive mass deficits `∑ x, max 0 (p x - q x)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_eq_sum_pos_deficit : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q = ∑ x, max 0 (p.prob x - q.prob x)",
+    "statement_sha256": "ea646927dd1789bf59b5b747ca392f06846436e9cb38828ebd7480c3793f8021"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_iidDist_le": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Subadditivity of total variation for `t` i.i.d. samples: `TV(p^{⊗t}, q^{⊗t}) ≤ t · TV(p, q)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_iidDist_le : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (t : ℕ),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (QatlibQuantumMachineLearning.Concepts.Probability.iidDist p t)\n      (QatlibQuantumMachineLearning.Concepts.Probability.iidDist q t) ≤\n    ↑t * Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q",
+    "statement_sha256": "ad53812dbe554d55c4e6aa8a66464a4186af52982c0ffae0c15ed0174ef456da"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_jointDist_eq_expect": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Exact conditional expectation identity for the TV distance between two joint distributions\nwith a shared marginal `p`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_jointDist_eq_expect : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq X]\n  [inst_3 : DecidableEq Y] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (c₁ c₂ : X → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (QatlibQuantumMachineLearning.Concepts.Probability.jointDist p c₁)\n      (QatlibQuantumMachineLearning.Concepts.Probability.jointDist p c₂) =\n    p.expect fun x => Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (c₁ x) (c₂ x)",
+    "statement_sha256": "c0bcfe95c3328dda5a4dd68b14493e7adeae9f0d77a6f98c2e6bddae33c71109"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_le_one": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Total variation distance is at most `1`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_le_one : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q ≤ 1",
+    "statement_sha256": "7c5b7574abf1420e937add90531329532b8b225fce699767d0b2d21fb30f5073"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Total variation distance is nonnegative.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_nonneg : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  0 ≤ Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q",
+    "statement_sha256": "a3c9a2e12a08635addeefe8d69b0acfb8ce1bd12103f19bc69bbfef9d1977fb6"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_prodDist_le": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Subadditivity of total variation distance on product distributions:\n`TV(p₁ ⊗ q₁, p₂ ⊗ q₂) ≤ TV(p₁, p₂) + TV(q₁, q₂)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_prodDist_le : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq X]\n  [inst_3 : DecidableEq Y] (p₁ p₂ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (q₁ q₂ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (QatlibQuantumMachineLearning.Concepts.Probability.prodDist p₁ q₁)\n      (QatlibQuantumMachineLearning.Concepts.Probability.prodDist p₂ q₂) ≤\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p₁ p₂ +\n      Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist q₁ q₂",
+    "statement_sha256": "8802c8772fb33da51a5311470c1d31ff83573a3a1b946b81f7985195f555e1ba"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_self": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Total variation distance to itself vanishes.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_self : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p p = 0",
+    "statement_sha256": "8b3c8d4801865c8e0ba34b72310fbf954a7c68757cf836371742c8f61f5c19f9"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.tvDist_triangle": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "Triangle inequality for total variation distance.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem tvDist_triangle : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q r : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p r ≤\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q + Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist q r",
+    "statement_sha256": "d7fde30be76e1e70858dd51f10dc43c5f6f0b59e13723ab71ceee9d70d7cc2f2"
+  },
+  "QatlibQuantumMachineLearning.Concepts.Probability.two_mul_tvDist_sq_le_klDiv": {
+    "file": "QatlibQuantumMachineLearning/Concepts/Probability/FiniteDistDivergence.lean",
+    "module": "QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence",
+    "note": "**Pinsker's inequality**: `2 · TV(p, q)² ≤ KL(p ‖ q)` for all finite distributions with\n`supp(p) ⊆ supp(q)`.",
+    "note_source": "docstring",
+    "paper_links": [],
+    "statement": "theorem two_mul_tvDist_sq_le_klDiv : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (x : X), 0 < p.prob x → 0 < q.prob x) →\n    2 * Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q ^ 2 ≤\n      QatlibQuantumMachineLearning.Concepts.Probability.klDiv p q",
+    "statement_sha256": "45828c3d5702fb501c0888c5c146a0cffcdf90ed822be47bd201464864838482"
   },
   "QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq_eq_sum_norm_sq": {
     "file": "QatlibQuantumMachineLearning/Concepts/UnitaryDesign/TracelessNorm.lean",
@@ -5525,6 +5723,278 @@
     ],
     "statement": "theorem transcript_eq_of_agreement : ∀ {n t : ℕ} {S : Type u_1} (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S)\n  (s : S)\n  (reference oracle :\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n) → ℝ),\n  (∀ (i : Fin t),\n      have q := test.query s i fun j => test.transcript s reference ⟨↑j, ⋯⟩;\n      oracle q = reference q) →\n    ∀ (i : Fin t), test.transcript s oracle i = test.transcript s reference i",
     "statement_sha256": "87f432719d73e9983c0ec411f6a546f7792400704fdeab9f2179e39bd1b6f99f"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.approx_scheffe_distinguisher_advantage": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ScheffeTournament.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament",
+    "note": "**Appendix A Eqs. (257)–(262) (Theorem 5.3 / Claims 5.16–5.18)**:\nAny randomized `[0, 1]`-valued distinguisher `d` accepting every `x ∈ S_γ(p, q)` with probability\nat least `1 - δ` (Claim 5.16) and accepting every `x ∈ U(p, q)` with probability at most `δ`\n(Claim 5.17) achieves distinguishing advantage\n`E_p[d] - E_q[d] ≥ (1 - δ) · (TV(p, q) - γ) - δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem approx_scheffe_distinguisher_advantage : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (d : X → ℝ) {γ δ : ℝ},\n  0 ≤ γ →\n    0 ≤ δ →\n      δ ≤ 1 →\n        (∀ (x : X), 0 ≤ d x) →\n          (∀ x ∈ QatlibQuantumMachineLearning.Papers.QDistHard25.ratioSeparatedSet p q γ, 1 - δ ≤ d x) →\n            (∀ x ∈ QatlibQuantumMachineLearning.Papers.QDistHard25.reverseSet p q, d x ≤ δ) →\n              (1 - δ) * (Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q - γ) - δ ≤ p.expect d - q.expect d",
+    "statement_sha256": "4997fd22483411f02c9979ad1a391a989fb979b536ca8764b69e1d320bbf0419"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.claim518_ratioSeparated_mass_gap": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ScheffeTournament.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament",
+    "note": "**Appendix A Claim 5.18 (Eq. 256)**: restricting the Scheffé mass gap from `S(p, q)` to the\nratio-separated subset `S_γ(p, q) = {x | p(x) ≥ (1 + γ) q(x)}` loses at most `γ`:\n`∑_{x ∈ S_γ} (p(x) - q(x)) ≥ TV(p, q) - γ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem claim518_ratioSeparated_mass_gap : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) {γ : ℝ},\n  0 ≤ γ →\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q - γ ≤\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n          (QatlibQuantumMachineLearning.Papers.QDistHard25.ratioSeparatedSet p q γ) -\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb q\n          (QatlibQuantumMachineLearning.Papers.QDistHard25.ratioSeparatedSet p q γ)",
+    "statement_sha256": "45f5eada0846eae9d6d0d706008d466566b8f88d406b878ba15bc96bdb9ad7b0"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_iff_average_proper_qdl": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Exact distributional OWPuzz / QDL equivalence (Lemmas 3.4 & 3.5, Theorem 3.3):\nfor any puzzle-key distribution `pKey` and true conditional answer family `condAns`, a learner\nproducing conditional distributions `learnedDist` achieves average TV error at most `ε` if and\nonly if its induced joint puzzle-answer sampler matches the true joint distribution within TV\ndistance at most `ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem distOWPuzz_iff_average_proper_qdl : ∀ {K : Type u_1} {A : Type u_2} [inst : Fintype K] [inst_1 : Fintype A] [inst_2 : DecidableEq K]\n  [inst_3 : DecidableEq A] (pKey : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist K)\n  (condAns learnedDist : K → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A) (ε : ℝ),\n  (pKey.expect fun k => Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (condAns k) (learnedDist k)) ≤ ε ↔\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey condAns)\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey learnedDist) ≤\n      ε",
+    "statement_sha256": "dc2d3847920021eeda631440c4535796bac240c697db65f41c7ac7e52acf8ba8"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_inverter_gives_proper_qdl": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Lemma 3.5 (contrapositive direction): if a distributional OWPuzz inverter matches the true\njoint puzzle-answer law within TV distance `ε`, then its conditional output distributions solve\naverage-case proper QDL with average TV error at most `ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem distOWPuzz_inverter_gives_proper_qdl : ∀ {K : Type u_1} {A : Type u_2} [inst : Fintype K] [inst_1 : Fintype A] [inst_2 : DecidableEq K]\n  [inst_3 : DecidableEq A] (pKey : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist K)\n  (condAns invDist : K → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A) {ε : ℝ},\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey condAns)\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey invDist) ≤\n      ε →\n    (pKey.expect fun k => Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (condAns k) (invDist k)) ≤ ε",
+    "statement_sha256": "9a9a7d253fbe8ffb8340c18922f031f13a54403c2c7894fc9bbf0a20c10dacc6"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ScheffeTournament.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament",
+    "note": "Existence of a Yatracos minimizer achieving the 3-approximation guarantee over any nonempty\nfinite hypothesis class `H : Fin (M + 1) → FinDist X`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem exists_scheffe_yatracos_learner : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {M : ℕ}\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (H : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (pHat : Finset X → ℝ) (η : ℝ),\n  (∀ (j k : Fin (M + 1)),\n      |pHat (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (H j) (H k)) -\n            QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n              (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (H j) (H k))| ≤\n        η) →\n    ∃ iStar,\n      ∀ (i₀ : Fin (M + 1)),\n        Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p (H iStar) ≤\n          3 * Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p (H i₀) + 2 * η",
+    "statement_sha256": "a391cc9ebd830d41551755ecb52993242d4795737b98ded1610fe36d4787bf1e"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.four_mul_le_log_bernoulli_odds": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Exact derivative proof of `4 γ ≤ log((1/2 + γ) / (1/2 - γ))` for `0 ≤ γ < 1/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem four_mul_le_log_bernoulli_odds : ∀ {γ : ℝ}, 0 ≤ γ → γ < 1 / 2 → 4 * γ ≤ Real.log ((1 / 2 + γ) / (1 / 2 - γ))",
+    "statement_sha256": "588cc13f875c8d6f7f4684b950907827aeaa4cf08c56af369bceba784a73d150"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_classical_qdl_impossible_of_samp_separation": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "**Theorem 5.11 (contrapositive, improper classical QDL → classical sampling)**:\nIf every classical sampler in class `C` stays at TV distance strictly greater than `α` from a\nquantum distribution `D`, then no classical-output distribution learner can output `c ∈ C` with\nTV error at most `α`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem improper_classical_qdl_impossible_of_samp_separation : ∀ {X : Type u_1} {I : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (C : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) {α : ℝ},\n  (∀ (i : I), α < Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist D (C i)) →\n    ¬∃ i, Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist D (C i) ≤ α",
+    "statement_sha256": "87050c523c456c0642f499ee78f88c20b243fb2d8cb91532bebc06155fe6076f"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_agnostic_iff_qmle_approx": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "**Lemmas 4.7 & 4.8 (Theorem 4.4 equivalence)**: over any hypothesis class `H` whose supports\ncover `supp(p)`, a hypothesis `H iStar` is `ε`-optimal for KL-agnostic distribution learning if\nand only if it is `ε`-optimal for maximum likelihood estimation (expected log-likelihood).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem kl_agnostic_iff_qmle_approx : ∀ {X : Type u_1} {I : Type u_2} [inst : Fintype X] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (H : I → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (i : I) (x : X), 0 < p.prob x → 0 < (H i).prob x) →\n    ∀ (iStar : I) (ε : ℝ),\n      (∀ (i : I),\n          QatlibQuantumMachineLearning.Concepts.Probability.klDiv p (H iStar) ≤\n            QatlibQuantumMachineLearning.Concepts.Probability.klDiv p (H i) + ε) ↔\n        ∀ (i : I),\n          QatlibQuantumMachineLearning.Concepts.Probability.expectedLogLikelihood p (H i) - ε ≤\n            QatlibQuantumMachineLearning.Concepts.Probability.expectedLogLikelihood p (H iStar)",
+    "statement_sha256": "ff837db7640080ab30290e831321e32ae922a0b64b7ec74b32911052f6aec59c"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_small_implies_tv_le_sqrt": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Realizable KL-to-TV transfer via Pinsker's inequality: if `KL(p ‖ q) ≤ ε` with\n`supp(p) ⊆ supp(q)`, then `TV(p, q) ≤ √(ε / 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem kl_small_implies_tv_le_sqrt : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X),\n  (∀ (x : X), 0 < p.prob x → 0 < q.prob x) →\n    ∀ {ε : ℝ},\n      QatlibQuantumMachineLearning.Concepts.Probability.klDiv p q ≤ ε →\n        Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q ≤ √(ε / 2)",
+    "statement_sha256": "0ef2e90f6a7fd99d110d6ed7177adcec923a2dcd1f107c1db65605418ed14fc9"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.pp_gap_to_qmle_separation": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "**Lemma 4.5 (`PP` gap to QMLE / KL-agnostic separation)**:\nFor a Bernoulli target `Bern(p)` and the two candidate models `H⁺ = Bern(1/2 + γ)` and\n`H⁻ = Bern(1/2 - γ)` with `0 < γ < 1/2`:\n- If `p ≥ 1/2 + γ`, then `KL(Bern p ‖ H⁻) - KL(Bern p ‖ H⁺) ≥ 8 γ²`;\n- If `p ≤ 1/2 - γ`, then `KL(Bern p ‖ H⁺) - KL(Bern p ‖ H⁻) ≥ 8 γ²`.\nConsequently, any KL-agnostic QDL or QMLE solver with additive error strictly less than `8 γ²`\ndecides the `γ`-gap `PP` threshold promise `p ≥ 1/2 + γ` vs `p ≤ 1/2 - γ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem pp_gap_to_qmle_separation : ∀ {p γ : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hγ0 : 0 < γ) (hγ1 : γ < 1 / 2),\n  have target := QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist p hp0 hp1;\n  have Hpos := QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist (1 / 2 + γ) ⋯ ⋯;\n  have Hneg := QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist (1 / 2 - γ) ⋯ ⋯;\n  (1 / 2 + γ ≤ p →\n      8 * γ ^ 2 ≤\n        QatlibQuantumMachineLearning.Concepts.Probability.klDiv target Hneg -\n          QatlibQuantumMachineLearning.Concepts.Probability.klDiv target Hpos) ∧\n    (p ≤ 1 / 2 - γ →\n      8 * γ ^ 2 ≤\n        QatlibQuantumMachineLearning.Concepts.Probability.klDiv target Hpos -\n          QatlibQuantumMachineLearning.Concepts.Probability.klDiv target Hneg)",
+    "statement_sha256": "54fa9423784f2dbc6d93b7ecc96743e273877a01c3c83dbd6bc2036a16853623"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_breaks_distOWPuzz": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Lemma 3.4 (contrapositive direction): if average-case proper QDL succeeds with average TV\nerror at most `ε`, then sampling from the learned distributions breaks the distributional\none-way puzzle with joint TV distance at most `ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem proper_qdl_breaks_distOWPuzz : ∀ {K : Type u_1} {A : Type u_2} [inst : Fintype K] [inst_1 : Fintype A] [inst_2 : DecidableEq K]\n  [inst_3 : DecidableEq A] (pKey : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist K)\n  (condAns learnedDist : K → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A) {ε : ℝ},\n  (pKey.expect fun k => Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (condAns k) (learnedDist k)) ≤ ε →\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey condAns)\n        (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey learnedDist) ≤\n      ε",
+    "statement_sha256": "8077965e2ab199eee97432c32c912390f6a1ca7d35eb1dd4a0dd4134c2795002"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_markov_error_event": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Markov high-probability conversion (Section 3): if a distributional OWPuzz inverter achieves\njoint TV error at most `ε`, then the probability over `k ← pKey` that the conditional TV error\nexceeds `δ > 0` is at most `ε / δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem proper_qdl_markov_error_event : ∀ {K : Type u_1} {A : Type u_2} [inst : Fintype K] [inst_1 : Fintype A] [inst_2 : DecidableEq K]\n  [inst_3 : DecidableEq A] (pKey : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist K)\n  (condAns invDist : K → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist A) {ε δ : ℝ},\n  0 < δ →\n    Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist\n          (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey condAns)\n          (QatlibQuantumMachineLearning.Concepts.Probability.jointDist pKey invDist) ≤\n        ε →\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb pKey\n          {k | δ ≤ Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (condAns k) (invDist k)} ≤\n        ε / δ",
+    "statement_sha256": "74be61a41b732eaea24de7779488a8df6549ec8a2be3bc3726c1eaa2d9c62325"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.sampBQP_separation_from_agnostic_hardness": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "**Theorems 5.11 & 5.12 (quantitative `SampBQP ≠ SampBPP` threshold transfer)**:\nSuppose `D` is a target distribution and `H : Fin (M + 1) → FinDist X` is a quantum hypothesis\nclass containing a hypothesis within `opt` of `D`, while a classical approximation class `C`\napproximates every `H i` within TV distance `ε_sim` (modeling `SampBQP = SampBPP` at accuracy\n`ε_sim`). Then running the Scheffé/Yatracos learner over `C` with empirical accuracy `η` yields\na classical hypothesis `C i*` achieving `TV(D, C i*) ≤ 3 · opt + 4 · ε_sim + 2 · η`.\nContrapositively, if no learner over `C` can achieve `3 · opt + 4 · ε_sim + 2 · η`, then `H`\ncannot be classically simulated to TV accuracy `ε_sim` (`SampBQP ≠ SampBPP`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem sampBQP_separation_from_agnostic_hardness : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {M : ℕ}\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (H C : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (pHat : Finset X → ℝ) {opt ε_sim η : ℝ},\n  (∃ i₀, Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist D (H i₀) ≤ opt) →\n    (∀ (i : Fin (M + 1)), Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (H i) (C i) ≤ ε_sim) →\n      (∀ (j k : Fin (M + 1)),\n          |pHat (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (C j) (C k)) -\n                QatlibQuantumMachineLearning.Concepts.Probability.eventProb D\n                  (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (C j) (C k))| ≤\n            η) →\n        ∃ iStar, Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist D (H iStar) ≤ 3 * opt + 4 * ε_sim + 2 * η",
+    "statement_sha256": "d165ea601fbd7a97dc92076c678e1714b6e4e9f2ae5e0af60a8abd55a8d52e2f"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/CryptoReductions.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions",
+    "note": "Claim 3.6 sample-product TV stability: distinguishing `t` i.i.d. samples from `p` versus `q`\nhas TV distance at most `t · TV(p, q)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem sample_product_tv_bound : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (t : ℕ),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist (QatlibQuantumMachineLearning.Concepts.Probability.iidDist p t)\n      (QatlibQuantumMachineLearning.Concepts.Probability.iidDist q t) ≤\n    ↑t * Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q",
+    "statement_sha256": "9dcd3349deb1a9d9d89b0f1f87f031fcae195c95e65ab4e5afe1bb898da9ae7a"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_pairwise_winner_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ScheffeTournament.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament",
+    "note": "Pairwise Scheffé test: given empirical probability `pHat` on `S = scheffeSet q₁ q₂`,\nif `|pHat - p(S)| ≤ η` and `q₁` is closer to `pHat` on `S` than `q₂`, then\n`TV(p, q₁) ≤ 3 · min(TV(p, q₁), TV(p, q₂)) + 2 · η`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem scheffe_pairwise_winner_bound : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]\n  (p q₁ q₂ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (pHat η : ℝ),\n  |pHat -\n          QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n            (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet q₁ q₂)| ≤\n      η →\n    |QatlibQuantumMachineLearning.Concepts.Probability.eventProb q₁\n              (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet q₁ q₂) -\n            pHat| ≤\n        |QatlibQuantumMachineLearning.Concepts.Probability.eventProb q₂\n              (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet q₁ q₂) -\n            pHat| →\n      Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q₁ ≤\n        3 *\n            min (Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q₁)\n              (Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p q₂) +\n          2 * η",
+    "statement_sha256": "874dacc6e7bdada1cd2726afc5216742d13f66c39439e88a69ffa0c9ca878bd3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_yatracos_three_approx": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ScheffeTournament.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament",
+    "note": "**Scheffé / Yatracos 3-Approximation Theorem (Section 5, Eqs. 6–10)**:\nAny hypothesis `i*` minimizing `yatracosScore H pHat` over a finite hypothesis class `H` achieves\n`TV(p, H i*) ≤ 3 · TV(p, H i₀) + 2 · η` simultaneously for every `i₀` in the class.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem scheffe_yatracos_three_approx : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {M : ℕ}\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (H : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (pHat : Finset X → ℝ) (η : ℝ),\n  (∀ (j k : Fin (M + 1)),\n      |pHat (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (H j) (H k)) -\n            QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n              (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (H j) (H k))| ≤\n        η) →\n    ∀ (iStar : Fin (M + 1)),\n      (∀ (i : Fin (M + 1)),\n          QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore H pHat iStar ≤\n            QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore H pHat i) →\n        ∀ (i₀ : Fin (M + 1)),\n          Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p (H iStar) ≤\n            3 * Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p (H i₀) + 2 * η",
+    "statement_sha256": "f0c51ff96b91b7c1350e2ca02035f8e840b929f003dc0b73983ef86bbe0c8358"
+  },
+  "QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ScheffeTournament.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament",
+    "note": "Upper bound on the Yatracos score of any hypothesis `i` in terms of `TV(p, H i) + η`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QDistHard25"
+      }
+    ],
+    "statement": "theorem yatracosScore_le : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {M : ℕ}\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (H : Fin (M + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (pHat : Finset X → ℝ) (η : ℝ),\n  (∀ (j k : Fin (M + 1)),\n      |pHat (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (H j) (H k)) -\n            QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n              (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet (H j) (H k))| ≤\n        η) →\n    ∀ (i : Fin (M + 1)),\n      QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore H pHat i ≤\n        Qatlib.Concepts.MonteCarloMean.FinDistBounds.tvDist p (H i) + η",
+    "statement_sha256": "ab13d7ee95228ca55d4d187075d9a03538a50d67b27bd3e361d91bf7a38bf189"
   },
   "QatlibQuantumMachineLearning.Papers.QmlDataPower20.isDensityOperator_partialTrace": {
     "file": "QatlibQuantumMachineLearning/Papers/QmlDataPower20/Upstream.lean",

@@ -566,6 +566,39 @@
       "claims": [],
       "note": "An explicit sum of real multiples of Pauli words supported on at\nmost κ sites gives a member of the κ-local Pauli subspace.",
       "supplemental": "s058"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_coefficient_eq_sparse",
+      "claims": [
+        "c005"
+      ],
+      "note": "The same learned coefficient can be evaluated using only the\nstored nonidentity sites for each sample in its empirical average."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_low_sum",
+      "claims": [
+        "c005"
+      ],
+      "note": "To evaluate the trained predictor, only the retained Pauli-state\nfeatures are required from the target-state description."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_accumulation_ops_le",
+      "claims": [],
+      "note": "The arithmetic and lookup count for assembling the retained\ncoefficient averages scales with the number of low-weight Pauli\nwords, rather than with the total matrix dimension.",
+      "supplemental": "s059"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_training_ops_le",
+      "claims": [
+        "c005"
+      ],
+      "note": "For the post-query training loop, the counted work is bounded by\nthe total query count times a factor polynomial in the retained Pauli\nword count and linear in the cut-off. Support enumeration, producing\nthe degree-dependent constants and the oracle work are separate."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_stabilizer_feature_eq",
+      "claims": [],
+      "note": "The sparse product evaluates precisely the training feature of the\nphysical product stabilizer state.",
+      "supplemental": "s060"
     }
   ],
   "supplemental_results": [
@@ -974,20 +1007,34 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s059",
+      "statement": "The arithmetic and lookup count for assembling the retained\ncoefficient averages scales with the number of low-weight Pauli\nwords, rather than with the total matrix dimension.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s060",
+      "statement": "The sparse product evaluates precisely the training feature of the\nphysical product stabilizer state.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "5fd98d304098489215450c02b2e7ef3b4f2c3a29",
-    "note": "The adaptive Pauli query lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) with actual stabilizer queries and the paper’s two filters. For norm-one observables in the low-weight Pauli span, the exact finite bounds use a tolerance independent of the observable count. The computational time of Eq. (31) remains open."
+    "library_commit": "ea1296911bbe4317883bb7e7fd6921c05ea2d985",
+    "note": "The adaptive Pauli query lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) with actual stabilizer queries and the paper’s two filters. For norm-one observables in the low-weight Pauli span, the exact finite bounds use a tolerance independent of the observable count. The sparse post-query coefficient loop has a counted bound under a unit-cost local-access model. End-to-end computational time remains open."
   },
   "coverage_claims": {
     "math": {
       "rank": "B-",
       "target": "Worst-case and average-case shadow process learning with QPStat.",
-      "boundary": "The adaptive Pauli query lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) with actual stabilizer queries and the paper’s two filters. For norm-one observables in the low-weight Pauli span, the exact finite bounds use a tolerance independent of the observable count. The computational time of Eq. (31) remains open.",
+      "boundary": "The adaptive Pauli query lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) with actual stabilizer queries and the paper’s two filters. For norm-one observables in the low-weight Pauli span, the exact finite bounds use a tolerance independent of the observable count. The sparse post-query coefficient loop has a counted bound under a unit-cost local-access model. End-to-end computational time remains open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation",
@@ -1093,13 +1140,28 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_query_count_le_pow",
           "coverage": "restricted",
           "note": "The local predictor uses one query per observable and draw. In the\ntotal budget, the number of observables also enters the confidence\nlogarithm, and the degree-dependent overhead is bounded by one power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_coefficient_eq_sparse",
+          "coverage": "restricted",
+          "note": "The same learned coefficient can be evaluated using only the\nstored nonidentity sites for each sample in its empirical average."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_low_sum",
+          "coverage": "restricted",
+          "note": "To evaluate the trained predictor, only the retained Pauli-state\nfeatures are required from the target-state description."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_training_ops_le",
+          "coverage": "restricted",
+          "note": "For the post-query training loop, the counted work is bounded by\nthe total query count times a factor polynomial in the retained Pauli\nword count and linear in the cut-off. Support enumeration, producing\nthe degree-dependent constants and the oracle work are separate."
         }
       ]
     },
     "asymptotic": {
       "rank": "C",
       "target": "Query-complexity lower and upper bounds in Eqs. (31)–(32).",
-      "boundary": "Lean proves a logarithmic degree bound and the finite query and inverse-tolerance power bounds that give the original scaling for fixed locality in the small-error regime. The big-O comparison itself and computational time remain open.",
+      "boundary": "Lean proves a logarithmic degree bound and the finite query and inverse-tolerance power bounds that give the original scaling for fixed locality in the small-error regime. The counted post-query loop adds a finite degree-dependent factor to total queries. The big-O comparison and end-to-end computing model remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1130,6 +1192,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_query_count_le_pow",
           "coverage": "restricted",
           "note": "The local predictor uses one query per observable and draw. In the\ntotal budget, the number of observables also enters the confidence\nlogarithm, and the degree-dependent overhead is bounded by one power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_training_ops_le",
+          "coverage": "restricted",
+          "note": "For the post-query training loop, the counted work is bounded by\nthe total query count times a factor polynomial in the retained Pauli\nword count and linear in the cut-off. Support enumeration, producing\nthe degree-dependent constants and the oracle work are separate."
         }
       ]
     },
@@ -1140,7 +1207,7 @@
     "resource": {
       "rank": "C",
       "target": "Complexity in queries at fixed tolerance.",
-      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw and gives explicit power bounds for the target accuracy with uniform tolerance under fixed Pauli locality. No computational time bound is formalized.",
+      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw and gives explicit power bounds for the target accuracy with uniform tolerance under fixed Pauli locality. Sparse feature evaluation equals physical feature evaluation. Accumulation and filtering have an explicit unit-cost bound given sparse supports, sample access and prepared constants. Enumeration, oracle work, and target feature access are open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1196,6 +1263,21 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibrated_local_query_count_le_pow",
           "coverage": "restricted",
           "note": "The local predictor uses one query per observable and draw. In the\ntotal budget, the number of observables also enters the confidence\nlogarithm, and the degree-dependent overhead is bounded by one power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_coefficient_eq_sparse",
+          "coverage": "restricted",
+          "note": "The same learned coefficient can be evaluated using only the\nstored nonidentity sites for each sample in its empirical average."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_low_sum",
+          "coverage": "restricted",
+          "note": "To evaluate the trained predictor, only the retained Pauli-state\nfeatures are required from the target-state description."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_training_ops_le",
+          "coverage": "restricted",
+          "note": "For the post-query training loop, the counted work is bounded by\nthe total query count times a factor polynomial in the retained Pauli\nword count and linear in the cut-off. Support enumeration, producing\nthe degree-dependent constants and the oracle work are separate."
         }
       ]
     }

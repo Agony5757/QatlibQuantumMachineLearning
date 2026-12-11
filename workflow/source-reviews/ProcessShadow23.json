@@ -109,7 +109,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The actual thresholded predictor meets Eq. (30) with a tolerance uniform over the observable list, using a finite Pauli-degree bound. Lean proves the logarithmic degree and finite power bounds on inverse tolerance and total queries. These yield the query and tolerance rates of Eq. (31) by asymptotic comparison for fixed locality, n at least two, and error bounded away from one. The comparison as a big-O theorem and the computational running time remain open.",
+      "gap": "The actual thresholded predictor meets Eq. (30) with a tolerance uniform over the observable list, using a finite Pauli-degree bound. Lean proves the logarithmic degree and finite power bounds on inverse tolerance and total queries. These yield the query and tolerance rates of Eq. (31) by asymptotic comparison for fixed locality, n at least two, and error bounded away from one. The comparison as a big-O theorem remains open. The sparse coefficient loop and truncated evaluation are equivalent to the original formulas. The counted post-query work assumes the sparse supports, sample lookup and filter constants are available. End-to-end implementation cost and target-state feature access remain open.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -170,6 +170,24 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalObservableBudget",
           "statement": "theorem calibrated_local_query_count_le_pow : ∀ (n k κ observables : ℕ) (ε δ : ℝ),\n  0 < ε →\n    observables *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerQuerySamples n k observables\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n            (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)) ε)\n          δ ≤\n      observables *\n        max 1\n          ⌈max 0\n                (2 *\n                  Real.log\n                    (2 * ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n k) /\n                      (δ / ↑observables))) *\n              (128 * (6 * ↑(max n 1)) ^ (5 * k + 2 * κ) / ε ^ 2)⌉₊",
           "note": "The local predictor uses one query per observable and draw. In the\ntotal budget, the number of observables also enters the confidence\nlogarithm, and the degree-dependent overhead is bounded by one power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_coefficient_eq_sparse",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+          "statement": "theorem learned_pauli_coefficient_eq_sparse : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S] (k : ℕ) (accuracy scale : ℝ)\n  (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : S → ℝ) (p : Fin n → Fin 4),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply p =\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.thresholdedPauliEstimate\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p) accuracy scale\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply\n          (fun s => QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseStabilizerFeature p (draw s)) reply)",
+          "note": "The same learned coefficient can be evaluated using only the\nstored nonidentity sites for each sample in its empirical average."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_low_sum",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+          "statement": "theorem learned_pauli_prediction_eq_low_sum : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S] (k : ℕ) (accuracy scale : ℝ)\n  (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : S → ℝ)\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply) ρ =\n    ∑ p with QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply p *\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ",
+          "note": "To evaluate the trained predictor, only the retained Pauli-state\nfeatures are required from the target-state description."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_training_ops_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+          "statement": "theorem sparse_pauli_training_ops_le : ∀ (n k observables samples : ℕ),\n  0 < samples →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparsePauliTrainingOps n k observables samples ≤\n      observables * samples * ((6 * max n 1) ^ k * (2 * k + 9))",
+          "note": "For the post-query training loop, the counted work is bounded by\nthe total query count times a factor polynomial in the retained Pauli\nword count and linear in the cut-off. Support enumeration, producing\nthe degree-dependent constants and the oracle work are separate."
         }
       ]
     },
@@ -769,10 +787,30 @@
         "statement": "theorem sum_pauli_smul_mem_degree : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (p : I → Fin n → Fin 4) (coeff : I → ℝ),\n  (∀ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight (p i) ≤ κ) →\n    ∑ i ∈ terms, coeff i • QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable (p i) ∈\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ",
         "note": "An explicit sum of real multiples of Pauli words supported on at\nmost κ sites gives a member of the κ-local Pauli subspace."
       }
+    },
+    {
+      "id": "s059",
+      "note": "The arithmetic and lookup count for assembling the retained\ncoefficient averages scales with the number of low-weight Pauli\nwords, rather than with the total matrix dimension.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_pauli_accumulation_ops_le",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+        "statement": "theorem sparse_pauli_accumulation_ops_le : ∀ (n k samples : ℕ),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparsePauliAccumulationOps n k samples ≤\n    (6 * max n 1) ^ k * (samples * (2 * k + 2) + 1)",
+        "note": "The arithmetic and lookup count for assembling the retained\ncoefficient averages scales with the number of low-weight Pauli\nwords, rather than with the total matrix dimension."
+      }
+    },
+    {
+      "id": "s060",
+      "note": "The sparse product evaluates precisely the training feature of the\nphysical product stabilizer state.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparse_stabilizer_feature_eq",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+        "statement": "theorem sparse_stabilizer_feature_eq : ∀ {n : ℕ} (p : Fin n → Fin 4) (sample : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseStabilizerFeature p sample =\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p sample",
+        "note": "The sparse product evaluates precisely the training feature of the\nphysical product stabilizer state."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "5fd98d304098489215450c02b2e7ef3b4f2c3a29",
-    "consumer_path": "verification/LocalObservableBudgetConsumer.lean"
+    "lean_commit": "ea1296911bbe4317883bb7e7fd6921c05ea2d985",
+    "consumer_path": "verification/SparseTrainingCostConsumer.lean"
   }
 }

@@ -1,0 +1,12 @@
+import QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds
+
+open QatlibQuantumMachineLearning.Papers.QmlGeneral23
+
+#check @risk_le_empirical_add_gap
+#check @random_label_expected_risk_eq
+#check @distribution_oblivious_bound_lower
+#check @qcnn_pooling_halving_bound
+#check @trace_linearObservable_re
+#check @overlap_matrix_exact_interpolation
+#check @importance_sampling_and_controlled_readout_unbiased
+#check @algorithm1_identical_approximants_singular

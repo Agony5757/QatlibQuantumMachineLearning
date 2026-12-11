@@ -1280,6 +1280,52 @@
     "statement": "theorem empirical_reply_error_le : ∀ {I : Type u_1} {S : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S] [Nonempty S]\n  (E : CPTPMap I I ℂ) (q : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I)\n  (feature reply : S → ℝ) (τ : ℝ),\n  (∀ (s : S), |feature s| ≤ 1) →\n    (∀ (s : S), (q s).tolerance ≤ τ) →\n      (∀ (s : S), (q s).accepts E (reply s)) →\n        have exactReply := fun s => inner ℝ (q s).observable ↑(E (q s).input);\n        |QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply feature exactReply -\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply feature reply| ≤\n          τ",
     "statement_sha256": "c54bc4c9f7e86254297e2148a17ce9a8dd516cd211302640b6b6f4ec78f0e535"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliTrainingResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+    "note": "The enumeration uses at most one register-length factor times its final\nlist length in empty-word and prefix-extension operations. The count does not\ninclude list copying, measurement queries, or evaluation of the retained features.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s071"
+      }
+    ],
+    "statement": "theorem enum_pauli_words_cost : ∀ (n k : ℕ),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).2 ≤\n    (n + 1) * (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1.length",
+    "statement_sha256": "5733fb8dffc96f7a144b82743826de577dd1168011949c05ae13cab6efd7464b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliTrainingResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+    "note": "The number of counted prefix extensions and empty-word creations is\nbounded by one register-length factor times the source low-weight count bound.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem enum_pauli_words_cost_le : ∀ (n k : ℕ),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).2 ≤\n    (n + 1) * ((k + 1) * (3 * max n 1) ^ k)",
+    "statement_sha256": "51c5b9cfc26030004c047bf2efdf449bded0cb7d88c56fb5f0f462aa25db47a0"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_nodup": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliTrainingResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+    "note": "Each retained word is emitted once. Different prefixes give disjoint lists,\nincluding the identity prefix and the three possible nonidentity prefixes.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s069"
+      }
+    ],
+    "statement": "theorem enum_pauli_words_nodup : ∀ (n k : ℕ), (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1.Nodup",
+    "statement_sha256": "3face7a2004629abcc05517beedf1d4e170a2ddf03d16d16d69e4c423d475985"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.exists_pauli_conjugation_separating": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalPauliSymmetry.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
@@ -1435,6 +1481,22 @@
     "statement": "theorem learned_pauli_coefficient_eq_sparse : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S] (k : ℕ) (accuracy scale : ℝ)\n  (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : S → ℝ) (p : Fin n → Fin 4),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply p =\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.thresholdedPauliEstimate\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p) accuracy scale\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply\n          (fun s => QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseStabilizerFeature p (draw s)) reply)",
     "statement_sha256": "55fd6d35ae051a8b122701468fdb8bacc8b2488a1669e21b72cbb1ec0ad16e48"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_enumerated": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/SparseTrainingCost.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+    "note": "The Algorithm 1 predictor can sum over the generated low-weight list.\nThis evaluates the same predictor on the physical target state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem learned_pauli_prediction_eq_enumerated : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S] (k : ℕ) (accuracy scale : ℝ)\n  (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : S → ℝ)\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply) ρ =\n    (List.map\n        (fun p =>\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply p *\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ)\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1).sum",
+    "statement_sha256": "a4951d51257a7b5d2d96172e712bfa1e91f42c807e425bd49f98b4cf4c850117"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_low_sum": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/SparseTrainingCost.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
@@ -1542,6 +1604,21 @@
     ],
     "statement": "theorem measured_seed_shadow_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} {X : Type u_2} [inst : MeasurableSpace S] [inst_1 : MeasurableSpace X]\n  (seedMeasure : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure seedMeasure] (μ : MeasureTheory.Measure X)\n  [MeasureTheory.IsProbabilityMeasure μ]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ),\n  0 < ε →\n    ∀ (hPhysical : 3 * ε ∈ Set.Icc (-1) 1) (input : X → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (query :\n        S →\n          (i : Fin t) →\n            (Fin ↑i → ℝ) →\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n))\n      (predict : S → (Fin t → ℝ) → X → QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n → ℝ),\n      (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (query s i history).tolerance = τ) →\n        have test := QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictionTest μ C ε query predict;\n        (∀\n            (oracle :\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                  (Qatlib.Foundations.PureStateMath.Reg n) →\n                ℝ),\n            MeasurableSet {s | test.decide s (test.transcript s oracle) = true}) →\n          (∀ (chosen : Option (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)),\n              (∀ (a : QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n),\n                  chosen = some a → a ∈ C) →\n                ∀\n                  (oracle :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n) →\n                      ℝ),\n                  (∀\n                      (q :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                          (Qatlib.Foundations.PureStateMath.Reg n)),\n                      q.accepts\n                        (CPTPMap.replacement\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n                        (oracle q)) →\n                    seedMeasure.real\n                        {s |\n                          ¬QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionAccurate μ C ε\n                              (CPTPMap.replacement\n                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.preparedOutput chosen ε hPhysical))\n                              input (predict s (test.transcript s oracle))} ≤\n                      δ) →\n            ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
     "statement_sha256": "5a480dbd7186043ddb8dc38479821afe6154f81bbdb7b40f5cb204e5fece315a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mem_enumerate_pauli_words": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliTrainingResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+    "note": "The enumeration produces exactly the words of weight at most the\nrequested cutoff, including the empty register and cutoffs above the register size.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s068"
+      }
+    ],
+    "statement": "theorem mem_enumerate_pauli_words : ∀ {n k : ℕ} (p : Fin n → Fin 4),\n  p ∈ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1 ↔\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k",
+    "statement_sha256": "ebe1252b8d0d4be99f1b93d55c444a52a07d39122cfcc361d58d28834ce65e56"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_expectation_abs_le_one": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/EmpiricalReply.lean",
@@ -2149,6 +2226,21 @@
     ],
     "statement": "theorem sum_embedded_few_body_in_degree : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    ∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i) ∈\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliDegreeSubspace n κ",
     "statement_sha256": "bf67b384dc485adafa2c84f8027c3add1fa12e35bf1d6ff362148ba9707e7657"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_enumerated_pauli_words": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliTrainingResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+    "note": "Summing over the generated list gives exactly the sum over all low-weight\nwords in the register. The equality uses duplicate-free enumeration.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s070"
+      }
+    ],
+    "statement": "theorem sum_enumerated_pauli_words : ∀ {n k : ℕ} {M : Type u_1} [inst : AddCommMonoid M] (f : (Fin n → Fin 4) → M),\n  (List.map f (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1).sum =\n    ∑ p with QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k, f p",
+    "statement_sha256": "be552896377119f05d36c0e74bac6fb38a5e7797d79afb0334b3833ce6023f9a"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_pauli_feature_squares_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliPredictionError.lean",

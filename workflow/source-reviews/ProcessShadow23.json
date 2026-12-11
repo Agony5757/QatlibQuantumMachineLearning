@@ -6,7 +6,7 @@
     "kind": "paper",
     "version": "v4"
   },
-  "status": "threshold_grouping_and_prior_query_bounds_checked_locally",
+  "status": "low_weight_enumeration_and_prior_query_bounds_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -109,7 +109,7 @@
       "locator": "Theorem 1, Eq. (31), p. 10; Algorithm 1, p. 13",
       "statement": "The paper's nonadaptive algorithm for average-case shadow process tomography attains the stated query and time bounds for sums of few-body observables and a locally Clifford-invariant input distribution.",
       "status": "partial",
-      "gap": "The thresholded predictor meets Eq. (30) for arbitrary embedded few-body observables under the source norm bound. A uniform constant depending only on locality gives the Eq. (31) upper query and tolerance rates and the counted post-query training overhead for n at least two and errors at most one half. For given local matrices, the exact threshold scale can be computed by grouping their expanded Pauli coefficients, with at most 4^κ rows per input term. The exact grouped scale now uses a verified insertion pass. For L expanded rows it uses at most L(L−1)/2 Pauli-word comparisons, counting a word comparison as one operation. The end-to-end time bound still depends on local coefficient expansion, representing and comparing each word, support enumeration, oracle work, and target-state feature access.",
+      "gap": "The thresholded predictor meets Eq. (30) for arbitrary embedded few-body observables under the source norm bound. A uniform constant depending only on locality gives the Eq. (31) upper query and tolerance rates and the counted post-query training overhead for n at least two and errors at most one half. For given local matrices, the exact threshold scale can be computed by grouping their expanded Pauli coefficients, with at most 4^κ rows per input term. The exact grouped scale now uses a verified insertion pass. For L expanded rows it uses at most L(L−1)/2 Pauli-word comparisons, counting a word comparison as one operation. The verified generator enumerates all low-weight words without repetition and evaluates exactly the source prediction sum. Prefix extensions and empty-word creations cost at most (n+1) times the existing low-weight count bound. The end-to-end time bound still depends on local coefficient expansion, word and sparse-support representation, list storage and traversal, oracle work, and target-state feature access.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.empirical_observable_reply_failure_le",
@@ -230,6 +230,18 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale",
           "statement": "theorem few_body_threshold_scale_grouping_cost : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have rows :=\n      List.map\n        (fun row =>\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd,\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd))\n        entries.toList;\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        (List.map (fun row => |row.2|) grouped.1).sum ∧\n      grouped.2 ≤ ∑ i ∈ Finset.range rows.length, i ∧ grouped.2 ≤ ∑ i ∈ Finset.range (terms.card * 4 ^ κ), i",
           "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows.\nThe same triangular bound also holds using the input term count times\nfour to the locality as an upper bound on that row count."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+          "statement": "theorem enum_pauli_words_cost_le : ∀ (n k : ℕ),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).2 ≤\n    (n + 1) * ((k + 1) * (3 * max n 1) ^ k)",
+          "note": "The number of counted prefix extensions and empty-word creations is\nbounded by one register-length factor times the source low-weight count bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_enumerated",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost",
+          "statement": "theorem learned_pauli_prediction_eq_enumerated : ∀ {n : ℕ} {S : Type u_1} [inst : Fintype S] (k : ℕ) (accuracy scale : ℝ)\n  (draw : S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : S → ℝ)\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply) ρ =\n    (List.map\n        (fun p =>\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale draw reply p *\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p ρ)\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1).sum",
+          "note": "The Algorithm 1 predictor can sum over the generated low-weight list.\nThis evaluates the same predictor on the physical target state."
         }
       ]
     },
@@ -919,10 +931,50 @@
         "statement": "theorem sparse_grouping_size_cost : ∀ {K : Type u_1} {R : Type u_2} [inst : DecidableEq K] [inst_1 : AddCommMonoid R] (rows : List (K × R)),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows).1.length ≤ rows.length ∧\n    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows).2 ≤ ∑ i ∈ Finset.range rows.length, i",
         "note": "A list of `L` sparse entries produces at most `L` groups and needs at most\n`0 + 1 + ... + (L - 1)` key tests. The count excludes computing the entries and\nthe internal cost of each key test."
       }
+    },
+    {
+      "id": "s068",
+      "note": "The enumeration produces exactly the words of weight at most the\nrequested cutoff, including the empty register and cutoffs above the register size.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mem_enumerate_pauli_words",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+        "statement": "theorem mem_enumerate_pauli_words : ∀ {n k : ℕ} (p : Fin n → Fin 4),\n  p ∈ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1 ↔\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k",
+        "note": "The enumeration produces exactly the words of weight at most the\nrequested cutoff, including the empty register and cutoffs above the register size."
+      }
+    },
+    {
+      "id": "s069",
+      "note": "Each retained word is emitted once. Different prefixes give disjoint lists,\nincluding the identity prefix and the three possible nonidentity prefixes.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_nodup",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+        "statement": "theorem enum_pauli_words_nodup : ∀ (n k : ℕ), (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1.Nodup",
+        "note": "Each retained word is emitted once. Different prefixes give disjoint lists,\nincluding the identity prefix and the three possible nonidentity prefixes."
+      }
+    },
+    {
+      "id": "s070",
+      "note": "Summing over the generated list gives exactly the sum over all low-weight\nwords in the register. The equality uses duplicate-free enumeration.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_enumerated_pauli_words",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+        "statement": "theorem sum_enumerated_pauli_words : ∀ {n k : ℕ} {M : Type u_1} [inst : AddCommMonoid M] (f : (Fin n → Fin 4) → M),\n  (List.map f (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1).sum =\n    ∑ p with QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k, f p",
+        "note": "Summing over the generated list gives exactly the sum over all low-weight\nwords in the register. The equality uses duplicate-free enumeration."
+      }
+    },
+    {
+      "id": "s071",
+      "note": "The enumeration uses at most one register-length factor times its final\nlist length in empty-word and prefix-extension operations. The count does not\ninclude list copying, measurement queries, or evaluation of the retained features.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost",
+        "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources",
+        "statement": "theorem enum_pauli_words_cost : ∀ (n k : ℕ),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).2 ≤\n    (n + 1) * (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1.length",
+        "note": "The enumeration uses at most one register-length factor times its final\nlist length in empty-word and prefix-extension operations. The count does not\ninclude list copying, measurement queries, or evaluation of the retained features."
+      }
     }
   ],
   "evidence": {
-    "lean_commit": "bf04f13c2bb201adfd104f3fa0cafdfca0118f8e",
-    "consumer_path": "verification/FewBodyObservablesConsumer.lean"
+    "lean_commit": "0be284a7856a5ab639b57a99e7f1eb08e4b5d903",
+    "consumer_path": "verification/ProcessShadowPredictorConsumer.lean"
   }
 }

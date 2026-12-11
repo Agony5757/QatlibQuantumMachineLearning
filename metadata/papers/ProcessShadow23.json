@@ -690,6 +690,44 @@
         "c005"
       ],
       "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows.\nThe same triangular bound also holds using the input term count times\nfour to the locality as an upper bound on that row count."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mem_enumerate_pauli_words",
+      "claims": [],
+      "note": "The enumeration produces exactly the words of weight at most the\nrequested cutoff, including the empty register and cutoffs above the register size.",
+      "supplemental": "s068"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_nodup",
+      "claims": [],
+      "note": "Each retained word is emitted once. Different prefixes give disjoint lists,\nincluding the identity prefix and the three possible nonidentity prefixes.",
+      "supplemental": "s069"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.sum_enumerated_pauli_words",
+      "claims": [],
+      "note": "Summing over the generated list gives exactly the sum over all low-weight\nwords in the register. The equality uses duplicate-free enumeration.",
+      "supplemental": "s070"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost",
+      "claims": [],
+      "note": "The enumeration uses at most one register-length factor times its final\nlist length in empty-word and prefix-extension operations. The count does not\ninclude list copying, measurement queries, or evaluation of the retained features.",
+      "supplemental": "s071"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost_le",
+      "claims": [
+        "c005"
+      ],
+      "note": "The number of counted prefix extensions and empty-word creations is\nbounded by one register-length factor times the source low-weight count bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_enumerated",
+      "claims": [
+        "c005"
+      ],
+      "note": "The Algorithm 1 predictor can sum over the generated low-weight list.\nThis evaluates the same predictor on the physical target state."
     }
   ],
   "supplemental_results": [
@@ -1162,14 +1200,42 @@
         "math",
         "resource"
       ]
+    },
+    {
+      "id": "s068",
+      "statement": "A word belongs to the generated list exactly when its weight is at most the cutoff.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s069",
+      "statement": "The generated list has no duplicate Pauli words.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s070",
+      "statement": "For every additive commutative summand, summing the generated list gives the same result as summing all low-weight words.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s071",
+      "statement": "On an n-site register the count of prefix extensions and empty-word creations is at most (n+1) times the final list length.",
+      "aspects": [
+        "resource"
+      ]
     }
   ],
   "errata": [],
   "relations": [],
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "bf04f13c2bb201adfd104f3fa0cafdfca0118f8e",
-    "note": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. The exact threshold scale for local matrix inputs is given by grouped short Pauli expansions, including duplicate-word cancellation before absolute values. The threshold preprocessor computes the exact grouped scale by insertion and bounds its word tests. End-to-end computational time remains open."
+    "library_commit": "0be284a7856a5ab639b57a99e7f1eb08e4b5d903",
+    "note": "The adaptive lower bound of Eq. (32) covers arbitrary input and random-seed probability measures with measurable decision events. The upper bound attains Eq. (30) for arbitrary few-body Hermitian terms embedded on bounded supports, using actual stabilizer queries and both source filters. Explicit source-form query and tolerance bounds use the same finite training sample count and a uniform locality-dependent exponential constant. The counted post-query loop assumes supplied supports, sample lookup and filter constants. The exact threshold scale for local matrix inputs is given by grouped short Pauli expansions, including duplicate-word cancellation before absolute values. The threshold preprocessor computes the exact grouped scale by insertion and bounds its word tests. The verified low-weight generator computes the original prediction sum exactly, with a counted bound on prefix extensions and empty-word creations. End-to-end computational time remains open."
   },
   "coverage_claims": {
     "math": {
@@ -1331,6 +1397,11 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
           "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows.\nThe same triangular bound also holds using the input term count times\nfour to the locality as an upper bound on that row count."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.learned_pauli_prediction_eq_enumerated",
+          "note": "The Algorithm 1 predictor can sum over the generated low-weight list.\nThis evaluates the same predictor on the physical target state."
         }
       ]
     },
@@ -1408,7 +1479,7 @@
     "resource": {
       "rank": "C",
       "target": "Complexity in queries at fixed tolerance.",
-      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. The source-form confidence logarithm and size-dependent factors are explicit. The counted training loop uses supplied supports, sample access and prepared constants. The threshold-scale preprocessing has at most 4^κ local Pauli rows per supplied term before grouping. An explicit insertion pass groups L expanded rows with at most L(L−1)/2 word equality tests. The cost of coefficient expansion and each word comparison, enumeration of retained supports, oracle work, and target feature access remain open.",
+      "boundary": "The lower bound counts adaptive Pauli queries for arbitrary seed measures. The upper bound uses one query per observable and draw at uniform tolerance under fixed Pauli locality. The source-form confidence logarithm and size-dependent factors are explicit. The counted training loop uses supplied supports, sample access and prepared constants. The threshold-scale preprocessing has at most 4^κ local Pauli rows per supplied term before grouping. An explicit insertion pass groups L expanded rows with at most L(L−1)/2 word equality tests. The retained words are generated without repetition by prefix extension. Empty-word and prefix-extension operations cost at most (n+1) times the low-weight count bound. Coefficient expansion, word comparison, compact sparse-support storage and access, list traversal, oracle work and target feature access remain outside that operation count.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -1514,6 +1585,11 @@
           "coverage": "restricted",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.few_body_threshold_scale_grouping_cost",
           "note": "Algorithm 1's Pauli one-norm can be computed by grouping the expanded\nlocal Pauli rows in a list and then summing their absolute coefficients.\nFor each observable, the number of key tests is bounded by the sum of\nall smaller nonnegative integers than the number of expanded rows.\nThe same triangular bound also holds using the input term count times\nfour to the locality as an upper bound on that row count."
+        },
+        {
+          "coverage": "restricted",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.enum_pauli_words_cost_le",
+          "note": "The number of counted prefix extensions and empty-word creations is\nbounded by one register-length factor times the source low-weight count bound."
         }
       ]
     }

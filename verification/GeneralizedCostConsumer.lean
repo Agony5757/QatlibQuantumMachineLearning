@@ -2,6 +2,7 @@ import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ChannelOrderCounterexam
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.CrossTermCounterexample
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition
 
 open scoped BigOperators Matrix
 open MeasureTheory
@@ -20,6 +21,9 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check haar_target_then_ansatz_mean_deriv_eq_one
 #check haar_traceless_cross_moment
 #check haar_cross_term_differs_from_printed_C15
+#check spectral_reference_normalized_expectation
+#check finite_reference_cost_expansion
+#check haar_product_reference_variance_dim_le
 
 /-- Instantiate the actual derivative bound with (n) qubits in S and
 an independent finite dilation. The bound retains the physical (2^n) denominator. -/

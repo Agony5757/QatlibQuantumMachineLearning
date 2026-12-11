@@ -1102,6 +1102,409 @@
     "statement": "theorem haar_entryPair_eq : ∀ (n : Type u_1) [inst : Fintype n] [inst_1 : DecidableEq n] (a b i j : n),\n  ∫ (V : ↥𝐔[n]), ↑V i a * star (↑V j b) ∂Qatlib.Papers.Trainability23.HaarAverages.haarUnitaryGroup n =\n    if i = j then (Matrix.single a b 1).trace / ↑(Fintype.card n) else 0",
     "statement_sha256": "4b6d658a3103bbed3a733f17243a6c88d6d4be62f3dacc3a392ba8062e0c784b"
   },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.autoencoder_cost_faithfulness": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "**Supplementary Note 9 Proposition 3 (Eqs. 191–197)**:\nOn any common computational-basis distribution over `n_B > 0` trash bits,\n`C'_L ≤ C'_G ≤ n_B C'_L`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c023"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem autoencoder_cost_faithfulness : ∀ {nB : ℕ},\n  0 < nB →\n    ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin nB → Bool)),\n      QatlibQuantumMachineLearning.Papers.CostPlateau20.trashLocalCost p ≤\n          QatlibQuantumMachineLearning.Papers.CostPlateau20.trashGlobalCost p ∧\n        QatlibQuantumMachineLearning.Papers.CostPlateau20.trashGlobalCost p ≤\n          ↑nB * QatlibQuantumMachineLearning.Papers.CostPlateau20.trashLocalCost p",
+    "statement_sha256": "95116526343151026fb1e7c1c45f2d87cd4fd947bb38f7220baab86e14daeedb"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.autoencoder_cost_zero_iff": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Corollary of Proposition 3: `C'_G` and `C'_L` have the exact same zero set.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c023"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem autoencoder_cost_zero_iff : ∀ {nB : ℕ},\n  0 < nB →\n    ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin nB → Bool)),\n      QatlibQuantumMachineLearning.Papers.CostPlateau20.trashGlobalCost p = 0 ↔\n        QatlibQuantumMachineLearning.Papers.CostPlateau20.trashLocalCost p = 0",
+    "statement_sha256": "b01b09c42966695b73c6244d7877b173cdba26653ad1660f91600970a3d542ad"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.corollary1_part1_exponential_decay": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "**Corollary 1 part (i) (Eq. 14, Supp. Note 8.A)**:\nFor fixed block width `m ≥ 2`, rank-weight bound `c₁² R ≤ C_R · 2^n`, and sublinear depth\nsatisfying `2^((2m - 1)(L - l)) ≤ C_L · (9/8)^(n/m)`, the exact algebraic cancellation of\nSupp. Note 8.A gives\n`F_n(L, l) ≤ (C_L C_R 2^(2m) / (2^(2m) - 1)) · 2^(-(1 - log₂(3)/m) n)`,\nwith strictly positive decay rate `1 - log₂(3)/m > 0` for every `m ≥ 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c018",
+          "c020"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem corollary1_part1_exponential_decay : ∀ {m L l n : ℕ},\n  2 ≤ m →\n    ∀ {c1Sq R C_R C_L : ℝ},\n      0 ≤ c1Sq →\n        0 ≤ R →\n          0 ≤ C_L →\n            c1Sq * R ≤ C_R * 2 ^ n →\n              2 ^ ((2 * m - 1) * (L - l)) ≤ C_L * (9 / 8) ^ (↑n / ↑m) →\n                QatlibQuantumMachineLearning.Papers.CostPlateau20.theorem1Part1Bound m L l n c1Sq R ≤\n                    C_L * C_R * 2 ^ (2 * m) / (2 ^ (2 * m) - 1) * 2 ^ (-((1 - Real.logb 2 3 / ↑m) * ↑n)) ∧\n                  0 < 1 - Real.logb 2 3 / ↑m",
+    "statement_sha256": "31f50c7cba64bd7002af74560d405b33793939899d0d3f8f2423ecc6516d08b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.corollary2_log_depth_poly_lower": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "**Corollary 2 (Eq. 19, Supp. Note 8.B)**:\nFor fixed block width `m` and logarithmic depth `L - l ≤ C log₂ n` (`n ≥ 1`, `C ≥ 0`),\nthe Theorem 2 local-cost attenuation factor decays at worst inverse-polynomially in `n`:\n`theorem2EdgeFactor m L l ≥ n ^ (-α)` with explicit exponent\n`α = C · log₂((2^m + 1) / 2^(m/2)) > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c015",
+          "c016"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem corollary2_log_depth_poly_lower : ∀ {m L l n : ℕ},\n  1 ≤ n →\n    ∀ {C : ℝ},\n      ↑(L - l) ≤ C * Real.logb 2 ↑n →\n        have α := C * Real.logb 2 ((2 ^ m + 1) / 2 ^ (↑m / 2));\n        ↑n ^ (-α) ≤ QatlibQuantumMachineLearning.Papers.CostPlateau20.theorem2EdgeFactor m L l",
+    "statement_sha256": "142040e3ef45643325f822ce034aa4cacc9e00fb2ed2b10fd7eae10cc6c9a8d4"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.globalProductCost_eq_zero_iff_local": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Warm-up faithfulness: `C_G(θ) = 0 ↔ C_L(θ) = 0`, both holding iff `cos²(θ_j / 2) = 1`\nfor every qubit `j`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem globalProductCost_eq_zero_iff_local : ∀ {n : ℕ},\n  0 < n →\n    ∀ (θ : Fin n → ℝ),\n      QatlibQuantumMachineLearning.Papers.CostPlateau20.globalProductCost θ = 0 ↔\n        QatlibQuantumMachineLearning.Papers.CostPlateau20.localProductCost θ = 0",
+    "statement_sha256": "f08e776cdecb5f16be85c89a1aa4e9b5cea4b38dfd52d547c149ff07112d04b0"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.globalProductCost_mem_Icc": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Every factor `cos²(θ_j / 2)` lies in `[0, 1]`, so `0 ≤ C_G(θ) ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem globalProductCost_mem_Icc : ∀ {n : ℕ} (θ : Fin n → ℝ),\n  0 ≤ QatlibQuantumMachineLearning.Papers.CostPlateau20.globalProductCost θ ∧\n    QatlibQuantumMachineLearning.Papers.CostPlateau20.globalProductCost θ ≤ 1",
+    "statement_sha256": "bc028c0d48009387a27cb7885adcd99fe7108c9f0749085463327bfa003eedb9"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.hasDerivAt_cos_half_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Helper derivative: `d/dt (cos²(t / 2)) = -(1 / 2) sin(t)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem hasDerivAt_cos_half_sq : ∀ (t : ℝ), HasDerivAt (fun s => Real.cos (s / 2) ^ 2) (-(1 / 2) * Real.sin t) t",
+    "statement_sha256": "3f3a1c065a403b3296288cc6be9ec60d90cb61ee53354b5a61f056ddd486deca"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.hasDerivAt_globalProductCost": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Exact partial derivative of the global product cost:\n`∂_{θ_k} C_G(θ) = (1/2) sin(θ_k) ∏_{j ≠ k} cos²(θ_j / 2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem hasDerivAt_globalProductCost : ∀ {n : ℕ} (θ : Fin n → ℝ) (k : Fin n),\n  HasDerivAt (fun s => QatlibQuantumMachineLearning.Papers.CostPlateau20.globalProductCost (Function.update θ k s))\n    (1 / 2 * Real.sin (θ k) * ∏ j ∈ Finset.univ.erase k, Real.cos (θ j / 2) ^ 2) (θ k)",
+    "statement_sha256": "f94d286776542341de44a4466594c096a5b0f4c47acd9681491c4b3bce34111d"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.hasDerivAt_localProductCost": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Exact partial derivative of the local product cost:\n`∂_{θ_k} C_L(θ) = (1 / (2 n)) sin(θ_k)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem hasDerivAt_localProductCost : ∀ {n : ℕ} (θ : Fin n → ℝ) (k : Fin n),\n  HasDerivAt (fun s => QatlibQuantumMachineLearning.Papers.CostPlateau20.localProductCost (Function.update θ k s))\n    (1 / (2 * ↑n) * Real.sin (θ k)) (θ k)",
+    "statement_sha256": "27beabf997f2cc749d2ac8e09e11bcd38d4197e7052f703d5e171bf1e7b0d38b"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.hasDerivAt_pauliHalfRot_cost": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "Exact trigonometric expansion of the cost `C(θ) = Re Tr(O W_A U(θ) W_B ρ W_Bᴴ U(θ)ᴴ W_Aᴴ)`\nfor a Hermitian involution `G`, together with its exact commutator derivative at `θ = 0`\n(Eqs. 27–30):\n`dC/dθ|_{θ=0} = Re Tr(O W_A (-i/2 [G, W_B ρ W_Bᴴ]) W_Aᴴ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem hasDerivAt_pauliHalfRot_cost : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (O W_A W_B ρ G : Matrix N N ℂ),\n  G.IsHermitian →\n    have σ := W_B * ρ * W_B.conjTranspose;\n    have M := W_A.conjTranspose * O * W_A;\n    HasDerivAt\n      (fun θ =>\n        (O * (W_A * QatlibQuantumMachineLearning.Papers.CostPlateau20.pauliHalfRot G θ * W_B) * ρ *\n              (W_A * QatlibQuantumMachineLearning.Papers.CostPlateau20.pauliHalfRot G θ * W_B).conjTranspose).trace.re)\n      (M * -(Complex.I / 2) • (G * σ - σ * G)).trace.re 0",
+    "statement_sha256": "64d9079aa8b5b33e0974e05c62848675839e20651c2b12360d7d4f0603bb840e"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.localProductCost_mem_Icc": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "For `n > 0`, `0 ≤ C_L(θ) ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem localProductCost_mem_Icc : ∀ {n : ℕ},\n  0 < n →\n    ∀ (θ : Fin n → ℝ),\n      0 ≤ QatlibQuantumMachineLearning.Papers.CostPlateau20.localProductCost θ ∧\n        QatlibQuantumMachineLearning.Papers.CostPlateau20.localProductCost θ ≤ 1",
+    "statement_sha256": "be1ea9790dde790ce9992204ceba91dc5ef4be628f750e1de61cacfbc1c9a6cd"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.pauliHalfRot_mem_unitaryGroup": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "For a Hermitian involution `G`, `pauliHalfRot G θ` is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem pauliHalfRot_mem_unitaryGroup : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] {G : Matrix N N ℂ},\n  G.IsHermitian → G * G = 1 → ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.CostPlateau20.pauliHalfRot G θ ∈ 𝐔[N]",
+    "statement_sha256": "51a9af5458938bda7466f957541c845f4a29cc8acbcf7f9b7c88b943b94e7c47"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.proposition1_global_narrow_gorge": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "**Proposition 1(a) (Eq. 4 / Eq. 79)**: Markov narrow-gorge upper bound.\nFor any probability distribution `μ` and cost `C_G ≤ 1` with `E[1 - C_G] = 2⁻ⁿ`,\nfor every `δ < 1`, `Pr(C_G ≤ δ) ≤ (1 - δ)⁻¹ 2⁻ⁿ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem proposition1_global_narrow_gorge : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (C_G : Ω → ℝ) (n : ℕ) {δ : ℝ},\n  δ < 1 →\n    (∀ (ω : Ω), C_G ω ≤ 1) →\n      (μ.expect fun ω => 1 - C_G ω) = (1 / 2) ^ n →\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb μ {ω | C_G ω ≤ δ} ≤ (1 - δ)⁻¹ * (1 / 2) ^ n",
+    "statement_sha256": "59da7348d6440242bae6310023a4f2b8f35c6d5633598fd369107968b4c468f7"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.proposition1_local_no_narrow_gorge": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "**Proposition 1(b) (Eqs. 5, 80, 84)**: absence of narrow gorge for `C_L` (including `λ`-rescaled\nlocal cost `C_L^(λ) = 1 - (1/(nλ)) ∑ cos²(θ_j/2)`).\nFor any finite law `μ`, `n > 0`, rescaling `λ > 0`, and cost `C_L` with\n`E[1 - C_L] = 1/(2λ)` and `Var(1 - C_L) = 1/(8 n λ²)`, for every `δ` with `1 - 1/(2λ) ≤ δ`:\n`(1 - 2λ(1 - δ))² / (1/(2n) + (1 - 2λ(1 - δ))²) ≤ Pr(C_L ≤ δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem proposition1_local_no_narrow_gorge : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (C_L : Ω → ℝ) {n : ℕ},\n  0 < n →\n    ∀ {lam δ : ℝ},\n      0 < lam →\n        1 - 1 / (2 * lam) ≤ δ →\n          (μ.expect fun ω => 1 - C_L ω) = 1 / (2 * lam) →\n            (μ.expect fun ω => (1 - C_L ω - 1 / (2 * lam)) ^ 2) = 1 / (8 * ↑n * lam ^ 2) →\n              (1 - 2 * lam * (1 - δ)) ^ 2 / (1 / (2 * ↑n) + (1 - 2 * lam * (1 - δ)) ^ 2) ≤\n                QatlibQuantumMachineLearning.Concepts.Probability.eventProb μ {ω | C_L ω ≤ δ}",
+    "statement_sha256": "3359cfbc392cb12cac8e4d8328402d4a9821cd4aaa9b1557870d1e2d1ad6314f"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.proposition1_local_unit_scale": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Unit-scale specialization (`λ = 1`) of Proposition 1(b) (Eq. 5 / Eq. 80):\nfor `1/2 ≤ δ`, `(2δ - 1)² / (1/(2n) + (2δ - 1)²) ≤ Pr(C_L ≤ δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem proposition1_local_unit_scale : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (C_L : Ω → ℝ) {n : ℕ},\n  0 < n →\n    ∀ {δ : ℝ},\n      1 / 2 ≤ δ →\n        (μ.expect fun ω => 1 - C_L ω) = 1 / 2 →\n          (μ.expect fun ω => (1 - C_L ω - 1 / 2) ^ 2) = 1 / (8 * ↑n) →\n            (2 * δ - 1) ^ 2 / (1 / (2 * ↑n) + (2 * δ - 1) ^ 2) ≤\n              QatlibQuantumMachineLearning.Concepts.Probability.eventProb μ {ω | C_L ω ≤ δ}",
+    "statement_sha256": "d347c44801ced6ecfc6cf54134a8fa73bc464e8bf2f7fac2196b452159847713"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.proposition2_oneDesign_zero_mean_gradient": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "**Proposition 2 (Eq. 8)**: If an ensemble of unitaries `W` satisfies the unitary 1-design\ntwirl identity `E_W[W A Wᴴ] = (Tr A / d) I`, then for any commutator tangent `Q = -i/2 [G, σ]`\n(which is automatically traceless) and any observable `O`, the expected commutator gradient\n`E_W[Tr(O W Q Wᴴ)]` is identically zero.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem proposition2_oneDesign_zero_mean_gradient : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [Nonempty N] (O G σ : Matrix N N ℂ)\n  (twirl : Matrix N N ℂ → Matrix N N ℂ),\n  (∀ (A : Matrix N N ℂ), twirl A = (A.trace / ↑(Fintype.card N)) • 1) →\n    (O * twirl (-(Complex.I / 2) • (G * σ - σ * G))).trace = 0",
+    "statement_sha256": "624aa05e8869abe5a49db26bf9e4ce3981bd5a21ca5f60ce38e03690fc63590d"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.single_layer_global_outer_blocks_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "Single-layer global product outer-block Haar factor bound (Eq. 40, Supp. Note 5.A):\nfor `m ≥ 1`, `d = 2^m`, each outer block contributes `2 / (d (d + 1)) ≤ 2^(1 - 2m)`,\nso `ξ - 1` outer blocks satisfy `(2 / (2^m (2^m + 1)))^(ξ - 1) ≤ (1 / 2)^((2m - 1)(ξ - 1))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010",
+          "c011"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem single_layer_global_outer_blocks_bound : ∀ {m ξ : ℕ}, 1 ≤ m → (2 / (2 ^ m * (2 ^ m + 1))) ^ (ξ - 1) ≤ (1 / 2) ^ ((2 * m - 1) * (ξ - 1))",
+    "statement_sha256": "ebb735c64f2c71cb6a396831b17be6dd7cc207fc057f9bf46c3ed6422c1b0f8c"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.single_layer_local_variance_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "Single-layer local variance prefactor positivity (Supp. Note 5.B, Eq. 117):\nfor `m ≥ 1`, `n ≥ 1`, and any Hermitian reduced state `ρ_h`, the displayed single-layer local\nvariance expression `(m * 2^(3(m-1))) / (n² (2^(2m) - 1)²) * Δ(ρ_h)` is nonnegative and\nvanishes iff `tracelessHSNormSq ρ_h = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem single_layer_local_variance_nonneg : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {m n : ℕ},\n  1 ≤ m →\n    1 ≤ n →\n      ∀ (ρ_h : Matrix A A ℂ),\n        0 ≤\n          ↑m * 2 ^ (3 * (m - 1)) / (↑n ^ 2 * (2 ^ (2 * m) - 1) ^ 2) *\n            QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq ρ_h",
+    "statement_sha256": "8159591b3fa0e563a90ffdff1c595133b48fa7bf484d54f2c7c885da85be1303"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.strengthened_paley_zygmund": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "**Strengthened Paley–Zygmund / Cantelli inequality (Eq. 85)**:\nfor any finite probability distribution `μ`, real random variable `X`, and scalar `r ≤ 1` with\n`0 ≤ μ.expect X`, letting `v = E[(X - E[X])²]`:\n`((1 - r)² E[X]²) / (v + (1 - r)² E[X]²) ≤ Pr(X ≥ r E[X])`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem strengthened_paley_zygmund : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (X : Ω → ℝ) {r : ℝ},\n  r ≤ 1 →\n    0 ≤ μ.expect X →\n      have m := μ.expect X;\n      have v := μ.expect fun ω => (X ω - m) ^ 2;\n      (1 - r) ^ 2 * m ^ 2 / (v + (1 - r) ^ 2 * m ^ 2) ≤\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb μ {ω | r * m ≤ X ω}",
+    "statement_sha256": "3d455e1c485414360685fcf402af63278e01eba8154c8fb9b25d33154ea398e4"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.theorem1_part2_signed_coeff_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/DesignBoundsAndErratum.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum",
+    "note": "**Erratum `e001` (Theorem 1(ii), Eq. 13 counterexample)**:\nTake one 2-qubit block (`N = 2`, `d = 4`), `ρ = |00⟩⟨00|`, `G = X ⊗ I`,\n`O₁ = Y ⊗ I`, `O₂ = -(Y ⊗ I)`, and coefficients `c₁ = 1`, `c₂ = -1`. Then:\n1. Both `O₁` and `O₂` are Hermitian, traceless, and satisfy `Tr(O_i²) = 4 = 2^m`;\n2. The signed coefficient sum `∑_{i,j} c_i c_j` appearing in Eq. (13) is `0` (so Eq. (13)\n   evaluates to `F_n = 0`);\n3. Yet the physical observable `O = c₁ O₁ + c₂ O₂ = 2 (Y ⊗ I)` has nonzero commutator derivative\n   at identity `Re Tr(O (-i/2 [G, ρ])) = -2 ≠ 0` and strictly positive Haar 2-design gradient\n   variance `Var_Haar > 0`, directly refuting Eq. (13) as printed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c019"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem theorem1_part2_signed_coeff_counterexample : have O :=\n  ![QatlibQuantumMachineLearning.Papers.CostPlateau20.twoQubitYTensorI,\n    -QatlibQuantumMachineLearning.Papers.CostPlateau20.twoQubitYTensorI];\nhave c := ![1, -1];\nhave Ophys := ↑(c 0) • O 0 + ↑(c 1) • O 1;\nhave Q :=\n  -(Complex.I / 2) •\n    (QatlibQuantumMachineLearning.Papers.CostPlateau20.twoQubitXTensorI *\n        QatlibQuantumMachineLearning.Papers.CostPlateau20.twoQubitZeroProj -\n      QatlibQuantumMachineLearning.Papers.CostPlateau20.twoQubitZeroProj *\n        QatlibQuantumMachineLearning.Papers.CostPlateau20.twoQubitXTensorI);\n(∀ (i : Fin 2), (O i).IsHermitian ∧ (O i).trace = 0 ∧ (O i * O i).trace = 4) ∧\n  ∑ i, ∑ j, c i * c j = 0 ∧\n    (Ophys * Q).trace.re = -2 ∧\n      0 <\n        1 / (↑(Fintype.card (Fin 4)) ^ 2 - 1) *\n            QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq Ophys *\n          QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq Q",
+    "statement_sha256": "ce47ac23cb3ea65eccf5cd35835f8e8b1fa44aab3babe7982b63cadcc04fea1e"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.uniformAngle_mean_cos_half_fourth": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Uniform average of `cos⁴(θ / 2)` on `[-π, π]` is `3 / 8`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem uniformAngle_mean_cos_half_fourth : 1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.cos (θ / 2) ^ 4 = 3 / 8",
+    "statement_sha256": "7022bb82809aca15977fad1abc23207ef10b9edd6c0b9946cc2369da11d938c9"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.uniformAngle_mean_cos_half_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Uniform average of `cos²(θ / 2)` on `[-π, π]` is `1 / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem uniformAngle_mean_cos_half_sq : 1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.cos (θ / 2) ^ 2 = 1 / 2",
+    "statement_sha256": "a7b51a1b710e1db3d4d9e7dd2deebd3072639e2d1db4c195af0a08a5072ec776"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.uniformAngle_mean_sin": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Uniform average of `sin θ` on `[-π, π]` is `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem uniformAngle_mean_sin : 1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.sin θ = 0",
+    "statement_sha256": "fddedff6aafd7b9b5d0b1ea659cdc8a37e996a548eb68e93a1512083a6be44de"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.uniformAngle_mean_sin_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Uniform average of `sin² θ` on `[-π, π]` is `1 / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem uniformAngle_mean_sin_sq : 1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.sin θ ^ 2 = 1 / 2",
+    "statement_sha256": "b9a99dfed73979f7039a6612e48368e2f9ef8f58d5d8439da7fe1f271ba56025"
+  },
+  "QatlibQuantumMachineLearning.Papers.CostPlateau20.warmup_gradient_variances_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",
+    "note": "Warm-up gradient variance formulas (Eq. 3): under independent uniform `θ_j ∈ [-π, π]`,\nthe product-factorized second moments of `∂_{θ_k} C_G` and `∂_{θ_k} C_L` equal\n`(1/8)(3/8)^(n - 1)` and `1/(8n²)` respectively (with zero mean since `E[sin θ_k] = 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CostPlateau20"
+      }
+    ],
+    "statement": "theorem warmup_gradient_variances_eq : ∀ {n : ℕ},\n  0 < n →\n    (1 / 2) ^ 2 * (1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.sin θ ^ 2) *\n          (1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.cos (θ / 2) ^ 4) ^ (n - 1) =\n        1 / 8 * (3 / 8) ^ (n - 1) ∧\n      (1 / (2 * ↑n)) ^ 2 * (1 / (2 * Real.pi) * ∫ (θ : ℝ) in -Real.pi..Real.pi, Real.sin θ ^ 2) = 1 / (8 * ↑n ^ 2)",
+    "statement_sha256": "997904ac93a66ebd0074b2f589ac49e2ddce1456efeabaf2efc1fb8461829998"
+  },
   "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_one_sub_cos_le_sq": {
     "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
     "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",
@@ -3855,6 +4258,395 @@
     ],
     "statement": "theorem tracelessHSNormSq_linearXEBObservable : ∀ {B : Type u_2} [inst : Fintype B] [inst_1 : DecidableEq B] (V : ↥𝐔[Fin 2 × B]) (ψ : Fin 2 × B → ℂ),\n  star ψ ⬝ᵥ ψ = 1 →\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.tracelessHSNormSq\n        (QatlibQuantumMachineLearning.Papers.LocalScram22.linearXEBObservable V ψ) =\n      4 * ∑ x, QatlibQuantumMachineLearning.Papers.LocalScram22.subsystemBornProb V ψ x ^ 2 - 2",
     "statement_sha256": "27654dca51e8b9993848e32d81d7052971bbf5873f0b8d62f6617dceb49f70d0"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_of_ne_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "For any non-identity Pauli word `w ≠ 0` and uniform local noise bound `0 ≤ q ≤ 1`,\n`|q_w| ≤ q`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem abs_pauliChannelEigenvalue_le_of_ne_zero : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ) {q : ℝ},\n  0 ≤ q →\n    q ≤ 1 →\n      (∀ (j : Fin n), |qX j| ≤ q) →\n        (∀ (j : Fin n), |qY j| ≤ q) →\n          (∀ (j : Fin n), |qZ j| ≤ q) →\n            ∀ {w : Fin n → Fin 4},\n              w ≠ 0 → |QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliChannelEigenvalue qX qY qZ w| ≤ q",
+    "statement_sha256": "8a4e1976f425e9ecb1c74a75e10a23411c0134445bd36b45d016cd611da432b3"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.abs_pauliChannelEigenvalue_le_pow_weight": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 4(b) (Eq. 55)**: if every local Pauli contraction satisfies\n`|qX j|, |qY j|, |qZ j| ≤ q` (`0 ≤ q`), then `|q_w| ≤ q^(pauliWeight w)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem abs_pauliChannelEigenvalue_le_pow_weight : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ) {q : ℝ},\n  0 ≤ q →\n    (∀ (j : Fin n), |qX j| ≤ q) →\n      (∀ (j : Fin n), |qY j| ≤ q) →\n        (∀ (j : Fin n), |qZ j| ≤ q) →\n          ∀ (w : Fin n → Fin 4),\n            |QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliChannelEigenvalue qX qY qZ w| ≤\n              q ^ QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliWeight w",
+    "statement_sha256": "ce7725979174094da5cea7f719340061b2a51eed27735066274756d9e29ce846"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.corollary1_exponential_gradient_suppression": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Corollary 1 (Eqs. 13–14, exponential gradient suppression)**:\nFor fixed local noise parameter `0 < q < 1`, linear depth `L ≥ γ n` (`γ > 0`), and any\npolynomial prefactor `P ≤ C · 2^(β n)` with `0 ≤ β < c γ (-log₂ q)` (`c = 1/(2 ln 2)`),\nthe Theorem 1 bound decays exponentially in `n`:\n`P · q^(c L + 1) ≤ (C q) · 2^(-α n)` with strictly positive rate `α = c γ (-log₂ q) - β > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem corollary1_exponential_gradient_suppression : ∀ {n L : ℕ} {q γ P C β : ℝ},\n  0 < q →\n    q < 1 →\n      γ * ↑n ≤ ↑L →\n        0 ≤ P →\n          P ≤ C * 2 ^ (β * ↑n) →\n            β < 1 / (2 * Real.log 2) * γ * -Real.logb 2 q →\n              have α := 1 / (2 * Real.log 2) * γ * -Real.logb 2 q - β;\n              0 < α ∧ P * q ^ (1 / (2 * Real.log 2) * ↑L + 1) ≤ C * q * 2 ^ (-α * ↑n)",
+    "statement_sha256": "a29a2ef6164abe1051bbe1dd658254b95a81a6d566328fdc1dfe280835dca827"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.lemma1_noisy_cost_concentration": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Lemma 1 (Eqs. 9–10, cost concentration)**:\nMoving the final self-adjoint Pauli channel `𝒩` onto the traceless Pauli observable `O_tl`\nand applying trace Hölder (`|Tr(A B)| ≤ ‖A‖₁ ‖B‖_op`) together with `suppLemma7_trace_norm_decay`\ngives:\n`|Re Tr(O_tl 𝒩(ρ_L - I/2ⁿ))| ≤ √(2 ln 2) · N_O · ‖ω‖_∞ · √n · q^(c L + 1)`,\nwhere `c = 1 / (2 ln 2)` and `N_O = |S|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem lemma1_noisy_cost_concentration : ∀ {n L : ℕ} (qX qY qZ : Fin n → ℝ) {q ωMax traceNormL : ℝ},\n  0 < q →\n    q ≤ 1 →\n      (∀ (j : Fin n), |qX j| ≤ q) →\n        (∀ (j : Fin n), |qY j| ≤ q) →\n          (∀ (j : Fin n), |qZ j| ≤ q) →\n            ∀ (S : Finset (Fin n → Fin 4)),\n              (∀ w ∈ S, w ≠ 0) →\n                ∀ (ω : (Fin n → Fin 4) → ℝ),\n                  (∀ w ∈ S, |ω w| ≤ ωMax) →\n                    ∀ (Δρ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n                      |(QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ\n                                    (QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliObservable S ω) *\n                                  Δρ).trace.re| ≤\n                          traceNormL *\n                            ‖QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ\n                                (QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliObservable S ω)‖ →\n                        traceNormL ≤ √(2 * Real.log 2 * ↑n) * q ^ (1 / (2 * Real.log 2) * ↑L) →\n                          |(QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliObservable S ω *\n                                    QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ\n                                      Δρ).trace.re| ≤\n                            √(2 * Real.log 2) * ↑S.card * ωMax * √↑n * q ^ (1 / (2 * Real.log 2) * ↑L + 1)",
+    "statement_sha256": "7bef6ca8eb40f062f5909700cc2587d62b66949b6ee25a43b2622ab297830408"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_pauliWord_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "Every Pauli word has `L2` operator norm at most `1` (in fact it is unitary).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem opNorm_pauliWord_le_one : ∀ {n : ℕ} (w : Fin n → Fin 4), ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w‖ ≤ 1",
+    "statement_sha256": "864adf3f97743ce09ced8810756c1227b8ad5c2f677abbdf5c0800697672687b"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.opNorm_tensorPauliChannel_pauliObservable_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "Operator-norm contraction of a Pauli-expanded observable under the final self-adjoint\ntensor local Pauli noise layer: if `S` contains no identity word, `∀ w ∈ S, |ω w| ≤ ωMax`, and\nevery local Pauli rate has magnitude at most `q ∈ [0, 1]`, then\n`‖𝒩(O_tl)‖_op ≤ q · |S| · ωMax`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem opNorm_tensorPauliChannel_pauliObservable_le : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ) {q ωMax : ℝ},\n  0 ≤ q →\n    q ≤ 1 →\n      (∀ (j : Fin n), |qX j| ≤ q) →\n        (∀ (j : Fin n), |qY j| ≤ q) →\n          (∀ (j : Fin n), |qZ j| ≤ q) →\n            ∀ (S : Finset (Fin n → Fin 4)),\n              (∀ w ∈ S, w ≠ 0) →\n                ∀ (ω : (Fin n → Fin 4) → ℝ),\n                  (∀ w ∈ S, |ω w| ≤ ωMax) →\n                    ‖QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ\n                          (QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliObservable S ω)‖ ≤\n                      q * ↑S.card * ωMax",
+    "statement_sha256": "e870e051fb0ee198c940f927001212f50f3a76487c7e24f92bc40f4e788e8fc0"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliCoefficient_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "The identity Pauli coefficient of `A` is `Tr(A) / 2^n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem pauliCoefficient_zero : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A 0 = (1 / 2) ^ n * A.trace",
+    "statement_sha256": "44e786da223269ebda8c1df66006b2238a0b89c329cf2c5ebc416b0eb7aa70e4"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliWord_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "The all-identity Pauli word `w = 0` equals the identity matrix `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem pauliWord_zero : ∀ {n : ℕ}, Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord 0 = 1",
+    "statement_sha256": "257464545b38096d2769711719cefd2222cbf2517bf9ce19c2b12dd616d240f2"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauli_mixture_depolarizing_factorization": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Supplementary Note 2(a) (Eqs. 98–101)**:\nFor a single-qubit Pauli mixture `p_0 + p_1 + p_2 + p_3 = 1` with `p_i ≥ 0`, factoring out\ndepolarizing probability `p = 4 min_i p_i` leaves a valid residual Pauli probability distribution\n`p'_i = (p_i - p/4) / (1 - p)` (whenever `p < 1`), yielding contraction factor `q̂ = 1 - p`\nper layer and overall bound `q q̂^L` when combined with `suppLemma5_depolarizing_entropy_decay`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem pauli_mixture_depolarizing_factorization : ∀ (p : Fin 4 → ℝ),\n  ∑ i, p i = 1 →\n    ∀ {pMin : ℝ},\n      (∀ (i : Fin 4), pMin ≤ p i) →\n        0 ≤ pMin →\n          4 * pMin < 1 →\n            have dep := 4 * pMin;\n            have qHat := 1 - dep;\n            have pRes := fun i => (p i - dep / 4) / qHat;\n            (0 < qHat ∧ qHat ≤ 1) ∧\n              (∀ (i : Fin 4), 0 ≤ pRes i) ∧ ∑ i, pRes i = 1 ∧ ∀ (i : Fin 4), p i = dep * (1 / 4) + qHat * pRes i",
+    "statement_sha256": "66961b4ebc7ebe1b8ad00e6351276b34df06e9cbc0b7706ea29f34f3943faa39"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.proposition1_readout_noise_attenuation": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Proposition 1 (Eqs. 17–18, measurement readout noise)**:\nUnder independent symmetric local bit-flip readout noise with contraction parameter\n`0 ≤ q_M ≤ 1` (flip probability `(1 - q_M) / 2`), each Pauli string `P_w` of weight\n`pauliWeight w ≥ wMin` is attenuated by `q_M ^ (pauliWeight w) ≤ q_M ^ wMin`.\nCombined with the final Pauli circuit noise layer `q`, the effective observable operator norm\nsatisfies `‖𝒩_M(𝒩(O_tl))‖_op ≤ q_M ^ wMin · q · N_O · ‖ω‖_∞`, multiplying both the Lemma 1\ncost-concentration bound and Theorem 1 gradient bound by `q_M ^ wMin`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c016"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem proposition1_readout_noise_attenuation : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ) {q qM ωMax : ℝ},\n  0 ≤ q →\n    q ≤ 1 →\n      0 ≤ qM →\n        qM ≤ 1 →\n          (∀ (j : Fin n), |qX j| ≤ q) →\n            (∀ (j : Fin n), |qY j| ≤ q) →\n              (∀ (j : Fin n), |qZ j| ≤ q) →\n                ∀ (S : Finset (Fin n → Fin 4)) (wMin : ℕ),\n                  (∀ w ∈ S, w ≠ 0 ∧ wMin ≤ QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliWeight w) →\n                    ∀ (ω : (Fin n → Fin 4) → ℝ),\n                      (∀ w ∈ S, |ω w| ≤ ωMax) →\n                        ‖QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel (fun x => qM)\n                              (fun x => qM) (fun x => qM)\n                              (QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ\n                                (QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliObservable S ω))‖ ≤\n                          qM ^ wMin * (q * ↑S.card * ωMax)",
+    "statement_sha256": "4de49c4666db03d808d187428afb373d8cca527d87e83323ef184f859db7fac2"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark1_shared_parameter_gradient_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Remark 1 (Eqs. 15–16, shared / affine-tied parameters)**:\nWhen a parameter `θ` enters `g` slots with affine slopes `a_s` and per-slot derivative bounds\n`|∂_s C̃| ≤ B`, the chain-rule total derivative satisfies\n`|∑_{s ∈ G} a_s ∂_s C̃| ≤ (∑_{s ∈ G} |a_s|) · B` (and `g · B` for equal unit ties `a_s = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem remark1_shared_parameter_gradient_bound : ∀ {J : Type u_1} (G : Finset J) (a dC : J → ℝ) {B : ℝ},\n  (∀ s ∈ G, |dC s| ≤ B) → |∑ s ∈ G, a s * dC s| ≤ (∑ s ∈ G, |a s|) * B",
+    "statement_sha256": "d735fa3c425cf339474a5654ef779d18ae542fe16fd128b9e337a94200ba5069"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.remark4_training_sum_gradient_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Corollary 2 & Remark 4 (Eqs. 19–20, 125–129)**:\nFor a finite training dataset `D` of `(ρ_i, O_i)` pairs evaluated through a common noisy\n`p`-round QAOA circuit of total depth `L = p * (k_P + k_M)` with `g` tied parameter slots,\nsumming the per-datum Theorem 1 + Remark 1 bounds replaces `N_O ‖ω‖_∞` by\n`∑_{i ∈ D} N_{O_i} ‖ω_i‖_∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017",
+          "c021"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem remark4_training_sum_gradient_bound : ∀ {I : Type u_1} (D : Finset I) (dC N_O ωMax : I → ℝ) {g n p kP kM : ℕ} {q ηL1 : ℝ},\n  (∀ i ∈ D,\n      |dC i| ≤\n        ↑g * √(8 * Real.log 2) * N_O i * ωMax i * ηL1 * √↑n * q ^ (1 / (2 * Real.log 2) * ↑(p * (kP + kM)) + 1)) →\n    |∑ i ∈ D, dC i| ≤\n      (↑g * √(8 * Real.log 2) * ∑ i ∈ D, N_O i * ωMax i) * ηL1 * √↑n * q ^ (1 / (2 * Real.log 2) * ↑(p * (kP + kM)) + 1)",
+    "statement_sha256": "ff62b0381da6dc621fcf2eb25c91b01bceeb67d1506a260b213f0bf94550691d"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_hsNormSq_eq_pauli_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 3(c) (Eq. 53)**: for a Hermitian matrix `A`, its squared\nHilbert–Schmidt norm equals `2ⁿ` times the sum of squared real Pauli coefficients.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma3_hsNormSq_eq_pauli_sum : ∀ {n : ℕ} {A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  A.IsHermitian →\n    QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq A =\n      2 ^ n * ∑ w, (Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A w).re ^ 2",
+    "statement_sha256": "cd745b28577b14f8f38f29dac0cc08fb92ed984c3798c6f185dbba7daf7b2b2b"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_unitary_preserves_hsNormSq": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 3(b)**: unitary conjugation preserves squared Hilbert–Schmidt norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma3_unitary_preserves_hsNormSq : ∀ {n : ℕ} {U : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  U ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n] →\n    ∀ (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq (U * A * U.conjTranspose) =\n        QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq A",
+    "statement_sha256": "d4917408b18b4dc1e1bf284d55ddb1ce1d31c7a5f1e55988bb3bf2a65fb55afc"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma3_unitary_preserves_identity_coeff": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 3(a)**: unitary conjugation preserves the identity Pauli coefficient\n`pauliCoefficient (U * A * Uᴴ) 0 = pauliCoefficient A 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma3_unitary_preserves_identity_coeff : ∀ {n : ℕ} {U : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  U ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n] →\n    ∀ (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (U * A * U.conjTranspose) 0 =\n        Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A 0",
+    "statement_sha256": "bdbd0486a06310d8d02c7956dc942b021cf459b9e6515bab85f8ebdb91e8da6a"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma4_tensorPauliChannel_pauliWord": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 4(a) (Eq. 54)**: the tensor local Pauli channel acts diagonally on\nevery Pauli word: `𝒩(P_w) = q_w P_w`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma4_tensorPauliChannel_pauliWord : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ) (w : Fin n → Fin 4),\n  QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ\n      (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w) =\n    ↑(QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliChannelEigenvalue qX qY qZ w) •\n      Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w",
+    "statement_sha256": "ee17c9306a426205b4a6e38100c6d39fb29e1762ac98b1c5857e135c3491a0f2"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma5_depolarizing_entropy_decay": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 5 (Eqs. 56–57)**:\nIterative relative-entropy contraction under `k` tensor depolarizing layers of probability `p`\nwith initial bound `D(0) ≤ n`: `D(k) ≤ (1 - p)^(2k) * n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma5_depolarizing_entropy_decay : ∀ {p : ℝ} {n : ℕ} (D : ℕ → ℝ),\n  D 0 ≤ ↑n → (∀ (k : ℕ), D (k + 1) ≤ (1 - p) ^ 2 * D k) → ∀ (k : ℕ), D k ≤ (1 - p) ^ (2 * k) * ↑n",
+    "statement_sha256": "e2b4bbd7cd0d59acb01bb1b392359ce03012f0d02298d1fd499c477a81a7d629"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma7_trace_norm_decay": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemmas 6 & 7 (Eqs. 58–71)**:\nWith `c = 1 / (2 ln 2)` and `0 < q ≤ 1`, if per-layer sandwiched 2-Rényi relative entropy\nsatisfies `D_2(l + 1) ≤ q^(2c) D_2(l)` with `D_2(0) ≤ n`, and quantum Pinsker + Rényi\nmonotonicity give `‖ρ_l - I/2ⁿ‖₁ ≤ √(2 ln 2 · D_2(l))`, then after `l` noisy steps\n`‖ρ_l - I/2ⁿ‖₁ ≤ √(2 ln 2 · n) · q^(c l)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007",
+          "c008"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma7_trace_norm_decay : ∀ {q : ℝ},\n  0 < q →\n    ∀ {n : ℕ} (D₂ traceNorm : ℕ → ℝ),\n      D₂ 0 ≤ ↑n →\n        (∀ (l : ℕ), D₂ (l + 1) ≤ q ^ (2 * (1 / (2 * Real.log 2))) * D₂ l) →\n          (∀ (l : ℕ), traceNorm l ≤ √(2 * Real.log 2 * D₂ l)) →\n            ∀ (l : ℕ), traceNorm l ≤ √(2 * Real.log 2 * ↑n) * q ^ (1 / (2 * Real.log 2) * ↑l)",
+    "statement_sha256": "be4e8733c0bb6d1a1d0bc804e783604f7741d04df21d7c15a8c6b5a657eac9bf"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.suppLemma8_involution_shift_commutator": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 8 (Eq. 72)**:\nFor any Hermitian involution `P` (`Pᴴ = P`, `P² = I`) and any matrix `A`,\n`exp(-i π P / 4) A exp(i π P / 4) - exp(i π P / 4) A exp(-i π P / 4) = -i [P, A]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem suppLemma8_involution_shift_commutator : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] {P : Matrix N N ℂ},\n  P.IsHermitian →\n    ∀ (A : Matrix N N ℂ),\n      QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliQuarterRot P 1 * A *\n            (QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliQuarterRot P 1).conjTranspose -\n          QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliQuarterRot P (-1) * A *\n            (QatlibQuantumMachineLearning.Papers.NoisePlateau20.pauliQuarterRot P (-1)).conjTranspose =\n        -Complex.I • (P * A - A * P)",
+    "statement_sha256": "007f54bddfeae44b1145ffa0a16d539fea66cadd0354e59f6180ea9ab929cedf"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_selfAdjoint": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "The tensor local Pauli channel is self-adjoint with respect to the Hilbert–Schmidt inner\nproduct: `Tr(O 𝒩(A)) = Tr(𝒩(O) A)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005",
+          "c010"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem tensorPauliChannel_selfAdjoint : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ)\n  (O A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (O * QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ A).trace =\n    (QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ O * A).trace",
+    "statement_sha256": "ef8472c17e5e92ce5e3ecec49e110cbd5c7ffe379508ba899897ea4866d81b9c"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel_traceless_hsNormSq_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "**Supplementary Lemma 6 (`2 → 2` Pauli transfer contraction)**:\nOn any traceless Hermitian operator `A`, the tensor local Pauli channel contracts squared\nHilbert–Schmidt norm by at least `q²`: `‖𝒩(A)‖_HS² ≤ q² ‖A‖_HS²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem tensorPauliChannel_traceless_hsNormSq_le : ∀ {n : ℕ} (qX qY qZ : Fin n → ℝ) {q : ℝ},\n  0 ≤ q →\n    q ≤ 1 →\n      (∀ (j : Fin n), |qX j| ≤ q) →\n        (∀ (j : Fin n), |qY j| ≤ q) →\n          (∀ (j : Fin n), |qZ j| ≤ q) →\n            ∀ {A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n              A.IsHermitian →\n                A.trace = 0 →\n                  QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq\n                      (QatlibQuantumMachineLearning.Papers.NoisePlateau20.tensorPauliChannel qX qY qZ A) ≤\n                    q ^ 2 * QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq A",
+    "statement_sha256": "68e2fde8864f27c5253f835b8d557ddefa2dfa2b10ecd01cb9955ce5fa43f3cf"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.theorem1_noisy_gradient_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/GradientSuppression.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression",
+    "note": "**Theorem 1 (Eqs. 11–12, Noise-Induced Barren Plateau)**:\nWhen the derivative `∂_{lm} C̃` decomposes over the Pauli terms `H_lm = ∑_{ν ∈ T} η_ν P_ν`\ninto shifted branches `∂_{lm} C̃ = ∑_{ν ∈ T} η_ν (C_ν^+ - C_ν^-)` (via Supplementary Lemma 8),\nand each shifted branch concentrates around the same maximally mixed cost `c₀ = Tr(O)/2ⁿ`\nwith deviation at most `G = √(2 ln 2) N_O ‖ω‖_∞ √n q^(cL + 1)` (by Lemma 1), the shared\ncenter `c₀` cancels and yields:\n`|∂_{lm} C̃| ≤ √(8 ln 2) · N_O · ‖ω‖_∞ · (∑_{ν ∈ T} |η_ν|) · √n · q^(cL + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem theorem1_noisy_gradient_bound : ∀ {I : Type u_1} (T : Finset I) (η cPlus cMinus : I → ℝ) (c₀ : ℝ) {n L : ℕ} {q N_O ωMax : ℝ},\n  (∀ ν ∈ T, |cPlus ν - c₀| ≤ √(2 * Real.log 2) * N_O * ωMax * √↑n * q ^ (1 / (2 * Real.log 2) * ↑L + 1)) →\n    (∀ ν ∈ T, |cMinus ν - c₀| ≤ √(2 * Real.log 2) * N_O * ωMax * √↑n * q ^ (1 / (2 * Real.log 2) * ↑L + 1)) →\n      |∑ ν ∈ T, η ν * (cPlus ν - cMinus ν)| ≤\n        (√(8 * Real.log 2) * N_O * ωMax * ∑ ν ∈ T, |η ν|) * √↑n * q ^ (1 / (2 * Real.log 2) * ↑L + 1)",
+    "statement_sha256": "82177a54abfeeb8b1f5cfca0ab447205d81dcac43c437033c2f5d312e8277f2c"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.trace_pauliBool_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "Single-qubit Pauli trace orthogonality: `Tr(pauliBool a * pauliBool b) = if a = b then 2 else 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c004"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem trace_pauliBool_mul : ∀ (a b : Fin 4),\n  (Qatlib.Concepts.GateVocabulary.GateVocab.pauliBool a * Qatlib.Concepts.GateVocabulary.GateVocab.pauliBool b).trace =\n    if a = b then 2 else 0",
+    "statement_sha256": "5aaa64135c450e1c483ca8253ec908242278a7cc58584c282804da0a2da56651"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisePlateau20.trace_pauliWord_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisePlateau20/PauliNoiseContraction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction",
+    "note": "Tensor-product Pauli orthogonality:\n`Tr(pauliWord u * pauliWord w) = if u = w then 2^n else 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c004"
+        ],
+        "paper_id": "NoisePlateau20"
+      }
+    ],
+    "statement": "theorem trace_pauliWord_mul : ∀ {n : ℕ} (u w : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord u * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w).trace =\n    if u = w then 2 ^ n else 0",
+    "statement_sha256": "946589e7475d78a21eb4839c20bb038c1cd5ea2ad845de5d86ff5d618a1add3e"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.norm_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",

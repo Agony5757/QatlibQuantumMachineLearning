@@ -6,10 +6,10 @@
     "version": "v1",
     "sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c"
   },
-  "status": "uniform_subset_expectation_checked_locally",
+  "status": "fixed_size_and_pilot_boundary_checked_locally",
   "evidence": {
-    "lean_commit": "e2344b10efe7b33ad6144d49d8349ab08b2ef257",
-    "consumer_path": "verification/SubsetExpectationConsumer.lean"
+    "lean_commit": "b019d8b773c7c2a1eddcb859f9639d77f6db50f6",
+    "consumer_path": "verification/KernelPilotConsumer.lean"
   },
   "core_targets": [
     {
@@ -134,6 +134,26 @@
         "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
         "statement": "theorem choose_ratio_le_pow : ∀ {m d t : ℕ}, 0 < d → m ≤ d → t ≤ d → ↑(m.choose t) / ↑(d.choose t) ≤ (↑m / ↑d) ^ t",
         "note": "The hypergeometric miss fraction is bounded by the corresponding\nwith-replacement miss probability."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "If a pilot axis reaches the selected threshold, the final maximum does as\nwell whenever the final sample retains the pilot axes.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_target_le_final_score",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
+        "statement": "theorem pilot_target_le_final_score : ∀ {J : Type u_1} {pilot final : Finset J},\n  pilot ⊆ final →\n    ∀ (nonempty : final.Nonempty) (score : J → ℝ) (η : ℝ),\n      (∃ j ∈ pilot, η ≤ score j) →\n        η ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampledAxisScore final nonempty score",
+        "note": "If a pilot axis reaches the selected threshold, the final maximum does as\nwell whenever the final sample retains the pilot axes."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "For a binary dataset with four axes and one perfect axis, a possible\none-element pilot has a good-axis fraction of one, while the population has\nfraction one quarter. The uniform pilot draws this perfect axis with\nprobability one quarter.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.pilot_fraction_can_overestimate",
+        "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction",
+        "statement": "theorem pilot_fraction_can_overestimate : let good := fun axis =>\n  1 ≤\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.oneGoodAxis id axis;\n{0} ∈ Finset.powersetCard 1 Finset.univ ∧\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction {0} good = 1 ∧\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction Finset.univ good = 1 / 4 ∧\n      QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability Finset.univ good 1 = 1 / 4",
+        "note": "For a binary dataset with four axes and one perfect axis, a possible\none-element pilot has a good-axis fraction of one, while the population has\nfraction one quarter. The uniform pilot draws this perfect axis with\nprobability one quarter."
       }
     }
   ]

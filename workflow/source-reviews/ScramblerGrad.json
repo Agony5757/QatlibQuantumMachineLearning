@@ -70,15 +70,21 @@
           "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments",
           "statement": "theorem measure_design_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  (μ : MeasureTheory.Measure ↥𝐔[N]) [MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure μ →\n    ∀ (H G : Matrix N N ℂ),\n      G.IsHermitian →\n        ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n          (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n            ∫ (v : ↥𝐔[N]),\n                deriv\n                  (fun t =>\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                      (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n                  θ ∂μ =\n              0",
           "note": "Proposition 1 for a probability design. The target-averaged actual\ngradient is zero under the first matrix-entry Haar moment."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_mean_gradient_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarFirstMoment",
+          "statement": "theorem normalized_haar_mean_gradient_zero : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (H G : Matrix N N ℂ),\n  G.IsHermitian →\n    ∀ (U : ℝ → ↥𝐔[N]) (θ : ℝ) (ψ : N → ℂ),\n      (∀ (i j : N), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n        ∫ (v : ↥𝐔[N]),\n            deriv\n              (fun t =>\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost H\n                  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity ψ) (U t) v)\n              θ ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n          0",
+          "note": "Proposition 1 for targets drawn from the normalized Haar measure on the\ncomplex unitary group. The integrand is the actual derivative of the cost."
         }
       ],
-      "gap": "The mean and variance formulas hold for probability measures satisfying the integrable first and second raw Haar moment equations. Normalized Haar measure itself has not yet been shown to satisfy the two moment equations in Lean."
+      "gap": "For normalized Haar, the first conjugation moment and Proposition 1 are proved. The Haar integrands for Eq. (A1) are integrable. The second raw matrix-entry equality and the corresponding normalized-Haar specialization of Eq. (9) remain open."
     }
   ],
-  "status": "continuous_probability_design_moments_checked_locally",
+  "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "50b0455fa53e4c310a88ad06318ebe357d35dc31",
-    "consumer_path": "verification/ProbabilityMomentsConsumer.lean"
+    "lean_commit": "d83954fb905edf741e16dbee1ca3e0735ee1b0a2",
+    "consumer_path": "verification/HaarFirstMomentConsumer.lean"
   },
   "errata": [
     {
@@ -289,6 +295,76 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments",
         "statement": "theorem two_copy_twirl_measure_apply : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  {μ : MeasureTheory.Measure ↥𝐔[N]},\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (K : Matrix (N × N) (N × N) ℂ) (i j : N × N),\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure μ K i j =\n        (K.trace - (∑ a, K a a.swap) / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) * 1 i j +\n          (∑ a, K a a.swap - K.trace / ↑(Fintype.card N)) / (↑(Fintype.card N) ^ 2 - 1) *\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.copySwap i j",
         "note": "The raw second moment determines the two-copy conjugation map of the\ndistribution. The same trace-and-swap formula holds for a finite ensemble."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "The finite-dimensional unitary group is closed in the finite product\nof complex unit disks.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.complex_unitary_isCompact",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
+        "statement": "theorem complex_unitary_isCompact : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N], IsCompact ↑𝐔[N]",
+        "note": "The finite-dimensional unitary group is closed in the finite product\nof complex unit disks."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "Left multiplication preserves the normalized Haar measure.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.instIsMulLeftInvariantSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
+        "statement": "theorem instIsMulLeftInvariantSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar.IsMulLeftInvariant",
+        "note": "Left multiplication preserves the normalized Haar measure."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "The normalized Haar measure has total mass one.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.instIsProbabilityMeasureSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
+        "statement": "theorem instIsProbabilityMeasureSubtypeMatrixComplexMemSubmonoidUnitaryGroupNormalizedUnitaryHaar : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  MeasureTheory.IsProbabilityMeasure QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "The normalized Haar measure has total mass one."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "The first conjugation entries are integrable under the normalized Haar\nmeasure by continuity on the compact unitary group.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integrable_haar_conjugation_entry",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
+        "statement": "theorem integrable_haar_conjugation_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (H : Matrix N N ℂ) (i j : N),\n  MeasureTheory.Integrable (fun v => (↑v * H * (↑v).conjTranspose) i j)\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "The first conjugation entries are integrable under the normalized Haar\nmeasure by continuity on the compact unitary group."
+      }
+    },
+    {
+      "id": "s024",
+      "note": "The entries of the raw two-copy expression in Eq. (A1) are integrable\nunder normalized Haar measure.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integrable_haar_two_copy_entry",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
+        "statement": "theorem integrable_haar_two_copy_entry : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]] (i j a b : N × N),\n  MeasureTheory.Integrable\n    (fun v =>\n      have W := Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑v ↑v;\n      W i a * star (W j b))\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "The entries of the raw two-copy expression in Eq. (A1) are integrable\nunder normalized Haar measure."
+      }
+    },
+    {
+      "id": "s025",
+      "note": "Normalized Haar measure has the first moment in Proposition 1. Left\ntranslation by a sign flip kills off-diagonal entries, permutation\ninvariance makes the diagonal entries equal, and trace fixes their value.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalized_haar_matches_first_moment",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarFirstMoment",
+        "statement": "theorem normalized_haar_matches_first_moment : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] [inst_2 : MeasurableSpace ↥𝐔[N]]\n  [inst_3 : BorelSpace ↥𝐔[N]],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesFirstMomentMeasure\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "Normalized Haar measure has the first moment in Proposition 1. Left\ntranslation by a sign flip kills off-diagonal entries, permutation\ninvariance makes the diagonal entries equal, and trace fixes their value."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "Each entry of a unitary matrix has norm at most one, as its column has\ntotal squared norm one.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.unitary_entry_norm_le_one",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar",
+        "statement": "theorem unitary_entry_norm_le_one : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (u : ↥𝐔[N]) (i j : N), ‖↑u i j‖ ≤ 1",
+        "note": "Each entry of a unitary matrix has norm at most one, as its column has\ntotal squared norm one."
       }
     }
   ]

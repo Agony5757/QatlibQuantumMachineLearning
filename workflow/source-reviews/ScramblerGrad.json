@@ -132,7 +132,7 @@
       "locator": "Appendix C, Theorem 5 and Eq. (C5)",
       "statement": "For the layered ansatz and source bounds on the measurement traces, reference eigenvalues and local generator, the generalized gradient variance is O(2^(-n)).",
       "status": "partial",
-      "gap": "The normalized-Haar and finite exact weighted design cases have a dimension bound for positive normalized mixtures of product reference measurements on entangled pure states. The finite design result now differentiates the elementary exponential layer with a fixed prefix and suffix, deriving the effective conjugate generator. The unrestricted signed product-decomposition case remains open. Appendix F variance is tracked separately.",
+      "gap": "The normalized-Haar and finite exact weighted design cases have a dimension bound for positive normalized mixtures of product reference measurements on entangled pure states. The finite design result now differentiates the elementary exponential layer with a fixed prefix and suffix, deriving the effective conjugate generator. The literal signed-weight reading is refuted in e005. The source does not explicitly require q to be nonnegative or impose a uniform absolute-weight budget. Appendix F variance is tracked separately.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_dilated_ensemble_variance_dim_le",
@@ -197,7 +197,7 @@
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "4362b25e495fd9ecab353d334504df102bdc7962",
+    "lean_commit": "6cc644c268eb422bd8a49426d8ee35042b238bd4",
     "consumer_path": "verification/GeneralizedCostConsumer.lean"
   },
   "errata": [
@@ -288,6 +288,43 @@
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.strong_approx_design_nonzero_mean",
           "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/ApproximateMeanCounterexample.lean"
+        }
+      ]
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "The printed normalization of the reference decomposition is insufficient if its coefficients can be signed.",
+      "source": {
+        "locator": "Appendix C, Theorem 5, Eqs. (C3), (C5), and (C20)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.14808v3#page=10",
+          "https://arxiv.org/pdf/2009.14808v3#page=12"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In dimension d=2^n with trivial dilation and reference, take factors Z and −Z on the first qubit, identity on the others, and reference eigenvalue 1. Coefficients (1+d)/2 and (1−d)/2 sum to one and reconstruct dZ. The system-factor traces are zero and pair traces are bounded by d. The one-layer Pauli-X generator has squared norm one. The actual cost has exact normalized-Haar gradient variance 2d³/(d²−1) at the origin, at least 2d. The checked nonnegative product-decomposition result has separate hypotheses and excludes this example."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_decomposition",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SignedReferenceCounterexample.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_axis_generator_norm",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SignedReferenceCounterexample.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_haar_variance",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SignedReferenceCounterexample.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_qubit_variance",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SignedReferenceCounterexample.lean"
         }
       ]
     }
@@ -1071,6 +1108,56 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.LayeredGenerator",
         "statement": "theorem single_layer_circuit_list_product : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ) (hG : G.IsHermitian)\n  (front back : List ↥𝐔[N]) (θ : ℝ),\n  (front ++ QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorExponential G hG θ :: back).prod =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.singleLayerCircuit G hG front.prod back.prod θ",
         "note": "In a list of gates, the circuit with one variable exponential is\nthe product of its fixed prefix, the varied gate, and its fixed suffix."
+      }
+    },
+    {
+      "id": "s079",
+      "note": "The normalized signed coefficients reconstruct the full observable.\nTheir Hermitian factors have zero trace and pair trace bounded by d.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_decomposition",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample",
+        "statement": "theorem signed_amplified_decomposition : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K],\n  ∑ r, QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedWeight r = 1 ∧\n    ∑ r,\n          ↑(QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedWeight r) •\n            QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedFactor r =\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedObservable ∧\n      (∀ (r : Bool), (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedFactor r).IsHermitian) ∧\n        (∀ (r : Bool), (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedFactor r).trace = 0) ∧\n          ∀ (r s : Bool),\n            ‖(QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedFactor r *\n                    QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedFactor s).trace‖ ≤\n              ↑(Fintype.card (Bool × K))",
+        "note": "The normalized signed coefficients reconstruct the full observable.\nTheir Hermitian factors have zero trace and pair trace bounded by d."
+      }
+    },
+    {
+      "id": "s080",
+      "note": "The first-qubit witness has variance 2d³/(d²−1) under normalized\nHaar for the actual learned cost.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_haar_variance",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample",
+        "statement": "theorem signed_amplified_haar_variance : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] [Nonempty K] [inst_3 : MeasurableSpace ↥𝐔[Bool × K]]\n  [inst_4 : BorelSpace ↥𝐔[Bool × K]] (k : K),\n  have g := fun v =>\n    deriv\n      (fun θ =>\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedObservable\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedZeroBasis k))\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedAnsatz θ) v)\n      0;\n  ∫ (v : ↥𝐔[Bool × K]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n      (∫ (v : ↥𝐔[Bool × K]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^ 2 =\n    2 * ↑(Fintype.card (Bool × K)) ^ 3 / (↑(Fintype.card (Bool × K)) ^ 2 - 1)",
+        "note": "The first-qubit witness has variance 2d³/(d²−1) under normalized\nHaar for the actual learned cost."
+      }
+    },
+    {
+      "id": "s081",
+      "note": "The exact variance of this family grows at least linearly in the\ndimension, for any basis state on a nonempty additional system.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_haar_variance_ge_dimension",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample",
+        "statement": "theorem signed_amplified_haar_variance_ge_dimension : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] [Nonempty K] [inst_3 : MeasurableSpace ↥𝐔[Bool × K]]\n  [inst_4 : BorelSpace ↥𝐔[Bool × K]] (k : K),\n  have g := fun v =>\n    deriv\n      (fun θ =>\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedObservable\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedZeroBasis k))\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedAnsatz θ) v)\n      0;\n  2 * ↑(Fintype.card (Bool × K)) ≤\n    ∫ (v : ↥𝐔[Bool × K]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n      (∫ (v : ↥𝐔[Bool × K]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^ 2",
+        "note": "The exact variance of this family grows at least linearly in the\ndimension, for any basis state on a nonempty additional system."
+      }
+    },
+    {
+      "id": "s082",
+      "note": "For one plus m qubits, the actual Haar variance is at least twice\nthe dimension 2^(m+1), with the remaining qubits initially zero.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_amplified_qubit_variance",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample",
+        "statement": "theorem signed_amplified_qubit_variance : ∀ (m : ℕ) [inst : MeasurableSpace ↥𝐔[Bool × (Fin m → Bool)]] [inst_1 : BorelSpace ↥𝐔[Bool × (Fin m → Bool)]],\n  have g := fun v =>\n    deriv\n      (fun θ =>\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.learningCost\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedObservable\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.pureDensity\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedZeroBasis fun x => false))\n          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAmplifiedAnsatz θ) v)\n      0;\n  2 * 2 ^ (m + 1) ≤\n    ∫ (v : ↥𝐔[Bool × (Fin m → Bool)]),\n        g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n      (∫ (v : ↥𝐔[Bool × (Fin m → Bool)]),\n          g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n        2",
+        "note": "For one plus m qubits, the actual Haar variance is at least twice\nthe dimension 2^(m+1), with the remaining qubits initially zero."
+      }
+    },
+    {
+      "id": "s083",
+      "note": "The local Pauli generator of the witness has squared operator norm one.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_axis_generator_norm",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample",
+        "statement": "theorem signed_axis_generator_norm : ∀ {K : Type u_1} [inst : Fintype K] [inst_1 : DecidableEq K] [Nonempty K],\n  ‖QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedAxisX ^ 2‖ = 1",
+        "note": "The local Pauli generator of the witness has squared operator norm one."
       }
     }
   ]

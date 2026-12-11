@@ -635,6 +635,22 @@
     "statement": "theorem tolerance_nonneg : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (self : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery I), 0 ≤ self.tolerance",
     "statement_sha256": "baee39e2e2ac490f871347f0bf6871f6acc4c94ba7b2d5f2c44e28badb5eaa53"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/AdaptiveQueries.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries",
+    "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem adaptive_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S),\n        (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (test.query s i history).tolerance = τ) →\n          (∑ s,\n                if\n                    test.decide s (test.transcript s QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply) =\n                      true then\n                  p s\n                else 0) ≤\n              δ →\n            (∀ a ∈ C,\n                ∀\n                  (oracle :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n) →\n                      ℝ),\n                  (∀\n                      (q :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                          (Qatlib.Foundations.PureStateMath.Reg n)),\n                      q.accepts\n                        (CPTPMap.replacement\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                        (oracle q)) →\n                    (∑ s, if test.decide s (test.transcript s oracle) = false then p s else 0) ≤ δ) →\n              ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+    "statement_sha256": "37a7c8b0f79028c568af447e102f076766a45e4ac54087a6f5dda7851ef600ed"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PredictionReduction.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionReduction",

@@ -6,7 +6,7 @@
     "kind": "paper",
     "version": "v4"
   },
-  "status": "finite_pauli_model_checked_locally",
+  "status": "finite_adaptive_pauli_test_checked_locally",
   "core_targets": [
     {
       "id": "c001",
@@ -64,7 +64,7 @@
       "locator": "Theorem 1, Eq. (32), p. 10; Proposition 1, p. 11",
       "statement": "For every set of M nonidentity Pauli observables, the specified mean-square recovery task has query complexity Ω(Mτ²/ε²) at tolerance τ under the source's constant success requirement.",
       "status": "partial",
-      "gap": "The deterministic adaptive-path reduction and the finite randomized counting lower bound under explicit null and alternative failure-event control are proved. The complete randomized learning strategy and the arbitrary input-distribution model remain open.",
+      "gap": "A fixed-length test with finitely many weighted seeds makes actual adaptive queries and receives replies from a common admissible oracle. Ordinary null and alternative testing guarantees imply the Pauli counting bound without a separate failure-event premise. The finite-input RMS reduction remains available separately. The proof does not yet connect an entire randomized average-case learner to this test, allow arbitrary input distributions, or verify the local-Clifford upper bound.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.deterministic_pauli_query_lower_bound",
@@ -77,6 +77,12 @@
           "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting",
           "statement": "theorem randomized_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀\n        (queries :\n          S →\n            Fin t →\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                (Qatlib.Foundations.PureStateMath.Reg n)),\n        (∀ (s : S) (i : Fin t), (queries s i).tolerance = τ) →\n          ∀ (verdict : S → Bool),\n            (∑ s, if verdict s = true then p s else 0) ≤ δ →\n              (∀ a ∈ C,\n                  (∑ s,\n                      if\n                          verdict s = false ∧\n                            ∀ (i : Fin t),\n                              (queries s i).accepts\n                                (CPTPMap.replacement\n                                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (queries s i)) then\n                        p s\n                      else 0) ≤\n                    δ) →\n                ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
           "note": "Finite randomized null-transcript bound. The failure evidence for an\nalternative counts seeds on which its admissible oracle can follow the entire\nnull transcript and the verdict is still negative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries",
+          "statement": "theorem adaptive_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S),\n        (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (test.query s i history).tolerance = τ) →\n          (∑ s,\n                if\n                    test.decide s (test.transcript s QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply) =\n                      true then\n                  p s\n                else 0) ≤\n              δ →\n            (∀ a ∈ C,\n                ∀\n                  (oracle :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n) →\n                      ℝ),\n                  (∀\n                      (q :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                          (Qatlib.Foundations.PureStateMath.Reg n)),\n                      q.accepts\n                        (CPTPMap.replacement\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                        (oracle q)) →\n                    (∑ s, if test.decide s (test.transcript s oracle) = false then p s else 0) ≤ δ) →\n              ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
+          "note": "The finite randomized lower bound follows from ordinary testing guarantees\nagainst admissible oracles shared across all seeds. The failure-event estimate\nin the counting lemma is derived from the actual adaptive transcript."
         }
       ]
     },
@@ -197,7 +203,7 @@
     }
   ],
   "evidence": {
-    "lean_commit": "2ad7b52011f5259b5a872733c37f3d32a7bf9b2e",
-    "consumer_path": "verification/PauliPreparationConsumer.lean"
+    "lean_commit": "d4e4ffc742db34062cfa21a13327fef2eb928012",
+    "consumer_path": "verification/AdaptiveProcessConsumer.lean"
   }
 }

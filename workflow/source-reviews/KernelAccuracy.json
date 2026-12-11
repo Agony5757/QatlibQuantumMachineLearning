@@ -6,10 +6,10 @@
     "version": "v1",
     "sha256": "2160f130ea37475f5391e82eeb8cc0d1dfdf0c146debc77b233bd04181e4293c"
   },
-  "status": "without_replacement_checked_locally",
+  "status": "uniform_subset_expectation_checked_locally",
   "evidence": {
-    "lean_commit": "65c0b46c53118d762557b1a15d7cb97710f21b68",
-    "consumer_path": "verification/KernelQuantileConsumer.lean"
+    "lean_commit": "e2344b10efe7b33ad6144d49d8349ab08b2ef257",
+    "consumer_path": "verification/SubsetExpectationConsumer.lean"
   },
   "core_targets": [
     {
@@ -32,7 +32,7 @@
       "locator": "Theorem 2",
       "statement": "Restricting the search to any subset of Pauli-feature axes yields a lower bound on the full generalized minimum accuracy.",
       "status": "partial",
-      "gap": "The deterministic inequality is proved for nonempty samples. Monotonicity of expected accuracy as sample size increases is open.",
+      "gap": "The deterministic bound is proved for nonempty samples. The source does not specify an empty-sample maximum.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.sampled_axis_accuracy_le_optimum",
@@ -81,6 +81,36 @@
           "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",
           "statement": "theorem axis_quantile_coverage_of_log_samples : ∀ {J : Type u_1} (axes : Finset J) (good : J → Prop) [inst : DecidablePred good],\n  axes.Nonempty →\n    ∀ {p δ : ℝ},\n      0 < p →\n        0 < δ →\n          p ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.goodAxisFraction axes good →\n            ∀ t ≤ axes.card,\n              Real.log (1 / δ) / p ≤ ↑t →\n                1 - δ ≤ QatlibQuantumMachineLearning.Papers.KernelAccuracy.axisHitProbability axes good t",
           "note": "With a positive lower bound p on the fraction of good axes, the\nsample-size threshold of Corollary 1 gives failure probability at most δ."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Theorem 2, p. 6, expectation clause",
+      "statement": "For a subset chosen uniformly without replacement from the feature axes, the expected maximum of the per-axis optimal empirical accuracies is nondecreasing as a positive sample size increases up to the full population.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_mono",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation",
+          "statement": "theorem uniform_subset_expectation_mono : ∀ {J : Type u_1} (axes : Finset J) (score : J → ℝ) {r t : ℕ},\n  0 < r →\n    r ≤ t →\n      t ≤ axes.card →\n        QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniformSubsetExpectation axes score r ≤\n          QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniformSubsetExpectation axes score t",
+          "note": "For Theorem 2, the expected maximum score is nondecreasing as the size of\na nonempty uniform sample increases."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Theorem 2, p. 6, endpoint clause",
+      "statement": "At the full set of feature axes, the expectation of the sampled maximum equals the full generalized minimum accuracy.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniform_subset_expectation_full_eq_min_axis_accuracy",
+          "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation",
+          "statement": "theorem uniform_subset_expectation_full_eq_min_axis_accuracy : ∀ {J : Type u_1} {S : Type u_2} [inst : Fintype S] [inst_1 : Fintype J] [Nonempty S] [Nonempty J] (features : S → J → ℝ)\n  (label : S → Bool),\n  QatlibQuantumMachineLearning.Papers.KernelAccuracy.uniformSubsetExpectation Finset.univ\n      (QatlibQuantumMachineLearning.Papers.KernelAccuracy.coordinateAccuracy features label) (Fintype.card J) =\n    QatlibQuantumMachineLearning.Papers.KernelAccuracy.minAxisAccuracy features label",
+          "note": "At full sample size, Theorem 2's estimator has expectation exactly the\ngeneralized minimum accuracy across all feature axes."
         }
       ]
     }

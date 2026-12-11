@@ -132,7 +132,7 @@
       "locator": "Appendix C, Theorem 5 and Eq. (C5)",
       "statement": "For the layered ansatz and source bounds on the measurement traces, reference eigenvalues and local generator, the generalized gradient variance is O(2^(-n)).",
       "status": "partial",
-      "gap": "The normalized-Haar and finite exact weighted design cases are proved for a finite nonnegative normalized mixture of product reference measurements and entangled pure states. The theorem includes the same original cost, finite spectral expansion, raw second moment criterion, and the local generator-square budget after unitary conjugation. An arbitrary signed product decomposition is not controlled by signed normalization alone. Effective generators constructed directly from primitive layers and the approximate-design bounded-error statement in Appendix F remain open.",
+      "gap": "The normalized-Haar and finite exact weighted design cases have a dimension bound for positive normalized mixtures of product reference measurements on entangled pure states. The finite design result now differentiates the elementary exponential layer with a fixed prefix and suffix, deriving the effective conjugate generator. The unrestricted signed product-decomposition case remains open. Appendix F variance is tracked separately.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.haar_dilated_ensemble_variance_dim_le",
@@ -169,6 +169,12 @@
           "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition",
           "statement": "theorem measure_product_reference_variance_dim_le : ∀ {R : Type u_2} [inst : Fintype R] [inst_1 : DecidableEq R] {S : Type u_3} {D : Type u_4} [inst_2 : Fintype S]\n  [inst_3 : DecidableEq S] [inst_4 : Fintype D] [inst_5 : DecidableEq D] {I : Type u_5} [inst_6 : Fintype I]\n  [Nonempty (S × D)] [inst_8 : MeasurableSpace ↥𝐔[S]] [BorelSpace ↥𝐔[S]] (μ : MeasureTheory.Measure ↥𝐔[S])\n  [MeasureTheory.IsFiniteMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMomentMeasure μ →\n    ∀ (p : I → ℝ),\n      (∀ (i : I), 0 ≤ p i) →\n        ∑ i, p i = 1 →\n          ∀ (H : I → Matrix S S ℂ),\n            (∀ (i : I), (H i).IsHermitian) →\n              ∀ (K : I → Matrix R R ℂ) (hK : ∀ (i : I), (K i).IsHermitian) (G₀ G : Matrix (S × D) (S × D) ℂ),\n                G.IsHermitian →\n                  ∀ (V₀ : ↥𝐔[S × D]),\n                    G = ↑V₀ * G₀ * (↑V₀).conjTranspose →\n                      ∀ (U : ℝ → ↥𝐔[S × D]) (θ : ℝ) (ψ : I → (S × D) × R → ℂ),\n                        (∀ (i : I), ‖WithLp.toLp 2 (ψ i)‖ = 1) →\n                          (∀ (i j : S × D), HasDerivAt (fun t => ↑(U t) i j) ((-Complex.I • G * ↑(U θ)) i j) θ) →\n                            ∀ (A T W L : ℝ),\n                              0 ≤ T →\n                                (∀ (i : I), ‖(H i).trace‖ ≤ A * ↑(Fintype.card S)) →\n                                  (∀ (i j : I), ‖(H i * H j).trace‖ ≤ T * ↑(Fintype.card S)) →\n                                    (∀ (i : I) (r : R), |⋯.eigenvalues r| ≤ W) →\n                                      ‖G₀ ^ 2‖ ≤ L →\n                                        have g := fun v =>\n                                          deriv\n                                            (fun t =>\n                                              QatlibQuantumMachineLearning.Papers.ScramblerGrad.productReferenceEnsembleCost\n                                                p H K ψ (U t) v)\n                                            θ;\n                                        ∫ (v : ↥𝐔[S]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[S]), g v ∂μ) ^ 2 ≤\n                                          8 * W ^ 2 * (T + A ^ 2) * L / ↑(Fintype.card S)",
           "note": "The actual bound in the product-reference case of Eq. (C3) holds\nunder a finite target distribution matching the raw second Haar moment."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.finite_layered_reference_variance_dim_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.LayeredGenerator",
+          "statement": "theorem finite_layered_reference_variance_dim_le : ∀ {S : Type u_2} {D : Type u_3} {R : Type u_4} [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq D] [inst_4 : Fintype R] [inst_5 : DecidableEq R] {I : Type u_5} {J : Type u_6}\n  [inst_6 : Fintype I] [inst_7 : Fintype J] [Nonempty (S × D)] [inst_9 : MeasurableSpace ↥𝐔[S]] [BorelSpace ↥𝐔[S]]\n  (weight : J → ℝ) (target : J → ↥𝐔[S]),\n  (∀ (j : J), 0 ≤ weight j) →\n    ∑ j, weight j = 1 →\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.MatchesSecondMoment weight target →\n        ∀ (p : I → ℝ),\n          (∀ (i : I), 0 ≤ p i) →\n            ∑ i, p i = 1 →\n              ∀ (H : I → Matrix S S ℂ),\n                (∀ (i : I), (H i).IsHermitian) →\n                  ∀ (K : I → Matrix R R ℂ) (hK : ∀ (i : I), (K i).IsHermitian) (G : Matrix (S × D) (S × D) ℂ)\n                    (hG : G.IsHermitian) (P Q : ↥𝐔[S × D]) (θ : ℝ) (ψ : I → (S × D) × R → ℂ),\n                    (∀ (i : I), ‖WithLp.toLp 2 (ψ i)‖ = 1) →\n                      ∀ (A T W L : ℝ),\n                        0 ≤ T →\n                          (∀ (i : I), ‖(H i).trace‖ ≤ A * ↑(Fintype.card S)) →\n                            (∀ (i j : I), ‖(H i * H j).trace‖ ≤ T * ↑(Fintype.card S)) →\n                              (∀ (i : I) (r : R), |⋯.eigenvalues r| ≤ W) →\n                                ‖G ^ 2‖ ≤ L →\n                                  have g := fun v =>\n                                    deriv\n                                      (fun t =>\n                                        QatlibQuantumMachineLearning.Papers.ScramblerGrad.productReferenceEnsembleCost p\n                                          H K ψ\n                                          (QatlibQuantumMachineLearning.Papers.ScramblerGrad.singleLayerCircuit G hG P Q\n                                            t)\n                                          v)\n                                      θ;\n                                  ∑ j, weight j * g (target j) ^ 2 - (∑ j, weight j * g (target j)) ^ 2 ≤\n                                    8 * W ^ 2 * (T + A ^ 2) * L / ↑(Fintype.card S)",
+          "note": "For the finite product-reference setting of Theorem 5, the bound\nfor exact target designs applies to the actual elementary exponential\nlayer, with all other layers fixed."
         }
       ]
     },
@@ -191,7 +197,7 @@
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "2a296ba43d8162730d182162016bfcacc68b4e56",
+    "lean_commit": "4362b25e495fd9ecab353d334504df102bdc7962",
     "consumer_path": "verification/GeneralizedCostConsumer.lean"
   },
   "errata": [
@@ -1045,6 +1051,26 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DensityTwirl",
         "statement": "theorem weighted_rank_one_kernel_sub_psd : ∀ {α : Type u_1} {A : Type u_2} [inst : TopologicalSpace α] [CompactSpace α] [inst_2 : MeasurableSpace α] [BorelSpace α]\n  [inst_4 : Fintype A] (μ : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure μ] (w z : α → ℝ),\n  Continuous w →\n    Continuous z →\n      (∀ (a : α), w a ≤ z a) →\n        ∀ (x : α → A → ℂ),\n          (∀ (i : A), Continuous fun a => x a i) →\n            (QatlibQuantumMachineLearning.Papers.ScramblerGrad.weightedRankOneKernel μ z x -\n                QatlibQuantumMachineLearning.Papers.ScramblerGrad.weightedRankOneKernel μ w x).PosSemidef",
         "note": "A pointwise domination between densities gives the positive\nsemidefinite order of their averaged rank-one kernels."
+      }
+    },
+    {
+      "id": "s077",
+      "note": "Varying only the exponential gate gives the left tangent specified\nby the local generator conjugated by the fixed unitary prefix.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.single_layer_circuit_hasDerivAt",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.LayeredGenerator",
+        "statement": "theorem single_layer_circuit_hasDerivAt : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ) (hG : G.IsHermitian) (P Q : ↥𝐔[N])\n  (θ : ℝ) (i j : N),\n  have G' := ↑P * G * (↑P).conjTranspose;\n  HasDerivAt (fun t => ↑(QatlibQuantumMachineLearning.Papers.ScramblerGrad.singleLayerCircuit G hG P Q t) i j)\n    ((-Complex.I • G' * ↑(QatlibQuantumMachineLearning.Papers.ScramblerGrad.singleLayerCircuit G hG P Q θ)) i j) θ",
+        "note": "Varying only the exponential gate gives the left tangent specified\nby the local generator conjugated by the fixed unitary prefix."
+      }
+    },
+    {
+      "id": "s078",
+      "note": "In a list of gates, the circuit with one variable exponential is\nthe product of its fixed prefix, the varied gate, and its fixed suffix.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.single_layer_circuit_list_product",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.LayeredGenerator",
+        "statement": "theorem single_layer_circuit_list_product : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (G : Matrix N N ℂ) (hG : G.IsHermitian)\n  (front back : List ↥𝐔[N]) (θ : ℝ),\n  (front ++ QatlibQuantumMachineLearning.Papers.ScramblerGrad.generatorExponential G hG θ :: back).prod =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.singleLayerCircuit G hG front.prod back.prod θ",
+        "note": "In a list of gates, the circuit with one variable exponential is\nthe product of its fixed prefix, the varied gate, and its fixed suffix."
       }
     }
   ]

@@ -55,11 +55,12 @@ batch. Taking at least one also covers a vacuous confidence request. -/
 noncomputable def stabilizerQuerySamples (n k observables : ℕ) (accuracy δ : ℝ) : ℕ :=
   max 1 ⌈2 * Real.log (2 * pauliFeatureCap n k / (δ / observables)) / (accuracy / 2)^2⌉₊
 
-/-- The calibrated finite Algorithm 1 predictor attains the specified
+/-- For a uniform bound on the observable Pauli one-norms, the calibrated
+finite Algorithm 1 predictor attains the specified
 mean-square target simultaneously for the batch. The training cost is
 one query for each observable and each sample index, with tolerance
 one half of the calibrated coefficient accuracy. -/
-theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Nonempty J]
+theorem calibrated_pauli_batch_prediction_of_scale {n : ℕ} {J : Type*} [Fintype J] [Nonempty J]
     [MeasurableSpace (StabilizerDraw n)] [MeasurableSingletonClass (StabilizerDraw n)]
     [MeasurableSpace (MState (Reg n))]
     (ν : Measure (MState (Reg n))) [IsProbabilityMeasure ν]
@@ -68,9 +69,9 @@ theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Non
     (hCycle : ∀ site, MeasurePreserving (fun ρ => ρ.uConj (singleSiteAxisCycle site)) ν ν)
     (hMeas : ∀ p : Fin n → Fin 4, AEMeasurable (pauliStateFeature p) ν)
     (E : CPTPMap (Reg n) (Reg n)) (O : J → HermitianMat (Reg n) ℂ) (hO : ∀ j, ‖(O j).mat‖ ≤ 1)
+    (scale : ℝ) (hScale : ∀ j, observablePauliOneNorm (O j) ≤ scale)
     (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) :
     let k := calibratedPauliDegree ε
-    let scale := ∑ j, observablePauliOneNorm (O j)
     let accuracy := calibratedPauliAccuracy n k scale ε
     let τ := accuracy / 2
     let S := Fin (stabilizerQuerySamples n k (Fintype.card J) accuracy δ)
@@ -81,7 +82,7 @@ theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Non
       μ.real {draw | ∃ j, ε^2 < ∫ ρ, (inner ℝ (O j) (E ρ).M -
         pauliPrediction (learnedPauliCoefficient k accuracy (observablePauliOneNorm (O j))
           (draw j) (reply j (draw j))) ρ)^2 ∂ν} ≤ δ := by
-  intro k scale accuracy τ S μ reply hReply
+  intro k accuracy τ S μ reply hReply
   have hTail : (2/3 : ℝ)^(k+1) ≤ ε^2/2 := calibrated_pauli_degree_tail_le ε hε
   let count : ℝ := pauliFeatureCap n k
   let base : ℝ := (3 : ℝ)^k
@@ -117,12 +118,6 @@ theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Non
   let budget j := count * (base * accuracy *
     max 2 (1 + 2 * Real.sqrt base * observablePauliOneNorm (O j)))^2 + (2/3 : ℝ)^(k+1)
   have hBudget (j : J) : budget j ≤ ε^2 := by
-    have hScale : observablePauliOneNorm (O j) ≤ scale := by
-      change _ ≤ ∑ i, observablePauliOneNorm (O i)
-      apply Finset.single_le_sum _ (Finset.mem_univ j)
-      intro i _
-      unfold observablePauliOneNorm
-      positivity
     have hSmall (j : J) : 0 ≤ base * accuracy *
         max 2 (1 + 2 * Real.sqrt base * observablePauliOneNorm (O j)) :=
       mul_nonneg (mul_nonneg hBase.le hAccuracy.le) ((by norm_num : (0:ℝ) ≤ 2).trans (le_max_left _ _))
@@ -131,7 +126,7 @@ theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Non
       unfold factor
       rw [mul_right_comm base _ accuracy]
       apply mul_le_mul_of_nonneg_left _ (mul_nonneg hBase.le hAccuracy.le)
-      exact max_le_max le_rfl (add_le_add le_rfl (mul_le_mul_of_nonneg_left hScale (by positivity)))
+      exact max_le_max le_rfl (add_le_add le_rfl (mul_le_mul_of_nonneg_left (hScale j) (by positivity)))
     have hErrSq := (sq_le_sq₀ (hSmall j) (mul_nonneg hFactor.le hAccuracy.le)).2 hErr
     have hExact : count * (factor * accuracy)^2 = ε^2/2 := by
       have hVal : factor * accuracy = ε/root := by
@@ -153,5 +148,38 @@ theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Non
       exact ⟨j, lt_of_le_of_lt (hBudget j) hj⟩
     _ ≤ δ := learned_channel_batch_failure_le_delta ν hPauli hCycle hMeas E O hO k
       accuracy τ δ hτ hδ hMarginPos.le hSamples reply (hReply hτ)
+
+/-- The calibrated finite Algorithm 1 predictor attains the specified
+mean-square target simultaneously for the batch. The training cost is
+one query for each observable and each sample index, with tolerance
+one half of the calibrated coefficient accuracy. -/
+theorem calibrated_pauli_batch_prediction {n : ℕ} {J : Type*} [Fintype J] [Nonempty J]
+    [MeasurableSpace (StabilizerDraw n)] [MeasurableSingletonClass (StabilizerDraw n)]
+    [MeasurableSpace (MState (Reg n))]
+    (ν : Measure (MState (Reg n))) [IsProbabilityMeasure ν]
+    (hPauli : ∀ site axis,
+      MeasurePreserving (fun ρ => ρ.uConj (singleSitePauliUnitary site axis)) ν ν)
+    (hCycle : ∀ site, MeasurePreserving (fun ρ => ρ.uConj (singleSiteAxisCycle site)) ν ν)
+    (hMeas : ∀ p : Fin n → Fin 4, AEMeasurable (pauliStateFeature p) ν)
+    (E : CPTPMap (Reg n) (Reg n)) (O : J → HermitianMat (Reg n) ℂ) (hO : ∀ j, ‖(O j).mat‖ ≤ 1)
+    (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) :
+    let k := calibratedPauliDegree ε
+    let scale := ∑ j, observablePauliOneNorm (O j)
+    let accuracy := calibratedPauliAccuracy n k scale ε
+    let τ := accuracy / 2
+    let S := Fin (stabilizerQuerySamples n k (Fintype.card J) accuracy δ)
+    let μ := Measure.pi (fun _ : J => Measure.pi (fun _ : S => stabilizerDrawLaw n))
+    ∀ reply : J → (S → StabilizerDraw n) → S → ℝ,
+      (∀ (hτ : 0 ≤ τ) j draw s, (stabilizerProcessQuery (O j) (hO j) τ hτ (draw s)).accepts
+        E (reply j draw s)) →
+      μ.real {draw | ∃ j, ε^2 < ∫ ρ, (inner ℝ (O j) (E ρ).M -
+        pauliPrediction (learnedPauliCoefficient k accuracy (observablePauliOneNorm (O j))
+          (draw j) (reply j (draw j))) ρ)^2 ∂ν} ≤ δ := by
+  refine calibrated_pauli_batch_prediction_of_scale ν hPauli hCycle hMeas E O hO _ ?_ ε δ hε hδ
+  intro j
+  apply Finset.single_le_sum _ (Finset.mem_univ j)
+  intro i _
+  unfold observablePauliOneNorm
+  positivity
 
 end QatlibQuantumMachineLearning.Papers.ProcessShadow23

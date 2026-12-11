@@ -50,7 +50,9 @@ private theorem trace_kron_identity_mul {I J : Type*} [Fintype I] [Fintype J] [D
   rw [Finset.sum_comm]
   simp only [Finset.mul_sum]
 
-private theorem extend_pauli_support_entries (sites : Finset (Fin n))
+/-- After splitting the register, extending a Pauli word by identities
+is its tensor product with the identity on the complementary sites. -/
+theorem extend_pauli_support_entries (sites : Finset (Fin n))
     (p : Fin sites.card → Fin 4) (x y : Reg n) :
     pauliWord (extendPauliSupport sites p) x y =
       (pauliWord p ⊗ₖ (1 : Matrix ({i : Fin n // i ∉ sites} → Bool)

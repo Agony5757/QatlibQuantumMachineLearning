@@ -191,7 +191,7 @@
       "locator": "Appendix F, Eqs. (F1)–(F4) and concluding paragraph",
       "statement": "For a target distribution satisfying (F2), the gradient variance agrees with the exact-design case up to the multiplicative approximation factor stated in Appendix F.",
       "status": "partial",
-      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The variance assertion for larger dimensions remains open.",
+      "gap": "The one-qubit actual learning gradient obeys the centered variance bounds with factors 1 − ε and 1 + ε directly under the two-copy complete-positivity order in (F2). Both target ensembles use their own means. The two-qubit counterexample e006 refutes the lower comparison at epsilon 3/8. The upper comparison in general dimension remains open.",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.qubit_strong_design_gradient_variance",
@@ -204,7 +204,7 @@
   ],
   "status": "normalized_haar_first_moment_and_gradient_checked_locally",
   "evidence": {
-    "lean_commit": "46b2d7aa9791b2f39bad947258a5f8911b577d0c",
+    "lean_commit": "e8a9f26d971ae706f8210620379b21e4e1f77938",
     "consumer_path": "verification/ApproximateVarianceConsumer.lean"
   },
   "errata": [
@@ -344,6 +344,30 @@
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.signed_spanning_haar_qubit_variance",
           "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/SignedReferenceCounterexample.lean"
+        }
+      ]
+    },
+    {
+      "id": "e006",
+      "claims": [
+        "c009"
+      ],
+      "classification": "counterexample",
+      "summary": "The lower multiplicative variance comparison in Appendix F fails for a two-qubit strong approximate design.",
+      "source": {
+        "locator": "Appendix F, Eqs. (F1)–(F2) and concluding paragraph",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2009.14808v3#page=15"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The normalized ensemble of phase-permuted Walsh targets satisfies both complete-positivity inequalities (F2) at epsilon 3/8. The same physical unitary learning cost has centered gradient variance 0 for this ensemble and 1/10 for Haar, contradicting the lower factor 5/8. The reciprocal-factor lower reading also fails. The upper bound at general dimension remains open."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_variance_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshChoiOrder.lean"
         }
       ]
     }
@@ -1227,6 +1251,186 @@
         "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample",
         "statement": "theorem signed_training_probabilities : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K],\n  0 < QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedTrainingWeight ∧\n    ∑ _i, QatlibQuantumMachineLearning.Papers.ScramblerGrad.signedTrainingWeight = 1",
         "note": "Uniform training probabilities are strictly positive and sum to one."
+      }
+    },
+    {
+      "id": "s089",
+      "note": "Integration against the Walsh law is the normalized finite sum over all samples.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.integral_walshEnsemble",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem integral_walshEnsemble : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (f : ↥𝐔[Fin 4] → ℂ),\n  ∫ (v : ↥𝐔[Fin 4]), f v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble =\n    (↑(Fintype.card QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshSample))⁻¹ *\n      ∑ ω, f (QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTarget ω)",
+        "note": "Integration against the Walsh law is the normalized finite sum over all samples."
+      }
+    },
+    {
+      "id": "s090",
+      "note": "The actual gradient of the two-qubit witness is the difference of\ntwo squared moduli in the first column of the target unitary.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_gradient",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient",
+        "statement": "theorem two_qubit_flat_gradient : ∀ (v : ↥𝐔[Fin 4]),\n  deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0 =\n    ‖↑v 0 0‖ ^ 2 - ‖↑v 1 0‖ ^ 2",
+        "note": "The actual gradient of the two-qubit witness is the difference of\ntwo squared moduli in the first column of the target unitary."
+      }
+    },
+    {
+      "id": "s091",
+      "note": "Haar gives positive centered variance for the same two-qubit learning\ncost whose gradient vanishes on flat targets.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_haar_variance",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient",
+        "statement": "theorem two_qubit_flat_haar_variance : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]],\n  have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n  ∫ (v : ↥𝐔[Fin 4]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar -\n      (∫ (v : ↥𝐔[Fin 4]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^ 2 =\n    1 / 10",
+        "note": "Haar gives positive centered variance for the same two-qubit learning\ncost whose gradient vanishes on flat targets."
+      }
+    },
+    {
+      "id": "s092",
+      "note": "The centered gradient variance is zero when the first two entries of\nthe first target column have equal moduli almost surely.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_flat_variance_zero",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient",
+        "statement": "theorem two_qubit_flat_variance_zero : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] (μ : MeasureTheory.Measure ↥𝐔[Fin 4]),\n  (∀ᵐ (v : ↥𝐔[Fin 4]) ∂μ, ‖↑v 0 0‖ = ‖↑v 1 0‖) →\n    have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n    ∫ (v : ↥𝐔[Fin 4]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[Fin 4]), g v ∂μ) ^ 2 = 0",
+        "note": "The centered gradient variance is zero when the first two entries of\nthe first target column have equal moduli almost surely."
+      }
+    },
+    {
+      "id": "s093",
+      "note": "The Haar reference map is the two-copy conjugation with normalized Haar measure.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_haar_twirl_measure",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder",
+        "statement": "theorem two_qubit_haar_twirl_measure : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]] (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl M =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar M",
+        "note": "The Haar reference map is the two-copy conjugation with normalized Haar measure."
+      }
+    },
+    {
+      "id": "s094",
+      "note": "The Walsh ensemble and normalized Haar refute the dimension-four lower\nvariance comparison in Appendix F at epsilon three eighths. Each variance\nuses its own gradient mean for the same physical two-qubit cost.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.two_qubit_walsh_variance_counterexample",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder",
+        "statement": "theorem two_qubit_walsh_variance_counterexample : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]],\n  have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n  have var := fun μ => ∫ (v : ↥𝐔[Fin 4]), g v ^ 2 ∂μ - (∫ (v : ↥𝐔[Fin 4]), g v ∂μ) ^ 2;\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl -\n        (5 / 8) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl).IsCompletelyPositive ∧\n    ((11 / 8) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl -\n          QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl).IsCompletelyPositive ∧\n      var QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble = 0 ∧\n        var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar = 1 / 10 ∧\n          var QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble <\n            5 / 8 * var QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar",
+        "note": "The Walsh ensemble and normalized Haar refute the dimension-four lower\nvariance comparison in Appendix F at epsilon three eighths. Each variance\nuses its own gradient mean for the same physical two-qubit cost."
+      }
+    },
+    {
+      "id": "s095",
+      "note": "The finite Walsh ensemble is normalized.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble_probability",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walshEnsemble_probability : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]],\n  MeasureTheory.IsProbabilityMeasure QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble",
+        "note": "The finite Walsh ensemble is normalized."
+      }
+    },
+    {
+      "id": "s096",
+      "note": "In a block with distinct rows and columns, reversing only the column\npair gives the Choi coefficient minus one forty-eighth.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_crossed",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_crossed : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (a b c d : Fin 4),\n  a ≠ b →\n    c ≠ d →\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix ((a, b), c, d) ((a, b), d, c) = -1 / 48",
+        "note": "In a block with distinct rows and columns, reversing only the column\npair gives the Choi coefficient minus one forty-eighth."
+      }
+    },
+    {
+      "id": "s097",
+      "note": "With a repeated column, reversing the row pair preserves the diagonal Choi entry.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_crossed_repeated_col",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_crossed_repeated_col : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (a b c : Fin 4),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix ((a, b), c, c) ((b, a), c, c) = 1 / 16",
+        "note": "With a repeated column, reversing the row pair preserves the diagonal Choi entry."
+      }
+    },
+    {
+      "id": "s098",
+      "note": "With a repeated row, reversing the column pair preserves the diagonal Choi entry.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_crossed_repeated_row",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_crossed_repeated_row : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (a c d : Fin 4),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix ((a, a), c, d) ((a, a), d, c) = 1 / 16",
+        "note": "With a repeated row, reversing the column pair preserves the diagonal Choi entry."
+      }
+    },
+    {
+      "id": "s099",
+      "note": "Every diagonal of the Walsh second-moment Choi matrix is one sixteenth.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_diagonal",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_diagonal : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (x : (Fin 4 × Fin 4) × Fin 4 × Fin 4),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix x x = 1 / 16",
+        "note": "Every diagonal of the Walsh second-moment Choi matrix is one sixteenth."
+      }
+    },
+    {
+      "id": "s100",
+      "note": "The exact entries of the finite Walsh Choi matrix in ordered pair coordinates.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_formula",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_formula : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (x y : (Fin 4 × Fin 4) × Fin 4 × Fin 4),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix x y =\n    if (x.1 = y.1 ∨ x.1 = y.1.swap) ∧ (x.2 = y.2 ∨ x.2 = y.2.swap) then\n      if x.1.1 = x.1.2 ∨ x.2.1 = x.2.2 ∨ x = y ∨ x.1 = y.1.swap ∧ x.2 = y.2.swap then 1 / 16 else -1 / 48\n    else 0",
+        "note": "The exact entries of the finite Walsh Choi matrix in ordered pair coordinates."
+      }
+    },
+    {
+      "id": "s101",
+      "note": "The Walsh second-moment Choi matrix has zero entries whenever either\nthe row pair or the column pair changes as an unordered pair with repetitions.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_off_block",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_off_block : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (x y : (Fin 4 × Fin 4) × Fin 4 × Fin 4),\n  ¬(x.1 = y.1 ∨ x.1 = (y.1.2, y.1.1)) ∨ ¬(x.2 = y.2 ∨ x.2 = (y.2.2, y.2.1)) →\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix x y = 0",
+        "note": "The Walsh second-moment Choi matrix has zero entries whenever either\nthe row pair or the column pair changes as an unordered pair with repetitions."
+      }
+    },
+    {
+      "id": "s102",
+      "note": "Reversing both index pairs of one Choi coordinate gives the same column.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_choi_swap_both",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_choi_swap_both : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]] (x : (Fin 4 × Fin 4) × Fin 4 × Fin 4)\n  (a b c d : Fin 4),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix x ((b, a), d, c) =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl.choi_matrix x ((a, b), c, d)",
+        "note": "Reversing both index pairs of one Choi coordinate gives the same column."
+      }
+    },
+    {
+      "id": "s103",
+      "note": "The concrete Walsh ensemble obeys the multiplicative CP sandwich (F2) with\nepsilon three eighths relative to the normalized Haar two-copy map.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_completely_positive_sandwich",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder",
+        "statement": "theorem walsh_completely_positive_sandwich : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [inst_1 : BorelSpace ↥𝐔[Fin 4]],\n  (QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl -\n        (5 / 8) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl).IsCompletelyPositive ∧\n    ((11 / 8) • QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitHaarTwirl -\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl).IsCompletelyPositive",
+        "note": "The concrete Walsh ensemble obeys the multiplicative CP sandwich (F2) with\nepsilon three eighths relative to the normalized Haar two-copy map."
+      }
+    },
+    {
+      "id": "s104",
+      "note": "The chosen two-qubit cost has zero gradient variance under the actual\nfinite Walsh ensemble.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_ensemble_variance_zero",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_ensemble_variance_zero : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]],\n  have g := fun v => deriv (fun t => QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoQubitFlatCost t v) 0;\n  ∫ (v : ↥𝐔[Fin 4]), g v ^ 2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble -\n      (∫ (v : ↥𝐔[Fin 4]), g v ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble) ^ 2 =\n    0",
+        "note": "The chosen two-qubit cost has zero gradient variance under the actual\nfinite Walsh ensemble."
+      }
+    },
+    {
+      "id": "s105",
+      "note": "Every entry in a phase-permuted Walsh target has modulus one half.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_target_norm",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_target_norm : ∀ (ω : QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshSample) (i j : Fin 4),\n  ‖↑(QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTarget ω) i j‖ = 1 / 2",
+        "note": "Every entry in a phase-permuted Walsh target has modulus one half."
+      }
+    },
+    {
+      "id": "s106",
+      "note": "The Kraus sum is the physical two-copy twirl integrated over the normalized Walsh law.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.walsh_twirl_measure",
+        "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble",
+        "statement": "theorem walsh_twirl_measure : ∀ [inst : MeasurableSpace ↥𝐔[Fin 4]] [MeasurableSingletonClass ↥𝐔[Fin 4]]\n  (M : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n  QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshTwirl M =\n    QatlibQuantumMachineLearning.Papers.ScramblerGrad.twoCopyTwirlMeasure\n      QatlibQuantumMachineLearning.Papers.ScramblerGrad.walshEnsemble M",
+        "note": "The Kraus sum is the physical two-copy twirl integrated over the normalized Walsh law."
       }
     }
   ]

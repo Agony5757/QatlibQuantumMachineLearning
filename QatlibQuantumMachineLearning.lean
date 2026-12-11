@@ -1,6 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Concepts.PauliOverlap.Parseval
+public import QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence
 public import QatlibQuantumMachineLearning.Concepts.Probability.PositiveDeficit
 public import QatlibQuantumMachineLearning.Concepts.Probability.VarianceOrder
 public import QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm
@@ -52,6 +53,8 @@ public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerFeat
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.UniformResourceRates
+public import QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions
+public import QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament
 public import QatlibQuantumMachineLearning.Papers.QmlDataPower20.Upstream
 public import QatlibQuantumMachineLearning.Papers.QnnLearn20.Upstream
 public import QatlibQuantumMachineLearning.Papers.RobustQLearn14.Upstream

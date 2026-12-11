@@ -1,0 +1,30 @@
+import QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence
+import QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament
+import QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions
+
+open QatlibQuantumMachineLearning.Concepts.Probability
+open QatlibQuantumMachineLearning.Papers.QDistHard25
+
+#check @eventProb_scheffeSet_sub_eq_tvDist
+#check @abs_expect_sub_le_tvDist
+#check @tvDist_jointDist_eq_expect
+#check @tvDist_iidDist_le
+#check @klDiv_nonneg
+#check @two_mul_tvDist_sq_le_klDiv
+#check @scheffe_pairwise_winner_bound
+#check @yatracosScore_le
+#check @scheffe_yatracos_three_approx
+#check @exists_scheffe_yatracos_learner
+#check @claim518_ratioSeparated_mass_gap
+#check @approx_scheffe_distinguisher_advantage
+#check @distOWPuzz_iff_average_proper_qdl
+#check @proper_qdl_breaks_distOWPuzz
+#check @distOWPuzz_inverter_gives_proper_qdl
+#check @proper_qdl_markov_error_event
+#check @sample_product_tv_bound
+#check @kl_agnostic_iff_qmle_approx
+#check @kl_small_implies_tv_le_sqrt
+#check @four_mul_le_log_bernoulli_odds
+#check @pp_gap_to_qmle_separation
+#check @improper_classical_qdl_impossible_of_samp_separation
+#check @sampBQP_separation_from_agnostic_hardness

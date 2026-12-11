@@ -2,6 +2,7 @@ module
 
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries
+import QatlibQuantumMachineLearning.Concepts.PauliOverlap.Parseval
 
 /-! Mean-square prediction error in the Pauli feature basis. -/
 
@@ -13,7 +14,7 @@ namespace QatlibQuantumMachineLearning.Papers.ProcessShadow23
 
 open Qatlib.Foundations.PureStateMath (Reg)
 open Qatlib.Concepts.PauliClifford.PauliBasis (pauliWord)
-open QatlibQuantumMachineLearning.Papers.ExpLearnHuang21 (sum_sq_pauli_overlaps)
+open QatlibQuantumMachineLearning.Concepts.PauliOverlap (sum_sq_pauli_overlaps)
 open MeasureTheory
 open scoped Matrix.Norms.L2Operator
 

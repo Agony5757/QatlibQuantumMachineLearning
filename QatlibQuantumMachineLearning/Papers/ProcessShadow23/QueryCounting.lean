@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Union
+import QatlibQuantumMachineLearning.Concepts.PauliOverlap.Parseval
 
 /-! Counting the Pauli alternatives distinguishable at a given query tolerance. -/
 
@@ -69,7 +70,7 @@ theorem sum_pauli_reply_shift_sq_le {n : ℕ} (q : ProcessQuery (Reg n)) (ε : �
   have hd : 0 < d := by dsimp [d]; positivity
   have hAll : ∑ a, (overlap a)^2 ≤ d^2 := by
     rw [show (∑ a, overlap a ^ 2) = d * (Matrix.trace (q.observable.mat*q.observable.mat)).re by
-      exact sum_sq_pauli_overlaps _ q.observable.H]
+      exact QatlibQuantumMachineLearning.Concepts.PauliOverlap.sum_sq_pauli_overlaps _ q.observable.H]
     have hTrace : (Matrix.trace (q.observable.mat * q.observable.mat)).re = ‖q.observable‖^2 := by
       change RCLike.re (Matrix.trace (q.observable.mat * q.observable.mat)) = ‖q.observable‖^2
       rw [← HermitianMat.inner_eq_re_trace]

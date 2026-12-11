@@ -1,4 +1,4 @@
-"""Check the exact origin and namespace-only translation of each domain module."""
+"""Check the exact origin and namespace-only translation of the imported modules."""
 
 from hashlib import sha256
 import json
@@ -21,7 +21,12 @@ def main():
         original = Path(*module.split('.')).with_suffix('.lean')
         if path.as_posix() not in expected:
             raise SystemExit(f'Unexpected provenance path: {path}')
-        payload = path.read_bytes()
+        translation = row.get('translation_commit')
+        if translation:
+            subprocess.run(['git', 'merge-base', '--is-ancestor', translation, 'HEAD'], check=True)
+            payload = subprocess.check_output(['git', 'show', f'{translation}:{path.as_posix()}'])
+        else:
+            payload = path.read_bytes()
         if digest(payload) != row['new_sha256']:
             raise SystemExit(f'Local source differs from the provenance record: {path}')
         origin_source = origin / original

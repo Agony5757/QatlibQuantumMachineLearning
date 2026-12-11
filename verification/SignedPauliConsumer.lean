@@ -1,13 +1,24 @@
 module
 
 import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+import QatlibQuantumMachineLearning.Concepts.PauliOverlap.Parseval
 
 open Matrix
 open QatlibQuantumMachineLearning.Papers.ExpLearnHuang21
 open QatlibQuantumMachineLearning.Papers.InfoLearnHKP21
 open Qatlib.Foundations.PureStateMath (Reg)
 open Qatlib.Concepts.PauliClifford.PauliBasis (pauliWord)
-open scoped Classical ComplexOrder
+open scoped BigOperators Classical ComplexOrder
+
+example {n : ℕ} (A : Matrix (Reg n) (Reg n) ℂ) (hA : A.IsHermitian) :
+    (∑ a : Fin n → Fin 4, (trace (pauliWord a * A)).re ^ 2) =
+      (2 : ℝ) ^ n * (trace (A * A)).re :=
+  QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.sum_sq_pauli_overlaps A hA
+
+example {n : ℕ} (A : Matrix (Reg n) (Reg n) ℂ) (hA : A.IsHermitian) :
+    (∑ a : Fin n → Fin 4, (trace (pauliWord a * A)).re ^ 2) =
+      (2 : ℝ) ^ n * (trace (A * A)).re :=
+  QatlibQuantumMachineLearning.Concepts.PauliOverlap.sum_sq_pauli_overlaps A hA
 
 example {n t : ℕ} {O : Type*} [Fintype O]
     (hn : 0 < n) (policy : ConventionalPauliPolicy n t O)

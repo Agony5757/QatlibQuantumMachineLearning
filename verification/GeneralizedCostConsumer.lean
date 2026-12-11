@@ -5,6 +5,7 @@ import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DilatedVariance
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.GeneralizedCost
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.LayeredGenerator
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample
 
 open scoped BigOperators Matrix
 open MeasureTheory
@@ -29,6 +30,16 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check finite_unitary_targets_match_second_measure
 #check finite_product_reference_variance_dim_le
 #check finite_layered_reference_variance_dim_le
+
+/-- At two system qubits, the signed decomposition with a spanning
+training ensemble has actual Haar gradient variance at least eight. -/
+example [MeasurableSpace (Matrix.unitaryGroup (Bool × (Fin 1 → Bool)) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Bool × (Fin 1 → Bool)) ℂ)] :
+    let g := fun v => deriv (fun θ => signedSpanningCost (fun _ : Fin 1 => false) θ v) 0
+    8 ≤ (∫ v, (g v)^2 ∂normalizedUnitaryHaar) - (∫ v, g v ∂normalizedUnitaryHaar)^2 := by
+  have bound := signed_spanning_haar_qubit_variance 1
+  norm_num at bound
+  exact bound
 
 /-- An ordinary consumer can instantiate the approximate-design example
 with epsilon one half and obtain a mean actual derivative of one third. -/

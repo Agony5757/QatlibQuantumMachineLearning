@@ -56,3 +56,4 @@ public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.PureVariance
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment
+import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample

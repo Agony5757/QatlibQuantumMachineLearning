@@ -1,0 +1,298 @@
+{
+  "id": "QmlGeneral23",
+  "title": "Understanding quantum machine learning also requires rethinking generalization",
+  "authors": [
+    "Elies Gil-Fuster",
+    "Jens Eisert",
+    "Carlos Bravo-Prieto"
+  ],
+  "year": "2023",
+  "venue": "Nature Communications 15, 2277 (2024)",
+  "arxiv_id": "2306.13461",
+  "doi": "10.1038/s41467-024-45882-z",
+  "cite_key": "QmlGeneral23",
+  "source": {
+    "kind": "paper",
+    "sha256": "b0cf2b27ae6aee8e14819247c9d9a8076d2ab202b89fb6028c95cee3e114ea1b",
+    "url": "https://arxiv.org/pdf/2306.13461v2",
+    "version": "v2"
+  },
+  "summary": "The paper asks whether the generalization behavior of quantum machine learning models is explained by standard statistical learning theory. Through systematic randomization experiments it shows that state-of-the-art quantum neural networks, including a QCNN trained on ground states of a generalized cluster Hamiltonian with four phase labels, accurately fit random states and random label assignments, so complexity measures such as VC dimension, Rademacher complexity and their uniform relatives cannot account for the observed behavior. It complements these experiments with a theoretical construction: under a distinguishability condition requiring preparable state approximants, efficient computation of cross overlaps, and a well-conditioned cross matrix, polynomially many n-qubit states can be interpolated to arbitrary real labels by a polynomial-depth parameterized quantum circuit built from a SWAP-test-like overlap estimation and a state-conditioned inverse-preparation circuit, with a convex-programming procedure for finding suitable approximants. The conclusion is that good generalization may still occur with few data, but no guarantee can rest on properties of the model family alone.",
+  "claims": [
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c001",
+      "locator": "§II.A, PDF pp. 2–3, Eqs. (1)–(2)",
+      "statement": "Define the generalization gap as the absolute difference between expected and empirical risk. The source discusses perfect fitting and memorization, and prints a decomposition of risk into empirical risk plus that absolute gap."
+    },
+    {
+      "aspects": [
+        "circuit",
+        "math"
+      ],
+      "id": "c005",
+      "locator": "§II.C and §IV.A, PDF pp. 4–6, 10, Eqs. (3)–(6), Figs. 2–3",
+      "statement": "Uniform couplings in the square [−4,4]² select generalized cluster Hamiltonian ground states with four phase labels. The source QCNN alternates translation-sharing convolution gates with measured, outcome-controlled pooling. The two-qubit classifier predicts the minimum-probability label and minimizes the mean true-label probability."
+    },
+    {
+      "aspects": [
+        "asymptotic",
+        "resource"
+      ],
+      "id": "c006",
+      "locator": "§II.C, PDF p. 4; §III, pp. 9–10",
+      "statement": "Because each pooling layer removes a constant fraction of the registers and parameters are shared, the chosen QCNN family has logarithmic depth and parameter scaling with input qubit count."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c007",
+      "locator": "Generic uniform generalization bound and limitation, §II.D, PDF pp. 7–8, Eqs. (7)–(13)",
+      "statement": "A distribution-oblivious upper bound of the stated family-only form must allow the gap witnessed when a hypothesis fits independently uniform labels. For M classes, true risk is 1−1/M and a hypothesis with near-zero empirical risk forces a bound of that order where the bound applies."
+    },
+    {
+      "aspects": [
+        "asymptotic",
+        "circuit",
+        "math",
+        "resource"
+      ],
+      "id": "c008",
+      "locator": "Theorem 1, §II.E, PDF p. 8, Eqs. (14)–(15); Appendix A, pp. 15–16, Eqs. (A1)–(A11)",
+      "statement": "For N polynomially many n-qubit states whose Gram W_ij=tr(ρ_iρ_j) is invertible and well conditioned, choosing z=W⁻¹y and M_y=Σ_j z_jρ_j gives tr(ρ_iM_y)=y_i for arbitrary real labels. The paper gives a polynomial-depth circuit realization with access to copies."
+    },
+    {
+      "aspects": [
+        "circuit",
+        "math",
+        "resource"
+      ],
+      "id": "c009",
+      "locator": "Appendix A, PDF p. 16, after Eqs. (A10)–(A11)",
+      "statement": "Sample a training state with probability |z_j|/‖z‖₁, estimate its overlap with the target via a SWAP test with one control qubit, flip the score sign for negative z_j, and rescale by ‖z‖₁. The mean is the target overlap interpolation."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c010",
+      "locator": "Definition 1 and snapshot approximation example, §II.E, PDF pp. 8–9, Eq. (16)",
+      "statement": "The distinguishability condition requires preparable approximants ρ̂_j, efficient computation of all tr(ρ_iρ̂_j), and a well-conditioned cross matrix. The proposed snapshot example uses the physical mixture of U†|b⟩⟨b|U preparations without running the inverse shadow map."
+    },
+    {
+      "aspects": [
+        "asymptotic",
+        "circuit",
+        "math"
+      ],
+      "id": "c011",
+      "locator": "Theorem 2, §II.E, PDF p. 9, Eq. (17); Appendix B, pp. 16–18, Eqs. (B1)–(B8)",
+      "statement": "Under source distinguishability, solve the cross-matrix interpolation system and realize a fixed polynomial-depth parameterized-observable family that attains any real label vector as expectations on the supplied states."
+    },
+    {
+      "aspects": [
+        "circuit",
+        "math",
+        "resource"
+      ],
+      "id": "c012",
+      "locator": "Appendix B, PDF pp. 17–18, Eqs. (B9)–(B22)",
+      "statement": "Prepare the control amplitudes √p_j on ceil(log₂ N) qubits, apply U_j† conditioned on label j, measure the zero projector on input and signed basis observable on the control. Its mean is tr(ρ_i M̂_y)/‖ẑ‖₁, requiring classical rescaling to obtain y_i."
+    },
+    {
+      "aspects": [
+        "asymptotic",
+        "math"
+      ],
+      "id": "c013",
+      "locator": "Theorem 3 and Algorithm 1, §IV.B, PDF pp. 10–12, Eqs. (18)–(25)",
+      "statement": "The paper proposes deciding in polynomial time whether real combinations of efficiently preparable approximants yield a sufficiently conditioned cross-overlap matrix, using affine constraints and the displayed Loewner SDP; it then proposes ℓ1 or ℓ2 minimization."
+    },
+    {
+      "aspects": [
+        "math"
+      ],
+      "id": "c014",
+      "locator": "§IV.B, PDF pp. 11–12, Algorithm 1 cases",
+      "statement": "The methods describe a success case when each true state is an available approximation and its original Gram already meets threshold, and a failure case when all approximation outputs are one identical state and N>1."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.risk_le_empirical_add_gap",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section II.A Eqs. (1)-(2): risk decomposition R <= Rhat + |R - Rhat|."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.random_label_expected_risk_eq",
+      "claims": [
+        "c007"
+      ],
+      "note": "Section II.D: exact expected misclassification risk 1 - 1/M under independent uniform M-class labels."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.distribution_oblivious_bound_lower",
+      "claims": [
+        "c007"
+      ],
+      "note": "Section II.D Eqs. (7)-(13): lower bound 1 - 1/M - eps <= B for any distribution-oblivious uniform generalization bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.qcnn_pooling_halving_bound",
+      "claims": [
+        "c006"
+      ],
+      "note": "Section II.C / Section III: halving pooling reduces n < 2^(L+1) qubits to <= 1 qubit in L layers."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.trace_linearObservable_re",
+      "claims": [
+        "c008",
+        "c011"
+      ],
+      "note": "Theorems 1-2 helper: exact real linearity Re Tr(rho M_z) = sum_j z_j Re Tr(rho sigma_j)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.overlap_matrix_exact_interpolation",
+      "claims": [
+        "c008",
+        "c011"
+      ],
+      "note": "Theorems 1 & 2 Eqs. (14)-(15), (17): exact real-label interpolation via z = W^(-1) y for invertible Gram/cross-overlap matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.importance_sampling_and_controlled_readout_unbiased",
+      "claims": [
+        "c009",
+        "c012"
+      ],
+      "note": "Appendices A & B Eqs. (A10)-(A11), (B9)-(B22): unbiasedness of importance-sampled SWAP-test estimator and controlled-readout rescaling."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.algorithm1_identical_approximants_singular",
+      "claims": [
+        "c014"
+      ],
+      "note": "Section IV.B Algorithm 1 failure case: identical approximants for N >= 2 force det(W_hat) = 0."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [
+    {
+      "kind": "cites",
+      "target": "BarrenPlateau18",
+      "note": "Fixed PDF p. 13, bibliography [35]."
+    },
+    {
+      "kind": "cites",
+      "target": "CostPlateau20",
+      "note": "Fixed PDF p. 13, bibliography [36]."
+    },
+    {
+      "kind": "cites",
+      "target": "NoisePlateau20",
+      "note": "Fixed PDF p. 13, bibliography [39]."
+    },
+    {
+      "kind": "cites",
+      "target": "QnnOverparam21",
+      "note": "Fixed PDF p. 13, bibliography [42]."
+    },
+    {
+      "kind": "cites",
+      "target": "PowerQnn20",
+      "note": "Fixed PDF p. 13, bibliography [46]."
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B-",
+      "target": "Uniform generalization-bound limitation under uniform random labels, exact Gram and cross-overlap arbitrary-label interpolation (Theorems 1-2), SWAP-test and controlled-readout unbiasedness (Appendices A-B), and Algorithm 1 identical-approximant singularity.",
+      "boundary": "Proves the risk decomposition, exact random-label misclassification risk 1 - 1/M and distribution-oblivious bound lower limit 1 - 1/M - eps, exact real-label interpolation via invertible Gram/cross-overlap matrices, exact unbiasedness of both importance-sampled SWAP-test and controlled-readout estimators, and singular determinant witness for identical approximants (N >= 2). SDP feasibility complexity (Theorem 3) and condition-number perturbation bounds remain outside this edition.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.risk_le_empirical_add_gap",
+          "coverage": "full",
+          "note": "Risk decomposition Eq. (2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.random_label_expected_risk_eq",
+          "coverage": "full",
+          "note": "Exact 1 - 1/M risk on random labels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.distribution_oblivious_bound_lower",
+          "coverage": "full",
+          "note": "Lower bound on uniform generalization bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.overlap_matrix_exact_interpolation",
+          "coverage": "full",
+          "note": "Theorems 1-2 exact interpolation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.importance_sampling_and_controlled_readout_unbiased",
+          "coverage": "full",
+          "note": "Appendices A-B readout unbiasedness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.algorithm1_identical_approximants_singular",
+          "coverage": "full",
+          "note": "Algorithm 1 identical-approximant singularity."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "C",
+      "target": "QCNN logarithmic pooling depth scaling and algebraic foundation for polynomial-sample interpolation.",
+      "boundary": "Proves the logarithmic register halving depth bound n / 2^L <= 1 for n < 2^(L+1); end-to-end polynomial-time SDP feasibility (Theorem 3) and precision-dependent shot scaling remain outside this edition.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.qcnn_pooling_halving_bound",
+          "coverage": "full",
+          "note": "Logarithmic pooling depth bound."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "C",
+      "target": "Logarithmic pooling layer count and exact L1 classical rescaling factor in readout estimators.",
+      "boundary": "Proves the pooling depth bound and exact ||z||_1 rescaling identities in Appendices A-B; explicit copy complexity and ancilla qubit gate counts are outside this edition.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.qcnn_pooling_halving_bound",
+          "coverage": "full",
+          "note": "Pooling depth count."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.importance_sampling_and_controlled_readout_unbiased",
+          "coverage": "full",
+          "note": "Exact ||z||_1 rescaled expectation."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "C",
+      "target": "SWAP-test overlap expectation identity and controlled-readout expectation identity.",
+      "boundary": "Formalizes the statistical expectation identities of the SWAP-test and controlled-readout schemes in Appendices A-B; concrete multi-qubit gate syntheses for QCNN convolution/pooling and state-conditioned unitaries remain outside this edition.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.importance_sampling_and_controlled_readout_unbiased",
+          "coverage": "full",
+          "note": "SWAP-test and controlled-readout unbiasedness."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6827de18a8f21f29d3a9bad5b83ee5f5efd1f709",
+    "note": "Independent domain-library formalization against arXiv:2306.13461v2 (sha256 b0cf2b27ae6aee8e14819247c9d9a8076d2ab202b89fb6028c95cee3e114ea1b), upgrading central Qatlib metadata_only coverage with 8 machine-checked theorems covering risk decomposition, exact random-label risk 1 - 1/M and uniform-bound lower limit, QCNN logarithmic pooling depth, exact Gram/cross-overlap interpolation (Theorems 1-2), SWAP-test/controlled-readout unbiasedness (Appendices A-B), and Algorithm 1 identical-approximant singularity."
+  }
+}

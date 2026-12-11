@@ -4648,6 +4648,168 @@
     "statement": "theorem trace_pauliWord_mul : ∀ {n : ℕ} (u w : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord u * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w).trace =\n    if u = w then 2 ^ n else 0",
     "statement_sha256": "946589e7475d78a21eb4839c20bb038c1cd5ea2ad845de5d86ff5d618a1add3e"
   },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.ansatz_angle_and_pair_counts": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Appendix A.1–A.2 (c002, c003)**: Number of unordered qubit pairs in an all-pairs RZZ or\nCNOT entangling block on `S` qubits equals `S (S - 1) / 2` and `variationalAngleCount D S = (D + 1) S`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c003"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem ansatz_angle_and_pair_counts : ∀ (D S : ℕ),\n  QatlibQuantumMachineLearning.Papers.PowerQnn20.variationalAngleCount D S = S + D * S ∧\n    {p | p.1 < p.2}.card = S.choose 2",
+    "statement_sha256": "c2533f1ea4dc7f2744c40b9d954b6a1d3330cdb787a11cc806bb9448a1dcd1ed"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.appendixB4_rankOne_effectiveDim_strictAnti": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Appendix B.4 (c012, non-monotonicity witness)**:\nFor a constant normalized rank-one `1×1` Fisher matrix (`F̂ = [1]`), the effective dimension\n`effectiveDim κ (√(1 + κ)) = log(1 + κ) / log κ` is strictly decreasing on `(1, ∞)`\n(in particular `effectiveDim 4 (√5) < effectiveDim 2 (√3)`), proving that finite-scale\neffective dimension is not guaranteed to increase monotonically with sample size `n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem appendixB4_rankOne_effectiveDim_strictAnti : StrictAntiOn (fun κ => QatlibQuantumMachineLearning.Papers.PowerQnn20.effectiveDim κ √(1 + κ)) (Set.Ioi 1)",
+    "statement_sha256": "a5b6949531f9652976c9d9034e9f42d44fe5ea214378a416bc17fbf4eeedbf0d"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.even_add_odd_parity_prob_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Section 2 (Fig. 1, c001)**: On any `S`-qubit computational-basis Born distribution `p`,\nthe even-parity and odd-parity class probabilities sum to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem even_add_odd_parity_prob_eq_one : ∀ {S : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin S → Bool)),\n  QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n        {b | QatlibQuantumMachineLearning.Papers.PowerQnn20.isEvenParity b = true} +\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n        {b | QatlibQuantumMachineLearning.Papers.PowerQnn20.isEvenParity b = false} =\n    1",
+    "statement_sha256": "e15c8ebc984f2be4e0a16c29830deaa9bc7cc5b48738c565d54354625a39c6ad"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_psd": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Section 3.1 (c004)**: The Fisher information matrix is positive semidefinite:\n`vᵀ F v = E_p[(∑_i v_i s_i(ω))²] ≥ 0` for every `v : Fin d → ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem fisherMatrix_psd : ∀ {Ω : Type u_1} [inst : Fintype Ω] {d : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (s : Ω → Fin d → ℝ) (v : Fin d → ℝ),\n  0 ≤ ∑ i, ∑ j, v i * QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix p s i j * v j",
+    "statement_sha256": "96fee6a119f2d070c06530688198d5a0f8d7711f3239413e6794f3c2d4ab8b21"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_symm": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Section 3.1 (c004)**: The Fisher information matrix is symmetric.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem fisherMatrix_symm : ∀ {Ω : Type u_1} [inst : Fintype Ω] {d : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (s : Ω → Fin d → ℝ) (i j : Fin d),\n  QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix p s i j =\n    QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix p s j i",
+    "statement_sha256": "d19c9c1074af7231e0306bfdea84050d52143a16a2c1714ac16dd8dc5bf5ddfc"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix_trace_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Section 3.4 (p. 7, c017)**: If every score coordinate has mean magnitude `|E[s_j]| ≤ ω_S`\nand variance `E[(s_j - E[s_j])²] ≤ ω_S`, then its second moment is at most `ω_S + ω_S²`,\nand `Tr(F) = ∑_j F_{jj} ≤ d (ω_S + ω_S²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c017"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem fisherMatrix_trace_bound : ∀ {Ω : Type u_1} [inst : Fintype Ω] {d : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (s : Ω → Fin d → ℝ) {ωS : ℝ},\n  0 ≤ ωS →\n    (∀ (j : Fin d), |p.expect fun ω => s ω j| ≤ ωS) →\n      (∀ (j : Fin d), (p.expect fun ω => (s ω j - p.expect fun ω' => s ω' j) ^ 2) ≤ ωS) →\n        ∑ j, QatlibQuantumMachineLearning.Papers.PowerQnn20.fisherMatrix p s j j ≤ ↑d * (ωS + ωS ^ 2)",
+    "statement_sha256": "281b9f938e9e45348917162704ac9808b47dce0babd89a3114e3a3204f6b2f8d"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.lemmaB2_cover_generalization_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Lemma B.2 (Eqs. 7–10, c008)**:\nGiven a finite cover `C` of the parameter space `Θ` such that every `θ ∈ Θ` is approximated by\nsome `c ∈ C` with empirical-minus-population risk drift at most `ε / 2`, and every cover center\n`c ∈ C` has two-sided concentration tail `Pr(|R(c) - R̂(c)| ≥ ε / 2) ≤ 2 exp(-n ε² / (2 B²))`,\nthe uniform deviation event `∃ θ, |R(θ) - R̂(θ)| ≥ ε` has probability at most\n`2 |C| exp(-n ε² / (2 B²))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem lemmaB2_cover_generalization_bound : ∀ {Ω : Type u_1} {Θ : Type u_2} [inst : Fintype Ω] [DecidableEq Ω]\n  (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (C : Finset Θ) (gap : Θ → Ω → ℝ) {ε B : ℝ} {n : ℕ},\n  (∀ (θ : Θ), ∃ c ∈ C, ∀ (ω : Ω), |gap θ ω - gap c ω| ≤ ε / 2) →\n    (∀ c ∈ C,\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb μ {ω | ε / 2 ≤ |gap c ω|} ≤\n          2 * Real.exp (-(↑n * ε ^ 2 / (2 * B ^ 2)))) →\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb μ {ω | ∃ θ, ε ≤ |gap θ ω|} ≤\n        2 * ↑C.card * Real.exp (-(↑n * ε ^ 2 / (2 * B ^ 2)))",
+    "statement_sha256": "a5e976bfc0d4dfddd1ed9ae423d1add5fc200382848ec9329b19a8a1826f8e1e"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.normalized_fisher_mean_trace_eq_d": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Definition 3.1 (c005)**: Normalizing the Fisher trace by `d / E_θ[Tr F(θ)]` yields exact\nmean trace `d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem normalized_fisher_mean_trace_eq_d : ∀ {Θ : Type u_1} [inst : Fintype Θ] (d : ℕ) (μ : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Θ) (trF : Θ → ℝ),\n  0 < μ.expect trF → (μ.expect fun θ => ↑d / μ.expect trF * trF θ) = ↑d",
+    "statement_sha256": "b36db249be1d968256e4bbfbe6fd40d1daf961a5f26fe4c44d06d889bf1ffb81"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.remark33_effectiveDim_rank_sandwich": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Remark 3.3 / Appendix B.3 (c011)**:\nFor a constant PSD Fisher matrix with `r` positive eigenvalues `λ_i ∈ [λ_min, λ_max]`\n(`0 < λ_min`) and `d - r` zero eigenvalues, for every `κ > 1`:\n`r + r log(λ_min) / log κ ≤ d_eff(κ) ≤ r + r log(λ_max + 1/κ) / log κ`,\nso `d_eff(κ) → r` as `κ → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem remark33_effectiveDim_rank_sandwich : ∀ {r : ℕ} (lam : Fin r → ℝ) {lamMin lamMax κ : ℝ},\n  0 < lamMin →\n    1 < κ →\n      (∀ (i : Fin r), lamMin ≤ lam i) →\n        (∀ (i : Fin r), lam i ≤ lamMax) →\n          have detVal := ∏ i, (1 + κ * lam i);\n          ↑r + ↑r * Real.log lamMin / Real.log κ ≤\n              QatlibQuantumMachineLearning.Papers.PowerQnn20.effectiveDim κ √detVal ∧\n            QatlibQuantumMachineLearning.Papers.PowerQnn20.effectiveDim κ √detVal ≤\n              ↑r + ↑r * Real.log (lamMax + 1 / κ) / Real.log κ",
+    "statement_sha256": "c3a9d6951657ab35a4c755dabf636c233a7bbc4828f300d0847c5e1d29edc1f8"
+  },
+  "QatlibQuantumMachineLearning.Papers.PowerQnn20.theorem32_exponent_and_decay": {
+    "file": "QatlibQuantumMachineLearning/Papers/PowerQnn20/EffectiveDimension.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension",
+    "note": "**Theorem 3.2 & §3.3 (Eq. 5, Eq. 11, c006, c010)**:\nAt the Theorem 3.2 deviation threshold `ε = 4 M √(2 π log n / (γ n))` (`n ≥ 2`, `γ > 0`, `B > 0`),\nthe Hoeffding exponent equals `-16 π M² log n / (γ B²)`, and multiplying a covering factor\n`n^(d_eff / 2)` by `exp(-16 π M² log n / (γ B²))` equals `n^(-β)` with strictly positive decay\nexponent `β = 16 π M² / (γ B²) - d_eff / 2 > 0` whenever `γ < 32 π M² / (d_eff B²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006",
+          "c010"
+        ],
+        "paper_id": "PowerQnn20"
+      }
+    ],
+    "statement": "theorem theorem32_exponent_and_decay : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ {M γ B dEff : ℝ},\n      0 < γ →\n        0 < B →\n          dEff * γ * B ^ 2 < 32 * Real.pi * M ^ 2 →\n            have ε := 4 * M * √(2 * Real.pi * Real.log ↑n / (γ * ↑n));\n            have β := 16 * Real.pi * M ^ 2 / (γ * B ^ 2) - dEff / 2;\n            ↑n * ε ^ 2 / (2 * B ^ 2) = 16 * Real.pi * M ^ 2 * Real.log ↑n / (γ * B ^ 2) ∧\n              0 < β ∧ ↑n ^ (dEff / 2) * Real.exp (-(16 * Real.pi * M ^ 2 * Real.log ↑n / (γ * B ^ 2))) = ↑n ^ (-β)",
+    "statement_sha256": "d0613d1bb894d68e98391010661972e633e9eb403e20353e21ceb38600f4605d"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery.norm_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
@@ -6868,6 +7030,137 @@
     "statement": "theorem tensor_pauli_snapshot_reconstructs_entangled_input : ∀ (n : ℕ) (ρ : Qatlib.Foundations.PureStateMath.Operator (2 ^ n))\n  (hρ : Qatlib.Foundations.PureStateMath.IsDensityOperator ρ),\n  ∑ o,\n      ↑((Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliLaw n ρ hρ).prob o) •\n        Qatlib.Concepts.ShadowModels.ShadowChannel.tensorPauliSnapshot n o =\n    ρ",
     "statement_sha256": "0732518d1c9c119684c64027313cf3429dd8205f65e66fb1973275728667179d"
   },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.algorithm1_identical_approximants_singular": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Algorithm 1 failure case (§IV.B, c014)**:\nIf `N ≥ 2` and all approximants coincide (`σ j = σ₀` for every `j`), then all columns of the\ncross-overlap matrix `Ŵ` are identical, so `det Ŵ = 0` (not invertible) and no coefficient vector\n`z` can interpolate labels with `y i₁ ≠ y i₂` whenever `Re Tr(ρ i₁ σ₀) = Re Tr(ρ i₂ σ₀)`\n(in particular for identical or equal-overlap inputs).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c014"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem algorithm1_identical_approximants_singular : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {N : ℕ},\n  2 ≤ N →\n    ∀ (ρ : Fin N → Matrix A A ℂ) (σ₀ : Matrix A A ℂ),\n      (Matrix.of (QatlibQuantumMachineLearning.Papers.QmlGeneral23.overlapMatrix ρ fun x => σ₀)).det = 0",
+    "statement_sha256": "b537104fec64c79ed33d0173f3be580ba525a1bf96072397e1f5b8a7769118c2"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.distribution_oblivious_bound_lower": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Section II.D (Eqs. 7–13, c007)**: Any distribution-oblivious uniform generalization bound `B`\napplying to a hypothesis class containing a hypothesis `h` that fits random `M`-class labels to\nempirical risk `R̂ ≤ ε` must satisfy `1 - 1 / M - ε ≤ B`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem distribution_oblivious_bound_lower : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {M : ℕ} (hM : 0 < M)\n  (pX : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (h : X → Fin M) {Rhat ε B : ℝ},\n  Rhat ≤ ε →\n    ((QatlibQuantumMachineLearning.Concepts.Probability.prodDist pX\n                (QatlibQuantumMachineLearning.Papers.QmlGeneral23.uniformClassDist hM)).expect\n            fun xy => if h xy.1 = xy.2 then 0 else 1) -\n          Rhat ≤\n        B →\n      1 - 1 / ↑M - ε ≤ B",
+    "statement_sha256": "3cfc0dc7f3668cd402662ae9f667fbef26ea123472b4750e95407f5e1a9040e0"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.importance_sampling_and_controlled_readout_unbiased": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Appendix A & Appendix B readout unbiasedness (Eqs. A10–A11, B9–B22, c009, c012)**:\nFor any nonzero real coefficient vector `z : Fin N → ℝ` with `L₁` norm `‖z‖₁ = ∑_j |z_j| > 0`,\ndefine the probability weights `p_j = |z_j| / ‖z‖₁` and signed weights `s_j = if 0 ≤ z_j then 1 else -1`.\n1. (Appendix A SWAP test) Sampling `j ~ p`, estimating overlap `o_j = Re Tr(ρ σ_j)` via a SWAP\n   test (`2 Pr(0) - 1 = o_j`), multiplying by `s_j`, and classically rescaling by `‖z‖₁` is an\n   exact unbiased estimator of `Re Tr(ρ M_z)`;\n2. (Appendix B controlled readout) Preparing control amplitudes `√p_j` and measuring the signed\n   control observable times the zero projector gives exact expectation `Re Tr(ρ M_z) / ‖z‖₁`,\n   recovering `Re Tr(ρ M_z)` upon multiplying by `‖z‖₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009",
+          "c012"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem importance_sampling_and_controlled_readout_unbiased : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {N : ℕ} (ρ : Matrix A A ℂ) (σ : Fin N → Matrix A A ℂ)\n  (z : Fin N → ℝ) (hz1 : 0 < ∑ j, |z j|),\n  let zNorm := ∑ j, |z j|;\n  have p := { prob := fun j => |z j| / zNorm, nonneg := ⋯, sum_one := ⋯ };\n  have sgn := fun j => if 0 ≤ z j then 1 else -1;\n  (p.expect fun j => zNorm * (sgn j * (2 * ((1 + (ρ * σ j).trace.re) / 2) - 1))) =\n      (ρ * QatlibQuantumMachineLearning.Papers.QmlGeneral23.linearObservable σ z).trace.re ∧\n    (p.expect fun j => sgn j * (ρ * σ j).trace.re) =\n      (ρ * QatlibQuantumMachineLearning.Papers.QmlGeneral23.linearObservable σ z).trace.re / zNorm",
+    "statement_sha256": "07b7c7a0ace61276b02d90420ae78d4bda9e7685975f4c27704590a8345b0f67"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.overlap_matrix_exact_interpolation": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Theorem 1 & Theorem 2 core algebraic interpolation (Eqs. 14–15, 17, c008, c011)**:\nWhenever the real cross-overlap matrix `W_{ij} = Re Tr(ρ_i σ_j)` is invertible (`IsUnit W.det`),\nsetting `z = W⁻¹ *ᵥ y` and `M_y = ∑_j z_j σ_j` achieves exact arbitrary-label interpolation\n`Re Tr(ρ_i M_y) = y_i` for every `i : Fin N` and every `y : Fin N → ℝ`.\nSetting `σ = ρ` gives Theorem 1 (Gram matrix); general preparable approximants `σ = ρ̂` give\nTheorem 2 (cross-overlap matrix).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008",
+          "c011"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem overlap_matrix_exact_interpolation : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {N : ℕ} (ρ σ : Fin N → Matrix A A ℂ),\n  IsUnit (Matrix.of (QatlibQuantumMachineLearning.Papers.QmlGeneral23.overlapMatrix ρ σ)).det →\n    ∀ (y : Fin N → ℝ),\n      have W := Matrix.of (QatlibQuantumMachineLearning.Papers.QmlGeneral23.overlapMatrix ρ σ);\n      have z := W⁻¹.mulVec y;\n      ∀ (i : Fin N), (ρ i * QatlibQuantumMachineLearning.Papers.QmlGeneral23.linearObservable σ z).trace.re = y i",
+    "statement_sha256": "d7979164a848ae9ab61cf64c76c30fcf58f22b03f2103037e5c820c3c6489d82"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.qcnn_pooling_halving_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Section II.C / Section III (c006)**: Each pooling layer halves the active register count\n(`n ↦ ⌊n / 2⌋`), so `L` pooling layers reduce any `n < 2^(L + 1)` qubits to at most `1` qubit,\nestablishing logarithmic depth scaling `O(log n)` for translation-invariant QCNNs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem qcnn_pooling_halving_bound : ∀ (L n : ℕ), n < 2 ^ (L + 1) → n / 2 ^ L ≤ 1",
+    "statement_sha256": "a5b273e1f3e3c231c5b4ff1e204915674e91c347e6354ba5ebc704264421bfd9"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.random_label_expected_risk_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Section II.D (c007)**: Under independent uniform `M`-class labels (`M > 0`), EVERY\nclassifier `h : X → Fin M` incurs exact expected 0-1 misclassification risk `1 - 1 / M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem random_label_expected_risk_eq : ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {M : ℕ} (hM : 0 < M)\n  (pX : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (h : X → Fin M),\n  ((QatlibQuantumMachineLearning.Concepts.Probability.prodDist pX\n          (QatlibQuantumMachineLearning.Papers.QmlGeneral23.uniformClassDist hM)).expect\n      fun xy => if h xy.1 = xy.2 then 0 else 1) =\n    1 - 1 / ↑M",
+    "statement_sha256": "9066e79b6579ee7c017576de58e468853f6601f077c4d628f938639c8bf2f27c"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.risk_le_empirical_add_gap": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "**Section II.A (Eqs. 1–2, c001)**: Risk decomposes into empirical risk plus absolute\ngeneralization gap: `R ≤ R̂ + |R - R̂|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem risk_le_empirical_add_gap : ∀ (R Rhat : ℝ), R ≤ Rhat + |R - Rhat|",
+    "statement_sha256": "fc7adce0d7f7b4f31d189cd85d13e9dc247712461685d3461fe0f8e764554da0"
+  },
+  "QatlibQuantumMachineLearning.Papers.QmlGeneral23.trace_linearObservable_re": {
+    "file": "QatlibQuantumMachineLearning/Papers/QmlGeneral23/MemorizationBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds",
+    "note": "Exact linearity of real expectation `Re Tr(ρ M_z) = ∑_j z_j Re Tr(ρ σ_j)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008",
+          "c011"
+        ],
+        "paper_id": "QmlGeneral23"
+      }
+    ],
+    "statement": "theorem trace_linearObservable_re : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {N : ℕ} (ρ : Matrix A A ℂ) (σ : Fin N → Matrix A A ℂ)\n  (z : Fin N → ℝ),\n  (ρ * QatlibQuantumMachineLearning.Papers.QmlGeneral23.linearObservable σ z).trace.re = ∑ j, z j * (ρ * σ j).trace.re",
+    "statement_sha256": "e3ee4507c41a1ed1d19f04016d0a638b134c25823cadfa227ab5f52732566c4a"
+  },
   "QatlibQuantumMachineLearning.Papers.QnnLearn20.parameter_shift": {
     "file": "QatlibQuantumMachineLearning/Papers/QnnLearn20/Upstream.lean",
     "module": "QatlibQuantumMachineLearning.Papers.QnnLearn20.Upstream",
@@ -6883,6 +7176,186 @@
     ],
     "statement": "theorem parameter_shift : ∀ {p : ℕ} (O ψ P : Qatlib.Papers.RiemCircuit26.HessianGeometry.Mat p),\n  Matrix.conjTranspose P = P →\n    P * P = 1 →\n      HasDerivAt (Qatlib.Papers.RiemCircuit26.ShiftRules.gradientCost O ψ P)\n        (1 / 2 *\n          (Qatlib.Papers.RiemCircuit26.ShiftRules.gradientCost O ψ P (Real.pi / 2) -\n            Qatlib.Papers.RiemCircuit26.ShiftRules.gradientCost O ψ P (-(Real.pi / 2))))\n        0",
     "statement_sha256": "464dead15878c852c11f5193d32236a55b7ebce46616a9a748d1e6ad0dbba373"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner_hermitian_real": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "For a Hermitian matrix `H`, the expectation `⟨ψ, H ψ⟩` is real (`star ⟨ψ, H ψ⟩ = ⟨ψ, H ψ⟩`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem cInner_hermitian_real : ∀ {N : Type u_1} [inst : Fintype N] (ψ : N → ℂ) {H : Matrix N N ℂ},\n  H.IsHermitian →\n    star (QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ψ (H.mulVec ψ)) =\n      QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ψ (H.mulVec ψ)",
+    "statement_sha256": "f5b3311f881317d2df854291e9f5c2cb6af86fa57eaaac939fdf8ccdf5418ad3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.constant_born_sum_loss_zero_deriv": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Section IV Methods (constant-loss example, c007)**:\nFor any unitary family `U : ℝ → Matrix N N ℂ` (`U θ ∈ unitaryGroup N ℂ`) and normalized state\n`ψ`, summing all Born probabilities `∑ x, ‖(U θ *ᵥ ψ) x‖²` equals `1` identically, so its\nderivative is `0` at every `θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem constant_born_sum_loss_zero_deriv : ∀ {N : Type u_1} [inst : Fintype N] [inst_1 : DecidableEq N] (U : ℝ → Matrix N N ℂ),\n  (∀ (θ : ℝ), U θ ∈ 𝐔[N]) →\n    ∀ (ψ : N → ℂ),\n      QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ψ ψ = 1 →\n        ∀ (θ₀ : ℝ),\n          (∀ (θ : ℝ), ∑ x, ‖(U θ).mulVec ψ x‖ ^ 2 = 1) ∧ HasDerivAt (fun θ => ∑ x, ‖(U θ).mulVec ψ x‖ ^ 2) 0 θ₀",
+    "statement_sha256": "4becbf92180fb9e1320b2f73e4d69597c73681fccd170b33a1306c7e366f856d"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.factored_matrix_rank_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "Exact matrix-factorization rank bound: any `M × M` matrix factoring as `C * G * Cᵀ` through\nan intermediate `d_g`-dimensional space satisfies `rank ≤ d_g` and `rank ≤ M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem factored_matrix_rank_le : ∀ {M d_g : ℕ} (C : Matrix (Fin M) (Fin d_g) ℝ) (G : Matrix (Fin d_g) (Fin d_g) ℝ),\n  (C * G * C.transpose).rank ≤ d_g ∧ (C * G * C.transpose).rank ≤ M",
+    "statement_sha256": "240e4713584de8b8e6bc9860eb22700da7a566e3168483f76dd3278b83284083"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.four_shift_mixed_second_deriv": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Supplement §VII (Eqs. 100–103, c012–c014)**:\nExact 4-shift mixed second partial derivative rule: if `∂₁ f(θ₁, θ₂)` satisfies the two-shift\nrule in `θ₁` and each shifted slice satisfies the two-shift rule in `θ₂`, then the mixed second\nderivative equals `(1 / 4) (f(+,+) - f(+,-) - f(-,+) + f(-,-))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012",
+          "c013",
+          "c014"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem four_shift_mixed_second_deriv : ∀ (f : ℝ → ℝ → ℝ) (θ₁ θ₂ : ℝ),\n  (∀ (t₂ : ℝ), HasDerivAt (fun t₁ => f t₁ t₂) ((f (θ₁ + Real.pi / 2) t₂ - f (θ₁ - Real.pi / 2) t₂) / 2) θ₁) →\n    HasDerivAt (fun t₂ => f (θ₁ + Real.pi / 2) t₂)\n        ((f (θ₁ + Real.pi / 2) (θ₂ + Real.pi / 2) - f (θ₁ + Real.pi / 2) (θ₂ - Real.pi / 2)) / 2) θ₂ →\n      HasDerivAt (fun t₂ => f (θ₁ - Real.pi / 2) t₂)\n          ((f (θ₁ - Real.pi / 2) (θ₂ + Real.pi / 2) - f (θ₁ - Real.pi / 2) (θ₂ - Real.pi / 2)) / 2) θ₂ →\n        HasDerivAt (fun t₂ => deriv (fun t₁ => f t₁ t₂) θ₁)\n          ((f (θ₁ + Real.pi / 2) (θ₂ + Real.pi / 2) - f (θ₁ + Real.pi / 2) (θ₂ - Real.pi / 2) -\n                f (θ₁ - Real.pi / 2) (θ₂ + Real.pi / 2) +\n              f (θ₁ - Real.pi / 2) (θ₂ - Real.pi / 2)) /\n            4)\n          θ₂",
+    "statement_sha256": "50ed8ec0e3649bd792d2a0f53aaa0da76b5788c3b07701d5005289d23bcddee3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.psd_le_rank_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "PSD Loewner domination implies kernel inclusion and rank inequality: if symmetric `A, B`\nsatisfy `0 ≤ vᵀ A v ≤ vᵀ B v` for all `v`, then `ker(B) ⊆ ker(A)` and `rank(A) ≤ rank(B)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem psd_le_rank_le : ∀ {M : ℕ} (A B : Matrix (Fin M) (Fin M) ℝ),\n  A.IsSymm →\n    (∀ (v : Fin M → ℝ), 0 ≤ v ⬝ᵥ A.mulVec v) → (∀ (v : Fin M → ℝ), v ⬝ᵥ A.mulVec v ≤ v ⬝ᵥ B.mulVec v) → A.rank ≤ B.rank",
+    "statement_sha256": "8b04817856f9275510a80a1d111d072db62c7e641cd58b7f7ecc142f182660b0"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_eq_four_cov": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Section II.B (Eq. 6 / Eq. 58, c003)**: For a normalized state `ψ` (`⟨ψ, ψ⟩ = 1`) and\nHermitian dressed generators `H_j`, the projected-tangent Gram definition of the pure-state QFIM\nequals four times the generator covariance:\n`Q_{jk} = 4 (Re ⟨H_j ψ, H_k ψ⟩ - Re ⟨ψ, H_j ψ⟩ · Re ⟨ψ, H_k ψ⟩)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem pureStateQFIM_eq_four_cov : ∀ {N : Type u_1} [inst : Fintype N] {M : ℕ} (ψ : N → ℂ),\n  QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ψ ψ = 1 →\n    ∀ (H : Fin M → Matrix N N ℂ),\n      (∀ (j : Fin M), (H j).IsHermitian) →\n        ∀ (j k : Fin M),\n          QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H j k =\n            4 *\n              ((QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ((H j).mulVec ψ) ((H k).mulVec ψ)).re -\n                (QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ψ ((H j).mulVec ψ)).re *\n                  (QatlibQuantumMachineLearning.Papers.QnnOverparam21.cInner ψ ((H k).mulVec ψ)).re)",
+    "statement_sha256": "743413b11516202721ac554bfae15699337c9ddc2a50430a2e33ff11013e2bd3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM_symm_and_psd": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "The pure-state QFIM is symmetric and positive semidefinite (`c003`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem pureStateQFIM_symm_and_psd : ∀ {N : Type u_1} [inst : Fintype N] {M : ℕ} (ψ : N → ℂ) (H : Fin M → Matrix N N ℂ),\n  (∀ (j k : Fin M),\n      QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H j k =\n        QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H k j) ∧\n    ∀ (x : Fin M → ℝ),\n      0 ≤ ∑ j, ∑ k, x j * QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H j k * x k",
+    "statement_sha256": "d2fbf80b3b8d37feb6d4900ebda7943bba7ee7b0f9441a93d9590bc63250a82c"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem1_qfim_rank_le_dla_dim": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Theorem 1 & Proposition 1 (Eqs. 9, 25–31, 60–63, c004)**:\nIf every dressed generator `H_j` lies in the real span of a `d_g`-element basis `B` of the\ndynamical Lie algebra `g_S` (`H_j = ∑_a C_{ja} B_a`), then the pure-state QFIM factors exactly as\n`Q = C * Q_B * Cᵀ`, and therefore `rank(Q) ≤ dim g_S` (as well as `rank(Q) ≤ M`, yielding\nDefinition 3's `M_c ≥ max_μ R_μ`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004",
+          "c005"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem theorem1_qfim_rank_le_dla_dim : ∀ {N : Type u_1} [inst : Fintype N] {M d_g : ℕ} (ψ : N → ℂ) (H : Fin M → Matrix N N ℂ) (B : Fin d_g → Matrix N N ℂ)\n  (C : Matrix (Fin M) (Fin d_g) ℝ),\n  (∀ (j : Fin M), H j = ∑ a, ↑(C j a) • B a) →\n    Matrix.of (QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H) =\n        C * Matrix.of (QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ B) * C.transpose ∧\n      (Matrix.of (QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H)).rank ≤ d_g ∧\n        (Matrix.of (QatlibQuantumMachineLearning.Papers.QnnOverparam21.pureStateQFIM ψ H)).rank ≤ M",
+    "statement_sha256": "db82ef5b37971805aad094b343d2a0876cd96c0794d4bb468933937e99bb5e72"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem2_capacity_bounds": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Theorem 2 (Eqs. 12–15, 65–72, c008)**:\nFor a weighted average `Q̄ = ∑_μ w_μ Q_μ` of per-input QFIMs sharing a common `d_g`-dimensional\ndressed-generator basis `C`, and any symmetric PSD classical Fisher matrix `F_c ≤ Q̄` in Loewner\norder: both `rank(Q̄) ≤ d_g` (`D₁ ≤ dim g_S`) and `rank(F_c) ≤ rank(Q̄) ≤ d_g` (`D₂ ≤ dim g_S`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem theorem2_capacity_bounds : ∀ {M d_g : ℕ} {I : Type u_1} (S : Finset I) (w : I → ℝ) (C : Matrix (Fin M) (Fin d_g) ℝ)\n  (QB : I → Matrix (Fin d_g) (Fin d_g) ℝ) (Fc : Matrix (Fin M) (Fin M) ℝ),\n  Fc.IsSymm →\n    (∀ (v : Fin M → ℝ), 0 ≤ v ⬝ᵥ Fc.mulVec v) →\n      (∀ (v : Fin M → ℝ), v ⬝ᵥ Fc.mulVec v ≤ v ⬝ᵥ (∑ μ ∈ S, w μ • (C * QB μ * C.transpose)).mulVec v) →\n        have Qbar := ∑ μ ∈ S, w μ • (C * QB μ * C.transpose);\n        Qbar.rank ≤ d_g ∧ Fc.rank ≤ d_g",
+    "statement_sha256": "2ec026953c2e7c92e5b2606597f832562fe0d6e314aef20a87c44562e8362011"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem3_spectral_alignment_hessian_rank": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Theorem 3 (Eqs. 16–17, 73–84, c009)**:\nAt a spectral alignment solution where the Hessian `H` factors both through the `d_g`-dimensional\ndressed-generator basis (`H = C * H_g * Cᵀ`) and through the `2 d r - r² - r`-dimensional\noff-diagonal tangent subspace (`H = T * H_off * Tᵀ`),\n`rank(H) ≤ min(d_g, 2 d r - r² - r)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem theorem3_spectral_alignment_hessian_rank : ∀ {M d_g d r : ℕ} (H : Matrix (Fin M) (Fin M) ℝ) (C : Matrix (Fin M) (Fin d_g) ℝ) (Hg : Matrix (Fin d_g) (Fin d_g) ℝ)\n  (T : Matrix (Fin M) (Fin (2 * d * r - r ^ 2 - r)) ℝ)\n  (Hoff : Matrix (Fin (2 * d * r - r ^ 2 - r)) (Fin (2 * d * r - r ^ 2 - r)) ℝ),\n  H = C * Hg * C.transpose → H = T * Hoff * T.transpose → H.rank ≤ min d_g (2 * d * r - r ^ 2 - r)",
+    "statement_sha256": "c24ba9ad66d857c1393ee4061eaa869818b3bdcae3591490fdcd464641ab841f"
+  },
+  "QatlibQuantumMachineLearning.Papers.QnnOverparam21.theorem4_compilation_hessian_rank": {
+    "file": "QatlibQuantumMachineLearning/Papers/QnnOverparam21/LieRankBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds",
+    "note": "**Theorem 4 (Eqs. 85–91, c010)**:\nAt exact unitary compilation (`U = V`) or phase-invariant compilation (`U = e^{iφ} V`),\nfactoring the Hessian through the `d_g`-dimensional dressed-generator matrix `C` yields\n`rank(H) ≤ dim g`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "QnnOverparam21"
+      }
+    ],
+    "statement": "theorem theorem4_compilation_hessian_rank : ∀ {M d_g : ℕ} (C : Matrix (Fin M) (Fin d_g) ℝ) (G : Matrix (Fin d_g) (Fin d_g) ℝ), (C * G * C.transpose).rank ≤ d_g",
+    "statement_sha256": "e93b75484b3860632db722ec62bbe073ab132582fc31ce65745cacd547659e04"
   },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.bounded_density_has_strong_cp_order": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DensityTwirl.lean",

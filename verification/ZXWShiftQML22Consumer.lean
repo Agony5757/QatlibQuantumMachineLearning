@@ -1,0 +1,11 @@
+import QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP
+
+open QatlibQuantumMachineLearning.Papers.ZXWShiftQML22
+
+#check @theorem48_two_term_shift_rule
+#check @theorem413_general_2n_shift_rule
+#check @theorem411_anselmetti_four_term_shift_rule
+#check @theorem411_printed_xi2_sign_erratum
+#check @lemma414_no_three_term_unit_circle
+#check @lemma414_no_three_term_exp
+#check @theorem416_anselmetti_nogo

@@ -11,6 +11,16 @@ example {n : ℕ} (i : Fin n) (A : HermitianMat (Reg ({i} : Finset (Fin n)).card
 
 #check calibrated_few_body_pauli_batch_prediction
 #check few_body_threshold_scale_eq_grouped
+#check few_body_threshold_scale_grouping_cost
+
+/-- The grouping loop cancels equal keys and counts comparisons along the
+executed insertion path. -/
+example : groupSparseCoeffs ([(1, 3), (2, -1), (1, -3)] : List (ℕ × ℤ)) =
+    ([(1, 0), (2, -1)], 2) := by
+  decide
+
+example : (groupSparseCoeffs ([(1, 3), (2, -1), (1, -3)] : List (ℕ × ℤ))).2 ≤ 3 := by
+  exact (sparse_grouping_size_cost _).2.trans (by decide)
 
 /-- Contributions to the same Pauli word cancel before taking the
 absolute value in the threshold scale. -/

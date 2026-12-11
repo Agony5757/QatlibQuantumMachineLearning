@@ -37,4 +37,4 @@ Haar symmetry gives zero mean. The two repeated entry moments are `1/10` each an
 
 The proof concerns the lower comparison. The upper comparison in general dimension remains open in this audit. The one-qubit Lean variance theorem concerns a different dimension and applies in its stated scope.
 
-The adjacent Python certificate exhaustively checks the finite permutation blocks with exact rational arithmetic. The argument from phase averaging and Haar Schur orthogonality is given above. Kernel-checked formalization of the two-qubit witness is pending.
+The Lean theorem `two_qubit_walsh_variance_counterexample` certifies both complete-positivity inequalities and the two centered variances for the normalized finite ensemble at `ε = 3/8`. Its companion results identify both linear maps with the actual two-copy conjugation integrals. The adjacent Python certificate also checks the finite permutation blocks with exact rational arithmetic. [Lean proof](../../QatlibQuantumMachineLearning/Papers/ScramblerGrad/WalshChoiOrder.lean)

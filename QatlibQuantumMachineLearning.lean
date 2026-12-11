@@ -61,3 +61,5 @@ public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReducedTangent
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ReferenceDecomposition
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SecondMoment
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.SignedReferenceCounterexample
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEnsemble
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder

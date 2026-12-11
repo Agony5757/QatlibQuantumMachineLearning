@@ -228,7 +228,9 @@ private theorem abs_grouped_evaluation {K I : Type*} [DecidableEq K]
 /-- Algorithm 1's Pauli one-norm can be computed by grouping the expanded
 local Pauli rows in a list and then summing their absolute coefficients.
 For each observable, the number of key tests is bounded by the sum of
-all smaller nonnegative integers than the number of expanded rows. -/
+all smaller nonnegative integers than the number of expanded rows.
+The same triangular bound also holds using the input term count times
+four to the locality as an upper bound on that row count. -/
 theorem few_body_threshold_scale_grouping_cost {n κ : ℕ} {I : Type*}
     (terms : Finset I) (sites : I → Finset (Fin n))
     (A : ∀ i, HermitianMat (Reg (sites i).card) ℂ)
@@ -239,11 +241,13 @@ theorem few_body_threshold_scale_grouping_cost {n κ : ℕ} {I : Type*}
     let grouped := groupSparseCoeffs rows
     observablePauliOneNorm (∑ i ∈ terms, embedFewBody (sites i) (A i)) =
       (grouped.1.map fun row => |row.2|).sum ∧
+    grouped.2 ≤ ∑ i ∈ Finset.range rows.length, i ∧
     grouped.2 ≤ ∑ i ∈ Finset.range (terms.card * 4^κ), i := by
   intro entries rows grouped
   obtain ⟨scale, count⟩ := few_body_threshold_scale_eq_grouped terms sites A hSites
-  refine ⟨scale.trans (abs_grouped_evaluation _ _ _).symm, ?_⟩
-  exact (sparse_grouping_size_cost rows).2.trans
+  have rowCost := (sparse_grouping_size_cost rows).2
+  refine ⟨scale.trans (abs_grouped_evaluation _ _ _).symm, rowCost, ?_⟩
+  exact rowCost.trans
     (Finset.sum_le_sum_of_subset
       (Finset.range_mono (by simpa only [rows, List.length_map, Finset.length_toList] using count)))
 

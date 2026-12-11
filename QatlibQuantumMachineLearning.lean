@@ -16,6 +16,7 @@ public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.PredictionRedu
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryCounting
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.Concentration
+public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarFirstMoment
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.ProbabilityMoments

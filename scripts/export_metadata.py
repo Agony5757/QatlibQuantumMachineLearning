@@ -115,6 +115,7 @@ def main():
     from qatlib_metadata.declarations import build_declaration_registry
     from qatlib_metadata.indexes import write_indexes
     from qatlib_metadata.schema import validate_tree
+    from qatlib_metadata.web_reader import generate
 
     for path in sorted((reference / SCHEMA_DIR).glob('*.schema.json')):
         atomic_write(SCHEMA_DIR / path.name, adapt_schema(read_json(path)))
@@ -133,7 +134,9 @@ def main():
         findings = validate_tree(root, registry=registry)
         if findings:
             raise SystemExit('\n'.join(str(finding) for finding in findings))
+        reader = generate(root)
         print('QML_METADATA_V4_OK')
+        print(f'QML_METADATA_READER_OK files={reader["files"]} bytes={reader["bytes"]}')
 
 
 if __name__ == '__main__':

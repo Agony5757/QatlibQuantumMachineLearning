@@ -19,10 +19,14 @@ lake --no-build lean verification/LocalObservableBudgetConsumer.lean
 
 Each paper has an independent record under `metadata/papers/`. The domain inventory is generated from compiled declarations. The arXiv identities in `workflow/work-identities.json` record each implementation and link the central Qatlib entries where applicable. Each implementation keeps its own coverage assessment.
 
+The Metadata export also generates `metadata/reader/`. The catalog and per-Paper or per-Unit files let a browser fetch the relevant theorem statements and Notes from a single pinned GitHub revision.
+
 ## 中文
 
 本库使用 Lean 4 形式化量子学习论文中的数学结果，并维护论文 Metadata 与可复用的 Concepts。试点覆盖 Pauli 预测的经典采样下界、信道影子学习、核方法的特征采样准确率，以及 Haar 随机变分电路的梯度矩。
 
 初始的 Pauli 预测模块来自已公开的研究仓固定提交。领域版保留许可和原作者归属，为选定模块建立独立命名空间，并固定公开 Qatlib 依赖。命令见上方。来源文件与改写后的文件均记录校验值。
+
+Metadata 导出同时生成 `metadata/reader/`。网页可从同一固定 GitHub 版本读取目录，并按论文或 Unit 加载相关定理声明和 Note。
 
 每篇论文有独立 JSON 和四维覆盖评审。跨库作品表按 arXiv 与 DOI 关联中央记录及本仓实现。

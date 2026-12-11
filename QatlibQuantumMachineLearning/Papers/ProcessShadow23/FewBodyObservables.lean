@@ -35,37 +35,46 @@ noncomputable def embedFewBody (sites : Finset (Fin n)) (A : HermitianMat (Reg s
   (A.kronecker (1 : HermitianMat ({i : Fin n // i ∉ sites} → Bool) ℂ)).reindex
     (splitPauliSupport sites).symm
 
+/-- The real coefficient in the Pauli expansion of a local matrix. -/
+noncomputable def localPauliCoefficient {m : ℕ} (A : HermitianMat (Reg m) ℂ)
+    (p : Fin m → Fin 4) : ℝ :=
+  (1/2 : ℝ)^m * inner ℝ (pauliObservable p) A
+
+/-- The embedded observable expands using only the local Pauli words
+with identities outside the indicated sites. -/
+theorem embedded_few_body_pauli_expansion (sites : Finset (Fin n))
+    (A : HermitianMat (Reg sites.card) ℂ) :
+    embedFewBody sites A =
+      ∑ p, localPauliCoefficient A p • pauliObservable (extendPauliSupport sites p) := by
+  let W := Fin sites.card → Fin 4
+  have hCoeff (p : W) : (localPauliCoefficient A p : ℂ) = pauliCoefficient A.mat p := by
+    simp only [localPauliCoefficient, pauliCoefficient, Complex.ofReal_mul, Complex.ofReal_pow,
+      Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+    simp only [← RCLike.ofReal_eq_complex_ofReal, HermitianMat.inner_eq_trace_rc]
+    rfl
+  apply HermitianMat.ext
+  ext x y
+  rw [HermitianMat.mat_finset_sum, Matrix.sum_apply]
+  simp only [HermitianMat.mat_smul, Matrix.smul_apply]
+  change
+    (A.mat ⊗ₖ (1 : Matrix ({i : Fin n // i ∉ sites} → Bool)
+      ({i : Fin n // i ∉ sites} → Bool) ℂ))
+      (splitPauliSupport sites x) (splitPauliSupport sites y) =
+    ∑ p : W, (localPauliCoefficient A p : ℂ) * pauliWord (extendPauliSupport sites p) x y
+  simp_rw [hCoeff, extend_pauli_support_entries, Matrix.kroneckerMap_apply]
+  simp_rw [← mul_assoc]
+  rw [← Finset.sum_mul]
+  congr 1
+  simpa only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul] using
+    congrArg (fun M : Matrix (Reg sites.card) (Reg sites.card) ℂ =>
+      M (splitPauliSupport sites x).1 (splitPauliSupport sites y).1) (word_expansion A.mat)
+
 /-- A general Hermitian few-body observable embedded by the identity
 has Pauli degree bounded by the number of sites on which it acts. -/
 theorem embedded_few_body_in_degree {κ : ℕ} (sites : Finset (Fin n))
     (A : HermitianMat (Reg sites.card) ℂ) (hSites : sites.card ≤ κ) :
     embedFewBody sites A ∈ pauliDegreeSubspace n κ := by
-  let W := Fin sites.card → Fin 4
-  let coeff (p : W) := (1/2 : ℝ)^sites.card * inner ℝ (pauliObservable p) A
-  have hCoeff (p : W) : (coeff p : ℂ) = pauliCoefficient A.mat p := by
-    simp only [coeff, pauliCoefficient, Complex.ofReal_mul, Complex.ofReal_pow,
-      Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
-    simp only [← RCLike.ofReal_eq_complex_ofReal, HermitianMat.inner_eq_trace_rc]
-    rfl
-  have hExpansion : embedFewBody sites A =
-      ∑ p : W, coeff p • pauliObservable (extendPauliSupport sites p) := by
-    apply HermitianMat.ext
-    ext x y
-    rw [HermitianMat.mat_finset_sum, Matrix.sum_apply]
-    simp only [HermitianMat.mat_smul, Matrix.smul_apply]
-    change
-      (A.mat ⊗ₖ (1 : Matrix ({i : Fin n // i ∉ sites} → Bool)
-        ({i : Fin n // i ∉ sites} → Bool) ℂ))
-        (splitPauliSupport sites x) (splitPauliSupport sites y) =
-      ∑ p : W, (coeff p : ℂ) * pauliWord (extendPauliSupport sites p) x y
-    simp_rw [hCoeff, extend_pauli_support_entries, Matrix.kroneckerMap_apply]
-    simp_rw [← mul_assoc]
-    rw [← Finset.sum_mul]
-    congr 1
-    simpa only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul] using
-      congrArg (fun M : Matrix (Reg sites.card) (Reg sites.card) ℂ =>
-        M (splitPauliSupport sites x).1 (splitPauliSupport sites y).1) (word_expansion A.mat)
-  rw [hExpansion]
+  rw [embedded_few_body_pauli_expansion]
   exact sum_pauli_smul_mem_degree _ _ _ (fun p _ =>
     (pauli_weight_extend_le_card sites p).trans hSites)
 

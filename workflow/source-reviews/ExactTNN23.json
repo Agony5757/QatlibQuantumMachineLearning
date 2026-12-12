@@ -1,0 +1,1224 @@
+{
+  "track": "A10",
+  "arxiv_id": "2309.00561v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2309.00561v1",
+    "sha256": "45ba0cfe10bea97093d3744ec1e620ef54643a41c19649e486ed85835814b3ce",
+    "version": "v1"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Definitions 2.1–2.2, Eqs. (1)–(2) and Eq. (4)",
+      "statement": "The membership operation XORs the label. A uniform example has amplitude 2^(−n/2) on the labeled graph and zero elsewhere. The current hypothesis maps it to the uniform graph of residual labels c XOR h.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.xorLabel_involutive",
+          "statement": "theorem xorLabel_involutive : ∀ {I : Type} (h : I → Bool), Function.Involutive (QatlibQuantumMachineLearning.Papers.ExactTNN23.xorLabel h)",
+          "note": "XORing the same label twice leaves the computational basis state unchanged."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate_unitary",
+          "statement": "theorem tnnGate_unitary : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (h : I → Bool),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h ∈ 𝐔[I × Bool]",
+          "note": "The TNN evaluation gate is unitary."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample_normalized",
+          "statement": "theorem uniformExample_normalized : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] (c : I → Bool),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)",
+          "note": "The example oracle returns a unit vector on a nonempty input basis."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample_born",
+          "statement": "theorem uniformExample_born : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (c : I → Bool) (x : I) (b : Bool),\n  Qatlib.Foundations.PureStateMath.BornProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c) (x, b) =\n    if c x = b then (↑(Fintype.card I))⁻¹ else 0",
+          "note": "The elementary Born weight is uniform on the label graph."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_readout_graph",
+          "statement": "theorem tnn_readout_graph : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (c h : I → Bool),\n  Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c) =\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample fun x => c x ^^ h x",
+          "note": "Equation (4) as an equality of actual quantum states in the labeled basis."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Proposition 3.1, Eqs. (5)–(6)",
+      "statement": "The probability of readout one equals |{x : h(x) ≠ c(x)}|/2ⁿ. Its least positive value is 2⁻ⁿ.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_bitstring_error_probability",
+          "statement": "theorem tnn_bitstring_error_probability : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  Qatlib.Foundations.PureStateMath.MeasureProb\n      (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c))\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n)) =\n    ↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).card / 2 ^ n",
+          "note": "Proposition 3.1, Eq. (5), on the source's `n`-bit input domain."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_bitstring_error_floor",
+          "statement": "theorem tnn_bitstring_error_floor : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).Nonempty →\n    (2 ^ n)⁻¹ ≤\n      Qatlib.Foundations.PureStateMath.MeasureProb\n        (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c))\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n))",
+          "note": "A positive readout error on `n` bits has probability at least `2⁻ⁿ`."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_readout_error_probability",
+          "statement": "theorem tnn_readout_error_probability : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (c h : I → Bool),\n  Qatlib.Foundations.PureStateMath.MeasureProb\n      (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c))\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne I) =\n    ↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).card / ↑(Fintype.card I)",
+          "note": "Proposition 3.1 for a finite input basis. The flagged outcomes are exactly the mismatches."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+          "statement": "theorem tnn_minimum_attained : ∀ (n : ℕ),\n  have c := fun x => decide (x = Qatlib.Foundations.PureStateMath.ZeroStr n);\n  have h := fun x => false;\n  Qatlib.Foundations.PureStateMath.MeasureProb\n        (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c))\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n)) =\n      (2 ^ n)⁻¹ ∧\n    ∀ (θ : ℝ),\n      Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound c h θ 0)\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n) =\n        Real.sin θ ^ 2 * (2 ^ n)⁻¹",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_minimum_attained",
+          "note": "A target supported only at the all-zero input and the constant-zero hypothesis attain the Eq. (6) floor 2⁻ⁿ and the Eq. (59) refined value sin²θ·2⁻ⁿ, including n=0."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Definition 3.1, Eqs. (7)–(10) and Proposition 3.2, Eq. (18)",
+      "statement": "The hypothesis-conjugated example reflection followed in matrix order by the label phase realizes the Grover iterate. With initial error probability sin²θ in (0,1), the amplified error probability at depth m equals sin²((2m+1)θ).",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_label_phase",
+          "statement": "theorem tnn_label_phase : ∀ (n : ℕ),\n  Qatlib.Foundations.PureStateMath.TensorGate 1 Qatlib.Foundations.PureStateMath.PauliZ =\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedMark\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n))",
+          "note": "The label phase of Eq. (9) is the marking operation on the flagged outcomes."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_iterate_prepared",
+          "statement": "theorem tnn_iterate_prepared : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnIterate c h =\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAIterate\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep c h)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n))",
+          "note": "Eq. (10) equals the prepared Grover iterate. The target-dependent graph reflection is implemented by conjugating the fixed seed reflection with coherent preparation and its inverse."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_circuit_eq",
+          "statement": "theorem tnn_circuit_eq : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (m : ℕ),\n  Qatlib.Foundations.QueryWordCore.Circuit.Run\n      (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedMark\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n)))\n      (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAACircuit\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep c h)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n) m)\n      (Qatlib.Foundations.PureStateMath.Ket (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n)) =\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h m",
+          "note": "Eq. (10) iterated m times agrees exactly with Qatlib’s prepared amplification circuit on the seed. This realization uses a membership XOR oracle to prepare the labeled graph."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_round_born",
+          "statement": "theorem tnn_round_born : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  0 < θ →\n    θ < Real.pi / 2 →\n      ↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).card / 2 ^ n = Real.sin θ ^ 2 →\n        Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h m)\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n)) =\n          Real.sin ((2 * ↑m + 1) * θ) ^ 2",
+          "note": "Eq. (18) is derived through Qatlib’s prepared_aa_born_success at each interior angle determined by the actual Hamming error fraction."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_round_correct",
+          "statement": "theorem tnn_round_correct : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (m : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c c m =\n    Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate c)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)",
+          "note": "At zero error all rounds return the same unflagged graph state."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_round_normalized",
+          "statement": "theorem tnn_round_normalized : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (m : ℕ),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h m)",
+          "note": "Unitarity of the coherent circuit preserves normalization at every iteration."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.UpdateInvariant",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_round_support",
+          "statement": "theorem tnn_round_support : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (m : ℕ)\n  (z : Qatlib.Foundations.PureStateMath.Reg n × Bool),\n  (c z.1 ^^ h z.1) ≠ z.2 → QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h m z = 0",
+          "note": "After any number of exact Eq. (10) iterations the state is still supported on the graph of c XOR h. Consequently every flag identifies a true error."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Definition 3.2, Eqs. (11)–(12) and Proposition 3.2, Eqs. (13)–(18)",
+      "statement": "Whenever the current hypothesis has a nonzero error probability, some depth between zero and a minimizer of the absolute angle error at θmin gives flagged mass at least one half.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_cap_minimizes",
+          "statement": "theorem tnn_cap_minimizes : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n)\n    (QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n))",
+          "note": "An explicit legal endpoint of the sweep of Definition 3.2."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_sweep_half",
+          "statement": "theorem tnn_sweep_half : ∀ {n M : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).Nonempty →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n) M →\n      ∃ m ≤ M,\n        1 / 2 ≤\n          Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h m)\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n))",
+          "note": "Proposition 3.2 holds for every Eq. (12) minimizer. The first angular crossing covers interior probabilities, and an initial error mass at least one half already works at iteration zero."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.HalfWindow",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap_minimizes",
+          "statement": "theorem angleCap_minimizes : ∀ {θ : ℝ},\n  0 < θ →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap θ\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap θ)",
+          "note": "The formula for the scan cap really minimizes the distance among all natural indices."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.HalfWindow",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap_crossing",
+          "statement": "theorem angleCap_crossing : ∀ {θ₀ θ : ℝ} {M : ℕ},\n  0 < θ₀ →\n    θ₀ ≤ θ →\n      θ ≤ Real.pi / 2 →\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap θ₀ M →\n          ∃ m ≤ M, Real.pi / 4 ≤ (2 * ↑m + 1) * θ ∧ (2 * ↑m + 1) * θ ≤ 3 * Real.pi / 4",
+          "note": "An angle no smaller than the one defining the cap has a round in the interval from π/4 to 3π/4. This is the crossing argument of Eqs. (15)–(17)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Definition 3.3 and Proposition 3.3, Eqs. (19)–(24)",
+      "statement": "During one sweep of all integer depths for a fixed incorrect hypothesis, s independent shots per depth miss every flag with probability at most 2⁻ˢ, hence at most 0.05 for s≥5.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_independent_miss_eq",
+          "statement": "theorem tnn_independent_miss_eq : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (ψ : Qatlib.Foundations.PureStateMath.QState (I × Bool))\n  (hψ : Qatlib.Foundations.PureStateMath.Normalized ψ) (s : ℕ),\n  ((QatlibQuantumMachineLearning.Papers.ExactTNN23.basisReadout ψ hψ).probEvent fun r =>\n      ∀ (j : Fin s), ¬(r j).2 = true) =\n    (1 - Qatlib.Foundations.PureStateMath.MeasureProb ψ (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne I)) ^ s",
+          "note": "An all-miss event for independent repeats is the one-shot miss mass to the sample power."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_half_mass_miss",
+          "statement": "theorem tnn_half_mass_miss : ∀ {I : Type} [inst : Fintype I] [DecidableEq I] (ψ : Qatlib.Foundations.PureStateMath.QState (I × Bool))\n  (hψ : Qatlib.Foundations.PureStateMath.Normalized ψ),\n  1 / 2 ≤ Qatlib.Foundations.PureStateMath.MeasureProb ψ (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne I) →\n    ∀ {s : ℕ},\n      5 ≤ s →\n        ((QatlibQuantumMachineLearning.Papers.ExactTNN23.basisReadout ψ hψ).probEvent fun r =>\n            ∀ (j : Fin s), ¬(r j).2 = true) ≤\n          1 / 20",
+          "note": "With at least half flagged mass, five or more fresh measurements miss all flags with probability at most 0.05."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss_eq_product",
+          "statement": "theorem sweepMiss_eq_product : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (M s : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss c h M s =\n    ∏ i,\n      (1 -\n          Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h ↑i)\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n))) ^\n        s",
+          "note": "Expand the probability of the actual joint event into its per-round miss masses."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss_le_round",
+          "statement": "theorem sweepMiss_le_round : ∀ {n M : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (s : ℕ) (i : Fin (M + 1)),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss c h M s ≤\n    (1 -\n        Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h ↑i)\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n))) ^\n      s",
+          "note": "Eq. (22), with the other batches removed from the joint event."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_false_stop",
+          "statement": "theorem tnn_false_stop : ∀ {n M : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n) M →\n      ∀ (s : ℕ), QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss c h M s ≤ (1 / 2) ^ s",
+          "note": "Eqs. (20)–(24). For unequal Boolean truth tables, sampling s fresh realizations independently at every integer depth of the full scan gives joint all-miss probability at most 2⁻ˢ."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_false_stop_95",
+          "statement": "theorem tnn_false_stop_95 : ∀ {n M s : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n) M →\n      5 ≤ s → QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss c h M s ≤ 1 / 20",
+          "note": "Eqs. (21) and (24) concern one fixed hypothesis and a sweep through every depth 0,…,M. The bound is 1/20 for every s ≥ 5."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_true_stop",
+          "statement": "theorem tnn_true_stop : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (M s : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepMiss c c M s = 1",
+          "note": "For the correct hypothesis the entire sweep stops with certainty."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.UpdateInvariant",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.scannedErrors_empty_iff",
+          "statement": "theorem scannedErrors_empty_iff : ∀ {n M s : ℕ} (r : QatlibQuantumMachineLearning.Papers.ExactTNN23.SweepRecord n M s),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.scannedErrors r = ∅ ↔\n    ∀ (i : Fin (M + 1)) (j : Fin s), ¬(r i j).2 = true",
+          "note": "The stop event in Eq. (20) is exactly an empty collection of errors."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.UpdateInvariant",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.scannedErrors_sound",
+          "statement": "theorem scannedErrors_sound : ∀ {n M s : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool)\n  (r : QatlibQuantumMachineLearning.Papers.ExactTNN23.SweepRecord n M s),\n  (QatlibQuantumMachineLearning.Papers.ExactTNN23.sweepLaw c h M s).prob r ≠ 0 →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.scannedErrors r ⊆\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h",
+          "note": "Every positive-mass measurement record contains only genuine errors as flagged inputs."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c006",
+      "locator": "Definition 2.3 and Section 3.1, training loop following Eq. (18)",
+      "statement": "Repeatedly collect distinct errors from a full scan, toggle the corresponding gates, and return the current hypothesis upon an empty scan. Exact learning requires agreement on every input with probability at least 0.95.",
+      "status": "partial",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.UpdateInvariant",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors_minimal",
+          "statement": "theorem toggleErrors_minimal : ∀ {n : ℕ} (h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (E : Finset (Qatlib.Foundations.PureStateMath.Reg n))\n  (x : Qatlib.Foundations.PureStateMath.Reg n),\n  (∀ u ∈ E,\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.controlWeight x ≤\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.controlWeight u) →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors h E x = if x ∈ E then !h x else h x",
+          "note": "Every selected gate of minimal Hamming weight toggles its own output. All unselected inputs at that weight or lower are left unchanged."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.UpdateInvariant",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank_le",
+          "statement": "theorem errorRank_le : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank c h ≤\n    2 ^ n * QatlibQuantumMachineLearning.Papers.ExactTNN23.errorBase n ^ n",
+          "note": "All hypotheses start below a uniform finite training budget."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.UpdateInvariant",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank_toggle_lt",
+          "statement": "theorem errorRank_toggle_lt : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (E : Finset (Qatlib.Foundations.PureStateMath.Reg n)),\n  E.Nonempty →\n    E ⊆ QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h →\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank c\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors h E) <\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank c h",
+          "note": "For the set-based full-scan update, every nonempty subset of true errors strictly decreases the error potential in base 2ⁿ+1. Higher-weight errors may reappear."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.TrainingRisk",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.trainingRisk_le",
+          "statement": "theorem trainingRisk_le : ∀ {n M : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (s t : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n)\n      M →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank c h < t →\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.trainingRisk c M s t h ≤ ↑t * (1 / 2) ^ s",
+          "note": "For any initial truth table of rank below the scan budget T, the recursive failure probability is at most T·2⁻ˢ. The rule toggles each distinct flagged monomial once per scan."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.TrainingRisk",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_training_95",
+          "statement": "theorem tnn_training_95 : ∀ {n M s : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n)\n      M →\n    20 * QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n ≤ 2 ^ s →\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.trainingRisk c M s\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n) h ≤\n        1 / 20",
+          "note": "A sufficient replacement for the full-scan training guarantee under coherent access. T=2ⁿ(2ⁿ+1)ⁿ+1 scans and 20T≤2ˢ bound the probability of a wrong stop or budget exhaustion by 1/20."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.TrainingRisk",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_training_preparations",
+          "statement": "theorem tnn_training_preparations : ∀ (n M s : ℕ),\n  ∑ x ∈ Finset.range (QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n),\n      ∑ m ∈ Finset.range (M + 1),\n        s *\n          Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries\n            (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAWord\n              (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n) m) =\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n * (s * (M + 1) ^ 2)",
+          "note": "The finite sufficient full-scan budget charges T·s·(M+1)² coherent preparation or inverse calls if every budgeted shot is executed."
+        }
+      ],
+      "gap": "A coherent full-scan learner with T=2ⁿ(2ⁿ+1)ⁿ+1 and 20T≤2ˢ has failure probability at most 1/20 including budget exhaustion. A fixed five-shot scan gives a local guarantee. The global five-shot assertion and an example-copy-only realization remain open."
+    },
+    {
+      "id": "c007",
+      "locator": "Theorem 3.1, Eqs. (25)–(26)",
+      "statement": "For uniform sampling on N coupons, Eq. (26) states that the expected first time at which all coupons have appeared equals N ln N.",
+      "status": "open",
+      "lean": [],
+      "gap": "The literal finite equality fails already at N=1, as established by e001. A general exact expectation is outside this proof."
+    },
+    {
+      "id": "c008",
+      "locator": "Section 3.2.1, Algorithm 1",
+      "statement": "The naive procedure uses ⌊2ⁿ ln(2ⁿ)⌋ shots per update and is claimed to require Θ(n) updates and Θ(n²·2ⁿ) example calls in total.",
+      "status": "open",
+      "lean": [],
+      "gap": "The fixed coupon budget does not force complete coverage. The update and total complexity estimates have no proof here."
+    },
+    {
+      "id": "c009",
+      "locator": "Definition 3.4 and Proposition 3.4, Eqs. (31)–(33), pp. 5–6",
+      "statement": "For sufficiently large n, the sum of sₘ=max(5,Nₘ ln Nₘ), with Nₘ=2ⁿsin²(π/(2(2m+3))), over all integer depths through the Eq. (12) minimizer is strictly smaller than 2ⁿ ln(2ⁿ).",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScheduleSaving",
+          "statement": "theorem classFraction_sum : ∀ (M : ℕ),\n  ∑ m ∈ Finset.range (M + 1), QatlibQuantumMachineLearning.Papers.ExactTNN23.classFraction m ≤ 3 / 4 - 1 / (↑M + 2)",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.classFraction_sum",
+          "note": "An exact first term and a telescoping rational tail bound the finite sum of uₘ by 3/4−1/(M+2)."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScheduleSaving",
+          "statement": "theorem fullCap_sqrt : ∀ (n : ℕ),\n  ↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n)) ≤\n    √(2 ^ n)",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.fullCap_sqrt",
+          "note": "The floor minimizer at the least positive initial angle is at most the square root of the size of the input domain."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScheduleSaving",
+          "statement": "theorem rounded_shots_saving : ∀ {n : ℕ},\n  8 ≤ n →\n    ∑\n        m ∈\n          Finset.range\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n) +\n              1),\n        ↑⌈QatlibQuantumMachineLearning.Papers.ExactTNN23.classShots n m⌉₊ <\n      2 ^ n * Real.log (2 ^ n)",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.rounded_shots_saving",
+          "note": "For n≥8, rounding each term of the Eq. (33) schedule upward separately also gives a strict saving. The estimate does not charge the amplified circuit depth."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScheduleSaving",
+          "statement": "theorem classShots_saving : ∀ {n : ℕ},\n  8 ≤ n →\n    ∑\n        m ∈\n          Finset.range\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.minAngle n) +\n              1),\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.classShots n m <\n      2 ^ n * Real.log (2 ^ n)",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.classShots_saving",
+          "note": "Proposition 3.4 with an explicit n≥8 threshold and the larger tie minimizer. The comparison is between the real-valued shot sums in Eq. (33)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c010",
+      "locator": "Section 3.2.3, Definitions 3.5–3.7, Eqs. (55)–(69)",
+      "statement": "An additional ancilla receives a y-rotation controlled by the first readout, giving P₁₁=sin²(θₘ₀)|E(h)|/2ⁿ before amplification. The refined iteration uses the original graph reflection extended by the identity on the extra ancilla.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refinePrep_unitary",
+          "statement": "theorem refinePrep_unitary : ∀ {n : ℕ} (h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.refinePrep h θ ∈\n    𝐔[QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedBasis n]",
+          "note": "The controlled real rotation of Eq. (56) composed with T(h) is unitary on the two-ancilla register at every angle. The additional ancilla is indexed first."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refinePrep_opposite",
+          "statement": "theorem refinePrep_opposite : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ)\n  (v : Qatlib.Foundations.PureStateMath.QState Bool),\n  Qatlib.Foundations.PureStateMath.ApplyGate\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.refinePrep\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.opposite c) θ)\n      (Qatlib.Foundations.PureStateMath.TensorState v\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)) =\n    Qatlib.Foundations.PureStateMath.TensorState\n      (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRot θ) v)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample fun x => true)",
+          "note": "Every residual label is one, so the controlled rotation acts on the entire extra qubit."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+          "statement": "theorem jointPrep_input : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ),\n  Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAState\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n) =\n    Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.refinePrep h θ)\n      (Qatlib.Foundations.PureStateMath.TensorState (Qatlib.Foundations.PureStateMath.Ket false)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c))",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep_input",
+          "note": "The joint preparation before amplification is exactly the controlled rotation of the original labeled example with an extra clean ancilla."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+          "statement": "theorem jointPrep_flag_amplitude : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ)\n  (z : Qatlib.Foundations.PureStateMath.Reg n × Bool),\n  Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAState\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n) (true, z) =\n    if z.2 = true then\n      ↑(Real.sin θ) *\n        Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c) z\n    else 0",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep_flag_amplitude",
+          "note": "Eq. (57). At the new-flag coordinate, a branch of the original readout with label one is multiplied by sin θ and every zero-label branch vanishes."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+          "statement": "theorem refine_initial_mass : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ),\n  Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound c h θ 0)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n) =\n    Real.sin θ ^ 2 * (↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).card / 2 ^ n)",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refine_initial_mass",
+          "note": "For any c, h and θ the original two-flag probability before amplification is sin²θ·|E(h)|/2ⁿ, obtained directly by summing the actual amplitudes."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+          "statement": "theorem extraFlags_phase : ∀ (n : ℕ),\n  Qatlib.Concepts.LchsSimulation.StaticLchs.preparedMark (QatlibQuantumMachineLearning.Papers.ExactTNN23.extraFlags n) =\n    Qatlib.Foundations.PureStateMath.TensorGate Qatlib.Foundations.PureStateMath.PauliZ 1",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.extraFlags_phase",
+          "note": "The marker in Eq. (62) is precisely Pauli Z on the extra ancilla with the identity on the remaining registers."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c011",
+      "locator": "Section 3.2.3, Eqs. (60)–(74), especially Eq. (72)",
+      "statement": "When the initial angle α lies in (π/(2(2m+3)),π/(2(2m+1))], the refined two-flag probability after m steps is claimed to exceed sin²((2m+1)π/(2(2m+3))).",
+      "status": "open",
+      "lean": [],
+      "gap": "The original statement is refuted by e002. An exact strict bound with the same angle interval holds for the repaired rank-one reflection, recorded as a supplemental result."
+    },
+    {
+      "id": "c012",
+      "locator": "Definitions 3.8–3.9, Eqs. (75)–(77), Algorithm 3, Figs. 3–6",
+      "statement": "The refined learner samples at m₀, intervening powers of two and the last angle minimizer using the variable measurement schedule, with m₀=2 selected for the subsequent junta experiments.",
+      "status": "open",
+      "lean": [],
+      "gap": "The empirical comparison and the literal refined learner remain open. The alternative joint-state circuit realizes the variable profile with upward integer rounding and has a proven adaptive confidence guarantee at a larger floor."
+    },
+    {
+      "id": "c013",
+      "locator": "Definitions 4.1–4.2 and Propositions 4.1–4.2, Eqs. (78)–(86)",
+      "statement": "Every positive k-junta has fewer than 2ᵏ nonempty principal supports contained in its relevant variables. The value at an input is one precisely when an odd number of the corresponding upward filters contain it.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaFilters",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.positive_junta_principals",
+          "statement": "theorem positive_junta_principals : ∀ {n : ℕ} (c : Finset (Fin n) → Bool) (R : Finset (Fin n)) (k : ℕ),\n  R.card ≤ k →\n    (∀ (x : Finset (Fin n)), c x = c (x ∩ R)) →\n      c ∅ = false →\n        ∃ P,\n          P.card < 2 ^ k ∧\n            (∀ a ∈ P, a.Nonempty ∧ a ⊆ R) ∧\n              ∀ (x : Finset (Fin n)), QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity P x = c x",
+          "note": "Propositions 4.1 and 4.2. On the support-set encoding of the Boolean cube, every function depending on R with |R|≤k and c(∅)=0 has fewer than 2ᵏ distinct nonempty principal supports in R, with prediction equal to parity of the containing filters."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c014",
+      "locator": "Proposition 4.3 and Eqs. (87)–(90)",
+      "statement": "Toggling the monomial for v complements outputs on the upward filter of v and leaves other outputs fixed. A network updated with misclassified inputs stays above the principal supports of the target.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaFilters",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.toggle_monomial",
+          "statement": "theorem toggle_monomial : ∀ {n : ℕ} (b : Bool) (v w : Finset (Fin n)), (b ^^ decide (v ⊆ w)) = if v ⊆ w then !b else b",
+          "note": "Proposition 4.3, Eqs. (87)–(88), including toggling a gate already present."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaFilters",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.insert_monomial",
+          "statement": "theorem insert_monomial : ∀ {n : ℕ} (P : Finset (Finset (Fin n))) (a x : Finset (Fin n)),\n  a ∉ P →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity (insert a P) x =\n      if a ⊆ x then !QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity P x\n      else QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity P x",
+          "note": "Inserting a previously absent gate complements precisely its upward filter."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaFilters",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.error_in_filters",
+          "statement": "theorem error_in_filters : ∀ {n : ℕ} (P G : Finset (Finset (Fin n))) (x : Finset (Fin n)),\n  (∀ a ∈ G, QatlibQuantumMachineLearning.Papers.ExactTNN23.inFilters P a) →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity G x ≠\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity P x →\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.inFilters P x",
+          "note": "Eq. (90). If active gates are above target principals, every error is also above at least one target principal."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaFilters",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.update_in_filters",
+          "statement": "theorem update_in_filters : ∀ {n : ℕ} (P G H : Finset (Finset (Fin n))),\n  (∀ a ∈ G, QatlibQuantumMachineLearning.Papers.ExactTNN23.inFilters P a) →\n    (∀ v ∈ H,\n        v ∈ G ∨\n          ∃ x,\n            QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity G x ≠\n                QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity P x ∧\n              x ⊆ v) →\n      ∀ v ∈ H, QatlibQuantumMachineLearning.Papers.ExactTNN23.inFilters P v",
+          "note": "Eq. (90). A step preserves filter membership when each new gate is old or above a genuine error. The statement does not claim the linear update count of the later heuristic."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c015",
+      "locator": "Definitions 4.3–4.6, Eqs. (91)–(99), Fig. 7",
+      "statement": "Pre-amplify the inputs of Hamming weight at most k by the minimizing number of iterations, then use a reflection about the resulting state in the refined search.",
+      "status": "partial",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_cap_zero",
+          "statement": "theorem junta_cap_zero : have low := {z | ¬(z.1 = true ∧ z.2 = true)};\nhave θ := Real.arcsin √(↑low.card / 2 ^ 2);\nlow.card = 3 ∧ QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap θ 0",
+          "note": "For n=2 and k=1, the low-weight set has size three, so 0 is a minimizing number of preamplification iterations in Eq. (95)."
+        }
+      ],
+      "gap": "The preamplification cap is checked for n=2 and k=1. The general weighted input distribution and repeated controlled implementation remain open. See the exact finite-copy obstruction e003."
+    },
+    {
+      "id": "c016",
+      "locator": "Proposition 4.4, Eq. (100), Algorithm 3 schedule and Section 4.1",
+      "statement": "With m₀=2 and 2ᵏ measurements per scheduled depth, one update uses Θ(n·2ᵏ) example queries in the paper’s accounting.",
+      "status": "partial",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap_minimizes",
+          "statement": "theorem refineCap_minimizes : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap\n    (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineAngle n)\n    (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n)",
+          "note": "The chosen integer is an admissible endpoint for the refined algorithm."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap_bounds",
+          "statement": "theorem refineCap_bounds : ∀ (n : ℕ),\n  2 ^ (n / 2) ≤ QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n ∧\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n ≤ 2 ^ (n + 3)",
+          "note": "Crude powers of two suffice to count the scheduled depths."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.mem_dyadicRounds",
+          "statement": "theorem mem_dyadicRounds : ∀ (m M : ℕ), m ∈ QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds M ↔ m = M ∨ m < M ∧ ∃ j, m = 2 ^ (j + 1)",
+          "note": "Identify the scheduled depths intrinsically, without a logarithmic cutoff."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.card_dyadicRounds",
+          "statement": "theorem card_dyadicRounds : ∀ {M : ℕ}, 1 < M → (QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds M).card = Nat.clog 2 M",
+          "note": "For M ≥ 2, the number of scheduled depths is exactly the ceiling binary logarithm."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_scan_shots",
+          "statement": "theorem junta_scan_shots : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ (k : ℕ),\n      have shots :=\n        ∑\n          x ∈\n            QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n              (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n          2 ^ k;\n      n / 2 * 2 ^ k ≤ shots ∧ shots ≤ (n + 3) * 2 ^ k",
+          "note": "Proposition 4.4, counting measurement shots. For n≥2 and refinement m₀=2, the dyadic schedule with a deduplicated final endpoint uses between ⌊n/2⌋·2ᵏ and (n+3)·2ᵏ shots per update."
+        }
+      ],
+      "gap": "The two-sided estimate counts actual measurement shots. Counting the coherent reflections of the replayed circuits separately gives a larger cost. A single example copy per shot does not supply the exact reflections."
+    },
+    {
+      "id": "c017",
+      "locator": "Algorithm 4 and the paragraph leading to Eq. (101), Section 4.1",
+      "statement": "The positive-junta training loop is claimed to reach the target in O(n) updates by descending toward its principal supports.",
+      "status": "open",
+      "lean": [],
+      "gap": "The filter invariant alone does not bound the wait for a lower-weight error or the number of incomparable controls. The proof for the generic full-scan update does not cover this trimming algorithm."
+    },
+    {
+      "id": "c018",
+      "locator": "Abstract, Sections 4.1–4.2, Eq. (101) and Section 5",
+      "statement": "The positive k-junta learner is claimed to achieve exact learning using O(n²·2ᵏ) uniform quantum examples.",
+      "status": "open",
+      "lean": [],
+      "gap": "The adaptive success probability and the claimed update bound under the optimized schedule remain open. Exact reflection from finitely many samples has an obstruction. No lower bound against all alternative learning methods is asserted."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Any minimizer has already reached the half-success threshold.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.HalfWindow",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap_reaches_quarter",
+        "statement": "theorem angleCap_reaches_quarter : ∀ {θ : ℝ} {M : ℕ},\n  0 < θ → QatlibQuantumMachineLearning.Papers.ExactTNN23.IsAngleCap θ M → Real.pi / 4 ≤ (2 * ↑M + 1) * θ",
+        "note": "Any minimizer has already reached the half-success threshold."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Each input contributes exactly one labeled outcome.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.card_labelGraph",
+        "statement": "theorem card_labelGraph : ∀ {I : Type} [inst : Fintype I] (c : I → Bool),\n  (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelGraph c).card = Fintype.card I",
+        "note": "Each input contributes exactly one labeled outcome."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Eq. (26) fails as an exact finite expectation even for a uniform one-coupon process. The result holds for every finite realization of its sample space.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CouponBoundary",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.coupon_eq26_counterexample",
+        "statement": "theorem coupon_eq26_counterexample : ∀ {Ω : Type} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (draw : Ω → ℕ → Fin 1),\n  (p.expect fun ω => ↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.singletonCover (draw ω))) = 1 ∧\n    (p.expect fun ω => ↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.singletonCover (draw ω))) ≠\n      ↑(Fintype.card (Fin 1)) * Real.log ↑(Fintype.card (Fin 1))",
+        "note": "Eq. (26) fails as an exact finite expectation even for a uniform one-coupon process. The result holds for every finite realization of its sample space."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "The target membership gate prepares exactly the state of Definition 2.2.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.graphPrep_state",
+        "statement": "theorem graphPrep_state : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAState (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphPrep c)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n) =\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c",
+        "note": "The target membership gate prepares exactly the state of Definition 2.2."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The coherent preparation of the target graph is unitary.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.graphPrep_unitary",
+        "statement": "theorem graphPrep_unitary : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.graphPrep c ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n × Bool]",
+        "note": "The coherent preparation of the target graph is unitary."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "All angles in the crossing interval have squared sine at least one half.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.HalfWindow",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.half_le_sin_sq",
+        "statement": "theorem half_le_sin_sq : ∀ {x : ℝ}, Real.pi / 4 ≤ x → x ≤ 3 * Real.pi / 4 → 1 / 2 ≤ Real.sin x ^ 2",
+        "note": "All angles in the crossing interval have squared sine at least one half."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "The overlap of the programs is the t-th power of the single-example overlap.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.inner_graphCopies",
+        "statement": "theorem inner_graphCopies : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (c d : I → Bool) (t : ℕ),\n  Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphCopies c t)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphCopies d t) =\n    Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample d) ^\n      t",
+        "note": "The overlap of the programs is the t-th power of the single-example overlap."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "The test input for the positive-junta obstruction has norm one.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe_normalized",
+        "statement": "theorem juntaProbe_normalized : Qatlib.Foundations.PureStateMath.Normalized QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe",
+        "note": "The test input for the positive-junta obstruction has norm one."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "The two relevant positive-junta example programs have nonzero inner product, while the requested reflections on the normalized probe have disjoint support.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_flip_separation",
+        "statement": "theorem junta_flip_separation : have c := fun x => false;\nhave d := Prod.fst;\nQatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample d) =\n    2⁻¹ ∧\n  Qatlib.Foundations.PureStateMath.Inner\n      (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.exampleFlip c)\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe)\n      (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.exampleFlip d)\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe) =\n    0",
+        "note": "The two relevant positive-junta example programs have nonzero inner product, while the requested reflections on the normalized probe have disjoint support."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "A target-independent isometry acting on t example copies and a fixed normalized probe cannot produce the exact reflected probe for both the zero function and first-coordinate function on two bits, even with target-dependent junk.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_no_exact_copy_flip",
+        "statement": "theorem junta_no_exact_copy_flip : ∀ {E : Type} [inst : Fintype E] [DecidableEq E] (t : ℕ)\n  (V : Matrix (E × (Bool × Bool) × Bool) ((Fin t → (Bool × Bool) × Bool) × (Bool × Bool) × Bool) ℂ),\n  V.conjTranspose * V = 1 →\n    ¬∀ (c : Bool × Bool → Bool),\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.isFirstJunta c →\n          ∃ junk,\n            V.mulVec\n                (Qatlib.Foundations.PureStateMath.TensorState\n                  (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphCopies c t)\n                  QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe) =\n              Qatlib.Foundations.PureStateMath.TensorState junk\n                (Qatlib.Foundations.PureStateMath.ApplyGate\n                  (QatlibQuantumMachineLearning.Papers.ExactTNN23.exampleFlip c)\n                  QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe)",
+        "note": "A target-independent isometry acting on t example copies and a fixed normalized probe cannot produce the exact reflected probe for both the zero function and first-coordinate function on two bits, even with target-dependent junk."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "Replaying a fresh Eq. (99) circuit for each measurement uses at least 2^⌊n/2⌋·2ᵏ iterations in the entire scheduled scan, even counting just the last depth. This is a circuit accounting bound.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_scan_reflections",
+        "statement": "theorem junta_scan_reflections : ∀ (n k : ℕ),\n  2 ^ (n / 2) * 2 ^ k ≤\n    ∑\n      m ∈\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n      m * 2 ^ k",
+        "note": "Replaying a fresh Eq. (99) circuit for each measurement uses at least 2^⌊n/2⌋·2ᵏ iterations in the entire scheduled scan, even counting just the last depth. This is a circuit accounting bound."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "Membership is equivalent to matching the assigned target bit.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.mem_labelGraph",
+        "statement": "theorem mem_labelGraph : ∀ {I : Type} [inst : Fintype I] (c : I → Bool) (z : I × Bool),\n  z ∈ QatlibQuantumMachineLearning.Papers.ExactTNN23.labelGraph c ↔ c z.1 = z.2",
+        "note": "Membership is equivalent to matching the assigned target bit."
+      }
+    },
+    {
+      "id": "s013",
+      "note": "The program register itself is a normalized input for all copy counts, including zero.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.normalized_graphCopies",
+        "statement": "theorem normalized_graphCopies : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] (c : I → Bool) (t : ℕ),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphCopies c t)",
+        "note": "The program register itself is a normalized input for all copy counts, including zero."
+      }
+    },
+    {
+      "id": "s014",
+      "note": "The unique coupon is always seen in the first draw.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CouponBoundary",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.one_coupon_covered",
+        "statement": "theorem one_coupon_covered : ∀ (r : ℕ → Fin 1), ∃ t, Finset.image r (Finset.range t) = Finset.univ",
+        "note": "The unique coupon is always seen in the first draw."
+      }
+    },
+    {
+      "id": "s015",
+      "note": "The argument under arcsine is positive for every problem size.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineAngle_pos",
+        "statement": "theorem refineAngle_pos : ∀ (n : ℕ), 0 < QatlibQuantumMachineLearning.Papers.ExactTNN23.refineAngle n",
+        "note": "The argument under arcsine is positive for every problem size."
+      }
+    },
+    {
+      "id": "s016",
+      "note": "The exact Eq. (72) readout for the all-wrong case is the initial two-flag probability.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound_flag_mass",
+        "statement": "theorem refineRound_flag_mass : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  Qatlib.Foundations.PureStateMath.MeasureProb\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound c\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.opposite c) θ m)\n      ({true} ×ˢ QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n)) =\n    Real.sin θ ^ 2",
+        "note": "The exact Eq. (72) readout for the all-wrong case is the initial two-flag probability."
+      }
+    },
+    {
+      "id": "s017",
+      "note": "All m iterations leave the flag distribution unchanged for this hypothesis.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound_opposite",
+        "statement": "theorem refineRound_opposite : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound c\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.opposite c) θ m =\n    Qatlib.Foundations.PureStateMath.TensorState\n      (Qatlib.Foundations.PureStateMath.ApplyGate (Qatlib.Foundations.PureStateMath.PauliZ ^ m)\n        (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRot θ)\n          (Qatlib.Foundations.PureStateMath.Ket false)))\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample fun x => true)",
+        "note": "All m iterations leave the flag distribution unchanged for this hypothesis."
+      }
+    },
+    {
+      "id": "s018",
+      "note": "Each step acts as Pauli Z alone on the extra qubit of the all-wrong sector.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineStep_opposite",
+        "statement": "theorem refineStep_opposite : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ)\n  (v : Qatlib.Foundations.PureStateMath.QState Bool),\n  Qatlib.Foundations.PureStateMath.ApplyGate\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineStep c\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.opposite c) θ)\n      (Qatlib.Foundations.PureStateMath.TensorState v\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample fun x => true)) =\n    Qatlib.Foundations.PureStateMath.TensorState\n      (Qatlib.Foundations.PureStateMath.ApplyGate Qatlib.Foundations.PureStateMath.PauliZ v)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample fun x => true)",
+        "note": "Each step acts as Pauli Z alone on the extra qubit of the all-wrong sector."
+      }
+    },
+    {
+      "id": "s019",
+      "note": "At m₀=m=2 with h the bitwise complement of c, the initial angle π/10 satisfies Eq. (67). The exact Eq. (63) two-flag probability is sin²(π/10), below the Eq. (72) lower edge sin²(5π/14).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refine_eq72_counterexample",
+        "statement": "theorem refine_eq72_counterexample : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  have θ := Real.pi / 10;\n  have p := fun m =>\n    Qatlib.Foundations.PureStateMath.MeasureProb\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound c\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.opposite c) θ m)\n      ({true} ×ˢ QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n));\n  have α := Real.arcsin √(p 0);\n  Real.pi / 14 < α ∧ α ≤ Real.pi / 10 ∧ p 2 < Real.sin (5 * Real.pi / 14) ^ 2",
+        "note": "At m₀=m=2 with h the bitwise complement of c, the initial angle π/10 satisfies Eq. (67). The exact Eq. (63) two-flag probability is sin²(π/10), below the Eq. (72) lower edge sin²(5π/14)."
+      }
+    },
+    {
+      "id": "s020",
+      "note": "State prepared before amplification, in the form of Eq. (4).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep_state",
+        "statement": "theorem residualPrep_state : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAState\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep c h)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n) =\n    Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)",
+        "note": "State prepared before amplification, in the form of Eq. (4)."
+      }
+    },
+    {
+      "id": "s021",
+      "note": "The residual preparation is unitary.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep_unitary",
+        "statement": "theorem residualPrep_unitary : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep c h ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n × Bool]",
+        "note": "The residual preparation is unitary."
+      }
+    },
+    {
+      "id": "s022",
+      "note": "The unique coupon is not seen at time zero and is always seen at time one.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CouponBoundary",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.singletonCover_eq_one",
+        "statement": "theorem singletonCover_eq_one : ∀ (r : ℕ → Fin 1), QatlibQuantumMachineLearning.Papers.ExactTNN23.singletonCover r = 1",
+        "note": "The unique coupon is not seen at time zero and is always seen at time one."
+      }
+    },
+    {
+      "id": "s023",
+      "note": "An arbitrary isometry supplied finitely many identical graph copies cannot implement Eq. (7) exactly for all one-bit targets. The discarded system may depend on the target and absorb an output phase.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_no_exact_copy_flip",
+        "statement": "theorem tnn_no_exact_copy_flip : ∀ {E : Type} [inst : Fintype E] [DecidableEq E] (t : ℕ)\n  (V : Matrix (E × Bool × Bool) ((Fin t → Bool × Bool) × Bool × Bool) ℂ),\n  V.conjTranspose * V = 1 →\n    ¬∀ (c : Bool → Bool),\n        ∃ junk,\n          V.mulVec\n              (Qatlib.Foundations.PureStateMath.TensorState\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphCopies c t)\n                (Qatlib.Foundations.PureStateMath.Ket (true, false))) =\n            Qatlib.Foundations.PureStateMath.TensorState junk\n              (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.exampleFlip c)\n                (Qatlib.Foundations.PureStateMath.Ket (true, false)))",
+        "note": "An arbitrary isometry supplied finitely many identical graph copies cannot implement Eq. (7) exactly for all one-bit targets. The discarded system may depend on the target and absorb an output phase."
+      }
+    },
+    {
+      "id": "s024",
+      "note": "The two Eq. (7) reflections for the constant-zero and identity functions on one bit produce orthogonal outputs on the same basis input.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_one_bit_flip_orthogonal",
+        "statement": "theorem tnn_one_bit_flip_orthogonal : Qatlib.Foundations.PureStateMath.Inner\n    (Qatlib.Foundations.PureStateMath.ApplyGate\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.exampleFlip fun x => false)\n      (Qatlib.Foundations.PureStateMath.Ket (true, false)))\n    (Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.exampleFlip id)\n      (Qatlib.Foundations.PureStateMath.Ket (true, false))) =\n  0",
+        "note": "The two Eq. (7) reflections for the constant-zero and identity functions on one bit produce orthogonal outputs on the same basis input."
+      }
+    },
+    {
+      "id": "s025",
+      "note": "The constant-zero and identity example states on one bit have inner product 1/2.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_one_bit_overlap",
+        "statement": "theorem tnn_one_bit_overlap : Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample fun x => false)\n    (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample id) =\n  2⁻¹",
+        "note": "The constant-zero and identity example states on one bit have inner product 1/2."
+      }
+    },
+    {
+      "id": "s026",
+      "note": "One m-step word contains m known label phases, m seed reflections, and 2m+1 accesses to the coherent residual preparation or its inverse. The explicit preparation includes a target membership call.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_round_access",
+        "statement": "theorem tnn_round_access : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (m : ℕ),\n  have w :=\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAWord\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n) m;\n  Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedCircuitValid w ∧\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedDataQueries w = m ∧\n      Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries w = 2 * m + 1 ∧\n        Qatlib.Concepts.LchsSimulation.StaticLchs.preparedFixedGates w = m ∧\n          Qatlib.Foundations.PureStateMath.ApplyGate\n              (Qatlib.Concepts.LchsSimulation.StaticLchs.evaluatePrepared\n                (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedMark\n                  (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne (Qatlib.Foundations.PureStateMath.Reg n)))\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.residualPrep c h) w)\n              (Qatlib.Foundations.PureStateMath.Ket (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n)) =\n            QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnRound c h m",
+        "note": "One m-step word contains m known label phases, m seed reflections, and 2m+1 accesses to the coherent residual preparation or its inverse. The explicit preparation includes a target membership call."
+      }
+    },
+    {
+      "id": "s027",
+      "note": "With only fresh copies of the example, the unamplified test misses a nonempty error set with probability at most `(1 - 2⁻ⁿ)^s`.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_sampleOnly_miss_bound",
+        "statement": "theorem tnn_sampleOnly_miss_bound : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (s : ℕ),\n  (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).Nonempty →\n    let ψ :=\n      Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnGate h)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c);\n    have hψ := ⋯;\n    ((QatlibQuantumMachineLearning.Papers.ExactTNN23.basisReadout ψ hψ).probEvent fun r =>\n        ∀ (j : Fin s), ¬(r j).2 = true) ≤\n      (1 - (2 ^ n)⁻¹) ^ s",
+        "note": "With only fresh copies of the example, the unamplified test misses a nonempty error set with probability at most `(1 - 2⁻ⁿ)^s`."
+      }
+    },
+    {
+      "id": "s028",
+      "note": "Count all preparations and inverse preparations in the actual words of the sweep. There are only s(M+1) measurements, while the access count is s(M+1)².",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_sweep_preparations",
+        "statement": "theorem tnn_sweep_preparations : ∀ (n M s : ℕ),\n  ∑ m ∈ Finset.range (M + 1),\n      s *\n        Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries\n          (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAWord\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.graphSeed n) m) =\n    s * (M + 1) ^ 2",
+        "note": "Count all preparations and inverse preparations in the actual words of the sweep. There are only s(M+1) measurements, while the access count is s(M+1)²."
+      }
+    },
+    {
+      "id": "s029",
+      "note": "The readout-1 Born probability of a graph vector is its 1-label fraction.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample_labelOne",
+        "statement": "theorem uniformExample_labelOne : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (c : I → Bool),\n  Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample c)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.labelOne I) =\n    ↑{x | c x = true}.card / ↑(Fintype.card I)",
+        "note": "The readout-1 Born probability of a graph vector is its 1-label fraction."
+      }
+    },
+    {
+      "id": "s030",
+      "note": "For angles at most π/10, rounding the first crossing to a scheduled depth cannot overshoot π/2. This covers powers of two and the final irregular step.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointSchedule",
+        "statement": "theorem dyadic_crossing : ∀ {α : ℝ} {M : ℕ},\n  0 < α →\n    α ≤ Real.pi / 10 →\n      Real.pi / 4 ≤ (2 * ↑M + 1) * α →\n        ∃ m ∈ QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds M,\n          Real.pi / 4 ≤ (2 * ↑m + 1) * α ∧ (2 * ↑m + 1) * α ≤ Real.pi / 2",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadic_crossing",
+        "note": "For angles at most π/10, rounding the first crossing to a scheduled depth cannot overshoot π/2. This covers powers of two and the final irregular step."
+      }
+    },
+    {
+      "id": "s031",
+      "note": "No measured errors is exactly the event in the joint stopping law.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+        "statement": "theorem jointErrors_empty_iff : ∀ {n : ℕ} {shots : ℕ → ℕ} (r : QatlibQuantumMachineLearning.Papers.ExactTNN23.JointRecord n shots),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointErrors r = ∅ ↔\n    ∀ (i : QatlibQuantumMachineLearning.Papers.ExactTNN23.JointShot n shots), ¬(r i).2.2 = true",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointErrors_empty_iff",
+        "note": "No measured errors is exactly the event in the joint stopping law."
+      }
+    },
+    {
+      "id": "s032",
+      "note": "Every observed error in a nonzero-probability record is a genuine mismatch.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+        "statement": "theorem jointErrors_sound : ∀ {n : ℕ} {shots : ℕ → ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool)\n  (r : QatlibQuantumMachineLearning.Papers.ExactTNN23.JointRecord n shots),\n  (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanLaw c h shots).prob r ≠ 0 →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.jointErrors r ⊆\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointErrors_sound",
+        "note": "Every observed error in a nonzero-probability record is a genuine mismatch."
+      }
+    },
+    {
+      "id": "s033",
+      "note": "A marked pair always contributes to the originally measured error bit.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointFlags_subset : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n ⊆\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.originalFlags n",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags_subset",
+        "note": "A marked pair always contributes to the originally measured error bit."
+      }
+    },
+    {
+      "id": "s034",
+      "note": "The full refined preparation preserves inner products.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointPrep_unitary : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ ∈\n    𝐔[QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedBasis n]",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep_unitary",
+        "note": "The full refined preparation preserves inner products."
+      }
+    },
+    {
+      "id": "s035",
+      "note": "Adaptive failure bound for an arbitrary depth-dependent integer shot profile. No independence between successive hypotheses is used.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+        "statement": "theorem jointRisk_le : ∀ {n : ℕ} {shots : ℕ → ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (s t : ℕ),\n  (∀\n      m ∈\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n      s ≤ shots m) →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.errorRank c h < t →\n      QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRisk c shots t h ≤ ↑t * (1 / 2) ^ s",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRisk_le",
+        "note": "Adaptive failure bound for an arbitrary depth-dependent integer shot profile. No independence between successive hypotheses is used."
+      }
+    },
+    {
+      "id": "s036",
+      "note": "The corrected circuit charges the coherent target preparation in both directions.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointRound_access : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  have w :=\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAWord\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n) m;\n  Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedCircuitValid w ∧\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedDataQueries w = m ∧\n      Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries w = 2 * m + 1 ∧\n        Qatlib.Concepts.LchsSimulation.StaticLchs.preparedFixedGates w = m ∧\n          Qatlib.Foundations.PureStateMath.ApplyGate\n              (Qatlib.Concepts.LchsSimulation.StaticLchs.evaluatePrepared\n                (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedMark\n                  (QatlibQuantumMachineLearning.Papers.ExactTNN23.extraFlags n))\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ) w)\n              (Qatlib.Foundations.PureStateMath.Ket (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n)) =\n            QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_access",
+        "note": "The corrected circuit charges the coherent target preparation in both directions."
+      }
+    },
+    {
+      "id": "s037",
+      "note": "Exact two-flag law for every depth in the joint-state repair, transferred from the actual prepared circuit, for interior angles defined by Eq. (57).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointRound_born : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ α : ℝ) (m : ℕ),\n  0 < α →\n    α < Real.pi / 2 →\n      Real.sin θ ^ 2 * (↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).card / 2 ^ n) = Real.sin α ^ 2 →\n        Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m)\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n) =\n          Real.sin ((2 * ↑m + 1) * α) ^ 2",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_born",
+        "note": "Exact two-flag law for every depth in the joint-state repair, transferred from the actual prepared circuit, for interior angles defined by Eq. (57)."
+      }
+    },
+    {
+      "id": "s038",
+      "note": "Circuit output as the m-th power of the explicit rank-one repair.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointRound_eq : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m =\n    Qatlib.Foundations.PureStateMath.ApplyGate (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointStep c h θ ^ m)\n      (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAState\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n))",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_eq",
+        "note": "Circuit output as the m-th power of the explicit rank-one repair."
+      }
+    },
+    {
+      "id": "s039",
+      "note": "The corrected circuit cannot flag any correctly predicted input, at any depth.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointRound_flag_sound : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ) (b : Bool)\n  (x : Qatlib.Foundations.PureStateMath.Reg n),\n  h x = c x → QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m (b, x, true) = 0",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_flag_sound",
+        "note": "The corrected circuit cannot flag any correctly predicted input, at any depth."
+      }
+    },
+    {
+      "id": "s040",
+      "note": "The phased outcomes outside the joint flag have zero mass after every step.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointRound_mass_eq : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n) =\n    Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.extraFlags n)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_mass_eq",
+        "note": "The phased outcomes outside the joint flag have zero mass after every step."
+      }
+    },
+    {
+      "id": "s041",
+      "note": "The repaired circuit yields a normalized state at every depth.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointRound_normalized : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_normalized",
+        "note": "The repaired circuit yields a normalized state at every depth."
+      }
+    },
+    {
+      "id": "s042",
+      "note": "The original readout consequently vanishes at an exact hypothesis.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointRound_true_zero : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ),\n  Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c c θ m)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.originalFlags n) =\n    0",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_true_zero",
+        "note": "The original readout consequently vanishes at an exact hypothesis."
+      }
+    },
+    {
+      "id": "s043",
+      "note": "The rank-one corrected iterate preserves every zero-amplitude coordinate.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointRound_zero : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ) (m : ℕ)\n  (z : QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedBasis n),\n  Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAState\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ)\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n) z =\n      0 →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m z = 0",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound_zero",
+        "note": "The rank-one corrected iterate preserves every zero-amplitude coordinate."
+      }
+    },
+    {
+      "id": "s044",
+      "note": "A product law on the full measured record of both ancillas and every input, with independent fresh shots at each depth, yields the probability of no flags in the original readout bit.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointScanMiss_product : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (shots : ℕ → ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanMiss c h shots =\n    ∏ i,\n      (1 -\n          Qatlib.Foundations.PureStateMath.MeasureProb\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h (Real.pi / 10) ↑i)\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.originalFlags n)) ^\n        shots ↑i",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanMiss_product",
+        "note": "A product law on the full measured record of both ancillas and every input, with independent fresh shots at each depth, yields the probability of no flags in the original readout bit."
+      }
+    },
+    {
+      "id": "s045",
+      "note": "The same sample locations that define the measured joint experiment consume exactly ∑ₘ sₘ(2m+1) coherent preparation or inverse accesses per complete scan.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointScan_access : ∀ (n : ℕ) (shots : ℕ → ℕ),\n  ∑ j,\n      Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries\n        (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAWord\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n) ↑j.fst) =\n    ∑\n      m ∈\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n      shots m * (2 * m + 1)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScan_access",
+        "note": "The same sample locations that define the measured joint experiment consume exactly ∑ₘ sₘ(2m+1) coherent preparation or inverse accesses per complete scan."
+      }
+    },
+    {
+      "id": "s046",
+      "note": "With at least s shots at each scheduled depth, the repaired circuit misses all original-bit flags with probability at most 2⁻ˢ, uniformly in the incorrect hypothesis.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointScan_false_stop : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    ∀ (shots : ℕ → ℕ) (s : ℕ),\n      (∀\n          m ∈\n            QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n              (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n          s ≤ shots m) →\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanMiss c h shots ≤ (1 / 2) ^ s",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScan_false_stop",
+        "note": "With at least s shots at each scheduled depth, the repaired circuit misses all original-bit flags with probability at most 2⁻ˢ, uniformly in the incorrect hypothesis."
+      }
+    },
+    {
+      "id": "s047",
+      "note": "The failure bound of 0.05 holds on the sparse corrected scan with at least five shots at each depth, including nonconstant integer shot schedules.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointScan_false_stop_95 : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    ∀ (shots : ℕ → ℕ),\n      (∀\n          m ∈\n            QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n              (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n          5 ≤ shots m) →\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanMiss c h shots ≤ 1 / 20",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScan_false_stop_95",
+        "note": "The failure bound of 0.05 holds on the sparse corrected scan with at least five shots at each depth, including nonconstant integer shot schedules."
+      }
+    },
+    {
+      "id": "s048",
+      "note": "The original readout stops with certainty when the hypothesis is exact.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem jointScan_true_stop : ∀ {n : ℕ} (c : Qatlib.Foundations.PureStateMath.Reg n → Bool) (shots : ℕ → ℕ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanMiss c c shots = 1",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScan_true_stop",
+        "note": "The original readout stops with certainty when the hypothesis is exact."
+      }
+    },
+    {
+      "id": "s049",
+      "note": "Replacing Eq. (60) with a rank-one reflection on the joint clean input yields a prepared amplification iterate without changing the original marker.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection",
+        "statement": "theorem jointStep_prepared : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointStep c h θ =\n    Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAIterate\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointPrep c h θ)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.extraFlags n)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.jointStep_prepared",
+        "note": "Replacing Eq. (60) with a rank-one reflection on the joint clean input yields a prepared amplification iterate without changing the original marker."
+      }
+    },
+    {
+      "id": "s050",
+      "note": "At m₀=2 an incorrect hypothesis has joint success probability at least one half at some actual power-of-two depth or at the terminal cap of the repaired sparse scan.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointSchedule",
+        "statement": "theorem joint_dyadic_half : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    ∃\n      m ∈\n        QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n      1 / 2 ≤\n        Qatlib.Foundations.PureStateMath.MeasureProb\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h (Real.pi / 10) m)\n          (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.joint_dyadic_half",
+        "note": "At m₀=2 an incorrect hypothesis has joint success probability at least one half at some actual power-of-two depth or at the terminal cap of the repaired sparse scan."
+      }
+    },
+    {
+      "id": "s051",
+      "note": "The strict Eq. (72) lower endpoint holds under the joint-input rank-one repair and the actual half-open interval of Eq. (67). The original operator is covered by counterexample e002.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointSchedule",
+        "statement": "theorem joint_eq72_repaired : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool) (θ α : ℝ) (m : ℕ),\n  0 < α →\n    α < Real.pi / 2 →\n      Real.sin θ ^ 2 * (↑(QatlibQuantumMachineLearning.Papers.ExactTNN23.tnnErrors c h).card / 2 ^ n) = Real.sin α ^ 2 →\n        Real.pi / (2 * (2 * ↑m + 3)) < α →\n          α ≤ Real.pi / (2 * (2 * ↑m + 1)) →\n            Real.sin ((2 * ↑m + 1) * Real.pi / (2 * (2 * ↑m + 3))) ^ 2 <\n              Qatlib.Foundations.PureStateMath.MeasureProb\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRound c h θ m)\n                (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.joint_eq72_repaired",
+        "note": "The strict Eq. (72) lower endpoint holds under the joint-input rank-one repair and the actual half-open interval of Eq. (67). The original operator is covered by counterexample e002."
+      }
+    },
+    {
+      "id": "s052",
+      "note": "Eqs. (75)–(76), m₀=2. Rounding each real-valued shot estimate up and enforcing the floor of five gives one-scan error at most 1/20 for the repaired circuit.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+        "statement": "theorem joint_profile_false_stop : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.jointScanMiss c h\n        (QatlibQuantumMachineLearning.Papers.ExactTNN23.refinedShots n 5) ≤\n      1 / 20",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.joint_profile_false_stop",
+        "note": "Eqs. (75)–(76), m₀=2. Rounding each real-valued shot estimate up and enforcing the floor of five gives one-scan error at most 1/20 for the repaired circuit."
+      }
+    },
+    {
+      "id": "s053",
+      "note": "The repaired generic learner toggles distinct error monomials. With T=2ⁿ(2ⁿ+1)ⁿ+1 scans and a depth-dependent shot floor of ⌈log₂(20T)⌉, either timing out or stopping incorrectly has total probability at most 1/20.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+        "statement": "theorem joint_training_95 : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  have s := Nat.clog 2 (20 * QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n);\n  QatlibQuantumMachineLearning.Papers.ExactTNN23.jointRisk c\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.refinedShots n s)\n      (QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n) h ≤\n    1 / 20",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.joint_training_95",
+        "note": "The repaired generic learner toggles distinct error monomials. With T=2ⁿ(2ⁿ+1)ⁿ+1 scans and a depth-dependent shot floor of ⌈log₂(20T)⌉, either timing out or stopping incorrectly has total probability at most 1/20."
+      }
+    },
+    {
+      "id": "s054",
+      "note": "The repaired generic learner reserves T·∑ₘ sₘ(2m+1) coherent preparation or inverse accesses over the actual dyadic depths. This is a budget for a specific algorithm with membership access.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining",
+        "statement": "theorem joint_training_access : ∀ (n : ℕ) (shots : ℕ → ℕ),\n  ∑ x ∈ Finset.range (QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n),\n      ∑ j,\n        Qatlib.Concepts.LchsSimulation.StaticLchs.preparedInputQueries\n          (Qatlib.Concepts.LchsSimulation.StaticLchs.preparedAAWord\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointSeed n) ↑j.fst) =\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.scanBudget n *\n      ∑\n        m ∈\n          QatlibQuantumMachineLearning.Papers.ExactTNN23.dyadicRounds\n            (QatlibQuantumMachineLearning.Papers.ExactTNN23.refineCap n),\n        shots m * (2 * m + 1)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.joint_training_access",
+        "note": "The repaired generic learner reserves T·∑ₘ sₘ(2m+1) coherent preparation or inverse accesses over the actual dyadic depths. This is a budget for a specific algorithm with membership access."
+      }
+    },
+    {
+      "id": "s055",
+      "note": "The original readout is at least as likely to flag as the joint test.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout",
+        "statement": "theorem original_readout_ge : ∀ {n : ℕ} (ψ : Qatlib.Foundations.PureStateMath.QState (QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedBasis n)),\n  Qatlib.Foundations.PureStateMath.MeasureProb ψ (QatlibQuantumMachineLearning.Papers.ExactTNN23.jointFlags n) ≤\n    Qatlib.Foundations.PureStateMath.MeasureProb ψ (QatlibQuantumMachineLearning.Papers.ExactTNN23.originalFlags n)",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.original_readout_ge",
+        "note": "The original readout is at least as likely to flag as the joint test."
+      }
+    },
+    {
+      "id": "s056",
+      "note": "A nonempty error set gives exactly the advertised interval for the initial angle.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.ExactTNN23.JointSchedule",
+        "statement": "theorem refinedSignal_bounds : ∀ {n : ℕ} (c h : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  h ≠ c →\n    QatlibQuantumMachineLearning.Papers.ExactTNN23.refineAngle n ≤\n        Real.arcsin (QatlibQuantumMachineLearning.Papers.ExactTNN23.refinedSignal c h) ∧\n      Real.arcsin (QatlibQuantumMachineLearning.Papers.ExactTNN23.refinedSignal c h) ≤ Real.pi / 10",
+        "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refinedSignal_bounds",
+        "note": "A nonempty error set gives exactly the advertised interval for the initial angle."
+      }
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+    "consumer_path": "verification/ExactTNN23Consumer.lean",
+    "model": "Exact joint circuit law for independent shots. Each coherent membership preparation or its inverse is charged. The example-only obstruction quantifies over deterministic isometries with an arbitrary discarded environment.",
+    "source_checks": "PDF p. 3 has absolute-value bars in Eq. (12). Eq. (87) on p. 13 complements c(w). The controlled rotation in Eq. (56) uses half the physical y-rotation angle. Eq. (60) explicitly tensors the graph reflection with the identity.",
+    "coverage": "Claims c001–c005 establish the graph, the physical amplification identity and the full single-hypothesis scan. The scan does not imply a 95 percent guarantee at fixed s over all updates. The sufficient budget in c006 applies to distinct-error monomial toggles. The optimized positive-junta conclusion c018 remains open.",
+    "joint_consumer_path": "verification/ExactTNN23JointConsumer.lean",
+    "repair": "The repaired algorithm keeps the phase marker of Eq. (62) and replaces Eq. (60) by reflection on the joint clean state. It uses independent fresh measurement shots at each scheduled depth, reads the original error bit, and toggles each distinct error exactly once. It has coherent membership access. Section 4 low-weight preamplification and Algorithm 4 gate trimming are separate obligations.",
+    "quantifiers": "The new single-scan result holds for arbitrary depth-dependent natural shot counts bounded below by s. The adaptive version raises the shot floor according to the total number of reserved scans. It does not assert a global 95 percent guarantee at fixed five shots."
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "The displayed finite coupon-collector expectation fails on a singleton.",
+      "source": {
+        "locator": "Theorem 3.1, Eqs. (25)–(26), p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.00561v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For one coupon, every sample path covers the alphabet for the first time after one draw. The stated N ln N gives zero. The argument concerns the literal equality, with no inference about large-N leading order."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CouponBoundary.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.singletonCover_eq_one"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CouponBoundary.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.coupon_eq26_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c011"
+      ],
+      "classification": "counterexample",
+      "summary": "The identity extension in Eq. (60) can prevent all amplification of the joint flag.",
+      "source": {
+        "locator": "Definitions 3.5–3.7, Eqs. (60), (63), (67) and (72), pp. 8–9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.00561v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Let h be the complement of c in the generic Boolean class. On this sector the conjugated reflection fixes every state of the new ancilla. The remaining operation is Z, so the two-flag probability stays sin²(π/10) even at m₀=m=2. The angle satisfies Eq. (67), but the lower edge in Eq. (72) is sin²(5π/14). The first flag still always detects an error here. This example targets the two-flag bound."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/RefinedFlip.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineStep_opposite"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/RefinedFlip.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refineRound_flag_mass"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/RefinedFlip.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.refine_eq72_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003",
+        "c006",
+        "c015",
+        "c016",
+        "c018"
+      ],
+      "classification": "boundary",
+      "summary": "The exact graph reflection requires an access operation beyond any fixed finite number of copies of the labeled example.",
+      "source": {
+        "locator": "Definition 2.2, Eqs. (7), (60), (95), (98)–(101)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.00561v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For the zero and first-coordinate functions the one-copy overlap is 1/2, so every finite tensor power has nonzero overlap. A common test input is mapped to orthogonal vectors by the two requested reflections. This contradicts inner product preservation for any target-independent isometry with arbitrary target-dependent garbage. Both functions are positive one-juntas on two bits, where zero low-weight iterations is a minimizer. The obstruction concerns exact deterministic implementation and leaves approximations and other learning algorithms open."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CopyObstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.inner_graphCopies"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CopyObstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.tnn_no_exact_copy_flip"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CopyObstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaProbe_normalized"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CopyObstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_cap_zero"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CopyObstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_flip_separation"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/CopyObstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_no_exact_copy_flip"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c016",
+        "c018"
+      ],
+      "classification": "boundary",
+      "summary": "The number of shots and the number of coherent reflection steps scale differently under direct circuit replay.",
+      "source": {
+        "locator": "Eqs. (64)–(65), Algorithm 3, Proposition 4.4 and Eqs. (99)–(101)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.00561v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The m₀=2 dyadic sweep has Θ(n·2ᵏ) shots. Since the terminal depth is at least 2^⌊n/2⌋, replaying all scheduled shots entails at least 2^⌊n/2⌋·2ᵏ iterations of Eq. (99). This counts the explicit implementation and gives no lower bound on other algorithms."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExactTNN23/QuerySchedule.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_scan_reflections"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
+}

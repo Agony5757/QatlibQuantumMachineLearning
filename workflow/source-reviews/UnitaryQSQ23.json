@@ -1,0 +1,243 @@
+{
+  "track": "A10",
+  "arxiv_id": "2310.02254v3",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2310.02254v3",
+    "version": "v3",
+    "sha256": "6e835eb9b617650bebdf6df07ab896fe0b3a371fd824faa455f702c768597d09"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Eqs. (11)–(16), Lemma 4.1, pp. 7 and 16",
+      "statement": "With the input register first, a unitary gives a normalized Choi density and the complete orthogonal Pauli family has Fourier mass one.",
+      "gap": "",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauli_mass_one",
+          "note": "Parseval for an arbitrary unitary follows by querying the complete basis.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauli_mass_one : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n  ∑ p, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ ^ 2 = 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.entries_dot",
+          "note": "The Hilbert–Schmidt product in the input-first register order.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem entries_dot : ∀ {n : ℕ} (A B : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  star (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.entries A) ⬝ᵥ\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.entries B =\n    (A.conjTranspose * B).trace"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_psd",
+          "note": "Choi operators are positive semidefinite.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem choi_psd : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A).PosSemidef"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_trace",
+          "note": "For unitary input the Choi operator has trace one.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem choi_trace : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑U).trace = 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauli_choi_mul",
+          "note": "Distinct Pauli Choi projectors have orthogonal ranges.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauli_choi_mul : ∀ {n : ℕ} (p q : Fin n → Fin 4),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) *\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord q) =\n    if p = q then\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p)\n    else 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_univ",
+          "note": "Summing over every Pauli word gives the identity on both registers.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauliTest_univ : ∀ (n : ℕ), QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest Finset.univ = 1"
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (53), Lemma 3.3, Eqs. (78)–(79), pp. 11 and 14",
+      "statement": "For any n-qubit unitary and any subset of Pauli strings, one QStat query of nonnegative tolerance τ estimates the sum of squared coefficient magnitudes over that subset to within τ. The queried observable must be Hermitian with operator norm at most one.",
+      "gap": "",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.one_query_iff",
+          "note": "Lemma 3.3. The legal replies to this single query are exactly the τ-estimates\nof the desired subset mass. The observable depends only on the requested words.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem one_query_iff : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (T : Finset (Fin n → Fin 4)) (τ reply : ℝ),\n  0 ≤ τ →\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T) τ reply ↔\n      |reply - ∑ p ∈ T, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ ^ 2| ≤ τ)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_projector",
+          "note": "The subset observable is an orthogonal projection.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauliTest_projector : ∀ {n : ℕ} (T : Finset (Fin n → Fin 4)),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T).IsHermitian ∧\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T *\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T =\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_effect",
+          "note": "Both effects are positive, giving the required contraction observable for Eq. (53).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauliTest_effect : ∀ {n : ℕ} (T : Finset (Fin n → Fin 4)),\n  0 ≤ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T ∧\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T ≤ 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauli_choi_born",
+          "note": "Born weight of one Pauli word, including complex Fourier coefficients.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauli_choi_born : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (p : Fin n → Fin 4),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) *\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A).trace =\n    ↑(‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_mass",
+          "note": "Eqs. (78)–(79). A single Choi observable measures precisely the selected Fourier mass.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauliTest_mass : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (T : Finset (Fin n → Fin 4)),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T *\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A).trace.re =\n    ∑ p ∈ T, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_norm",
+          "note": "The observable meets the operator-norm condition of Eq. (53), even for the empty set.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass",
+          "statement": "theorem pauliTest_norm : ∀ {n : ℕ} (T : Finset (Fin n → Fin 4)), ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest T‖ ≤ 1"
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Remark 3.1, Eqs. (80)–(81), p. 14",
+      "statement": "A site influence is the complement of the mass of words having identity at the site. For a fixed prefix the projector factors over the specified Bell pairs with identity on the remaining pairs, giving a polynomial circuit implementation.",
+      "gap": "The paired-register matrix entries and influence query are exact. Compiling the projectors into elementary gates with an explicit depth bound remains open.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.influence_query",
+          "note": "Eq. (80). Subtracting a single identity-letter answer from one\nestimates the site's influence at the same tolerance.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest",
+          "statement": "theorem influence_query : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (j : Fin n) (τ reply : ℝ),\n  0 ≤ τ →\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p | p j = 0}) τ reply →\n      |1 - reply - ∑ p with p j ≠ 0, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ ^ 2| ≤ τ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefix_test_entry",
+          "note": "Eq. (81) entrywise. Specified letters contribute Bell projectors,\nand the remaining pairs contribute two identity factors per site.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest",
+          "statement": "theorem prefix_test_entry : ∀ {n : ℕ} (s : List (Fin 4)),\n  s.length ≤ n →\n    ∀ (i j k l : Qatlib.Foundations.PureStateMath.Reg n),\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder n s) (i, j) (k, l) =\n        ∏ t,\n          if ht : ↑t < s.length then\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellEntry s[↑t] (i t) (j t) (k t) (l t)\n          else (if k t = i t then 1 else 0) * if l t = j t then 1 else 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder_product",
+          "note": "Eq. (106) as a product of singleton and unrestricted alphabets.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest",
+          "statement": "theorem cylinder_product : ∀ {n : ℕ} (s : List (Fin 4)),\n  s.length ≤ n →\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder n s =\n      Fintype.piFinset (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixLetters s)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_product",
+          "note": "The product-set observable factors into independent tests on the input-output pairs.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest",
+          "statement": "theorem pauliTest_product : ∀ {n : ℕ} (letters : Fin n → Finset (Fin 4)) (i j k l : Qatlib.Foundations.PureStateMath.Reg n),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest (Fintype.piFinset letters) (i, j) (k, l) =\n    ∏ t, ∑ a ∈ letters t, QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellEntry a (i t) (j t) (k t) (l t)"
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Algorithm 1, Theorem 4.1 and Eqs. (106)–(107), pp. 17–18",
+      "statement": "For a threshold 0 < γ ≤ 1, retain every coefficient of magnitude at least γ and report only words of magnitude at least γ/2, using O(n/γ²) queries at tolerance γ²/4. The source also claims time O(n/γ²).",
+      "gap": "The proof counts queries under a table of legal answers to prefix tests. The search never repeats a prefix. Explicit classical memory and implementation time bounds remain open.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.goldreich_levin_qsq",
+          "note": "Theorem 4.1 with an explicit query constant. Every heavy word appears,\nand every reported word has magnitude at least half the threshold.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem goldreich_levin_qsq : ∀ {n : ℕ} {U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]} {a : List (Fin 4) → ℝ} {γ : ℝ},\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies U γ a →\n    0 < γ →\n      γ ≤ 1 →\n        ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).2 ≤ 16 * ↑n / γ ^ 2 ∧\n          (∀ (p : Fin n → Fin 4),\n              γ ≤ ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ →\n                List.ofFn p ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).1) ∧\n            ∀ (p : Fin n → Fin 4),\n              List.ofFn p ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).1 →\n                γ / 2 ≤ ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search_query_count",
+          "note": "The search uses at most 16 k/γ² calls at tolerance γ²/4 through depth k.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem search_query_count : ∀ {n : ℕ} {U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]} {a : List (Fin 4) → ℝ} {γ : ℝ},\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies U γ a →\n    γ ≤ 1 → 0 < γ → ∀ (k : ℕ), ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ k).2 * γ ^ 2 ≤ 16 * ↑k"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.frontier_size",
+          "note": "Eq. (107), including the empty prefix at depth zero.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem frontier_size : ∀ {n : ℕ} {U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]} {a : List (Fin 4) → ℝ} {γ : ℝ},\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies U γ a →\n    γ ≤ 1 → 0 < γ → ∀ (k : ℕ), ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ k).1.card * γ ^ 2 ≤ 4"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heavy_retained",
+          "note": "Every prefix of a coefficient of magnitude at least γ survives the search.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem heavy_retained : ∀ {n : ℕ} {U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]} {a : List (Fin 4) → ℝ} {γ : ℝ},\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies U γ a →\n    ∀ (p : Fin n → Fin 4),\n      γ ≤ ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ →\n        0 < γ → ∀ k ≤ n, List.take k (List.ofFn p) ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ k).1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.retained_mass",
+          "note": "Every retained nonempty prefix contains at least γ²/4 true mass.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem retained_mass : ∀ {n : ℕ} {U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]} {a : List (Fin 4) → ℝ} {γ : ℝ},\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies U γ a →\n    ∀ (k : ℕ),\n      ∀ s ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ (k + 1)).1,\n        γ ^ 2 / 4 ≤ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.weight U s"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.children_card",
+          "note": "Each extension has a unique parent and last letter. Thus all four calls\nper parent in the cost recurrence correspond to distinct tested prefixes.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem children_card : ∀ (S : Finset (List (Fin 4))), (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.children S).card = 4 * S.card"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search_length",
+          "note": "Each level of the search consists only of prefixes of the current length.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem search_length : ∀ (a : List (Fin 4) → ℝ) (γ : ℝ) (k : ℕ),\n  ∀ s ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ k).1, s.length = k"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.output_is_word",
+          "note": "All returned strings really are full Pauli words.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem output_is_word : ∀ {n : ℕ} (a : List (Fin 4) → ℝ) (γ : ℝ),\n  ∀ s ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).1, ∃ p, List.ofFn p = s"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.level_weight_le",
+          "note": "Distinct prefixes of a common length cover disjoint sets of Fourier terms.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem level_weight_le : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (k : ℕ) (S : Finset (List (Fin 4))),\n  (∀ s ∈ S, s.length = k) → ∑ s ∈ S, QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.weight U s ≤ 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder_full",
+          "note": "For a full-length prefix the queried set has exactly one member.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch",
+          "statement": "theorem cylinder_full : ∀ {n : ℕ} (p : Fin n → Fin 4), QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder n (List.ofFn p) = {p}"
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Lemmas 3.1–3.2, Proposition 3.1 and Lemma 3.4, pp. 12–16",
+      "statement": "Compare function and unitary statistical access, bound channel unitarity by normalized Choi purity, and recover an n-qubit state with the stated squared error from 4ⁿ Pauli estimates at the source tolerance.",
+      "gap": "The general oracle simulations, purity comparison and mixed or pure tomography procedures are open.",
+      "status": "open",
+      "lean": []
+    },
+    {
+      "id": "c006",
+      "locator": "Lemmas 4.2–4.3, Corollary 4.1 and Theorems 4.2–4.3, pp. 18–24",
+      "statement": "Use signed coefficient estimates to reconstruct sparse, low-degree or bounded-influence quantum Boolean functions to error ε, with the separate source bounds on running time and tolerance.",
+      "gap": "The heavy-support list does not reconstruct the relative phases or signed values. The learning and approximation guarantees remain open.",
+      "status": "open",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "Theorems 5.1 and 6.2, Eqs. (176) and (194), pp. 25–29",
+      "statement": "Learn a k-junta to Choi distance ε in time polynomial in n, 2^k and 1/ε and learn a constant-depth circuit to the same accuracy with polynomially many statistical queries.",
+      "gap": "The junta and constant-depth synthesis algorithms and their error and query analyses remain open.",
+      "status": "open",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "Theorem 7.1 and Corollary 7.2, pp. 30–31",
+      "statement": "Learning the specified phase-oracle class below distance 0.05 at inverse-polynomial tolerance and testing the channel unitarity gap have exponential statistical-query lower bounds in the stated regimes.",
+      "gap": "The statistical dimension and hardness reductions are open.",
+      "status": "open",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [],
+  "status": "checked_locally",
+  "evidence": {
+    "consumer_path": "verification/UnitaryQSQ23Consumer.lean",
+    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a"
+  },
+  "errata": []
+}

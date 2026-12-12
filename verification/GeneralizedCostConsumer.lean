@@ -33,6 +33,17 @@ example (V : Matrix.unitaryGroup Bool ℂ) :
 #check finite_product_reference_variance_dim_le
 #check finite_layered_reference_variance_dim_le
 
+/-- At two system qubits, the signed decomposition gives an actual
+Haar gradient variance of at least eight at the origin. -/
+example [MeasurableSpace (Matrix.unitaryGroup (Bool × (Fin 1 → Bool)) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Bool × (Fin 1 → Bool)) ℂ)] :
+    let g := fun v => deriv (fun θ => learningCost signedAmplifiedObservable
+      (pureDensity (signedZeroBasis (fun _ : Fin 1 => false))) (signedAmplifiedAnsatz θ) v) 0
+    8 ≤ (∫ v, (g v)^2 ∂normalizedUnitaryHaar) - (∫ v, g v ∂normalizedUnitaryHaar)^2 := by
+  have bound := signed_amplified_qubit_variance 1
+  norm_num at bound
+  exact bound
+
 /-- At two system qubits, the signed decomposition with a spanning
 training ensemble has actual Haar gradient variance at least eight. -/
 example [MeasurableSpace (Matrix.unitaryGroup (Bool × (Fin 1 → Bool)) ℂ)]

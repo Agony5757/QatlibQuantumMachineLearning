@@ -1,0 +1,274 @@
+{
+  "track": "A10",
+  "arxiv_id": "2409.01394v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2409.01394v1",
+    "version": "v1",
+    "sha256": "a0eedce5a52c59fcb11fbf619138ed666a10fdeabe6cd7a6a1cf3718aee66e2b"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Sections II.A and III, Eqs. (8), (10)–(12), PDF p. 3",
+      "statement": "In RF-QRC the state at each step is a fresh basis state acted on by an input unitary and a fixed reservoir unitary. Each coordinate of the classical record is updated from its previous value and the current computational-basis probability with weights 1−ε and ε.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.prepared_moments",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem prepared_moments : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] (zero : Ω) {reservoir : Matrix Ω Ω ℂ},\n  reservoir ∈ 𝐔[Ω] →\n    ∀ {encoder : ℕ → Matrix Ω Ω ℂ},\n      (∀ (t : ℕ), encoder t ∈ 𝐔[Ω]) →\n        ∀ {S : ℕ},\n          0 < S →\n            ∀ (ε : ℝ) (init : Ω → ℝ) (i j : Ω) (n : ℕ),\n              have ψ := QatlibQuantumMachineLearning.Papers.RFReservoir24.prepared zero reservoir encoder;\n              have law := QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n;\n              have neuron := fun k => QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε (init k) k S n;\n              Qatlib.Foundations.FiniteStats.BornEstimator.mean law (neuron i) =\n                  (1 - ε) ^ n * init i +\n                    ∑ t ∈ Finset.range n,\n                      (1 - ε) ^ (n - 1 - t) * (ε * Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) ∧\n                QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance law (neuron i) (neuron j) =\n                  ∑ t ∈ Finset.range n,\n                    ((1 - ε) ^ 2) ^ (n - 1 - t) *\n                      (ε ^ 2 * (QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i j / ↑S))",
+          "note": "For every finite computational basis, fixed unitary reservoir, sequence of unitary encoders and positive batch size, derive the finite-time mean and covariance for the two-gate preparation of Eq. (11)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mean",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem readout_mean : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (ε init : ℝ) (i : Ω) (n : ℕ),\n          Qatlib.Foundations.FiniteStats.BornEstimator.mean\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i S n) =\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate (1 - ε) ε init\n              (fun t => Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) n",
+          "note": "The mean at any time is the deterministic Eq. (12) filter applied to Born probabilities of normalized states, with any fixed initial value."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate_expansion",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem integrate_expansion : ∀ (a b init : ℝ) (x : ℕ → ℝ) (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate a b init x n =\n    a ^ n * init + ∑ t ∈ Finset.range n, a ^ (n - 1 - t) * (b * x t)",
+          "note": "The affine filter has the exact finite geometric sum with the initial term retained."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III, discussion after Eq. (12) and Section VI, PDF pp. 3 and 9",
+      "statement": "A leaky RF-QRC activation can retain information from a previous input without a quantum feedback loop.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.single_input_effect",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem single_input_effect : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ φ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (u : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ u)) →\n    (∀ (u : ℕ), Qatlib.Foundations.PureStateMath.Normalized (φ u)) →\n      ∀ {S : ℕ},\n        0 < S →\n          ∀ (ε init : ℝ) (i : Ω) {t n : ℕ},\n            t < n →\n              (∀ u < n,\n                  u ≠ t →\n                    Qatlib.Foundations.PureStateMath.BornProb (ψ u) i =\n                      Qatlib.Foundations.PureStateMath.BornProb (φ u) i) →\n                Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n)\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i S n) -\n                    Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw φ S n)\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i S n) =\n                  (1 - ε) ^ (n - 1 - t) * ε *\n                    (Qatlib.Foundations.PureStateMath.BornProb (ψ t) i -\n                      Qatlib.Foundations.PureStateMath.BornProb (φ t) i)",
+          "note": "If the probability of one label changes at just one observed time, the change in the mean output equals that probability difference times ε and the appropriate retention power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.temporal_memory_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem temporal_memory_iff : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ φ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (u : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ u)) →\n    (∀ (u : ℕ), Qatlib.Foundations.PureStateMath.Normalized (φ u)) →\n      ∀ {S : ℕ},\n        0 < S →\n          ∀ (ε init : ℝ) (i : Ω) {t n : ℕ},\n            t + 1 < n →\n              (∀ u < n,\n                  u ≠ t →\n                    Qatlib.Foundations.PureStateMath.BornProb (ψ u) i =\n                      Qatlib.Foundations.PureStateMath.BornProb (φ u) i) →\n                (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n)\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i S n) ≠\n                    Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw φ S n)\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i S n) ↔\n                  ε ≠ 0 ∧\n                    ε ≠ 1 ∧\n                      Qatlib.Foundations.PureStateMath.BornProb (ψ t) i ≠\n                        Qatlib.Foundations.PureStateMath.BornProb (φ t) i)",
+          "note": "At a strictly later readout this difference is nonzero exactly when the label probabilities differ and ε is neither zero nor one. The other inputs may differ if they give the same label probability."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III.A, Eqs. (14)–(16), PDF p. 4",
+      "statement": "The centered raw computational-basis frequencies from S independent preparations at a fixed time have multinomial fluctuations of scale 1/√S.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mean",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem frequency_mean : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (i : Ω),\n          Qatlib.Foundations.FiniteStats.BornEstimator.mean\n              (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw (Qatlib.Foundations.PureStateMath.BornProb ψ) S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S) =\n            Qatlib.Foundations.PureStateMath.BornProb ψ i",
+          "note": "Every label frequency has its Born mean for all S>0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_covariance",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem frequency_covariance : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (i j : Ω),\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n              (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw (Qatlib.Foundations.PureStateMath.BornProb ψ) S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency j S) =\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial ψ i j / ↑S",
+          "note": "The covariance of two frequencies measured in the same batch is (δᵢⱼpᵢ−pᵢpⱼ)/S. The formula includes cross-label dependence and zero-probability labels."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section III.A, discussion across Eqs. (13)–(16), PDF p. 4",
+      "statement": "Without active recurrence, the paper models finite-sampling noise as uncorrelated across times. Recurrent circuits can propagate sampling noise through feedback.",
+      "status": "partial",
+      "gap": "Temporal decorrelation applies to fresh raw batches conditional on fixed inputs. A leaky filter can retain correlations. The feedback example establishes possibility, without a uniform comparison of forecast quality.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.history_normalized",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem history_normalized : ∀ {Ω : Type} [inst : Fintype Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ (S n : ℕ), ∑ z, QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n z = 1",
+          "note": "For a fixed input stream the product of fresh S-shot batch laws is normalized at every horizon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.history_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem history_nonneg : ∀ {Ω : Type} (ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω) (S n : ℕ)\n  (z : Qatlib.Foundations.FiniteStats.BornEstimator.Shots (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S) n),\n  0 ≤ QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n z",
+          "note": "The weights of the time-indexed product are nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.lagged_covariance",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem lagged_covariance : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ (S : ℕ) (ε r s : ℝ) (i j : Ω) (n lag : ℕ),\n      QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n          (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S (n + lag))\n          (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε r i S (n + lag))\n          (QatlibQuantumMachineLearning.Papers.RFReservoir24.earlier ε s j S n lag) =\n        (1 - ε) ^ lag *\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n)\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε r i S n)\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε s j S n)",
+          "note": "For a lag h the filtered covariance is (1−ε)^h times the earlier covariance. At ε=1 and positive lag this gives zero for raw batches."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_covariance",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem readout_covariance : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (ε r s : ℝ) (i j : Ω) (n : ℕ),\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε r i S n)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε s j S n) =\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate ((1 - ε) ^ 2) (ε ^ 2) 0\n              (fun t => QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i j / ↑S) n",
+          "note": "The exact recurrence for the equal-time covariance retains past noise with squared retention and adds the current multinomial term with gain ε²."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.feedback_shot_noise",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem feedback_shot_noise : have next := fun b =>\n  if b = true then\n    Qatlib.Foundations.PureStateMath.ApplyGate Qatlib.Foundations.PureStateMath.PauliX\n      (Qatlib.Foundations.PureStateMath.Ket false)\n  else Qatlib.Foundations.PureStateMath.Ket false;\n(QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n    (Qatlib.Foundations.PureStateMath.BornProb Qatlib.Foundations.PureStateMath.Plus)\n    (QatlibQuantumMachineLearning.Papers.RFReservoir24.hit false) fun b =>\n    Qatlib.Foundations.PureStateMath.BornProb (next b) false) =\n  1 / 4",
+          "note": "A one-shot recurrent example prepares the basis state selected by the previous Hadamard bit. The resulting raw covariance is 1/4."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section III.A, Eqs. (16)–(17), PDF p. 4",
+      "statement": "Eq. (17) writes the averaged covariance of the scaled noise as the diagonal of the time-mean activity minus the product of the activity matrix and its transpose.",
+      "status": "partial",
+      "gap": "For ordinary raw columns the displayed Gram term needs a factor 1/Ntr. The formula for filtered columns instead requires the squared retention weights.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.averaged_raw_covariance",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem averaged_raw_covariance : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (i j : Ω) (n : ℕ),\n          (∑ t ∈ Finset.range n,\n                ↑S *\n                  QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n                    (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw\n                      (Qatlib.Foundations.PureStateMath.BornProb (ψ t)) S)\n                    (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)\n                    (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency j S)) /\n              ↑n =\n            (if i = j then (∑ t ∈ Finset.range n, Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) / ↑n else 0) -\n              (∑ t ∈ Finset.range n,\n                  Qatlib.Foundations.PureStateMath.BornProb (ψ t) i *\n                    Qatlib.Foundations.PureStateMath.BornProb (ψ t) j) /\n                ↑n",
+          "note": "For raw probability columns, S times the time-averaged frequency covariance equals the diagonal of the mean column minus the Gram product divided by the same number of columns."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section III.A, Eq. (13), PDF p. 4",
+      "statement": "The ideal reservoir coordinates arise as limits of finite-shot observations when S tends to infinity.",
+      "status": "open",
+      "gap": "The exact second moments give the finite-S dependence. A separate convergence theorem with an explicit coupling or convergence mode remains open.",
+      "lean": []
+    },
+    {
+      "id": "c007",
+      "locator": "Section IV.A–B, Eq. (18), Figs. 5–9 and Appendices A–B",
+      "statement": "Truncated singular-value decomposition and signal filtering are used to denoise sampled activation records and compared by training loss and signal-to-noise ratio.",
+      "status": "open",
+      "gap": "The readout analysis stops before singular-vector selection, polynomial filtering, ridge fitting and the Lorenz-63 and turbulent-flow experiments. Empirical improvements are dataset-specific.",
+      "lean": []
+    },
+    {
+      "id": "c008",
+      "locator": "Section V and Fig. 11, PDF pp. 7–8",
+      "statement": "The hardware implementation encodes the nine inputs on a ten-qubit register using repeated rotation and nearest-neighbor entangling layers followed by fixed random rotations.",
+      "status": "open",
+      "gap": "The unitary time-indexed model accepts this kind of circuit. The specific ten-wire gate sequence, transpilation and device noise are not realized.",
+      "lean": []
+    },
+    {
+      "id": "c009",
+      "locator": "Section V.A and Fig. 10, PDF pp. 7–8",
+      "statement": "The recurrence-free circuit evaluations for disjoint time segments can run on separate processors and the resulting signals can be concatenated before classical smoothing and denoising.",
+      "status": "open",
+      "gap": "The law is a product across input times. Device scheduling, concatenation equivalence, processor counts and execution-time comparisons remain open.",
+      "lean": []
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Covariance of any two score averages of the same S independent outcomes equals one-shot covariance divided by S. The proof uses Qatlib’s recursive product shot law.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.shot_covariance",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem shot_covariance : ∀ {Ω : Type} [inst : Fintype Ω] (p f g : Ω → ℝ),\n  ∑ x, p x = 1 →\n    ∀ {S : ℕ},\n      0 < S →\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n            (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw p S)\n            (Qatlib.Foundations.FiniteStats.BornEstimator.shotAverage f S)\n            (Qatlib.Foundations.FiniteStats.BornEstimator.shotAverage g S) =\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance p f g / ↑S",
+          "note": "Covariance of any two score averages of the same S independent outcomes equals one-shot covariance divided by S. The proof uses Qatlib’s recursive product shot law."
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "A single Hadamard qubit, one shot per time and ε=1/2 give filtered covariance 1/32 between times one and two.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.retained_shot_noise",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem retained_shot_noise : QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n    (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw (fun x => Qatlib.Foundations.PureStateMath.Plus) 1\n      (1 + 1))\n    (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout (1 / 2) 0 false 1 (1 + 1))\n    (QatlibQuantumMachineLearning.Papers.RFReservoir24.earlier (1 / 2) 0 false 1 1 1) =\n  1 / 32",
+          "note": "A single Hadamard qubit, one shot per time and ε=1/2 give filtered covariance 1/32 between times one and two."
+        }
+      ]
+    },
+    {
+      "id": "s003",
+      "note": "Two identical deterministic basis-state columns contradict the literal unnormalized Gram subtraction in Eq. (17) for every positive shot count.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.two_columns_check",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ShotReadout",
+          "statement": "theorem two_columns_check : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] (i : Ω) {S : ℕ},\n  0 < S →\n    have p := Qatlib.Foundations.PureStateMath.BornProb (Qatlib.Foundations.PureStateMath.Ket i) i;\n    (∑ _t ∈ Finset.range 2,\n          ↑S *\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n              (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw\n                (Qatlib.Foundations.PureStateMath.BornProb (Qatlib.Foundations.PureStateMath.Ket i)) S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)) /\n        2 ≠\n      (p + p) / 2 - (p * p + p * p)",
+          "note": "Two identical deterministic basis-state columns contradict the literal unnormalized Gram subtraction in Eq. (17) for every positive shot count."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+    "consumer_path": "verification/RFReservoir24Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "Independent raw measurements need not produce temporally uncorrelated leaky activations.",
+      "source": {
+        "locator": "Section III.A, discussion across Eqs. (13)–(16), PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.01394v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With fixed Hadamard outputs and S=1, the first two leaky records at ε=1/2 have covariance 1/32. The positive-lag covariance vanishes at ε=1, which corresponds to raw frequencies."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.lagged_covariance"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.retained_shot_noise"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The product term in Eq. (17) is missing time normalization for unscaled probability columns.",
+      "source": {
+        "locator": "Section III.A, Eqs. (16)–(17), PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.01394v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For two identical deterministic basis-state columns, the actual scaled frequency variance is zero whereas the displayed diagonal quantity is 1−2=−1. Dividing the product by Ntr gives the correct average for raw columns."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.two_columns_check"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.averaged_raw_covariance"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
+}

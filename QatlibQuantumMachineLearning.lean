@@ -57,6 +57,7 @@ public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall
+public import QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss
 public import QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian
 public import QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries

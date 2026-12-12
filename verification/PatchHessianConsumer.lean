@@ -1,5 +1,6 @@
 module
 
+import QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss
 import QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
@@ -72,5 +73,41 @@ theorem table_two_endpoint :
     Fintype.card (Fin 16 × TrainSlot 200) = 155648 ∧
     Fintype.card ((Fin 16 × TrainSlot 200) ⊕ (Fin 14 × Fin 14)) = 155844 := by
   exact distributed_parameter_counts 16 200 (by decide)
+
+/-- The Figure A1 depth-`d` 8-qubit circuit is unitary and every Pauli readout lies in `[-1, 1]`. -/
+theorem figure_a1_unitary_and_bounded (d : ℕ)
+    (x : Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ) (Φ : TrainSlot d → ℝ) (k : Fin 10) :
+    patchCircuit d x Φ ∈ Matrix.unitaryGroup (Qatlib.Foundations.PureStateMath.Reg 8) ℂ ∧
+    |patchReadout d x Φ k| ≤ 1 :=
+  ⟨patchCircuit_unitary d x Φ, patchReadout_abs_le_one d x Φ k⟩
+
+/-- The `c = 100` scaled softmax cross-entropy loss has uniform global gradient norm ≤ 200,
+Hessian norm ≤ 20000, and positive-semidefinite curvature everywhere. -/
+theorem scaled_ce_global_constants (label : Fin 10) (y u : Fin 10 → ℝ) :
+    ‖fderiv ℝ (scaledCrossEntropyLoss 100 label) y‖ ≤ 200 ∧
+    ‖fderiv ℝ (fderiv ℝ (scaledCrossEntropyLoss 100 label)) y‖ ≤ 20000 ∧
+    0 ≤ fderiv ℝ (fderiv ℝ (scaledCrossEntropyLoss 100 label)) y u u := by
+  obtain ⟨hg, hh, hpsd⟩ := scaledCrossEntropyLoss_deriv_bounds (K := Fin 10) 100 label y
+  exact ⟨hg.trans_eq (by norm_num), hh.trans_eq (by norm_num), hpsd u⟩
+
+/-- End-to-end consumer invocation of `distributed_qnn_scaled_ce_hessian` for the 8-qubit
+Figure A1 architecture averaged across `n` patches under `c = 100` softmax cross-entropy. -/
+theorem figure_a1_distributed_hessian {ι E : Type*} [Fintype ι]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (d : ℕ) (label : Fin 10)
+    (x : ι → E → Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ)
+    (Φ : ι → E → TrainSlot d → ℝ)
+    (hx : ∀ p b r l q, ContDiff ℝ 2 fun θ => x p θ b r l q)
+    (hΦ : ∀ p s, ContDiff ℝ 2 fun θ => Φ p θ s)
+    (θ u v : E) {A B D : ℝ}
+    (hu : ‖∑ p, fderiv ℝ (fun t => patchReadout d (x p t) (Φ p t)) θ u‖ ≤ A)
+    (hv : ‖∑ p, fderiv ℝ (fun t => patchReadout d (x p t) (Φ p t)) θ v‖ ≤ B)
+    (huv : ‖∑ p, fderiv ℝ (fderiv ℝ (fun t => patchReadout d (x p t) (Φ p t))) θ u v‖ ≤ D) :
+    let y : ι → E → Fin 10 → ℝ := fun p t => patchReadout d (x p t) (Φ p t)
+    let C : (Fin 10 → ℝ) → ℝ := scaledCrossEntropyLoss 100 label
+    ‖fderiv ℝ (fderiv ℝ (C ∘ patchMean y)) θ u v‖ ≤
+      (Fintype.card ι : ℝ)⁻¹ ^ 2 * (20000 * A * B) +
+      (Fintype.card ι : ℝ)⁻¹ * (200 * D) :=
+  (distributed_qnn_scaled_ce_hessian d label x Φ hx hΦ θ u v hu hv huv).2
 
 end QatlibQuantumMachineLearning.Verification.PatchLoss25

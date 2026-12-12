@@ -12419,6 +12419,197 @@
     "statement": "theorem unitary_learner_distinguisher_correct : ∀ {n q : ℕ} {S : Type u_1} (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S)\n  (ε τ : ℝ),\n  0 ≤ ε →\n    ∀ (hτ : 0 ≤ τ),\n      ε + 2 * τ < 1 - 1 / 2 ^ n →\n        (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n          have dist := learner.toDistinguisher ε τ hτ;\n          (∀ (s : S) (i : Fin (q + 1)) (history : Fin ↑i → ℝ), (dist.query s i history).tolerance = τ) ∧\n            (∀ (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (s : S)\n                (oracle :\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                    ℝ),\n                (∀\n                    (qry :\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                    qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                  (∃ Φ,\n                      learner.output s (learner.transcript s oracle) = some Φ ∧\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance (CPTPMap.ofUnitary U) Φ ≤\n                          ENNReal.ofReal ε) →\n                    dist.decide s (dist.transcript s oracle) = true) ∧\n              ∀ (s : S)\n                (oracle :\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                    ℝ),\n                (∀\n                    (qry :\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                    qry.accepts (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n)\n                      (oracle qry)) →\n                  dist.decide s (dist.transcript s oracle) = false",
     "statement_sha256": "7387d3fe5bbec18575db4eb6f89a4da731919201d8a47e1df4e433e85782a342"
   },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist_expected_symDiff_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "End-to-end expected symmetric difference bound for the actual `ℓ`-step quantum distribution\n`algorithm1Dist` (Eq. (3.1), Section 3.2, p. 12).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1Dist_expected_symDiff_le : ∀ {n k : ℕ},\n  0 < k →\n    k < n →\n      ∀ {S : Finset (Fin n)},\n        S.card = k →\n          3 * ↑(n - k) ≤ ↑n →\n            ∀ (t : ℕ),\n              ∑ G,\n                  QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S t G *\n                    ↑(QatlibQuantumMachineLearning.Papers.ProperQPAC24.symDiffCard S G) ≤\n                ↑(n - k) * Real.exp (-(↑t / ↑k) * (1 - 3 * ↑(n - k) / ↑n))",
+    "statement_sha256": "c121636794fdfd39bd8b1d76818333b377b9fa20bcaebb1c257dc35cc5e2b977"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist_failure_prob_le_expected_symDiff": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Markov's inequality on `algorithm1Dist`: the probability that Algorithm 1's output\n`T = univ \\ G` differs from `S` is bounded by `E[K_t]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1Dist_failure_prob_le_expected_symDiff : ∀ {n : ℕ} (S : Finset (Fin n)) (t : ℕ),\n  (∑ G, if Finset.univ \\ G ≠ S then QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S t G else 0) ≤\n    ∑ G,\n      QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S t G *\n        ↑(QatlibQuantumMachineLearning.Papers.ProperQPAC24.symDiffCard S G)",
+    "statement_sha256": "7b4c2bd083281247dd26ef9aac2e031859c99591ba68e9a0a7d9d278c8e2b80f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "theorem algorithm1Dist_nonneg : ∀ {n : ℕ} (S : Finset (Fin n)) (t : ℕ) (G : Finset (Fin n)),\n  0 ≤ QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S t G",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1Dist_nonneg : ∀ {n : ℕ} (S : Finset (Fin n)) (t : ℕ) (G : Finset (Fin n)),\n  0 ≤ QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S t G",
+    "statement_sha256": "0705d47572d052021f46c566e7abb82e65fc0c8db9fc13406f66b5265c3208fd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb_expected_symDiff": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Exact 1-step conditional expectation identity linking the quantum transition kernel\n`algorithm1StepProb` directly to `stepExpectedK` (Section 3.2, p. 12).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1StepProb_expected_symDiff : ∀ {n : ℕ} {S : Finset (Fin n)},\n  S.Nonempty →\n    ∀ (G : Finset (Fin n)),\n      ∑ G',\n          QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb S G G' *\n            ↑(QatlibQuantumMachineLearning.Papers.ProperQPAC24.symDiffCard S G') =\n        QatlibQuantumMachineLearning.Papers.ProperQPAC24.stepExpectedK S.card (S ∩ G).card ((Finset.univ \\ G) \\ S).card",
+    "statement_sha256": "727fe9353260cbdd62b7a2c8565c30da0186dab76c627081c114b6de9ba59a19"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "theorem algorithm1StepProb_nonneg : ∀ {n : ℕ} (S G G' : Finset (Fin n)), 0 ≤ QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb S G G'",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1StepProb_nonneg : ∀ {n : ℕ} (S G G' : Finset (Fin n)), 0 ≤ QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb S G G'",
+    "statement_sha256": "a126228bc2c307869eac56788bf95c78805ca890af8db002a811a0fb181ca141"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb_sum_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "The 1-step quantum transition kernel `algorithm1StepProb S G` sums to `1` over all subsets `G'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1StepProb_sum_one : ∀ {n : ℕ} {S : Finset (Fin n)},\n  S.Nonempty →\n    ∀ (G : Finset (Fin n)), ∑ G', QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1StepProb S G G' = 1",
+    "statement_sha256": "9c27991ad8e939affd24675b64c5b475e8ecfdfcebf012014552b196e6405621"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_classical_failure_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "End-to-end Theorem 1.2, Regime 1 (Algorithm 1, Steps 5–7): measuring `ℓ` independent copies of\n`|ψ_S⟩` in the computational basis fails to recover `S` with probability at most `δ` whenever\n`ℓ ≥ k ln k + k ln(1 / δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1_classical_failure_le : ∀ {n k ℓ : ℕ},\n  0 < k →\n    ∀ {S : Finset (Fin n)},\n      S.card = k →\n        ∀ {δ : ℝ},\n          0 < δ →\n            ↑k * Real.log ↑k + ↑k * Real.log (1 / δ) ≤ ↑ℓ →\n              (∑ w,\n                  if Finset.image w Finset.univ ≠ S then\n                    ∏ i, ‖QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState S (w i)‖ ^ 2\n                  else 0) ≤\n                δ",
+    "statement_sha256": "cdd2f7120f5c1afac328d288c84a3ab5a659cb249e26da4fc01f79227f26b172"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_empty_stay_prob": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Connection of `erratum_e003_theorem1_2_counterexample` to Algorithm 1's actual quantum\nmeasurements and `ℓ`-step distribution: at `G = ∅` on `Fin (k + 1)` with `|S| = k`,\n`algorithm1StepProb S ∅ ∅ = k / (k + 1)`, hence `((k : ℝ) / (k + 1)) ^ ℓ ≤ algorithm1Dist S ℓ ∅`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProperQPAC24",
+        "supplemental": "s028"
+      }
+    ],
+    "statement": "theorem algorithm1_empty_stay_prob : ∀ {k : ℕ},\n  0 < k →\n    ∀ {S : Finset (Fin (k + 1))},\n      S.card = k →\n        ∀ (ℓ : ℕ),\n          ∑ x,\n                ‖Qatlib.Foundations.PureStateMath.ApplyGate\n                      (1 - QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetProjector ∅)\n                      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState S) x‖ ^\n                  2 =\n              1 ∧\n            ‖Qatlib.Foundations.PureStateMath.Inner\n                      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState (Finset.univ \\ ∅))\n                      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState (S ∩ (Finset.univ \\ ∅)))‖ ^\n                  2 =\n                ↑k / (↑k + 1) ∧\n              (↑k / (↑k + 1)) ^ ℓ ≤ QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S ℓ ∅",
+    "statement_sha256": "a7dcbdfd49259feb50d1ddc20be26da561831af4e1908c38d6fc199d509de522"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_meas1_probs": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Measurement 1 (Steps 11–12): exact Born probabilities of outcomes `a = 0` (`Π_G`) and\n`a = 1` (`I - Π_G`) on `|ψ_S⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1_meas1_probs : ∀ {n : ℕ} {S G : Finset (Fin n)},\n  S.Nonempty →\n    have j := (S ∩ G).card;\n    have k := S.card;\n    ∑ x,\n          ‖Qatlib.Foundations.PureStateMath.ApplyGate\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetProjector G)\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState S) x‖ ^\n            2 =\n        ↑j / ↑k ∧\n      ∑ x,\n          ‖Qatlib.Foundations.PureStateMath.ApplyGate\n                (1 - QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetProjector G)\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState S) x‖ ^\n            2 =\n        ↑(k - j) / ↑k",
+    "statement_sha256": "0828cc9e9070e159dcc429b1705f243d9402693df4ebf1741d5cd78fb967eb3a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_meas2_branch_masses": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Measurement 2 (Steps 17–21): on the residual state `|ψ_{S ∩ U}⟩` (where `U = univ \\ G`),\nlet `A = S ∩ U` (`|A| = k - j > 0`) and `C = U \\ S` (`|C| = l`), so `U = A ∪ C` disjointly\nwith `|U| = (k - j) + l`. Then:\n1. `⟨ψ_U | ψ_A⟩ = √(|A| / |U|)`;\n2. The unnormalized residual state `v = (I - |ψ_U⟩⟨ψ_U|) |ψ_A⟩` has mass `|C|² / |U|²` on `A`\n   (rogue coupon added, `J → J + 1`), mass `|A| * |C| / |U|²` on `C` (fresh complement coupon\n   collected, `L → L - 1`), and vanishes outside `U`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1_meas2_branch_masses : ∀ {n : ℕ} {S G : Finset (Fin n)},\n  (S ∩ (Finset.univ \\ G)).Nonempty →\n    have U := Finset.univ \\ G;\n    have A := S ∩ U;\n    have C := U \\ S;\n    have v :=\n      Qatlib.Foundations.PureStateMath.ApplyGate\n        (1 -\n          Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n            (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState U))\n        (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState A);\n    Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState U)\n          (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState A) =\n        ↑√(↑A.card / ↑U.card) ∧\n      ∑ x ∈ A, ‖v x‖ ^ 2 = ↑C.card ^ 2 / ↑U.card ^ 2 ∧\n        ∑ x ∈ C, ‖v x‖ ^ 2 = ↑A.card * ↑C.card / ↑U.card ^ 2 ∧ ∀ x ∉ U, v x = 0",
+    "statement_sha256": "70a8b8a781d78c38a20ecab1aaf618805855b3011a52f0f9f7341e8b874e27e6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_exact_samples_failure_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "End-to-end repaired Theorem 1.2, Regime 2a on `algorithm1Dist`: when `3m ln(e m / δ) ≤ n`\nand `ℓ ≥ k ln m + k ln(e / δ)`, Algorithm 1 fails to recover `S` with probability at most `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1_quantum_exact_samples_failure_le : ∀ {n k ℓ : ℕ},\n  0 < k →\n    k < n →\n      ∀ {S : Finset (Fin n)},\n        S.card = k →\n          ∀ {δ : ℝ},\n            0 < δ →\n              δ ≤ 1 →\n                3 * ↑(n - k) * Real.log (Real.exp 1 * ↑(n - k) / δ) ≤ ↑n →\n                  ↑k * Real.log ↑(n - k) + ↑k * Real.log (Real.exp 1 / δ) ≤ ↑ℓ →\n                    (∑ G,\n                        if Finset.univ \\ G ≠ S then\n                          QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S ℓ G\n                        else 0) ≤\n                      δ",
+    "statement_sha256": "b59a024afcc57551507da9b3bb60eb62b5b06ad74e5ca918d0b3f918fcc76b2c"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1_quantum_original_regime_failure_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "End-to-end repaired Theorem 1.2, Regime 2b on `algorithm1Dist`: under the original printed\nregime `3m ln(e m) ≤ n` (`3m < n`) and `ℓ ≥ k ln m + k (1 + ln(1 / δ)) / (1 - 3m / n)`,\nAlgorithm 1 fails to recover `S` with probability at most `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem algorithm1_quantum_original_regime_failure_le : ∀ {n k ℓ : ℕ},\n  0 < k →\n    k < n →\n      ∀ {S : Finset (Fin n)},\n        S.card = k →\n          ∀ {δ : ℝ},\n            0 < δ →\n              3 * ↑(n - k) < ↑n →\n                3 * ↑(n - k) * Real.log (Real.exp 1 * ↑(n - k)) ≤ ↑n →\n                  ↑k * Real.log ↑(n - k) + ↑k * (1 + Real.log (1 / δ)) / (1 - 3 * ↑(n - k) / ↑n) ≤ ↑ℓ →\n                    (∑ G,\n                        if Finset.univ \\ G ≠ S then\n                          QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S ℓ G\n                        else 0) ≤\n                      δ",
+    "statement_sha256": "b31ea3bacaca60f74e32ef53f331da0bbd5d44600a1007044515253368edf70f"
+  },
   "QatlibQuantumMachineLearning.Papers.ProperQPAC24.bornProb_paddedPACCopies": {
     "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/PACBasisReadout.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasisReadout",
@@ -12773,6 +12964,52 @@
     ],
     "statement": "theorem coupon_distinct_tail_below : ∀ {k t l : ℕ} {δ : ℝ},\n  0 < k →\n    l ≤ k →\n      δ < 1 →\n        ↑t < ↑k * Real.log ((↑k + 1) / (↑l + 1)) + ↑k * Real.log (1 - δ) →\n          ↑{w | k - l ≤ (QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponWordSupport w).card}.card / ↑k ^ t <\n            1 - δ",
     "statement_sha256": "2fa903d5edfa3ca341ecb4416014730c504816682cfc6f371613d792f9b5ed6f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.eq3_1_expected_K_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Induction for Eq. (3.1): if `E[K_0] = m` and `E[K_{t+1}] ≤ E[K_t] * (1 - (1/k)(1 - 3m/n))`\nwith nonnegative factor `1 - (1/k)(1 - 3m/n)`, then\n`E[K_t] ≤ m * (1 - (1/k)(1 - 3m/n))^t ≤ m * exp(-(t/k) * (1 - 3m/n))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem eq3_1_expected_K_bound : ∀ {n k : ℕ},\n  0 < k →\n    k < n →\n      ∀ (EK : ℕ → ℝ),\n        EK 0 = ↑(n - k) →\n          (∀ (t : ℕ), EK (t + 1) ≤ EK t * (1 - 1 / ↑k * (1 - 3 * ↑(n - k) / ↑n))) →\n            3 * ↑(n - k) ≤ ↑n →\n              ∀ (t : ℕ),\n                EK t ≤ ↑(n - k) * (1 - 1 / ↑k * (1 - 3 * ↑(n - k) / ↑n)) ^ t ∧\n                  EK t ≤ ↑(n - k) * Real.exp (-(↑t / ↑k) * (1 - 3 * ↑(n - k) / ↑n))",
+    "statement_sha256": "bee5ee9de9977285e9b62e2d1072126c59fc1e88b937e1e77882e9a539ad3a11"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.erratum_e003_algorithm1_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Direct end-to-end refutation of the printed Theorem 1.2 small-`δ` regime on `algorithm1Dist`:\nfor `n = 3, k = 2, S = {0, 1}, δ = 1/1000`, `3m ln(e m) ≤ n` and `k ln m + k ln(e/δ) < 16`,\nyet Algorithm 1's actual 16-step failure probability `P(T ≠ S)` strictly exceeds `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProperQPAC24",
+        "supplemental": "s028"
+      }
+    ],
+    "statement": "theorem erratum_e003_algorithm1_counterexample : have S := {0, 1};\nhave δ := 1 / 1000;\nS.card = 2 ∧\n  3 * ↑(3 - 2) * Real.log (Real.exp 1 * ↑(3 - 2)) ≤ 3 ∧\n    2 * Real.log ↑(3 - 2) + 2 * Real.log (Real.exp 1 / δ) < 16 ∧\n      δ < ∑ G, if Finset.univ \\ G ≠ S then QatlibQuantumMachineLearning.Papers.ProperQPAC24.algorithm1Dist S 16 G else 0",
+    "statement_sha256": "2985927c479c2b74c728bd1cd65ffbe41d8df6cdc42e7f1bd12184ef120b6127"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.erratum_e003_theorem1_2_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Confirmed erratum `e003` (p. 12 & Theorem 1.2): for `n = 3, k = 2, m = 1, δ = 1/1000`,\nall hypotheses of Theorem 1.2's first case hold (`1 < k < n`, `3m ln(e m) = 3 ≤ n`), and\n`k ln m + k ln(e / δ) < 16`, yet the stay-at-`∅` probability `(k / (k + 1))^16 = (2/3)^16`\nstrictly exceeds `δ = 1/1000`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProperQPAC24",
+        "supplemental": "s028"
+      }
+    ],
+    "statement": "theorem erratum_e003_theorem1_2_counterexample : have n := 3;\nhave k := 2;\nhave m := n - k;\nhave δ := 1 / 1000;\n1 < k ∧\n  k < n ∧\n    3 * ↑m * Real.log (Real.exp 1 * ↑m) ≤ ↑n ∧\n      ↑k * Real.log ↑m + ↑k * Real.log (Real.exp 1 / δ) < 16 ∧ δ < (↑k / (↑k + 1)) ^ 16",
+    "statement_sha256": "8299cbd70ae058201b23e0e26ed8d1bb99a2cb6d58433b83e111d2f1411cc465"
   },
   "QatlibQuantumMachineLearning.Papers.ProperQPAC24.exists_corollary43Padding": {
     "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/PACReduction.lean",
@@ -14060,6 +14297,38 @@
     "statement": "theorem signatureBlock_sum_norm_sq : ∀ {n p t : ℕ} [inst : NeZero p] (S : Finset (Fin n)),\n  ∑ s, ∑ a, ‖QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock S s a‖ ^ 2 = ↑S.card ^ t * ↑p ^ t",
     "statement_sha256": "cc250cfeb2fc1acdd2dd177dbc39c50339c1c5870cf1a507a651701b17f41bd4"
   },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.stepExpectedK_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Section 3.2 key contraction inequality (p. 12): for all `1 ≤ k < n`, `m = n - k`,\n`0 ≤ j ≤ k`, and `0 ≤ l ≤ m`,\n`E[K_{t+1} | J_t = j, L_t = l] ≤ (j + l) * (1 - (1 / k) * (1 - 3 m / n))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem stepExpectedK_le : ∀ {n k j l : ℕ},\n  0 < k →\n    k < n →\n      j ≤ k →\n        l ≤ n - k →\n          QatlibQuantumMachineLearning.Papers.ProperQPAC24.stepExpectedK k j l ≤\n            (↑j + ↑l) * (1 - 1 / ↑k * (1 - 3 * ↑(n - k) / ↑n))",
+    "statement_sha256": "d6a66b515ef89c95012eddce8c48238fa0e6f0289eb5510bdf7d85f0d490b8c5"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState_normalized": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "`subsetState A` is normalized for every nonempty subset `A ⊆ Fin n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem subsetState_normalized : ∀ {n : ℕ} {A : Finset (Fin n)},\n  A.Nonempty →\n    Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.ProperQPAC24.subsetState A)",
+    "statement_sha256": "2478557cf498662c0da02073f9210f750b3c0368a6dee9aaf47480e3c9d8893a"
+  },
   "QatlibQuantumMachineLearning.Papers.ProperQPAC24.sum_couponPotential_le": {
     "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/ClassicalCouponPotential.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ClassicalCouponPotential",
@@ -14165,6 +14434,54 @@
     ],
     "statement": "theorem theorem14_qpcc_sample_lower_bound : ∀ {k l : ℕ} {t p δ opt_T1 opt_T2 : ℝ},\n  1 ≤ k →\n    0 < t →\n      0 < δ →\n        ↑k * t / δ ^ 2 ≤ p →\n          1 - δ ≤ opt_T1 →\n            opt_T1 ≤ opt_T2 + √(↑k * t / p) →\n              (t < QatlibQuantumMachineLearning.Papers.ProperQPAC24.qpccLowerBound k l δ → opt_T2 < 1 - 2 * δ) →\n                QatlibQuantumMachineLearning.Papers.ProperQPAC24.qpccLowerBound k l δ ≤ t",
     "statement_sha256": "b73385d46083451c2c357ef0c0d998179db94c32f66c257f9e81b4d8de2210c7"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem1_2_classical_regime": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Theorem 1.2, Regime 1 (classical branch scalar tail): `k * (1 - 1/k)^ℓ ≤ δ` whenever\n`ℓ ≥ k ln k + k ln(1 / δ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem theorem1_2_classical_regime : ∀ {k ℓ : ℕ}, 0 < k → ∀ {δ : ℝ}, 0 < δ → ↑k * Real.log ↑k + ↑k * Real.log (1 / δ) ≤ ↑ℓ → ↑k * (1 - 1 / ↑k) ^ ℓ ≤ δ",
+    "statement_sha256": "cd6d349a141321d1eec223e45b204b7c410eda53b58638a5daa5b800b84056dd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem1_2_quantum_exact_samples": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Repaired Theorem 1.2, Regime 2a scalar tail (exact printed sample count\n`ℓ ≥ k ln m + k ln(e / δ)`): holds whenever `3m ln(e m / δ) ≤ n`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem theorem1_2_quantum_exact_samples : ∀ {n k ℓ : ℕ},\n  0 < k →\n    k < n →\n      ∀ {δ : ℝ},\n        0 < δ →\n          δ ≤ 1 →\n            3 * ↑(n - k) * Real.log (Real.exp 1 * ↑(n - k) / δ) ≤ ↑n →\n              ↑k * Real.log ↑(n - k) + ↑k * Real.log (Real.exp 1 / δ) ≤ ↑ℓ →\n                ↑(n - k) * Real.exp (-(↑ℓ / ↑k) * (1 - 3 * ↑(n - k) / ↑n)) ≤ δ",
+    "statement_sha256": "8c0a73220bed7cf20c0b9b3324c7b5792130355bfbc5cac62f99eb675f311d83"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem1_2_quantum_original_regime": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/UnpaddedCouponAlgorithm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.UnpaddedCouponAlgorithm",
+    "note": "Repaired Theorem 1.2, Regime 2b scalar tail (original printed regime `3m ln(e m) ≤ n` with\n`3m < n`): for any `δ > 0`, taking `ℓ ≥ k ln m + k (1 + ln(1 / δ)) / (1 - 3m / n)` gives\n`E[K_ℓ] ≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c013"
+        ],
+        "paper_id": "ProperQPAC24"
+      }
+    ],
+    "statement": "theorem theorem1_2_quantum_original_regime : ∀ {n k ℓ : ℕ},\n  0 < k →\n    k < n →\n      ∀ {δ : ℝ},\n        0 < δ →\n          3 * ↑(n - k) < ↑n →\n            3 * ↑(n - k) * Real.log (Real.exp 1 * ↑(n - k)) ≤ ↑n →\n              ↑k * Real.log ↑(n - k) + ↑k * (1 + Real.log (1 / δ)) / (1 - 3 * ↑(n - k) / ↑n) ≤ ↑ℓ →\n                ↑(n - k) * Real.exp (-(↑ℓ / ↑k) * (1 - 3 * ↑(n - k) / ↑n)) ≤ δ",
+    "statement_sha256": "e56dc5c2d6dbbf0c94f0e9c7d97ae9ef34bb8e864896fa1e80c780413f215383"
   },
   "QatlibQuantumMachineLearning.Papers.ProperQPAC24.trace_mul_submatrix_supported": {
     "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/RestrictedCouponUniverse.lean",

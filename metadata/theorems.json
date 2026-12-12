@@ -4984,6 +4984,361 @@
     "statement": "theorem trace_pauliWord_mul : ∀ {n : ℕ} (u w : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord u * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w).trace =\n    if u = w then 2 ^ n else 0",
     "statement_sha256": "946589e7475d78a21eb4839c20bb038c1cd5ea2ad845de5d86ff5d618a1add3e"
   },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.all_locations_suppressed": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Definition 2 holds simultaneously at every location of the noisy circuit.\nThe exponent counts the early layers, so the total depth is `k + 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem all_locations_suppressed : ∀ (k : ℕ) (θ φ : ℝ),\n  have bound := 1 / 2 * (1 / 4) ^ k;\n  (∀ (early : List ℝ),\n      early.length = k →\n        |deriv (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early t φ) θ| ≤\n            bound ∧\n          |deriv (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early θ t) φ| ≤\n            bound) ∧\n    ∀ (before after : List ℝ) (x : ℝ),\n      before.length + 1 + after.length = k →\n        |deriv\n              (fun t =>\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost (before ++ t :: after) θ φ)\n              x| ≤\n          bound",
+    "statement_sha256": "0b95b3580065d914c1d2f8d7b1dda03bb733dfa64f06f5e7410d4f82fc373485"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.damping_unital_failure": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Nonzero amplitude damping is non-unital as a bundled Physlib channel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem damping_unital_failure : ∀ {γ : ℝ} (hγ : 0 < γ) (hγ1 : γ ≤ 1),\n  ((((QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingChannel γ ⋯ hγ1).toPTPMap ℂ).toPMap ℂ).toHPMap\n          ℂ).map\n      1 ≠\n    1",
+    "statement_sha256": "2f282cadd5c7b87eac7e9e3fd3bb8dbee52581307defbe38d6190ad16fb38912"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.early_linear_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Early-layer linear norm is at most 1/4, uniformly for every input.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem early_linear_le : ∀ (v : Fin 3 → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n      ((QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n            (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus (15 / 16))).mulVec\n        v) ≤\n    1 / 4 * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "f5cbbec23ae2ecbde6e4e50de26be9f0131560360e2dfe0474c564979ea99fab"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.late_linear_bounds": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Late-layer smallest singular value is at least 1/2, with strict contraction as well.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem late_linear_bounds : ∀ (v : Fin 3 → ℝ),\n  have M :=\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus (1 / 2));\n  1 / 2 * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ≤\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ∧\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n      √(1 / 2) * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "370778eadc3b9b298f59656442c38ea8bc0b549b341e33e9abd4c936cdd4512b"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noiselessCost_formula": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Removing the noise recovers the full-amplitude cosine fringe.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s013"
+      }
+    ],
+    "statement": "theorem noiselessCost_formula : ∀ (early : List ℝ) (θ φ : ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noiselessCost early θ φ =\n    Real.cos (early.sum + θ + φ)",
+    "statement_sha256": "fc487d56875d3cf30b42e309008d99b28b83a116fd5766f5ea1f86440ddfc170"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noiselessCost_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The noiseless circuit has the ordinary unsuppressed sinusoidal derivative.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s014"
+      }
+    ],
+    "statement": "theorem noiselessCost_hasDerivAt : ∀ (early : List ℝ) (θ φ : ℝ),\n  HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noiselessCost early t φ)\n    (-Real.sin (early.sum + θ + φ)) θ",
+    "statement_sha256": "7c75950b85d6c6927201eca0cfb953424cb75b0990911c8f3902ded77f79cc4d"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost_early_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The same depth dependence holds for the gradient at an arbitrary early location.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s015"
+      }
+    ],
+    "statement": "theorem noisyCost_early_hasDerivAt : ∀ (anglesBefore anglesAfter : List ℝ) (x θ φ : ℝ),\n  HasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost (anglesBefore ++ t :: anglesAfter) θ\n        φ)\n    (1 / 2 * (1 / 4) ^ (anglesBefore.length + 1 + anglesAfter.length) *\n      -Real.sin (anglesBefore.sum + x + anglesAfter.sum + θ + φ))\n    x",
+    "statement_sha256": "d328ac84ee30e0903a91eaeac92b8568788c8363291b44894d529d4df966c558"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost_formula": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The Pauli X signal decays by a factor of four at every early layer.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s016"
+      }
+    ],
+    "statement": "theorem noisyCost_formula : ∀ (early : List ℝ) (θ φ : ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early θ φ =\n    1 / 2 * (1 / 4) ^ early.length * Real.cos (early.sum + θ + φ)",
+    "statement_sha256": "afdda2e5be4fbcb74491d6d06ada5ee102d38644cd53e5d88234ba7e8bce6577"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "A late-layer derivative that retains an exponentially decaying prefix factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s017"
+      }
+    ],
+    "statement": "theorem noisyCost_hasDerivAt : ∀ (early : List ℝ) (θ φ : ℝ),\n  HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early t φ)\n    (1 / 2 * (1 / 4) ^ early.length * -Real.sin (early.sum + θ + φ)) θ",
+    "statement_sha256": "3975c817963fbc560c4e5c6ef09ce97ac94be1c9dfdf3fd44bf004bbd87910a4"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost_last_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The final location also has the same depth-dependent suppression.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s018"
+      }
+    ],
+    "statement": "theorem noisyCost_last_hasDerivAt : ∀ (early : List ℝ) (θ φ : ℝ),\n  HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early θ t)\n    (1 / 2 * (1 / 4) ^ early.length * -Real.sin (early.sum + θ + φ)) φ",
+    "statement_sha256": "14972ad58bb23a79dacf9b13d9afb617322c3a46a6ec20792068606c0b978f2a"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost_parameter_shift": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The derivative equals the actual difference of the two shifted Pauli X costs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem noisyCost_parameter_shift : ∀ (early : List ℝ) (θ φ : ℝ),\n  deriv (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early t φ) θ =\n    (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early (θ + Real.pi / 2) φ -\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early (θ - Real.pi / 2) φ) /\n      2",
+    "statement_sha256": "037ad3ff10a06f364847741f80cb46a1ce2d530fa3d73b21ecbb3306745fa111"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.penultimate_noiseless_abs_deriv_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The noiseless late gradient attains magnitude one at every depth.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem penultimate_noiseless_abs_deriv_one : ∀ (k : ℕ),\n  |deriv\n        (fun t =>\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noiselessCost (List.replicate k 0) t 0)\n        (Real.pi / 2)| =\n    1",
+    "statement_sha256": "acaa250493eba4a5df43359e3ae22cefc38ea3dcf7d89d13d9915aaa1cd7c006"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.penultimate_uniform_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Uniform suppression at the penultimate layer while the noiseless gradient can be one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s019"
+      }
+    ],
+    "statement": "theorem penultimate_uniform_bound : ∀ (early : List ℝ) (θ φ : ℝ),\n  |deriv (fun t => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost early t φ) θ| ≤\n    1 / 2 * (1 / 4) ^ early.length",
+    "statement_sha256": "3671d2bf2abd61ddda5a80cde80638dbd1349238b30a31a5ae7171351748486a"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phaseGate_complete": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The diagonal gate has a trace-preserving Kraus representation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s020"
+      }
+    ],
+    "statement": "theorem phaseGate_complete : ∀ (θ : ℝ),\n  ∑ k,\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phaseGate θ k).conjTranspose *\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phaseGate θ k =\n    1",
+    "statement_sha256": "9308f2df75476fc778be9b2d22269587ff2f9f28d3faeaa0e7356d60d341035b"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phaseGate_eq_pauliZ_rotation": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The Kraus matrix is the standard Pauli-Z rotation times a common phase.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s021"
+      }
+    ],
+    "statement": "theorem phaseGate_eq_pauliZ_rotation : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phaseGate θ () =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phase (θ / 2) •\n      Matrix.diagonal\n        ![QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phase (-θ / 2),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phase (θ / 2)]",
+    "statement_sha256": "87ce259eff7bf6a11fb7d114ec11a547f67f24fd5eab186acc965d7a082f44b7"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.purePlus_psd": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The input density matrix is a positive semidefinite rank-one projector.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s022"
+      }
+    ],
+    "statement": "theorem purePlus_psd : !![1 / 2, 1 / 2; 1 / 2, 1 / 2].PosSemidef",
+    "statement_sha256": "9339ac1cf32a3bde53a96dee5e0f9c61a74ceed2b9ee296956db3e1917b883b2"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.resetCost_formula": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerSignal.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal",
+    "note": "The reset prefix erases the input dependence and leaves a depth-independent sinusoid.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem resetCost_formula : ∀ (early : List ℝ) (α θ : ℝ) (ρ : MState (Fin 2)),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.resetCost early α θ ρ = Real.sin θ / 2",
+    "statement_sha256": "a115355589188c71bd600e6946cec27633964a2f78b7dd71ec24918267217bd0"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.resetCost_late_derivative": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerSignal.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal",
+    "note": "The late gradient has magnitude one half at the origin, for every input\nand every depth, even though all noise layers strictly contract.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem resetCost_late_derivative : ∀ (early : List ℝ) (α : ℝ) (ρ : MState (Fin 2)),\n  deriv (fun θ => QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.resetCost early α θ ρ) 0 = 1 / 2",
+    "statement_sha256": "ed07f064c0ea48d95d648897bc26ad400bfc84b38e30df26e030a590e685d1be"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.reset_linear_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerSignal.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal",
+    "note": "Full damping has zero linear part and meets any positive early cutoff.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem reset_linear_zero : ∀ (v : Fin 3 → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n      ((QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n            (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus 1)).mulVec\n        v) =\n    0",
+    "statement_sha256": "024e2f4c493fac991d203ade9a119000ac452b80b48f55f845260564a1e65f0c"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.reset_prefix": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerSignal.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal",
+    "note": "Any nonempty prefix ending in full amplitude damping prepares the ground state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem reset_prefix : ∀ (prefixAngles : List ℝ) (α : ℝ) (ρ : MState (Fin 2)),\n  ↑↑(QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.run 1\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.reset_prefix._proof_1\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.reset_prefix._proof_2 (prefixAngles ++ [α])\n          ρ) =\n    !![1, 0; 0, 0]",
+    "statement_sha256": "87f07fb8486031945f3c9ca204d91f0d36634f8ed9ad38883193516e79b7988e"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.run_m10": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "The lower off-diagonal entry acquires the product of damping and phase factors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s023"
+      }
+    ],
+    "statement": "theorem run_m10 : ∀ (γ : ℝ) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (angles : List ℝ) (ρ : MState (Fin 2)),\n  ↑↑(QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.run γ hγ hγ1 angles ρ) 1 0 =\n    ↑√(1 - γ) ^ angles.length * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.phase angles.sum *\n      ↑↑ρ 1 0",
+    "statement_sha256": "a11d7143f3dfcf1fd4f5fa25c9658f5afcfe75cf0730fc22acda36dbde82ebb9"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.two_late_readout": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",
+    "note": "Two half-damping layers with zero phase halve the incoming X expectation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s024"
+      }
+    ],
+    "statement": "theorem two_late_readout : ∀ (ρ : MState (Fin 2)),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.costX\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.run (1 / 2)\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost._proof_1\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.noisyCost._proof_2 [0, 0] ρ) =\n    (↑↑ρ 1 0).re",
+    "statement_sha256": "67410fda3e278cd9321bcda8a0840552e42b139d8498caf14314b61f4c16fdec"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.yGate_complete": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerSignal.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal",
+    "note": "The real rotation defines a trace-preserving channel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s025"
+      }
+    ],
+    "statement": "theorem yGate_complete : ∀ (θ : ℝ),\n  ∑ k,\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.yGate θ k).conjTranspose *\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.yGate θ k =\n    1",
+    "statement_sha256": "a00ea26345fecb454dae0d9d80798bb6f20c1f741a21f83ecb150608455640a6"
+  },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.abs_dotProduct_le_vecNorm_mul": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
@@ -5000,6 +5355,21 @@
     ],
     "statement": "theorem abs_dotProduct_le_vecNorm_mul : ∀ {m : ℕ} (v h : Fin m → ℝ),\n  |v ⬝ᵥ h| ≤\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v *\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h",
     "statement_sha256": "016c8e24943175072fcbb90cd64b648a21946e9cb90e55c8fb8c1add757a0908"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affine_linear_sq_le_of_preserves_ball": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "Evaluating the channel at antipodal inputs makes the translation cross terms cancel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s026"
+      }
+    ],
+    "statement": "theorem affine_linear_sq_le_of_preserves_ball : ∀ {m : ℕ} (M : Matrix (Fin m) (Fin m) ℝ) (c : Fin m → ℝ) {r : ℝ},\n  0 < r →\n    (∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v ≤ r →\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq\n              (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v) ≤\n            r) →\n      ∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq (M.mulVec v) ≤\n          (1 - QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq c / r) *\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v",
+    "statement_sha256": "aa39e043cb4c6afe80d877e95c7de8490e98a62b1c20f0e431d62b19ffd46f3f"
   },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_apply": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
@@ -5121,6 +5491,22 @@
     "statement": "theorem amplitudeDamping_shift_norm : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n            (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ)) =\n        γ * (√2)⁻¹",
     "statement_sha256": "f166556cff9a9963caf9c6744867ef949c3f2f5a4f0be9e929a8ba9c1bbdb984"
   },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.appendixH_sign_tail": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/DirectionMoments.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.DirectionMoments",
+    "note": "With v = (1,1)/√2, the absolute projection exceeds 1/√2 on exactly two\nof four equally likely sign pairs. This refutes the Appendix H tail bound\nfor its stated sign distribution.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem appendixH_sign_tail : have v := fun x => 1 / √2;\nhave tail :=\n  (∑ a, ∑ b, if 1 / √2 < |v ⬝ᵥ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.signDirection ![a, b]| then 1 else 0) /\n    4;\nQatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v = 1 ∧ tail = 1 / 2 ∧ Real.exp (-1) < tail",
+    "statement_sha256": "a50af2d29b72ad58ac6ada25790dbcaf9603e9fe084dbadee2f43ffe776dc14f"
+  },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords_expansion": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
@@ -5151,6 +5537,53 @@
     ],
     "statement": "theorem corollary1_orthogonal_compose_contractive : ∀ {m : ℕ} (M O : Matrix (Fin m) (Fin m) ℝ) {r : ℝ},\n  (∀ (v : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n    (∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (O.mulVec v) =\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n      ∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((M * O).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ∧\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((O * M).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
     "statement_sha256": "f4e087ed420aa36595b3ac36d3f7453aa3d023ce2137ea0f7237de7f018513b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.eq36_counterexample_physical_hamiltonian": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "The counterexample represents a Hermitian Hamiltonian with no weights above one,\nand the coefficients recovered from the normalized Pauli basis have the claimed norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem eq36_counterexample_physical_hamiltonian : have H :=\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauliHamiltonian\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients;\nhave h := fun p =>\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.pauliScale 2 *\n    (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p * H).trace.re;\nH.IsHermitian ∧\n  (∀ (p : Fin 2 → Fin 4), 1 < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p → h p = 0) ∧\n    (∀ (p : Fin 2 → Fin 4), |h p| ≤ 1) ∧\n      √2 < QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityCoefficientNorm h",
+    "statement_sha256": "77d69d701c9e90dca42594cae9d80948813d850d822264aa3d061299fefa9d08"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.eq36_counterexample_two_qubits": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "The literal finite-width bound in Eq. (36) would give √2 for this 1-local\ntwo-qubit example. Its actual coefficient norm is √6.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s027"
+      }
+    ],
+    "statement": "theorem eq36_counterexample_two_qubits : √2 <\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityCoefficientNorm\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients",
+    "statement_sha256": "6d24b9a5a8d3618259ed4e08ed874822c9bf656651d3cfec65b80dc973b91459"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.eq36_signed_maximum_failure": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Even for a literal index cutoff of one in §3.4, a negative first\ncoefficient and zero elsewhere have signed maximum zero. The first word\nmay be any weight-one Pauli in the chosen ordering.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem eq36_signed_maximum_failure : ∀ (a : Fin 2 → Fin 4),\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight a = 1 →\n    have h := fun p => if p = a then -1 else 0;\n    (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauliHamiltonian h).IsHermitian ∧\n      (∀ (p : Fin 2 → Fin 4), p ≠ a → h p = 0) ∧\n        (∀ (p : Fin 2 → Fin 4), h p ≤ 0) ∧\n          (∃ p, 0 < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ∧ h p = 0) ∧\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityCoefficientNorm h = 1",
+    "statement_sha256": "b42451d2da83286d669a79b8faf45031af98b2db6ee667d55aed9c919e04d873"
   },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix_entry": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
@@ -5198,6 +5631,22 @@
     ],
     "statement": "theorem kraus_coherence_affine : ∀ {A : Type u_1} {κ : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype κ] {m : ℕ}\n  (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ) (v : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords F\n      ((MatrixMap.of_kraus K K) (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceExpansion F v)) =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix F K)\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift F K) v",
     "statement_sha256": "82cd5ff1b502e4c4680b6281308b62ff941d7e9275e95a98860f9d33bf7b8306"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.late_gradient_of_overlap": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerSignal.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerSignal",
+    "note": "A deterministic repair of the inference from Eq. (90b) to the scalar\nparameter-shift signal in Eq. (59). The displacement after the shifted gate\nmust survive, and the observable must see its propagated direction.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem late_gradient_of_overlap : ∀ {m : ℕ} (T Δ : Matrix (Fin m) (Fin m) ℝ) (w d h : Fin m → ℝ) {pt pl pw σ δ α : ℝ},\n  0 ≤ pt →\n    0 ≤ pl →\n      0 ≤ σ →\n        0 ≤ α →\n          (∀ (v : Fin m → ℝ),\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T.mulVec v) ≤\n                pt * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n            (∀ (v : Fin m → ℝ),\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (Δ.mulVec v) ≤\n                  2 * pl * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm w ≤ pw →\n                (∀ (v : Fin m → ℝ),\n                    σ * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ≤\n                      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T.mulVec v)) →\n                  δ ≤ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (Δ.mulVec d) →\n                    α * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T.mulVec (Δ.mulVec d)) ≤\n                        |T.mulVec (Δ.mulVec d) ⬝ᵥ h| →\n                      (α * (σ * δ) - 2 * (pt * pl * pw) * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h) /\n                          2 ≤\n                        |T.mulVec (Δ.mulVec (w + d)) ⬝ᵥ h / 2|",
+    "statement_sha256": "5804c9a807746d2148a2b375cda7838119bedd6ea4ab0eca1b63077492b40a32"
   },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredCoherence_decomp": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
@@ -5264,6 +5713,115 @@
     "statement": "theorem lemma3_hs_contractive_iff_linear : ∀ {m : ℕ} (M : Matrix (Fin m) (Fin m) ℝ) (c : Fin m → ℝ) (r : ℝ),\n  (∀ (v₁ v₂ : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v₁ -\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v₂) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (v₁ - v₂)) ↔\n    ∀ (v : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
     "statement_sha256": "b135ae42f0c3d65e372665a225becce0047d07a9b13f821204051d739f3b2c39"
   },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.lemma5_nonunital_qubit_hs_contractive": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "Lemma 5 of 2402.08721v6. Every non-unital qubit CPTP channel strictly contracts\nHilbert–Schmidt distance, with explicit uniform factor √(1−2‖c‖²).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem lemma5_nonunital_qubit_hs_contractive : ∀ (N : CPTPMap (Fin 2) (Fin 2) ℂ),\n  (((N.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map 1 ≠ 1 →\n    have q :=\n      √(1 -\n          2 *\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq\n              (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceShift N));\n    0 ≤ q ∧\n      q < 1 ∧\n        ∀ (ρ σ : MState (Fin 2)),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitHSDistance (N ρ) (N σ) ≤\n            q * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitHSDistance ρ σ",
+    "statement_sha256": "c27bf0f9c5ee4dde723d1c1b1abfbf3a8b5ea19badd8d8a3b7171e85f9e3d1c5"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.localPauli_coefficientNorm_le_binomial": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "The normalization-independent part of the repaired Eq. (36). Coefficients in the\npaper's convention multiply the Hilbert–Schmidt-normalized Pauli basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem localPauli_coefficientNorm_le_binomial : ∀ {n K : ℕ} (h : (Fin n → Fin 4) → ℝ) {hmax : ℝ},\n  0 ≤ hmax →\n    (∀ (p : Fin n → Fin 4), K < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p → h p = 0) →\n      (∀ p ∈ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityPauliTerms n K, |h p| ≤ hmax) →\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityCoefficientNorm h ≤\n          hmax * √(∑ k ∈ Finset.Icc 1 K, ↑(n.choose k) * 3 ^ k)",
+    "statement_sha256": "98bcce93d0452c665413323132e9b54f3f3c84dd0a7b341e21aa182a0eda403f"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.localPauli_coefficientNorm_le_factorial": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Corrected Eq. (36) when the coefficient maximum uses absolute values and all\nthree Pauli letters at a nonidentity site are allowed.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem localPauli_coefficientNorm_le_factorial : ∀ {n K : ℕ} (h : (Fin n → Fin 4) → ℝ),\n  0 < K →\n    K ≤ n / 2 →\n      ∀ {hmax : ℝ},\n        0 ≤ hmax →\n          (∀ (p : Fin n → Fin 4), K < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p → h p = 0) →\n            (∀ p ∈ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityPauliTerms n K, |h p| ≤ hmax) →\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityCoefficientNorm h ≤\n                hmax * √(3 ^ K * ↑n ^ K / ↑(K - 1).factorial)",
+    "statement_sha256": "bb299bc2696e48caaa2772014c2f9c231fc83e4c25fa902ce5c170894887a5ab"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.localPauli_count_le_factorial": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "The corrected support-count estimate. The restriction K ≤ n/2 is needed only for\nthe bound by the largest weight, not for the binomial sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s028"
+      }
+    ],
+    "statement": "theorem localPauli_count_le_factorial : ∀ {n K : ℕ}, 0 < K → K ≤ n / 2 → ∑ k ∈ Finset.Icc 1 K, ↑(n.choose k) * 3 ^ k ≤ 3 ^ K * ↑n ^ K / ↑(K - 1).factorial",
+    "statement_sha256": "97056caa66b8a34ae632ca541fc8c72729b857c5488d023612b171cbfbd2d39f"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityPauliTerms_card": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Every weight-k subset of sites allows three choices of Pauli letter at each site.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem nonidentityPauliTerms_card : ∀ (n K : ℕ),\n  (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityPauliTerms n K).card =\n    ∑ k ∈ Finset.Icc 1 K, n.choose k * 3 ^ k",
+    "statement_sha256": "75d08939219c811bcc4608a743553a7a703c9db1c700701d7e39cced0ccfe39d"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauliHamiltonian_coefficient": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Coefficient recovery in exactly the normalization used by Eq. (36).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s029"
+      }
+    ],
+    "statement": "theorem normalizedPauliHamiltonian_coefficient : ∀ {n : ℕ} (h : (Fin n → Fin 4) → ℝ) (p : Fin n → Fin 4),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.pauliScale n *\n      (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p *\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauliHamiltonian h).trace.re =\n    h p",
+    "statement_sha256": "8167c4a607b05b480475f4556bab8889045076f0755d5aae0975c05c05fe4c77"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauliHamiltonian_hermitian": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Real Pauli coordinates reconstruct a Hermitian observable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s030"
+      }
+    ],
+    "statement": "theorem normalizedPauliHamiltonian_hermitian : ∀ {n : ℕ} (h : (Fin n → Fin 4) → ℝ),\n  (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauliHamiltonian h).IsHermitian",
+    "statement_sha256": "c20ef1f67ab49fb01a1872753a85ebc79be81422039c527d8826d8bb57add58b"
+  },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_expansion": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
@@ -5326,6 +5884,164 @@
     "statement": "theorem prop1_lemma2_unital_zero_shift_and_purity : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {m : ℕ} (d : ℝ) (F : Fin m → Matrix A A ℂ),\n  (∀ (i : Fin m), (F i).trace = 0) →\n    ∀ (NI : Matrix A A ℂ),\n      NI = 1 →\n        ∀ (v v' : Fin m → ℝ),\n          (∀ (i : Fin m), 1 / d * (F i * NI).trace.re = 0) ∧\n            (1 / d + QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v' ≤\n                1 / d + QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v ↔\n              QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v' ≤\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v)",
     "statement_sha256": "6e6b8c7f77699f8ae1d07498c37048401d20cfc462cad5278d6de18b57238999"
   },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitHSDistance_eq_coherenceNorm": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "Hilbert–Schmidt distance is Euclidean distance in the normalized Pauli coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem qubitHSDistance_eq_coherenceNorm : ∀ (ρ σ : MState (Fin 2)),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitHSDistance ρ σ =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑ρ -\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑σ)",
+    "statement_sha256": "62ca4577902d895b047ee169d5d6c7765c319900d83f00c12c200c7fc2645fec"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitOfCoherence_coords": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "Reconstruction recovers the given normalized Pauli coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s031"
+      }
+    ],
+    "statement": "theorem qubitOfCoherence_coords : ∀ (v : Fin 3 → ℝ) (hv : QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v ≤ 1 / 2),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n      ↑↑(QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitOfCoherence v hv) =\n    v",
+    "statement_sha256": "1e5c7a7e4e4a716c7054ec5924e88b28e9f237d7c207c4e64af9b8f64ce300c9"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubit_channel_coherence_affine": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "The CPTP action on qubit states agrees with its affine representation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem qubit_channel_coherence_affine : ∀ (N : CPTPMap (Fin 2) (Fin 2) ℂ) (ρ : MState (Fin 2)),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑(N ρ) =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceMatrix N)\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceShift N)\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑ρ)",
+    "statement_sha256": "56b2634c50d4dd4229ec7051a2532950ad3770892ef3e9c2f97d82e4c33f2390"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubit_channel_linear_contraction_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "A qubit channel's translation bounds its squared linear contraction factor.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem qubit_channel_linear_contraction_sq : ∀ (N : CPTPMap (Fin 2) (Fin 2) ℂ) (v : Fin 3 → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq\n      ((QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceMatrix N).mulVec v) ≤\n    (1 -\n        2 *\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq\n            (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceShift N)) *\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v",
+    "statement_sha256": "2492293f2eff49b4cf34341f11b99581d5413316e115d963174163844d4e7c71"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubit_channel_preserves_coherence_ball": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "A physical qubit channel maps the entire coherence ball into itself.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem qubit_channel_preserves_coherence_ball : ∀ (N : CPTPMap (Fin 2) (Fin 2) ℂ) (v : Fin 3 → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v ≤ 1 / 2 →\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq\n        (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceMatrix N)\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceShift N) v) ≤\n      1 / 2",
+    "statement_sha256": "9e6be4c7dae98409d245beba0ee12cc3514d658ba65070e5003bac3bff24316f"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubit_coherenceShift_eq_zero_iff_unital": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "The normalized translation vanishes exactly for unital maps.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem qubit_coherenceShift_eq_zero_iff_unital : ∀ (N : CPTPMap (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubitCoherenceShift N = 0 ↔\n    (((N.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map 1 = 1",
+    "statement_sha256": "9fd961f88c4be349dd4b0540a782887002af724a6e97e7416ca01f6d555080d9"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubit_coherence_ball": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "Every physical qubit lies in the normalized coherence ball.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s032"
+      }
+    ],
+    "statement": "theorem qubit_coherence_ball : ∀ (ρ : MState (Fin 2)),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑ρ) ≤\n    1 / 2",
+    "statement_sha256": "9b52c071f3a16bff43e201189d16f0532aa553fc2681a020509e7432072dfc28"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.qubit_coherence_ball_iff_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "The inputs in Appendix E.2 are exactly the normalized Pauli ball of radius 1/√2.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem qubit_coherence_ball_iff_posSemidef : ∀ (v : Fin 3 → ℝ),\n  (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceExpansion\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli v).PosSemidef ↔\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v ≤ 1 / 2",
+    "statement_sha256": "10e33daa133013f6a28606a8d65552f351f900d307cb7ad45104f26d1faf8b91"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.sign_projection_mean": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/DirectionMoments.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.DirectionMoments",
+    "note": "Under the uniform law on all bit strings, the signed projection has zero mean.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem sign_projection_mean : ∀ {d : ℕ} (v : Fin d → ℝ), (∑ b, v ⬝ᵥ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.signDirection b) / 2 ^ d = 0",
+    "statement_sha256": "fadf9d37f1a9ab4c3526917dfabeb458bb4634a24960e536ddbad41e4d69f7e4"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.sign_projection_second_moment": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/DirectionMoments.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.DirectionMoments",
+    "note": "The exact second moment of the normalized projection, valid also for nonunit inputs.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem sign_projection_second_moment : ∀ {d : ℕ} (v : Fin d → ℝ),\n  (∑ b, (v ⬝ᵥ QatlibQuantumMachineLearning.Papers.NonUnitalBP24.signDirection b) ^ 2) / 2 ^ d =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq v / ↑d",
+    "statement_sha256": "52dfede78274ecaa555c849653f421de6df453b43e2a59adc27b9de0404356f1"
+  },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem1_and_nils_interval": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
@@ -5373,6 +6089,82 @@
     ],
     "statement": "theorem theorem3_nonunital_late_layer_decomp : ∀ {m : ℕ} (T_tail ΔΩ : Matrix (Fin m) (Fin m) ℝ) (w_pre d_pre : Fin m → ℝ) {p_tail p_l p_pre σ_tail : ℝ},\n  0 ≤ p_tail →\n    0 ≤ p_l →\n      (∀ (v : Fin m → ℝ),\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T_tail.mulVec v) ≤\n            p_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n        (∀ (v : Fin m → ℝ),\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (ΔΩ.mulVec v) ≤\n              2 * p_l * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm w_pre ≤ p_pre →\n            (∀ (v : Fin m → ℝ),\n                σ_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ≤\n                  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (T_tail.mulVec v)) →\n              have wTilde := T_tail.mulVec (ΔΩ.mulVec w_pre);\n              have eTilde := T_tail.mulVec (ΔΩ.mulVec d_pre);\n              have vTilde := T_tail.mulVec (ΔΩ.mulVec (w_pre + d_pre));\n              vTilde = wTilde + eTilde ∧\n                QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm wTilde ≤ 2 * (p_tail * p_l * p_pre) ∧\n                  σ_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (ΔΩ.mulVec d_pre) ≤\n                      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm eTilde ∧\n                    σ_tail * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (ΔΩ.mulVec d_pre) -\n                        2 * (p_tail * p_l * p_pre) ≤\n                      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm vTilde",
     "statement_sha256": "b9c56cb3a070d82adc319b32993bb5f3805fc037ef607e9bd39bf0542934a7ce"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients_abs_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "All six active coefficients have magnitude one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s033"
+      }
+    ],
+    "statement": "theorem twoQubitOneLocalCoefficients_abs_le_one : ∀ (p : Fin 2 → Fin 4), |QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients p| ≤ 1",
+    "statement_sha256": "57abf9dbb99baa8b37196bd95047a5769fa163bd0d0c467393bb745ec8589a2b"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients_attains_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "The coefficient maximum equals one and is attained.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s034"
+      }
+    ],
+    "statement": "theorem twoQubitOneLocalCoefficients_attains_one : ∃ p, QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients p = 1",
+    "statement_sha256": "e16a71cd80d5c49ad0c561b822fbd8c18d6815091b9d5b084a2dc3e85f2443ab"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients_local": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Only weight-one words have a nonzero coefficient.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s035"
+      }
+    ],
+    "statement": "theorem twoQubitOneLocalCoefficients_local : ∀ (p : Fin 2 → Fin 4),\n  1 < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p →\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients p = 0",
+    "statement_sha256": "e3fcb277dc992c4eec947d3c54ab106489c42efb123b59bcc0d41c02172f1265"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LocalPauliScaling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling",
+    "note": "Six single-site Pauli letters give squared norm six.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s036"
+      }
+    ],
+    "statement": "theorem twoQubitOneLocalCoefficients_norm : QatlibQuantumMachineLearning.Papers.NonUnitalBP24.nonidentityCoefficientNorm\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.twoQubitOneLocalCoefficients =\n  √6",
+    "statement_sha256": "d430279515d882f47f500aa09ce9df40634a04983d1125c2771b384fdfb550d0"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.unital_purity_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/QubitBall.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall",
+    "note": "Lemma 1, inequality direction. The Kadison–Schwarz bound and trace preservation\ngive purity nonincrease for a unital channel in any finite dimension.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem unital_purity_le : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (N : CPTPMap A A ℂ),\n  (((N.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map 1 = 1 →\n    ∀ (ρ : MState A), (↑↑(N ρ) * ↑↑(N ρ)).trace.re ≤ (↑↑ρ * ↑↑ρ).trace.re",
+    "statement_sha256": "7ef41f74b74608106a9967a60f1baf8e3741476bd5fdfb475c9348bc98c5fc57"
   },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNormSq_nonneg": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",

@@ -8303,6 +8303,21 @@
     "statement": "theorem abs_integral_sub_le_of_mean_square : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ]\n  (guess : X → ℝ) (a : ℝ) {ε : ℝ},\n  0 ≤ ε →\n    MeasureTheory.Integrable guess μ →\n      MeasureTheory.Integrable (fun x => (guess x - a) ^ 2) μ →\n        ∫ (x : X), (guess x - a) ^ 2 ∂μ ≤ ε ^ 2 → |∫ (x : X), guess x ∂μ - a| ≤ ε",
     "statement_sha256": "d3f05635a42004ee318f3b5d3139f4dc00709b031428b59597b5ac0ed96dd661"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.abs_trace_obs_diff_le_diamondNorm": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Bound on observable expectations from an additive diamond-norm bound between\ntwo linear superoperators (used in Lemma 8, Eqs. (103) and (105)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s094"
+      }
+    ],
+    "statement": "theorem abs_trace_obs_diff_le_diamondNorm : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (T₁ T₂ : Matrix I I ℂ →ₗ[ℂ] Matrix I I ℂ) (δ : ℝ),\n  0 ≤ δ →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondNorm (T₁ - T₂) ≤ ENNReal.ofReal δ →\n      ∀ (O : Matrix I I ℂ), ‖O‖ ≤ 1 → ∀ (X : Matrix I I ℂ), X.traceNorm ≤ 1 → |(O * (T₁ X - T₂ X)).trace.re| ≤ δ",
+    "statement_sha256": "da66c34c45c500dbdd6aba3de97a13aa501576a5b12e86e340b5c4235231c7db"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.adaptive_pauli_query_lower_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/AdaptiveQueries.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries",
@@ -8318,6 +8333,70 @@
     ],
     "statement": "theorem adaptive_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S),\n        (∀ (s : S) (i : Fin t) (history : Fin ↑i → ℝ), (test.query s i history).tolerance = τ) →\n          (∑ s,\n                if\n                    test.decide s (test.transcript s QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply) =\n                      true then\n                  p s\n                else 0) ≤\n              δ →\n            (∀ a ∈ C,\n                ∀\n                  (oracle :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n) →\n                      ℝ),\n                  (∀\n                      (q :\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                          (Qatlib.Foundations.PureStateMath.Reg n)),\n                      q.accepts\n                        (CPTPMap.replacement\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                        (oracle q)) →\n                    (∑ s, if test.decide s (test.transcript s oracle) = false then p s else 0) ≤ δ) →\n              ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
     "statement_sha256": "37a7c8b0f79028c568af447e102f076766a45e4ac54087a6f5dda7851ef600ed"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.approx_one_and_two_design_learning_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Remark 3 (p. 17): lifting the exact 1-design assumption of Theorem 3 to an\nadditive `δ'`-approximate 1-design (`0 ≤ δ' < τ`) preserves the same variance\nbound with tolerance reduced from `τ` to `τ - δ'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem approx_one_and_two_design_learning_lower_bound : ∀ {n q : ℕ} {S : Type u_1} [inst : MeasurableSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]]\n  [inst_1 : BorelSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]] [inst_2 : MeasurableSpace S]\n  (ν : MeasureTheory.Measure ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) [inst_3 : MeasureTheory.IsProbabilityMeasure ν]\n  (δ δ' : ℝ),\n  0 ≤ δ →\n    0 ≤ δ' →\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsApproxUnitary1Design ν δ' →\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsApproxUnitary2Design ν δ →\n          ∀ (seedMeasure : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure seedMeasure] (ε τ α β : ℝ)\n            (hτ : 0 < τ),\n            δ' < τ →\n              τ ≤ ε →\n                0 ≤ β →\n                  ε + 2 * τ < 1 - 1 / 2 ^ n →\n                    ∀ (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S),\n                      (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n                        ∀ (C' : Set ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                          MeasurableSet C' →\n                            β ≤ ν.real C' →\n                              (∀ U ∈ C',\n                                  ∀\n                                    (oracle :\n                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                          (Qatlib.Foundations.PureStateMath.Reg n) →\n                                        ℝ),\n                                    (∀\n                                        (qry :\n                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                            (Qatlib.Foundations.PureStateMath.Reg n)),\n                                        qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                                      α ≤\n                                        seedMeasure.real\n                                          {s |\n                                            ∃ Φ,\n                                              learner.output s (learner.transcript s oracle) = some Φ ∧\n                                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance\n                                                    (CPTPMap.ofUnitary U) Φ ≤\n                                                  ENNReal.ofReal ε}) →\n                                MeasurableSet\n                                    {p |\n                                      ∃ i,\n                                        have dist := learner.toDistinguisher ε τ ⋯;\n                                        have qry :=\n                                          dist.query p.2 i fun j =>\n                                            dist.transcript p.2\n                                              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle\n                                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel\n                                                  n))\n                                              ⟨↑j, ⋯⟩;\n                                        τ <\n                                          |inner ℝ qry.observable ↑((CPTPMap.ofUnitary p.1) qry.input) -\n                                              inner ℝ qry.observable\n                                                ↑((QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel\n                                                      n)\n                                                    qry.input)|} →\n                                  (2 * α - 1) * β * (τ - δ') ^ 2 / (1 / (2 ^ n + 1) + 3 * δ) ≤ ↑q + 1",
+    "statement_sha256": "171ffcbf5f74202d1ceffa382ed4f0524fa001dc63e2c7d899352af46062d509"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.approx_two_design_expectation_variance_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Lemma 8 (Eqs. (101)–(106)): for any additive `δ`-approximate unitary\n2-design `ν` on `U(I)` (`|I| ≥ 2`, `δ ≥ 0`), `|E_ν[f] - E_{μ_H}[f]| ≤ δ` and\n`Var_ν(tr(O UρU†)) ≤ 1 / (|I| + 1) + 3δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem approx_two_design_expectation_variance_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]],\n  1 < Fintype.card I →\n    ∀ (ν : MeasureTheory.Measure ↥𝐔[I]) [inst_4 : MeasureTheory.IsProbabilityMeasure ν] (δ : ℝ),\n      0 ≤ δ →\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsApproxUnitary2Design ν δ →\n          ∀ (O : HermitianMat I ℂ),\n            ‖↑O‖ ≤ 1 →\n              ∀ (ρ : MState I),\n                have f := fun U => inner ℝ O ↑((CPTPMap.ofUnitary U) ρ);\n                |∫ (U : ↥𝐔[I]), f U ∂ν - (↑O).trace.re / ↑(Fintype.card I)| ≤ δ ∧\n                  ∫ (U : ↥𝐔[I]), (f U - ∫ (V : ↥𝐔[I]), f V ∂ν) ^ 2 ∂ν ≤ 1 / (↑(Fintype.card I) + 1) + 3 * δ",
+    "statement_sha256": "95706cc14c3c2098393df1a4288e323f9efb5235f6c9a1eff1a189ab18992b0e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.approx_two_design_learning_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Theorem 3 (Lower bound for learning additive approximate unitary 2-designs,\nEq. (59), p. 17): for an exact unitary 1-design and additive `δ`-approximate\nunitary 2-design `ν` (`δ ≥ 0`), any `q`-query adaptive learner of tolerance `τ`\nsatisfies both the exact bound\n`(2α - 1) β τ² / (1 / (2ⁿ + 1) + 3δ) ≤ q + 1`\nand, for `δ > 0`, the explicit `Ω(min{2ⁿ, 1/δ})` bound\n`(1/4) (2α - 1) β τ² min(2ⁿ, 1/δ) ≤ q + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c010"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem approx_two_design_learning_lower_bound : ∀ {n q : ℕ} {S : Type u_1} [inst : MeasurableSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]]\n  [inst_1 : BorelSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]] [inst_2 : MeasurableSpace S]\n  (ν : MeasureTheory.Measure ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) [inst_3 : MeasureTheory.IsProbabilityMeasure ν]\n  (δ : ℝ),\n  0 ≤ δ →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsExactUnitary1Design ν →\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsApproxUnitary2Design ν δ →\n        ∀ (seedMeasure : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure seedMeasure] (ε τ α β : ℝ)\n          (hτ : 0 < τ),\n          τ ≤ ε →\n            0 ≤ β →\n              ε + 2 * τ < 1 - 1 / 2 ^ n →\n                ∀ (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S),\n                  (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n                    ∀ (C' : Set ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                      MeasurableSet C' →\n                        β ≤ ν.real C' →\n                          (∀ U ∈ C',\n                              ∀\n                                (oracle :\n                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                                    ℝ),\n                                (∀\n                                    (qry :\n                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                                    qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                                  α ≤\n                                    seedMeasure.real\n                                      {s |\n                                        ∃ Φ,\n                                          learner.output s (learner.transcript s oracle) = some Φ ∧\n                                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance\n                                                (CPTPMap.ofUnitary U) Φ ≤\n                                              ENNReal.ofReal ε}) →\n                            MeasurableSet\n                                {p |\n                                  ∃ i,\n                                    have dist := learner.toDistinguisher ε τ ⋯;\n                                    have qry :=\n                                      dist.query p.2 i fun j =>\n                                        dist.transcript p.2\n                                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle\n                                            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n))\n                                          ⟨↑j, ⋯⟩;\n                                    τ <\n                                      |inner ℝ qry.observable ↑((CPTPMap.ofUnitary p.1) qry.input) -\n                                          inner ℝ qry.observable\n                                            ↑((QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel\n                                                  n)\n                                                qry.input)|} →\n                              (2 * α - 1) * β * τ ^ 2 / (1 / (2 ^ n + 1) + 3 * δ) ≤ ↑q + 1 ∧\n                                (0 < δ → 1 / 4 * (2 * α - 1) * β * τ ^ 2 * min (2 ^ n) (1 / δ) ≤ ↑q + 1)",
+    "statement_sha256": "82b63102597f54b7729c647e692ac75b682a6a6a6a58f8ee1ab769ef82eabca7"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_case_unitary_learning_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Lemma 6 (Average-case lower bound, Eqs. (78)–(81)):\ngiven any probability measure `μ` over `n`-qubit unitaries, parameters\n`0 < τ ≤ ε`, `ε + 2τ < 1 - 1/2ⁿ`, and a `q`-query adaptive learner of tolerance\n`τ` that succeeds with probability at least `α` over its internal seed on a\nmeasurable set `C'` of measure `μ(C') ≥ β ≥ 0`, every uniform upper bound\n`B ≥ 0` on `Pr_{U ∼ μ}[|tr(O UρU†) - tr(O Φ_dep(ρ))| > τ]` satisfies\n`(2α - 1)β ≤ (q + 1) · B`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem average_case_unitary_learning_lower_bound : ∀ {n q : ℕ} {S : Type u_1} [inst : MeasurableSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]]\n  [inst_1 : MeasurableSpace S] (μ : MeasureTheory.Measure ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n])\n  [MeasureTheory.IsProbabilityMeasure μ] (seedMeasure : MeasureTheory.Measure S)\n  [MeasureTheory.IsProbabilityMeasure seedMeasure] (ε τ α β B : ℝ),\n  0 ≤ ε →\n    ∀ (hτ : 0 ≤ τ),\n      0 ≤ β →\n        0 ≤ B →\n          ε + 2 * τ < 1 - 1 / 2 ^ n →\n            ∀ (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S),\n              (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n                ∀ (C' : Set ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                  MeasurableSet C' →\n                    β ≤ μ.real C' →\n                      (∀ U ∈ C',\n                          ∀\n                            (oracle :\n                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                  (Qatlib.Foundations.PureStateMath.Reg n) →\n                                ℝ),\n                            (∀\n                                (qry :\n                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                    (Qatlib.Foundations.PureStateMath.Reg n)),\n                                qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                              α ≤\n                                seedMeasure.real\n                                  {s |\n                                    ∃ Φ,\n                                      learner.output s (learner.transcript s oracle) = some Φ ∧\n                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance\n                                            (CPTPMap.ofUnitary U) Φ ≤\n                                          ENNReal.ofReal ε}) →\n                        MeasurableSet\n                            {p |\n                              ∃ i,\n                                have dist := learner.toDistinguisher ε τ hτ;\n                                have qry :=\n                                  dist.query p.2 i fun j =>\n                                    dist.transcript p.2\n                                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle\n                                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n))\n                                      ⟨↑j, ⋯⟩;\n                                τ <\n                                  |inner ℝ qry.observable ↑((CPTPMap.ofUnitary p.1) qry.input) -\n                                      inner ℝ qry.observable\n                                        ↑((QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n)\n                                            qry.input)|} →\n                          (∀ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n))\n                              (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n                              ‖↑O‖ ≤ 1 →\n                                μ.real\n                                    {U |\n                                      τ <\n                                        |inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) -\n                                            inner ℝ O\n                                              ↑((QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel\n                                                    n)\n                                                  ρ)|} ≤\n                                  B) →\n                            (2 * α - 1) * β ≤ (↑q + 1) * B",
+    "statement_sha256": "8fd8dd4418af2292ffa3869aef3d61dd580a701d0af13e62e0b43dc4171fd7f7"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.average_predictor_detects_pauli_preparation": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PredictionReduction.lean",
@@ -8350,6 +8429,21 @@
     ],
     "statement": "theorem average_replacement_prediction : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] {S : Type u_2} {J : Type u_3}\n  [inst_3 : Fintype S] (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀ (inputs : S → MState I) (obs : J → HermitianMat I ℂ) (out : MState I) (guess : S → J → ℝ) {ε : ℝ},\n        0 ≤ ε →\n          (∀ (j : J), ∑ s, p s * (guess s j - inner ℝ (obs j) ↑((CPTPMap.replacement out) (inputs s))) ^ 2 ≤ ε ^ 2) →\n            ∀ (j : J), |∑ s, p s * guess s j - inner ℝ (obs j) ↑out| ≤ ε",
     "statement_sha256": "025299207916096725582ea7c9f44f448ca299f8eec08243148e264911d050f4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.bounded_empirical_mean_deviation_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "Hoeffding concentration for independent statistics bounded by `B > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s088"
+      }
+    ],
+    "statement": "theorem bounded_empirical_mean_deviation_le : ∀ {Ω : Type u_1} {S : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype S] [Nonempty S]\n  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (X : S → Ω → ℝ) (B : ℝ),\n  0 < B →\n    ProbabilityTheory.iIndepFun X μ →\n      (∀ (s : S), AEMeasurable (X s) μ) →\n        (∀ (s : S), ∀ᵐ (ω : Ω) ∂μ, |X s ω| ≤ B) →\n          ∀ (t : ℝ),\n            0 ≤ t →\n              μ.real {ω | t ≤ |(∑ s, X s ω) / ↑(Fintype.card S) - (∑ s, ∫ (x : Ω), X s x ∂μ) / ↑(Fintype.card S)|} ≤\n                2 * Real.exp (-↑(Fintype.card S) * t ^ 2 / (2 * B ^ 2))",
+    "statement_sha256": "cb19104750c6b9dfcc76a390410d2303d25753c2c5f71de98651c49ba647ea61"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.build_degree_table_spec": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/EndToEndAlgorithmCost.lean",
@@ -8692,6 +8786,51 @@
     "statement": "theorem compatible_reply_admissible : ∀ {n : ℕ} (out : MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n)),\n  q.accepts (CPTPMap.replacement out) (QatlibQuantumMachineLearning.Papers.ProcessShadow23.compatibleReply out q)",
     "statement_sha256": "94cfbef8f0252f921005023f00af2a0eeef029f8fa4c36844e3d51c19dc42cf4"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.continuous_expectation_obs": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "theorem continuous_expectation_obs : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ) (ρ : MState I),\n  Continuous fun U => inner ℝ O ↑((CPTPMap.ofUnitary U) ρ)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s097"
+      }
+    ],
+    "statement": "theorem continuous_expectation_obs : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ) (ρ : MState I),\n  Continuous fun U => inner ℝ O ↑((CPTPMap.ofUnitary U) ρ)",
+    "statement_sha256": "f7bcf2394ade1e55d8b41fce6eecebd76ac92002e7c48bea4072610b73c8dcc6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.corollary1_exact_oracle_single_qubit_variance": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "On a single qubit with identity channel `E = id`, observable `O = Z`, and\nthe exact noiseless (hence unbiased for every `τ ≥ 0`) oracle\n`y(ρ) = tr(Z ρ)`, the single-sample statistic `Z_l = tr(Z ρ_l) y_l` has mean\n`1/3` and sampling variance `2/9`, completely independent of `τ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s086"
+      }
+    ],
+    "statement": "theorem corollary1_exact_oracle_single_qubit_variance : ∀ [inst : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1)],\n  have E := CPTPMap.id;\n  let O :=\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneQubitZWord;\n  have Z := fun draw =>\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneQubitZWord draw *\n      inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState draw));\n  (∀ (τ : ℝ) (hτ : 0 ≤ τ) (draw : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1),\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery O ⋯ τ hτ draw).accepts E\n        (inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState draw)))) ∧\n    ∫ (draw : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1),\n          Z draw ∂QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw 1 =\n        1 / 3 ∧\n      ∫ (draw : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1),\n          (Z draw - 1 / 3) ^ 2 ∂QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw 1 =\n        2 / 9",
+    "statement_sha256": "94c8bcda2a7935685beed7a298480365b9eb9ede3a1bb29e2813d9c73862e273"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.corollary1_tau_sq_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "Concrete refutation of the literal `τ²` query-count scaling in Corollary 1,\nEq. (54), for both single-coefficient estimation (Eq. (57)) and full Algorithm 1\nprediction error (Problem 2). With `n = 1`, `E = id`, `O = Z`, target law\n`D = stab₁`, and the exact noiseless (unbiased for every `τ ≥ 0`) oracle:\n1. For any `S ≥ 1`, all `S` draws are transverse (`X`/`Y` eigenstates) with\n   probability `(2/3)^S`, forcing `x̂_Z(Z) = 0` (`|x_Z(Z) - x̂_Z(Z)| = 1/3`)\n   and forcing Algorithm 1 to output the identically zero predictor `h ≡ 0`,\n   whose mean-square prediction error on `D = stab₁` is `1/3`.\n2. At `S = 1`, `|x_Z(Z) - x̂_Z(Z)| ≥ 1/3` holds deterministically (with\n   probability `1`), so for any `0 < ε̃ < 1/3` and `0 < ε < 1/√3`, no bound of\n   the form `N = O(τ² · f(n, M, ε, δ))` that drops to `N ≤ 1` as `τ → 0⁺` can\n   succeed with probability `> 1/3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s087"
+      }
+    ],
+    "statement": "theorem corollary1_tau_sq_counterexample : ∀ [inst : MeasurableSpace (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1)]\n  [MeasurableSingletonClass (QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1)]\n  [inst_2 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg 1))]\n  [DiscreteMeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg 1))] (S : ℕ),\n  1 ≤ S →\n    ∀ (k : ℕ) (accuracy scale : ℝ),\n      have E := CPTPMap.id;\n      have O :=\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneQubitZWord;\n      have exactReply := fun draw =>\n        inner ℝ O ↑(E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState draw));\n      have μ :=\n        MeasureTheory.Measure.pi fun x => QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw 1;\n      have ν :=\n        MeasureTheory.Measure.map QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerTrainingState\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerDrawLaw 1);\n      (2 / 3) ^ S ≤\n          μ.real\n            {draw |\n              |1 / 3 -\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply\n                        (fun s =>\n                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneQubitZWord (draw s))\n                        fun s => exactReply (draw s)| =\n                  1 / 3 ∧\n                ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg 1)),\n                    (inner ℝ O ↑(E ρ) -\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy scale\n                            draw fun s => exactReply (draw s))\n                          ρ) ^\n                      2 ∂ν =\n                  1 / 3} ∧\n        ∀ (draw : Fin 1 → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw 1),\n          1 / 3 ≤\n            |1 / 3 -\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply\n                  (fun s =>\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneQubitZWord (draw s))\n                  fun s => exactReply (draw s)|",
+    "statement_sha256": "0338e70cf293b521e1a1165297228933e759641e25a6030117ca4281407106d4"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.counted_few_body_pauli_one_norm_spec": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/SparsePauliRepresentation.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
@@ -8722,6 +8861,85 @@
     ],
     "statement": "theorem counted_local_pauli_coeff_spec : ∀ {m : ℕ} (A : HermitianMat (Qatlib.Foundations.PureStateMath.Reg m) ℂ) (p : Fin m → Fin 4),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.countedLocalPauliCoeff A p).1 =\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient A p ∧\n    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.countedLocalPauliCoeff A p).2 ≤ 2 ^ m * (2 * m + 8) + m + 1",
     "statement_sha256": "79b89452e47a2810991ece293f402459636937c897f813a904961aa28f87645f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpuf_average_error_boundary_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Exact counterexample to the boundary deduction in Theorem 5 (Eqs. (118)–(119),\np. 27): for every tolerance `τ > 0` and every arbitrarily small target pass\nprobability `p ∈ (0, 1)`, there is a challenge probability measure `ν` on `Bool`,\nan exact expectation function `μ`, a predictor `h`, and an admissible verifier\nreply `y` (satisfying Eq. (119): `∀ b, |y b - μ b| ≤ τ`) such that:\n- `E_ν[(h - μ)²] = τ²` (the exact `ε = τ` guarantee of Corollary 1),\n- `E_ν[|h - μ|] < τ` (strictly satisfying Eq. (118)), yet\n- the Protocol 2 verification pass probability is `ν.real {b | |y b - h b| ≤ 2τ} = p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s102"
+      }
+    ],
+    "statement": "theorem crqpuf_average_error_boundary_counterexample : ∀ {τ p : ℝ},\n  0 < τ →\n    0 < p →\n      p < 1 →\n        ∃ ν,\n          ∃ (_ : MeasureTheory.IsProbabilityMeasure ν),\n            ∃ μ h y,\n              (∀ (b : Bool), |y b - μ b| ≤ τ) ∧\n                ∫ (b : Bool), (h b - μ b) ^ 2 ∂ν = τ ^ 2 ∧\n                  ∫ (b : Bool), |h b - μ b| ∂ν < τ ∧\n                    ν.real {b | QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpufAccepts τ (y b) (h b)} = p",
+    "statement_sha256": "73b54d234e8b30d03e6b423353ba497a209986a3ae1a0b0ce76294f3b3c5bffc"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpuf_forgery_pass_prob_ge_of_mse": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Markov acceptance lower bound for Protocol 2: if a predictor `h` achieves\nmean squared error `E_ν[(h - μ)²] ≤ (c τ)²` with `0 < c < 1`, then against any\nadmissible verifier database reply `y` satisfying `|y(ρ) - μ(ρ)| ≤ τ` (Eq. (119)),\nthe acceptance probability over `ρ ∼ ν` is at least `1 - c²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem crqpuf_forgery_pass_prob_ge_of_mse : ∀ {X : Type u_1} [inst : MeasurableSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure ν]\n  (μ h y : X → ℝ) (τ c : ℝ),\n  0 < τ →\n    0 < c →\n      (∀ (x : X), |y x - μ x| ≤ τ) →\n        MeasureTheory.Integrable (fun x => (h x - μ x) ^ 2) ν →\n          MeasurableSet {x | τ < |h x - μ x|} →\n            ∫ (x : X), (h x - μ x) ^ 2 ∂ν ≤ (c * τ) ^ 2 →\n              1 - c ^ 2 ≤ ν.real {x | QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpufAccepts τ (y x) (h x)}",
+    "statement_sha256": "7a05f42714697c37fca2f9264fc5a83881c1fe67a75a01c660a98ce49ecc4152"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpuf_honest_completeness": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Honest completeness of Protocol 2 (Section 6.2, p. 25): when both the\nverifier's stored value `y` and the honest prover's response `y'` are valid\n`τ`-tolerant `QPStat_E` replies for the same challenge expectation `μ`,\nauthentication succeeds deterministically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem crqpuf_honest_completeness : ∀ {τ μ y y' : ℝ}, |y - μ| ≤ τ → |y' - μ| ≤ τ → QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpufAccepts τ y y'",
+    "statement_sha256": "307932c88f33efa87513601afcc420bbac42dc7008b0f19a3c7f32e7eac5a1fa"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpuf_unbiased_verifier_cond_pass_ge": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Conditional acceptance lower bound for a fixed challenge when the verifier's\nstored CRP value `y` is both `τ`-tolerant (`|y - μ| ≤ τ`) and unbiased\n(`E[y] = μ`, Assumption 1): if the adversary's prediction satisfies\n`|h - μ| ≤ (3/2) τ`, then `Pr[|y - h| ≤ 2τ] ≥ 1/3`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem crqpuf_unbiased_verifier_cond_pass_ge : ∀ {Υ : Type u_1} [inst : MeasurableSpace Υ] (μV : MeasureTheory.Measure Υ) [MeasureTheory.IsProbabilityMeasure μV]\n  (y : Υ → ℝ) (μ h τ : ℝ),\n  0 < τ →\n    Measurable y →\n      (∀ (η : Υ), |y η - μ| ≤ τ) →\n        ∫ (η : Υ), y η ∂μV = μ →\n          |h - μ| ≤ 3 / 2 * τ →\n            1 / 3 ≤ μV.real {η | QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpufAccepts τ (y η) h}",
+    "statement_sha256": "e23fbd69385c7925733b0c125eba92437042bd51539a69b2e91ed9a3dd997c67"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpuf_unbiased_verifier_joint_pass_ge": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Joint acceptance lower bound under Assumption 1 unbiased verifier replies\nwith the original `ε = τ` MSE bound `E_ν[(h - μ)²] ≤ τ²`: over challenge\n`ρ ∼ ν` and verifier setup noise `η ∼ μV`, the acceptance probability is at\nleast `(5/9) * (1/3) = 5/27`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem crqpuf_unbiased_verifier_joint_pass_ge : ∀ {X : Type u_1} {Υ : Type u_2} [inst : MeasurableSpace X] [inst_1 : MeasurableSpace Υ] (ν : MeasureTheory.Measure X)\n  [MeasureTheory.IsProbabilityMeasure ν] (μV : MeasureTheory.Measure Υ) [MeasureTheory.IsProbabilityMeasure μV]\n  (μ h : X → ℝ) (y : X → Υ → ℝ) (τ : ℝ),\n  0 < τ →\n    (∀ (x : X), Measurable (y x)) →\n      (∀ (x : X) (η : Υ), |y x η - μ x| ≤ τ) →\n        (∀ (x : X), ∫ (η : Υ), y x η ∂μV = μ x) →\n          MeasureTheory.Integrable (fun x => (h x - μ x) ^ 2) ν →\n            MeasurableSet {x | 3 / 2 * τ < |h x - μ x|} →\n              MeasurableSet\n                  {p | QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpufAccepts τ (y p.1 p.2) (h p.1)} →\n                ∫ (x : X), (h x - μ x) ^ 2 ∂ν ≤ τ ^ 2 →\n                  5 / 27 ≤\n                    (ν.prod μV).real\n                      {p | QatlibQuantumMachineLearning.Papers.ProcessShadow23.crqpufAccepts τ (y p.1 p.2) (h p.1)}",
+    "statement_sha256": "ef0dc78b80887f0fe7329f7781620b78ad0f5d34d2fc5f7aa5ff637a0648d255"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizing_pauli_expectation": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliPreparation.lean",
@@ -8939,6 +9157,54 @@
     "statement": "theorem eval_sparse_stabilizer_feature_spec : ∀ {n : ℕ} {w : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n},\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord w →\n    ∀ (sample : QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n),\n      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.evalSparseStabilizerFeature w sample).1 =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w) sample ∧\n        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.evalSparseStabilizerFeature w sample).2 =\n          3 * List.length w + 1",
     "statement_sha256": "29a2bede297a80674e4f103826eb259493084972c7a27262ff0cf946e17d8c18"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.exact_two_design_expectation_variance_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Lemma 7 (Eq. (82)): for every exact unitary 2-design `μ` on `U(I)` (`|I| ≥ 2`),\n`E_{U ∼ μ}[tr(O UρU†)] = Tr(O) / |I|` and `Var_{U ∼ μ}(tr(O UρU†)) ≤ 1 / (|I| + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem exact_two_design_expectation_variance_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]],\n  1 < Fintype.card I →\n    ∀ (μ : MeasureTheory.Measure ↥𝐔[I]) [inst_4 : MeasureTheory.IsProbabilityMeasure μ],\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsExactUnitary2Design μ →\n        ∀ (O : HermitianMat I ℂ),\n          ‖↑O‖ ≤ 1 →\n            ∀ (ρ : MState I),\n              have f := fun U => inner ℝ O ↑((CPTPMap.ofUnitary U) ρ);\n              ∫ (U : ↥𝐔[I]), f U ∂μ = (↑O).trace.re / ↑(Fintype.card I) ∧\n                ∫ (U : ↥𝐔[I]), (f U - ∫ (V : ↥𝐔[I]), f V ∂μ) ^ 2 ∂μ ≤ 1 / (↑(Fintype.card I) + 1)",
+    "statement_sha256": "925948bd55bccaa383a7832aa098dc2cd9d0178834f6371567f76021d93dc4de"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.exact_two_design_is_one_design": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Every exact unitary 2-design on a nonempty Hilbert space is an exact unitary 1-design.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem exact_two_design_is_one_design : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]] [Nonempty I] (μ : MeasureTheory.Measure ↥𝐔[I])\n  [inst_5 : MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsExactUnitary2Design μ →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsExactUnitary1Design μ",
+    "statement_sha256": "18f8b56d8d06869d5086441f5da42c592513d8be271cbb4426dec5c97780d4ba"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.exact_two_design_learning_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Theorem 2 (Lower bound for learning exact unitary 2-designs, Eq. (58), p. 16):\nunder `0 < τ ≤ ε`, `ε + 2τ < 1 - 1/2ⁿ`, for any exact unitary 2-design `μ` over\n`n` qubits, any `q`-query adaptive learner of tolerance `τ` succeeding with\nprobability `α` over its seed and `β` over `U ∼ μ` satisfies\n`q + 1 ≥ (2α - 1) β τ² (2ⁿ + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem exact_two_design_learning_lower_bound : ∀ {n q : ℕ} {S : Type u_1} [inst : MeasurableSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]]\n  [inst_1 : BorelSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]] [inst_2 : MeasurableSpace S]\n  (μ : MeasureTheory.Measure ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n])\n  [inst_3 : MeasureTheory.IsProbabilityMeasure μ],\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsExactUnitary2Design μ →\n    ∀ (seedMeasure : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure seedMeasure] (ε τ α β : ℝ)\n      (hτ : 0 < τ),\n      τ ≤ ε →\n        0 ≤ β →\n          ε + 2 * τ < 1 - 1 / 2 ^ n →\n            ∀ (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S),\n              (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n                ∀ (C' : Set ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                  MeasurableSet C' →\n                    β ≤ μ.real C' →\n                      (∀ U ∈ C',\n                          ∀\n                            (oracle :\n                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                  (Qatlib.Foundations.PureStateMath.Reg n) →\n                                ℝ),\n                            (∀\n                                (qry :\n                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                    (Qatlib.Foundations.PureStateMath.Reg n)),\n                                qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                              α ≤\n                                seedMeasure.real\n                                  {s |\n                                    ∃ Φ,\n                                      learner.output s (learner.transcript s oracle) = some Φ ∧\n                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance\n                                            (CPTPMap.ofUnitary U) Φ ≤\n                                          ENNReal.ofReal ε}) →\n                        MeasurableSet\n                            {p |\n                              ∃ i,\n                                have dist := learner.toDistinguisher ε τ ⋯;\n                                have qry :=\n                                  dist.query p.2 i fun j =>\n                                    dist.transcript p.2\n                                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle\n                                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n))\n                                      ⟨↑j, ⋯⟩;\n                                τ <\n                                  |inner ℝ qry.observable ↑((CPTPMap.ofUnitary p.1) qry.input) -\n                                      inner ℝ qry.observable\n                                        ↑((QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n)\n                                            qry.input)|} →\n                          (2 * α - 1) * β * τ ^ 2 * (2 ^ n + 1) ≤ ↑q + 1",
+    "statement_sha256": "717ad5510927c11451886c27f5c19cc3f6da2b255088621be3059b53f22ba02e"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.exists_pauli_conjugation_separating": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalPauliSymmetry.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry",
@@ -8953,6 +9219,21 @@
     ],
     "statement": "theorem exists_pauli_conjugation_separating : ∀ {p q : Fin 4},\n  p ≠ q →\n    ∃ axis,\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis p *\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliConjugationSign axis q =\n        -1",
     "statement_sha256": "a0311d45b796d97e642ec3f4b61f5bc4b3b63936e7fbf70d51332eb481001fac"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.expectation_trace_eq_oneCopyMoment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Expectation of `tr(O UρU†)` equals `Re Tr(O M_μ^(1)(ρ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s099"
+      }
+    ],
+    "statement": "theorem expectation_trace_eq_oneCopyMoment : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]] (μ : MeasureTheory.Measure ↥𝐔[I]) [inst_4 : MeasureTheory.IsProbabilityMeasure μ]\n  (O : HermitianMat I ℂ) (ρ : MState I),\n  ∫ (U : ↥𝐔[I]), inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) ∂μ =\n    (↑O * (QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneCopyMomentMap μ) ↑↑ρ).trace.re",
+    "statement_sha256": "c4f6412f49722000cff96290a7fe3991c84309aca6f0f43d2c176f31885deaa6"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.extend_pauli_support_entries": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/PauliSupportReduction.lean",
@@ -9031,6 +9312,21 @@
     "statement": "theorem few_body_threshold_scale_grouping_cost : ∀ {n κ : ℕ} {I : Type u_1} (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    have entries := terms.sigma fun i => Finset.univ;\n    have rows :=\n      List.map\n        (fun row =>\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport (sites row.fst) row.snd,\n            QatlibQuantumMachineLearning.Papers.ProcessShadow23.localPauliCoefficient (A row.fst) row.snd))\n        entries.toList;\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparseCoeffs rows;\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm\n          (∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i)) =\n        (List.map (fun row => |row.2|) grouped.1).sum ∧\n      grouped.2 ≤ ∑ i ∈ Finset.range rows.length, i ∧ grouped.2 ≤ ∑ i ∈ Finset.range (terms.card * 4 ^ κ), i",
     "statement_sha256": "c4fe1eced64748b5d4d4f9f623e9ead163449df00819304ccd9a7f27a582ed22"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.first_moment_trace_eq_twoCopyMoment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "First moment expressed via `twoCopyMomentMap`: `∫ tr(O UρU†) dμ = Re Tr((O ⊗ I) M_μ^(2)(ρ ⊗ ρ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s101"
+      }
+    ],
+    "statement": "theorem first_moment_trace_eq_twoCopyMoment : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]] (μ : MeasureTheory.Measure ↥𝐔[I]) [inst_4 : MeasureTheory.IsProbabilityMeasure μ]\n  (O : HermitianMat I ℂ) (ρ : MState I),\n  ∫ (U : ↥𝐔[I]), inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) ∂μ =\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (↑O) 1 *\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.twoCopyMomentMap μ)\n            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑↑ρ ↑↑ρ)).trace.re",
+    "statement_sha256": "e40d695af7dd93c4339dcd79bf3d142f2fd576734a4303c0f2ce0c12bca2006b"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.group_sparse_pauli_rows_spec": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/SparsePauliRepresentation.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation",
@@ -9045,6 +9341,132 @@
     ],
     "statement": "theorem group_sparse_pauli_rows_spec : ∀ {n κ : ℕ} (rows : List (QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n × ℝ)),\n  (∀ r ∈ rows, List.length r.1 ≤ κ) →\n    have grouped := QatlibQuantumMachineLearning.Papers.ProcessShadow23.groupSparsePauliRows rows;\n    grouped.1.length ≤ rows.length ∧\n      (List.map Prod.fst grouped.1).Nodup ∧\n        (∀ (key : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n),\n            key ∈ List.map Prod.fst grouped.1 ↔ key ∈ List.map Prod.fst rows) ∧\n          (∀ (key : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n),\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseCoeffAt key grouped.1 =\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseCoeffAt key rows) ∧\n            (∀ r ∈ grouped.1, List.length r.1 ≤ κ) ∧ grouped.2 ≤ rows.length * (rows.length + 1) * (κ + 3)",
     "statement_sha256": "fb29e3b62acc0fea37844c21e8a17296e428f4606916c5fe11d5bf7da3a4ae88"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.haar_expectation_hs_lipschitz": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/HaarConcentrationLowerBound.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.HaarConcentrationLowerBound",
+    "note": "Equations (109)–(115): for every Hermitian observable `O` with `‖O‖_∞ ≤ 1`\nand every density state `ρ`, the map `U ↦ tr(O UρU†)` is `2`-Lipschitz with\nrespect to the Hilbert-Schmidt metric `‖U - V‖₂`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem haar_expectation_hs_lipschitz : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ),\n  ‖↑O‖ ≤ 1 →\n    ∀ (ρ : MState I) (U V : ↥𝐔[I]),\n      |inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) - inner ℝ O ↑((CPTPMap.ofUnitary V) ρ)| ≤\n        2 * √(QatlibQuantumMachineLearning.Concepts.UnitaryDesign.hsNormSq (↑U - ↑V))",
+    "statement_sha256": "dfdd881dcbc9fd1a44953263004ba4ac8fe58b4b3b3be6b19c3a476317e4a5ef"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.haar_expectation_mean_and_variance_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Lemma 7 for Haar measure (Eqs. (82)–(99)): for `|I| ≥ 2`, every density\nstate `ρ`, and every Hermitian observable `O` with `‖O‖_∞ ≤ 1`,\n`E_{U ∼ μ_H}[tr(O UρU†)] = Tr(O) / |I|` and\n`Var_{U ∼ μ_H}(tr(O UρU†)) ≤ 1 / (|I| + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem haar_expectation_mean_and_variance_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]],\n  1 < Fintype.card I →\n    ∀ (O : HermitianMat I ℂ),\n      ‖↑O‖ ≤ 1 →\n        ∀ (ρ : MState I),\n          have f := fun U => inner ℝ O ↑((CPTPMap.ofUnitary U) ρ);\n          ∫ (U : ↥𝐔[I]), f U ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar =\n              (↑O).trace.re / ↑(Fintype.card I) ∧\n            ∫ (U : ↥𝐔[I]),\n                (f U - ∫ (V : ↥𝐔[I]), f V ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar) ^\n                  2 ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤\n              1 / (↑(Fintype.card I) + 1)",
+    "statement_sha256": "40ee0f8625322b200e9e3cd7afa66fbc77755849925093df398fd723e1eaeac4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.haar_expectation_mgf_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/HaarConcentrationLowerBound.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.HaarConcentrationLowerBound",
+    "note": "Unconditional sub-Gaussian MGF bound for `tr(O UρU†) - Tr(O)/d` over Haar-random\nunitaries `U ∼ μ_H` for every density state `ρ`, every Hermitian observable `O` with\n`‖O‖_∞ ≤ 1`, and `|t| ≤ d / (4 √2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem haar_expectation_mgf_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] [inst_3 : MeasurableSpace ↥𝐔[I]]\n  [inst_4 : BorelSpace ↥𝐔[I]] (O : HermitianMat I ℂ),\n  ‖↑O‖ ≤ 1 →\n    ∀ (ρ : MState I) (t : ℝ),\n      |t| ≤ ↑(Fintype.card I) / (4 * √2) →\n        ∫ (U : ↥𝐔[I]),\n            Real.exp\n              (t *\n                (inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) -\n                  (↑O).trace.re /\n                    ↑(Fintype.card I))) ∂QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar ≤\n          Real.exp (2 * t ^ 2 / ↑(Fintype.card I))",
+    "statement_sha256": "d0a5adc05a8a33f2971e16fa9f3c30616cd9723576ad5afc6cc63224b86857ea"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.haar_expectation_two_sided_tail_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/HaarConcentrationLowerBound.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.HaarConcentrationLowerBound",
+    "note": "Equation (117) (unconditional Haar exponential concentration): for every\nnonempty Hilbert space `I`, every Hermitian observable `O` with `‖O‖_∞ ≤ 1`,\nevery density state `ρ`, and every `τ > 0`,\n`Pr_{U ∼ μ_H}[|tr(O UρU†) - Tr(O)/|I|| > τ] ≤ 2 exp(-|I| τ² / 48)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem haar_expectation_two_sided_tail_le : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] [inst_3 : MeasurableSpace ↥𝐔[I]]\n  [inst_4 : BorelSpace ↥𝐔[I]] (O : HermitianMat I ℂ),\n  ‖↑O‖ ≤ 1 →\n    ∀ (ρ : MState I) (τ : ℝ),\n      0 < τ →\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar.real\n            {U | τ < |inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) - (↑O).trace.re / ↑(Fintype.card I)|} ≤\n          2 * Real.exp (-(↑(Fintype.card I) * τ ^ 2 / 48))",
+    "statement_sha256": "26bd7388f42bf76752a567a74372ea6e544ce5c64619dfd5018799fe431e019a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.haar_oneCopyMomentMap_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Lemma 1 (Eq. (20)): the first Haar moment superoperator is the maximally\ndepolarizing map `A ↦ (Tr A / d) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c009"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem haar_oneCopyMomentMap_eq : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]] (A : Matrix I I ℂ),\n  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.oneCopyMomentMap\n        QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar)\n      A =\n    (A.trace / ↑(Fintype.card I)) • 1",
+    "statement_sha256": "a66b6736461d674fec045573598430476479f164550a08b7c2409a95becdfe7f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.haar_unitary_learning_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/HaarConcentrationLowerBound.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.HaarConcentrationLowerBound",
+    "note": "Theorem 4 (Lower bound for learning Haar-random unitaries, Eq. (60), p. 17):\nunder `0 < τ ≤ ε`, `ε + 2τ < 1 - 1/2ⁿ`, any `q`-query adaptive learner of\ntolerance `τ` succeeding with probability `α` over its seed and `β` over\n`U ∼ μ_H` satisfies unconditionally\n`(α - 1/2) β exp(2ⁿ τ² / 48) ≤ q + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c011"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem haar_unitary_learning_lower_bound : ∀ {n q : ℕ} {S : Type u_2} [inst : MeasurableSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]]\n  [inst_1 : BorelSpace ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]] [inst_2 : MeasurableSpace S]\n  (seedMeasure : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure seedMeasure] (ε τ α β : ℝ) (hτ : 0 < τ),\n  τ ≤ ε →\n    0 ≤ β →\n      ε + 2 * τ < 1 - 1 / 2 ^ n →\n        ∀ (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S),\n          (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n            ∀ (C' : Set ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n              MeasurableSet C' →\n                β ≤ QatlibQuantumMachineLearning.Papers.ScramblerGrad.normalizedUnitaryHaar.real C' →\n                  (∀ U ∈ C',\n                      ∀\n                        (oracle :\n                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                              (Qatlib.Foundations.PureStateMath.Reg n) →\n                            ℝ),\n                        (∀\n                            (qry :\n                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                                (Qatlib.Foundations.PureStateMath.Reg n)),\n                            qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                          α ≤\n                            seedMeasure.real\n                              {s |\n                                ∃ Φ,\n                                  learner.output s (learner.transcript s oracle) = some Φ ∧\n                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance\n                                        (CPTPMap.ofUnitary U) Φ ≤\n                                      ENNReal.ofReal ε}) →\n                    MeasurableSet\n                        {p |\n                          ∃ i,\n                            have dist := learner.toDistinguisher ε τ ⋯;\n                            have qry :=\n                              dist.query p.2 i fun j =>\n                                dist.transcript p.2\n                                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle\n                                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n))\n                                  ⟨↑j, ⋯⟩;\n                            τ <\n                              |inner ℝ qry.observable ↑((CPTPMap.ofUnitary p.1) qry.input) -\n                                  inner ℝ qry.observable\n                                    ↑((QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n)\n                                        qry.input)|} →\n                      (α - 1 / 2) * β * Real.exp (2 ^ n * τ ^ 2 / 48) ≤ ↑q + 1",
+    "statement_sha256": "cafa200e6eabfcabe5cdf4f5e0b4992b59a99344520c7d1505efe95842db5368"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.hermitian_eigenvalue_abs_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "theorem hermitian_eigenvalue_abs_le_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ),\n  ‖↑O‖ ≤ 1 → ∀ (i : I), |⋯.eigenvalues i| ≤ 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s096"
+      }
+    ],
+    "statement": "theorem hermitian_eigenvalue_abs_le_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ),\n  ‖↑O‖ ≤ 1 → ∀ (i : I), |⋯.eigenvalues i| ≤ 1",
+    "statement_sha256": "6ceb84f07c0b79e30d0cf0a2e8a877e75e2feedbb6aa2b0cf7cd8052b5e629ef"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.hermitian_expectation_abs_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "theorem hermitian_expectation_abs_le_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ) (ρ : MState I),\n  ‖↑O‖ ≤ 1 → |inner ℝ O ↑ρ| ≤ 1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s098"
+      }
+    ],
+    "statement": "theorem hermitian_expectation_abs_le_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O : HermitianMat I ℂ) (ρ : MState I),\n  ‖↑O‖ ≤ 1 → |inner ℝ O ↑ρ| ≤ 1",
+    "statement_sha256": "7960c9afcbd6cac56241f1feb6032de42631cbb520ce18e15a6687236dee2ee3"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.inner_pauli_eq_zero_of_degree": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/LocalObservableBudget.lean",
@@ -9216,6 +9638,22 @@
     "statement": "theorem local_word_to_canonical_sparse_spec : ∀ {n : ℕ} (sites : Finset (Fin n)) (p : Fin sites.card → Fin 4),\n  have res := QatlibQuantumMachineLearning.Papers.ProcessShadow23.localWordToCanonicalSparse sites p;\n  QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord res.1 ∧\n    List.length res.1 ≤ sites.card ∧\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense res.1 =\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.extendPauliSupport sites p ∧\n        res.2 ≤ sites.card * (sites.card + 3) + 1",
     "statement_sha256": "16203c943b105db8fd8261a437410cba7da28bc417c37816a55c801d9eb9c168"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.many_vs_one_distinguishing_query_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Lemma 4 (Many-vs-one distinguishing query complexity, Eqs. (61)–(67)):\nany adaptive randomized `q`-query distinguisher of tolerance `τ` that separates\n`E ∈ C` from `E = Φ` with probability at least `α` over its internal seed must\nsatisfy `2α - 1 ≤ q · B` for every uniform upper bound `B` on the single-query\ndistinguishing probability `Pr_{E ∼ μ}[|tr(O E(ρ)) - tr(O Φ(ρ))| > τ]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem many_vs_one_distinguishing_query_lower_bound : ∀ {n q : ℕ} {C : Type u_1} {S : Type u_2} [inst : MeasurableSpace C] [inst_1 : MeasurableSpace S]\n  (μ : MeasureTheory.Measure C) [MeasureTheory.IsProbabilityMeasure μ] (seedMeasure : MeasureTheory.Measure S)\n  [MeasureTheory.IsProbabilityMeasure seedMeasure]\n  (chan : C → CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (Φ : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (τ α B : ℝ),\n  0 ≤ B →\n    ∀ (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n q S),\n      (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (test.query s i history).tolerance = τ) →\n        seedMeasure.real\n              {s |\n                test.decide s (test.transcript s (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle Φ)) =\n                  true} ≤\n            1 - α →\n          (∀ (c : C)\n              (oracle :\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                    (Qatlib.Foundations.PureStateMath.Reg n) →\n                  ℝ),\n              (∀\n                  (qry :\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n)),\n                  qry.accepts (chan c) (oracle qry)) →\n                α ≤ seedMeasure.real {s | test.decide s (test.transcript s oracle) = true}) →\n            MeasurableSet\n                {p |\n                  ∃ i,\n                    have qry :=\n                      test.query p.2 i fun j =>\n                        test.transcript p.2 (QatlibQuantumMachineLearning.Papers.ProcessShadow23.exactOracle Φ) ⟨↑j, ⋯⟩;\n                    τ < |inner ℝ qry.observable ↑((chan p.1) qry.input) - inner ℝ qry.observable ↑(Φ qry.input)|} →\n              (∀ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n))\n                  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n                  ‖↑O‖ ≤ 1 → μ.real {c | τ < |inner ℝ O ↑((chan c) ρ) - inner ℝ O ↑(Φ ρ)|} ≤ B) →\n                2 * α - 1 ≤ ↑q * B",
+    "statement_sha256": "72fe21c544395ed5830d38a5a548a55d599b6e85c8dccc6165ac8542c1e702d2"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mean_error_le_of_mean_square": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
@@ -9293,6 +9731,51 @@
     "statement": "theorem mem_enumerate_pauli_words : ∀ {n k : ℕ} (p : Fin n → Fin 4),\n  p ∈ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.enumeratePauliWords n k).1 ↔\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k",
     "statement_sha256": "ebe1252b8d0d4be99f1b93d55c444a52a07d39122cfcc361d58d28834ce65e56"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mimicOracle_admissible": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "The mimic oracle always returns an admissible reply for `E`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s095"
+      }
+    ],
+    "statement": "theorem mimicOracle_admissible : ∀ {n : ℕ} (Φ E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (q : QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n)),\n  q.accepts E (QatlibQuantumMachineLearning.Papers.ProcessShadow23.mimicOracle Φ E q)",
+    "statement_sha256": "eca6b56ae2a9a9ca197f6b472a7ddbc5e995f2845754574bd1f72a4df0d7d594"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mstate_opNorm_le_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Every physical density state has operator norm at most one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s092"
+      }
+    ],
+    "statement": "theorem mstate_opNorm_le_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ρ : MState I), ‖↑↑ρ‖ ≤ 1",
+    "statement_sha256": "d5149ee5acf5bf6fb41b9a322fcc362511123d3e7e8803a5310067c4f99163de"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.mstate_traceNorm_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Every physical density state has trace norm equal to one.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s091"
+      }
+    ],
+    "statement": "theorem mstate_traceNorm_eq_one : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ρ : MState I), (↑↑ρ).traceNorm = 1",
+    "statement_sha256": "904424619c72729210e7937a256c4bff599b5a38b7e91186c13c1b57db30ea65"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.observable_expectation_abs_le_one": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/EmpiricalReply.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.EmpiricalReply",
@@ -9337,6 +9820,38 @@
     ],
     "statement": "theorem observable_pauli_one_norm_le_of_degree : ∀ {n κ : ℕ} (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ‖↑O‖ ≤ 1 →\n    (∀ (p : Fin n → Fin 4),\n        κ < QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p →\n          inner ℝ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliObservable p) O = 0) →\n      QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm O ≤\n        ↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ)",
     "statement_sha256": "c3b7843be52d7394685d7e2e4e11e66d00b49f0d773dfb915de7eace7b133567"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.one_sub_pure_fidelity_le_trace_distance": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Equation (9): for any rank-one projector `P` (`Pᴴ = P`, `P² = P`, `Tr P = 1`)\nand any density state `σ`, `1 - Tr(P σ) ≤ ½ ‖P - σ‖₁`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem one_sub_pure_fidelity_le_trace_distance : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (P : Matrix I I ℂ),\n  P.IsHermitian → P * P = P → P.trace = 1 → ∀ (σ : MState I), 1 - (P * ↑↑σ).trace.re ≤ 1 / 2 * (P - ↑↑σ).traceNorm",
+    "statement_sha256": "3298a2f7b38a850bab2f5ca059742f7d4ad49d1ec0797625de7e0582b9bf8213"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.one_sub_unitary_zero_overlap_le_diamond": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Equations (71)–(74): for any unitary channel `U` and channel `Φ` within\ndiamond distance `ε`, `1 - Tr(Φ(|0⟩⟨0|) U|0⟩⟨0|U†) ≤ ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem one_sub_unitary_zero_overlap_le_diamond : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n])\n  (Φ : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (ε : ℝ),\n  0 ≤ ε →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance (CPTPMap.ofUnitary U) Φ ≤ ENNReal.ofReal ε →\n      1 -\n          inner ℝ ↑(Φ (QatlibQuantumMachineLearning.Papers.ProcessShadow23.zeroBasisState n))\n            ↑((CPTPMap.ofUnitary U) (QatlibQuantumMachineLearning.Papers.ProcessShadow23.zeroBasisState n)) ≤\n        ε",
+    "statement_sha256": "9620f4171dc9d7b5fd5021a2b49410eba71c55a649994b940f04f592dc1e695c"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauli_alternatives_rejected_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryCounting.lean",
@@ -9745,6 +10260,54 @@
     "statement": "theorem randomized_pauli_query_lower_bound : ∀ {n t : ℕ} {S : Type u_1} [inst : Fintype S]\n  (C : Finset (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.NonidentityPauli n)) (ε τ δ : ℝ)\n  (hε : 3 * ε ∈ Set.Icc (-1) 1) (p : S → ℝ),\n  (∀ (s : S), 0 ≤ p s) →\n    ∑ s, p s = 1 →\n      ∀\n        (queries :\n          S →\n            Fin t →\n              QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                (Qatlib.Foundations.PureStateMath.Reg n)),\n        (∀ (s : S) (i : Fin t), (queries s i).tolerance = τ) →\n          ∀ (verdict : S → Bool),\n            (∑ s, if verdict s = true then p s else 0) ≤ δ →\n              (∀ a ∈ C,\n                  (∑ s,\n                      if\n                          verdict s = false ∧\n                            ∀ (i : Fin t),\n                              (queries s i).accepts\n                                (CPTPMap.replacement\n                                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPreparation a ε hε))\n                                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.nullReply (queries s i)) then\n                        p s\n                      else 0) ≤\n                    δ) →\n                ↑C.card * (1 - 2 * δ) * τ ^ 2 ≤ ↑t * (3 * ε) ^ 2",
     "statement_sha256": "e90bac791ff702a174f2d39aea2a7a7a6a008f534e272320963b441a9c3f844d"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.repaired_corollary1_few_body_end_to_end": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "Repaired Corollary 1 (replacing the refuted `τ²` factor in Eq. (54) by\n`(1 + τ)²`): under Assumption 1 (independent unbiased `τ`-tolerant `QPStat_E`\nreplies for **any** `τ ≥ 0`, without requiring `τ < ε̃`), Algorithm 1's actual\nend-to-end sparse pipeline simultaneously achieves Eq. (30) average squared\nprediction error `≤ ε²` on all `M` few-body observables with failure probability\n`≤ δ`, using `N ≤ M * max 1 ⌈128 (1 + τ)² log(2nM/δ) exp(C log n log(1/ε))⌉₊`\nqueries and classical training/prediction time bounded by `N · R` and `R`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem repaired_corollary1_few_body_end_to_end : ∀ (κ c : ℕ),\n  ∃ C,\n    0 < C ∧\n      ∀ {n : ℕ} {Ω : Type u_1} {J : Type u_2} [inst : MeasurableSpace Ω] [inst_1 : Fintype J] [Nonempty J]\n        [inst_3 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))] (μ : MeasureTheory.Measure Ω)\n        [MeasureTheory.IsProbabilityMeasure μ]\n        (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n)))\n        [MeasureTheory.IsProbabilityMeasure ν],\n        (∀ (site : Fin n) (axis : Fin 4),\n            MeasureTheory.MeasurePreserving\n              (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis))\n              ν ν) →\n          (∀ (site : Fin n),\n              MeasureTheory.MeasurePreserving\n                (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n            (∀ (p : Fin n → Fin 4),\n                AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n              ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n                (O : J → HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ∀ (j : J), ‖↑(O j)‖ ≤ 1)\n                {I : J → Type u_3} [(j : J) → DecidableEq (I j)] (terms : (j : J) → Finset (I j))\n                (sites : (j : J) → I j → Finset (Fin n))\n                (localObs :\n                  (j : J) → (i : I j) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites j i).card) ℂ),\n                (∀ (j : J), ∀ i ∈ terms j, (sites j i).card ≤ κ) →\n                  (∀ (j : J) (q : Fin n), {i ∈ terms j | q ∈ sites j i}.card ≤ c) →\n                    (∀ (j : J), {i ∈ terms j | sites j i = ∅}.card ≤ c) →\n                      (∀ (j : J),\n                          O j =\n                            ∑ i ∈ terms j,\n                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites j i)\n                                (localObs j i)) →\n                        ∀ (ε τ δ : ℝ),\n                          2 ≤ n →\n                            0 < ε →\n                              ε ≤ 1 / 2 →\n                                ∀ (_hτ : 0 ≤ τ),\n                                  0 < δ →\n                                    δ ≤ 1 →\n                                      let k :=\n                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree ε;\n                                      let accuracy :=\n                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n k\n                                          (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ))\n                                          ε;\n                                      let S :=\n                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiasedStabilizerQuerySamples\n                                          n k (Fintype.card J) accuracy τ δ;\n                                      have N := Fintype.card J * S;\n                                      have R := Real.exp (C * Real.log ↑n * Real.log (1 / ε));\n                                      ∀\n                                        (draw :\n                                          Ω →\n                                            J →\n                                              Fin S →\n                                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)\n                                        (reply : Ω → J → Fin S → ℝ),\n                                        (∀ (ω : Ω) (j : J) (s : Fin S),\n                                            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery\n                                                  (O j) ⋯ τ _hτ (draw ω j s)).accepts\n                                              E (reply ω j s)) →\n                                          (∀ (j : J) (p : Fin n → Fin 4),\n                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                                                ProbabilityTheory.iIndepFun\n                                                  (fun s ω =>\n                                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                        p (draw ω j s) *\n                                                      reply ω j s)\n                                                  μ) →\n                                            (∀ (j : J) (p : Fin n → Fin 4),\n                                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                                                  ∀ (s : Fin S),\n                                                    AEMeasurable\n                                                      (fun ω =>\n                                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                            p (draw ω j s) *\n                                                          reply ω j s)\n                                                      μ) →\n                                              (∀ (j : J) (p : Fin n → Fin 4),\n                                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤\n                                                      k →\n                                                    ∀ (s : Fin S), ⋯) →\n                                                have trained := fun j ω =>\n                                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.runSparsePauliTraining\n                                                    (terms j).toList (sites j) (localObs j) k accuracy\n                                                    (List.map (fun s => (draw ω j s, reply ω j s)) (List.finRange S));\n                                                μ.real ⋯ ≤ δ ∧ N ≤ ⋯ ∧ ⋯ ∧ ⋯",
+    "statement_sha256": "6fe07ba816e2e0367c2f3cf0b74639a1c964f74af0531f59845a6d4c94e3883e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.repaired_crqpuf_attack_admissible_verifier": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Repaired Theorem 5 (Version A — arbitrary admissible verifier database\nreplies, `ε = c τ` with `0 < c < 1`): under Assumption 1 on the adversary's\ntraining queries to the CR-QPUF `E`, for any single few-body observable `O`\n(`‖O‖_∞ ≤ 1`, locality `≤ κ`, degree `≤ cDeg`), any locally Clifford-invariant\nchallenge distribution `ν`, and any `0 < c < 1` with `c * τ ≤ 1/2`, running\nAlgorithm 1 with `ε = c * τ` uses\n`N ≤ max 1 ⌈128 (1 + τ)² log(2n/δ) exp(C log n log(1 / (c τ)))⌉₊` queries and\nproduces a sparse predictor `h_ω` such that:\n1. Outside a bad training event of probability `≤ δ`, against **every**\n   admissible verifier database reply `y` satisfying Eq. (119), `h_ω` passes\n   Protocol 2 verification with probability `≥ 1 - c²` over `ρ ∼ ν`.\n2. Whenever the joint acceptance event is measurable on `Ω × MState (Reg n)`,\n   the overall acceptance probability over `(ω, ρ) ∼ μ × ν` is at least\n   `(1 - δ) * (1 - c²)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem repaired_crqpuf_attack_admissible_verifier : ∀ (κ cDeg : ℕ),\n  ∃ C,\n    0 < C ∧\n      ∀ {n : ℕ} {Ω : Type u_1} {I : Type u_2} [inst : MeasurableSpace Ω] [DecidableEq I]\n        [inst_2 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))] (μ : MeasureTheory.Measure Ω)\n        [MeasureTheory.IsProbabilityMeasure μ]\n        (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n)))\n        [MeasureTheory.IsProbabilityMeasure ν],\n        (∀ (site : Fin n) (axis : Fin 4),\n            MeasureTheory.MeasurePreserving\n              (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis))\n              ν ν) →\n          (∀ (site : Fin n),\n              MeasureTheory.MeasurePreserving\n                (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n            (∀ (p : Fin n → Fin 4),\n                Measurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p)) →\n              ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n                (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ‖↑O‖ ≤ 1),\n                (Measurable fun ρ => inner ℝ O ↑(E ρ)) →\n                  ∀ (terms : Finset I) (sites : I → Finset (Fin n))\n                    (localObs : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n                    (∀ i ∈ terms, (sites i).card ≤ κ) →\n                      (∀ (q : Fin n), {i ∈ terms | q ∈ sites i}.card ≤ cDeg) →\n                        {i ∈ terms | sites i = ∅}.card ≤ cDeg →\n                          O =\n                              ∑ i ∈ terms,\n                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i)\n                                  (localObs i) →\n                            ∀ (τ c δ : ℝ),\n                              2 ≤ n →\n                                ∀ (_hτ : 0 < τ),\n                                  0 < c →\n                                    c < 1 →\n                                      c * τ ≤ 1 / 2 →\n                                        0 < δ →\n                                          δ ≤ 1 →\n                                            let ε := c * τ;\n                                            let k :=\n                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree\n                                                ε;\n                                            let accuracy :=\n                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy\n                                                n k\n                                                (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n\n                                                    κ))\n                                                ε;\n                                            let N :=\n                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiasedStabilizerQuerySamples\n                                                n k 1 accuracy τ δ;\n                                            have R := Real.exp (C * Real.log ↑n * Real.log (1 / ε));\n                                            ∀\n                                              (draw :\n                                                Ω →\n                                                  Fin N →\n                                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw\n                                                      n)\n                                              (reply : Ω → Fin N → ℝ),\n                                              (∀ (ω : Ω) (s : Fin N),\n                                                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery\n                                                        O hO τ ⋯ (draw ω s)).accepts\n                                                    E (reply ω s)) →\n                                                (∀ (p : Fin n → Fin 4),\n                                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤\n                                                        k →\n                                                      ProbabilityTheory.iIndepFun\n                                                        (fun s ω =>\n                                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                              p (draw ω s) *\n                                                            reply ω s)\n                                                        μ) →\n                                                  (∀ (p : Fin n → Fin 4),\n                                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight\n                                                            p ≤\n                                                          k →\n                                                        ∀ (s : Fin N),\n                                                          AEMeasurable\n                                                            (fun ω =>\n                                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                                  p (draw ω s) *\n                                                                reply ω s)\n                                                            μ) →\n                                                    (∀ (p : Fin n → Fin 4),\n                                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight\n                                                              p ≤\n                                                            k →\n                                                          ∀ (s : Fin N),\n                                                            ∫ (ω : Ω),\n                                                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                                    p (draw ω s) *\n                                                                  reply ω s ∂μ =\n                                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient\n                                                                  E O p *\n                                                                (1 / 3) ^\n                                                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight\n                                                                    p) →\n                                                      have trained := fun ω =>\n                                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.runSparsePauliTraining\n                                                          terms.toList sites localObs k accuracy\n                                                          (List.map (fun s => (draw ω s, reply ω s)) (List.finRange N));\n                                                      have predictor := fun ω ρ =>\n                                                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictSparsePauli\n                                                            (trained ω).1 fun w =>\n                                                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature\n                                                              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense\n                                                                w)\n                                                              ρ).value;\n                                                      have badTrain := {ω | ⋯};\n                                                      μ.real badTrain ≤ δ ∧ ⋯ ∧ ⋯",
+    "statement_sha256": "897e05fdc87a098acaa49e70c757a9c09a846b8b4d49462e732555dbd9cb2c31"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.repaired_crqpuf_attack_unbiased_verifier_eps_eq_tau": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/CRQPUFSecurity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.CRQPUFSecurity",
+    "note": "Repaired Theorem 5 (Version B — keeping Algorithm 3's original parameter\n`ε = τ` with Assumption 1 unbiased verifier database replies): under\n`0 < τ ≤ 1/2`, running Algorithm 1 with `ε = τ` uses\n`N ≤ max 1 ⌈128 (1 + τ)² log(2n/δ) exp(C log n log(1/τ))⌉₊` queries and outside\na bad training event of probability `≤ δ` produces a sparse predictor `h_ω`\nthat passes Protocol 2 with probability `≥ 5/27` over `(ρ, η) ∼ ν × μV`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c012"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem repaired_crqpuf_attack_unbiased_verifier_eps_eq_tau : ∀ (κ cDeg : ℕ),\n  ∃ C,\n    0 < C ∧\n      ∀ {n : ℕ} {Ω : Type u_1} {Υ : Type u_2} {I : Type u_3} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Υ]\n        [DecidableEq I] [inst_3 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))]\n        (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n        (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n)))\n        [MeasureTheory.IsProbabilityMeasure ν] (μV : MeasureTheory.Measure Υ) [MeasureTheory.IsProbabilityMeasure μV],\n        (∀ (site : Fin n) (axis : Fin 4),\n            MeasureTheory.MeasurePreserving\n              (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis))\n              ν ν) →\n          (∀ (site : Fin n),\n              MeasureTheory.MeasurePreserving\n                (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n            (∀ (p : Fin n → Fin 4),\n                Measurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p)) →\n              ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n                (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ‖↑O‖ ≤ 1),\n                (Measurable fun ρ => inner ℝ O ↑(E ρ)) →\n                  ∀ (terms : Finset I) (sites : I → Finset (Fin n))\n                    (localObs : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n                    (∀ i ∈ terms, (sites i).card ≤ κ) →\n                      (∀ (q : Fin n), {i ∈ terms | q ∈ sites i}.card ≤ cDeg) →\n                        {i ∈ terms | sites i = ∅}.card ≤ cDeg →\n                          O =\n                              ∑ i ∈ terms,\n                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i)\n                                  (localObs i) →\n                            ∀ (τ δ : ℝ),\n                              2 ≤ n →\n                                ∀ (_hτ : 0 < τ),\n                                  τ ≤ 1 / 2 →\n                                    0 < δ →\n                                      δ ≤ 1 →\n                                        let k :=\n                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliDegree τ;\n                                        let accuracy :=\n                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.calibratedPauliAccuracy n\n                                            k\n                                            (↑(QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliFeatureCap n κ))\n                                            τ;\n                                        let N :=\n                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiasedStabilizerQuerySamples\n                                            n k 1 accuracy τ δ;\n                                        have R := Real.exp (C * Real.log ↑n * Real.log (1 / τ));\n                                        ∀\n                                          (draw :\n                                            Ω →\n                                              Fin N →\n                                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)\n                                          (reply : Ω → Fin N → ℝ),\n                                          (∀ (ω : Ω) (s : Fin N),\n                                              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery\n                                                    O hO τ ⋯ (draw ω s)).accepts\n                                                E (reply ω s)) →\n                                            (∀ (p : Fin n → Fin 4),\n                                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                                                  ProbabilityTheory.iIndepFun\n                                                    (fun s ω =>\n                                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                          p (draw ω s) *\n                                                        reply ω s)\n                                                    μ) →\n                                              (∀ (p : Fin n → Fin 4),\n                                                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤\n                                                      k →\n                                                    ∀ (s : Fin N),\n                                                      AEMeasurable\n                                                        (fun ω =>\n                                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                              p (draw ω s) *\n                                                            reply ω s)\n                                                        μ) →\n                                                (∀ (p : Fin n → Fin 4),\n                                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤\n                                                        k →\n                                                      ∀ (s : Fin N),\n                                                        ∫ (ω : Ω),\n                                                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature\n                                                                p (draw ω s) *\n                                                              reply ω s ∂μ =\n                                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient\n                                                              E O p *\n                                                            (1 / 3) ^\n                                                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight\n                                                                p) →\n                                                  have trained := fun ω =>\n                                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.runSparsePauliTraining\n                                                      terms.toList sites localObs k accuracy\n                                                      (List.map (fun s => (draw ω s, reply ω s)) (List.finRange N));\n                                                  have predictor := fun ω ρ =>\n                                                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictSparsePauli\n                                                        (trained ω).1 fun w =>\n                                                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature\n                                                          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense\n                                                            w)\n                                                          ρ).value;\n                                                  have badTrain := Set.ofPred ⋯;\n                                                  μ.real badTrain ≤ δ ∧ ⋯",
+    "statement_sha256": "de3a1fbfc78adf123b3d121dad350ed7bdca237adc888737874873e849de9e33"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.replacement_query_iff": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/QueryModel.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.QueryModel",
@@ -9776,6 +10339,21 @@
     ],
     "statement": "theorem run_sparse_pauli_training_spec : ∀ {n κ S : ℕ} {I : Type u_1} [DecidableEq I] (terms : Finset I) (sites : I → Finset (Fin n))\n  (A : (i : I) → HermitianMat (Qatlib.Foundations.PureStateMath.Reg (sites i).card) ℂ),\n  (∀ i ∈ terms, (sites i).card ≤ κ) →\n    ∀ (k : ℕ) (accuracy : ℝ) (draw : Fin S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)\n      (reply : Fin S → ℝ),\n      have O := ∑ i ∈ terms, QatlibQuantumMachineLearning.Papers.ProcessShadow23.embedFewBody (sites i) (A i);\n      have samples := List.map (fun s => (draw s, reply s)) (List.finRange S);\n      have trained :=\n        QatlibQuantumMachineLearning.Papers.ProcessShadow23.runSparsePauliTraining terms.toList sites A k accuracy\n          samples;\n      have L := terms.card * 4 ^ κ;\n      have Wk := (k + 1) * (3 * max n 1) ^ k;\n      (∀ pair ∈ trained.1,\n          QatlibQuantumMachineLearning.Papers.ProcessShadow23.IsCanonicalSparseWord pair.1 ∧ List.length pair.1 ≤ k) ∧\n        trained.1.length ≤ Wk ∧\n          (∀ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n              (QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictSparsePauli trained.1 fun w =>\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature\n                      (QatlibQuantumMachineLearning.Papers.ProcessShadow23.sparseWordToDense w) ρ).value =\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient k accuracy\n                    (QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm O) draw reply)\n                  ρ) ∧\n            (∀ (readFeature : QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliWord n → ℝ),\n                (QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictSparsePauli trained.1\n                        readFeature).featureReads ≤\n                    Wk ∧\n                  (QatlibQuantumMachineLearning.Papers.ProcessShadow23.predictSparsePauli trained.1\n                        readFeature).totalOps ≤\n                    (k + 4) * Wk) ∧\n              trained.2 ≤\n                terms.card + 2 * S +\n                        (terms.card * QatlibQuantumMachineLearning.Papers.ProcessShadow23.localTermExpansionCap κ +\n                            L * (L + 1) * (κ + 3) +\n                          2 * L) +\n                      3 * (n + 1) * Wk +\n                    (4 * k + 2) +\n                  Wk * (S * (3 * k + 5) + 9)",
     "statement_sha256": "26b27d7b157809e8374cbd505a54f5e6c59dbb4db580ed6b0332f04237aa51ef"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.second_moment_trace_eq_twoCopyMoment": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnitaryDesignLowerBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds",
+    "note": "Second moment `∫ (tr(O UρU†))² dμ(U)` equals `Re Tr(O^{⊗2} M_μ^(2)(ρ^{⊗2}))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s100"
+      }
+    ],
+    "statement": "theorem second_moment_trace_eq_twoCopyMoment : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : MeasurableSpace ↥𝐔[I]]\n  [inst_3 : BorelSpace ↥𝐔[I]] (μ : MeasureTheory.Measure ↥𝐔[I]) [inst_4 : MeasureTheory.IsProbabilityMeasure μ]\n  (O : HermitianMat I ℂ) (ρ : MState I),\n  ∫ (U : ↥𝐔[I]), inner ℝ O ↑((CPTPMap.ofUnitary U) ρ) ^ 2 ∂μ =\n    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑O ↑O *\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.twoCopyMomentMap μ)\n            (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ↑↑ρ ↑↑ρ)).trace.re",
+    "statement_sha256": "2e2831b074c01cf2d9b925e224bb0bcd069d3c30520b9b36dd443cdfd7729ef1"
   },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.shadow_pauli_query_lower_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/MeasuredPrediction.lean",
@@ -10096,6 +10674,51 @@
     "statement": "theorem thresholded_pauli_estimate_error_le : ∀ (weight : ℕ) (coefficient accuracy scale bound estimate : ℝ),\n  0 ≤ accuracy →\n    0 ≤ scale →\n      |coefficient| ≤ bound →\n        |coefficient * (3 ^ weight)⁻¹ - estimate| ≤ accuracy →\n          have r := 3 ^ weight;\n          |coefficient -\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.thresholdedPauliEstimate weight accuracy scale\n                  estimate| ≤\n            r * accuracy * max (2 * bound) (1 + 2 * √r * scale)",
     "statement_sha256": "2998665e12c57052062296ebcc431d81a7edb1e067a793a87516da852809e13a"
   },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.traceNorm_apply_le_diamondNorm": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Any trace-norm-1 input matrix satisfies `‖T(X)‖₁ ≤ ‖T‖_⋄` (taking trivial ancilla `r = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s090"
+      }
+    ],
+    "statement": "theorem traceNorm_apply_le_diamondNorm : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (T : Matrix I I ℂ →ₗ[ℂ] Matrix I I ℂ) (X : Matrix I I ℂ),\n  X.traceNorm ≤ 1 → ENNReal.ofReal (T X).traceNorm ≤ QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondNorm T",
+    "statement_sha256": "0fcb41e66baf2e97734f6242d0b00caf76cf3136606dd27731c81748d81a4780"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.traceNorm_reindex_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Relabeling rows and columns by an equivalence preserves the matrix trace norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s089"
+      }
+    ],
+    "statement": "theorem traceNorm_reindex_eq : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [DecidableEq A] [inst_2 : Fintype B] [DecidableEq B] (e : A ≃ B)\n  (X : Matrix A A ℂ), ((Matrix.reindex e e) X).traceNorm = X.traceNorm",
+    "statement_sha256": "a781aab39a4bf58c335c49361f964b38279ce8cba17a27ec16540a2439c398eb"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.trace_distance_le_diamondDistance": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Bound on the output trace distance from the diamond distance (Eqs. (7) and (11)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s093"
+      }
+    ],
+    "statement": "theorem trace_distance_le_diamondDistance : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (Φ Ψ : CPTPMap I I ℂ) (ε : ℝ),\n  0 ≤ ε →\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance Φ Ψ ≤ ENNReal.ofReal ε →\n      ∀ (ρ : MState I), 1 / 2 * (↑↑(Φ ρ) - ↑↑(Ψ ρ)).traceNorm ≤ ε",
+    "statement_sha256": "86f200805cba6c46fbf0c81f885f4cd0930e4957a6893d152223b0529755174e"
+  },
   "QatlibQuantumMachineLearning.Papers.ProcessShadow23.training_channel_expectation_eq": {
     "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/StabilizerTrainingState.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingState",
@@ -10125,6 +10748,85 @@
     ],
     "statement": "theorem transcript_eq_of_agreement : ∀ {n t : ℕ} {S : Type u_1} (test : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveProcessTest n t S)\n  (s : S)\n  (reference oracle :\n    QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery (Qatlib.Foundations.PureStateMath.Reg n) → ℝ),\n  (∀ (i : Fin t),\n      have q := test.query s i fun j => test.transcript s reference ⟨↑j, ⋯⟩;\n      oracle q = reference q) →\n    ∀ (i : Fin t), test.transcript s oracle i = test.transcript s reference i",
     "statement_sha256": "87f432719d73e9983c0ec411f6a546f7792400704fdeab9f2179e39bd1b6f99f"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiased_learned_channel_prediction_failure_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "Single-observable prediction failure bound under Assumption 1 for arbitrary\nnonnegative oracle tolerance `τ ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem unbiased_learned_channel_prediction_failure_le : ∀ {Ω : Type u_1} {S : Type u_2} {n : ℕ} [inst : MeasurableSpace Ω] [inst_1 : Fintype S] [Nonempty S]\n  [inst_3 : MeasurableSpace (MState (Qatlib.Foundations.PureStateMath.Reg n))] (μ : MeasureTheory.Measure Ω)\n  [MeasureTheory.IsProbabilityMeasure μ] (ν : MeasureTheory.Measure (MState (Qatlib.Foundations.PureStateMath.Reg n)))\n  [MeasureTheory.IsProbabilityMeasure ν],\n  (∀ (site : Fin n) (axis : Fin 4),\n      MeasureTheory.MeasurePreserving\n        (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSitePauliUnitary site axis)) ν ν) →\n    (∀ (site : Fin n),\n        MeasureTheory.MeasurePreserving\n          (fun ρ => ρ.uConj (QatlibQuantumMachineLearning.Papers.ProcessShadow23.singleSiteAxisCycle site)) ν ν) →\n      (∀ (p : Fin n → Fin 4),\n          AEMeasurable (QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliStateFeature p) ν) →\n        ∀ (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ‖↑O‖ ≤ 1) (k : ℕ) (accuracy τ δ : ℝ),\n          0 ≤ accuracy →\n            ∀ (hτ : 0 ≤ τ),\n              0 < δ →\n                Real.log (2 * ↑((k + 1) * (3 * max n 1) ^ k) / δ) ≤\n                    ↑(Fintype.card S) * accuracy ^ 2 / (2 * (1 + τ) ^ 2) →\n                  ∀ (draw : Ω → S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n)\n                    (reply : Ω → S → ℝ),\n                    (∀ (ω : Ω) (s : S),\n                        (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery O hO τ hτ\n                              (draw ω s)).accepts\n                          E (reply ω s)) →\n                      (∀ (p : Fin n → Fin 4),\n                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                            ProbabilityTheory.iIndepFun\n                              (fun s ω =>\n                                QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p (draw ω s) *\n                                  reply ω s)\n                              μ) →\n                        (∀ (p : Fin n → Fin 4),\n                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                              ∀ (s : S),\n                                AEMeasurable\n                                  (fun ω =>\n                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p\n                                        (draw ω s) *\n                                      reply ω s)\n                                  μ) →\n                          (∀ (p : Fin n → Fin 4),\n                              QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k →\n                                ∀ (s : S),\n                                  ∫ (ω : Ω),\n                                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature p\n                                          (draw ω s) *\n                                        reply ω s ∂μ =\n                                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O p *\n                                      (1 / 3) ^ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p) →\n                            have scale := QatlibQuantumMachineLearning.Papers.ProcessShadow23.observablePauliOneNorm O;\n                            have error := 3 ^ k * accuracy * max 2 (1 + 2 * √(3 ^ k) * scale);\n                            have budget := ↑((k + 1) * (3 * max n 1) ^ k) * error ^ 2 + (2 / 3) ^ (k + 1);\n                            μ.real\n                                {ω |\n                                  budget <\n                                    ∫ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n                                      (inner ℝ O ↑(E ρ) -\n                                          QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliPrediction\n                                            (QatlibQuantumMachineLearning.Papers.ProcessShadow23.learnedPauliCoefficient\n                                              k accuracy scale (draw ω) (reply ω))\n                                            ρ) ^\n                                        2 ∂ν} ≤\n                              δ",
+    "statement_sha256": "daf21dbede9c751174d55f631cc64dfea64a52993c571bb64fdb14727a2adfe2"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiased_pauli_training_failure_bound_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "Sufficient-sample bound converting `unbiased_stabilizer_training_failure_le`\ninto the target failure budget `δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem unbiased_pauli_training_failure_bound_le : ∀ (n k samples : ℕ) (accuracy τ δ : ℝ),\n  0 < δ →\n    Real.log (2 * ↑((k + 1) * (3 * max n 1) ^ k) / δ) ≤ ↑samples * accuracy ^ 2 / (2 * (1 + τ) ^ 2) →\n      ↑(Fintype.card { p // QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight p ≤ k }) *\n          (2 * Real.exp (-↑samples * accuracy ^ 2 / (2 * (1 + τ) ^ 2))) ≤\n        δ",
+    "statement_sha256": "f2f95818658f5f23dc1c0bc653142da9499e3ba2afdd175051d9497b3a49cd67"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiased_reply_variance_add": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "When oracle noise `η` has zero mean and is uncorrelated with the exact\nrandom statistic `X` (as follows from conditional unbiasedness in Eq. (53)),\nthe total variance splits into the sampling variance of `X` plus the variance\nof `η`. Even as the oracle tolerance `τ → 0` (so `η → 0`), the sampling\nvariance of `X` persists.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ProcessShadow23",
+        "supplemental": "s085"
+      }
+    ],
+    "statement": "theorem unbiased_reply_variance_add : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (X η : Ω → ℝ),\n  MeasureTheory.Integrable X μ →\n    MeasureTheory.Integrable η μ →\n      MeasureTheory.Integrable (fun ω => X ω ^ 2) μ →\n        MeasureTheory.Integrable (fun ω => η ω ^ 2) μ →\n          MeasureTheory.Integrable (fun ω => X ω * η ω) μ →\n            ∫ (ω : Ω), η ω ∂μ = 0 →\n              ∫ (ω : Ω), X ω * η ω ∂μ = 0 →\n                ∫ (ω : Ω), X ω + η ω ∂μ = ∫ (ω : Ω), X ω ∂μ ∧\n                  ∫ (ω : Ω), (X ω + η ω - ∫ (x : Ω), X x + η x ∂μ) ^ 2 ∂μ =\n                    ∫ (ω : Ω), (X ω - ∫ (x : Ω), X x ∂μ) ^ 2 ∂μ + ∫ (ω : Ω), η ω ^ 2 ∂μ",
+    "statement_sha256": "1ee54c6d8cf34062558820849d5d16ff55631db3bceae50a1442b136fee6b733"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.unbiased_stabilizer_training_failure_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/UnbiasedCorollary1.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnbiasedCorollary1",
+    "note": "Repaired per-observable stabilizer training failure bound under Assumption 1:\nwhen the `|S|` query pairs `(draw s, reply s)` are independent across `s : S`,\neach reply satisfies Definition 17 at tolerance `τ ≥ 0`, and each weighted reply\n`tr(P ρ_s) y_s` is unbiased (Assumption 1, Eqs. (53) and (56)), the empirical\nestimates concentrate within `accuracy` without requiring `τ < accuracy`, at\nthe true variance proxy `(1 + τ)²` rather than `τ²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c007"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem unbiased_stabilizer_training_failure_le : ∀ {Ω : Type u_1} {S : Type u_2} {L : Type u_3} {n : ℕ} [inst : MeasurableSpace Ω] [inst_1 : Fintype S] [Nonempty S]\n  [inst_3 : Fintype L] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]\n  (E : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (O : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ) (hO : ‖↑O‖ ≤ 1) (p : L → Fin n → Fin 4)\n  (draw : Ω → S → QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerDraw n) (reply : Ω → S → ℝ)\n  (accuracy τ : ℝ),\n  0 ≤ accuracy →\n    ∀ (hτ : 0 ≤ τ),\n      (∀ (ω : Ω) (s : S),\n          (QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerProcessQuery O hO τ hτ (draw ω s)).accepts E\n            (reply ω s)) →\n        (∀ (l : L),\n            ProbabilityTheory.iIndepFun\n              (fun s ω =>\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature (p l) (draw ω s) * reply ω s)\n              μ) →\n          (∀ (l : L) (s : S),\n              AEMeasurable\n                (fun ω =>\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature (p l) (draw ω s) *\n                    reply ω s)\n                μ) →\n            (∀ (l : L) (s : S),\n                ∫ (ω : Ω),\n                    QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature (p l) (draw ω s) *\n                      reply ω s ∂μ =\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O (p l) *\n                    (1 / 3) ^ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight (p l)) →\n              have feature := fun l ω s =>\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.stabilizerWordFeature (p l) (draw ω s);\n              have coefficient := fun l =>\n                QatlibQuantumMachineLearning.Papers.ProcessShadow23.processPauliCoefficient E O (p l) *\n                  (1 / 3) ^ QatlibQuantumMachineLearning.Papers.ProcessShadow23.pauliWeight (p l);\n              μ.real\n                  {ω |\n                    ∃ l,\n                      accuracy <\n                        |coefficient l -\n                            QatlibQuantumMachineLearning.Papers.ProcessShadow23.empiricalReply (feature l ω)\n                              (reply ω)|} ≤\n                ↑(Fintype.card L) * (2 * Real.exp (-↑(Fintype.card S) * accuracy ^ 2 / (2 * (1 + τ) ^ 2)))",
+    "statement_sha256": "ec0967bbebcc5b31c9855e3c7b9c5042adf2142c62c94b0777f41dfe6b295183"
+  },
+  "QatlibQuantumMachineLearning.Papers.ProcessShadow23.unitary_learner_distinguisher_correct": {
+    "file": "QatlibQuantumMachineLearning/Papers/ProcessShadow23/DiamondDistinguishing.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ProcessShadow23.DiamondDistinguishing",
+    "note": "Lemma 5 (Eqs. (68)–(77)): under `ε + 2τ < 1 - 1/2ⁿ`, the `(q + 1)`-query\ndistinguisher built from any `q`-query unitary learner:\n1. uses uniform query tolerance `τ`;\n2. outputs `true` on `CPTPMap.ofUnitary U` whenever the learner outputs a\n   channel `Φ` within diamond distance `ε` of `U` (Eqs. (69)–(74));\n3. outputs `false` deterministically on `depolarizingChannel n` against every\n   admissible oracle (Eqs. (75)–(77)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c008"
+        ],
+        "paper_id": "ProcessShadow23"
+      }
+    ],
+    "statement": "theorem unitary_learner_distinguisher_correct : ∀ {n q : ℕ} {S : Type u_1} (learner : QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveUnitaryLearner n q S)\n  (ε τ : ℝ),\n  0 ≤ ε →\n    ∀ (hτ : 0 ≤ τ),\n      ε + 2 * τ < 1 - 1 / 2 ^ n →\n        (∀ (s : S) (i : Fin q) (history : Fin ↑i → ℝ), (learner.query s i history).tolerance = τ) →\n          have dist := learner.toDistinguisher ε τ hτ;\n          (∀ (s : S) (i : Fin (q + 1)) (history : Fin ↑i → ℝ), (dist.query s i history).tolerance = τ) ∧\n            (∀ (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (s : S)\n                (oracle :\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                    ℝ),\n                (∀\n                    (qry :\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                    qry.accepts (CPTPMap.ofUnitary U) (oracle qry)) →\n                  (∃ Φ,\n                      learner.output s (learner.transcript s oracle) = some Φ ∧\n                        QatlibQuantumMachineLearning.Papers.ProcessShadow23.diamondDistance (CPTPMap.ofUnitary U) Φ ≤\n                          ENNReal.ofReal ε) →\n                    dist.decide s (dist.transcript s oracle) = true) ∧\n              ∀ (s : S)\n                (oracle :\n                  QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                      (Qatlib.Foundations.PureStateMath.Reg n) →\n                    ℝ),\n                (∀\n                    (qry :\n                      QatlibQuantumMachineLearning.Papers.ProcessShadow23.ProcessQuery\n                        (Qatlib.Foundations.PureStateMath.Reg n)),\n                    qry.accepts (QatlibQuantumMachineLearning.Papers.ProcessShadow23.depolarizingChannel n)\n                      (oracle qry)) →\n                  dist.decide s (dist.transcript s oracle) = false",
+    "statement_sha256": "7387d3fe5bbec18575db4eb6f89a4da731919201d8a47e1df4e433e85782a342"
   },
   "QatlibQuantumMachineLearning.Papers.ProperQPAC24.bornProb_paddedPACCopies": {
     "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/PACBasisReadout.lean",

@@ -30,6 +30,8 @@ public import QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB
 public import QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds
 public import QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression
 public import QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction
+public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping
+public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP
 public import QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries
@@ -99,5 +101,6 @@ public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.TwoQubitWalshEns
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshChoiOrder
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.WalshUpperVariance
 public import QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient
+public import QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm
 public import QatlibQuantumMachineLearning.Papers.UnivAdvQML21.UniversalAdversarial
 public import QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP

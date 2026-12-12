@@ -16,7 +16,7 @@
     "version": "v6",
     "sha256": "819d82eb3c2177529a1e302333f7c1ebfb456c6a336a9066ad7630b2d735c209"
   },
-  "summary": "Analyzes variational quantum circuits under both unital and Hilbert-Schmidt-contractive non-unital CPTP noise via the affine coherence-vector map v' = M v + c. Proves that unital maps have c = 0 and contract coherence norm (producing exponential noise-induced barren plateaus), whereas HS-contractive non-unital maps concentrate the cost onto a noise-induced limit set (NILS) interval of width 2 ||h|| C_d / (1 - p) while allowing late-layer gradients driven by accumulated affine shifts d_{l-1} to remain non-vanishing.",
+  "summary": "Analyzes variational quantum circuits under both unital and Hilbert-Schmidt-contractive non-unital CPTP noise via the affine coherence-vector map v' = M v + c. Proves that unital maps have c = 0 and contract coherence norm (producing exponential noise-induced barren plateaus), whereas HS-contractive non-unital maps concentrate the cost onto a noise-induced limit set (NILS) interval of width 2 ||h|| C_d / (1 - p) while allowing late-layer gradients driven by accumulated affine shifts d_{l-1} to remain non-vanishing. This edition also derives the affine coherence representation from finite Kraus operators for a physical CPTP channel. The amplitude-damping instance supplies a normalized Pauli basis, concrete coordinates and an iteration bridge to the noise limit set.",
   "claims": [
     {
       "id": "c001",
@@ -60,6 +60,14 @@
         "asymptotic"
       ],
       "statement": "Decomposing the shifted coherence difference v_tilde_L = w_tilde_L + e_tilde_L shows ||w_tilde_L|| <= 2 p^L vanishes exponentially while late-layer shift signal ||e_tilde_L|| >= sigma_tail ||Delta Omega d_{l-1}|| can avoid NIBP."
+    },
+    {
+      "id": "c006",
+      "locator": "Proposition 1, Eqs. (13)–(14), and Appendix B, Eq. (95)",
+      "aspects": [
+        "math"
+      ],
+      "statement": "For the Hermitian operator basis and input expansion of Eq. (10), a trace-preserving finite Kraus channel acts on coherence coordinates by v′ = Mv+c; Mᵢⱼ = ∑α Tr(FᵢKαFⱼKα†) and cᵢ = (1/d)∑α Tr(FᵢKαKα†)."
     }
   ],
   "theorem_bindings": [
@@ -164,9 +172,187 @@
         "c005"
       ],
       "note": "Theorem 3 Eqs. (76)-(79): late-layer decomposition and lower bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_kraus_coherence",
+      "claims": [
+        "c006"
+      ],
+      "note": "The bundled Physlib CPTP channel acts on an actual mixed state. Eq. (10) is an input decomposition in the chosen trace coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix_entry",
+      "claims": [
+        "c006"
+      ],
+      "note": "Eq. (14a) is an exact complex-valued equality with the real coefficient after coercion. Each summand is real for Hermitian basis elements."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift_entry",
+      "claims": [
+        "c006"
+      ],
+      "note": "Eq. (14b) identifies the shift with the Kraus trace sum, including the inverse dimension and the real-to-complex coercion."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords_expansion",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Tracelessness and trace orthonormality recover the expansion coefficients by taking trace coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.kraus_coherence_affine",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "The affine identity before bundling a trace-preserving Kraus family as a CPTP channel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_trace_gram",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "The Pauli basis normalized by 1/sqrt(2) has zero traces and identity Gram matrix as in Eq. (15)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_expansion",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Reuses Qatlib Bloch reconstruction to discharge Eq. (10) for every physical qubit density state."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_complete",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "The physical amplitude-damping matrices in Eq. (92) satisfy the completeness relation for damping parameter in [0,1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_apply",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "The actual Kraus sum acts on all four entries of the input matrix, with square-root suppression on off-diagonal entries."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_matrix",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Computes the normalized Pauli linear matrix diag(sqrt(1-γ),sqrt(1-γ),1-γ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_shift",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Computes the shift (0,0,γ/sqrt(2)) in the paper's normalized coherence convention."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_output_coords",
+      "claims": [],
+      "supplemental": "s009",
+      "note": "The explicit coefficients are those of the bundled channel acting on a physical mixed state."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_iterate_coords",
+      "claims": [],
+      "supplemental": "s010",
+      "note": "Connects repeated application of the bundled physical channel to the abstract layered recurrence."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_contracts",
+      "claims": [],
+      "supplemental": "s011",
+      "note": "The linear part has coherence-norm contraction rate at most sqrt(1-γ), which is strictly below one for γ∈(0,1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_shift_norm",
+      "claims": [],
+      "supplemental": "s012",
+      "note": "The coherence shift has Euclidean norm γ/sqrt(2)."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Tracelessness and trace orthonormality recover the expansion coefficients by taking trace coordinates.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "The affine identity before bundling a trace-preserving Kraus family as a CPTP channel.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "The Pauli basis normalized by 1/sqrt(2) has zero traces and identity Gram matrix as in Eq. (15).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "Reuses Qatlib Bloch reconstruction to discharge Eq. (10) for every physical qubit density state.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s005",
+      "statement": "The physical amplitude-damping matrices in Eq. (92) satisfy the completeness relation for damping parameter in [0,1].",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s006",
+      "statement": "The actual Kraus sum acts on all four entries of the input matrix, with square-root suppression on off-diagonal entries.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s007",
+      "statement": "Computes the normalized Pauli linear matrix diag(sqrt(1-γ),sqrt(1-γ),1-γ).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s008",
+      "statement": "Computes the shift (0,0,γ/sqrt(2)) in the paper's normalized coherence convention.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s009",
+      "statement": "The explicit coefficients are those of the bundled channel acting on a physical mixed state.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s010",
+      "statement": "Connects repeated application of the bundled physical channel to the abstract layered recurrence.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s011",
+      "statement": "The linear part has coherence-norm contraction rate at most sqrt(1-γ), which is strictly below one for γ∈(0,1].",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s012",
+      "statement": "The coherence shift has Euclidean norm γ/sqrt(2).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
   "errata": [],
   "relations": [
     {
@@ -183,8 +369,8 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Proposition 1 & Lemma 2 unital shift/purity properties, Lemma 3 & Corollary 1 HS-contractivity, Theorem 1 & Corollary 2 NILS interval, Theorem 2 unital NIBP bound, and Theorem 3 late-layer decomposition.",
-      "boundary": "Formalizes the full coherence-vector recursion, unital zero-shift and purity equivalence, HS-contractivity characterization and orthogonal invariance, exact Theorem 1 concentration and Corollary 2 NILS interval, Theorem 2 unital gradient decay, and Theorem 3 split decomposition with tail singular-value lower bound. Single-qubit Bloch classification of all non-unital maps (Lemma 5) and concrete Kraus-to-affine matrix derivation from operator-sum representations remain outside this edition.",
+      "target": "Proposition 1 & Lemma 2 unital shift/purity properties, Lemma 3 & Corollary 1 HS-contractivity, Theorem 1 & Corollary 2 NILS interval, Theorem 2 unital NIBP bound, and Theorem 3 late-layer decomposition. The Proposition 1 Kraus formulas and concrete amplitude damping.",
+      "boundary": "The general affine recursion, unital zero-shift and purity equivalence, Hilbert–Schmidt contractivity, and Theorems 1–3 are formalized at the coherence-vector level. The Kraus implementation derives Eqs. (13)–(14) from a CPTP map and the input expansion in Eq. (10). The one-qubit amplitude-damping channel has explicit M and c in normalized Pauli coordinates and its actual iterates satisfy the model used in Theorem 1. The general single-qubit classification and concrete K-local Hamiltonian coefficient scaling remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_lemma2_unital_zero_shift_and_purity",
@@ -215,13 +401,33 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem3_nonunital_late_layer_decomp",
           "coverage": "full",
           "note": "Theorem 3 late-layer gradient decomposition."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_kraus_coherence",
+          "coverage": "full",
+          "note": "Actual Kraus CPTP action yields the affine coherence map."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix_entry",
+          "coverage": "full",
+          "note": "Complex trace form of Eq. (14a) and reality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift_entry",
+          "coverage": "full",
+          "note": "Complex trace form of Eq. (14b) and reality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_output_coords",
+          "coverage": "restricted",
+          "note": "Concrete normalized Pauli coordinates for one-qubit amplitude damping."
         }
       ]
     },
     "asymptotic": {
       "rank": "B-",
       "target": "Exponential memory/gradient decay in depth L (Theorems 1-2) and non-vanishing late-layer shift regime (Theorem 3).",
-      "boundary": "Establishes exact depth-L contraction rates p^L and r^L and the geometric-series NILS bound as L -> infinity; concrete K-local Hamiltonian ||h|| scaling in n (n^(K/2) / sqrt((K-1)!)) is kept parametric in ||h||.",
+      "boundary": "Establishes exact depth-L contraction rates p^L and r^L and the geometric-series NILS bound as L -> infinity; concrete K-local Hamiltonian ||h|| scaling in n (n^(K/2) / sqrt((K-1)!)) is kept parametric in ||h||. The amplitude-damping iteration matches that same recurrence for physical mixed states, with contraction rate sqrt(1-gamma) and shift norm gamma/sqrt(2) when 0 < gamma <= 1.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem1_and_nils_interval",
@@ -237,6 +443,11 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.theorem3_nonunital_late_layer_decomp",
           "coverage": "full",
           "note": "Late-layer non-unital lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_iterate_coords",
+          "coverage": "partial_support",
+          "note": "Connects physical state iteration to the recurrence supporting the depth bound."
         }
       ]
     },
@@ -251,7 +462,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "f83a8b5344e40c1d744512201066c7feeef54146",
-    "note": "Admitted from fixed full-text backlog screening of arXiv:2402.08721v6 (sha256 819d82eb3c2177529a1e302333f7c1ebfb456c6a336a9066ad7630b2d735c209) with 14 machine-checked theorems covering Proposition 1, Lemmas 2-3, Corollary 1, Theorem 1 & Corollary 2 (NILS), Theorem 2, and Theorem 3."
+    "library_commit": "84590893cb2cb93c5a1b315cb1051aea52b0adc2",
+    "note": "Fixed Proposition 1 and Appendix B, explicit qubit Kraus calculation, and the NILS consumer checked with the pinned Lean and Qatlib versions."
   }
 }

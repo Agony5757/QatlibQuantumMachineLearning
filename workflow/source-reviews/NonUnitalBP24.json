@@ -63,12 +63,162 @@
           "note": "Memory decay vs shift signal lower bound."
         }
       ]
+    },
+    {
+      "id": "c006",
+      "locator": "Proposition 1, Eqs. (13)–(14), and Appendix B, Eq. (95)",
+      "statement": "For the Hermitian operator basis and input expansion of Eq. (10), a trace-preserving finite Kraus channel acts on coherence coordinates by v′ = Mv+c; Mᵢⱼ = ∑α Tr(FᵢKαFⱼKα†) and cᵢ = (1/d)∑α Tr(FᵢKαKα†).",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_kraus_coherence",
+          "statement": "theorem prop1_kraus_coherence {A κ : Type*} [Fintype A] [DecidableEq A] [Fintype κ] {m : ℕ} (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ)\n    (hK : ∑ α, (K α)ᴴ * K α = 1) (ρ : MState A)\n    (hρ : ρ.M.mat = coherenceExpansion F (coherenceCoords F ρ.M.mat)) :\n    coherenceCoords F ((CPTPMap.of_kraus_CPTPMap K hK) ρ).M.mat =\n      affineMap (krausCoherenceMatrix F K) (krausCoherenceShift F K)\n        (coherenceCoords F ρ.M.mat)",
+          "note": "The bundled Physlib CPTP channel acts on an actual mixed state. Eq. (10) is an input decomposition in the chosen trace coordinates."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix_entry",
+          "statement": "theorem krausCoherenceMatrix_entry {A κ : Type*} [Fintype A] [Fintype κ] {m : ℕ} (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ)\n    (hF : ∀ i, (F i).IsHermitian) (i j : Fin m) :\n    (krausCoherenceMatrix F K i j : ℂ) = ∑ α, (F i * (K α * F j * (K α)ᴴ)).trace",
+          "note": "Eq. (14a) is an exact complex-valued equality with the real coefficient after coercion. Each summand is real for Hermitian basis elements."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift_entry",
+          "statement": "theorem krausCoherenceShift_entry {A κ : Type*} [Fintype A] [DecidableEq A] [Fintype κ] {m : ℕ} (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ)\n    (hF : ∀ i, (F i).IsHermitian) (i : Fin m) :\n    (krausCoherenceShift F K i : ℂ) =\n      ((Fintype.card A : ℝ)⁻¹ : ℂ) * ∑ α, (F i * (K α * (K α)ᴴ)).trace",
+          "note": "Eq. (14b) identifies the shift with the Kraus trace sum, including the inverse dimension and the real-to-complex coercion."
+        }
+      ],
+      "gap": ""
     }
   ],
   "status": "checked_locally",
   "evidence": {
-    "lean_commit": "f83a8b5344e40c1d744512201066c7feeef54146",
-    "consumer_path": "verification/NonUnitalBP24Consumer.lean"
+    "lean_commit": "84590893cb2cb93c5a1b315cb1051aea52b0adc2",
+    "consumer_path": "verification/NonUnitalBP24Consumer.lean",
+    "kraus_consumer_path": "verification/NonUnitalBP24KrausConsumer.lean"
   },
-  "errata": []
+  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Tracelessness and trace orthonormality recover the expansion coefficients by taking trace coordinates.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords_expansion",
+        "statement": "theorem coherenceCoords_expansion {A : Type*} [Fintype A] [DecidableEq A] {m : ℕ} (F : Fin m → Matrix A A ℂ)\n    (htrace : ∀ i, (F i).trace = 0)\n    (horth : ∀ i j, (F i * F j).trace.re = if i = j then 1 else 0)\n    (v : Fin m → ℝ) :\n    coherenceCoords F (coherenceExpansion F v) = v",
+        "note": "Tracelessness and trace orthonormality recover the expansion coefficients by taking trace coordinates."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The affine identity before bundling a trace-preserving Kraus family as a CPTP channel.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.kraus_coherence_affine",
+        "statement": "theorem kraus_coherence_affine {A κ : Type*} [Fintype A] [DecidableEq A] [Fintype κ] {m : ℕ} (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ)\n    (v : Fin m → ℝ) :\n    coherenceCoords F (MatrixMap.of_kraus K K (coherenceExpansion F v)) =\n      affineMap (krausCoherenceMatrix F K) (krausCoherenceShift F K) v",
+        "note": "The affine identity before bundling a trace-preserving Kraus family as a CPTP channel."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "The Pauli basis normalized by 1/sqrt(2) has zero traces and identity Gram matrix as in Eq. (15).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_trace_gram",
+        "statement": "theorem normalizedPauli_trace_gram :\n    (∀ i, (normalizedPauli i).trace = 0) ∧\n      ∀ i j, (normalizedPauli i * normalizedPauli j).trace.re = if i = j then 1 else 0",
+        "note": "The Pauli basis normalized by 1/sqrt(2) has zero traces and identity Gram matrix as in Eq. (15)."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "Reuses Qatlib Bloch reconstruction to discharge Eq. (10) for every physical qubit density state.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_expansion",
+        "statement": "theorem normalizedPauli_expansion (ρ : MState (Fin 2)) :\n    ρ.M.mat = coherenceExpansion normalizedPauli (coherenceCoords normalizedPauli ρ.M.mat)",
+        "note": "Reuses Qatlib Bloch reconstruction to discharge Eq. (10) for every physical qubit density state."
+      }
+    },
+    {
+      "id": "s005",
+      "note": "The physical amplitude-damping matrices in Eq. (92) satisfy the completeness relation for damping parameter in [0,1].",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_complete",
+        "statement": "theorem amplitudeDamping_complete {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) :\n    (∑ α, (amplitudeDampingKraus γ α)ᴴ * amplitudeDampingKraus γ α) = 1",
+        "note": "The physical amplitude-damping matrices in Eq. (92) satisfy the completeness relation for damping parameter in [0,1]."
+      }
+    },
+    {
+      "id": "s006",
+      "note": "The actual Kraus sum acts on all four entries of the input matrix, with square-root suppression on off-diagonal entries.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_apply",
+        "statement": "theorem amplitudeDamping_apply {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)\n    (X : Matrix (Fin 2) (Fin 2) ℂ) :\n    MatrixMap.of_kraus (amplitudeDampingKraus γ) (amplitudeDampingKraus γ) X =\n      !![X 0 0 + (γ : ℂ) * X 1 1, (Real.sqrt (1 - γ) : ℂ) * X 0 1;\n        (Real.sqrt (1 - γ) : ℂ) * X 1 0, ((1 - γ : ℝ) : ℂ) * X 1 1]",
+        "note": "The actual Kraus sum acts on all four entries of the input matrix, with square-root suppression on off-diagonal entries."
+      }
+    },
+    {
+      "id": "s007",
+      "note": "Computes the normalized Pauli linear matrix diag(sqrt(1-γ),sqrt(1-γ),1-γ).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_matrix",
+        "statement": "theorem amplitudeDamping_matrix {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) :\n    krausCoherenceMatrix normalizedPauli (amplitudeDampingKraus γ) =\n      Matrix.diagonal (amplitudeDampingRates γ)",
+        "note": "Computes the normalized Pauli linear matrix diag(sqrt(1-γ),sqrt(1-γ),1-γ)."
+      }
+    },
+    {
+      "id": "s008",
+      "note": "Computes the shift (0,0,γ/sqrt(2)) in the paper's normalized coherence convention.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_shift",
+        "statement": "theorem amplitudeDamping_shift {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) :\n    krausCoherenceShift normalizedPauli (amplitudeDampingKraus γ) =\n      ![0, 0, γ * (Real.sqrt 2)⁻¹]",
+        "note": "Computes the shift (0,0,γ/sqrt(2)) in the paper's normalized coherence convention."
+      }
+    },
+    {
+      "id": "s009",
+      "note": "The explicit coefficients are those of the bundled channel acting on a physical mixed state.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_output_coords",
+        "statement": "theorem amplitudeDamping_output_coords {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)\n    (ρ : MState (Fin 2)) :\n    coherenceCoords normalizedPauli ((amplitudeDampingChannel γ hγ hγ1) ρ).M.mat =\n      affineMap (Matrix.diagonal (amplitudeDampingRates γ)) ![0, 0, γ * (Real.sqrt 2)⁻¹]\n        (coherenceCoords normalizedPauli ρ.M.mat)",
+        "note": "The explicit coefficients are those of the bundled channel acting on a physical mixed state."
+      }
+    },
+    {
+      "id": "s010",
+      "note": "Connects repeated application of the bundled physical channel to the abstract layered recurrence.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_iterate_coords",
+        "statement": "theorem amplitudeDamping_iterate_coords {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)\n    (ρ : MState (Fin 2)) (L : ℕ) :\n    coherenceCoords normalizedPauli\n        (((fun σ => amplitudeDampingChannel γ hγ hγ1 σ)^[L]) ρ).M.mat =\n      layeredCoherence L (fun _ => krausCoherenceMatrix normalizedPauli (amplitudeDampingKraus γ))\n        (fun _ => krausCoherenceShift normalizedPauli (amplitudeDampingKraus γ))\n        (coherenceCoords normalizedPauli ρ.M.mat)",
+        "note": "Connects repeated application of the bundled physical channel to the abstract layered recurrence."
+      }
+    },
+    {
+      "id": "s011",
+      "note": "The linear part has coherence-norm contraction rate at most sqrt(1-γ), which is strictly below one for γ∈(0,1].",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_contracts",
+        "statement": "theorem amplitudeDamping_contracts {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (v : Fin 3 → ℝ) :\n    vecNorm (krausCoherenceMatrix normalizedPauli (amplitudeDampingKraus γ) *ᵥ v) ≤\n      Real.sqrt (1 - γ) * vecNorm v",
+        "note": "The linear part has coherence-norm contraction rate at most sqrt(1-γ), which is strictly below one for γ∈(0,1]."
+      }
+    },
+    {
+      "id": "s012",
+      "note": "The coherence shift has Euclidean norm γ/sqrt(2).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+        "fqn": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_shift_norm",
+        "statement": "theorem amplitudeDamping_shift_norm {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) :\n    vecNorm (krausCoherenceShift normalizedPauli (amplitudeDampingKraus γ)) =\n      γ * (Real.sqrt 2)⁻¹",
+        "note": "The coherence shift has Euclidean norm γ/sqrt(2)."
+      }
+    }
+  ]
 }

@@ -1,0 +1,578 @@
+{
+  "track": "A10",
+  "arxiv_id": "2002.08240v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2002.08240v2",
+    "version": "v2",
+    "sha256": "bce145f5080e1a94aeffe9e41ff4a9c2a506ccc82cd88cb4e217e0239595424f"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 2.1.1 Eq. (1) and Section 3 Theorem 3.4, Eqs. (2)–(4), PDF pp. 5 and 7–8",
+      "statement": "A Q-query epsilon-QSQ learner with tolerance tau yields an (epsilon, delta)-quantum PAC learner using O(tau^-2 Q log(Q/delta)) clean quantum examples, and an eta-noisy (epsilon, delta)-quantum PAC learner using O((tau - O(sqrt(eta)))^-2 Q log(Q/delta)) eta-noisy quantum examples from Eq. (1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.hoeffding_single_mgf",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem hoeffding_single_mgf : ∀ {Ω : Type u_1} [inst : Fintype Ω] (P : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ P ω) →\n    ∑ ω, P ω = 1 →\n      ∀ (val : Ω → ℝ),\n        (∀ (ω : Ω), -1 ≤ val ω ∧ val ω ≤ 1) →\n          ∀ (t : ℝ),\n            have μ := ∑ ω, P ω * val ω;\n            ∑ ω, P ω * Real.exp (t * (val ω - μ)) ≤ Real.exp (t ^ 2 / 2)",
+          "note": "Single-sample Hoeffding MGF bound on [-1, 1] for finite measurement distributions."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.hoeffding_iid_two_sided",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem hoeffding_iid_two_sided : ∀ {Ω : Type u_1} [inst : Fintype Ω] (P : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ P ω) →\n    ∑ ω, P ω = 1 →\n      ∀ (val : Ω → ℝ),\n        (∀ (ω : Ω), -1 ≤ val ω ∧ val ω ≤ 1) →\n          ∀ {T : ℕ},\n            0 < T →\n              ∀ {ε : ℝ},\n                0 < ε →\n                  have μ := ∑ ω, P ω * val ω;\n                  (∑ w, if ε < |(∑ j, val (w j)) / ↑T - μ| then ∏ j, P (w j) else 0) ≤ 2 * Real.exp (-↑T * ε ^ 2 / 2)",
+          "note": "Two-sided Hoeffding concentration Pr[|(1/T) sum val(w_j) - mu| > eps] <= 2 exp(-T eps^2 / 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem3_4_clean_pac_sample_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem theorem3_4_clean_pac_sample_bound : ∀ {Q T : ℕ},\n  0 < Q →\n    ∀ {τ δ : ℝ}, 0 < τ → 0 < δ → 2 / τ ^ 2 * Real.log (2 * ↑Q / δ) ≤ ↑T → ↑Q * (2 * Real.exp (-↑T * τ ^ 2 / 2)) ≤ δ",
+          "note": "Theorem 3.4 Part 1: T >= (2/tau^2) ln(2Q/delta) gives union-bound failure <= delta over Q queries."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.noisyExampleState_inner",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem noisyExampleState_inner : ∀ {X : Type u_1} [inst : Fintype X] (D : X → ℝ),\n  (∀ (x : X), 0 ≤ D x) →\n    ∀ (c b : X → Bool),\n      Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.QStatQuery20.noisyExampleState D c b)\n          (QatlibQuantumMachineLearning.Papers.QStatQuery20.pacExampleState D c) =\n        ↑(∑ x, if b x = false then D x else 0)",
+          "note": "Exact real overlap <psi_tilde_b | psi_c> = sum_{b_x = false} D(x) for Eq. (1) noisy quantum examples."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.expected_noisy_overlap",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem expected_noisy_overlap : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] (D : X → ℝ),\n  ∑ x, D x = 1 →\n    ∀ (η : ℝ),\n      (∑ b, QatlibQuantumMachineLearning.Papers.QStatQuery20.noiseProb η b * ∑ x, if b x = false then D x else 0) =\n        1 - η",
+          "note": "Exact expectation E_b[<psi_tilde_b | psi_c>] = 1 - eta under i.i.d. Bern(eta) label flips."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem3_4_noisy_bias_and_samples",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem theorem3_4_noisy_bias_and_samples : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] (D : X → ℝ),\n  (∀ (x : X), 0 ≤ D x) →\n    ∑ x, D x = 1 →\n      ∀ {η : ℝ},\n        0 ≤ η →\n          η ≤ 1 →\n            ∀ (μ_clean : ℝ) (μ_noisy : (X → Bool) → ℝ),\n              (∀ (b : X → Bool), |μ_noisy b - μ_clean| ≤ 2 * √(2 * (1 - ∑ x, if b x = false then D x else 0))) →\n                |∑ b, QatlibQuantumMachineLearning.Papers.QStatQuery20.noiseProb η b * μ_noisy b - μ_clean| ≤\n                  2 * √(2 * η)",
+          "note": "Theorem 3.4 Part 2: Cauchy-Schwarz noisy expectation bias <= 2 sqrt(2 eta) for ||M|| <= 1."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4, Lemma 4.1, PDF pp. 8–9",
+      "statement": "For f : {0,1}^n -> {-1, 1} encoded in |psi_f> = 2^{-n/2} sum_x |x, c(x)> and any subset T of {0,1}^n, one Qstat query estimates the Fourier mass sum_{S in T} f_hat(S)^2 to additive tolerance tau (with exact 1/2 normalization correction e001 via M''_T = 2 M'_T - I or tolerance tau/2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.uniformExampleState_normalized",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem uniformExampleState_normalized : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.QStatQuery20.uniformExampleState c)",
+          "note": "Uniform quantum example state |psi_c> is normalized."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.hadamard_uniformExampleState_true",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem hadamard_uniformExampleState_true : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool)\n  (y : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.hadamardAction\n      (QatlibQuantumMachineLearning.Papers.QStatQuery20.uniformExampleState c) (y, true) =\n    ↑((√2)⁻¹ *\n        QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n          (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) y)",
+          "note": "Exact amplitude of H^{tensor (n+1)} |psi_c> at (y, true) is (1/sqrt(2)) f_hat(y)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_1_exact_half_expectation",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_1_exact_half_expectation : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool)\n  (T : Finset (QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n)),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma41Expectation c T =\n    1 / 2 *\n      ∑ S ∈ T,\n        QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n            (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S ^\n          2",
+          "note": "Exact expectation <psi_c | M'_T | psi_c> = (1/2) sum_{S in T} f_hat(S)^2 (confirming erratum e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_1_repaired_exact_tolerance",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_1_repaired_exact_tolerance : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool)\n  (T : Finset (QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n)) {α τ : ℝ},\n  |α - (2 * QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma41Expectation c T - 1)| ≤ τ →\n    |1 + α -\n            ∑ S ∈ T,\n              QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                  (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S ^\n                2| ≤\n        τ ∧\n      -1 ≤ 2 * QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma41Expectation c T - 1 ∧\n        2 * QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma41Expectation c T - 1 ≤ 1",
+          "note": "Repaired Lemma 4.1: bounded observable M''_T = 2 M'_T - I gives a 1-query tau-estimate at exact tolerance tau."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_1_repaired_half_tolerance",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_1_repaired_half_tolerance : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool)\n  (T : Finset (QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n)) {α τ : ℝ},\n  |α - QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma41Expectation c T| ≤ τ / 2 →\n    |2 * α -\n          ∑ S ∈ T,\n            QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S ^\n              2| ≤\n      τ",
+          "note": "Repaired Lemma 4.1: querying M'_T at tolerance tau/2 and doubling gives a 1-query tau-estimate."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.1, Lemma 4.2 and Eq. (5), PDF p. 9",
+      "statement": "The concept class PARITY_n of parity functions on n bits is exactly learned under the uniform distribution using n Qstat queries of tolerance 1/3 (with Eq. (5) projector corrected from rank-1 to |1><1|_i tensor I, erratum e002).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.parity_influence",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem parity_influence : ∀ {n : ℕ} (s : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n) (i : Fin n),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.influence\n      (fun x =>\n        QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign\n          (QatlibQuantumMachineLearning.Papers.QStatQuery20.parityConcept s x))\n      i =\n    if s i = true then 1 else 0",
+          "note": "For parity concept c_s, Inf_i(chi_s) = 1 if s_i = true else 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_2_parity_exact_recovery",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_2_parity_exact_recovery : ∀ {n : ℕ} (s : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n) (α : Fin n → ℝ),\n  (∀ (i : Fin n),\n      |α i -\n            QatlibQuantumMachineLearning.Papers.QStatQuery20.influence\n              (fun x =>\n                QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign\n                  (QatlibQuantumMachineLearning.Papers.QStatQuery20.parityConcept s x))\n              i| ≤\n        1 / 3) →\n    (fun i => decide (1 / 2 ≤ α i)) = s",
+          "note": "Lemma 4.2: thresholding n influence estimates of tolerance 1/3 at 1/2 recovers s identically."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4.2, Lemma 4.3, Eqs. (6)–(7), PDF pp. 9–11",
+      "statement": "k-juntas are epsilon-learned under the uniform distribution using n + 2^k Qstat queries: n influence queries of tolerance epsilon/(5k) capture all coordinates with Inf_i >= epsilon/(2k), and <= 2^k Fourier queries of tolerance sqrt(epsilon/2) 2^{-k/2} yield a sign hypothesis with error <= epsilon.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.junta_fourierCoeff_eq_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem junta_fourierCoeff_eq_zero : ∀ {n : ℕ} {f : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ} {Q : Finset (Fin n)},\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.IsJuntaOn f Q →\n    ∀ {S : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n} {i : Fin n},\n      i ∉ Q → S i = true → QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff f S = 0",
+          "note": "For a junta on Q, f_hat(S) = 0 whenever S contains a coordinate outside Q."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.junta_irrelevant_influence_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem junta_irrelevant_influence_zero : ∀ {n : ℕ} {f : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ} {Q : Finset (Fin n)},\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.IsJuntaOn f Q →\n    ∀ {i : Fin n}, i ∉ Q → QatlibQuantumMachineLearning.Papers.QStatQuery20.influence f i = 0",
+          "note": "Irrelevant coordinates i not in Q have Inf_i(f) = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_3_phase1_missed_influence_le",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_3_phase1_missed_influence_le : ∀ {n k : ℕ},\n  0 < k →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ∀ {f : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ} {Q : Finset (Fin n)},\n          Q.card ≤ k →\n            QatlibQuantumMachineLearning.Papers.QStatQuery20.IsJuntaOn f Q →\n              ∀ (α : Fin n → ℝ),\n                (∀ (i : Fin n), |α i - QatlibQuantumMachineLearning.Papers.QStatQuery20.influence f i| ≤ ε / (5 * ↑k)) →\n                  have T := {i | ε / (4 * ↑k) ≤ α i};\n                  T ⊆ Q ∧\n                    T.card ≤ k ∧\n                      ∑ i ∈ Finset.univ \\ T, QatlibQuantumMachineLearning.Papers.QStatQuery20.influence f i ≤ ε / 2",
+          "note": "Lemma 4.3 Phase 1 (Eq. (6)): T subset Q, |T| <= k, and sum_{i not in T} Inf_i(f) <= epsilon/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_3_k_junta_learning_guarantee",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_3_k_junta_learning_guarantee : ∀ {n k : ℕ},\n  0 < k →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ∀ (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool) {Q : Finset (Fin n)},\n          Q.card ≤ k →\n            QatlibQuantumMachineLearning.Papers.QStatQuery20.IsJuntaOn\n                (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) Q →\n              ∀ (α : Fin n → ℝ),\n                (∀ (i : Fin n),\n                    |α i -\n                          QatlibQuantumMachineLearning.Papers.QStatQuery20.influence\n                            (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) i| ≤\n                      ε / (5 * ↑k)) →\n                  ∀ (β : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ),\n                    (∀ (V : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n                        (∀ (i : Fin n), V i = true → i ∈ {j | ε / (4 * ↑k) ≤ α j}) →\n                          (β V -\n                                QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                                  (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) V) ^\n                              2 ≤\n                            ε / 2 ^ (k + 1)) →\n                      have T := {j | ε / (4 * ↑k) ≤ α j};\n                      have suppT := {V | ∀ (i : Fin n), V i = true → i ∈ T};\n                      have h := fun x => ∑ V ∈ suppT, β V * QatlibQuantumMachineLearning.Papers.QStatQuery20.chi V x;\n                      have g := fun x => decide (h x < 0);\n                      suppT.card ≤ 2 ^ k ∧ (2 ^ n)⁻¹ * ↑{x | g x ≠ c x}.card ≤ ε",
+          "note": "Lemma 4.3 end-to-end (Eq. (7)): |suppT| <= 2^k and sign hypothesis error <= epsilon via Plancherel."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 4.3, Theorem 4.4 and Lemma 4.5, PDF pp. 11–12",
+      "statement": "Replacing membership queries in Goldreich-Levin by Qstat bucket-weight queries yields a deterministic tree-splitting algorithm making <= 8 n / tau^2 Qstat queries of tolerance tau^2 / 4 that outputs all |f_hat(S)| >= tau and only |f_hat(S)| >= tau/2, supplying the heavy-Fourier subroutine for learning s-term DNFs (Lemma 4.5).",
+      "status": "partial",
+      "gap": "Theorem 4.4 Goldreich-Levin is proved end-to-end; Feldman [Fel12] classical DNF post-processing in Lemma 4.5 is external.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight_sum_one",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem glBucketWeight_sum_one : ∀ {n m : ℕ} (hm : m ≤ n) (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool),\n  ∑ p, QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight c m hm p = 1",
+          "note": "Parseval partition: prefix bucket weights at level m sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.gl_active_buckets_card_le",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem gl_active_buckets_card_le : ∀ {n m : ℕ} (hm : m ≤ n) (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool) {τ : ℝ},\n  0 < τ →\n    ∀ (est : (Fin m → Bool) → ℝ),\n      (∀ (p : Fin m → Bool),\n          |est p - QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight c m hm p| ≤ τ ^ 2 / 4) →\n        have active := {p | τ ^ 2 / 2 ≤ est p};\n        (∀ p ∈ active, τ ^ 2 / 4 ≤ QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight c m hm p) ∧\n          ↑active.card ≤ 4 / τ ^ 2",
+          "note": "Active buckets with estimate >= tau^2/2 (tolerance tau^2/4) have true weight >= tau^2/4 and count <= 4/tau^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem4_4_goldreich_levin_qsq",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem theorem4_4_goldreich_levin_qsq : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool) {τ : ℝ},\n  0 < τ →\n    τ ≤ 1 →\n      ∀ (est : (m : ℕ) → (Fin m → Bool) → ℝ),\n        (∀ (m : ℕ) (hm : m ≤ n) (p : Fin m → Bool),\n            |est m p - QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight c m hm p| ≤ τ ^ 2 / 4) →\n          have U := QatlibQuantumMachineLearning.Papers.QStatQuery20.glRun est τ n;\n          (∀ (S : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n              τ ≤\n                  |QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                      (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S| →\n                S ∈ U) ∧\n            (∀ S ∈ U,\n                τ / 2 ≤\n                  |QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                      (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S|) ∧\n              ∀ m ≤ n, 1 ≤ m → ↑(QatlibQuantumMachineLearning.Papers.QStatQuery20.glRun est τ m).card ≤ 4 / τ ^ 2",
+          "note": "Theorem 4.4 end-to-end deterministic QSQ Goldreich-Levin completeness, soundness, and level-wise width <= 4/tau^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem4_4_gl_query_count_le",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem theorem4_4_gl_query_count_le : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool) {τ : ℝ},\n  0 < τ →\n    τ ≤ 1 →\n      ∀ (est : (m : ℕ) → (Fin m → Bool) → ℝ),\n        (∀ (m : ℕ) (hm : m ≤ n) (p : Fin m → Bool),\n            |est m p - QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight c m hm p| ≤ τ ^ 2 / 4) →\n          ∑ m ∈ Finset.range n, 2 * ↑(QatlibQuantumMachineLearning.Papers.QStatQuery20.glRun est τ m).card ≤\n            8 * ↑n / τ ^ 2",
+          "note": "Theorem 4.4 total Qstat query count <= 8 n / tau^2 across all n levels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_5_dnf_heavy_fourier_qsq",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem lemma4_5_dnf_heavy_fourier_qsq : ∀ {n s : ℕ},\n  0 < s →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε / ↑s ≤ 1 →\n          ∀ (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool) (est : (m : ℕ) → (Fin m → Bool) → ℝ),\n            (∀ (m : ℕ) (hm : m ≤ n) (p : Fin m → Bool),\n                |est m p - QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucketWeight c m hm p| ≤\n                  (ε / ↑s) ^ 2 / 4) →\n              have U := QatlibQuantumMachineLearning.Papers.QStatQuery20.glRun est (ε / ↑s) n;\n              (∀ (S : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n                  ε / ↑s ≤\n                      |QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                          (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S| →\n                    S ∈ U) ∧\n                (∀ S ∈ U,\n                    ε / (2 * ↑s) ≤\n                      |QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n                          (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S|) ∧\n                  ∑ m ∈ Finset.range n,\n                      2 * ↑(QatlibQuantumMachineLearning.Papers.QStatQuery20.glRun est (ε / ↑s) m).card ≤\n                    8 * ↑n * ↑s ^ 2 / ε ^ 2",
+          "note": "Lemma 4.5 heavy-Fourier recovery subroutine for s-term DNFs using <= 8 n s^2 / eps^2 Qstat queries."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section 5, Definition 5.1 and Lemma 5.3, Eq. (8), PDF pp. 12–14",
+      "statement": "If WeakSQDIM(C, D) = d, every QSQ learner with tolerance >= tau requires Omega(log_{1/tau} d) queries (proved via adversarial interval-cover pruning for both constant error 1/4 - 1/(4d) and weak-learning error 1/2 - (1/2)sqrt(1/k + 1/d), repairing the p. 14 factor-of-2 midpoint slip e003), and this lower bound is tight for PARITY_n with WeakSQDIM(PARITY_n, U_n) >= 2^n.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.exists_gridCenter_close",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem exists_gridCenter_close : ∀ {M : ℕ},\n  0 < M →\n    ∀ {v : ℝ}, -1 ≤ v → v ≤ 1 → ∃ j, |v - QatlibQuantumMachineLearning.Papers.QStatQuery20.gridCenter M j| ≤ 1 / ↑M",
+          "note": "Every v in [-1, 1] lies within 1/M of one of M uniform grid centers."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.pigeonhole_interval_cover",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem pigeonhole_interval_cover : ∀ {ι : Type u_1} [DecidableEq ι] {M : ℕ},\n  0 < M →\n    ∀ (S : Finset ι) (val : ι → ℝ),\n      (∀ c ∈ S, -1 ≤ val c ∧ val c ≤ 1) →\n        ∃ j,\n          S.card ≤ M * {c ∈ S | |QatlibQuantumMachineLearning.Papers.QStatQuery20.gridCenter M j - val c| ≤ 1 / ↑M}.card",
+          "note": "Pigeonhole principle on [-1, 1]: some grid reply is within 1/M of at least |S|/M concepts."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.adversarial_qsq_surviving_set",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem adversarial_qsq_surviving_set : ∀ {d M : ℕ},\n  0 < M →\n    ∀ (T : ℕ) (query : (t : ℕ) → (Fin t → ℝ) → Fin d → ℝ),\n      (∀ (t : ℕ) (hist : Fin t → ℝ) (c : Fin d), -1 ≤ query t hist c ∧ query t hist c ≤ 1) →\n        ∃ ans S, d ≤ M ^ T * S.card ∧ ∀ (t : Fin T), ∀ c ∈ S, |ans t - query (↑t) (fun j => ans ⟨↑j, ⋯⟩) c| ≤ 1 / ↑M",
+          "note": "Adversarial adaptive T-query QSQ transcript leaves a surviving consistent subset S with d <= M^T |S|."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_3_two_concept_error_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem lemma5_3_two_concept_error_lower_bound : ∀ {X : Type u_1} [inst : Fintype X] {D : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X} {d : ℕ}\n  (W : QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness D d) {i j : Fin d},\n  i ≠ j →\n    ∀ (h : X → ℝ) [inst_1 : DecidablePred fun x => h x ≠ W.concept i x]\n      [inst_2 : DecidablePred fun x => h x ≠ W.concept j x],\n      1 / 4 - 1 / (4 * ↑d) ≤\n        max (QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D h (W.concept i))\n          (QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D h (W.concept j))",
+          "note": "Repaired Lemma 5.3 Form 1: any two surviving concepts incur worst-case error >= 1/4 - 1/(4d)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_3_bessel_correlation_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem lemma5_3_bessel_correlation_bound : ∀ {X : Type u_1} [inst : Fintype X] {D : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X} {d : ℕ},\n  0 < d →\n    ∀ (W : QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness D d) (S : Finset (Fin d)) (h : X → ℝ),\n      (∀ (x : X), h x = 1 ∨ h x = -1) →\n        ∑ i ∈ S, QatlibQuantumMachineLearning.Papers.QStatQuery20.signCorr D h (W.concept i) ^ 2 ≤ 1 + ↑S.card / ↑d",
+          "note": "Bessel/Cauchy-Schwarz correlation bound sum_{i in S} E_D[h c_i]^2 <= 1 + |S|/d for any WeakSQWitness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_3_weak_learning_error_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem lemma5_3_weak_learning_error_lower_bound : ∀ {X : Type u_1} [inst : Fintype X] {D : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X} {d : ℕ},\n  0 < d →\n    ∀ (W : QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness D d) {S : Finset (Fin d)},\n      S.Nonempty →\n        ∀ (h : X → ℝ),\n          (∀ (x : X), h x = 1 ∨ h x = -1) →\n            ∀ [inst_1 : (i : Fin d) → DecidablePred fun x => h x ≠ W.concept i x],\n              ∃ i ∈ S,\n                1 / 2 - 1 / 2 * √(1 / ↑S.card + 1 / ↑d) ≤\n                  QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D h (W.concept i)",
+          "note": "Repaired Lemma 5.3 Form 2: any nonempty surviving set S incurs worst-case error >= 1/2 - (1/2)sqrt(1/|S| + 1/d)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.parity_weakSQWitness",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem parity_weakSQWitness : ∀ (n : ℕ),\n  Nonempty\n    (QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness\n      (QatlibQuantumMachineLearning.Papers.QStatQuery20.uniformBitStrDist n) (2 ^ n))",
+          "note": "Tightness for PARITY_n: WeakSQDIM(PARITY_n, U_n) >= 2^n via exact character orthogonality."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Section 5.1, Lemmas 5.4–5.5 and Eqs. (9)–(11), PDF pp. 14–16",
+      "statement": "One-way randomized product-distribution communication is upper bounded by QSQ_{1/2+gamma}(C) * ceil(log_2(1/tau)) via uniform grid quantization (Lemma 5.4), while Sherstov's discrepancy bound and Klauck's quantum one-way lower bound give Q^{->,x}_{1/2+gamma}(C) >= log_2((gamma/2) sqrt(WeakSQDIM(C))) (Lemma 5.5), separating PARITY_n at gamma = 2^{-n/3} as n/6 - 1 vs Eq. (11).",
+      "status": "partial",
+      "gap": "Lemma 5.4 and the PARITY_n small-error separation are proved end-to-end; Lemma 5.5 parameterizes external Sherstov [She08] and Klauck [Kla07] inequalities.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_4_one_way_comm_from_qsq",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem lemma5_4_one_way_comm_from_qsq : ∀ {C : Type u_1} {X : Type u_2} [inst : Fintype C] [inst_1 : Fintype X]\n  (mu1 : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist C)\n  (mu2 : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X) {Q M : ℕ},\n  0 < M →\n    ∀ {γ τ : ℝ},\n      1 / ↑M ≤ τ →\n        ∀ (val : C → Fin Q → ℝ),\n          (∀ (c : C) (q : Fin Q), -1 ≤ val c q ∧ val c q ≤ 1) →\n            ∀ (learner : (Fin Q → ℝ) → X → Bool) (concept : C → X → Bool),\n              (∀ (c : C) (α : Fin Q → ℝ),\n                  (∀ (q : Fin Q), |α q - val c q| ≤ τ) →\n                    1 / 2 + γ ≤ ∑ x, if learner α x = concept c x then mu2.prob x else 0) →\n                ∃ aliceMsg bobOut,\n                  1 / 2 + γ ≤ ∑ c, ∑ x, if bobOut (aliceMsg c) x = concept c x then mu1.prob c * mu2.prob x else 0",
+          "note": "Lemma 5.4: Alice sends Q grid indices (Q ceil(log_2 M) bits) so Bob simulates the QSQ learner with success >= 1/2 + gamma under any product distribution."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_5_discrepancy_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem lemma5_5_discrepancy_lower_bound : ∀ {d γ disc Qcomm : ℝ},\n  0 < d →\n    0 < γ →\n      1 / 2 * √d ≤ 1 / disc → Real.log (γ / disc) / Real.log 2 ≤ Qcomm → Real.log (γ / 2 * √d) / Real.log 2 ≤ Qcomm",
+          "note": "Lemma 5.5: combines Sherstov discrepancy and Klauck quantum one-way lower bound to obtain log_2((gamma/2) sqrt(d))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_5_parity_small_error_separation",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem lemma5_5_parity_small_error_separation : ∀ (n : ℕ),\n  have d := 2 ^ n;\n  have γ := 2 ^ (-↑n / 3);\n  Real.log (γ / 2 * √d) / Real.log 2 = ↑n / 6 - 1",
+          "note": "Section 5.1 PARITY_n small-error separation at gamma = 2^{-n/3}: Lemma 5.5 yields n/6 - 1."
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "Sections 6.1–6.2, Definitions 6.1–6.4, Lemma 6.2, Theorem 6.5 and Corollary 6.6, PDF pp. 16–19",
+      "statement": "The Laplace mechanism with parameter alpha*Q is alpha-differentially private for averaging Q values in [0, 1] (Lemma 6.2), and simulating a d-query QSQ learner on disjoint blocks of Q = O((tau^-2 + (alpha*tau)^-1) log(d/delta)) quantum examples achieves (alpha, epsilon, delta)-private quantum PAC learning (Theorem 6.5, Corollary 6.6).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma6_2_laplace_dp_ratio",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem lemma6_2_laplace_dp_ratio : ∀ {Q : ℕ},\n  0 < Q →\n    ∀ {α : ℝ},\n      0 < α →\n        ∀ (a a' : Fin Q → ℝ),\n          (∀ (j : Fin Q), 0 ≤ a j ∧ a j ≤ 1) →\n            (∀ (j : Fin Q), 0 ≤ a' j ∧ a' j ≤ 1) →\n              ∀ (j0 : Fin Q),\n                (∀ (j : Fin Q), j ≠ j0 → a j = a' j) →\n                  ∀ (y : ℝ),\n                    have μ := (∑ j, a j) / ↑Q;\n                    have μ' := (∑ j, a' j) / ↑Q;\n                    QatlibQuantumMachineLearning.Papers.QStatQuery20.laplaceDensity (α * ↑Q) (y - μ) ≤\n                      Real.exp α * QatlibQuantumMachineLearning.Papers.QStatQuery20.laplaceDensity (α * ↑Q) (y - μ')",
+          "note": "Lemma 6.2: Laplace density ratio bound D_{alpha Q}(y - mu) <= e^alpha D_{alpha Q}(y - mu') for neighboring [0,1]^Q averages."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem6_5_private_pac_sample_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem theorem6_5_private_pac_sample_bound : ∀ {d Q : ℕ},\n  0 < d →\n    ∀ {α τ δ : ℝ},\n      0 < α →\n        0 < τ →\n          0 < δ →\n            8 / τ ^ 2 * Real.log (4 * ↑d / δ) ≤ ↑Q →\n              2 / (α * τ) * Real.log (2 * ↑d / δ) ≤ ↑Q →\n                ↑d * (2 * Real.exp (-↑Q * (τ / 2) ^ 2 / 2) + Real.exp (-(α * ↑Q) * (τ / 2))) ≤ δ",
+          "note": "Theorem 6.5: union bound over d queries with Hoeffding + Laplace tails <= delta for Q = O((tau^-2 + (alpha tau)^-1) log(d/delta))."
+        }
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "Section 6.3, Definitions 6.7–6.8 and Theorem 6.9, Eq. (12), PDF pp. 19–21",
+      "statement": "An (alpha, epsilon, delta)-private quantum PAC learner using T copies satisfies Pr[A(|psi_0>^{tensor T}) in F'] >= (1 - delta) e^{-T alpha} by hybrid telescoping over neighboring product states; running A K = ceil(ln(1/beta) e^{T alpha} / (1 - delta)) times yields an (epsilon, beta)-probabilistic representation with PRDIM(C) <= O(T alpha + log log(1/beta)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem6_9_hybrid_privacy_decay",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem theorem6_9_hybrid_privacy_decay : ∀ {State : Type u_1} {T : ℕ} {α : ℝ} (prob : (Fin T → State) → ℝ),\n  (∀ (Φ Ψ : Fin T → State),\n      QatlibQuantumMachineLearning.Papers.QStatQuery20.AreProductNeighbors Φ Ψ → prob Ψ ≤ Real.exp α * prob Φ) →\n    ∀ (ψ0 ψc : State), (Real.exp (-↑T * α) * prob fun x => ψc) ≤ prob fun x => ψ0",
+          "note": "Theorem 6.9 hybrid telescoping: alpha-DP on neighboring product states gives e^{-T alpha} Pr[A(|psi_c>^T) in F'] <= Pr[A(|psi_0>^T) in F']."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.theorem6_9_prdim_hitting_and_size",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem theorem6_9_prdim_hitting_and_size : ∀ {T K : ℕ} {α δ β p0 : ℝ},\n  δ < 1 →\n    0 < β →\n      β < 1 →\n        p0 ≤ 1 →\n          (1 - δ) * Real.exp (-↑T * α) ≤ p0 →\n            Real.log (1 / β) * Real.exp (↑T * α) / (1 - δ) ≤ ↑K →\n              (1 - p0) ^ K ≤ β ∧\n                Real.log (Real.log (1 / β) * Real.exp (↑T * α) / (1 - δ)) =\n                  ↑T * α + Real.log (Real.log (1 / β)) + Real.log (1 / (1 - δ))",
+          "note": "Theorem 6.9: K-run hitting failure (1 - p0)^K <= beta and exact logarithmic size ln(ln(1/beta) e^{T alpha}/(1-delta)) = T alpha + ln ln(1/beta) + ln(1/(1-delta))."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "5db5871bb1e9eabead268624d3e899e17992cd71",
+    "consumer_path": "verification/QStatQuery20Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Lemma 4.1 drops the 1/sqrt(2) normalization factor from the (n+1)-th Hadamard gate, yielding exact expectation (1/2) sum_{S in T} f_hat(S)^2 instead of sum_{S in T} f_hat(S)^2.",
+      "source": {
+        "locator": "Section 4, Lemma 4.1 proof display, PDF p. 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2002.08240v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "H^{tensor (n+1)} carries 2^{-(n+1)/2}, so on |psi_c> = 2^{-n/2} sum_x |x, c(x)> the b=1 amplitudes are (1/sqrt(2)) f_hat(y) and <psi_c | M'_T | psi_c> = (1/2) sum_{S in T} f_hat(S)^2 (on T = univ, 1/2 != 1). Repaired with 1 query using M''_T = 2 M'_T - I (||M''_T|| <= 1) at exact tolerance tau, or M'_T at tolerance tau/2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/FourierMassAndLearning.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_1_exact_half_expectation"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/FourierMassAndLearning.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e001_lemma4_1_half_factor"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/FourierMassAndLearning.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma4_1_repaired_exact_tolerance"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003",
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Eq. (5) and the analogous Section 4.3 display write sum_{S: S_i=1} |S><S| as |1><1|_i tensor H^{tensor (n-1)}|0><0|H^{tensor (n-1)} (rank 1, trace 1) instead of |1><1|_i tensor I (rank 2^{n-1}, trace 2^{n-1}).",
+      "source": {
+        "locator": "Section 4.1 Eq. (5), PDF p. 9, and Section 4.3 display, PDF p. 12",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2002.08240v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "H^{tensor (n-1)} |0><0|^{tensor (n-1)} H^{tensor (n-1)} = |+><+|^{tensor (n-1)} has rank 1, trace 1, and nonzero off-diagonal entries 2^{-(n-1)}, whereas sum_{S: S_i=1} |S><S| = |1><1|_i tensor I has trace 2^{n-1} and is diagonal. Proved unequal for every n >= 2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/FourierMassAndLearning.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e002_eq5_projector_mismatch"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "Lemma 5.3 p. 14 deduces from Pr[c_1 != c_2] >= 1/2 - 1/(2d) that every hypothesis h has Pr[h != c_1] >= 1/2 - 1/(4d) or Pr[h != c_2] >= 1/2 - 1/(4d), missing a factor of 2.",
+      "source": {
+        "locator": "Section 5, Lemma 5.3 proof after Eq. (8), PDF p. 14",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2002.08240v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The triangle inequality on two concepts at distance 1/2 - 1/(2d) only yields max(Pr[h != c_1], Pr[h != c_2]) >= 1/4 - 1/(4d). On uniform Fin 4, c_1=(1,1,1,1) and c_2=(1,1,-1,-1) have Pr[c_1 != c_2] = 1/2 while h=(1,1,1,-1) achieves Pr[h != c_1] = Pr[h != c_2] = 1/4. Repaired via both the 2-concept constant-error bound 1/4 - 1/(4d) and a k-concept Bessel/Cauchy-Schwarz weak-learning bound 1/2 - (1/2)sqrt(1/k + 1/d)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/DimensionAndCommunication.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e003_lemma5_3_two_concept_midpoint"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/DimensionAndCommunication.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_3_two_concept_error_lower_bound"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/DimensionAndCommunication.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma5_3_weak_learning_error_lower_bound"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Supporting Boolean Fourier analysis, finite distribution projections, and noise probability lemmas.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist.nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem nonneg : ∀ {X : Type u_1} [inst : Fintype X] (self : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X) (x : X),\n  0 ≤ self.prob x",
+          "note": "nonneg"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist.sum_one",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem sum_one : ∀ {X : Type u_1} [inst : Fintype X] (self : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X),\n  ∑ x, self.prob x = 1",
+          "note": "sum_one"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness.corr_le",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem corr_le : ∀ {X : Type u_1} [inst : Fintype X] {D : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X} {d : ℕ}\n  (self : QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness D d) (i j : Fin d),\n  i ≠ j → |QatlibQuantumMachineLearning.Papers.QStatQuery20.signCorr D (self.concept i) (self.concept j)| ≤ 1 / ↑d",
+          "note": "corr_le"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness.sign_valued",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem sign_valued : ∀ {X : Type u_1} [inst : Fintype X] {D : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X} {d : ℕ}\n  (self : QatlibQuantumMachineLearning.Papers.QStatQuery20.WeakSQWitness D d) (i : Fin d) (x : X),\n  self.concept i x = 1 ∨ self.concept i x = -1",
+          "note": "sign_valued"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign_false",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem bitSign_false : QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign false = 1",
+          "note": "bitSign_false"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign_parityConcept",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem bitSign_parityConcept : ∀ {n : ℕ} (s x : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign\n      (QatlibQuantumMachineLearning.Papers.QStatQuery20.parityConcept s x) =\n    QatlibQuantumMachineLearning.Papers.QStatQuery20.chi s x",
+          "note": "bitSign_parityConcept"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem bitSign_sq : ∀ (b : Bool), QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign b ^ 2 = 1",
+          "note": "bitSign_sq"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign_true",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem bitSign_true : QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign true = -1",
+          "note": "bitSign_true"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign_xor",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem bitSign_xor : ∀ (a b : Bool),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (a ^^ b) =\n    QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign a *\n      QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign b",
+          "note": "bitSign_xor"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.chi_mul_left",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem chi_mul_left : ∀ {n : ℕ} (S T x : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.chi S x * QatlibQuantumMachineLearning.Papers.QStatQuery20.chi T x =\n    QatlibQuantumMachineLearning.Papers.QStatQuery20.chi (fun i => S i ^^ T i) x",
+          "note": "chi_mul_left"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.chi_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem chi_sq : ∀ {n : ℕ} (S x : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.chi S x ^ 2 = 1",
+          "note": "chi_sq"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.chi_symm",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem chi_symm : ∀ {n : ℕ} (S x : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.chi S x = QatlibQuantumMachineLearning.Papers.QStatQuery20.chi x S",
+          "note": "chi_symm"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.fourier_expansion",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem fourier_expansion : ∀ {n : ℕ} (f : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ)\n  (x : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  ∑ S,\n      QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff f S *\n        QatlibQuantumMachineLearning.Papers.QStatQuery20.chi S x =\n    f x",
+          "note": "fourier_expansion"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucket_disjoint",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem glBucket_disjoint : ∀ {n m : ℕ} (hm : m ≤ n) {p q : Fin m → Bool},\n  p ≠ q →\n    Disjoint (QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucket m hm p)\n      (QatlibQuantumMachineLearning.Papers.QStatQuery20.glBucket m hm q)",
+          "note": "glBucket_disjoint"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.influence_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem influence_nonneg : ∀ {n : ℕ} (f : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ) (i : Fin n),\n  0 ≤ QatlibQuantumMachineLearning.Papers.QStatQuery20.influence f i",
+          "note": "influence_nonneg"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.noiseProb_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem noiseProb_nonneg : ∀ {X : Type u_1} [inst : Fintype X] {η : ℝ},\n  0 ≤ η → η ≤ 1 → ∀ (b : X → Bool), 0 ≤ QatlibQuantumMachineLearning.Papers.QStatQuery20.noiseProb η b",
+          "note": "noiseProb_nonneg"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.noiseProb_sum_one",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.SimulationAndPrivacy",
+          "statement": "theorem noiseProb_sum_one : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] (η : ℝ),\n  ∑ b, QatlibQuantumMachineLearning.Papers.QStatQuery20.noiseProb η b = 1",
+          "note": "noiseProb_sum_one"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.parseval_boolean",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem parseval_boolean : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool),\n  ∑ S,\n      QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n          (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S ^\n        2 =\n    1",
+          "note": "parseval_boolean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.plancherel_identity",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem plancherel_identity : ∀ {n : ℕ} (f : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → ℝ),\n  (2 ^ n)⁻¹ * ∑ x, f x ^ 2 = ∑ S, QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff f S ^ 2",
+          "note": "plancherel_identity"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree_eq_half_sub_corr",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem signDisagree_eq_half_sub_corr : ∀ {X : Type u_1} [inst : Fintype X] (D : QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist X) (f g : X → ℝ)\n  [inst_1 : DecidablePred fun x => f x ≠ g x],\n  (∀ (x : X), f x = 1 ∨ f x = -1) →\n    (∀ (x : X), g x = 1 ∨ g x = -1) →\n      QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D f g =\n        (1 - QatlibQuantumMachineLearning.Papers.QStatQuery20.signCorr D f g) / 2",
+          "note": "signDisagree_eq_half_sub_corr"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.sum_chi",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem sum_chi : ∀ {n : ℕ} (S : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  ∑ x, QatlibQuantumMachineLearning.Papers.QStatQuery20.chi S x = if S = fun x => false then 2 ^ n else 0",
+          "note": "sum_chi"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.sum_chi_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem sum_chi_mul : ∀ {n : ℕ} (S T : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n),\n  ∑ x,\n      QatlibQuantumMachineLearning.Papers.QStatQuery20.chi S x *\n        QatlibQuantumMachineLearning.Papers.QStatQuery20.chi T x =\n    if S = T then 2 ^ n else 0",
+          "note": "sum_chi_mul"
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "Explicit Lean counterexample witnesses confirming source errata e001, e002, and e003.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e001_lemma4_1_half_factor",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem erratum_e001_lemma4_1_half_factor : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.QStatQuery20.BitStr n → Bool),\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.lemma41Expectation c Finset.univ = 1 / 2 ∧\n    ∑ S,\n        QatlibQuantumMachineLearning.Papers.QStatQuery20.fourierCoeff\n            (fun x => QatlibQuantumMachineLearning.Papers.QStatQuery20.bitSign (c x)) S ^\n          2 =\n      1",
+          "note": "Confirmed erratum e001 witness: on T = univ, <psi_c | M'_{univ} | psi_c> = 1/2 != 1 = sum_S f_hat(S)^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e002_eq5_projector_mismatch",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.FourierMassAndLearning",
+          "statement": "theorem erratum_e002_eq5_projector_mismatch : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ (i : Fin n),\n      ∑ S, QatlibQuantumMachineLearning.Papers.QStatQuery20.trueInfluenceProjector i S S = 2 ^ (n - 1) ∧\n        ∑ S, QatlibQuantumMachineLearning.Papers.QStatQuery20.printedEq5Matrix i S S = 1 ∧\n          ∃ S T,\n            QatlibQuantumMachineLearning.Papers.QStatQuery20.trueInfluenceProjector i S T ≠\n              QatlibQuantumMachineLearning.Papers.QStatQuery20.printedEq5Matrix i S T",
+          "note": "Confirmed erratum e002 witness: for all n >= 2, tr(M_true) = 2^{n-1} != 1 = tr(M_eq5) and off-diagonal entries differ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e003_lemma5_3_two_concept_midpoint",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",
+          "statement": "theorem erratum_e003_lemma5_3_two_concept_midpoint : have D :=\n  { prob := fun x => 1 / 4, nonneg := ⋯,\n    sum_one := QatlibQuantumMachineLearning.Papers.QStatQuery20.erratum_e003_lemma5_3_two_concept_midpoint._proof_2 };\nhave c1 := fun x => 1;\nhave c2 := fun x => if ↑x < 2 then 1 else -1;\nhave h := fun x => if ↑x < 3 then 1 else -1;\nQatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D c1 c2 = 1 / 2 ∧\n  QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D h c1 = 1 / 4 ∧\n    QatlibQuantumMachineLearning.Papers.QStatQuery20.signDisagree D h c2 = 1 / 4",
+          "note": "Confirmed erratum e003 witness: on Fin 4, Pr[c1 != c2] = 1/2 yet midpoint h achieves Pr[h != c1] = Pr[h != c2] = 1/4 < 1/2 - 1/(4d)."
+        }
+      ]
+    }
+  ]
+}

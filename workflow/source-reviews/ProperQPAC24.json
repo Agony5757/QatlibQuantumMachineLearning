@@ -64,8 +64,8 @@
       "id": "c004",
       "locator": "Theorem 1.4, Corollary 4.3 & Theorem 1.3, PDF pp. 4 & 16-17",
       "statement": "QPCC lower bound t_0 and explicit Omega((d / eps) log(1 / eps)) proper quantum PAC separation.",
-      "status": "proved",
-      "gap": "",
+      "status": "partial",
+      "gap": "The source comparison with k^t and the classical learner threshold are proof obligations. The existing assembly takes input inequalities.",
       "lean": [
         {
           "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponLowerBound",
@@ -78,12 +78,94 @@
           "note": "Explicit (d / (5 eps)) ln(1 / (22 eps)) lower bound."
         }
       ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 4.1, Eqs. (4.1)–(4.2), PDF pp. 13–14",
+      "statement": "Regroup the coupon and padding registers of t copies using the same hidden function. The uniform average over the p^n functions has the entries in Eq. (4.1). Applying the normalized positive Fourier gate on each padding register yields the amplitudes whose outer products give Eq. (4.2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies_apply",
+          "note": "The regrouped product state is supported on the graph of the same padding function at each sampled coupon."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.normalized_paddedCopies",
+          "note": "The original product sample has unit norm for a nonempty coupon set."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply",
+          "note": "Entrywise Eq. (4.1), including the factors p^(-n) and k^(-t)."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_unitary",
+          "note": "The identity on the coupon register tensored with the cyclic Fourier gates is unitary for every positive p."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_mulVec_copies",
+          "note": "The actual transformed sample amplitude has the scale p^(-t/2) k^(-t/2) and the positive character of the padding phase."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section 4.1, Eqs. (4.3)–(4.6), PDF pp. 14–15",
+      "statement": "The padding character sum vanishes between different modular signatures and equals p^n when the signatures agree. The transformed ensemble is p^(-t) k^(-t) times the sum of the outer products of the disjoint signature vectors, whose squared norms sum to p^t k^t.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padding_character_sum",
+          "note": "Eq. (4.3) character sum with the row and column frequency words kept distinct."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_entry",
+          "note": "The entry is zero outside the common-signature block and has the exact scale inside it."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks",
+          "note": "Eq. (4.5) with the corrected row/column frequency condition."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_orthogonal",
+          "note": "Different signature vectors are orthogonal because their basis supports are disjoint."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_sum_norm_sq",
+          "note": "Eq. (4.6), including zero or empty blocks."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.modularSignature_eq_zero",
+          "note": "The modular signature at a coupon not observed in the index word is zero, as used after Eq. (4.6)."
+        }
+      ]
     }
   ],
   "status": "checked_locally",
   "evidence": {
-    "lean_commit": "bdb7f2cc44c4842e4e29337b4089995f87396c18",
+    "lean_commit": "95855440642fb3f3adf6623ba011a14790baba19",
     "consumer_path": "verification/ProperQPAC24Consumer.lean"
   },
-  "errata": []
+  "errata": [
+    {
+      "id": "e001",
+      "locator": "Section 4.1, Eq. (4.5)",
+      "summary": "The character-sum evaluation immediately above the display compares ms(i,x) with ms(j,y). For n=p=2, t=1, S={0,1}, i=j=0, x=1 and y=0, the printed comparison accepts the pair but the Fourier matrix entry is zero. The downstream Lean consumer checks this pair.",
+      "lean": [
+        "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks"
+      ]
+    }
+  ]
 }

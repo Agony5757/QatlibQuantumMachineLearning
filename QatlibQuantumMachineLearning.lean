@@ -43,6 +43,8 @@ public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotTwoStage
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.SubsetExpectation
 public import QatlibQuantumMachineLearning.Papers.KernelPlateau25.Upstream
+public import QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE
+public import QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS
 public import QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance
 public import QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition
 public import QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB

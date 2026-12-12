@@ -23,7 +23,7 @@ The Metadata export also generates `metadata/reader/`. The catalog and per-Paper
 
 ## Frozen paper sources
 
-The [batch source roster](workflow/batch-sources.json) distinguishes published papers from supporting references for Batches 11A–14 and the Batch 15 reading plan. It records each fixed edition, QAtlas identity, reading scope and PDF digest. The repository [roadmap](https://github.com/Agony5757/QatlibQuantumMachineLearning/issues/4) links to the active plan and acceptance ledger.
+The [batch source roster](workflow/batch-sources.json) records the selected papers and supporting references, including their fixed editions, QAtlas identities, reading targets and PDF digests. The [311-work inventory](workflow/intake-311.json) tracks individual decisions and proof obligations. The [roadmap](https://github.com/Agony5757/QatlibQuantumMachineLearning/issues/4) links to the active plan and acceptance ledger.
 
 With Python 3.11 or newer, create a fresh environment and download the roster's original PDFs to a directory outside the checkout.
 

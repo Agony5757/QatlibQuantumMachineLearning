@@ -1,0 +1,376 @@
+{
+  "id": "MetastabQNN24",
+  "title": "Non-linear classification capability of quantum neural networks due to emergent quantum metastability",
+  "authors": [
+    "Mario Boneberg",
+    "Federico Carollo",
+    "Igor Lesanovsky"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2408.10765",
+  "arxiv_id": "2408.10765",
+  "doi": "10.48550/arXiv.2408.10765",
+  "cite_key": "MetastabQNN24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2408.10765v1",
+    "version": "v1",
+    "sha256": "121dcf0066c13bd3e3f80fe51240ea1d22c710891945a7f16cd5031d64f08d18"
+  },
+  "summary": "Links finite-width layered feed-forward quantum neural networks to discrete-time open many-body spin dynamics whose emergent metastability enables effective non-linear data classification. Formalizes the reduced layer channel, Kraus representation, trace preservation, SWAP absorption, exact O(sqrt(dt))=0 and O(dt) Lindblad expansion (with confirmed erratum e001 on the printed sigma^+ = sigma^x + i sigma^y definition on p. 2), sequential W-perceptron generator sum, spin encoding magnetization, symmetric Trotter O(dt) training update vs one-sided commutator gap, forward-backward channel adjoint duality, MSE magnetization loss derivative, negative-gradient descent, and the SM Eqs. (S8)–(S9) spectral metastability plateau bound, while auditing the dissipative-Ising MPS classification simulations (Figs. 2–3) separately at the boundary.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Main text pp. 2–3, Fig. 1, Eqs. (1)–(2); SM Sec. I, Eqs. (S1)–(S2)",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "statement": "The finite-width feed-forward QNN propagates layer density matrices via the reduced layer channel Tr_1[G (rho tensor |0><0|) G^dagger], which admits an exact trace-preserving Kraus representation sum_a K_a rho K_a^dagger, and absorbing SWAP converts Tr_1[(SWAP * W)(rho tensor |0><0|)(SWAP * W)^dagger] into Tr_2[W (rho tensor |0><0|) W^dagger]."
+    },
+    {
+      "id": "c002",
+      "locator": "Main text p. 2, Eq. (2); SM Sec. I, pp. 1–2",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "circuit"
+      ],
+      "statement": "Expanding the collision-model unitary exp(-i dt H tensor I - i sqrt(dt) V) with V = J tensor sigma_raise + J^dagger tensor sigma_lower on rho tensor |0><0| to order dt yields zeroth-order state rho, vanishing O(sqrt(dt)) term, and exact O(dt) trace-zero Lindblad generator L(rho) = -i[H, rho] + J rho J^dagger - (1/2){J^dagger J, rho}; sequential W-perceptron composition sums the first-order generators (with confirmed erratum e001 on the printed sigma^+ = sigma^x + i sigma^y definition on p. 2)."
+    },
+    {
+      "id": "c003",
+      "locator": "Main text p. 3, Eq. (3); SM Sec. II, Eqs. (S3)–(S7), pp. 5–7",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Spin input encoding |psi(theta)> = cos(theta/2)|0> + sin(theta/2)|1> is normalized with z-magnetization (1/2) cos(theta). Symmetric Trotter update matches exp(-i s (A+B)) through O(s^2) = O(dt) (eliminating the one-sided commutator gap (1/2)[B, A]); forward and backward channels obey exact Hilbert-Schmidt adjoint duality Tr[sigma E(rho)] = Tr[E^dagger(sigma) rho], MSE loss Eq. (3) obeys exact derivative Eq. (S5), and negative-gradient updates yield non-positive directional loss derivative."
+    },
+    {
+      "id": "c004",
+      "locator": "Main text pp. 2–4, Figs. 2–3; SM Sec. IV, Eqs. (S8)–(S9), pp. 11–12",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "statement": "In the biorthonormal Lindbladian eigenbasis expansion rho_t = rho_ss + sum_{slow} e^{t lambda_k} M_k + sum_{fast} e^{t mu_k} N_k with -1/tau <= lambda_k <= 0 and Re(mu_k) <= -1/tau', the distance to the metastable manifold rho_meta = rho_ss + sum_{slow} M_k obeys ||rho_t - rho_meta|| <= (1 - e^{-t/tau}) sum ||M_k|| + e^{-t/tau'} sum ||N_k||, quantifying the metastable plateau in tau' << t << tau (while dissipative-Ising MPS classification curves for W = 4, 20, 40 in Figs. 2–3 are numerical findings audited at the boundary)."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_eq_kraus",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Kraus decomposition Tr_1[G (rho tensor |v0><v0|) G^dagger] = sum_a K_a rho K_a^dagger."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Trace preservation of the reduced layer channel for any isometric/unitary gate G."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceLeft_swap_conj",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact SWAP-absorption identity converting Tr_1[(SWAP * W) M (SWAP * W)^dagger] to Tr_2[W M W^dagger]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise_identities",
+      "claims": [
+        "c002"
+      ],
+      "note": "Algebraic identities for the normalized ladder operators |1><0| and |0><1| acting on |0><0|."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen_trace_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact trace-zero property Tr[L(rho)] = 0 of the Lindblad generator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.collision_exact_lindblad_coefficients",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact s^0, s^1 (= 0), and s^2 (= L(rho)) collision-model expansion coefficients through O(dt)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.sequential_first_order_lindblad_sum",
+      "claims": [
+        "c002"
+      ],
+      "note": "Trace-zero first-order Lindblad sum across W sequential local perceptron gates."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.initSpinState_norm_and_magnetization",
+      "claims": [
+        "c003"
+      ],
+      "note": "Unit norm and z-magnetization (1/2) cos(theta) of |psi(theta)> = cos(theta/2)|0> + sin(theta/2)|1>."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.symmetric_update_matches_sum_to_dt",
+      "claims": [
+        "c003"
+      ],
+      "note": "SM Eq. (S3): symmetric Trotterized gate update agrees with exp(-i s (A+B)) through O(s^2) = O(dt)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.onesided_update_commutator_gap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact O(s^2) commutator error (1/2)[B, A] of a naive one-sided update."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.forward_backward_adjoint_duality",
+      "claims": [
+        "c003"
+      ],
+      "note": "SM Eqs. (S2)/(S6): Hilbert-Schmidt adjoint duality Tr[sigma E(rho)] = Tr[E^dagger(sigma) rho]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss_hasDerivAt",
+      "claims": [
+        "c003"
+      ],
+      "note": "Main Eq. (3) & SM Eq. (S5): exact derivative (2/P) sum_x (pred_x - target_x) dpred_x of the magnetization MSE loss."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.negative_gradient_descent_nonpos",
+      "claims": [
+        "c003"
+      ],
+      "note": "SM p. 6: negative-gradient parameter update yields directional derivative -sum g_alpha^2 <= 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.metastability_spectral_plateau_bound",
+      "claims": [
+        "c004"
+      ],
+      "note": "SM Eqs. (S8)–(S9): exact spectral metastability plateau error bound (1 - e^{-t/tau}) sum ||M_k|| + e^{-t/tau'} sum ||N_k||."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus_eq_two_lower",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Erratum e001 algebraic identity: printed sigma^+ = sigma^x + i sigma^y equals 2 |0><1| = 2 sigma_lower, annihilating |0><0| and producing factor 4 on (sigma^+)^dagger |0><0| sigma^+."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_printed_sigmaPlus_dissipator",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Erratum e001 symbolic proof: substituting printed sigma^+ = sigma^x + i sigma^y yields 4 (J^dagger rho J - (1/2){J J^dagger, rho}) instead of J rho J^dagger - (1/2){J^dagger J, rho}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_concrete_2x2_witness",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Erratum e001 explicit 2x2 witness: for J = |1><0| and rho = |0><0|, the true Lindblad dissipator is |1><1| - |0><0| != 0 while the printed sigma^+ dissipator is identically 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss_nonneg",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Supporting definition / matrix-channel helper (magLoss_nonneg)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron_mul",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Supporting definition / matrix-channel helper (matKron_mul)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight_matKron",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Supporting definition / matrix-channel helper (ptraceRight_matKron)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Supporting single-qubit Pauli/ladder matrices, bipartite partial traces, Kronecker product, SWAP matrix, second-order exponential jet, and loss definitions.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Symbolic and explicit 2x2 counterexample witnesses confirming erratum e001 on the printed sigma^+ = sigma^x + i sigma^y ladder operator.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Main text p. 2 defines the ancilla ladder operator as sigma^+ = sigma^x + i sigma^y while p. 3 fixes sigma^z |0> = +|0> via |psi(theta)> = cos(theta/2)|0> + sin(theta/2)|1> with m_z = (1/2) cos(theta). In that basis sigma^x + i sigma^y = 2 |0><1| omits the 1/2 normalization (scaling the dissipator by 4) and annihilates |0> instead of mapping |0> to |1> (swapping J and J^dagger).",
+      "source": {
+        "locator": "Main text p. 2 (Eq. (2) collision derivation) and p. 3 (initial spin encoding)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2408.10765v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Symbolically, substituting V_printed = J tensor (sigma^x + i sigma^y) + J^dagger tensor (sigma^x - i sigma^y) into Tr_2[V rho0 V - (1/2){V^2, rho0}] with rho0 = rho tensor |0><0| yields 4 (J^dagger rho J - (1/2){J J^dagger, rho}) instead of J rho J^dagger - (1/2){J^dagger J, rho}. Concretely, for J = |1><0| and rho = |0><0|, the true Lindblad dissipator equals |1><1| - |0><0| != 0 whereas the printed formula evaluates to 0. Replacing sigma^+ by (sigma^x - i sigma^y)/2 = |1><0| restores Eq. (2) verbatim."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MetastabQNN24/LayerChannelAndLindblad.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus_eq_two_lower"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MetastabQNN24/LayerChannelAndLindblad.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_printed_sigmaPlus_dissipator"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MetastabQNN24/LayerChannelAndLindblad.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_concrete_2x2_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Reduced layer channel Kraus/trace representation and SWAP absorption (Eqs. (1)–(2), (S1)–(S2)), exact O(dt) collision-model Lindblad expansion (Eq. (2)), spin encoding and symmetric Trotter / adjoint-channel training gradient (Eq. (3), (S3)–(S7)), and spectral metastability plateau error bound (Eqs. (S8)–(S9)).",
+      "boundary": "Claims c001–c003 are proved in full on finite-dimensional complex matrices with confirmed erratum e001 on p. 2's sigma^+ = sigma^x + i sigma^y definition. Claim c004 proves the exact biorthonormal spectral plateau bound (1 - e^{-t/tau}) sum ||M_k|| + e^{-t/tau'} sum ||N_k|| from SM Eqs. (S8)–(S9), while existence of the dissipative-Ising spectral separation tau' << tau and Figs. 2–3 MPS/MPO bimodal classification histograms for W = 4, 20, 40 are empirical numerical simulations outside analytic proof.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.collision_exact_lindblad_coefficients",
+          "coverage": "full",
+          "note": "Exact s^0, s^1=0, and s^2=L(rho) collision-model Lindblad coefficients (with erratum e001 confirmed)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.forward_backward_adjoint_duality",
+          "coverage": "full",
+          "note": "Exact Hilbert-Schmidt adjoint duality of forward and backward channels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.initSpinState_norm_and_magnetization",
+          "coverage": "full",
+          "note": "Unit norm and (1/2) cos(theta) magnetization of input encoding."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_eq_kraus",
+          "coverage": "full",
+          "note": "Exact Kraus representation of the reduced layer channel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_trace",
+          "coverage": "full",
+          "note": "Exact trace preservation for unitary/isometric G."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen_trace_zero",
+          "coverage": "full",
+          "note": "Exact trace-zero property of the Lindblad generator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss_hasDerivAt",
+          "coverage": "full",
+          "note": "Exact first-order derivative Eq. (S5) of magnetization MSE loss Eq. (3)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.metastability_spectral_plateau_bound",
+          "coverage": "restricted",
+          "note": "Exact spectral plateau error bound Eqs. (S8)–(S9) proved for arbitrary slow/fast biorthonormal decomposition; dissipative-Ising MPS numerical classification histograms (Figs. 2–3) are empirical boundary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.negative_gradient_descent_nonpos",
+          "coverage": "full",
+          "note": "Non-positive directional loss derivative under negative-gradient update."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.onesided_update_commutator_gap",
+          "coverage": "full",
+          "note": "Exact O(s^2) commutator error (1/2)[B, A] of one-sided update."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceLeft_swap_conj",
+          "coverage": "full",
+          "note": "Exact SWAP absorption identity converting Tr_1 to Tr_2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.sequential_first_order_lindblad_sum",
+          "coverage": "full",
+          "note": "Trace-zero sequential W-perceptron first-order generator sum."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.symmetric_update_matches_sum_to_dt",
+          "coverage": "full",
+          "note": "SM Eq. (S3) symmetric Trotter update matches exp(-i s(A+B)) through O(s^2)=O(dt)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Small-step dt -> 0 collision-model expansion (O(sqrt(dt)) cancellation and O(dt) Lindblad term) and metastable timescale separation tau' << t << tau plateau decay.",
+      "boundary": "Exact order-by-order expansion through s^2 = dt (c002) and exact exponential plateau bound in t/tau and t/tau' (c004) are proved; finite-width W-scaling of the dissipative-Ising spectral gap is observed numerically in MPS simulations rather than proved analytically.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.collision_exact_lindblad_coefficients",
+          "coverage": "full",
+          "note": "Exact O(sqrt(dt))=0 and O(dt)=L(rho) expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.metastability_spectral_plateau_bound",
+          "coverage": "restricted",
+          "note": "Exact (1 - e^{-t/tau}) and e^{-t/tau'} plateau rates proved; Ising gap scaling with width W is numerical."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Layered feed-forward QNN unitary circuit architecture (Fig. 1, local two-layer perceptron gates G_k, SWAP-absorbed collision unitary W, sequential W-perceptron layer composition).",
+      "boundary": "Formalizes the exact finite-dimensional layer unitary G, ancilla initialization |0><0|, SWAP absorption, local collision unitary, and sequential W-perceptron first-order Lindblad sum; gate compilation of multi-qubit Ising perceptrons into native hardware primitives is not claimed by the paper.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.collision_exact_lindblad_coefficients",
+          "coverage": "full",
+          "note": "Exact collision-unitary to Lindblad reduction."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_eq_kraus",
+          "coverage": "full",
+          "note": "Exact reduced channel of the two-layer QNN unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceLeft_swap_conj",
+          "coverage": "full",
+          "note": "Exact SWAP absorption in the layered circuit."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.sequential_first_order_lindblad_sum",
+          "coverage": "full",
+          "note": "Sequential composition of W local perceptron gates."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper analyzes open-system dynamics, training gradients, and emergent metastability in a proof-of-principle dissipative-Ising QNN without proving sample-, query-, or gate-complexity theorems."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "c4b63ff46149d34aabac4c10fd431c55eac920c1",
+    "note": "All 4 claim groups (c001–c004) and 20 compiled declarations across LayerChannelAndLindblad.lean and TrainingGradientAndMetastability.lean were reviewed at the same Lean commit with MetastabQNN24Consumer. Confirmed erratum e001 and the numerical boundary of Figs. 2–3 MPS dissipative-Ising simulations are explicitly documented."
+  }
+}

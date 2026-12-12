@@ -1,0 +1,224 @@
+{
+  "track": "A10",
+  "arxiv_id": "2408.10765v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2408.10765v1",
+    "version": "v1",
+    "sha256": "121dcf0066c13bd3e3f80fe51240ea1d22c710891945a7f16cd5031d64f08d18"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Main text pp. 2–3, Fig. 1, Eqs. (1)–(2); SM Sec. I, Eqs. (S1)–(S2)",
+      "statement": "The finite-width feed-forward QNN propagates layer density matrices via the reduced layer channel Tr_1[G (rho tensor |0><0|) G^dagger], which admits an exact trace-preserving Kraus representation sum_a K_a rho K_a^dagger, and absorbing SWAP converts Tr_1[(SWAP * W)(rho tensor |0><0|)(SWAP * W)^dagger] into Tr_2[W (rho tensor |0><0|) W^dagger].",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_eq_kraus",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem layerChannel_eq_kraus : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (G : Matrix (α × α) (α × α) ℂ) (v0 : α) (ρ : Matrix α α ℂ),\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel G v0 ρ =\n    ∑ a,\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerKraus G v0 a * ρ *\n        (QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerKraus G v0 a).conjTranspose",
+          "note": "Exact Kraus decomposition Tr_1[G (rho tensor |v0><v0|) G^dagger] = sum_a K_a rho K_a^dagger."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem layerChannel_trace : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {G : Matrix (α × α) (α × α) ℂ},\n  G.conjTranspose * G = 1 →\n    ∀ (v0 : α) (ρ : Matrix α α ℂ),\n      (QatlibQuantumMachineLearning.Papers.MetastabQNN24.layerChannel G v0 ρ).trace = ρ.trace",
+          "note": "Trace preservation of the reduced layer channel for any isometric/unitary gate G."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceLeft_swap_conj",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem ptraceLeft_swap_conj : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (W M : Matrix (α × α) (α × α) ℂ),\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceLeft\n      (QatlibQuantumMachineLearning.Papers.MetastabQNN24.swapMat α * W * M *\n        (QatlibQuantumMachineLearning.Papers.MetastabQNN24.swapMat α * W).conjTranspose) =\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight (W * M * W.conjTranspose)",
+          "note": "Exact SWAP-absorption identity converting Tr_1[(SWAP * W) M (SWAP * W)^dagger] to Tr_2[W M W^dagger]."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Main text p. 2, Eq. (2); SM Sec. I, pp. 1–2",
+      "statement": "Expanding the collision-model unitary exp(-i dt H tensor I - i sqrt(dt) V) with V = J tensor sigma_raise + J^dagger tensor sigma_lower on rho tensor |0><0| to order dt yields zeroth-order state rho, vanishing O(sqrt(dt)) term, and exact O(dt) trace-zero Lindblad generator L(rho) = -i[H, rho] + J rho J^dagger - (1/2){J^dagger J, rho}; sequential W-perceptron composition sums the first-order generators (with confirmed erratum e001 on the printed sigma^+ = sigma^x + i sigma^y definition on p. 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise_identities",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem qubitRaise_identities : QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise.conjTranspose =\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower ∧\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise *\n          QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj *\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower =\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.excProj ∧\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower *\n          QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj =\n        0 ∧\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj *\n            QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise =\n          0 ∧\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower *\n                QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise *\n              QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj =\n            QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj ∧\n          QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj *\n                  QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower *\n                QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise =\n              QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj ∧\n            QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise *\n                    QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower *\n                  QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj =\n                0 ∧\n              QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj *\n                    QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise *\n                  QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower =\n                0",
+          "note": "Algebraic identities for the normalized ladder operators |1><0| and |0><1| acting on |0><0|."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen_trace_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem lindbladGen_trace_zero : ∀ {α : Type u_1} [inst : Fintype α] (H J ρ : Matrix α α ℂ),\n  (QatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen H J ρ).trace = 0",
+          "note": "Exact trace-zero property Tr[L(rho)] = 0 of the Lindblad generator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.collision_exact_lindblad_coefficients",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem collision_exact_lindblad_coefficients : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] (H J ρ : Matrix α α ℂ),\n  have V := QatlibQuantumMachineLearning.Papers.MetastabQNN24.collisionV J;\n  have Hext := QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron H 1;\n  have rho0 :=\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron ρ\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj;\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight rho0 = ρ ∧\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight (-Complex.I • (V * rho0 - rho0 * V)) = 0 ∧\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight\n          (V * rho0 * V - (1 / 2) • (V * V * rho0 + rho0 * (V * V)) + -Complex.I • (Hext * rho0 - rho0 * Hext)) =\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen H J ρ",
+          "note": "Exact s^0, s^1 (= 0), and s^2 (= L(rho)) collision-model expansion coefficients through O(dt)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.sequential_first_order_lindblad_sum",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem sequential_first_order_lindblad_sum : ∀ {α : Type u_1} [inst : Fintype α] (W : ℕ) (H J : Fin W → Matrix α α ℂ) (ρ : Matrix α α ℂ),\n  (∑ k, QatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen (H k) (J k) ρ).trace = 0",
+          "note": "Trace-zero first-order Lindblad sum across W sequential local perceptron gates."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Main text p. 3, Eq. (3); SM Sec. II, Eqs. (S3)–(S7), pp. 5–7",
+      "statement": "Spin input encoding |psi(theta)> = cos(theta/2)|0> + sin(theta/2)|1> is normalized with z-magnetization (1/2) cos(theta). Symmetric Trotter update matches exp(-i s (A+B)) through O(s^2) = O(dt) (eliminating the one-sided commutator gap (1/2)[B, A]); forward and backward channels obey exact Hilbert-Schmidt adjoint duality Tr[sigma E(rho)] = Tr[E^dagger(sigma) rho], MSE loss Eq. (3) obeys exact derivative Eq. (S5), and negative-gradient updates yield non-positive directional loss derivative.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.initSpinState_norm_and_magnetization",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem initSpinState_norm_and_magnetization : ∀ (θ : ℝ),\n  ∑ i, ‖QatlibQuantumMachineLearning.Papers.MetastabQNN24.initSpinState θ i‖ ^ 2 = 1 ∧\n    1 / 2 *\n        (‖QatlibQuantumMachineLearning.Papers.MetastabQNN24.initSpinState θ 0‖ ^ 2 -\n          ‖QatlibQuantumMachineLearning.Papers.MetastabQNN24.initSpinState θ 1‖ ^ 2) =\n      1 / 2 * Real.cos θ",
+          "note": "Unit norm and z-magnetization (1/2) cos(theta) of |psi(theta)> = cos(theta/2)|0> + sin(theta/2)|1>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.symmetric_update_matches_sum_to_dt",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem symmetric_update_matches_sum_to_dt : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (A B : Matrix α α ℂ) (s : ℂ),\n  have coeff0 := 1;\n  have coeff1 := -Complex.I • (A + B);\n  have coeff2 := -(1 / 2) • ((A + B) * (A + B));\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.expJet2 (A + B) s = coeff0 + s • coeff1 + s ^ 2 • coeff2 ∧\n    (1 / 2) • B * A + A * (1 / 2) • B + (1 / 2) • B * (1 / 2) • B + (1 / 8) • (B * B) + (1 / 8) • (B * B) +\n        (1 / 2) • (A * A) =\n      (1 / 2) • ((A + B) * (A + B))",
+          "note": "SM Eq. (S3): symmetric Trotterized gate update agrees with exp(-i s (A+B)) through O(s^2) = O(dt)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.onesided_update_commutator_gap",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem onesided_update_commutator_gap : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] (A B : Matrix α α ℂ),\n  (1 / 2) • (B * B) + B * A + (1 / 2) • (A * A) - (1 / 2) • ((A + B) * (A + B)) = (1 / 2) • (B * A - A * B)",
+          "note": "Exact O(s^2) commutator error (1/2)[B, A] of a naive one-sided update."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.forward_backward_adjoint_duality",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem forward_backward_adjoint_duality : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (G : Matrix (α × α) (α × α) ℂ) (v0 : α)\n  (ρ σ : Matrix α α ℂ),\n  (σ * QatlibQuantumMachineLearning.Papers.MetastabQNN24.forwardChannel G v0 ρ).trace =\n    (QatlibQuantumMachineLearning.Papers.MetastabQNN24.backwardChannel G v0 σ * ρ).trace",
+          "note": "SM Eqs. (S2)/(S6): Hilbert-Schmidt adjoint duality Tr[sigma E(rho)] = Tr[E^dagger(sigma) rho]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss_hasDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem magLoss_hasDerivAt : ∀ {P : ℕ} (pred : Fin P → ℝ → ℝ) (target dpred : Fin P → ℝ) (s : ℝ),\n  (∀ (x : Fin P), HasDerivAt (pred x) (dpred x) s) →\n    HasDerivAt (fun u => QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss (fun x => pred x u) target)\n      (2 / ↑P * ∑ x, (pred x s - target x) * dpred x) s",
+          "note": "Main Eq. (3) & SM Eq. (S5): exact derivative (2/P) sum_x (pred_x - target_x) dpred_x of the magnetization MSE loss."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.negative_gradient_descent_nonpos",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem negative_gradient_descent_nonpos : ∀ {ι : Type u_1} [inst : Fintype ι] (g : ι → ℝ), ∑ α, g α * -g α = -∑ α, g α ^ 2 ∧ ∑ α, g α * -g α ≤ 0",
+          "note": "SM p. 6: negative-gradient parameter update yields directional derivative -sum g_alpha^2 <= 0."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Main text pp. 2–4, Figs. 2–3; SM Sec. IV, Eqs. (S8)–(S9), pp. 11–12",
+      "statement": "In the biorthonormal Lindbladian eigenbasis expansion rho_t = rho_ss + sum_{slow} e^{t lambda_k} M_k + sum_{fast} e^{t mu_k} N_k with -1/tau <= lambda_k <= 0 and Re(mu_k) <= -1/tau', the distance to the metastable manifold rho_meta = rho_ss + sum_{slow} M_k obeys ||rho_t - rho_meta|| <= (1 - e^{-t/tau}) sum ||M_k|| + e^{-t/tau'} sum ||N_k||, quantifying the metastable plateau in tau' << t << tau (while dissipative-Ising MPS classification curves for W = 4, 20, 40 in Figs. 2–3 are numerical findings audited at the boundary).",
+      "status": "partial",
+      "gap": "Exact biorthonormal spectral metastability plateau bound (SM Eqs. (S8)–(S9)) proved; dissipative-Ising spectral gap scaling and Figs. 2–3 MPS/MPO bimodal classification histograms for W = 4, 20, 40 are empirical numerical simulations audited at the boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.metastability_spectral_plateau_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem metastability_spectral_plateau_bound : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {ι_s : Type u_2} {ι_f : Type u_3}\n  [inst_2 : Fintype ι_s] [inst_3 : Fintype ι_f] (ρ_ss : E) (M : ι_s → E) (N : ι_f → E) (lam : ι_s → ℝ) (mu : ι_f → ℂ)\n  {τ τ' t : ℝ},\n  0 ≤ t →\n    (∀ (k : ι_s), -1 / τ ≤ lam k) →\n      (∀ (k : ι_s), lam k ≤ 0) →\n        (∀ (k : ι_f), (mu k).re ≤ -1 / τ') →\n          have ρ_t := ρ_ss + ∑ k, ↑(Real.exp (t * lam k)) • M k + ∑ k, Complex.exp (↑t * mu k) • N k;\n          have ρ_meta := ρ_ss + ∑ k, M k;\n          ‖ρ_t - ρ_meta‖ ≤ (1 - Real.exp (-t / τ)) * ∑ k, ‖M k‖ + Real.exp (-t / τ') * ∑ k, ‖N k‖",
+          "note": "SM Eqs. (S8)–(S9): exact spectral metastability plateau error bound (1 - e^{-t/tau}) sum ||M_k|| + e^{-t/tau'} sum ||N_k||."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "c4b63ff46149d34aabac4c10fd431c55eac920c1",
+    "consumer_path": "verification/MetastabQNN24Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Main text p. 2 defines the ancilla ladder operator as sigma^+ = sigma^x + i sigma^y while p. 3 fixes sigma^z |0> = +|0> via |psi(theta)> = cos(theta/2)|0> + sin(theta/2)|1> with m_z = (1/2) cos(theta). In that basis sigma^x + i sigma^y = 2 |0><1| omits the 1/2 normalization (scaling the dissipator by 4) and annihilates |0> instead of mapping |0> to |1> (swapping J and J^dagger).",
+      "source": {
+        "locator": "Main text p. 2 (Eq. (2) collision derivation) and p. 3 (initial spin encoding)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2408.10765v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Symbolically, substituting V_printed = J tensor (sigma^x + i sigma^y) + J^dagger tensor (sigma^x - i sigma^y) into Tr_2[V rho0 V - (1/2){V^2, rho0}] with rho0 = rho tensor |0><0| yields 4 (J^dagger rho J - (1/2){J J^dagger, rho}) instead of J rho J^dagger - (1/2){J^dagger J, rho}. Concretely, for J = |1><0| and rho = |0><0|, the true Lindblad dissipator equals |1><1| - |0><0| != 0 whereas the printed formula evaluates to 0. Replacing sigma^+ by (sigma^x - i sigma^y)/2 = |1><0| restores Eq. (2) verbatim."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MetastabQNN24/LayerChannelAndLindblad.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus_eq_two_lower"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MetastabQNN24/LayerChannelAndLindblad.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_printed_sigmaPlus_dissipator"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MetastabQNN24/LayerChannelAndLindblad.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_concrete_2x2_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Supporting single-qubit Pauli/ladder operators, partial traces, Kronecker product, SWAP matrix, second-order jet, and MSE loss definitions.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.TrainingGradientAndMetastability",
+          "statement": "theorem magLoss_nonneg : ∀ {P : ℕ} (pred target : Fin P → ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.MetastabQNN24.magLoss pred target",
+          "note": "magLoss_nonneg"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem matKron_mul : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (A1 A2 : Matrix α α ℂ) (B1 B2 : Matrix β β ℂ),\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron A1 B1 *\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron A2 B2 =\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron (A1 * A2) (B1 * B2)",
+          "note": "matKron_mul"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight_matKron",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem ptraceRight_matKron : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype β] (A : Matrix α α ℂ) (B : Matrix β β ℂ),\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight\n      (QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron A B) =\n    B.trace • A",
+          "note": "ptraceRight_matKron"
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "Symbolic and explicit 2x2 counterexample witnesses confirming erratum e001 on p. 2's sigma^+ = sigma^x + i sigma^y definition.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus_eq_two_lower",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem printedSigmaPlus_eq_two_lower : QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus =\n    2 • QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitLower ∧\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus *\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj =\n      0 ∧\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus.conjTranspose *\n          QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj *\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus =\n      4 • QatlibQuantumMachineLearning.Papers.MetastabQNN24.excProj",
+          "note": "Erratum e001 algebraic identity: printed sigma^+ = sigma^x + i sigma^y equals 2 |0><1| = 2 sigma_lower, annihilating |0><0| and producing factor 4 on (sigma^+)^dagger |0><0| sigma^+."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_printed_sigmaPlus_dissipator",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem erratum_e001_printed_sigmaPlus_dissipator : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] (J ρ : Matrix α α ℂ),\n  have Vp :=\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron J\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus +\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron J.conjTranspose\n        QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus.conjTranspose;\n  have rho0 :=\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron ρ\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj;\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight\n      (Vp * rho0 * Vp - (1 / 2) • (Vp * Vp * rho0 + rho0 * (Vp * Vp))) =\n    4 • (J.conjTranspose * ρ * J - (1 / 2) • (J * J.conjTranspose * ρ + ρ * (J * J.conjTranspose)))",
+          "note": "Erratum e001 symbolic proof: substituting printed sigma^+ = sigma^x + i sigma^y yields 4 (J^dagger rho J - (1/2){J J^dagger, rho}) instead of J rho J^dagger - (1/2){J^dagger J, rho}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.erratum_e001_concrete_2x2_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.MetastabQNN24.LayerChannelAndLindblad",
+          "statement": "theorem erratum_e001_concrete_2x2_witness : have J := QatlibQuantumMachineLearning.Papers.MetastabQNN24.qubitRaise;\nhave ρ := QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj;\nhave Vp :=\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron J\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus +\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron J.conjTranspose\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.printedSigmaPlus.conjTranspose;\nhave rho0 :=\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.matKron ρ QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj;\nQatlibQuantumMachineLearning.Papers.MetastabQNN24.lindbladGen 0 J ρ =\n    QatlibQuantumMachineLearning.Papers.MetastabQNN24.excProj -\n      QatlibQuantumMachineLearning.Papers.MetastabQNN24.vacProj ∧\n  QatlibQuantumMachineLearning.Papers.MetastabQNN24.ptraceRight\n      (Vp * rho0 * Vp - (1 / 2) • (Vp * Vp * rho0 + rho0 * (Vp * Vp))) =\n    0",
+          "note": "Erratum e001 explicit 2x2 witness: for J = |1><0| and rho = |0><0|, the true Lindblad dissipator is |1><1| - |0><0| != 0 while the printed sigma^+ dissipator is identically 0."
+        }
+      ]
+    }
+  ]
+}

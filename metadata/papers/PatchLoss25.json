@@ -15,7 +15,7 @@
     "version": "v2",
     "sha256": "334a314702ed0afedb57320ff68925a6b338812482928c8b49600c1ffaa4b9e2"
   },
-  "summary": "A distributed classifier averages patch outputs before applying its loss. Two applications of the chain rule expose the separate effects of readout curvature and loss curvature. Derivative supports quantify the effect of shared parameters. The reported eigenvalue trends come from trained models.",
+  "summary": "A distributed classifier averages patch outputs from depth-d 8-qubit hardware-efficient circuits before rescaling by 100 and applying softmax cross-entropy loss. The implementation proves the two-term Hessian decomposition, independent-block vanishing, parameter-sharing bounds, exact gate/parameter counts, full gate-level unitarity and C^2 smoothness of the Figure A1 8-qubit circuit with {X_0..X_4, Z_0..Z_4} readout, and exact gradient/Hessian formulas and uniform operator-norm bounds for the c=100 scaled softmax cross-entropy loss.",
   "claims": [
     {
       "id": "c001",
@@ -132,6 +132,143 @@
         "c005"
       ],
       "note": "Counts the independent patch slots and adds the image-grid bias parameters exactly once."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.rxGate_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Single-qubit R_x(theta) rotation gate is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.ryGate_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Single-qubit R_y(theta) rotation gate is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.productLayer8_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Parallel layer of 8 single-qubit unitaries is unitary on Reg 8."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.czRing8_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Periodic 8-qubit nearest-neighbor CZ ring (Appendix A) is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.v1Block_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix A entangling block V_1(theta_x, theta_y) is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.v2Block_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix A final block V_2(theta_x, theta_y) omitting CZ ring is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.wBlock_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Appendix A / Fig. A1(b) data-encoding block W (two 6-layer rotation sequences + CZ ring) is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit_unitary",
+      "claims": [
+        "c006"
+      ],
+      "note": "Full depth-d Figure A1 8-qubit patch ansatz parametrized by TrainSlot d is unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.readoutObs_isHermitian_and_sq_one",
+      "claims": [
+        "c006"
+      ],
+      "note": "Each of the ten §3.1 readout observables {X_0..X_4, Z_0..Z_4} is Hermitian and involutive."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout_abs_le_one",
+      "claims": [
+        "c006"
+      ],
+      "note": "Every component of the 10-class patch readout lies in [-1, 1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit_entry_contDiff",
+      "claims": [
+        "c006"
+      ],
+      "note": "Every matrix entry of the depth-d 8-qubit patch circuit is C^2-smooth in angles and features/biases."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout_contDiff",
+      "claims": [
+        "c006"
+      ],
+      "note": "The full 10-observable patch readout vector is C^2-smooth, discharging the regularity hypotheses of PatchHessian."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb_pos_and_sum",
+      "claims": [
+        "c006"
+      ],
+      "note": "Scaled softmax probabilities are strictly positive and sum to 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_eq_neg_log_softmax",
+      "claims": [
+        "c006"
+      ],
+      "note": "Scaled cross-entropy loss equals -log(softmax(c * y)_label) (Eq. (3), §3.1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_contDiff",
+      "claims": [
+        "c006"
+      ],
+      "note": "Scaled softmax cross-entropy loss is C^2-smooth everywhere on K -> R."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_fderiv",
+      "claims": [
+        "c006",
+        "c004"
+      ],
+      "note": "Exact Fréchet gradient of scaled softmax cross-entropy: c * (softmax(c*y) - e_label)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_hessian",
+      "claims": [
+        "c006",
+        "c004"
+      ],
+      "note": "Exact Fréchet Hessian of scaled softmax cross-entropy: c^2 * Cov_{k~p}(u_k, v_k)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_deriv_bounds",
+      "claims": [
+        "c006",
+        "c004"
+      ],
+      "note": "Uniform global operator-norm bounds ||D L|| <= 2|c|, ||D^2 L|| <= 2 c^2, and positive semidefiniteness of the softmax cross-entropy Hessian."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_qnn_scaled_ce_hessian",
+      "claims": [
+        "c006",
+        "c004"
+      ],
+      "note": "End-to-end §3.1 distributed QNN Hessian theorem connecting depth-d 8-qubit Figure A1 circuits, {X_0..X_4, Z_0..Z_4} readout, patch averaging, and c=100 softmax cross-entropy with explicit global constants 200 and 20000."
     }
   ],
   "supplemental_results": [],
@@ -140,9 +277,14 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Averaged-patch gradient, Hessian and independent-block reduction, plus the interpretation of sharing.",
-      "boundary": "The differential identities hold for general vector outputs. Same-block support permits a nonzero term and does not force it. The training spectra are empirical.",
+      "target": "Averaged-patch gradient, Hessian and independent-block reduction, loss-derivative bounds, and the interpretation of sharing.",
+      "boundary": "The differential identities (c001-c003), parameter-sharing bounds, and exact c=100 softmax cross-entropy gradient/Hessian formulas and uniform operator-norm bounds (200 and 20000) for the 8-qubit circuit (c004) are proved. Empirical largest-eigenvalue spectra at trained checkpoints (c007, Tables 3 & 5, Fig. 4) remain outside formal proof.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_qnn_scaled_ce_hessian",
+          "coverage": "full",
+          "note": "End-to-end §3.1 distributed QNN Hessian theorem connecting depth-d 8-qubit Figure A1 circuits, {X_0..X_4, Z_0..Z_4} readout, patch averaging, and c=100 softmax cross-entropy with explicit global constants 200 and 20000."
+        },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.independent_patch_hessian",
           "coverage": "full",
@@ -169,6 +311,21 @@
           "note": "A sum supported on s patches with each contribution bounded by A has norm at most |s| A."
         },
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_deriv_bounds",
+          "coverage": "full",
+          "note": "Uniform global operator-norm bounds ||D L|| <= 2|c|, ||D^2 L|| <= 2 c^2, and positive semidefiniteness of the softmax cross-entropy Hessian."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_fderiv",
+          "coverage": "full",
+          "note": "Exact Fréchet gradient of scaled softmax cross-entropy: c * (softmax(c*y) - e_label)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_hessian",
+          "coverage": "full",
+          "note": "Exact Fréchet Hessian of scaled softmax cross-entropy: c^2 * Cov_{k~p}(u_k, v_k)."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.shared_patch_hessian",
           "coverage": "restricted",
           "note": "Replicating the same readout any positive number of times leaves the full Hessian unchanged."
@@ -176,10 +333,15 @@
       ]
     },
     "asymptotic": {
-      "rank": "C",
+      "rank": "B",
       "target": "Changes in curvature with the number of patches under independent and shared parameters.",
-      "boundary": "Finite inequalities expose the inverse linear and quadratic factors and the support counts. Uniform overlap and loss-derivative bounds for a growing family, and largest-eigenvalue decay, are open.",
+      "boundary": "Finite inequalities expose the inverse linear (1/n) and quadratic (1/n^2) factors with explicit global c=100 softmax cross-entropy constants (200 and 20000) and support counts, and show complete sharing leaves the Hessian invariant. Empirical largest-eigenvalue decay across trained MNIST runs (c007, Tables 3 & 5) remains outside proof.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_qnn_scaled_ce_hessian",
+          "coverage": "full",
+          "note": "End-to-end §3.1 distributed QNN Hessian theorem connecting depth-d 8-qubit Figure A1 circuits, {X_0..X_4, Z_0..Z_4} readout, patch averaging, and c=100 softmax cross-entropy with explicit global constants 200 and 20000."
+        },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_hessian_bound",
           "coverage": "restricted",
@@ -191,6 +353,11 @@
           "note": "A sum supported on s patches with each contribution bounded by A has norm at most |s| A."
         },
         {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_deriv_bounds",
+          "coverage": "full",
+          "note": "Uniform global operator-norm bounds ||D L|| <= 2|c|, ||D^2 L|| <= 2 c^2, and positive semidefiniteness of the softmax cross-entropy Hessian."
+        },
+        {
           "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.shared_patch_hessian",
           "coverage": "restricted",
           "note": "Replicating the same readout any positive number of times leaves the full Hessian unchanged."
@@ -198,9 +365,106 @@
       ]
     },
     "circuit": {
-      "rank": "D",
-      "target": "Figure A1 circuit with eight sites, two feature encodings and readout on five sites.",
-      "boundary": "The readouts are differentiable maps. Their realization by the stated unitary architecture is open."
+      "rank": "A",
+      "target": "Figure A1 8-qubit circuit with periodic CZ ring, two feature encodings, 10-observable {X_0..X_4, Z_0..Z_4} readout, c=100 rescaling, softmax, and cross-entropy loss.",
+      "boundary": "The full depth-d 8-qubit Figure A1 circuit (v1Block, v2Block, wBlock, czRing8, TrainSlot d), its unitarity, C^2 smoothness, bounded {X_0..X_4, Z_0..Z_4} readout, c=100 scaled softmax cross-entropy loss, and end-to-end instantiation inside patch_hessian and patch_hessian_bound are fully proved.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.czRing8_unitary",
+          "coverage": "partial_support",
+          "note": "Periodic 8-qubit nearest-neighbor CZ ring (Appendix A) is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_qnn_scaled_ce_hessian",
+          "coverage": "full",
+          "note": "End-to-end §3.1 distributed QNN Hessian theorem connecting depth-d 8-qubit Figure A1 circuits, {X_0..X_4, Z_0..Z_4} readout, patch averaging, and c=100 softmax cross-entropy with explicit global constants 200 and 20000."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit_entry_contDiff",
+          "coverage": "partial_support",
+          "note": "Every matrix entry of the depth-d 8-qubit patch circuit is C^2-smooth in angles and features/biases."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit_unitary",
+          "coverage": "full",
+          "note": "Full depth-d Figure A1 8-qubit patch ansatz parametrized by TrainSlot d is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout_abs_le_one",
+          "coverage": "full",
+          "note": "Every component of the 10-class patch readout lies in [-1, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout_contDiff",
+          "coverage": "full",
+          "note": "The full 10-observable patch readout vector is C^2-smooth, discharging the regularity hypotheses of PatchHessian."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.productLayer8_unitary",
+          "coverage": "partial_support",
+          "note": "Parallel layer of 8 single-qubit unitaries is unitary on Reg 8."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.readoutObs_isHermitian_and_sq_one",
+          "coverage": "partial_support",
+          "note": "Each of the ten §3.1 readout observables {X_0..X_4, Z_0..Z_4} is Hermitian and involutive."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.rxGate_unitary",
+          "coverage": "partial_support",
+          "note": "Single-qubit R_x(theta) rotation gate is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.ryGate_unitary",
+          "coverage": "partial_support",
+          "note": "Single-qubit R_y(theta) rotation gate is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_contDiff",
+          "coverage": "full",
+          "note": "Scaled softmax cross-entropy loss is C^2-smooth everywhere on K -> R."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_deriv_bounds",
+          "coverage": "full",
+          "note": "Uniform global operator-norm bounds ||D L|| <= 2|c|, ||D^2 L|| <= 2 c^2, and positive semidefiniteness of the softmax cross-entropy Hessian."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_eq_neg_log_softmax",
+          "coverage": "full",
+          "note": "Scaled cross-entropy loss equals -log(softmax(c * y)_label) (Eq. (3), §3.1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_fderiv",
+          "coverage": "full",
+          "note": "Exact Fréchet gradient of scaled softmax cross-entropy: c * (softmax(c*y) - e_label)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_hessian",
+          "coverage": "full",
+          "note": "Exact Fréchet Hessian of scaled softmax cross-entropy: c^2 * Cov_{k~p}(u_k, v_k)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb_pos_and_sum",
+          "coverage": "partial_support",
+          "note": "Scaled softmax probabilities are strictly positive and sum to 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.v1Block_unitary",
+          "coverage": "partial_support",
+          "note": "Appendix A entangling block V_1(theta_x, theta_y) is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.v2Block_unitary",
+          "coverage": "partial_support",
+          "note": "Appendix A final block V_2(theta_x, theta_y) omitting CZ ring is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.wBlock_unitary",
+          "coverage": "partial_support",
+          "note": "Appendix A / Fig. A1(b) data-encoding block W (two 6-layer rotation sequences + CZ ring) is unitary."
+        }
+      ]
     },
     "resource": {
       "rank": "A",
@@ -222,7 +486,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
-    "note": "The fixed v2 source and compiled declarations support the two differential terms and resource counts. Parameter sharing is explicit. Numerical eigenvalue trends and gate-level semantics remain open."
+    "library_commit": "b78ced566f7064012e9646260861891e3660af3a",
+    "note": "Batch 18C review against arXiv:2504.19239v2 (27 compiled theorems across 2 modules). Closes c006 completely in PatchCircuitAndLoss.lean: constructs the exact depth-d 8-qubit Figure A1 circuit (v1Block, v2Block, wBlock, czRing8) parametrized by TrainSlot d, proves unitarity, C^2 smoothness, and boundedness |y_k| <= 1 for the 10-class {X_0..X_4, Z_0..Z_4} readout, formalizes the c=100 scaled softmax cross-entropy loss with exact gradient, PSD Hessian, and global operator-norm bounds (200 and 20000), and instantiates PatchHessian end-to-end. Empirical MNIST training spectra (c007, Tables 3 & 5, Fig. 4) remain outside formal proof. Score derived by score_paper.py: math=B, asymptotic=B, circuit=A, resource=A."
   }
 }

@@ -76,6 +76,30 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.shared_patch_hessian",
           "note": "Replicating the same readout any positive number of times leaves the full Hessian unchanged.",
           "statement": "theorem shared_patch_hessian : ∀ {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (ι : Type u_4) [inst_4 : Fintype ι] [Nonempty ι] (f : E → F) (C : F → ℝ),\n  fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean fun x => f)) =\n    fderiv ℝ (fderiv ℝ (C ∘ f))"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_fderiv",
+          "note": "Exact Fréchet gradient of scaled softmax cross-entropy: c * (softmax(c*y) - e_label).",
+          "statement": "theorem scaledCrossEntropyLoss_fderiv : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y v : K → ℝ),\n  (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label) y) v =\n    c * (∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * v k - v label)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_hessian",
+          "note": "Exact Fréchet Hessian of scaled softmax cross-entropy: c^2 * Cov_{k~p}(u_k, v_k).",
+          "statement": "theorem scaledCrossEntropyLoss_hessian : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y u v : K → ℝ),\n  ((fderiv ℝ (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)) y) u) v =\n    c ^ 2 *\n      (∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * u k * v k -\n        (∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * u k) *\n          ∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * v k)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_deriv_bounds",
+          "note": "Uniform global operator-norm bounds ||D L|| <= 2|c|, ||D^2 L|| <= 2 c^2, and positive semidefiniteness of the softmax cross-entropy Hessian.",
+          "statement": "theorem scaledCrossEntropyLoss_deriv_bounds : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y : K → ℝ),\n  ‖fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label) y‖ ≤ 2 * |c| ∧\n    ‖fderiv ℝ (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)) y‖ ≤\n        2 * c ^ 2 ∧\n      ∀ (u : K → ℝ),\n        0 ≤\n          ((fderiv ℝ (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)) y) u) u"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_qnn_scaled_ce_hessian",
+          "note": "End-to-end §3.1 distributed QNN Hessian theorem connecting depth-d 8-qubit Figure A1 circuits, {X_0..X_4, Z_0..Z_4} readout, patch averaging, and c=100 softmax cross-entropy with explicit global constants 200 and 20000.",
+          "statement": "theorem distributed_qnn_scaled_ce_hessian : ∀ {ι : Type u_1} {E : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] (d : ℕ)\n  (label : Fin 10) (x : ι → E → Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ)\n  (Φ : ι → E → QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d → ℝ),\n  (∀ (p : ι) (b r l : Fin 2) (q : Fin 8), ContDiff ℝ 2 fun θ => x p θ b r l q) →\n    (∀ (p : ι) (s : QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d), ContDiff ℝ 2 fun θ => Φ p θ s) →\n      ∀ (θ u v : E) {A B D : ℝ},\n        ‖∑ p,\n                (fderiv ℝ (fun t => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t)) θ)\n                  u‖ ≤\n            A →\n          ‖∑ p,\n                  (fderiv ℝ (fun t => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t)) θ)\n                    v‖ ≤\n              B →\n            ‖∑ p,\n                    ((fderiv ℝ\n                          (fderiv ℝ fun t =>\n                            QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t))\n                          θ)\n                        u)\n                      v‖ ≤\n                D →\n              have y := fun p t => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t);\n              have C := QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss 100 label;\n              ((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) θ) u) v =\n                  (↑(Fintype.card ι))⁻¹ ^ 2 *\n                      ((fderiv ℝ (fderiv ℝ C) (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y θ))\n                          (∑ p, (fderiv ℝ (y p) θ) u))\n                        (∑ p, (fderiv ℝ (y p) θ) v) +\n                    (↑(Fintype.card ι))⁻¹ *\n                      (fderiv ℝ C (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y θ))\n                        (∑ p, ((fderiv ℝ (fderiv ℝ (y p)) θ) u) v) ∧\n                ‖((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) θ) u) v‖ ≤\n                  (↑(Fintype.card ι))⁻¹ ^ 2 * (20000 * A * B) + (↑(Fintype.card ι))⁻¹ * (200 * D)"
         }
       ],
       "gap": ""
@@ -105,9 +129,124 @@
       "id": "c006",
       "locator": "§3.1, Appendix A and Fig. A1",
       "statement": "The specified eight-qubit circuit reads out X and Z on the first five sites before averaging, rescaling by 100, softmax and cross-entropy training.",
-      "status": "open",
-      "lean": [],
-      "gap": "The gate slot counts omit the operator semantics of the variational circuit and its Born readouts."
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.rxGate_unitary",
+          "note": "Single-qubit R_x(theta) rotation gate is unitary.",
+          "statement": "theorem rxGate_unitary : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.PatchLoss25.rxGate θ ∈ 𝐔[Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.ryGate_unitary",
+          "note": "Single-qubit R_y(theta) rotation gate is unitary.",
+          "statement": "theorem ryGate_unitary : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.PatchLoss25.ryGate θ ∈ 𝐔[Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.productLayer8_unitary",
+          "note": "Parallel layer of 8 single-qubit unitaries is unitary on Reg 8.",
+          "statement": "theorem productLayer8_unitary : ∀ {U : Fin 8 → Matrix Bool Bool ℂ},\n  (∀ (k : Fin 8), U k ∈ 𝐔[Bool]) →\n    QatlibQuantumMachineLearning.Papers.PatchLoss25.productLayer8 U ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 8]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.czRing8_unitary",
+          "note": "Periodic 8-qubit nearest-neighbor CZ ring (Appendix A) is unitary.",
+          "statement": "theorem czRing8_unitary : QatlibQuantumMachineLearning.Papers.PatchLoss25.czRing8 ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 8]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.v1Block_unitary",
+          "note": "Appendix A entangling block V_1(theta_x, theta_y) is unitary.",
+          "statement": "theorem v1Block_unitary : ∀ (θx θy : Fin 8 → ℝ),\n  QatlibQuantumMachineLearning.Papers.PatchLoss25.v1Block θx θy ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 8]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.v2Block_unitary",
+          "note": "Appendix A final block V_2(theta_x, theta_y) omitting CZ ring is unitary.",
+          "statement": "theorem v2Block_unitary : ∀ (θx θy : Fin 8 → ℝ),\n  QatlibQuantumMachineLearning.Papers.PatchLoss25.v2Block θx θy ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 8]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.wBlock_unitary",
+          "note": "Appendix A / Fig. A1(b) data-encoding block W (two 6-layer rotation sequences + CZ ring) is unitary.",
+          "statement": "theorem wBlock_unitary : ∀ (φ : Fin 2 → Fin 4 → Fin 8 → ℝ) (x : Fin 2 → Fin 2 → Fin 8 → ℝ),\n  QatlibQuantumMachineLearning.Papers.PatchLoss25.wBlock φ x ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 8]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit_unitary",
+          "note": "Full depth-d Figure A1 8-qubit patch ansatz parametrized by TrainSlot d is unitary.",
+          "statement": "theorem patchCircuit_unitary : ∀ (d : ℕ) (x : Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ) (Φ : QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d → ℝ),\n  QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit d x Φ ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 8]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.readoutObs_isHermitian_and_sq_one",
+          "note": "Each of the ten §3.1 readout observables {X_0..X_4, Z_0..Z_4} is Hermitian and involutive.",
+          "statement": "theorem readoutObs_isHermitian_and_sq_one : ∀ (k : Fin 10),\n  (QatlibQuantumMachineLearning.Papers.PatchLoss25.readoutObs k).IsHermitian ∧\n    QatlibQuantumMachineLearning.Papers.PatchLoss25.readoutObs k *\n        QatlibQuantumMachineLearning.Papers.PatchLoss25.readoutObs k =\n      1"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout_abs_le_one",
+          "note": "Every component of the 10-class patch readout lies in [-1, 1].",
+          "statement": "theorem patchReadout_abs_le_one : ∀ (d : ℕ) (x : Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ) (Φ : QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d → ℝ)\n  (k : Fin 10), |QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d x Φ k| ≤ 1"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit_entry_contDiff",
+          "note": "Every matrix entry of the depth-d 8-qubit patch circuit is C^2-smooth in angles and features/biases.",
+          "statement": "theorem patchCircuit_entry_contDiff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (d : ℕ)\n  {x : E → Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ} {Φ : E → QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d → ℝ},\n  (∀ (b r l : Fin 2) (q : Fin 8), ContDiff ℝ 2 fun θ => x θ b r l q) →\n    (∀ (s : QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d), ContDiff ℝ 2 fun θ => Φ θ s) →\n      ∀ (y z : Qatlib.Foundations.PureStateMath.Reg 8),\n        ContDiff ℝ 2 fun θ => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchCircuit d (x θ) (Φ θ) y z"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout_contDiff",
+          "note": "The full 10-observable patch readout vector is C^2-smooth, discharging the regularity hypotheses of PatchHessian.",
+          "statement": "theorem patchReadout_contDiff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (d : ℕ)\n  {x : E → Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ} {Φ : E → QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d → ℝ},\n  (∀ (b r l : Fin 2) (q : Fin 8), ContDiff ℝ 2 fun θ => x θ b r l q) →\n    (∀ (s : QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d), ContDiff ℝ 2 fun θ => Φ θ s) →\n      ContDiff ℝ 2 fun θ => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x θ) (Φ θ)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb_pos_and_sum",
+          "note": "Scaled softmax probabilities are strictly positive and sum to 1.",
+          "statement": "theorem softmaxProb_pos_and_sum : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (y : K → ℝ),\n  (∀ (k : K), 0 < QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k) ∧\n    ∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k = 1"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_eq_neg_log_softmax",
+          "note": "Scaled cross-entropy loss equals -log(softmax(c * y)_label) (Eq. (3), §3.1).",
+          "statement": "theorem scaledCrossEntropyLoss_eq_neg_log_softmax : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y : K → ℝ),\n  QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label y =\n    -Real.log (QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y label)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_contDiff",
+          "note": "Scaled softmax cross-entropy loss is C^2-smooth everywhere on K -> R.",
+          "statement": "theorem scaledCrossEntropyLoss_contDiff : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K),\n  ContDiff ℝ 2 (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_fderiv",
+          "note": "Exact Fréchet gradient of scaled softmax cross-entropy: c * (softmax(c*y) - e_label).",
+          "statement": "theorem scaledCrossEntropyLoss_fderiv : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y v : K → ℝ),\n  (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label) y) v =\n    c * (∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * v k - v label)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_hessian",
+          "note": "Exact Fréchet Hessian of scaled softmax cross-entropy: c^2 * Cov_{k~p}(u_k, v_k).",
+          "statement": "theorem scaledCrossEntropyLoss_hessian : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y u v : K → ℝ),\n  ((fderiv ℝ (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)) y) u) v =\n    c ^ 2 *\n      (∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * u k * v k -\n        (∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * u k) *\n          ∑ k, QatlibQuantumMachineLearning.Papers.PatchLoss25.softmaxProb c y k * v k)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss_deriv_bounds",
+          "note": "Uniform global operator-norm bounds ||D L|| <= 2|c|, ||D^2 L|| <= 2 c^2, and positive semidefiniteness of the softmax cross-entropy Hessian.",
+          "statement": "theorem scaledCrossEntropyLoss_deriv_bounds : ∀ {K : Type u_1} [inst : Fintype K] [Nonempty K] (c : ℝ) (label : K) (y : K → ℝ),\n  ‖fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label) y‖ ≤ 2 * |c| ∧\n    ‖fderiv ℝ (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)) y‖ ≤\n        2 * c ^ 2 ∧\n      ∀ (u : K → ℝ),\n        0 ≤\n          ((fderiv ℝ (fderiv ℝ (QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss c label)) y) u) u"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchCircuitAndLoss",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_qnn_scaled_ce_hessian",
+          "note": "End-to-end §3.1 distributed QNN Hessian theorem connecting depth-d 8-qubit Figure A1 circuits, {X_0..X_4, Z_0..Z_4} readout, patch averaging, and c=100 softmax cross-entropy with explicit global constants 200 and 20000.",
+          "statement": "theorem distributed_qnn_scaled_ce_hessian : ∀ {ι : Type u_1} {E : Type u_2} [inst : Fintype ι] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] (d : ℕ)\n  (label : Fin 10) (x : ι → E → Fin 2 → Fin 2 → Fin 2 → Fin 8 → ℝ)\n  (Φ : ι → E → QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d → ℝ),\n  (∀ (p : ι) (b r l : Fin 2) (q : Fin 8), ContDiff ℝ 2 fun θ => x p θ b r l q) →\n    (∀ (p : ι) (s : QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d), ContDiff ℝ 2 fun θ => Φ p θ s) →\n      ∀ (θ u v : E) {A B D : ℝ},\n        ‖∑ p,\n                (fderiv ℝ (fun t => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t)) θ)\n                  u‖ ≤\n            A →\n          ‖∑ p,\n                  (fderiv ℝ (fun t => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t)) θ)\n                    v‖ ≤\n              B →\n            ‖∑ p,\n                    ((fderiv ℝ\n                          (fderiv ℝ fun t =>\n                            QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t))\n                          θ)\n                        u)\n                      v‖ ≤\n                D →\n              have y := fun p t => QatlibQuantumMachineLearning.Papers.PatchLoss25.patchReadout d (x p t) (Φ p t);\n              have C := QatlibQuantumMachineLearning.Papers.PatchLoss25.scaledCrossEntropyLoss 100 label;\n              ((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) θ) u) v =\n                  (↑(Fintype.card ι))⁻¹ ^ 2 *\n                      ((fderiv ℝ (fderiv ℝ C) (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y θ))\n                          (∑ p, (fderiv ℝ (y p) θ) u))\n                        (∑ p, (fderiv ℝ (y p) θ) v) +\n                    (↑(Fintype.card ι))⁻¹ *\n                      (fderiv ℝ C (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y θ))\n                        (∑ p, ((fderiv ℝ (fderiv ℝ (y p)) θ) u) v) ∧\n                ‖((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) θ) u) v‖ ≤\n                  (↑(Fintype.card ι))⁻¹ ^ 2 * (20000 * A * B) + (↑(Fintype.card ι))⁻¹ * (200 * D)"
+        }
+      ],
+      "gap": ""
     },
     {
       "id": "c007",
@@ -120,7 +259,7 @@
   ],
   "status": "checked_locally",
   "evidence": {
-    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+    "lean_commit": "b78ced566f7064012e9646260861891e3660af3a",
     "consumer_path": "verification/PatchHessianConsumer.lean"
   },
   "errata": []

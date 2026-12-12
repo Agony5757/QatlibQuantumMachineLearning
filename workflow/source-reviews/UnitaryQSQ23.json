@@ -5,7 +5,8 @@
     "kind": "paper",
     "url": "https://arxiv.org/pdf/2310.02254v3",
     "version": "v3",
-    "sha256": "6e835eb9b617650bebdf6df07ab896fe0b3a371fd824faa455f702c768597d09"
+    "sha256": "febd27d5af2d243a6a15e446bbc591e748f8f7633a5801d8c2e64b9bdd7e5740",
+    "prior_archived_sha256": "6e835eb9b617650bebdf6df07ab896fe0b3a371fd824faa455f702c768597d09"
   },
   "core_targets": [
     {
@@ -102,8 +103,8 @@
       "id": "c003",
       "locator": "Remark 3.1, Eqs. (80)–(81), p. 14",
       "statement": "A site influence is the complement of the mass of words having identity at the site. For a fixed prefix the projector factors over the specified Bell pairs with identity on the remaining pairs, giving a polynomial circuit implementation.",
-      "gap": "The paired-register matrix entries and influence query are exact. Compiling the projectors into elementary gates with an explicit depth bound remains open.",
-      "status": "partial",
+      "gap": "",
+      "status": "proved",
       "lean": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.influence_query",
@@ -128,6 +129,36 @@
           "note": "The product-set observable factors into independent tests on the input-output pairs.",
           "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest",
           "statement": "theorem pauliTest_product : ∀ {n : ℕ} (letters : Fin n → Finset (Fin 4)) (i j k l : Qatlib.Foundations.PureStateMath.Reg n),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest (Fintype.piFinset letters) (i, j) (k, l) =\n    ∏ t, ∑ a ∈ letters t, QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellEntry a (i t) (j t) (k t) (l t)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle_unitary",
+          "note": "Single-pair Bell decoding gate (H ⊗ I) CNOT is unitary.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem bellDecodeSingle_unitary : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle ∈ 𝐔[Bool × Bool]"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle_conj_bellMatrix",
+          "note": "Single-pair Bell decoding conjugates each 2-qubit Bell projector to a computational-basis projector.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem bellDecodeSingle_conj_bellMatrix : ∀ (p : Fin 4),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle *\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellMatrix p *\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle.conjTranspose =\n    Matrix.of fun ab cd =>\n      if\n          ab = QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellBits p ∧\n            cd = QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellBits p then\n        1\n      else 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_apply",
+          "note": "Explicit matrix action of the depth-2 prefix Bell decoding circuit on k pairs.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem prefixBellCircuit_apply : ∀ {n : ℕ} (k : ℕ) (ab ij : Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit k ab ij =\n    ∏ t,\n      if ↑t < k then QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle (ab.1 t, ab.2 t) (ij.1 t, ij.2 t)\n      else (if ab.1 t = ij.1 t then 1 else 0) * if ab.2 t = ij.2 t then 1 else 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_unitary",
+          "note": "The depth-2 prefix Bell decoding circuit is unitary on 2n qubits.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem prefixBellCircuit_unitary : ∀ {n : ℕ} (k : ℕ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit k ∈\n    𝐔[Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n]"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_conj_pauliTest",
+          "note": "Remark 3.1 gate-level circuit: depth-2, 2|s|-gate local Bell circuit conjugates the prefix Pauli test to a computational-basis projector.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem prefixBellCircuit_conj_pauliTest : ∀ {n : ℕ} (s : List (Fin 4)),\n  s.length ≤ n →\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit s.length *\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder n s) *\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit s.length).conjTranspose =\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixCompProj s"
         }
       ]
     },
@@ -135,7 +166,7 @@
       "id": "c004",
       "locator": "Algorithm 1, Theorem 4.1 and Eqs. (106)–(107), pp. 17–18",
       "statement": "For a threshold 0 < γ ≤ 1, retain every coefficient of magnitude at least γ and report only words of magnitude at least γ/2, using O(n/γ²) queries at tolerance γ²/4. The source also claims time O(n/γ²).",
-      "gap": "The proof counts queries under a table of legal answers to prefix tests. The search never repeats a prefix. Explicit classical memory and implementation time bounds remain open.",
+      "gap": "Query count (<= 16n/gamma^2 at tolerance gamma^2/4), frontier width (<= 4/gamma^2), completeness, and soundness are fully proved; explicit classical RAM time complexity remains separate.",
       "status": "partial",
       "lean": [
         {
@@ -204,40 +235,759 @@
       "id": "c005",
       "locator": "Lemmas 3.1–3.2, Proposition 3.1 and Lemma 3.4, pp. 12–16",
       "statement": "Compare function and unitary statistical access, bound channel unitarity by normalized Choi purity, and recover an n-qubit state with the stated squared error from 4ⁿ Pauli estimates at the source tolerance.",
-      "gap": "The general oracle simulations, purity comparison and mixed or pure tomography procedures are open.",
-      "status": "open",
-      "lean": []
+      "gap": "Lemma 3.1 Part 1, Lemma 3.2, Proposition 3.1 (exact for effects; factor-2 for general contractions), and Lemma 3.4 mixed/pure state tomography are proved. Literal Lemma 3.1 Part 2 is refuted by e001 (and Part 1 printed witness by s001) and repaired with an exact factor-2 tolerance loss (phaseSimObs at tau/2).",
+      "status": "repaired_after_counterexample",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiMat_eq_choi",
+          "note": "General register Choi density matrix coincides with the Choi operator on Reg n.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem choiMat_eq_choi : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiMat A = QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.l2_opNorm_le_of_mulVec_sq",
+          "note": "Upper bound on the l2 operator norm from squared vector image bounds.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem l2_opNorm_le_of_mulVec_sq : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (M : Matrix I I ℂ) (c : ℝ),\n  0 ≤ c → (∀ (v : I → ℂ), ∑ i, ‖M.mulVec v i‖ ^ 2 ≤ c ^ 2 * ∑ i, ‖v i‖ ^ 2) → ‖M‖ ≤ c"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.mulVec_sq_le_l2_opNorm_sq",
+          "note": "Squared Euclidean image norm bounded by squared l2 operator norm.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem mulVec_sq_le_l2_opNorm_sq : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (M : Matrix I I ℂ) (v : I → ℂ),\n  ∑ i, ‖M.mulVec v i‖ ^ 2 ≤ ‖M‖ ^ 2 * ∑ i, ‖v i‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.abs_trace_mul_state_le_opNorm",
+          "note": "Expectation magnitude of an observable on any density state is at most its l2 operator norm.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem abs_trace_mul_state_le_opNorm : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (M : Matrix I I ℂ) (ρ : MState I),\n  |(M * ↑↑ρ).trace.re| ≤ ‖M‖"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.abs_quad_le_opNorm_mul_sq",
+          "note": "Quadratic form magnitude bounded by l2 operator norm times squared vector norm.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem abs_quad_le_opNorm_mul_sq : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (M : Matrix I I ℂ) (v : I → ℂ),\n  ‖star v ⬝ᵥ M.mulVec v‖ ≤ ‖M‖ * ∑ i, ‖v i‖ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part1_bitFlip_simulates",
+          "note": "Lemma 3.1 Part 1 (Eq. (56)): norm-preserving Hermitian observable simulates QStat_f exactly from QStat_{O_f}.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem lemma31_part1_bitFlip_simulates : ∀ {n : ℕ}\n  (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n × Bool) (Qatlib.Foundations.PureStateMath.Reg n × Bool) ℂ),\n  A.IsHermitian →\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitFlipSimObs A).IsHermitian ∧\n      ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitFlipSimObs A‖ ≤ ‖A‖ ∧\n        ∀ (f : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitFlipSimObs A *\n                ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateGeneral\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitFlipOracle f))).trace =\n            (A * ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exampleState f)).trace"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_corrected_half",
+          "note": "Repaired Lemma 3.1 Part 2: Hermitian contraction phaseSimObs B reproduces exactly (1/2) Tr(B J(V_f)) including all off-diagonal terms.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem lemma31_part2_corrected_half : ∀ {n : ℕ}\n  (B :\n    Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n      (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  B.IsHermitian →\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseSimObs B).IsHermitian ∧\n      ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseSimObs B‖ ≤ ‖B‖ ∧\n        ∀ (f : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseSimObs B *\n                ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exampleState f)).trace =\n            1 / 2 *\n              (B *\n                  ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle f))).trace"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_qstat_sim",
+          "note": "Repaired Lemma 3.1 Part 2 QSQ simulation: one QStat_f query at tolerance τ/2 simulates QStat_{V_f} at tolerance τ.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem lemma31_part2_qstat_sim : ∀ {n : ℕ}\n  (B :\n    Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n      (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  B.IsHermitian →\n    ‖B‖ ≤ 1 →\n      ∀ (f : Qatlib.Foundations.PureStateMath.Reg n → Bool) (τ reply : ℝ),\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.acceptsState\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exampleState f)\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseSimObs B) (τ / 2) reply →\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle f))\n            B τ (2 * reply)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.swap_channel_trace_eq_choi_purity",
+          "note": "Eq. (71): channel swap-trace equals 4^n Tr(J(N)²).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem swap_channel_trace_eq_choi_purity : ∀ {n : ℕ} (N : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (∑ i,\n        ∑ j,\n          ((((N.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map (Matrix.single i j 1) *\n              (((N.toPTPMap ℂ).toPMap ℂ).toHPMap ℂ).map (Matrix.single j i 1)).trace).re =\n    4 ^ n *\n      (↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N) *\n            ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N)).trace.re"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma32_unitarity_choi_purity_bounds",
+          "note": "Lemma 3.2 (Eq. (64)): two-sided unitarity vs normalized Choi purity inequality for every n ≥ 1 CPTP channel.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem lemma32_unitarity_choi_purity_bounds : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (N : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      4 ^ n / (4 ^ n - 1) *\n              (↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N) *\n                    ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N)).trace.re -\n            1 / (4 ^ n - 1) ≤\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelUnitarity N ∧\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelUnitarity N ≤\n          4 ^ n / (4 ^ n - 1) *\n            (↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N) *\n                  ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N)).trace.re"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenIndex_spec",
+          "note": "Dominant eigenvalue maximizes the spectrum of a density operator.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem dominantEigenIndex_spec : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] (ρ : MState I) (i : I),\n  ⋯.eigenvalues i ≤ ⋯.eigenvalues (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenIndex ρ)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominant_eigenstate_traceDist",
+          "note": "Eqs. (73)–(75): trace distance to the dominant eigenstate equals 1 - λ_max ≤ 1 - Tr(ρ²).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem dominant_eigenstate_traceDist : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] (ρ : MState I),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist ↑↑ρ\n        ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenstate ρ) =\n      1 - ⋯.eigenvalues (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenIndex ρ) ∧\n    (↑↑ρ * ↑↑ρ).trace.re ≤ ⋯.eigenvalues (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenIndex ρ)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.opNorm_le_one_of_posSemidef_one_add_sub",
+          "note": "Contraction norm characterization -I ≤ M ≤ I ⇒ ‖M‖ ≤ 1.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem opNorm_le_one_of_posSemidef_one_add_sub : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (M : Matrix I I ℂ),\n  M.IsHermitian → (1 + M).PosSemidef → (1 - M).PosSemidef → ‖M‖ ≤ 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.abs_trace_effect_mul_traceless_le_half_traceNorm",
+          "note": "Effect expectation difference on two states is bounded by trace distance.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem abs_trace_effect_mul_traceless_le_half_traceNorm : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (O A : Matrix I I ℂ),\n  0 ≤ O → O ≤ 1 → A.trace = 0 → |(O * A).trace.re| ≤ 1 / 2 * A.traceNorm"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_effect_robustness",
+          "note": "Proposition 3.1 for effect observables 0 ≤ M ≤ I: noisy channel QStat query simulates dominant eigenstate with tolerance inflation 1 - ((4^n - 1)/4^n) u(N).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem proposition31_effect_robustness : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (N : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n      (M :\n        Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n          (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      0 ≤ M →\n        M ≤ 1 →\n          ∀ (τ reply : ℝ),\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N) M τ reply →\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenstate\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N))\n                M (τ + (1 - (4 ^ n - 1) / 4 ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelUnitarity N))\n                reply"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_contraction_robustness",
+          "note": "Proposition 3.1 for general Hermitian contractions ‖M‖ ≤ 1: tolerance inflates by 2(1 - ((4^n - 1)/4^n) u(N)).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem proposition31_contraction_robustness : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (N : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n      (M :\n        Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n          (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n      (τ reply : ℝ),\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N) M τ reply →\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenstate\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N))\n          M (τ + 2 * (1 - (4 ^ n - 1) / 4 ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelUnitarity N))\n          reply"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pure_traceDist_sq_le_hs_sq",
+          "note": "Lemma 2.1: for a pure state, squared trace distance is at most squared Hilbert–Schmidt distance.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem pure_traceDist_sq_le_hs_sq : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (ψ : I → ℂ) (hψ : ∑ i, ‖ψ i‖ ^ 2 = 1) (σ : MState I),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n        ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pureStateOfVec ψ hψ) ↑↑σ ^\n      2 ≤\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pureStateOfVec ψ hψ) ↑↑σ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominant_eigenstate_closest_pure",
+          "note": "Lemma A.2: the dominant eigenstate minimizes trace distance among all pure states.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem dominant_eigenstate_closest_pure : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Nonempty I] (σ : MState I) (ψ : I → ℂ)\n  (hψ : ∑ i, ‖ψ i‖ ^ 2 = 1),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominantEigenstate σ) ↑↑σ ≤\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pureStateOfVec ψ hψ) ↑↑σ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_closest_density_hs",
+          "note": "Compactness existence of a Hilbert–Schmidt closest density matrix for Lemma 3.4.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem exists_closest_density_hs : ∀ {n : ℕ} (Λ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ∃ ρhat,\n    ∀ (σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq (↑↑ρhat) Λ ≤\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq (↑↑σ) Λ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTomographyMatrix_hsDistSq_le",
+          "note": "Eq. (87): Pauli tomography estimate from 4^n - 1 QSQ queries has squared HS error at most 2^n τ².",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem pauliTomographyMatrix_hsDistSq_le : ∀ {n : ℕ} (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)) (x : (Fin n → Fin 4) → ℝ) (τ : ℝ),\n  0 ≤ τ →\n    (∀ (p : Fin n → Fin 4),\n        p ≠ QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n →\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.acceptsState ρ\n            (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) τ (x p)) →\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq (↑↑ρ)\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTomographyMatrix x) ≤\n        2 ^ n * τ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.state_tomography_qsq",
+          "note": "Lemma 3.4 (Eq. (82)): 4^n - 1 Pauli QSQ queries at tolerance τ ≤ √(ε/(4·2^n)) recover a density matrix within HS² error ε.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem state_tomography_qsq : ∀ {n : ℕ} (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)) (x : (Fin n → Fin 4) → ℝ) (ε τ : ℝ),\n  0 ≤ ε →\n    0 ≤ τ →\n      4 * 2 ^ n * τ ^ 2 ≤ ε →\n        (∀ (p : Fin n → Fin 4),\n            p ≠ QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n →\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.acceptsState ρ\n                (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) τ (x p)) →\n          ∃ ρhat, QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq ↑↑ρ ↑↑ρhat ≤ ε"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pure_state_tomography_qsq",
+          "note": "Lemma 3.4 (Eq. (83)): for pure states, dominant-eigenstate projection recovers a pure state within squared trace distance ε.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+          "statement": "theorem pure_state_tomography_qsq : ∀ {n : ℕ} (ψ : Qatlib.Foundations.PureStateMath.Reg n → ℂ) (hψ : ∑ i, ‖ψ i‖ ^ 2 = 1) (x : (Fin n → Fin 4) → ℝ)\n  (ε τ : ℝ),\n  0 ≤ ε →\n    0 ≤ τ →\n      16 * 2 ^ n * τ ^ 2 ≤ ε →\n        (∀ (p : Fin n → Fin 4),\n            p ≠ QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n →\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.acceptsState\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pureStateOfVec ψ hψ)\n                (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) τ (x p)) →\n          ∃ ψhat,\n            (∃ v,\n                ∃ (hv : ∑ i, ‖v i‖ ^ 2 = 1),\n                  ψhat = QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pureStateOfVec v hv) ∧\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n                    ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pureStateOfVec ψ hψ) ↑↑ψhat ^\n                  2 ≤\n                ε"
+        }
+      ]
     },
     {
       "id": "c006",
       "locator": "Lemmas 4.2–4.3, Corollary 4.1 and Theorems 4.2–4.3, pp. 18–24",
       "statement": "Use signed coefficient estimates to reconstruct sparse, low-degree or bounded-influence quantum Boolean functions to error ε, with the separate source bounds on running time and tolerance.",
-      "gap": "The heavy-support list does not reconstruct the relative phases or signed values. The learning and approximation guarantees remain open.",
-      "status": "open",
-      "lean": []
+      "gap": "Lemma 4.2, Corollary 4.1 (both parts), and repaired Lemma 4.3 (repairing Eq. (128)'s factor-2 denominator refuted by e002) are unconditionally proved; Theorems 4.2 and 4.3 are proved parameterized by external Lemmas 4.4 and 4.5, with classical runtime separate.",
+      "status": "repaired_after_counterexample",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliCoefficient_eq_ofReal_of_isHermitian",
+          "note": "Hermitian matrices have real Pauli Fourier coefficients.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem pauliCoefficient_eq_ofReal_of_isHermitian : ∀ {n : ℕ} {A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  A.IsHermitian →\n    ∀ (p : Fin n → Fin 4),\n      Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p =\n        ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A p)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.norm_pauliCoefficient_eq_abs_of_isHermitian",
+          "note": "Norm of a Hermitian Pauli coefficient equals the absolute value of its real part.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem norm_pauliCoefficient_eq_abs_of_isHermitian : ∀ {n : ℕ} {A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  A.IsHermitian →\n    ∀ (p : Fin n → Fin 4),\n      ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ =\n        |QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A p|"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliCoefficient_sum_pauliWord",
+          "note": "Pauli coefficient extraction from a finite Pauli linear combination.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem pauliCoefficient_sum_pauliWord : ∀ {n : ℕ} (L : Finset (Fin n → Fin 4)) (c : (Fin n → Fin 4) → ℂ) (p : Fin n → Fin 4),\n  Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient\n      (∑ q ∈ L, c q • Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord q) p =\n    if p ∈ L then c p else 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.norm_hsDistSq_eq_sum_pauli",
+          "note": "Normalized Hilbert–Schmidt squared distance equals the sum of squared Pauli coefficient differences.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem norm_hsDistSq_eq_sum_pauli : ∀ {n : ℕ} (A B : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A B =\n    ∑ p,\n      ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p -\n            Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient B p‖ ^\n        2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist_sq_le_norm_hs_phase",
+          "note": "Lemma 2.3: squared Choi trace distance between unitaries is bounded by phase-aligned normalized HS distance.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem choiDist_sq_le_norm_hs_phase : ∀ {n : ℕ} (U V : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist U V ^ 2 ≤\n    (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq (↑U) (Complex.exp (↑θ * Complex.I) • ↑V)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs_spec",
+          "note": "Relative-sign observable is Hermitian with norm ≤ 1 and expectation (|Â_p|² + |Â_q|² - 2 Re(Â_p* Â_q))/2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem signDiffObs_spec : ∀ {n : ℕ} {p q : Fin n → Fin 4},\n  p ≠ q →\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs p q).IsHermitian ∧\n      ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs p q‖ ≤ 1 ∧\n        ∀ (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n          A.IsHermitian →\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs p q *\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A).trace.re =\n              2 * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A p *\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A q"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma42_signed_coeffs_up_to_global_sign",
+          "note": "Lemma 4.2: |L| magnitude queries and |L| - 1 pairwise sign queries recover signed Pauli coefficients of a quantum Boolean function up to a global sign ξ ∈ {-1, 1}.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem lemma42_signed_coeffs_up_to_global_sign : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hA : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean A) (L : Finset (Fin n → Fin 4)),\n  ∀ pStar ∈ L,\n    ∀ (τ : ℝ),\n      0 < τ →\n        (∀ p ∈ L, τ / 2 < |QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A p|) →\n          ∀ (magSq diff : (Fin n → Fin 4) → ℝ),\n            (∀ p ∈ L,\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p}) (τ ^ 2) (magSq p)) →\n              (∀ p ∈ L,\n                  p ≠ pStar →\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs pStar p) (τ ^ 2 / 2) (diff p)) →\n                have sbit := QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma42SignBit pStar diff;\n                have Bcoeff := QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma42Estimate pStar magSq diff;\n                (∀ p ∈ L,\n                    (|Bcoeff p| - |QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A p|) ^ 2 ≤ τ ^ 2) ∧\n                  (∀ p ∈ L,\n                      ∀ q ∈ L,\n                        0 < sbit p * sbit q ↔\n                          0 <\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A p *\n                              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff A q) ∧\n                    ∃ ξ,\n                      (ξ = 1 ∨ ξ = -1) ∧\n                        (1 / 2) ^ n *\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n                              (∑ p ∈ L,\n                                Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p •\n                                  Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p)\n                              (↑ξ • ∑ p ∈ L, ↑(Bcoeff p) • Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) ≤\n                          ↑L.card * τ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliCoefficient_phaseShift",
+          "note": "Pauli expansion of the phase-shifted unitary Õ = (√3 I + i O)/2 for traceless quantum Boolean O.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem pauliCoefficient_phaseShift : ∀ {n : ℕ} (O : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  O.trace = 0 →\n    ∀ (p : Fin n → Fin 4),\n      Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftMat O) p =\n        if p = QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n then ↑(√3 / 2)\n        else Complex.I / 2 * Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient O p"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_eq128_exact",
+          "note": "Exact expectation of the Lemma 4.3 Heisenberg sign observable equals (√3 + Ô_p)² / 8.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem lemma43_eq128_exact : ∀ {n : ℕ} {p : Fin n → Fin 4},\n  p ≠ QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n →\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p).IsHermitian ∧\n      ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p‖ ≤ 1 ∧\n        ∀ (O : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n          O.IsHermitian →\n            O.trace = 0 →\n              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p *\n                      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftMat O)).trace.re =\n                (√3 + QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff O p) ^ 2 / 8"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_signed_heisenberg_coeffs_corrected",
+          "note": "Repaired Lemma 4.3: estimator 2√2 √(max x_p 0) - √3 at tolerance τ/12 recovers exact signed Pauli coefficients of traceless Heisenberg observables without global sign ambiguity.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem lemma43_signed_heisenberg_coeffs_corrected : ∀ {n : ℕ} (O : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hO : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean O),\n  O.trace = 0 →\n    ∀ (L : Finset (Fin n → Fin 4)),\n      QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n ∉ L →\n        ∀ (τ : ℝ),\n          0 < τ →\n            ∀ (x : (Fin n → Fin 4) → ℝ),\n              (∀ p ∈ L,\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO))\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p) (τ / 12) (x p)) →\n                have Bcoeff := QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43CorrectedEstimate x;\n                (∀ p ∈ L, |Bcoeff p - QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff O p| ≤ τ) ∧\n                  (1 / 2) ^ n *\n                      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n                        (∑ p ∈ L,\n                          Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient O p •\n                            Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p)\n                        (∑ p ∈ L, ↑(Bcoeff p) • Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p) ≤\n                    ↑L.card * τ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.norm_hsDistSq_decomp_of_supported",
+          "note": "Orthogonal decomposition of normalized HS² error into in-support estimation error and truncated tail mass.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem norm_hsDistSq_decomp_of_supported : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (L : Finset (Fin n → Fin 4))\n  (B : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (∀ p ∉ L, Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient B p = 0) →\n    (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A B =\n      ∑ p ∈ Finset.univ \\ L, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2 +\n        (1 / 2) ^ n *\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n            (∑ p ∈ L,\n              Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p •\n                Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord p)\n            B"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.mem_searchWords_iff",
+          "note": "Membership equivalence between Fin n → Fin 4 searchWords and List.ofFn output of Algorithm 1.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem mem_searchWords_iff : ∀ {n : ℕ} (a : List (Fin 4) → ℝ) (γ : ℝ) (p : Fin n → Fin 4),\n  p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ ↔\n    List.ofFn p ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.card_searchWords_le_frontier",
+          "note": "Cardinality of returned heavy Pauli words matches the Algorithm 1 frontier.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem card_searchWords_le_frontier : ∀ {n : ℕ} (a : List (Fin 4) → ℝ) (γ : ℝ),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ).card ≤\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).1.card"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.card_le_four_div_sq_of_heavy",
+          "note": "At most 4/γ² Pauli words have coefficient magnitude ≥ γ/2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem card_le_four_div_sq_of_heavy : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (L : Finset (Fin n → Fin 4)) {γ : ℝ},\n  0 < γ → (∀ p ∈ L, γ / 2 ≤ ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖) → ↑L.card ≤ 4 / γ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_qbf_up_to_sign",
+          "note": "Corollary 4.1 Part 1: sparse quantum Boolean function learning up to global sign with ≤ 64 n |S| / ε² GL queries and ≤ 2|S| signed queries.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem corollary41_sparse_qbf_up_to_sign : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hA : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean A) (S : Finset (Fin n → Fin 4)),\n  S.Nonempty →\n    (∀ p ∉ S, Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p = 0) →\n      ∀ (ε : ℝ),\n        0 < ε →\n          ε ≤ 2 * √↑S.card →\n            ∀ (a : List (Fin 4) → ℝ) (magSq diff : (Fin n → Fin 4) → ℝ),\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA) (ε / (2 * √↑S.card)) a →\n                (∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (2 * √↑S.card)),\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p}) ((ε / (2 * √↑S.card) / 2) ^ 2)\n                      (magSq p)) →\n                  (∀ pStar ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (2 * √↑S.card)),\n                      ∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (2 * √↑S.card)),\n                        p ≠ pStar →\n                          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs pStar p)\n                            ((ε / (2 * √↑S.card) / 2) ^ 2 / 2) (diff p)) →\n                    have γ := ε / (2 * √↑S.card);\n                    have L := QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ;\n                    ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).2 ≤ 64 * ↑n * ↑S.card / ε ^ 2 ∧\n                      L.card ≤ S.card ∧\n                        ∃ B ξ,\n                          (ξ = 1 ∨ ξ = -1) ∧\n                            (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A (↑ξ • B) ≤ ε ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_heisenberg",
+          "note": "Corollary 4.1 Part 2: sparse traceless Heisenberg observable learning with exact signs using ≤ 256 n |S| / ε² GL queries and ≤ |S| signed queries.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem corollary41_sparse_heisenberg : ∀ {n : ℕ} (O : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hO : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean O),\n  O.trace = 0 →\n    ∀ (S : Finset (Fin n → Fin 4)),\n      S.Nonempty →\n        (∀ p ∉ S, Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient O p = 0) →\n          ∀ (ε : ℝ),\n            0 < ε →\n              ε ≤ 4 * √↑S.card →\n                ∀ (a : List (Fin 4) → ℝ) (x : (Fin n → Fin 4) → ℝ),\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO) (ε / (4 * √↑S.card)) a →\n                    (∀\n                        p ∈\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (4 * √↑S.card))).erase\n                            (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n),\n                        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO))\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p)\n                          (ε / (2 * √↑S.card) / 12) (x p)) →\n                      have γShift := ε / (4 * √↑S.card);\n                      have L :=\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γShift).erase\n                          (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n);\n                      ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γShift n).2 ≤\n                          256 * ↑n * ↑S.card / ε ^ 2 ∧\n                        L.card ≤ S.card ∧\n                          ∃ B, (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq O B ≤ ε ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bh_tail_bound",
+          "note": "Bohnenblust–Hille tail bound: omitted coefficients of magnitude ≤ γ contribute at most C_BH γ^{2/(k+1)} squared mass.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem bh_tail_bound : ∀ {n : ℕ} {A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ}\n  (L : Finset (Fin n → Fin 4)) {k : ℕ},\n  1 ≤ k →\n    ∀ {C_BH γ : ℝ},\n      0 < γ →\n        ∑ p, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ (2 * ↑k / (↑k + 1)) ≤ C_BH →\n          (∀ p ∉ L, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ≤ γ) →\n            ∑ p ∈ Finset.univ \\ L, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2 ≤\n              C_BH * γ ^ (2 / (↑k + 1))"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_qbf",
+          "note": "Theorem 4.2 Part 1: low-degree quantum Boolean function learning up to global sign parameterized by Lemma 4.4 noncommutative BH bound.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem theorem42_low_degree_qbf : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hA : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean A) {k : ℕ},\n  1 ≤ k →\n    ∀ {C_BH ε γ : ℝ},\n      0 < ε →\n        ε ≤ 2 →\n          0 < γ →\n            γ ≤ 1 →\n              ∑ p, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ (2 * ↑k / (↑k + 1)) ≤ C_BH →\n                C_BH * γ ^ (2 / (↑k + 1)) ≤ ε ^ 2 / 4 →\n                  ∀ (a : List (Fin 4) → ℝ) (magSq diff : (Fin n → Fin 4) → ℝ),\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA) γ a →\n                      (∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ,\n                          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p}) ((γ * ε / 4) ^ 2)\n                            (magSq p)) →\n                        (∀ pStar ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ,\n                            ∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ,\n                              p ≠ pStar →\n                                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs pStar p)\n                                  ((γ * ε / 4) ^ 2 / 2) (diff p)) →\n                          have L := QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ;\n                          ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).2 ≤ 16 * ↑n / γ ^ 2 ∧\n                            ↑L.card ≤ 4 / γ ^ 2 ∧\n                              ∃ B ξ,\n                                (ξ = 1 ∨ ξ = -1) ∧\n                                  (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A (↑ξ • B) ≤\n                                    ε ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_heisenberg",
+          "note": "Theorem 4.2 Part 2: low-degree Heisenberg observable learning with exact signs parameterized by Lemma 4.4.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem theorem42_low_degree_heisenberg : ∀ {n : ℕ} (O : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hO : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean O),\n  O.trace = 0 →\n    ∀ {k : ℕ},\n      1 ≤ k →\n        ∀ {C_BH ε γ : ℝ},\n          0 < ε →\n            0 < γ →\n              γ ≤ 1 →\n                ∑ p, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient O p‖ ^ (2 * ↑k / (↑k + 1)) ≤ C_BH →\n                  C_BH * γ ^ (2 / (↑k + 1)) ≤ ε ^ 2 / 4 →\n                    ∀ (a : List (Fin 4) → ℝ) (x : (Fin n → Fin 4) → ℝ),\n                      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO) (γ / 2) a →\n                        (∀\n                            p ∈\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (γ / 2)).erase\n                                (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n),\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO))\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p) (γ * ε / 4 / 12)\n                              (x p)) →\n                          have L :=\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (γ / 2)).erase\n                              (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n);\n                          ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a (γ / 2) n).2 ≤ 64 * ↑n / γ ^ 2 ∧\n                            ↑L.card ≤ 4 / γ ^ 2 ∧\n                              ∃ B, (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq O B ≤ ε ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.mem_pauliSupportedOutside",
+          "note": "Characterization of Pauli words acting as identity on T.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem mem_pauliSupportedOutside : ∀ {n : ℕ} {T : Finset (Fin n)} {p : Fin n → Fin 4},\n  p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside T ↔ ∀ j ∈ T, p j = 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.card_pauliSupportedOutside",
+          "note": "Exactly 4^{|Tᶜ|} Pauli words act trivially on T.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem card_pauliSupportedOutside : ∀ {n : ℕ} (T : Finset (Fin n)),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside T).card = 4 ^ Tᶜ.card"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.friedgut_tail_bound",
+          "note": "Quantum Friedgut tail bound combining support truncation and γ-threshold pruning.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem friedgut_tail_bound : ∀ {n : ℕ} {A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ}\n  (L : Finset (Fin n → Fin 4)) (T : Finset (Fin n)) {k : ℕ},\n  Tᶜ.card ≤ k →\n    ∀ {ε γ : ℝ},\n      ∑ p ∈ Finset.univ \\ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside T,\n            ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2 ≤\n          ε ^ 2 / 9 →\n        (∀ p ∉ L, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ≤ γ) →\n          ∑ p ∈ Finset.univ \\ L, ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2 ≤\n            4 ^ k * γ ^ 2 + ε ^ 2 / 9"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_qbf",
+          "note": "Theorem 4.3 Part 1: low-influence quantum Boolean function learning up to global sign parameterized by Lemma 4.5 quantum Friedgut bound.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem theorem43_low_influence_qbf : ∀ {n : ℕ} (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hA : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean A) (T : Finset (Fin n)) {k : ℕ},\n  Tᶜ.card ≤ k →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 →\n          ∑ p ∈ Finset.univ \\ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside T,\n                ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p‖ ^ 2 ≤\n              ε ^ 2 / 9 →\n            ∀ (a : List (Fin 4) → ℝ) (magSq diff : (Fin n → Fin 4) → ℝ),\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA) (ε / (3 * 2 ^ k)) a →\n                (∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (3 * 2 ^ k)),\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p}) ((ε / (3 * 2 ^ k) * ε / 6) ^ 2)\n                      (magSq p)) →\n                  (∀ pStar ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (3 * 2 ^ k)),\n                      ∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (3 * 2 ^ k)),\n                        p ≠ pStar →\n                          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qbfUnitary A hA))\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs pStar p)\n                            ((ε / (3 * 2 ^ k) * ε / 6) ^ 2 / 2) (diff p)) →\n                    have γ := ε / (3 * 2 ^ k);\n                    have L := QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γ;\n                    ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γ n).2 ≤ 144 * ↑n * 4 ^ k / ε ^ 2 ∧\n                      ↑L.card ≤ 36 * 4 ^ k / ε ^ 2 ∧\n                        ∃ B ξ,\n                          (ξ = 1 ∨ ξ = -1) ∧\n                            (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A (↑ξ • B) ≤ ε ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_heisenberg",
+          "note": "Theorem 4.3 Part 2: low-influence Heisenberg observable learning with exact signs parameterized by Lemma 4.5.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+          "statement": "theorem theorem43_low_influence_heisenberg : ∀ {n : ℕ} (O : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hO : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumBoolean O),\n  O.trace = 0 →\n    ∀ (T : Finset (Fin n)) {k : ℕ},\n      Tᶜ.card ≤ k →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ε ≤ 1 →\n              ∑ p ∈ Finset.univ \\ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside T,\n                    ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient O p‖ ^ 2 ≤\n                  ε ^ 2 / 9 →\n                ∀ (a : List (Fin 4) → ℝ) (x : (Fin n → Fin 4) → ℝ),\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidReplies\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO) (ε / (6 * 2 ^ k)) a →\n                    (∀\n                        p ∈\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a (ε / (6 * 2 ^ k))).erase\n                            (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n),\n                        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftUnitary O hO))\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs p)\n                          (ε / (3 * 2 ^ k) * ε / 6 / 12) (x p)) →\n                      have γShift := ε / (6 * 2 ^ k);\n                      have L :=\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.searchWords n a γShift).erase\n                          (QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel n);\n                      ↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.search a γShift n).2 ≤\n                          576 * ↑n * 4 ^ k / ε ^ 2 ∧\n                        ↑L.card ≤ 36 * 4 ^ k / ε ^ 2 ∧\n                          ∃ B, (1 / 2) ^ n * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq O B ≤ ε ^ 2"
+        }
+      ]
     },
     {
       "id": "c007",
       "locator": "Theorems 5.1 and 6.2, Eqs. (176) and (194), pp. 25–29",
       "statement": "Learn a k-junta to Choi distance ε in time polynomial in n, 2^k and 1/ε and learn a constant-depth circuit to the same accuracy with polynomially many statistical queries.",
-      "gap": "The junta and constant-depth synthesis algorithms and their error and query analyses remain open.",
-      "status": "open",
-      "lean": []
+      "gap": "Theorem 5.1 is unconditionally proved using n + 4^{2k} QSQ queries (with polar-decomposition repair of Eq. (181)); Eq. (13) depth-(D+2) Choi preparation and Theorem 6.2 C(2n,k)(4^k - 1) marginal tomography reduction are proved parameterized by external Theorem 6.1; classical junta synthesis runtime remains open.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.eprPrepCircuit_prepares_identity_choi",
+          "note": "Depth-2 EPR layer of n parallel H+CNOT gates prepares the maximally entangled Choi identity state.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem eprPrepCircuit_prepares_identity_choi : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.eprPrepCircuit n ∈\n      𝐔[Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n] ∧\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.eprPrepCircuit n *\n          Matrix.of fun ab cd =>\n            if ab = (fun x => false, fun x => false) ∧ cd = (fun x => false, fun x => false) then 1 else 0) *\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.eprPrepCircuit n).conjTranspose =\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiPrepCircuit_spec",
+          "note": "Eq. (13): explicit Choi preparation circuit (I ⊗ U) followed by the depth-2 EPR layer prepares |v(U)⟩ in depth D + 2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit",
+          "statement": "theorem choiPrepCircuit_spec : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiPrepCircuit U ∈\n      𝐔[Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n] ∧\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiPrepCircuit U *\n          Matrix.of fun ab cd =>\n            if ab = (fun x => false, fun x => false) ∧ cd = (fun x => false, fun x => false) then 1 else 0) *\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiPrepCircuit U).conjTranspose =\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑U"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qubitInfluence_eq_zero_of_notMem",
+          "note": "Irrelevant qubits of a Q-junta unitary have zero Pauli influence.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem qubitInfluence_eq_zero_of_notMem : ∀ {n : ℕ} {U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]} {Q : Finset (Fin n)},\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta U Q →\n    ∀ {j : Fin n}, j ∉ Q → QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.qubitInfluence U j = 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.junta_influence_step",
+          "note": "Theorem 5.1 Step 1: n influence queries at tolerance ε²/(160 k) identify T ⊆ Q whose complement carries total influence ≤ ε²/64.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem junta_influence_step : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (Q : Finset (Fin n)) {k : ℕ},\n  1 ≤ k →\n    Q.card ≤ k →\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta U Q →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∀ (r : Fin n → ℝ),\n              (∀ (j : Fin n),\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p | p j = 0}) (ε ^ 2 / (160 * ↑k))\n                    (r j)) →\n                have T := {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j};\n                T ⊆ Q ∧\n                  T.card ≤ k ∧\n                    ∑ p ∈ Finset.univ \\ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n                        ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ ^ 2 ≤\n                      ε ^ 2 / 64"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs_spec",
+          "note": "Imaginary-part relative-phase observable is Hermitian with norm ≤ 1 and expectation (|Û_p|² + |Û_q|² - 2 Im(Û_p* Û_q))/2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem signDiffImagObs_spec : ∀ {n : ℕ} {p q : Fin n → Fin 4},\n  p ≠ q →\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs p q).IsHermitian ∧\n      ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs p q‖ ≤ 1 ∧\n        ∀ (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs p q *\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A).trace.re =\n            -2 *\n              (star (Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p) *\n                  Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A q).im"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs_complex_eval",
+          "note": "Complex Pauli expectation formula for signDiffObs on arbitrary unitaries.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem signDiffObs_complex_eval : ∀ {n : ℕ} {p q : Fin n → Fin 4},\n  p ≠ q →\n    ∀ (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs p q *\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi A).trace.re =\n        2 *\n          (star (Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A p) *\n              Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient A q).re"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat_eq_twirl",
+          "note": "Pauli truncation onto T equals the uniform Pauli twirl over Tᶜ.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaProjectMat_eq_twirl : ∀ {n : ℕ} (T : Finset (Fin n))\n  (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat T A =\n    (1 / 4) ^ Tᶜ.card •\n      ∑ q ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside T,\n        Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord q * A * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord q"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat_norm_le_one",
+          "note": "Pauli twirl projection of any unitary onto T is a contraction (‖U_T‖ ≤ 1).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaProjectMat_norm_le_one : ∀ {n : ℕ} (T : Finset (Fin n)) (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n  ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat T ↑U‖ ≤ 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed_mul",
+          "note": "Embedding T-local operators as M ⊗ I_{Tᶜ} is multiplicative.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaEmbed_mul : ∀ {n : ℕ} (T : Finset (Fin n)) (A B : Matrix (↥T → Bool) (↥T → Bool) ℂ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T (A * B) =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T A *\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T B"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed_one",
+          "note": "Embedding the T-local identity yields the global identity.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaEmbed_one : ∀ {n : ℕ} (T : Finset (Fin n)), QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T 1 = 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed_conjTranspose",
+          "note": "Embedding T-local operators commutes with conjugate transpose.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaEmbed_conjTranspose : ∀ {n : ℕ} (T : Finset (Fin n)) (M : Matrix (↥T → Bool) (↥T → Bool) ℂ),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T M).conjTranspose =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T M.conjTranspose"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed_trace",
+          "note": "Trace of M ⊗ I_{Tᶜ} scales by 2^{|Tᶜ|}.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaEmbed_trace : ∀ {n : ℕ} (T : Finset (Fin n)) (M : Matrix (↥T → Bool) (↥T → Bool) ℂ),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T M).trace = 2 ^ Tᶜ.card * M.trace"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliCoefficient_juntaEmbed_eq_zero",
+          "note": "Embedded T-local operators vanish on all Pauli words outside T.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem pauliCoefficient_juntaEmbed_eq_zero : ∀ {n : ℕ} (T : Finset (Fin n)) (M : Matrix (↥T → Bool) (↥T → Bool) ℂ) {p : Fin n → Fin 4},\n  p ∉ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ →\n    Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T M) p =\n      0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat_eq_embed",
+          "note": "Pauli projection onto T factors cleanly as juntaEmbed T (juntaRestrictMat T A).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaProjectMat_eq_embed : ∀ {n : ℕ} (T : Finset (Fin n))\n  (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat T A =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaEmbed T\n      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaRestrictMat T A)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaRestrictMat_norm_le",
+          "note": "Restricted T-local factor inherits operator norm bound ‖U_T‖ ≤ 1.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaRestrictMat_norm_le : ∀ {n : ℕ} (T : Finset (Fin n))\n  (A : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaRestrictMat T A‖ ≤\n    ‖QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat T A‖"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_polar_unitary",
+          "note": "Finite-dimensional polar decomposition: every contraction M admits a unitary W with ‖M - W‖_HS² ≤ 2 (d - Tr(Mᴴ M)).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem exists_polar_unitary : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (M : Matrix J J ℂ),\n  ‖M‖ ≤ 1 → ∃ W₀, (M.conjTranspose * M).trace.re ≤ ((↑W₀).conjTranspose * M).trace.re"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_hsDistSq_eq_two_mul_choiDist_sq",
+          "note": "Exact Hilbert–Schmidt vs Choi distance identity ‖J(U) - J(V)‖_HS² = 2 D(U, V)².",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem choi_hsDistSq_eq_two_mul_choiDist_sq : ∀ {n : ℕ} (U V : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑U)\n      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑V) =\n    2 * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist U V ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_junta_unitary_approx",
+          "note": "Rigorous repair of Eq. (181): polar decomposition of the T-projected contraction yields a genuine T-junta unitary W within Choi HS error.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem exists_junta_unitary_approx : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (T : Finset (Fin n)) {δ : ℝ},\n  ∑ p ∈ Finset.univ \\ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n        ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ ^ 2 ≤\n      δ →\n    ∃ Wstar,\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta Wstar T ∧\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑U)\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑Wstar) ≤\n          4 * δ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_closest_junta_unitary",
+          "note": "Compactness existence of a Choi-HS closest T-junta unitary to any Choi matrix estimate.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem exists_closest_junta_unitary : ∀ {n : ℕ} (T : Finset (Fin n))\n  (Λ :\n    Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n      (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ∃ Wout,\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta Wout T ∧\n      ∀ (W : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta W T →\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑Wout) Λ ≤\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑W) Λ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.sqrt_hsDistSq_triangle",
+          "note": "Triangle inequality for Hilbert–Schmidt norm √hsDistSq.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem sqrt_hsDistSq_triangle : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (A B C : Matrix I I ℂ),\n  √(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A C) ≤\n    √(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A B) +\n      √(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq B C)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaTomographyMatrix_hsDistSq_le",
+          "note": "Bell-basis tomography on T using 4^{2|T|} QSQ queries achieves squared Choi HS error ≤ 4^{2|T|} τ².",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem juntaTomographyMatrix_hsDistSq_le : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (T : Finset (Fin n)) {τ : ℝ},\n  0 ≤ τ →\n    ∀ (diag : (Fin n → Fin 4) → ℝ) (rePQ imPQ : (Fin n → Fin 4) → (Fin n → Fin 4) → ℝ),\n      (∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p}) τ (diag p)) →\n        (∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n            ∀ q ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n              p ≠ q →\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs p q) τ (rePQ p q)) →\n          (∀ p ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n              ∀ q ∈ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n                p ≠ q →\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs p q) τ (imPQ p q)) →\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat T ↑U))\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaTomographyMatrix T diag rePQ imPQ) ≤\n              4 ^ (2 * T.card) * τ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_juntaProjectMat_hsDistSq_le",
+          "note": "Squared Choi HS distance from J(U) to the truncated Choi matrix J(U_T) is bounded by 2 times the discarded Pauli mass.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem choi_juntaProjectMat_hsDistSq_le : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (T : Finset (Fin n)) {δ : ℝ},\n  ∑ p ∈ Finset.univ \\ QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside Tᶜ,\n        ‖Qatlib.Concepts.PauliClifford.PauliBasis.pauliCoefficient (↑U) p‖ ^ 2 ≤\n      δ →\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi ↑U)\n        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat T ↑U)) ≤\n      2 * δ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem51_learn_quantum_junta",
+          "note": "Theorem 5.1: unconditional quantum k-junta learning using n + 4^{2|T|} ≤ n + 4^{2k} QSQ queries outputting a T-junta unitary W with choiDist U W ≤ ε.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem theorem51_learn_quantum_junta : ∀ {n : ℕ} (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (Q : Finset (Fin n)) {k : ℕ},\n  1 ≤ k →\n    Q.card ≤ k →\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta U Q →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ∀ (r : Fin n → ℝ),\n              (∀ (j : Fin n),\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p | p j = 0}) (ε ^ 2 / (160 * ↑k))\n                    (r j)) →\n                ∀ (diag : (Fin n → Fin 4) → ℝ) (rePQ imPQ : (Fin n → Fin 4) → (Fin n → Fin 4) → ℝ),\n                  (∀\n                      p ∈\n                        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside\n                          {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}ᶜ,\n                      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest {p})\n                        (ε / (8 * 4 ^ {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}.card)) (diag p)) →\n                    (∀\n                        p ∈\n                          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside\n                            {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}ᶜ,\n                        ∀\n                          q ∈\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside\n                              {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}ᶜ,\n                          p ≠ q →\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs p q)\n                              (ε / (8 * 4 ^ {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}.card)) (rePQ p q)) →\n                      (∀\n                          p ∈\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside\n                              {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}ᶜ,\n                          ∀\n                            q ∈\n                              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliSupportedOutside\n                                {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}ᶜ,\n                            p ≠ q →\n                              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.accepts\n                                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState U)\n                                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs p q)\n                                (ε / (8 * 4 ^ {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j}.card)) (imPQ p q)) →\n                        have T := {j | ε ^ 2 / (128 * ↑k) ≤ 1 - r j};\n                        T ⊆ Q ∧\n                          T.card ≤ k ∧\n                            n + 4 ^ (2 * T.card) ≤ n + 4 ^ (2 * k) ∧\n                              ∃ W,\n                                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.IsQuantumJunta W T ∧\n                                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist U W ≤ ε"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist_eq_traceDist_choiStateReg",
+          "note": "Exact equality between choiDist U W and traceDist on the 2n-qubit register Choi state choiStateReg.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem choiDist_eq_traceDist_choiStateReg : ∀ {n : ℕ} (U V : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist U V =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg U)\n      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg V)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState_pauli_trace_eq",
+          "note": "k-qubit marginal Pauli expectations equal embedded 2n-qubit Pauli expectations.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem reducedState_pauli_trace_eq : ∀ {m k : ℕ} (ρ : MState (Qatlib.Foundations.PureStateMath.Reg m)) (S : Finset (Fin m)) (eS : Fin k ≃ ↥S)\n  (q : Fin k → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord q *\n        ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState ρ S eS)).trace =\n    (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.embedPauli S eS q) *\n        ↑↑ρ).trace"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist_sq_le_card_div_four_hsDistSq",
+          "note": "Cauchy–Schwarz bound traceDist(ρ, σ)² ≤ (2^k / 4) hsDistSq(ρ, σ) on k-qubit states.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem traceDist_sq_le_card_div_four_hsDistSq : ∀ {k : ℕ} {A B : Matrix (Qatlib.Foundations.PureStateMath.Reg k) (Qatlib.Foundations.PureStateMath.Reg k) ℂ},\n  A.IsHermitian →\n    B.IsHermitian →\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist A B ^ 2 ≤\n        2 ^ k / 4 * QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.hsDistSq A B"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.learn_k_marginal_qsq",
+          "note": "Learning a single k-qubit reduced density matrix to trace distance 2^k τ via 4^k - 1 embedded Pauli QSQ queries.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem learn_k_marginal_qsq : ∀ {m k : ℕ} (ρ : MState (Qatlib.Foundations.PureStateMath.Reg m)) (S : Finset (Fin m)) (eS : Fin k ≃ ↥S) {τ : ℝ},\n  0 ≤ τ →\n    ∀ (x : (Fin k → Fin 4) → ℝ),\n      (∀ (q : Fin k → Fin 4),\n          q ≠ QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel k →\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.acceptsState ρ\n              (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.embedPauli S eS q))\n              τ (x q)) →\n        ∃ σhat,\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n              ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState ρ S eS) ↑↑σhat ≤\n            2 ^ k * τ"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem62_learn_constant_depth_circuit",
+          "note": "Theorem 6.2: constant-depth circuit learning via choose(2n, k)(4^k - 1) Pauli QSQ queries at tolerance ε²/(4n·2^k), parameterized by external Theorem 6.1.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.JuntaAndShallow",
+          "statement": "theorem theorem62_learn_constant_depth_circuit : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]) (k : ℕ) {ε : ℝ},\n      0 < ε →\n        ∀ (eS : (S : Finset (Fin (2 * n))) → S.card = k → Fin k ≃ ↥S),\n          (∀ (σ : MState (Qatlib.Foundations.PureStateMath.Reg (2 * n))),\n              (∀ (S : Finset (Fin (2 * n))) (hS : S.card = k),\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n                      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState σ S (eS S hS))\n                      ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg U) S (eS S hS)) ≤\n                    ε ^ 2 / (2 * ↑n)) →\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist ↑↑σ\n                    ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg U) ≤\n                  ε) →\n            ∀ (x : (S : Finset (Fin (2 * n))) → S.card = k → (Fin k → Fin 4) → ℝ),\n              (∀ (S : Finset (Fin (2 * n))) (hS : S.card = k) (q : Fin k → Fin 4),\n                  q ≠ QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.identityPauliLabel k →\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.acceptsState\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg U)\n                      (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.embedPauli S (eS S hS) q))\n                      (ε ^ 2 / (4 * ↑n * 2 ^ k)) (x S hS q)) →\n                {S | S.card = k}.card = (2 * n).choose k ∧\n                  ∃ σhat,\n                    (∃ W,\n                        ∀ (S : Finset (Fin (2 * n))) (hS : S.card = k),\n                          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n                              ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState\n                                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg W) S (eS S hS))\n                              ↑↑(σhat S hS) ≤\n                            ε ^ 2 / (4 * ↑n)) ∧\n                      ∀ (W : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                        (∀ (S : Finset (Fin (2 * n))) (hS : S.card = k),\n                            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n                                ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState\n                                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateReg W) S (eS S hS))\n                                ↑↑(σhat S hS) ≤\n                              ε ^ 2 / (4 * ↑n)) →\n                          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist U W ≤ ε"
+        }
+      ]
     },
     {
       "id": "c008",
       "locator": "Theorem 7.1 and Corollary 7.2, pp. 30–31",
       "statement": "Learning the specified phase-oracle class below distance 0.05 at inverse-polynomial tolerance and testing the channel unitarity gap have exponential statistical-query lower bounds in the stated regimes.",
-      "gap": "The statistical dimension and hardness reductions are open.",
-      "status": "open",
-      "lean": []
+      "gap": "Theorem 7.1 (including Lemma 7.2, Lemma 7.3, Lemma 7.4 Schwartz-Zippel, Corollary 7.1, variance bound <= 2/2^n bypassing e001, and unconditional exponential lower bound (1 - delta) tau^2 2^{n-1} <= q + 1) is fully proved. Corollary 7.2 literal Choi surjectivity is refuted by e003 and repaired on valid Choi states Tr_out(rho) = 2^{-n} I_n; exhibiting a hard purity instance inside the valid Choi subspace remains open.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg_length",
+          "note": "A q-query adaptive QSQ algorithm produces a transcript of length q.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem runAlg_length : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {q : ℕ}\n  (alg : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.AdaptiveQSQAlg I q) (oracle : Matrix I I ℂ → ℝ),\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg oracle).1.length = q"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg_mem_valid",
+          "note": "Every query issued by an AdaptiveQSQAlg is Hermitian with operator norm ≤ 1.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem runAlg_mem_valid : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {q : ℕ}\n  (alg : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.AdaptiveQSQAlg I q) (oracle : Matrix I I ℂ → ℝ)\n  {M : Matrix I I ℂ},\n  M ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg oracle).1 → M.IsHermitian ∧ ‖M‖ ≤ 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg_eq_of_agree",
+          "note": "Two QSQ oracles agreeing on every transcript query induce identical algorithm outputs.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem runAlg_eq_of_agree : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {q : ℕ}\n  (alg : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.AdaptiveQSQAlg I q) (o₁ o₂ : Matrix I I ℂ → ℝ),\n  (∀ M ∈ (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg o₁).1, o₂ M = o₁ M) →\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg o₂ =\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg o₁"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.helstrom_effect_exists",
+          "note": "Existence of a Helstrom projector attaining traceDist(ρ, σ) = Tr(P(ρ - σ)).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem helstrom_effect_exists : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (σ₁ σ₂ : MState I),\n  ∃ P,\n    P.PosSemidef ∧\n      (1 - P).PosSemidef ∧\n        P.IsHermitian ∧\n          ‖P‖ ≤ 1 ∧ (P * (↑↑σ₁ - ↑↑σ₂)).trace.re = QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist ↑↑σ₁ ↑↑σ₂"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma72_qsd_lower_bound",
+          "note": "Lemma 7.2: adaptive QSQ query lower bound from quantum statistical dimension and reference-state separation.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem lemma72_qsd_lower_bound : ∀ {I : Type u_1} {ι : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype ι] [DecidableEq ι]\n  (C : ι → MState I) (μ : ι → ℝ),\n  (∀ (i : ι), 0 ≤ μ i) →\n    ∀ (σ : MState I) {q : ℕ} (alg : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.AdaptiveQSQAlg I q)\n      {τ ε δ p_max : ℝ},\n      0 ≤ τ →\n        (∀ (i : ι), 2 * (τ + ε) < QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist ↑↑(C i) ↑↑σ) →\n          (∀ (M : Matrix I I ℂ), M.IsHermitian → ‖M‖ ≤ 1 → ∑ i with τ < |(M * (↑↑(C i) - ↑↑σ)).trace.re|, μ i ≤ p_max) →\n            ∀ (S : Finset ι),\n              1 - δ ≤ ∑ i ∈ S, μ i →\n                (∀ i ∈ S,\n                    ∀ (oracle : Matrix I I ℂ → ℝ),\n                      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidQSQOracle (C i) τ oracle →\n                        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist ↑↑(C i)\n                            ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg oracle).2 ≤\n                          ε) →\n                  1 - δ ≤ (↑q + 1) * p_max ∧ (p_max ≤ δ → 1 - 2 * δ ≤ ↑q * p_max)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma73_chebyshev_variance_bound",
+          "note": "Lemma 7.3: Chebyshev tail bound on QSQ expectation deviations via ensemble variance.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem lemma73_chebyshev_variance_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (μ : ι → ℝ),\n  (∀ (i : ι), 0 ≤ μ i) →\n    ∀ (f : ι → ℝ) (m τ : ℝ), 0 < τ → ∑ i with τ < |f i - m|, μ i ≤ (∑ i, μ i * (f i - m) ^ 2) / τ ^ 2"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma74_schwartz_zippel_f2",
+          "note": "Lemma 7.4: unconditional multilinear Schwartz–Zippel lemma over F_2^m.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem lemma74_schwartz_zippel_f2 : ∀ {m d : ℕ} (c : Finset (Fin m) → ZMod 2),\n  (∀ (S : Finset (Fin m)), d < S.card → c S = 0) →\n    (∃ S, c S ≠ 0) → 2 ^ m ≤ 2 ^ d * {x | QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.evalPoly c x ≠ 0}.card"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadVal_eq_quadValMat",
+          "note": "Upper-triangular quadratic form evaluation equals xᵀ A x over F_2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem quadVal_eq_quadValMat : ∀ {n : ℕ} (A : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n)\n  (x : Qatlib.Foundations.PureStateMath.Reg n),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadVal A x =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadValMat\n      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTriMatrix A) x"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTriPoly_pair",
+          "note": "Extraction of each upper-triangular entry from the multilinear polynomial representation.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem upperTriPoly_pair : ∀ {n : ℕ} (A : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n)\n  (p0 : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperIdx n),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTriPoly A {(↑p0).1, (↑p0).2} = A p0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTriPoly_deg_le_two",
+          "note": "Every upper-triangular quadratic form has multilinear degree at most 2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem upperTriPoly_deg_le_two : ∀ {n : ℕ} (A : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n) (S : Finset (Fin n)),\n  2 < S.card → QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTriPoly A S = 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.evalPoly_upperTriPoly",
+          "note": "Exact agreement between upper-triangular quadratic evaluation and multilinear polynomial evaluation.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem evalPoly_upperTriPoly : ∀ {n : ℕ} (A : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n)\n  (x : Qatlib.Foundations.PureStateMath.Reg n),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.evalPoly\n      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTriPoly A) x =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadVal A x"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary71_upperTri_distance",
+          "note": "Corollary 7.1: distinct upper-triangular quadratic Boolean functions disagree on between 1/4 and 3/4 of inputs.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem corollary71_upperTri_distance : ∀ {n : ℕ} {A B : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n},\n  A ≠ B →\n    2 ^ n ≤\n        4 *\n          {x |\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm A x ≠\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm B x}.card ∧\n      4 *\n          {x |\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm A x ≠\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm B x}.card ≤\n        3 * 2 ^ n"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign_add",
+          "note": "Additive character property of (-1)^z on ZMod 2.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem z2Sign_add : ∀ (a b : ZMod 2),\n  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign (a + b) =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign a *\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign b"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign_real",
+          "note": "Sign character (-1)^z is real-valued.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem z2Sign_real : ∀ (z : ZMod 2),\n  star (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign z) =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign z"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.sum_z2Sign_upperTri",
+          "note": "Orthogonality of additive characters over UpperTri n.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem sum_z2Sign_upperTri : ∀ {n : ℕ} (c : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperIdx n → ZMod 2),\n  ∑ A, QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign (∑ p, A p * c p) =\n    if c = 0 then ↑(Fintype.card (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n)) else 0"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.upperTri_four_point_solutions",
+          "note": "Four-point character cancellation identity over upper-triangular quadratic forms.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem upperTri_four_point_solutions : ∀ {n : ℕ} {x y u v : Qatlib.Foundations.PureStateMath.Reg n},\n  x ≠ y →\n    (∀ (p : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperIdx n),\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (x (↑p).1) *\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (x (↑p).2) +\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (y (↑p).1) *\n                  QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (y (↑p).2) +\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (u (↑p).1) *\n                QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (u (↑p).2) +\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (v (↑p).1) *\n              QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitZ2 (v (↑p).2) =\n          0) →\n      u = x ∧ v = y ∨ u = y ∧ v = x"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_variance_bound",
+          "note": "Unconditional variance bound Var_A(Tr(M ρ_A)) ≤ 2/2^n directly on phase-oracle Choi states, bypassing e001 and Ref. [22].",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem phase_oracle_variance_bound : ∀ {n : ℕ}\n  (M :\n    Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n      (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  M.IsHermitian →\n    ‖M‖ ≤ 1 →\n      have N := ↑(Fintype.card (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n));\n      have f := fun A =>\n        (M *\n              ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle\n                      (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm A)))).trace.re;\n      have μ := 1 / N * ∑ A, f A;\n      1 / N * ∑ A, (f A - μ) ^ 2 ≤ 2 / 2 ^ n"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_avg_traceDist_ge",
+          "note": "For n ≥ 2, every quadratic phase-oracle Choi state has trace distance ≥ 5/8 from the ensemble average.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem phase_oracle_avg_traceDist_ge : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ (A : QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n),\n      5 / 8 ≤\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n          ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm A)))\n          ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracleAvgState n)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem71_phase_oracle_qsq_lower_bound",
+          "note": "Theorem 7.1: unconditional exponential QSQ lower bound (1 - δ) τ² 2^{n-1} ≤ q + 1 for learning quadratic phase oracles (covering ε = 0.05 and inverse-poly τ).",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem theorem71_phase_oracle_qsq_lower_bound : ∀ {n : ℕ},\n  2 ≤ n →\n    ∀ {q : ℕ}\n      (alg :\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.AdaptiveQSQAlg\n          (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) q)\n      {τ ε δ : ℝ},\n      0 < τ →\n        2 * (τ + ε) < 5 / 8 →\n          ∀ (S : Finset (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n)),\n            1 - δ ≤ ↑S.card / ↑(Fintype.card (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.UpperTri n)) →\n              (∀ A ∈ S,\n                  ∀\n                    (oracle :\n                      Matrix (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)\n                          (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n) ℂ →\n                        ℝ),\n                    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ValidQSQOracle\n                        (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                          (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle\n                            (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm A)))\n                        τ oracle →\n                      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.traceDist\n                          ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                                (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle\n                                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadForm A)))\n                          ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.runAlg alg oracle).2 ≤\n                        ε) →\n                (1 - δ) * τ ^ 2 * 2 ^ (n - 1) ≤ ↑q + 1 ∧\n                  (2 / (2 ^ n * τ ^ 2) ≤ δ → (1 - 2 * δ) * τ ^ 2 * 2 ^ (n - 1) ≤ ↑q)"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi_traceRight",
+          "note": "Every CPTP channel Choi state satisfies Tr_out(J(N)) = 2⁻ⁿ I_n.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem channelChoi_traceRight : ∀ {n : ℕ} (N : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N)).traceRight = (1 / 2) ^ n • 1"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.unitarity_testing_reduces_choi_purity",
+          "note": "Repaired Corollary 7.2: on valid Choi states Tr_out(ρ) = 2⁻ⁿ I_n, there exists a CPTP channel N_ρ with J(N_ρ) = ρ and unitarity estimation to error ε yields Choi purity estimation to error ε + 1/4^n.",
+          "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+          "statement": "theorem unitarity_testing_reduces_choi_purity : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg n)),\n      (↑↑ρ).traceRight = (1 / 2) ^ n • 1 →\n        ∃ N,\n          QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N = ρ ∧\n            ∀ (uhat ε : ℝ),\n              0 ≤ ε →\n                |uhat - QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelUnitarity N| ≤ ε →\n                  |(4 ^ n - 1) / 4 ^ n * uhat - (↑↑ρ * ↑↑ρ).trace.re| ≤ ε + 1 / 4 ^ n"
+        }
+      ]
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The printed witness I_n ⊗ |0⟩⟨0| ⊗ A for Lemma 3.1 Part 1 yields expectation 1/2 on A = I, refuting its literal normalization.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part1_paper_witness_fails",
+        "note": "Refutes the printed witness I_n ⊗ |0⟩⟨0| ⊗ A on p. 12: for A = I its Choi expectation is 1/2 instead of 1.",
+        "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+        "statement": "theorem lemma31_part1_paper_witness_fails : ∀ (n : ℕ) (f : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n  have paperWitness := Matrix.of fun p q => if p.1.1 = q.1.1 ∧ p.1.2 = false ∧ q.1.2 = false ∧ p.2 = q.2 then 1 else 0;\n  (paperWitness *\n            ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiStateGeneral\n                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bitFlipOracle f))).trace.re =\n      1 / 2 ∧\n    (1 * ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exampleState f)).trace.re = 1"
+      }
+    },
+    {
+      "id": "s002",
+      "note": "Erratum e001 (Lemma 3.1 Part 2): for every n ≥ 1, no f-independent contraction B' with ‖B'‖ ≤ 1 simulates QStat_{V_f} from QStat_f without tolerance loss.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_counterexample",
+        "note": "Erratum e001: for every n ≥ 1, no f-independent contraction B' with ‖B'‖ ≤ 1 simulates QStat_{V_f} without tolerance loss.",
+        "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography",
+        "statement": "theorem lemma31_part2_counterexample : ∀ (n : ℕ),\n  0 < n →\n    ∃ B,\n      B.IsHermitian ∧\n        ‖B‖ ≤ 1 ∧\n          ¬∃ B',\n              B'.IsHermitian ∧\n                ‖B'‖ ≤ 1 ∧\n                  ∀ (f : Qatlib.Foundations.PureStateMath.Reg n → Bool),\n                    (B' * ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exampleState f)).trace.re =\n                      (B *\n                            ↑↑(QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiState\n                                  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseOracle f))).trace.re"
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Erratum e002 (Lemma 4.3 Eq. (128)): on n = 1, O = Z, the signed-Heisenberg observable expectation equals (√3 + 1)² / 8 rather than the printed (√3 + 1)² / 4.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_eq128_counterexample",
+        "note": "Erratum e002: on n = 1, O = Z, the Lemma 4.3 Eq. (128) expectation is (√3 + 1)²/8, refuting the printed (√3 + 1)²/4.",
+        "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction",
+        "statement": "theorem lemma43_eq128_counterexample : have pZ := fun x => 3;\nhave OZ := Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord pZ;\nQatlibQuantumMachineLearning.Papers.UnitaryQSQ23.realPauliCoeff OZ pZ = 1 ∧\n  (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs pZ *\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi\n              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftMat OZ)).trace.re =\n      (√3 + 1) ^ 2 / 8 ∧\n    (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.heisenbergSignObs pZ *\n            QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi\n              (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phaseShiftMat OZ)).trace.re ≠\n      (√3 + 1) ^ 2 / 4"
+      }
+    },
+    {
+      "id": "s004",
+      "note": "On n = 2, distinct unrestricted F_2^{n×n} matrices (E_{01} and E_{10}) induce identical quadratic Boolean functions, motivating the upper-triangular parameterization in Corollary 7.1.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary71_non_upperTri_collision",
+        "note": "On n = 2, E_{01} ≠ E_{10} induce identical quadratic Boolean functions, confirming upper-triangularity is needed for distinctness.",
+        "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+        "statement": "theorem corollary71_non_upperTri_collision : have E01 := fun i j => if i = 0 ∧ j = 1 then 1 else 0;\nhave E10 := fun i j => if i = 1 ∧ j = 0 then 1 else 0;\nE01 ≠ E10 ∧\n  ∀ (x : Qatlib.Foundations.PureStateMath.Reg 2),\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadFormMat E01 x =\n      QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.quadFormMat E10 x"
+      }
+    },
+    {
+      "id": "s005",
+      "note": "Erratum e003 (Corollary 7.2, p. 31): for every n ≥ 1, the computational product state |0^n 0^n⟩⟨0^n 0^n| has Tr_out ≠ 2⁻ⁿ I_n and is not the Choi state of any CPTP channel, refuting literal Choi surjectivity onto all 2n-qubit states.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_not_surjective_counterexample",
+        "note": "Erratum e003: for every n ≥ 1, |0^n 0^n⟩⟨0^n 0^n| is not the Choi state of any CPTP channel, refuting literal p. 31 Choi surjectivity in Corollary 7.2.",
+        "module": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity",
+        "statement": "theorem choi_not_surjective_counterexample : ∀ {n : ℕ},\n  1 ≤ n →\n    ∃ ρ,\n      ∀ (N : CPTPMap (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n        QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi N ≠ ρ"
+      }
+    }
+  ],
   "status": "checked_locally",
   "evidence": {
     "consumer_path": "verification/UnitaryQSQ23Consumer.lean",
-    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a"
+    "lean_commit": "c5d2bc0c1ef9e3b82ec7294dfe0183858a576b97"
   },
-  "errata": []
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Lemma 3.1 Part 2 cannot simulate QStat_{V_f} from QStat_f without tolerance loss, and the printed Lemma 3.1 Part 1 witness has an extra factor of 1/2.",
+      "source": {
+        "locator": "Lemma 3.1, Eqs. (55)–(61), pp. 12–13",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2310.02254v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For every n >= 1, choosing B as a diagonal parity observable on the Choi state of V_f separates functions differing on a single input by 2/2^n, whereas the corresponding QStat_f example states have trace distance 1/2^n, so no f-independent contraction B' with ||B'|| <= 1 can satisfy Tr(B' rho_f) = Tr(B J(V_f)) for all f. Moreover, the printed Part 1 witness I_n tensor |0><0| tensor A gives 1/2 on A = I. Both are repaired in OracleAndTomography.lean: bitFlipSimObs simulates QStat_f exactly without norm increase, and phaseSimObs simulates QStat_{V_f} with an exact factor-2 tolerance loss (tolerance tau/2)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnitaryQSQ23/OracleAndTomography.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part1_paper_witness_fails"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnitaryQSQ23/OracleAndTomography.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "Eq. (128) in the proof of Lemma 4.3 overstates the Heisenberg sign observable expectation by a factor of 2.",
+      "source": {
+        "locator": "Lemma 4.3, Eq. (128), p. 20",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2310.02254v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a traceless quantum Boolean observable O and its phase-shifted unitary O_tilde = (sqrt(3) I + i O)/2, the Pauli coefficients are sqrt(3)/2 on I and (i/2) O_hat_p on non-identity p. With the Hermitian rank-1 projector |Phi_+><Phi_+| where |Phi_+> = (|I> - i|p>)/sqrt(2), the true Born expectation is |sqrt(3)/2 + O_hat_p/2|^2 / 2 = (sqrt(3) + O_hat_p)^2 / 8, not the printed (sqrt(3) + O_hat_p)^2 / 4. On n = 1, O = Z this gives (sqrt(3)+1)^2/8 != (sqrt(3)+1)^2/4. Repaired in SignedReconstruction.lean using estimator 2 sqrt(2) sqrt(max x 0) - sqrt(3) at tolerance tau/12."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnitaryQSQ23/SignedReconstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_eq128_exact"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnitaryQSQ23/SignedReconstruction.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_eq128_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c008"
+      ],
+      "classification": "counterexample",
+      "summary": "The proof of Corollary 7.2 assumes every 2n-qubit density matrix is the Choi state of a CPTP channel, which fails whenever Tr_out(rho) != 2^{-n} I_n.",
+      "source": {
+        "locator": "Corollary 7.2, p. 31",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2310.02254v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Every CPTP channel Choi state J(N) satisfies Tr_out(J(N)) = 2^{-n} I_n (channelChoi_traceRight). For every n >= 1, the pure product state |0^n 0^n><0^n 0^n| has Tr_out = |0^n><0^n| != 2^{-n} I_n, so no CPTP channel N satisfies J(N) = rho. On the valid Choi-state domain {rho | Tr_out(rho) = 2^{-n} I_n}, unitarity_testing_reduces_choi_purity proves the exact repaired reduction from Choi purity estimation to channel unitarity estimation via ChoiKraus.channel and Lemma 3.2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnitaryQSQ23/HardnessAndUnitarity.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi_traceRight"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/UnitaryQSQ23/HardnessAndUnitarity.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_not_surjective_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
 }

@@ -1,10 +1,11 @@
 {
   "paper_id": "UnitaryQSQ23",
-  "source_sha256": "6e835eb9b617650bebdf6df07ab896fe0b3a371fd824faa455f702c768597d09",
+  "source_sha256": "febd27d5af2d243a6a15e446bbc591e748f8f7633a5801d8c2e64b9bdd7e5740",
+  "library_commit": "c5d2bc0c1ef9e3b82ec7294dfe0183858a576b97",
   "dimensions": {
     "math": {
-      "target": "Choi Fourier coefficients, statistical-query algorithms, reconstruction and lower bounds.",
-      "boundary": "The subset observable and prefix search are proved for arbitrary finite qubit unitaries, including the empty register. Further tomography, reconstruction and separation claims remain open.",
+      "target": "Choi Fourier coefficients, statistical-query algorithms, oracle relations, unitarity robustness, state tomography, signed Pauli reconstruction, junta/shallow-circuit learning, and exponential QSQ lower bounds.",
+      "boundary": "Claims c001-c004 are fully proved including depth-2 local Bell circuits. Section 3 (c005), Section 4 (c006), Sections 5-6 (c007), and Section 7 (c008) are proved in full across 131 theorems, with confirmed errata e001 (Lemma 3.1 Part 2 requires factor-2 tolerance loss), e002 (Lemma 4.3 Eq. (128) factor-2 denominator repaired), and e003 (Corollary 7.2 Choi surjectivity restricted to Tr_out(rho) = 2^{-n} I_n); external-literature inputs Lemma 4.4 (noncommutative BH), Lemma 4.5 (quantum Friedgut), Theorem 6.1 (constant-depth marginal sufficiency), and a Choi-domain purity lower bound for Corollary 7.2 are parameterized explicitly.",
       "claims": {
         "c001": {
           "core": true,
@@ -85,6 +86,26 @@
             "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_product": {
               "coverage": "partial_support",
               "note": "The product-set observable factors into independent tests on the input-output pairs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle_unitary": {
+              "coverage": "partial_support",
+              "note": "Single-pair Bell decoding gate (H ⊗ I) CNOT is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle_conj_bellMatrix": {
+              "coverage": "partial_support",
+              "note": "Single-pair Bell decoding conjugates each 2-qubit Bell projector to a computational-basis projector."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_apply": {
+              "coverage": "partial_support",
+              "note": "Explicit matrix action of the depth-2 prefix Bell decoding circuit on k pairs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_unitary": {
+              "coverage": "partial_support",
+              "note": "The depth-2 prefix Bell decoding circuit is unitary on 2n qubits."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_conj_pauliTest": {
+              "coverage": "full",
+              "note": "Remark 3.1 gate-level circuit: depth-2, 2|s|-gate local Bell circuit conjugates the prefix Pauli test to a computational-basis projector."
             }
           }
         },
@@ -136,29 +157,241 @@
         },
         "c005": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part1_bitFlip_simulates": {
+              "coverage": "full",
+              "note": "Lemma 3.1 Part 1 (Eq. (56)): norm-preserving Hermitian observable simulates QStat_f exactly from QStat_{O_f}."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_corrected_half": {
+              "coverage": "restricted",
+              "note": "Repaired Lemma 3.1 Part 2: Hermitian contraction phaseSimObs B reproduces exactly (1/2) Tr(B J(V_f)) including all off-diagonal terms."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_qstat_sim": {
+              "coverage": "restricted",
+              "note": "Repaired Lemma 3.1 Part 2 QSQ simulation: one QStat_f query at tolerance τ/2 simulates QStat_{V_f} at tolerance τ."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.swap_channel_trace_eq_choi_purity": {
+              "coverage": "partial_support",
+              "note": "Eq. (71): channel swap-trace equals 4^n Tr(J(N)²)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma32_unitarity_choi_purity_bounds": {
+              "coverage": "full",
+              "note": "Lemma 3.2 (Eq. (64)): two-sided unitarity vs normalized Choi purity inequality for every n ≥ 1 CPTP channel."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominant_eigenstate_traceDist": {
+              "coverage": "partial_support",
+              "note": "Eqs. (73)–(75): trace distance to the dominant eigenstate equals 1 - λ_max ≤ 1 - Tr(ρ²)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_effect_robustness": {
+              "coverage": "full",
+              "note": "Proposition 3.1 for effect observables 0 ≤ M ≤ I: noisy channel QStat query simulates dominant eigenstate with tolerance inflation 1 - ((4^n - 1)/4^n) u(N)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_contraction_robustness": {
+              "coverage": "restricted",
+              "note": "Proposition 3.1 for general Hermitian contractions ‖M‖ ≤ 1: tolerance inflates by 2(1 - ((4^n - 1)/4^n) u(N))."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pure_traceDist_sq_le_hs_sq": {
+              "coverage": "full",
+              "note": "Lemma 2.1: for a pure state, squared trace distance is at most squared Hilbert–Schmidt distance."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.dominant_eigenstate_closest_pure": {
+              "coverage": "full",
+              "note": "Lemma A.2: the dominant eigenstate minimizes trace distance among all pure states."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_closest_density_hs": {
+              "coverage": "partial_support",
+              "note": "Compactness existence of a Hilbert–Schmidt closest density matrix for Lemma 3.4."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTomographyMatrix_hsDistSq_le": {
+              "coverage": "full",
+              "note": "Eq. (87): Pauli tomography estimate from 4^n - 1 QSQ queries has squared HS error at most 2^n τ²."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.state_tomography_qsq": {
+              "coverage": "full",
+              "note": "Lemma 3.4 (Eq. (82)): 4^n - 1 Pauli QSQ queries at tolerance τ ≤ √(ε/(4·2^n)) recover a density matrix within HS² error ε."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pure_state_tomography_qsq": {
+              "coverage": "full",
+              "note": "Lemma 3.4 (Eq. (83)): for pure states, dominant-eigenstate projection recovers a pure state within squared trace distance ε."
+            }
+          }
         },
         "c006": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist_sq_le_norm_hs_phase": {
+              "coverage": "full",
+              "note": "Lemma 2.3: squared Choi trace distance between unitaries is bounded by phase-aligned normalized HS distance."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffObs_spec": {
+              "coverage": "partial_support",
+              "note": "Relative-sign observable is Hermitian with norm ≤ 1 and expectation (|Â_p|² + |Â_q|² - 2 Re(Â_p* Â_q))/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma42_signed_coeffs_up_to_global_sign": {
+              "coverage": "full",
+              "note": "Lemma 4.2: |L| magnitude queries and |L| - 1 pairwise sign queries recover signed Pauli coefficients of a quantum Boolean function up to a global sign ξ ∈ {-1, 1}."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_eq128_exact": {
+              "coverage": "partial_support",
+              "note": "Exact expectation of the Lemma 4.3 Heisenberg sign observable equals (√3 + Ô_p)² / 8."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_signed_heisenberg_coeffs_corrected": {
+              "coverage": "restricted",
+              "note": "Repaired Lemma 4.3: estimator 2√2 √(max x_p 0) - √3 at tolerance τ/12 recovers exact signed Pauli coefficients of traceless Heisenberg observables without global sign ambiguity."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_qbf_up_to_sign": {
+              "coverage": "full",
+              "note": "Corollary 4.1 Part 1: sparse quantum Boolean function learning up to global sign with ≤ 64 n |S| / ε² GL queries and ≤ 2|S| signed queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_heisenberg": {
+              "coverage": "full",
+              "note": "Corollary 4.1 Part 2: sparse traceless Heisenberg observable learning with exact signs using ≤ 256 n |S| / ε² GL queries and ≤ |S| signed queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bh_tail_bound": {
+              "coverage": "partial_support",
+              "note": "Bohnenblust–Hille tail bound: omitted coefficients of magnitude ≤ γ contribute at most C_BH γ^{2/(k+1)} squared mass."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_qbf": {
+              "coverage": "restricted",
+              "note": "Theorem 4.2 Part 1: low-degree quantum Boolean function learning up to global sign parameterized by Lemma 4.4 noncommutative BH bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_heisenberg": {
+              "coverage": "restricted",
+              "note": "Theorem 4.2 Part 2: low-degree Heisenberg observable learning with exact signs parameterized by Lemma 4.4."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.friedgut_tail_bound": {
+              "coverage": "partial_support",
+              "note": "Quantum Friedgut tail bound combining support truncation and γ-threshold pruning."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_qbf": {
+              "coverage": "restricted",
+              "note": "Theorem 4.3 Part 1: low-influence quantum Boolean function learning up to global sign parameterized by Lemma 4.5 quantum Friedgut bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_heisenberg": {
+              "coverage": "restricted",
+              "note": "Theorem 4.3 Part 2: low-influence Heisenberg observable learning with exact signs parameterized by Lemma 4.5."
+            }
+          }
         },
         "c007": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.eprPrepCircuit_prepares_identity_choi": {
+              "coverage": "partial_support",
+              "note": "Depth-2 EPR layer of n parallel H+CNOT gates prepares the maximally entangled Choi identity state."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiPrepCircuit_spec": {
+              "coverage": "full",
+              "note": "Eq. (13): explicit Choi preparation circuit (I ⊗ U) followed by the depth-2 EPR layer prepares |v(U)⟩ in depth D + 2."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.junta_influence_step": {
+              "coverage": "partial_support",
+              "note": "Theorem 5.1 Step 1: n influence queries at tolerance ε²/(160 k) identify T ⊆ Q whose complement carries total influence ≤ ε²/64."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.signDiffImagObs_spec": {
+              "coverage": "partial_support",
+              "note": "Imaginary-part relative-phase observable is Hermitian with norm ≤ 1 and expectation (|Û_p|² + |Û_q|² - 2 Im(Û_p* Û_q))/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat_eq_twirl": {
+              "coverage": "partial_support",
+              "note": "Pauli truncation onto T equals the uniform Pauli twirl over Tᶜ."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaProjectMat_norm_le_one": {
+              "coverage": "partial_support",
+              "note": "Pauli twirl projection of any unitary onto T is a contraction (‖U_T‖ ≤ 1)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_polar_unitary": {
+              "coverage": "partial_support",
+              "note": "Finite-dimensional polar decomposition: every contraction M admits a unitary W with ‖M - W‖_HS² ≤ 2 (d - Tr(Mᴴ M))."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_junta_unitary_approx": {
+              "coverage": "full",
+              "note": "Rigorous repair of Eq. (181): polar decomposition of the T-projected contraction yields a genuine T-junta unitary W within Choi HS error."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.exists_closest_junta_unitary": {
+              "coverage": "partial_support",
+              "note": "Compactness existence of a Choi-HS closest T-junta unitary to any Choi matrix estimate."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaTomographyMatrix_hsDistSq_le": {
+              "coverage": "partial_support",
+              "note": "Bell-basis tomography on T using 4^{2|T|} QSQ queries achieves squared Choi HS error ≤ 4^{2|T|} τ²."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choi_juntaProjectMat_hsDistSq_le": {
+              "coverage": "partial_support",
+              "note": "Squared Choi HS distance from J(U) to the truncated Choi matrix J(U_T) is bounded by 2 times the discarded Pauli mass."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem51_learn_quantum_junta": {
+              "coverage": "full",
+              "note": "Theorem 5.1: unconditional quantum k-junta learning using n + 4^{2|T|} ≤ n + 4^{2k} QSQ queries outputting a T-junta unitary W with choiDist U W ≤ ε."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist_eq_traceDist_choiStateReg": {
+              "coverage": "partial_support",
+              "note": "Exact equality between choiDist U W and traceDist on the 2n-qubit register Choi state choiStateReg."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.learn_k_marginal_qsq": {
+              "coverage": "partial_support",
+              "note": "Learning a single k-qubit reduced density matrix to trace distance 2^k τ via 4^k - 1 embedded Pauli QSQ queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem62_learn_constant_depth_circuit": {
+              "coverage": "restricted",
+              "note": "Theorem 6.2: constant-depth circuit learning via choose(2n, k)(4^k - 1) Pauli QSQ queries at tolerance ε²/(4n·2^k), parameterized by external Theorem 6.1."
+            }
+          }
         },
         "c008": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.helstrom_effect_exists": {
+              "coverage": "partial_support",
+              "note": "Existence of a Helstrom projector attaining traceDist(ρ, σ) = Tr(P(ρ - σ))."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma72_qsd_lower_bound": {
+              "coverage": "full",
+              "note": "Lemma 7.2: adaptive QSQ query lower bound from quantum statistical dimension and reference-state separation."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma73_chebyshev_variance_bound": {
+              "coverage": "full",
+              "note": "Lemma 7.3: Chebyshev tail bound on QSQ expectation deviations via ensemble variance."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma74_schwartz_zippel_f2": {
+              "coverage": "full",
+              "note": "Lemma 7.4: unconditional multilinear Schwartz–Zippel lemma over F_2^m."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary71_upperTri_distance": {
+              "coverage": "full",
+              "note": "Corollary 7.1: distinct upper-triangular quadratic Boolean functions disagree on between 1/4 and 3/4 of inputs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_variance_bound": {
+              "coverage": "full",
+              "note": "Unconditional variance bound Var_A(Tr(M ρ_A)) ≤ 2/2^n directly on phase-oracle Choi states, bypassing e001 and Ref. [22]."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_avg_traceDist_ge": {
+              "coverage": "full",
+              "note": "For n ≥ 2, every quadratic phase-oracle Choi state has trace distance ≥ 5/8 from the ensemble average."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem71_phase_oracle_qsq_lower_bound": {
+              "coverage": "full",
+              "note": "Theorem 7.1: unconditional exponential QSQ lower bound (1 - δ) τ² 2^{n-1} ≤ q + 1 for learning quadratic phase oracles (covering ε = 0.05 and inverse-poly τ)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.channelChoi_traceRight": {
+              "coverage": "partial_support",
+              "note": "Every CPTP channel Choi state satisfies Tr_out(J(N)) = 2⁻ⁿ I_n."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.unitarity_testing_reduces_choi_purity": {
+              "coverage": "restricted",
+              "note": "Repaired Corollary 7.2: on valid Choi states Tr_out(ρ) = 2⁻ⁿ I_n, there exists a CPTP channel N_ρ with J(N_ρ) = ρ and unitarity estimation to error ε yields Choi purity estimation to error ε + 1/4^n."
+            }
+          }
         }
       }
     },
     "asymptotic": {
-      "target": "Error, tolerance, and scaling of the search, learning procedures and lower bounds.",
-      "boundary": "For 0 < γ ≤ 1 the retained width is at most 4/γ² and the query count at most 16n/γ². This counts calls independently of the cost of producing, storing or evaluating their descriptions.",
+      "target": "Error, tolerance, query, and time scaling of the search, tomography, reconstruction, junta/shallow-circuit learning, and exponential lower bounds.",
+      "boundary": "Exact query and tolerance scalings are proved for Theorem 4.1 (<= 16n/gamma^2), Lemma 3.4 (4^n - 1 queries, HS^2 <= 2^n tau^2), Corollary 4.1 (O(n|S|/eps^2)), Theorem 5.1 (n + 4^{2k} queries), Theorem 6.2 (C(2n,k)(4^k - 1) queries), and unconditionally for Theorem 7.1 ((1 - delta) tau^2 2^{n-1} <= q + 1). Classical runtime models for Algorithms 1-3, external constants from Lemmas 4.4-4.5 and Theorem 6.1, and a valid-Choi-subspace hard instance for Corollary 7.2 remain explicit boundaries.",
       "claims": {
         "c004": {
           "core": true,
@@ -208,62 +441,199 @@
         },
         "c005": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_qstat_sim": {
+              "coverage": "restricted",
+              "note": "Repaired Lemma 3.1 Part 2 QSQ simulation: one QStat_f query at tolerance τ/2 simulates QStat_{V_f} at tolerance τ."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma32_unitarity_choi_purity_bounds": {
+              "coverage": "full",
+              "note": "Lemma 3.2 (Eq. (64)): two-sided unitarity vs normalized Choi purity inequality for every n ≥ 1 CPTP channel."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_effect_robustness": {
+              "coverage": "full",
+              "note": "Proposition 3.1 for effect observables 0 ≤ M ≤ I: noisy channel QStat query simulates dominant eigenstate with tolerance inflation 1 - ((4^n - 1)/4^n) u(N)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_contraction_robustness": {
+              "coverage": "restricted",
+              "note": "Proposition 3.1 for general Hermitian contractions ‖M‖ ≤ 1: tolerance inflates by 2(1 - ((4^n - 1)/4^n) u(N))."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTomographyMatrix_hsDistSq_le": {
+              "coverage": "full",
+              "note": "Eq. (87): Pauli tomography estimate from 4^n - 1 QSQ queries has squared HS error at most 2^n τ²."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.state_tomography_qsq": {
+              "coverage": "full",
+              "note": "Lemma 3.4 (Eq. (82)): 4^n - 1 Pauli QSQ queries at tolerance τ ≤ √(ε/(4·2^n)) recover a density matrix within HS² error ε."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pure_state_tomography_qsq": {
+              "coverage": "full",
+              "note": "Lemma 3.4 (Eq. (83)): for pure states, dominant-eigenstate projection recovers a pure state within squared trace distance ε."
+            }
+          }
         },
         "c006": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
-        },
-        "c007": {
-          "core": true,
-          "extent": "open",
-          "evidence": {}
-        },
-        "c008": {
-          "core": true,
-          "extent": "open",
-          "evidence": {}
-        }
-      }
-    },
-    "circuit": {
-      "target": "Remark 3.1 implements prefix observables by local Bell measurements. Section 6 addresses shallow circuits.",
-      "boundary": "The test factors entrywise into local Bell projectors with identities on the unconstrained pairs. A gate-level realization, its depth and the shallow-circuit reconstruction are open.",
-      "claims": {
-        "c003": {
-          "core": true,
           "extent": "restricted",
           "evidence": {
-            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.influence_query": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_qbf_up_to_sign": {
               "coverage": "restricted",
-              "note": "Eq. (80). Subtracting a single identity-letter answer from one\nestimates the site's influence at the same tolerance."
+              "note": "Corollary 4.1 Part 1: sparse quantum Boolean function learning up to global sign with ≤ 64 n |S| / ε² GL queries and ≤ 2|S| signed queries."
             },
-            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefix_test_entry": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_heisenberg": {
               "coverage": "restricted",
-              "note": "Eq. (81) entrywise. Specified letters contribute Bell projectors,\nand the remaining pairs contribute two identity factors per site."
+              "note": "Corollary 4.1 Part 2: sparse traceless Heisenberg observable learning with exact signs using ≤ 256 n |S| / ε² GL queries and ≤ |S| signed queries."
             },
-            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder_product": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_qbf": {
               "coverage": "restricted",
-              "note": "Eq. (106) as a product of singleton and unrestricted alphabets."
+              "note": "Theorem 4.2 Part 1: low-degree quantum Boolean function learning up to global sign parameterized by Lemma 4.4 noncommutative BH bound."
             },
-            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_product": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_heisenberg": {
               "coverage": "restricted",
-              "note": "The product-set observable factors into independent tests on the input-output pairs."
+              "note": "Theorem 4.2 Part 2: low-degree Heisenberg observable learning with exact signs parameterized by Lemma 4.4."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_qbf": {
+              "coverage": "restricted",
+              "note": "Theorem 4.3 Part 1: low-influence quantum Boolean function learning up to global sign parameterized by Lemma 4.5 quantum Friedgut bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_heisenberg": {
+              "coverage": "restricted",
+              "note": "Theorem 4.3 Part 2: low-influence Heisenberg observable learning with exact signs parameterized by Lemma 4.5."
             }
           }
         },
         "c007": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem51_learn_quantum_junta": {
+              "coverage": "restricted",
+              "note": "Theorem 5.1: unconditional quantum k-junta learning using n + 4^{2|T|} ≤ n + 4^{2k} QSQ queries outputting a T-junta unitary W with choiDist U W ≤ ε."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem62_learn_constant_depth_circuit": {
+              "coverage": "restricted",
+              "note": "Theorem 6.2: constant-depth circuit learning via choose(2n, k)(4^k - 1) Pauli QSQ queries at tolerance ε²/(4n·2^k), parameterized by external Theorem 6.1."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma72_qsd_lower_bound": {
+              "coverage": "full",
+              "note": "Lemma 7.2: adaptive QSQ query lower bound from quantum statistical dimension and reference-state separation."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma74_schwartz_zippel_f2": {
+              "coverage": "full",
+              "note": "Lemma 7.4: unconditional multilinear Schwartz–Zippel lemma over F_2^m."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary71_upperTri_distance": {
+              "coverage": "full",
+              "note": "Corollary 7.1: distinct upper-triangular quadratic Boolean functions disagree on between 1/4 and 3/4 of inputs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_variance_bound": {
+              "coverage": "full",
+              "note": "Unconditional variance bound Var_A(Tr(M ρ_A)) ≤ 2/2^n directly on phase-oracle Choi states, bypassing e001 and Ref. [22]."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_avg_traceDist_ge": {
+              "coverage": "full",
+              "note": "For n ≥ 2, every quadratic phase-oracle Choi state has trace distance ≥ 5/8 from the ensemble average."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem71_phase_oracle_qsq_lower_bound": {
+              "coverage": "full",
+              "note": "Theorem 7.1: unconditional exponential QSQ lower bound (1 - δ) τ² 2^{n-1} ≤ q + 1 for learning quadratic phase oracles (covering ε = 0.05 and inverse-poly τ)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.unitarity_testing_reduces_choi_purity": {
+              "coverage": "restricted",
+              "note": "Repaired Corollary 7.2: on valid Choi states Tr_out(ρ) = 2⁻ⁿ I_n, there exists a CPTP channel N_ρ with J(N_ρ) = ρ and unitarity estimation to error ε yields Choi purity estimation to error ε + 1/4^n."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Remark 3.1 implements prefix observables by local Bell measurements; Eq. (13) and Section 6 construct Choi preparation and learn shallow circuits.",
+      "boundary": "Remark 3.1 (c003) is fully proved at gate level with an explicit depth-2, 2|s|-gate local Bell decoding circuit (prefixBellCircuit_conj_pauliTest). For c007, Eq. (13) depth-(D+2) EPR+U Choi preparation (choiPrepCircuit_spec) and the Section 6 k-marginal QSQ learning reduction (theorem62_learn_constant_depth_circuit) are proved; an explicit gate-layer lightcone proof of external Theorem 6.1 remains parameterized.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.influence_query": {
+              "coverage": "partial_support",
+              "note": "Eq. (80). Subtracting a single identity-letter answer from one\nestimates the site's influence at the same tolerance."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefix_test_entry": {
+              "coverage": "partial_support",
+              "note": "Eq. (81) entrywise. Specified letters contribute Bell projectors,\nand the remaining pairs contribute two identity factors per site."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.cylinder_product": {
+              "coverage": "partial_support",
+              "note": "Eq. (106) as a product of singleton and unrestricted alphabets."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_product": {
+              "coverage": "partial_support",
+              "note": "The product-set observable factors into independent tests on the input-output pairs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle_unitary": {
+              "coverage": "partial_support",
+              "note": "Single-pair Bell decoding gate (H ⊗ I) CNOT is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.bellDecodeSingle_conj_bellMatrix": {
+              "coverage": "partial_support",
+              "note": "Single-pair Bell decoding conjugates each 2-qubit Bell projector to a computational-basis projector."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_apply": {
+              "coverage": "partial_support",
+              "note": "Explicit matrix action of the depth-2 prefix Bell decoding circuit on k pairs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_unitary": {
+              "coverage": "partial_support",
+              "note": "The depth-2 prefix Bell decoding circuit is unitary on 2n qubits."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_conj_pauliTest": {
+              "coverage": "full",
+              "note": "Remark 3.1 gate-level circuit: depth-2, 2|s|-gate local Bell circuit conjugates the prefix Pauli test to a computational-basis projector."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.eprPrepCircuit_prepares_identity_choi": {
+              "coverage": "full",
+              "note": "Depth-2 EPR layer of n parallel H+CNOT gates prepares the maximally entangled Choi identity state."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiPrepCircuit_spec": {
+              "coverage": "full",
+              "note": "Eq. (13): explicit Choi preparation circuit (I ⊗ U) followed by the depth-2 EPR layer prepares |v(U)⟩ in depth D + 2."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.choiDist_eq_traceDist_choiStateReg": {
+              "coverage": "partial_support",
+              "note": "Exact equality between choiDist U W and traceDist on the 2n-qubit register Choi state choiStateReg."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.reducedState_pauli_trace_eq": {
+              "coverage": "partial_support",
+              "note": "k-qubit marginal Pauli expectations equal embedded 2n-qubit Pauli expectations."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.learn_k_marginal_qsq": {
+              "coverage": "partial_support",
+              "note": "Learning a single k-qubit reduced density matrix to trace distance 2^k τ via 4^k - 1 embedded Pauli QSQ queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem62_learn_constant_depth_circuit": {
+              "coverage": "restricted",
+              "note": "Theorem 6.2: constant-depth circuit learning via choose(2n, k)(4^k - 1) Pauli QSQ queries at tolerance ε²/(4n·2^k), parameterized by external Theorem 6.1."
+            }
+          }
         }
       }
     },
     "resource": {
-      "target": "Number and tolerances of Choi-state queries for the search, reconstruction and hardness results.",
-      "boundary": "One norm-bounded subset query suffices at tolerance τ. Algorithm 1 charges all four children of each retained parent at tolerance γ²/4. General subset compilation, further learning procedures and lower bounds remain open.",
+      "target": "Number and tolerances of Choi-state QSQ queries across oracle simulation, tomography, search, reconstruction, junta/shallow-circuit learning, and lower bounds.",
+      "boundary": "Exact query counts and tolerances are proved for subset queries (c002, 1 query), prefix/influence local Bell tests (c003, 1 query, 2|s| gates), Algorithm 1 (c004, <= 16n/gamma^2 at gamma^2/4), Lemma 3.1 & Lemma 3.4 (c005, 1 query at tau or tau/2; 4^n - 1 Pauli queries), Section 4 signed learning (c006), Theorem 5.1 (n + 4^{2k} queries) and Theorem 6.2 (C(2n,k)(4^k - 1) queries) (c007), and Theorem 7.1 unconditional lower bound (1 - delta) tau^2 2^{n-1} <= q + 1 plus repaired Corollary 7.2 reduction (c008). Factor-2 tolerance repairs (e001, e002), external constants in Theorems 4.2/4.3/6.2, and Choi-subspace purity hardness for Corollary 7.2 are explicit boundaries.",
       "claims": {
         "c002": {
           "core": true,
@@ -314,6 +684,10 @@
             "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTest_product": {
               "coverage": "partial_support",
               "note": "The product-set observable factors into independent tests on the input-output pairs."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.prefixBellCircuit_conj_pauliTest": {
+              "coverage": "full",
+              "note": "Remark 3.1 gate-level circuit: depth-2, 2|s|-gate local Bell circuit conjugates the prefix Pauli test to a computational-basis projector."
             }
           }
         },
@@ -365,26 +739,125 @@
         },
         "c005": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part1_bitFlip_simulates": {
+              "coverage": "full",
+              "note": "Lemma 3.1 Part 1 (Eq. (56)): norm-preserving Hermitian observable simulates QStat_f exactly from QStat_{O_f}."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma31_part2_qstat_sim": {
+              "coverage": "restricted",
+              "note": "Repaired Lemma 3.1 Part 2 QSQ simulation: one QStat_f query at tolerance τ/2 simulates QStat_{V_f} at tolerance τ."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_effect_robustness": {
+              "coverage": "full",
+              "note": "Proposition 3.1 for effect observables 0 ≤ M ≤ I: noisy channel QStat query simulates dominant eigenstate with tolerance inflation 1 - ((4^n - 1)/4^n) u(N)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.proposition31_contraction_robustness": {
+              "coverage": "restricted",
+              "note": "Proposition 3.1 for general Hermitian contractions ‖M‖ ≤ 1: tolerance inflates by 2(1 - ((4^n - 1)/4^n) u(N))."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pauliTomographyMatrix_hsDistSq_le": {
+              "coverage": "full",
+              "note": "Eq. (87): Pauli tomography estimate from 4^n - 1 QSQ queries has squared HS error at most 2^n τ²."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.state_tomography_qsq": {
+              "coverage": "full",
+              "note": "Lemma 3.4 (Eq. (82)): 4^n - 1 Pauli QSQ queries at tolerance τ ≤ √(ε/(4·2^n)) recover a density matrix within HS² error ε."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.pure_state_tomography_qsq": {
+              "coverage": "full",
+              "note": "Lemma 3.4 (Eq. (83)): for pure states, dominant-eigenstate projection recovers a pure state within squared trace distance ε."
+            }
+          }
         },
         "c006": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma42_signed_coeffs_up_to_global_sign": {
+              "coverage": "full",
+              "note": "Lemma 4.2: |L| magnitude queries and |L| - 1 pairwise sign queries recover signed Pauli coefficients of a quantum Boolean function up to a global sign ξ ∈ {-1, 1}."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma43_signed_heisenberg_coeffs_corrected": {
+              "coverage": "restricted",
+              "note": "Repaired Lemma 4.3: estimator 2√2 √(max x_p 0) - √3 at tolerance τ/12 recovers exact signed Pauli coefficients of traceless Heisenberg observables without global sign ambiguity."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_qbf_up_to_sign": {
+              "coverage": "full",
+              "note": "Corollary 4.1 Part 1: sparse quantum Boolean function learning up to global sign with ≤ 64 n |S| / ε² GL queries and ≤ 2|S| signed queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.corollary41_sparse_heisenberg": {
+              "coverage": "full",
+              "note": "Corollary 4.1 Part 2: sparse traceless Heisenberg observable learning with exact signs using ≤ 256 n |S| / ε² GL queries and ≤ |S| signed queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_qbf": {
+              "coverage": "restricted",
+              "note": "Theorem 4.2 Part 1: low-degree quantum Boolean function learning up to global sign parameterized by Lemma 4.4 noncommutative BH bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem42_low_degree_heisenberg": {
+              "coverage": "restricted",
+              "note": "Theorem 4.2 Part 2: low-degree Heisenberg observable learning with exact signs parameterized by Lemma 4.4."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_qbf": {
+              "coverage": "restricted",
+              "note": "Theorem 4.3 Part 1: low-influence quantum Boolean function learning up to global sign parameterized by Lemma 4.5 quantum Friedgut bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem43_low_influence_heisenberg": {
+              "coverage": "restricted",
+              "note": "Theorem 4.3 Part 2: low-influence Heisenberg observable learning with exact signs parameterized by Lemma 4.5."
+            }
+          }
         },
         "c007": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.junta_influence_step": {
+              "coverage": "partial_support",
+              "note": "Theorem 5.1 Step 1: n influence queries at tolerance ε²/(160 k) identify T ⊆ Q whose complement carries total influence ≤ ε²/64."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.juntaTomographyMatrix_hsDistSq_le": {
+              "coverage": "partial_support",
+              "note": "Bell-basis tomography on T using 4^{2|T|} QSQ queries achieves squared Choi HS error ≤ 4^{2|T|} τ²."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem51_learn_quantum_junta": {
+              "coverage": "full",
+              "note": "Theorem 5.1: unconditional quantum k-junta learning using n + 4^{2|T|} ≤ n + 4^{2k} QSQ queries outputting a T-junta unitary W with choiDist U W ≤ ε."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.learn_k_marginal_qsq": {
+              "coverage": "partial_support",
+              "note": "Learning a single k-qubit reduced density matrix to trace distance 2^k τ via 4^k - 1 embedded Pauli QSQ queries."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem62_learn_constant_depth_circuit": {
+              "coverage": "restricted",
+              "note": "Theorem 6.2: constant-depth circuit learning via choose(2n, k)(4^k - 1) Pauli QSQ queries at tolerance ε²/(4n·2^k), parameterized by external Theorem 6.1."
+            }
+          }
         },
         "c008": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.lemma72_qsd_lower_bound": {
+              "coverage": "full",
+              "note": "Lemma 7.2: adaptive QSQ query lower bound from quantum statistical dimension and reference-state separation."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.phase_oracle_variance_bound": {
+              "coverage": "full",
+              "note": "Unconditional variance bound Var_A(Tr(M ρ_A)) ≤ 2/2^n directly on phase-oracle Choi states, bypassing e001 and Ref. [22]."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.theorem71_phase_oracle_qsq_lower_bound": {
+              "coverage": "full",
+              "note": "Theorem 7.1: unconditional exponential QSQ lower bound (1 - δ) τ² 2^{n-1} ≤ q + 1 for learning quadratic phase oracles (covering ε = 0.05 and inverse-poly τ)."
+            },
+            "QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.unitarity_testing_reduces_choi_purity": {
+              "coverage": "restricted",
+              "note": "Repaired Corollary 7.2: on valid Choi states Tr_out(ρ) = 2⁻ⁿ I_n, there exists a CPTP channel N_ρ with J(N_ρ) = ρ and unitarity estimation to error ε yields Choi purity estimation to error ε + 1/4^n."
+            }
+          }
         }
       }
     }
-  },
-  "library_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a"
+  }
 }

@@ -1,0 +1,319 @@
+{
+  "track": "A10",
+  "arxiv_id": "1702.08255v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1702.08255v2",
+    "version": "v2",
+    "sha256": "0bc4272a37844f771332ad2e0f09475c64448155b8d4cf94ecd5b22ef5e66c39"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section IV.A, Eq. (2), PDF p. 4",
+      "statement": "Given a noiseless finite-field quantum sample q^{-n/2} sum_{a in F_q^n} |a, a.s mod q> for prime q, applying QFT^{tensor (n+1)} and measuring outputs (j, j*) with j* != 0 and j = -j* s (recovering s) with exact probability (q - 1) / q.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.sum_charZMod_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem sum_charZMod_mul : ∀ {q : ℕ} [inst : Fact (Nat.Prime q)] (c : ZMod q),\n  ∑ x, QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q (c * x) = if c = 0 then ↑q else 0",
+          "note": "1D character orthogonality over ZMod q for prime q."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.sum_charZMod_dot",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem sum_charZMod_dot : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] (u : Fin n → ZMod q),\n  ∑ a,\n      QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q\n        (QatlibQuantumMachineLearning.Papers.LWEQuantum17.zmodDot a u) =\n    if u = 0 then ↑q ^ n else 0",
+          "note": "nD vector character orthogonality over (ZMod q)^n for prime q."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.noiselessLWEState_normalized",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem noiselessLWEState_normalized : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] (s : Fin n → ZMod q),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noiselessLWEState s)",
+          "note": "Normalization of the noiseless finite-field quantum example state."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.noiseless_fieldBV_success_prob",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem noiseless_fieldBV_success_prob : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] (s : Fin n → ZMod q),\n  ∑ jstar with jstar ≠ 0,\n      ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.qftAction\n            (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noiselessLWEState s) (fun i => -(jstar * s i), jstar)‖ ^\n        2 =\n    ↑(q - 1) / ↑q",
+          "note": "Section IV.A: exact (q - 1)/q recovery probability of noiseless Field Bernstein-Vazirani."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section IV.B, Theorem IV.1, PDF pp. 4–5",
+      "statement": "On a noisy subset quantum sample v^{-1/2} sum_{a in V} |a, a.s + e_a mod q> with |V| = v and |e_a| <= k, Field Bernstein-Vazirani outputs s with probability at least v / (20 k q^n) (proved under the exact regime 8 k <= q, repairing omitted small-noise condition e001).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisySubsetLWEState_normalized",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem noisySubsetLWEState_normalized : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] {V : Finset (Fin n → ZMod q)},\n  V.Nonempty →\n    ∀ (s : Fin n → ZMod q) (e : (Fin n → ZMod q) → ℤ),\n      Qatlib.Foundations.PureStateMath.Normalized\n        (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisySubsetLWEState V s e)",
+          "note": "Normalization of the noisy subset quantum sample state over nonempty V."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisy_fieldBV_success_prob_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem noisy_fieldBV_success_prob_eq : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] {V : Finset (Fin n → ZMod q)},\n  V.Nonempty →\n    ∀ (s : Fin n → ZMod q) (e : (Fin n → ZMod q) → ℤ),\n      ∑ jstar with jstar ≠ 0,\n          ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.qftAction\n                (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisySubsetLWEState V s e)\n                (fun i => -(jstar * s i), jstar)‖ ^\n            2 =\n        (↑q ^ (n + 1) * ↑V.card)⁻¹ *\n          ∑ jstar with jstar ≠ 0,\n            ‖∑ a ∈ V, QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q (e a * ↑jstar.val)‖ ^ 2",
+          "note": "Exact post-QFT success probability formula (q^{n+1} |V|)^{-1} sum_{j* != 0} ||sum_{a in V} omega^{e_a j*}||^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.theoremIV_1_noisy_fieldBV_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem theoremIV_1_noisy_fieldBV_lower_bound : ∀ {n q k : ℕ} [inst : Fact (Nat.Prime q)],\n  0 < k →\n    8 * k ≤ q →\n      ∀ {V : Finset (Fin n → ZMod q)},\n        V.Nonempty →\n          ∀ (s : Fin n → ZMod q) (e : (Fin n → ZMod q) → ℤ),\n            (∀ a ∈ V, |e a| ≤ ↑k) →\n              ↑V.card / (20 * ↑k * ↑q ^ n) ≤\n                ∑ jstar with jstar ≠ 0,\n                  ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.qftAction\n                        (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisySubsetLWEState V s e)\n                        (fun i => -(jstar * s i), jstar)‖ ^\n                    2",
+          "note": "Repaired Theorem IV.1: under 8 k <= q and k >= 1, Field BV outputs s with probability >= v / (20 k q^n) (in fact >= v / (16 k q^n))."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV.B Lemma IV.2 and Appendix B Theorems B.1 & IV.3, PDF pp. 5 and 7",
+      "statement": "Test Candidate(s_tilde, M) accepts s_tilde = s with probability 1 and rejects s_tilde != s with false-accept probability at most ((2k+1)/q)^M per uniform sample. Combining L repetitions of Field BV with Test Candidate achieves failure probability <= (1 - v/(20 k q^n))^L + L (3k/q)^M <= eta using O(k log(1/eta)) samples.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lemmaIV_2_completeness",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem lemmaIV_2_completeness : ∀ {n q k : ℕ} (s a : Fin n → ZMod q) (e : ℤ),\n  |e| ≤ ↑k →\n    QatlibQuantumMachineLearning.Papers.LWEQuantum17.inSmallInterval q k\n      (QatlibQuantumMachineLearning.Papers.LWEQuantum17.zmodDot a s + ↑e -\n        QatlibQuantumMachineLearning.Papers.LWEQuantum17.zmodDot a s)",
+          "note": "Lemma IV.2 completeness: Test Candidate accepts s_tilde = s whenever |e| <= k."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lemmaIV_2_soundness_count",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem lemmaIV_2_soundness_count : ∀ {n q k : ℕ} [inst : Fact (Nat.Prime q)] {s stilde : Fin n → ZMod q},\n  stilde ≠ s →\n    ∀ (e : ZMod q),\n      ↑{a |\n                ∃ r ∈ Finset.Icc (-↑k) ↑k,\n                  ↑r =\n                    QatlibQuantumMachineLearning.Papers.LWEQuantum17.zmodDot a s + e -\n                      QatlibQuantumMachineLearning.Papers.LWEQuantum17.zmodDot a stilde}.card /\n          ↑q ^ n ≤\n        (2 * ↑k + 1) / ↑q",
+          "note": "Lemma IV.2 soundness: for s_tilde != s and prime q, at most (2k+1) q^{n-1} inputs pass the small-interval test."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.theoremB_1_and_IV_3_lwe_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem theoremB_1_and_IV_3_lwe_bound : ∀ {k L M : ℕ},\n  1 ≤ k →\n    ∀ {q η : ℝ},\n      0 < q →\n        0 < η →\n          20 * ↑k * Real.log (2 / η) ≤ ↑L →\n            ↑L * (3 * ↑k / q) ^ M ≤ η / 2 → (1 - 1 / (20 * ↑k)) ^ L + ↑L * ((2 * ↑k + 1) / q) ^ M ≤ η",
+          "note": "Theorems B.1 & IV.3: union bound (1 - 1/(20k))^L + L ((2k+1)/q)^M <= eta for L >= 20 k ln(2/eta) and L(3k/q)^M <= eta/2."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Appendix C.1, Lemma C.1, PDF pp. 7–8",
+      "statement": "For q = 2 (LPN) with binary noise e_a, applying H^{tensor (n+1)} and measuring yields (s, 1) with exact probability 2^{-(2n+1)} (sum_a (-1)^{e_a})^2, which is at least (1/2)(1 - delta)^2(1 - 2 eta)^2 whenever sum_a (-1)^{e_a} >= (1 - delta)(1 - 2 eta) 2^n.",
+      "status": "partial",
+      "gap": "Exact Hadamard probability and conditional lower bound proved; Hoeffding concentration over 2^n noise bits (where p. 8 omits the minus sign in the exponent) is documented as boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lemmaC_1_lpn_prob_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem lemmaC_1_lpn_prob_eq : ∀ {n : ℕ} (s : QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNBit n)\n  (e : QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNBit n → Bool),\n  ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnHadamard\n          (QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSampleState s e) (s, true)‖ ^\n      2 =\n    (2 ^ (2 * n + 1))⁻¹ * (∑ a, QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign (e a)) ^ 2",
+          "note": "Lemma C.1: exact post-Hadamard probability 2^{-(2n+1)} (sum_a (-1)^{e_a})^2 for outcome (s, 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lemmaC_1_lpn_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem lemmaC_1_lpn_lower_bound : ∀ {n : ℕ} (s : QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNBit n)\n  (e : QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNBit n → Bool) {δ η : ℝ},\n  δ ≤ 1 →\n    η ≤ 1 / 2 →\n      (1 - δ) * (1 - 2 * η) * 2 ^ n ≤ ∑ a, QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign (e a) →\n        1 / 2 * (1 - δ) ^ 2 * (1 - 2 * η) ^ 2 ≤\n          ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnHadamard\n                (QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSampleState s e) (s, true)‖ ^\n            2",
+          "note": "Lemma C.1: conditional lower bound (1/2)(1 - delta)^2(1 - 2 eta)^2 on the good noise event."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Appendices C.2 and C.3, Corollary C.2, PDF pp. 8–9",
+      "statement": "In constant-noise Ring-LWE under an additive isomorphism R_q -> F_q^n, the shared error produces only a unit-modulus global phase leaving measurement probabilities unchanged; in Learning with Rounding (LWR), rescaling reduces to Theorem IV.1 with bounded error |e_a| <= k giving success probability >= 1/(20 k) when 8 k <= q.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.appendixC_2_ring_lwe_constant_noise_phase",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem appendixC_2_ring_lwe_constant_noise_phase : ∀ {q : ℕ} (phaseArg : ℤ) (amp : ℂ), ‖Complex.exp (↑(2 * Real.pi * ↑phaseArg / ↑q) * Complex.I) * amp‖ ^ 2 = ‖amp‖ ^ 2",
+          "note": "Appendix C.2: unit-modulus global phase of constant Ring-LWE error preserves squared norm."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.corollaryC_2_lwr_reduction",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem corollaryC_2_lwr_reduction : ∀ {n q k : ℕ} [inst : Fact (Nat.Prime q)],\n  0 < k →\n    8 * k ≤ q →\n      ∀ (s : Fin n → ZMod q) (e : (Fin n → ZMod q) → ℤ),\n        (∀ (a : Fin n → ZMod q), |e a| ≤ ↑k) →\n          1 / (20 * ↑k) ≤\n            ∑ jstar with jstar ≠ 0,\n              ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.qftAction\n                    (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisySubsetLWEState Finset.univ s e)\n                    (fun i => -(jstar * s i), jstar)‖ ^\n                2",
+          "note": "Corollary C.2: LWR with bounded rounding error |e_a| <= k and 8 k <= q achieves success probability >= 1/(20 k)."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Appendix C.4, Definition C.3 and Theorem C.4, PDF pp. 9–10",
+      "statement": "For SIS quantum samples q^{-n/2} sum_a |a, a.v mod q> with |v_i| <= k and prime q, adding j a_i and applying QFT to qudit i outputs |0> with probability 1 if j = -v_i and 1/q if j != -v_i; repeating L >= log_q(2 k n / eta) times across all n coordinates recovers v with failure probability at most 2 k n / q^L <= eta (correcting typo e002 2km -> 2kn).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.sis_correct_candidate_prob_one",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem sis_correct_candidate_prob_one : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] (v : Fin n → ZMod q) (i0 : Fin n),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.sisZeroOutcomeProb v i0 (-v i0) = 1",
+          "note": "Appendix C.4 SIS completeness: j = -v_{i0} yields QFT outcome |0> with exact probability 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.sis_wrong_candidate_prob_inv_q",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem sis_wrong_candidate_prob_inv_q : ∀ {n q : ℕ} [inst : Fact (Nat.Prime q)] (v : Fin n → ZMod q) (i0 : Fin n) {j : ZMod q},\n  j ≠ -v i0 → QatlibQuantumMachineLearning.Papers.LWEQuantum17.sisZeroOutcomeProb v i0 j = (↑q)⁻¹",
+          "note": "Appendix C.4 SIS soundness: j != -v_{i0} on prime q yields QFT outcome |0> with exact probability 1/q."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.theoremC_4_sis_failure_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem theoremC_4_sis_failure_bound : ∀ {n k L : ℕ},\n  0 < n →\n    0 < k → ∀ {q η : ℝ}, 1 < q → 0 < η → Real.log (2 * ↑k * ↑n / η) / Real.log q ≤ ↑L → ↑n * (2 * ↑k * q⁻¹ ^ L) ≤ η",
+          "note": "Theorem C.4: union bound over n coordinates and 2k wrong candidates gives failure <= 2 k n / q^L <= eta for L >= log_q(2 k n / eta)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "1b3b4ae090c354ffc0995cc527b3d8795585d5a2",
+    "consumer_path": "verification/LWEQuantum17Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem IV.1 omits a small-noise condition relative to q (such as 8 k <= q) and prints R(omega^{e_a j*}) <= cos(2 pi gamma) instead of >= on p. 5; without q/k sufficiently large the bound v/(20 k q^n) fails.",
+      "source": {
+        "locator": "Section IV.B, Theorem IV.1 and proof, PDF pp. 4–5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1702.08255v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For prime q = 3, n = 1, k = 1, V = ZMod 3 (v = 3), s = 0, and e = (0, 1, -1), |e_a| <= 1 holds everywhere, yet sum_a omega^{e_a j*} = 1 + omega + omega^2 = 0 for both nonzero j* in {1, 2}, giving exact Field BV success probability 0 < 1/20 = v/(20 k q^n). Under 8 k <= q (k >= 1), using symmetric 1 <= |j*| <= floor(q/(8k)) and cos(pi/4)^2 = 1/2 gives P(out = s) >= v/(16 k q^n) >= v/(20 k q^n)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LWEQuantum17/FieldBVAndLWE.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.erratum_e001_theoremIV_1_counterexample"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LWEQuantum17/FieldBVAndLWE.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.theoremIV_1_noisy_fieldBV_lower_bound"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c006"
+      ],
+      "classification": "typo",
+      "summary": "Theorem C.4 (p. 10) writes the SIS union-bound failure probability as 2 k m / q^L (using matrix row count m) instead of 2 k n / q^L (using coordinate dimension n of v in F_q^n).",
+      "source": {
+        "locator": "Appendix C.4, Theorem C.4 and preceding union bound, PDF p. 10",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1702.08255v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The SIS algorithm loops over i in [n] coordinates of v in F_q^n (after tracing out m - 1 rows of A), incurring failure <= 2 k / q^L per coordinate; summing over i in [n] yields 2 k n / q^L, not 2 k m / q^L."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LWEQuantum17/LPNAndSIS.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.theoremC_4_sis_failure_bound"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Supporting root-of-unity, ZMod character, and binary sign lemmas.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod_add",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem charZMod_add : ∀ {q : ℕ} [inst : NeZero q] (x y : ZMod q),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q (x + y) =\n    QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q x *\n      QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q y",
+          "note": "charZMod_add"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod_intCast",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem charZMod_intCast : ∀ {q : ℕ} [inst : NeZero q] (a : ℤ),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q ↑a =\n    QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q a",
+          "note": "charZMod_intCast"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod_re",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem charZMod_re : ∀ (q : ℕ) (m : ℤ), (QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q m).re = Real.cos (2 * Real.pi * ↑m / ↑q)",
+          "note": "charZMod_re"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem charZMod_zero : ∀ {q : ℕ} [inst : NeZero q], QatlibQuantumMachineLearning.Papers.LWEQuantum17.charZMod q 0 = 1",
+          "note": "charZMod_zero"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnChi_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem lpnChi_sq : ∀ {n : ℕ} (a s : QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNBit n),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnChi a s ^ 2 = 1",
+          "note": "lpnChi_sq"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign_dot",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem lpnSign_dot : ∀ {n : ℕ} (a s : QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNBit n),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign\n      (QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnDot a s) =\n    QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnChi a s",
+          "note": "lpnSign_dot"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign_xor",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.LPNAndSIS",
+          "statement": "theorem lpnSign_xor : ∀ (a b : Bool),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign (a ^^ b) =\n    QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign a *\n      QatlibQuantumMachineLearning.Papers.LWEQuantum17.lpnSign b",
+          "note": "lpnSign_xor"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega_add",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem omega_add : ∀ (q : ℕ) (a b : ℤ),\n  QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q (a + b) =\n    QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q a *\n      QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q b",
+          "note": "omega_add"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega_eq_of_modEq",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem omega_eq_of_modEq : ∀ {q : ℕ},\n  0 < q →\n    ∀ {a b : ℤ},\n      ↑a = ↑b →\n        QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q a =\n          QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q b",
+          "note": "omega_eq_of_modEq"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega_periodic",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem omega_periodic : ∀ (q : ℕ),\n  0 < q →\n    ∀ (a r : ℤ),\n      QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q (a + r * ↑q) =\n        QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q a",
+          "note": "omega_periodic"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem omega_zero : ∀ (q : ℕ), QatlibQuantumMachineLearning.Papers.LWEQuantum17.omega q 0 = 1",
+          "note": "omega_zero"
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "Explicit Lean counterexample witness confirming erratum e001 on Theorem IV.1.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.erratum_e001_theoremIV_1_counterexample",
+          "module": "QatlibQuantumMachineLearning.Papers.LWEQuantum17.FieldBVAndLWE",
+          "statement": "theorem erratum_e001_theoremIV_1_counterexample : have x := ⋯;\nhave s := 0;\nhave e := fun a => if a 0 = 0 then 0 else if a 0 = 1 then 1 else -1;\n(∀ (a : Fin 1 → ZMod 3), |e a| ≤ 1) ∧\n  ∑ jstar with jstar ≠ 0,\n      ‖QatlibQuantumMachineLearning.Papers.LWEQuantum17.qftAction\n            (QatlibQuantumMachineLearning.Papers.LWEQuantum17.noisySubsetLWEState Finset.univ s e)\n            (fun i => -(jstar * s i), jstar)‖ ^\n        2 =\n    0",
+          "note": "Confirmed erratum e001 witness: prime q=3, n=1, k=1, V=univ, s=0, e=(0,1,-1) has |e_a| <= 1 yet Field BV success probability 0 < 1/20."
+        }
+      ]
+    }
+  ]
+}

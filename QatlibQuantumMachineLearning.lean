@@ -14,6 +14,7 @@ public import QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry
 public import QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction
+public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CouponAndNaive
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CouponBoundary
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.HalfWindow
@@ -21,7 +22,9 @@ public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReadout
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JointReflection
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JointSchedule
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining
+public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaAlgorithm4
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaFilters
+public import QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaPreamplification
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.QuerySchedule
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.RefinedFlip
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.ScanStopping

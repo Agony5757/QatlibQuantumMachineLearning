@@ -1,0 +1,135 @@
+{
+  "track": "D01",
+  "arxiv_id": "2311.13552v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2311.13552v1",
+    "sha256": "c96126385a64b9352f1184aa2557f7313815529d96ad942f6073849b33b204bf",
+    "version": "v1"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III.A, Eq. (26) and following PSD calculation",
+      "statement": "For finite samples of density matrices and nonnegative coefficients, the Gram matrix of the weighted real trace-feature kernel is positive semidefinite. In Eq. (26) the effective weight is the register dimension times the stated coefficient.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_posSemidef",
+          "statement": "theorem traceGram_posSemidef {d κ l : Type*} [Fintype d] [Fintype κ] [Finite l]\n    (O : κ → HermitianMat d ℂ) (w : κ → ℝ) (hw : ∀ a, 0 ≤ w a)\n    (ρ : l → HermitianMat d ℂ) : (traceGram O w ρ).PosSemidef :=\n  weightedTraceGram_posSemidef O _ (fun a => mul_nonneg (Nat.cast_nonneg _) (hw a)) ρ\n\n/-- With unit effective weights, an arbitrary real orthonormal Hermitian basis gives\nthe Hilbert–Schmidt overlap in Proposition 1, Eq. (C1). -/\ntheorem weightedTraceKernel_orthonormal {d κ : Type*} [Fintype d] [Fintype κ]\n    (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ)) (A B : HermitianMat d ℂ) :\n    weightedTraceKernel O (fun _ => 1) A B = traceFeature A B",
+          "note": "The square roots of the effective coefficients give a real rectangular feature matrix F and the Gram matrix FᴴF. The proof allows any finite Hermitian feature family and any nonnegative weights."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceGram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+          "note": "The weighted real Gram matrix is positive semidefinite for arbitrary finite Hermitian features with nonnegative weights."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "Proposition 1, Eq. (19), Appendix C.1, Eq. (C1)",
+      "statement": "With a real orthonormal basis of Hermitian matrices and uniform weight equal to the inverse register dimension, the kernel between density matrices equals their Hilbert–Schmidt trace overlap.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_uniform_eq_fidelity",
+          "statement": "theorem traceGram_uniform_eq_fidelity {d κ l : Type*}\n    [Fintype d] [Nonempty d] [Fintype κ] [DecidableEq d]\n    (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ)) (ρ : l → MState d) (i j : l) :\n    traceGram O (fun _ => (Fintype.card d : ℝ)⁻¹) (fun x => (ρ x).M) i j =\n      ((ρ i).M.mat * (ρ j).M.mat).trace.re",
+          "note": "Uses the finite orthonormal-basis inner product identity on HermitianMat and the actual MState density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel_orthonormal",
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+          "note": "An orthonormal Hermitian basis with uniform scaling recovers the Hilbert–Schmidt trace overlap."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "Proposition 1, Eq. (21), Appendix C.2(a), Eqs. (C3)–(C4)",
+      "statement": "The kernel on the reduced density matrices of an n-qubit subsystem equals the full-state weighted Pauli trace-feature kernel with weight 2⁻ⁿ where the complement has identity label and zero otherwise.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_eq_pauli",
+          "statement": "theorem projectedTraceKernel_eq_pauli {n m : ℕ} (ρ σ : MState (Reg n × Reg m)) :\n    projectedTraceKernel ρ σ =\n      weightedTraceKernel\n        (fun a : (Fin n → Fin 4) × (Fin m → Fin 4) =>\n          (pauliObs a.1).kronecker (pauliObs a.2))\n        (fun a => if a.2 = 0 then (1 / 2 : ℝ) ^ n else 0) ρ.M σ.M",
+          "note": "After the dimension factor cancels as in Eq. (C2), the weights are applied to unnormalized Pauli words on a product register. The reductions use MState.traceRight."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "Proposition 1, Section II.B.2, Eq. (23), Appendix C.2(b), Eq. (C7)",
+      "statement": "The equal-weight combination of fixed-size subsystem kernels equals the sum of the corresponding lifted Pauli trace-feature kernels multiplied by one over the square root of the number of subsystems.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_sum_eq_pauli",
+          "statement": "theorem projectedTraceKernel_sum_eq_pauli {s e : Type*} [Fintype s] [Fintype e] [DecidableEq e]\n    {n : ℕ} (ρ σ : s → MState (Reg n × e)) :\n    (Real.sqrt (Fintype.card s : ℝ))⁻¹ * ∑ i, projectedTraceKernel (ρ i) (σ i) =\n      (Real.sqrt (Fintype.card s : ℝ))⁻¹ *\n        ∑ i, weightedTraceKernel\n          (fun a => (pauliObs a).kronecker (1 : HermitianMat e ℂ))\n          (fun _ => (1 / 2 : ℝ) ^ n) (ρ i).M (σ i).M",
+          "note": "This is the ungrouped finite sum with the original factor. It makes no claim about unit squared norm for the grouped weight vector."
+        }
+      ],
+      "gap": ""
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "The partial-trace identity used in Appendix C.2(a).",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature_kronecker_one",
+        "statement": "theorem traceFeature_kronecker_one {d e : Type*}\n    [Fintype d] [Fintype e] [DecidableEq d] [DecidableEq e]\n    (O : HermitianMat d ℂ) (A : HermitianMat (d × e) ℂ) :\n    traceFeature (O.kronecker (1 : HermitianMat e ℂ)) A = traceFeature O A.traceRight",
+        "note": "Uses Physlib’s trace_mul_kron_one_right for actual product-register operators."
+      }
+    },
+    {
+      "id": "s002",
+      "note": "The real bilinear Pauli expansion used to recover the overlaps in Appendix C.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature_eq_pauli",
+        "statement": "theorem traceFeature_eq_pauli {n : ℕ} (A B : HermitianMat (Reg n) ℂ) :\n    traceFeature A B = weightedTraceKernel pauliObs (fun _ => (1 / 2 : ℝ) ^ n) A B",
+        "note": "Reuses Qatlib’s Pauli word_expansion and Physlib’s Hermitian trace reality identity."
+      }
+    },
+    {
+      "id": "s003",
+      "note": "Interface reuse for the projected Gaussian kernel of arXiv:2309.14419v2, Appendix D.",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedGaussianKernel_eq_pauli",
+        "statement": "theorem projectedGaussianKernel_eq_pauli {s e : Type*}\n    [Fintype s] [Fintype e] [DecidableEq e] {n : ℕ}\n    (γ : ℝ) (ρ σ : s → MState (Reg n × e)) :\n    projectedGaussianKernel γ ρ σ =\n      Real.exp (-γ * ∑ i, ∑ a : Fin n → Fin 4, (1 / 2 : ℝ) ^ n *\n        (traceFeature ((pauliObs a).kronecker (1 : HermitianMat e ℂ)) (ρ i).M -\n         traceFeature ((pauliObs a).kronecker (1 : HermitianMat e ℂ)) (σ i).M) ^ 2)",
+        "note": "The finite Frobenius distance is the weighted squared distance between lifted real Pauli coordinates. This establishes the coordinate identity in the exponent of the projected Gaussian kernel."
+      }
+    },
+    {
+      "id": "s004",
+      "note": "For two reduced states the complex Frobenius distance squared is the weighted sum of the squared differences of their real Pauli coordinates.",
+      "lean": {
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.frobeniusDistance_eq_pauli",
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+        "note": "For two reduced states the complex Frobenius distance squared is the weighted sum of the squared differences of their real Pauli coordinates."
+      }
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "84590893cb2cb93c5a1b315cb1051aea52b0adc2",
+    "consumer_path": "verification/TraceQKernel23Consumer.lean",
+    "projection_source": {
+      "url": "https://arxiv.org/pdf/2309.14419v2",
+      "sha256": "4fa7ec891b7c5c1571eb2ca43177ab7eeb6e1a3fb8ee642fd71da8d42f6c5e29",
+      "locator": "Appendix D, Eqs. (D24)–(D26)"
+    },
+    "independent_review": "The finite Gram and reduced-state formulas match the source. Grouping the C9 weights can break the Eq. (26) normalization. For two qubits and S=1 the literal grouped weights have squared sum 5/4. The D24–D26 bridge uses real Pauli coordinates to implement the complex Frobenius norm."
+  },
+  "errata": []
+}

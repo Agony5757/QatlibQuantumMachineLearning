@@ -5001,6 +5001,141 @@
     "statement": "theorem abs_dotProduct_le_vecNorm_mul : ∀ {m : ℕ} (v h : Fin m → ℝ),\n  |v ⬝ᵥ h| ≤\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v *\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm h",
     "statement_sha256": "016c8e24943175072fcbb90cd64b648a21946e9cb90e55c8fb8c1add757a0908"
   },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_apply": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "The concrete matrix entries of the amplitude-damping channel from its Kraus sum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s006"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_apply : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      ∀ (X : Matrix (Fin 2) (Fin 2) ℂ),\n        (MatrixMap.of_kraus (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ)\n              (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ))\n            X =\n          !![X 0 0 + ↑γ * X 1 1, ↑√(1 - γ) * X 0 1; ↑√(1 - γ) * X 1 0, ↑(1 - γ) * X 1 1]",
+    "statement_sha256": "ff847e56d21075425176bbaae33ebb288f145e5c4c79bee9a930c0527665abd4"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_complete": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "The amplitude-damping Kraus family satisfies the trace-preserving completeness relation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s005"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_complete : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      ∑ α,\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ α).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ α =\n        1",
+    "statement_sha256": "8e480724abdaba550351656fd23b51345dc6c6c4de3923c704d443f9618db18d"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_contracts": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "The linear part of amplitude damping contracts by √(1−γ) in coherence norm.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s011"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_contracts : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      ∀ (v : Fin 3 → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n            ((QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix\n                  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n                  (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ)).mulVec\n              v) ≤\n          √(1 - γ) * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
+    "statement_sha256": "d7814ba9bfcf40648d3604f47b20c64b39a0c77c612af8782a7fe6d304a794df"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_iterate_coords": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "Iteration of the physical channel agrees with the layered affine model used in Theorem 1.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s010"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_iterate_coords : ∀ {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (ρ : MState (Fin 2)) (L : ℕ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n      ↑↑((fun σ => (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingChannel γ hγ hγ1) σ)^[L] ρ) =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredCoherence L\n      (fun x =>\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ))\n      (fun x =>\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ))\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑ρ)",
+    "statement_sha256": "e3d6ac5ca12388aab279d0c51682abd5e51678ae5c6ef2e49f78f996dd49960d"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_matrix": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "In the normalized Pauli basis, the linear coefficients of amplitude damping are the\ndiagonal entries √(1−γ), √(1−γ), and 1−γ.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s007"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_matrix : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ) =\n        Matrix.diagonal (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingRates γ)",
+    "statement_sha256": "f05d2341800844f4a9196fce787015a9143dfb89fe0f04ea14bc5d7d91214fe5"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_output_coords": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "A physical amplitude-damping output has precisely the calculated affine coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s009"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_output_coords : ∀ {γ : ℝ} (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (ρ : MState (Fin 2)),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n      ↑↑((QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingChannel γ hγ hγ1) ρ) =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap\n      (Matrix.diagonal (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingRates γ)) ![0, 0, γ * (√2)⁻¹]\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑ρ)",
+    "statement_sha256": "e1fd1160f7ee0be68eead6bc83ac9c102842f8444a488055810ffdfdfed929cb"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_shift": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "The amplitude-damping shift is zero on X and Y, and γ/√2 on the normalized Z axis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s008"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_shift : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ) =\n        ![0, 0, γ * (√2)⁻¹]",
+    "statement_sha256": "6647d56ac9bd6f00acbfc229872dd6945b7ae64bd017db136aacd649666e4221"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDamping_shift_norm": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "The coherence shift has Euclidean norm γ/√2, strictly positive for nonzero damping.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s012"
+      }
+    ],
+    "statement": "theorem amplitudeDamping_shift_norm : ∀ {γ : ℝ},\n  0 ≤ γ →\n    γ ≤ 1 →\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n            (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.amplitudeDampingKraus γ)) =\n        γ * (√2)⁻¹",
+    "statement_sha256": "f166556cff9a9963caf9c6744867ef949c3f2f5a4f0be9e929a8ba9c1bbdb984"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+    "note": "Taking the trace coordinates of the expansion recovers the supplied coefficient vector\nfor a trace-orthonormal traceless family.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem coherenceCoords_expansion : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {m : ℕ} (F : Fin m → Matrix A A ℂ),\n  (∀ (i : Fin m), (F i).trace = 0) →\n    (∀ (i j : Fin m), (F i * F j).trace.re = if i = j then 1 else 0) →\n      ∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords F\n            (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceExpansion F v) =\n          v",
+    "statement_sha256": "786692b109a62c3ce3152f0b050d05a1590a91de272ec73cb08b498c55a9f3bf"
+  },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.corollary1_orthogonal_compose_contractive": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP",
@@ -5016,6 +5151,53 @@
     ],
     "statement": "theorem corollary1_orthogonal_compose_contractive : ∀ {m : ℕ} (M O : Matrix (Fin m) (Fin m) ℝ) {r : ℝ},\n  (∀ (v : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n    (∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (O.mulVec v) =\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v) →\n      ∀ (v : Fin m → ℝ),\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((M * O).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v ∧\n          QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm ((O * M).mulVec v) ≤\n            r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
     "statement_sha256": "f4e087ed420aa36595b3ac36d3f7453aa3d023ce2137ea0f7237de7f018513b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix_entry": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+    "note": "In a Hermitian basis the complex sum in Eq. (14a) is real and exactly gives the\nlinear coordinates of the Physlib Kraus map.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem krausCoherenceMatrix_entry : ∀ {A : Type u_1} {κ : Type u_2} [inst : Fintype A] [inst_1 : Fintype κ] {m : ℕ} (F : Fin m → Matrix A A ℂ)\n  (K : κ → Matrix A A ℂ),\n  (∀ (i : Fin m), (F i).IsHermitian) →\n    ∀ (i j : Fin m),\n      ↑(QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix F K i j) =\n        ∑ α, (F i * (K α * F j * (K α).conjTranspose)).trace",
+    "statement_sha256": "822c8fda9833faa764e7120dcff8835e7e1bdc1c976613dec71e8b837392ca5c"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift_entry": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+    "note": "In a Hermitian basis the trace sum in Eq. (14b) gives the exact real affine shift.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem krausCoherenceShift_entry : ∀ {A : Type u_1} {κ : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype κ] {m : ℕ}\n  (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ),\n  (∀ (i : Fin m), (F i).IsHermitian) →\n    ∀ (i : Fin m),\n      ↑(QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift F K i) =\n        (↑↑(Fintype.card A))⁻¹ * ∑ α, (F i * (K α * (K α).conjTranspose)).trace",
+    "statement_sha256": "68f9744314e3239bbdd33432dfd57d4379d89f353bf028f4d957009f173b7535"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.kraus_coherence_affine": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+    "note": "The actual finite Kraus map induces the affine transformation of Eq. (13) on every\ninput represented by the reconstruction of Eq. (10).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem kraus_coherence_affine : ∀ {A : Type u_1} {κ : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype κ] {m : ℕ}\n  (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ) (v : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords F\n      ((MatrixMap.of_kraus K K) (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceExpansion F v)) =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix F K)\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift F K) v",
+    "statement_sha256": "82cd5ff1b502e4c4680b6281308b62ff941d7e9275e95a98860f9d33bf7b8306"
   },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.layeredCoherence_decomp": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
@@ -5081,6 +5263,52 @@
     ],
     "statement": "theorem lemma3_hs_contractive_iff_linear : ∀ {m : ℕ} (M : Matrix (Fin m) (Fin m) ℝ) (c : Fin m → ℝ) (r : ℝ),\n  (∀ (v₁ v₂ : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm\n          (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v₁ -\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap M c v₂) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (v₁ - v₂)) ↔\n    ∀ (v : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (M.mulVec v) ≤\n        r * QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
     "statement_sha256": "b135ae42f0c3d65e372665a225becce0047d07a9b13f821204051d739f3b2c39"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "Every physical qubit state has Eq. (10)'s expansion in the normalized Pauli basis.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem normalizedPauli_expansion : ∀ (ρ : MState (Fin 2)),\n  ↑↑ρ =\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceExpansion\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli\n      (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords\n        QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli ↑↑ρ)",
+    "statement_sha256": "46d32ea18361db7ac4929bc607ef2b443c56cac970fd82c7a108899fc0126ca9"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli_trace_gram": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/AmplitudeDamping.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.AmplitudeDamping",
+    "note": "The normalized Pauli family has zero trace and identity trace Gram matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonUnitalBP24",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem normalizedPauli_trace_gram : (∀ (i : Fin 3), (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli i).trace = 0) ∧\n  ∀ (i j : Fin 3),\n    (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli i *\n            QatlibQuantumMachineLearning.Papers.NonUnitalBP24.normalizedPauli j).trace.re =\n      if i = j then 1 else 0",
+    "statement_sha256": "56264a650e5801c26597883429a5a929c32c88bf3a663675dc18611925f8789f"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_kraus_coherence": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/KrausCoherence.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence",
+    "note": "Proposition 1 for a bundled Physlib CPTP channel acting on a physical input state.\nThe spanning hypothesis expresses that Eq. (10) holds in the chosen trace coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c006"
+        ],
+        "paper_id": "NonUnitalBP24"
+      }
+    ],
+    "statement": "theorem prop1_kraus_coherence : ∀ {A : Type u_1} {κ : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : Fintype κ] {m : ℕ}\n  (F : Fin m → Matrix A A ℂ) (K : κ → Matrix A A ℂ) (hK : ∑ α, (K α).conjTranspose * K α = 1) (ρ : MState A),\n  ↑↑ρ =\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceExpansion F\n        (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords F ↑↑ρ) →\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords F ↑↑((CPTPMap.of_kraus_CPTPMap K hK) ρ) =\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.affineMap\n        (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceMatrix F K)\n        (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.krausCoherenceShift F K)\n        (QatlibQuantumMachineLearning.Papers.NonUnitalBP24.coherenceCoords F ↑↑ρ)",
+    "statement_sha256": "027790c012a6f97710951a784925599ab65eca80abacdc5a624aba37c8cf914c"
   },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.prop1_lemma2_unital_zero_shift_and_purity": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LimitSetsAndNIBP.lean",
@@ -10571,6 +10799,162 @@
     ],
     "statement": "theorem theorem1_and_A1_any_depth_no_bp : ∀ {p N : ℕ},\n  0 < p →\n    0 < N →\n      ∀ {γ g dCirc dEff ε normG normO : ℝ} (θmax : Fin p → ℝ),\n        (∀ (i : Fin p), θmax i ≤ γ / (↑p * ↑N)) →\n          g / 2 ≤ |dEff| →\n            |dCirc - dEff| ≤ 8 * ε * normG * normO →\n              8 * ε * normG * normO ≤ g / 4 → ∑ i, θmax i ≤ γ / ↑N ∧ g / 4 ≤ |dCirc|",
     "statement_sha256": "7559ba88f3f385a5f1d7b5dd674164b304e4c391d8bcfb645b90776a0e17b915"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.frobeniusDistance_eq_pauli": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "The squared Frobenius distance is the scaled sum of the squared differences of\nthe real Pauli trace coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "TraceQKernel23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem frobeniusDistance_eq_pauli : ∀ {n : ℕ} (A B : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ‖A - B‖ ^ 2 =\n    ∑ a,\n      (1 / 2) ^ n *\n        (QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n              (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a) A -\n            QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n              (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a) B) ^\n          2",
+    "statement_sha256": "1822075193dfef8a6a2307db2112032ade553cbf9bff1e6dc656c1a43041cf99"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedGaussianKernel_eq_pauli": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "The projected Gaussian kernel of arXiv:2309.14419v2 uses the same lifted trace\ncoordinates as the linear projected kernel. The Gaussian is applied to the squared\ndistance between coordinate arrays, as in Eqs. (D24)–(D26).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "TraceQKernel23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem projectedGaussianKernel_eq_pauli : ∀ {s : Type u_1} {e : Type u_2} [inst : Fintype s] [inst_1 : Fintype e] [inst_2 : DecidableEq e] {n : ℕ} (γ : ℝ)\n  (ρ σ : s → MState (Qatlib.Foundations.PureStateMath.Reg n × e)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedGaussianKernel γ ρ σ =\n    Real.exp\n      (-γ *\n        ∑ i,\n          ∑ a,\n            (1 / 2) ^ n *\n              (QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n                    ((QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a).kronecker 1) ↑(ρ i) -\n                  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n                    ((QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a).kronecker 1) ↑(σ i)) ^\n                2)",
+    "statement_sha256": "a1ad9f472c216387d1116b496b2abc7272556fffe4d61518796815494ff38346"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_eq_pauli": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "The fixed-subsystem LPQK is the GTQK with effective weight `2⁻ⁿ` on Pauli labels\nwhose complementary word is the identity, and zero on the other labels (Eq. (C4)).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "TraceQKernel23"
+      }
+    ],
+    "statement": "theorem projectedTraceKernel_eq_pauli : ∀ {n m : ℕ} (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg m)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel ρ σ =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n      (fun a =>\n        (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a.1).kronecker\n          (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a.2))\n      (fun a => if a.2 = 0 then (1 / 2) ^ n else 0) ↑ρ ↑σ",
+    "statement_sha256": "9b030c623946cb897b2ac007771e8374de775ded6cc8a7577f27038c260c11d6"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_sum_eq_pauli": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "A normalized equal-weight combination of size-`n`) partial-trace kernels is the\ncorresponding sum over all lifted Pauli features, before grouping duplicate coordinates\nin Eq. (C7). Each bipartite state can be a different view of the same full state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "TraceQKernel23"
+      }
+    ],
+    "statement": "theorem projectedTraceKernel_sum_eq_pauli : ∀ {s : Type u_1} {e : Type u_2} [inst : Fintype s] [inst_1 : Fintype e] [inst_2 : DecidableEq e] {n : ℕ}\n  (ρ σ : s → MState (Qatlib.Foundations.PureStateMath.Reg n × e)),\n  (√↑(Fintype.card s))⁻¹ * ∑ i, QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel (ρ i) (σ i) =\n    (√↑(Fintype.card s))⁻¹ *\n      ∑ i,\n        QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n          (fun a => (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a).kronecker 1) (fun x => (1 / 2) ^ n)\n          ↑(ρ i) ↑(σ i)",
+    "statement_sha256": "025dfb990180ebb0ff95a6674d39eb108af71c07d5ee13cce4a990f0f3e8279a"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature_eq_pauli": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "The bilinear Pauli expansion of the Hilbert–Schmidt overlap, with the\n`2⁻ⁿ` coefficient required when the Pauli words themselves are unnormalized.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "TraceQKernel23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem traceFeature_eq_pauli : ∀ {n : ℕ} (A B : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature A B =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs (fun x => (1 / 2) ^ n) A B",
+    "statement_sha256": "8207df04824ff3c5a85d44ec6ed7d8807b61500c67f74c08f8b9bd63207e37e6"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature_kronecker_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "Lifting an observable by tensoring with identity preserves its expectation\nunder reduction to the retained subsystem.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "TraceQKernel23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem traceFeature_kronecker_one : ∀ {d : Type u_1} {e : Type u_2} [inst : Fintype d] [inst_1 : Fintype e] [DecidableEq d] [inst_3 : DecidableEq e]\n  (O : HermitianMat d ℂ) (A : HermitianMat (d × e) ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature (O.kronecker 1) A =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature O A.traceRight",
+    "statement_sha256": "05aba68d864814aa2e60d131b82dfe24fc807443da639bd1db982ed23d486e3a"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "Eq. (26) gives a positive semidefinite Gram matrix on any finite sample of quantum\nstates using nonnegative weights. Its probabilistic normalization is unnecessary here.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TraceQKernel23"
+      }
+    ],
+    "statement": "theorem traceGram_posSemidef : ∀ {d : Type u_1} {κ : Type u_2} {l : Type u_3} [inst : Fintype d] [inst_1 : Fintype κ] [Finite l]\n  (O : κ → HermitianMat d ℂ) (w : κ → ℝ),\n  (∀ (a : κ), 0 ≤ w a) →\n    ∀ (ρ : l → HermitianMat d ℂ), (QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram O w ρ).PosSemidef",
+    "statement_sha256": "19f727a4f4e14b86c7fbf9897086e5244c7e0f0c8a9438ffcfed81a2ce345fc9"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_uniform_eq_fidelity": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "The paper's uniform weights `1 / dim` recover the global fidelity kernel entry\n`Tr(ρ(x) ρ(y))` from Eq. (26).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TraceQKernel23"
+      }
+    ],
+    "statement": "theorem traceGram_uniform_eq_fidelity : ∀ {d : Type u_1} {κ : Type u_2} {l : Type u_3} [inst : Fintype d] [Nonempty d] [inst_2 : Fintype κ]\n  [inst_3 : DecidableEq d] (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ)) (ρ : l → MState d) (i j : l),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram (⇑O) (fun x => (↑(Fintype.card d))⁻¹) (fun x => ↑(ρ x)) i\n      j =\n    (↑↑(ρ i) * ↑↑(ρ j)).trace.re",
+    "statement_sha256": "749a51a76fc30e8b7c96d08d3ad9319508c9aaebb3ea1f1e5dd3d16067d43cf8"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceGram_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "The Gram matrix of nonnegative weighted real trace features is positive semidefinite,\neven when some coordinates are absent.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "TraceQKernel23"
+      }
+    ],
+    "statement": "theorem weightedTraceGram_posSemidef : ∀ {d : Type u_1} {κ : Type u_2} {l : Type u_3} [inst : Fintype d] [inst_1 : Fintype κ] [Finite l]\n  (O : κ → HermitianMat d ℂ) (w : κ → ℝ),\n  (∀ (a : κ), 0 ≤ w a) →\n    ∀ (ρ : l → HermitianMat d ℂ),\n      (Matrix.of fun i j =>\n          QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel O w (ρ i) (ρ j)).PosSemidef",
+    "statement_sha256": "c3549d1c32e0125bb8e6b758e3026a08082a1ca6742dea5a2cbed149dd7620b2"
+  },
+  "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel_orthonormal": {
+    "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/TraceForm.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
+    "note": "With unit effective weights, an arbitrary real orthonormal Hermitian basis gives\nthe Hilbert–Schmidt overlap in Proposition 1, Eq. (C1).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "TraceQKernel23"
+      }
+    ],
+    "statement": "theorem weightedTraceKernel_orthonormal : ∀ {d : Type u_1} {κ : Type u_2} [inst : Fintype d] [inst_1 : Fintype κ] (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ))\n  (A B : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel (⇑O) (fun x => 1) A B =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature A B",
+    "statement_sha256": "5f1ad79b3f2f99c1bdfd7eeb517509704ffb61783710844db00f176b96e9c8f6"
   },
   "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.eqS8_bonferroni_universal_risk": {
     "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/UniversalAdversarial.lean",

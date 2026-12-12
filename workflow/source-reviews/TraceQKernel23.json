@@ -17,13 +17,14 @@
         {
           "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_posSemidef",
-          "statement": "theorem traceGram_posSemidef {d κ l : Type*} [Fintype d] [Fintype κ] [Finite l]\n    (O : κ → HermitianMat d ℂ) (w : κ → ℝ) (hw : ∀ a, 0 ≤ w a)\n    (ρ : l → HermitianMat d ℂ) : (traceGram O w ρ).PosSemidef :=\n  weightedTraceGram_posSemidef O _ (fun a => mul_nonneg (Nat.cast_nonneg _) (hw a)) ρ\n\n/-- With unit effective weights, an arbitrary real orthonormal Hermitian basis gives\nthe Hilbert–Schmidt overlap in Proposition 1, Eq. (C1). -/\ntheorem weightedTraceKernel_orthonormal {d κ : Type*} [Fintype d] [Fintype κ]\n    (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ)) (A B : HermitianMat d ℂ) :\n    weightedTraceKernel O (fun _ => 1) A B = traceFeature A B",
+          "statement": "theorem traceGram_posSemidef : ∀ {d : Type u_1} {κ : Type u_2} {l : Type u_3} [inst : Fintype d] [inst_1 : Fintype κ] [Finite l]\n  (O : κ → HermitianMat d ℂ) (w : κ → ℝ),\n  (∀ (a : κ), 0 ≤ w a) →\n    ∀ (ρ : l → HermitianMat d ℂ), (QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram O w ρ).PosSemidef",
           "note": "The square roots of the effective coefficients give a real rectangular feature matrix F and the Gram matrix FᴴF. The proof allows any finite Hermitian feature family and any nonnegative weights."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceGram_posSemidef",
           "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
-          "note": "The weighted real Gram matrix is positive semidefinite for arbitrary finite Hermitian features with nonnegative weights."
+          "note": "The weighted real Gram matrix is positive semidefinite for arbitrary finite Hermitian features with nonnegative weights.",
+          "statement": "theorem weightedTraceGram_posSemidef : ∀ {d : Type u_1} {κ : Type u_2} {l : Type u_3} [inst : Fintype d] [inst_1 : Fintype κ] [Finite l]\n  (O : κ → HermitianMat d ℂ) (w : κ → ℝ),\n  (∀ (a : κ), 0 ≤ w a) →\n    ∀ (ρ : l → HermitianMat d ℂ),\n      (Matrix.of fun i j =>\n          QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel O w (ρ i) (ρ j)).PosSemidef"
         }
       ],
       "gap": ""
@@ -37,13 +38,14 @@
         {
           "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_uniform_eq_fidelity",
-          "statement": "theorem traceGram_uniform_eq_fidelity {d κ l : Type*}\n    [Fintype d] [Nonempty d] [Fintype κ] [DecidableEq d]\n    (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ)) (ρ : l → MState d) (i j : l) :\n    traceGram O (fun _ => (Fintype.card d : ℝ)⁻¹) (fun x => (ρ x).M) i j =\n      ((ρ i).M.mat * (ρ j).M.mat).trace.re",
+          "statement": "theorem traceGram_uniform_eq_fidelity : ∀ {d : Type u_1} {κ : Type u_2} {l : Type u_3} [inst : Fintype d] [Nonempty d] [inst_2 : Fintype κ]\n  [inst_3 : DecidableEq d] (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ)) (ρ : l → MState d) (i j : l),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram (⇑O) (fun x => (↑(Fintype.card d))⁻¹) (fun x => ↑(ρ x)) i\n      j =\n    (↑↑(ρ i) * ↑↑(ρ j)).trace.re",
           "note": "Uses the finite orthonormal-basis inner product identity on HermitianMat and the actual MState density matrices."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel_orthonormal",
           "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
-          "note": "An orthonormal Hermitian basis with uniform scaling recovers the Hilbert–Schmidt trace overlap."
+          "note": "An orthonormal Hermitian basis with uniform scaling recovers the Hilbert–Schmidt trace overlap.",
+          "statement": "theorem weightedTraceKernel_orthonormal : ∀ {d : Type u_1} {κ : Type u_2} [inst : Fintype d] [inst_1 : Fintype κ] (O : OrthonormalBasis κ ℝ (HermitianMat d ℂ))\n  (A B : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel (⇑O) (fun x => 1) A B =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature A B"
         }
       ],
       "gap": ""
@@ -57,8 +59,20 @@
         {
           "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_eq_pauli",
-          "statement": "theorem projectedTraceKernel_eq_pauli {n m : ℕ} (ρ σ : MState (Reg n × Reg m)) :\n    projectedTraceKernel ρ σ =\n      weightedTraceKernel\n        (fun a : (Fin n → Fin 4) × (Fin m → Fin 4) =>\n          (pauliObs a.1).kronecker (pauliObs a.2))\n        (fun a => if a.2 = 0 then (1 / 2 : ℝ) ^ n else 0) ρ.M σ.M",
+          "statement": "theorem projectedTraceKernel_eq_pauli : ∀ {n m : ℕ} (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n × Qatlib.Foundations.PureStateMath.Reg m)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel ρ σ =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n      (fun a =>\n        (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a.1).kronecker\n          (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a.2))\n      (fun a => if a.2 = 0 then (1 / 2) ^ n else 0) ↑ρ ↑σ",
           "note": "After the dimension factor cancels as in Eq. (C2), the weights are applied to unnormalized Pauli words on a product register. The reductions use MState.traceRight."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SubsystemPauli",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemTraceFeature_eq_global",
+          "statement": "theorem subsystemTraceFeature_eq_global : ∀ {n : ℕ} (s : Finset (Fin n)) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)) (a : Fin s.card → Fin 4),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n      (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a)\n      ↑(QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState s ρ) =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n      (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs\n        (QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemWordExtension s a))\n      ↑ρ",
+          "note": "Each reduced-state Pauli expectation is the corresponding global expectation with\nidentity factors at the discarded sites."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SubsystemPauli",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemTraceKernel_eq_pauli",
+          "statement": "theorem subsystemTraceKernel_eq_pauli : ∀ {n : ℕ} (s : Finset (Fin n)) (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n      ↑(QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState s ρ)\n      ↑(QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState s σ) =\n    (1 / 2) ^ s.card *\n      ∑ w with {i | w i ≠ 0} ⊆ s,\n        QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n            (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs w) ↑ρ *\n          QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n            (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs w) ↑σ",
+          "note": "The overlap of the selected reduced states is the sum of products of global Pauli\ntrace features supported in the selected sites, scaled by `2⁻|s|`."
         }
       ],
       "gap": ""
@@ -72,11 +86,146 @@
         {
           "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_sum_eq_pauli",
-          "statement": "theorem projectedTraceKernel_sum_eq_pauli {s e : Type*} [Fintype s] [Fintype e] [DecidableEq e]\n    {n : ℕ} (ρ σ : s → MState (Reg n × e)) :\n    (Real.sqrt (Fintype.card s : ℝ))⁻¹ * ∑ i, projectedTraceKernel (ρ i) (σ i) =\n      (Real.sqrt (Fintype.card s : ℝ))⁻¹ *\n        ∑ i, weightedTraceKernel\n          (fun a => (pauliObs a).kronecker (1 : HermitianMat e ℂ))\n          (fun _ => (1 / 2 : ℝ) ^ n) (ρ i).M (σ i).M",
+          "statement": "theorem projectedTraceKernel_sum_eq_pauli : ∀ {s : Type u_1} {e : Type u_2} [inst : Fintype s] [inst_1 : Fintype e] [inst_2 : DecidableEq e] {n : ℕ}\n  (ρ σ : s → MState (Qatlib.Foundations.PureStateMath.Reg n × e)),\n  (√↑(Fintype.card s))⁻¹ * ∑ i, QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel (ρ i) (σ i) =\n    (√↑(Fintype.card s))⁻¹ *\n      ∑ i,\n        QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n          (fun a => (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a).kronecker 1) (fun x => (1 / 2) ^ n)\n          ↑(ρ i) ↑(σ i)",
           "note": "This is the ungrouped finite sum with the original factor. It makes no claim about unit squared norm for the grouped weight vector."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_grouped",
+          "statement": "theorem subsystemKernelSum_eq_grouped : ∀ {n : ℕ} (S : ℕ) (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum S ρ σ =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs\n      (QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight S) ↑ρ ↑σ",
+          "note": "The kernel of reductions of two global states equals the weighted trace kernel\nwith the grouped coefficients of Eq. (C9)."
         }
       ],
       "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix C.2(b), Eq. (C8), p. 22",
+      "statement": "For a common pair of global states, grouping the sum of the size-S reduced-state kernels by Pauli weight H gives multiplicities binom(n-H,S-H) on each word of weight H ≤ S. The shell contains binom(n,H)3^H words.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_exact_support",
+          "statement": "theorem card_pauliWords_exact_support : ∀ {n : ℕ} (s : Finset (Fin n)),\n  {a | QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a = s}.card = 3 ^ s.card",
+          "note": "A prescribed support admits three nonidentity letters at each of its positions."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_weight",
+          "statement": "theorem card_pauliWords_weight : ∀ (n H : ℕ),\n  {a | (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a).card = H}.card = n.choose H * 3 ^ H",
+          "note": "The number of weight-`H` global Pauli words is the number of supports times the number of\nletter assignments per support."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity_eq_choose",
+          "statement": "theorem pauliSupportMultiplicity_eq_choose : ∀ {n S : ℕ} (a : Fin n → Fin 4),\n  (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a).card ≤ S →\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity S a =\n      (n - (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a).card).choose\n        (S - (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a).card)",
+          "note": "A compatible subsystem fills its remaining positions from the complement of the support."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity_eq_zero",
+          "statement": "theorem pauliSupportMultiplicity_eq_zero : ∀ {n S : ℕ} (a : Fin n → Fin 4),\n  S < (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a).card →\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity S a = 0",
+          "note": "A subsystem smaller than the support cannot contribute the word."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_body",
+          "statement": "theorem subsystemKernelSum_eq_body : ∀ {n S : ℕ},\n  S ≤ n →\n    ∀ (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum S ρ σ =\n        (2 ^ S * √↑(n.choose S))⁻¹ *\n          ∑ H ∈ Finset.range (S + 1),\n            √↑(n.choose H * 3 ^ H) * ↑((n - H).choose (S - H)) *\n              QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliKernel H ρ σ",
+          "note": "Eq. (C8) resolved by the exact body weight of each Pauli word."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Proposition 1 and Appendix C.2(b), Eq. (C9), compared to Section III.A Eq. (26)",
+      "statement": "Eq. (C9) gives a constant weight on the H-body shell and multiplicity weights for the S-subsystem sum. The paper identifies both as choices of the normalized weight vector of Eq. (26).",
+      "status": "partial",
+      "gap": "The grouped coefficients violate the unit-norm constraint for 0 < S < n; see e001.",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliKernel_eq_weighted",
+          "statement": "theorem bodyPauliKernel_eq_weighted : ∀ {n : ℕ} (H : ℕ) (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliKernel H ρ σ =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs\n      (QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliWeight H) ↑ρ ↑σ",
+          "note": "The H-body kernel has uniform coefficient on the weight-H Pauli shell."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliWeight_normalized",
+          "statement": "theorem bodyPauliWeight_normalized : ∀ {n H : ℕ}, H ≤ n → ∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliWeight H a ^ 2 = 1",
+          "note": "The H-body coefficients have unit squared norm whenever the shell exists."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedWeights",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_normalized_iff",
+          "statement": "theorem groupedPauliWeight_normalized_iff : ∀ {n S : ℕ},\n  S ≤ n → (∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight S a ^ 2 = 1 ↔ S = 0 ∨ S = n)",
+          "note": "For sizes between zero and the full register, Eq. (26)'s unit squared norm holds\nexactly at the two endpoints."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedWeights",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_sum_sq",
+          "statement": "theorem groupedPauliWeight_sum_sq : ∀ (n S : ℕ),\n  ∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight S a ^ 2 =\n    ↑(∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity S a ^ 2) /\n      (4 ^ S * ↑(n.choose S))",
+          "note": "Squaring the grouped coefficients counts ordered pairs of occurrences of each word."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedWeights",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_two_one",
+          "statement": "theorem groupedPauliWeight_two_one : ∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight 1 a ^ 2 = 5 / 4",
+          "note": "For two qubits, the single-site coefficients in Eq. (C9) have squared norm 5/4."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedWeights",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.one_lt_groupedPauliWeight_sum_sq",
+          "statement": "theorem one_lt_groupedPauliWeight_sum_sq : ∀ {n S : ℕ}, 0 < S → S < n → 1 < ∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight S a ^ 2",
+          "note": "For any nonempty proper subsystem size the squared norm in Eq. (C9) strictly\nexceeds one. The identity word occurs in every subsystem."
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_grouped",
+          "statement": "theorem subsystemKernelSum_eq_grouped : ∀ {n : ℕ} (S : ℕ) (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum S ρ σ =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs\n      (QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight S) ↑ρ ↑σ",
+          "note": "The kernel of reductions of two global states equals the weighted trace kernel\nwith the grouped coefficients of Eq. (C9)."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix C.2(b), Eq. (C10), p. 22",
+      "statement": "At S=n the grouped kernel on actual input density matrices equals their global Hilbert–Schmidt trace overlap.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_full",
+          "statement": "theorem subsystemKernelSum_full : ∀ {n : ℕ} (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum n ρ σ =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature ↑ρ ↑σ",
+          "note": "For the full register the only subsystem contains every word once, and the\nprojected kernel is exactly the global trace overlap (C10)."
+        }
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "Section III.C, Eqs. (31)–(33), Theorem 1 and Appendix B.4",
+      "statement": "For the specified regularized binary classification class with p nonzero Lego kernel weights, the uniform margin bound includes a complexity term proportional to p^(1/4)/sqrt(N) and a confidence term of order sqrt(log(2/delta)/N).",
+      "status": "open",
+      "gap": "Complete statistical hypothesis-class and probability bound remain open.",
+      "lean": []
+    },
+    {
+      "id": "c009",
+      "locator": "Section IV.B, measurement shot scaling and Fig. 3",
+      "statement": "The comparison uses pairwise inversion circuits for the global fidelity kernel and per-input randomized Pauli shadow measurements for the H-body kernel. The stated shot costs for N data points are O(N²/epsilon²) and O(N 3^H log(|P_H|)/epsilon²), respectively.",
+      "status": "open",
+      "gap": "The physical measurement protocols, run counts, and error-controlled shot costs remain open.",
+      "lean": []
+    },
+    {
+      "id": "c010",
+      "locator": "Section III.D, Proposition 2 and Corollary 1, Appendix D.1",
+      "statement": "In the feature covariance eigenbasis the individual nonzero Lego eigenspaces are orthogonal, and the RKHS decomposes into their weighted direct sum.",
+      "status": "open",
+      "gap": "The Mercer operator and its RKHS identification remain open.",
+      "lean": []
     }
   ],
   "supplemental_results": [
@@ -118,18 +267,115 @@
         "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm",
         "note": "For two reduced states the complex Frobenius distance squared is the weighted sum of the squared differences of their real Pauli coordinates."
       }
+    },
+    {
+      "id": "s005",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_localSupportChoices",
+        "statement": "theorem card_localSupportChoices : ∀ (n S : ℕ), (QatlibQuantumMachineLearning.Papers.TraceQKernel23.localSupportChoices n S).card = n.choose S",
+        "note": "card_localSupportChoices"
+      },
+      "note": "card_localSupportChoices"
+    },
+    {
+      "id": "s006",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_supported",
+        "statement": "theorem card_pauliWords_supported : ∀ {n : ℕ} (s : Finset (Fin n)),\n  (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliWordsSupported s).card = 4 ^ s.card",
+        "note": "A fixed subsystem permits all four Pauli letters on each of its positions."
+      },
+      "note": "A fixed subsystem permits all four Pauli letters on each of its positions."
+    },
+    {
+      "id": "s007",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mem_localSupportChoices",
+        "statement": "theorem mem_localSupportChoices : ∀ {n S : ℕ} (s : Finset (Fin n)),\n  s ∈ QatlibQuantumMachineLearning.Papers.TraceQKernel23.localSupportChoices n S ↔ s.card = S",
+        "note": "mem_localSupportChoices"
+      },
+      "note": "mem_localSupportChoices"
+    },
+    {
+      "id": "s008",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mem_pauliSupport",
+        "statement": "theorem mem_pauliSupport : ∀ {n : ℕ} (a : Fin n → Fin 4) (i : Fin n),\n  i ∈ QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupport a ↔ a i ≠ 0",
+        "note": "mem_pauliSupport"
+      },
+      "note": "mem_pauliSupport"
+    },
+    {
+      "id": "s009",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SubsystemPauli",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState_mat_apply",
+        "statement": "theorem subsystemReducedState_mat_apply : ∀ {n : ℕ} (s : Finset (Fin n)) (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (x y : Qatlib.Foundations.PureStateMath.Reg s.card),\n  ↑↑(QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState s ρ) x y =\n    ∑ z,\n      ↑↑ρ ((QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemRegisterEquiv s).symm (x, z))\n        ((QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemRegisterEquiv s).symm (y, z))",
+        "note": "Each reduced matrix entry sums the global entries with matching discarded coordinates."
+      },
+      "note": "Each reduced matrix entry sums the global entries with matching discarded coordinates."
+    },
+    {
+      "id": "s010",
+      "lean": {
+        "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity",
+        "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.sum_pauliSupportMultiplicity",
+        "statement": "theorem sum_pauliSupportMultiplicity : ∀ (n S : ℕ), ∑ a, QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity S a = n.choose S * 4 ^ S",
+        "note": "Counting word-subsystem pairs by subsystem yields the total multiplicity."
+      },
+      "note": "Counting word-subsystem pairs by subsystem yields the total multiplicity."
     }
   ],
   "status": "checked_locally",
   "evidence": {
-    "lean_commit": "84590893cb2cb93c5a1b315cb1051aea52b0adc2",
+    "lean_commit": "dfaf9bdf41f43499289ecd343a18ec0e096b4468",
     "consumer_path": "verification/TraceQKernel23Consumer.lean",
     "projection_source": {
       "url": "https://arxiv.org/pdf/2309.14419v2",
       "sha256": "4fa7ec891b7c5c1571eb2ca43177ab7eeb6e1a3fb8ee642fd71da8d42f6c5e29",
       "locator": "Appendix D, Eqs. (D24)–(D26)"
     },
-    "independent_review": "The finite Gram and reduced-state formulas match the source. Grouping the C9 weights can break the Eq. (26) normalization. For two qubits and S=1 the literal grouped weights have squared sum 5/4. The D24–D26 bridge uses real Pauli coordinates to implement the complex Frobenius norm."
+    "independent_review": "The finite Gram and reduced-state formulas match the source. Grouping the C9 weights can break the Eq. (26) normalization. For two qubits and S=1 the literal grouped weights have squared sum 5/4. The D24–D26 bridge uses real Pauli coordinates to implement the complex Frobenius norm.",
+    "grouped_consumer": "verification/TraceQKernel23GroupedConsumer.lean"
   },
-  "errata": []
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "The grouped subsystem coefficients in Eq. (C9) can have squared norm greater than one.",
+      "source": {
+        "locator": "Eq. (26) and Eq. (C9), right-hand choice of coefficients",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2311.13552v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For n=2 and S=1, the identity has two occurrences and each of six single-site nonidentity words has one. Their squared weights sum to (4+6)/8=5/4. For 0<S<n, counting squared multiplicities yields the strict general inequality."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedWeights.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_two_one"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedWeights.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_normalized_iff"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedSupport.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_grouped"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
 }

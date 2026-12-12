@@ -17,7 +17,7 @@
     "sha256": "c96126385a64b9352f1184aa2557f7313815529d96ad942f6073849b33b204bf",
     "version": "v1"
   },
-  "summary": "Develops a unified trace-feature description of quantum kernels. This edition proves their finite Gram positivity, the global and projected fidelity examples, and local overlap identities.",
+  "summary": "The paper studies weighted trace-feature kernels, their expressivity, and measurement protocols. This edition covers the finite Gram and fidelity results, actual subsystem reductions, the grouped Pauli decomposition and its normalization boundary.",
   "claims": [
     {
       "id": "c001",
@@ -50,6 +50,56 @@
         "math"
       ],
       "statement": "The equal-weight combination of fixed-size subsystem kernels equals the sum of the corresponding lifted Pauli trace-feature kernels multiplied by one over the square root of the number of subsystems."
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix C.2(b), Eq. (C8), p. 22",
+      "aspects": [
+        "math"
+      ],
+      "statement": "For a common pair of global states, grouping the sum of the size-S reduced-state kernels by Pauli weight H gives multiplicities binom(n-H,S-H) on each word of weight H ≤ S. The shell contains binom(n,H)3^H words."
+    },
+    {
+      "id": "c006",
+      "locator": "Proposition 1 and Appendix C.2(b), Eq. (C9), compared to Section III.A Eq. (26)",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Eq. (C9) gives a constant weight on the H-body shell and multiplicity weights for the S-subsystem sum. The paper identifies both as choices of the normalized weight vector of Eq. (26)."
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix C.2(b), Eq. (C10), p. 22",
+      "aspects": [
+        "math"
+      ],
+      "statement": "At S=n the grouped kernel on actual input density matrices equals their global Hilbert–Schmidt trace overlap."
+    },
+    {
+      "id": "c008",
+      "locator": "Section III.C, Eqs. (31)–(33), Theorem 1 and Appendix B.4",
+      "aspects": [
+        "asymptotic",
+        "math"
+      ],
+      "statement": "For the specified regularized binary classification class with p nonzero Lego kernel weights, the uniform margin bound includes a complexity term proportional to p^(1/4)/sqrt(N) and a confidence term of order sqrt(log(2/delta)/N)."
+    },
+    {
+      "id": "c009",
+      "locator": "Section IV.B, measurement shot scaling and Fig. 3",
+      "aspects": [
+        "resource",
+        "circuit"
+      ],
+      "statement": "The comparison uses pairwise inversion circuits for the global fidelity kernel and per-input randomized Pauli shadow measurements for the H-body kernel. The stated shot costs for N data points are O(N²/epsilon²) and O(N 3^H log(|P_H|)/epsilon²), respectively."
+    },
+    {
+      "id": "c010",
+      "locator": "Section III.D, Proposition 2 and Corollary 1, Appendix D.1",
+      "aspects": [
+        "math"
+      ],
+      "statement": "In the feature covariance eigenbasis the individual nonzero Lego eigenspaces are orthogonal, and the RKHS decomposes into their weighted direct sum."
     }
   ],
   "theorem_bindings": [
@@ -118,6 +168,148 @@
       "claims": [],
       "supplemental": "s004",
       "note": "For two reduced states the complex Frobenius distance squared is the weighted sum of the squared differences of their real Pauli coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliKernel_eq_weighted",
+      "claims": [
+        "c006"
+      ],
+      "note": "The H-body kernel has uniform coefficient on the weight-H Pauli shell."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliWeight_normalized",
+      "claims": [
+        "c006"
+      ],
+      "note": "The H-body coefficients have unit squared norm whenever the shell exists."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_localSupportChoices",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "card_localSupportChoices"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_exact_support",
+      "claims": [
+        "c005"
+      ],
+      "note": "A prescribed support admits three nonidentity letters at each of its positions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_supported",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "A fixed subsystem permits all four Pauli letters on each of its positions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_weight",
+      "claims": [
+        "c005"
+      ],
+      "note": "The number of weight-`H` global Pauli words is the number of supports times the number of\nletter assignments per support."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_normalized_iff",
+      "claims": [
+        "c006"
+      ],
+      "note": "For sizes between zero and the full register, Eq. (26)'s unit squared norm holds\nexactly at the two endpoints."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_sum_sq",
+      "claims": [
+        "c006"
+      ],
+      "note": "Squaring the grouped coefficients counts ordered pairs of occurrences of each word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_two_one",
+      "claims": [
+        "c006"
+      ],
+      "note": "For two qubits, the single-site coefficients in Eq. (C9) have squared norm 5/4."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mem_localSupportChoices",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "mem_localSupportChoices"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mem_pauliSupport",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "mem_pauliSupport"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.one_lt_groupedPauliWeight_sum_sq",
+      "claims": [
+        "c006"
+      ],
+      "note": "For any nonempty proper subsystem size the squared norm in Eq. (C9) strictly\nexceeds one. The identity word occurs in every subsystem."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity_eq_choose",
+      "claims": [
+        "c005"
+      ],
+      "note": "A compatible subsystem fills its remaining positions from the complement of the support."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity_eq_zero",
+      "claims": [
+        "c005"
+      ],
+      "note": "A subsystem smaller than the support cannot contribute the word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_body",
+      "claims": [
+        "c005"
+      ],
+      "note": "Eq. (C8) resolved by the exact body weight of each Pauli word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_grouped",
+      "claims": [
+        "c004",
+        "c006"
+      ],
+      "note": "The kernel of reductions of two global states equals the weighted trace kernel\nwith the grouped coefficients of Eq. (C9)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_full",
+      "claims": [
+        "c007"
+      ],
+      "note": "For the full register the only subsystem contains every word once, and the\nprojected kernel is exactly the global trace overlap (C10)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState_mat_apply",
+      "claims": [],
+      "supplemental": "s009",
+      "note": "Each reduced matrix entry sums the global entries with matching discarded coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemTraceFeature_eq_global",
+      "claims": [
+        "c003"
+      ],
+      "note": "Each reduced-state Pauli expectation is the corresponding global expectation with\nidentity factors at the discarded sites."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemTraceKernel_eq_pauli",
+      "claims": [
+        "c003"
+      ],
+      "note": "The overlap of the selected reduced states is the sum of products of global Pauli\ntrace features supported in the selected sites, scaled by `2⁻|s|`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.sum_pauliSupportMultiplicity",
+      "claims": [],
+      "supplemental": "s010",
+      "note": "Counting word-subsystem pairs by subsystem yields the total multiplicity."
     }
   ],
   "supplemental_results": [
@@ -148,25 +340,143 @@
       "aspects": [
         "math"
       ]
+    },
+    {
+      "id": "s005",
+      "statement": "card_localSupportChoices",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s006",
+      "statement": "A fixed subsystem permits all four Pauli letters on each of its positions.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s007",
+      "statement": "mem_localSupportChoices",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s008",
+      "statement": "mem_pauliSupport",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s009",
+      "statement": "Each reduced matrix entry sums the global entries with matching discarded coordinates.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s010",
+      "statement": "Counting word-subsystem pairs by subsystem yields the total multiplicity.",
+      "aspects": [
+        "math"
+      ]
     }
   ],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "The grouped subsystem coefficients in Eq. (C9) can have squared norm greater than one.",
+      "source": {
+        "locator": "Eq. (26) and Eq. (C9), right-hand choice of coefficients",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2311.13552v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For n=2 and S=1, the identity has two occurrences and each of six single-site nonidentity words has one. Their squared weights sum to (4+6)/8=5/4. For 0<S<n, counting squared multiplicities yields the strict general inequality."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedWeights.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_two_one"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedWeights.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_normalized_iff"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedSupport.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_grouped"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Finite form of Eq. (26), Proposition 1, and the Appendix C kernel specializations.",
-      "boundary": "The finite Gram matrix is positive semidefinite for arbitrary nonnegative weights, including the weights satisfying the paper normalization. The global fidelity and local projected kernels are computed from concrete matrix states, Pauli features, and their reduced states. The equal-size kernel is the scaled sum over subsystems in Eq. (C7), retaining repeated contributions. A Gaussian projected-kernel instance recovers the Frobenius-distance formula of arXiv:2309.14419v2 using real Pauli coordinates. Learning generalization bounds remain open. The C7 sum is over the supplied product-coordinate views. C8–C10 duplicate grouping and a common-state relabeling construction remain open.",
+      "rank": "C",
+      "target": "Trace kernels, real reduced-state kernels, the grouped Pauli and Mercer descriptions, and classification bounds.",
+      "boundary": "Finite Gram positivity, global overlap, and the common-state partial-trace grouping through Eq. (C10) are proved. Eq. (C9) obeys Eq. (26) for the grouped subsystem weights exactly at S=0,n. The Mercer/RKHS and uniform generalization theorems remain open.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_posSemidef",
-          "coverage": "restricted",
-          "note": "The square roots of the effective coefficients give a real rectangular feature matrix F and the Gram matrix FᴴF. The proof allows any finite Hermitian feature family and any nonnegative weights."
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliKernel_eq_weighted",
+          "coverage": "partial_support",
+          "note": "The H-body kernel has uniform coefficient on the weight-H Pauli shell."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_uniform_eq_fidelity",
-          "coverage": "full",
-          "note": "Uses the finite orthonormal-basis inner product identity on HermitianMat and the actual MState density matrices."
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliWeight_normalized",
+          "coverage": "partial_support",
+          "note": "The H-body coefficients have unit squared norm whenever the shell exists."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_exact_support",
+          "coverage": "partial_support",
+          "note": "A prescribed support admits three nonidentity letters at each of its positions."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.card_pauliWords_weight",
+          "coverage": "partial_support",
+          "note": "The number of weight-`H` global Pauli words is the number of supports times the number of\nletter assignments per support."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_normalized_iff",
+          "coverage": "partial_support",
+          "note": "For sizes between zero and the full register, Eq. (26)'s unit squared norm holds\nexactly at the two endpoints."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_sum_sq",
+          "coverage": "partial_support",
+          "note": "Squaring the grouped coefficients counts ordered pairs of occurrences of each word."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_two_one",
+          "coverage": "partial_support",
+          "note": "For two qubits, the single-site coefficients in Eq. (C9) have squared norm 5/4."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.one_lt_groupedPauliWeight_sum_sq",
+          "coverage": "partial_support",
+          "note": "For any nonempty proper subsystem size the squared norm in Eq. (C9) strictly\nexceeds one. The identity word occurs in every subsystem."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity_eq_choose",
+          "coverage": "partial_support",
+          "note": "A compatible subsystem fills its remaining positions from the complement of the support."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliSupportMultiplicity_eq_zero",
+          "coverage": "partial_support",
+          "note": "A subsystem smaller than the support cannot contribute the word."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_eq_pauli",
@@ -175,29 +485,75 @@
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.projectedTraceKernel_sum_eq_pauli",
-          "coverage": "restricted",
+          "coverage": "partial_support",
           "note": "This is the ungrouped finite sum with the original factor. It makes no claim about unit squared norm for the grouped weight vector."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_body",
+          "coverage": "full",
+          "note": "Eq. (C8) resolved by the exact body weight of each Pauli word."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_eq_grouped",
+          "coverage": "full",
+          "note": "The kernel of reductions of two global states equals the weighted trace kernel\nwith the grouped coefficients of Eq. (C9)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemKernelSum_full",
+          "coverage": "full",
+          "note": "For the full register the only subsystem contains every word once, and the\nprojected kernel is exactly the global trace overlap (C10)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemTraceFeature_eq_global",
+          "coverage": "partial_support",
+          "note": "Each reduced-state Pauli expectation is the corresponding global expectation with\nidentity factors at the discarded sites."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemTraceKernel_eq_pauli",
+          "coverage": "full",
+          "note": "The overlap of the selected reduced states is the sum of products of global Pauli\ntrace features supported in the selected sites, scaled by `2⁻|s|`."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_posSemidef",
+          "coverage": "full",
+          "note": "The square roots of the effective coefficients give a real rectangular feature matrix F and the Gram matrix FᴴF. The proof allows any finite Hermitian feature family and any nonnegative weights."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceGram_uniform_eq_fidelity",
+          "coverage": "full",
+          "note": "Uses the finite orthonormal-basis inner product identity on HermitianMat and the actual MState density matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceGram_posSemidef",
+          "coverage": "full",
+          "note": "The weighted real Gram matrix is positive semidefinite for arbitrary finite Hermitian features with nonnegative weights."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.weightedTraceKernel_orthonormal",
+          "coverage": "full",
+          "note": "An orthonormal Hermitian basis with uniform scaling recovers the Hilbert–Schmidt trace overlap."
         }
       ]
     },
     "asymptotic": {
       "rank": "D",
-      "target": "Model expressivity and generalization in Section III.",
-      "boundary": "The finite matrix and feature results are covered. The empirical Rademacher and sample-scaling analysis remain open."
+      "target": "Theorem 1 margin bound and its dependence on p and sample size N.",
+      "boundary": "The Rademacher and uniform margin bounds remain open."
+    },
+    "circuit": {
+      "rank": "D",
+      "target": "Section IV.B and Fig. 3 compare the inversion and local measurement circuits.",
+      "boundary": "The circuit realizations and their comparative depths remain open."
     },
     "resource": {
       "rank": "D",
-      "target": "Measurement shot scaling discussed in Section IV.2.",
-      "boundary": "The proof treats expectation coordinates as exact matrix operations. Measurement-shot and gate counts remain open."
-    },
-    "circuit": {
-      "rank": "not_applicable",
-      "reason": "This edition addresses the finite algebraic kernel identities for supplied density matrices."
+      "target": "Shot complexity for the global inversion and local Pauli protocols in Section IV.B.",
+      "boundary": "The exact-coordinate identities use supplied expectation values. Finite-shot estimation with the stated guarantees remains open."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "84590893cb2cb93c5a1b315cb1051aea52b0adc2",
-    "note": "Fixed paper and supplemental projection example checked with the pinned Lean build and an ordinary consumer on actual reduced states."
+    "library_commit": "dfaf9bdf41f43499289ecd343a18ec0e096b4468",
+    "note": "Fixed source examined against the elaborated Pauli support, reduced-state and normalization theorems; the statistical and implementation claims are separately recorded."
   }
 }

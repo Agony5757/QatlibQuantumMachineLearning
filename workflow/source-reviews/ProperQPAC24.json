@@ -95,13 +95,31 @@
       "id": "c003",
       "locator": "Lemma 4.2, PDF pp. 16–17",
       "statement": "On the padded sample distribution, a proper size-k hypothesis with uniform-on-S error at most epsilon has at most floor(epsilon k) mismatches.",
-      "status": "partial",
-      "gap": "The cardinality and uniform-on-S error step is formalized. A complete proper PAC learner interface is open.",
+      "status": "proved",
+      "gap": "",
       "lean": [
         {
           "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponLowerBound",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_proper_pac_to_qpcc_reduction",
           "note": "Exact mismatch cardinality reduction."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_properPAC_quantum_reduction",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem lemma42_properPAC_quantum_reduction : ∀ {n p t d D k : ℕ} [inst : NeZero p] (hk : 0 < k)\n  (e : Fin d ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PadBasis n p t)\n  (q : Fin D ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t)\n  (M :\n    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) D)\n  {ε δ : ℝ},\n  QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n    ∀ (S : ↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) (f : Fin n → ZMod p),\n      1 - δ ≤\n        QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponSuccessForPadding e ⌊ε * ↑k⌋₊ ↑S ⋯ f\n          (QatlibQuantumMachineLearning.Papers.ProperQPAC24.compressCouponPOVM\n            (QatlibQuantumMachineLearning.Papers.ProperQPAC24.appendCouponLabelsOnFin e q) M)",
+          "note": "Lemma 4.2 in the finite POVM model: the compressed learner solves the padded coupon\nproblem on every hidden set and padding function with the same sample count."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACError_graph",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem paddedPACError_graph : ∀ {n p : ℕ} [inst : NeZero p] (S G : Finset (Fin n)) (hS : S.Nonempty) (f : Fin n → ZMod p),\n  QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACError\n      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponGraphLaw S hS f) S G =\n    ↑(S \\ G).card / ↑S.card",
+          "note": "On the coupon graph, the PAC error counts missing hidden coupons."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACGraph_readout_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem paddedPACGraph_readout_eq : ∀ {n p t d D k : ℕ} [inst : NeZero p] (e : Fin d ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PadBasis n p t)\n  (q : Fin D ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t)\n  (M :\n    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) D)\n  (S : Finset (Fin n)) (hS : S.Nonempty) (f : Fin n → ZMod p)\n  (G : ↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)),\n  (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw M\n          ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S\n                  (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponGraphLaw S hS f))).submatrix\n            ⇑q ⇑q)\n          ⋯).prob\n      G =\n    (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw\n          (QatlibQuantumMachineLearning.Papers.ProperQPAC24.compressCouponPOVM\n            (QatlibQuantumMachineLearning.Papers.ProperQPAC24.appendCouponLabelsOnFin e q) M)\n          ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies S f)).submatrix\n            ⇑e ⇑e)\n          ⋯).prob\n      G",
+          "note": "Compressing the PAC measurement along the label injection preserves each Born probability."
         }
       ]
     },
@@ -269,26 +287,122 @@
       "id": "c009",
       "locator": "Corollary 4.3 and Theorem 1.3, PDF pp. 4 and 17",
       "statement": "The explicit leading lower-bound term is (d/(5 epsilon)) ln(1/(22 epsilon)) for the indicated proper PAC parameters.",
-      "status": "partial",
-      "gap": "The parameter and scalar lower-bound implication are formalized. Full proper PAC learner quantification and remaining asymptotic separation terms are open.",
+      "status": "proved",
+      "gap": "The explicit leading lower bound is proved for d≥5, epsilon≤1/40 and delta≤1/8 in the finite-POVM model.",
       "lean": [
         {
           "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponLowerBound",
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
           "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_log_rate",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem corollary43_log_rate : ∀ {d : ℕ} {ε : ℝ}, 0 < ε → ε ≤ 1 / 484 → ↑d / (10 * ε) * Real.log (1 / ε) ≤ ↑d / (5 * ε) * Real.log (1 / (22 * ε))",
+          "note": "A uniform coefficient for the usual `d/ε * log(1/ε)` rate at small error."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem paddedPAC_lower_bound_corollary43 : ∀ {d p t D : ℕ} [inst : NeZero p],\n  5 ≤ d →\n    ∀ {ε δ : ℝ},\n      0 < ε →\n        ε ≤ 1 / 40 →\n          δ ≤ 1 / 8 →\n            have k := QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43CouponCount d ε;\n            have l := ⌊ε * ↑k⌋₊;\n            ∀ (q : Fin D ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis (k + d) p t),\n              QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43PaddingTarget k l ≤ ↑p →\n                ∀\n                  (M :\n                    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n                      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices (k + d) k)) D),\n                  QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n                    ↑d / (5 * ε) * Real.log (1 / (22 * ε)) ≤ ↑t",
+          "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.properPAC_qpcc_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem properPAC_qpcc_lower_bound : ∀ {n p t D k : ℕ} [inst : NeZero p] (q : Fin D ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t),\n  0 < k →\n    ∀ {ε δ : ℝ},\n      k + 5 * ⌊ε * ↑k⌋₊ ≤ n →\n        1 ≤ ⌊ε * ↑k⌋₊ →\n          0 < δ →\n            δ < 1 / 4 →\n              ↑k ^ QatlibQuantumMachineLearning.Papers.ProperQPAC24.qpccLowerBound k ⌊ε * ↑k⌋₊ δ / δ ^ 2 ≤ ↑p →\n                ∀\n                  (M :\n                    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n                      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) D),\n                  QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n                    QatlibQuantumMachineLearning.Papers.ProperQPAC24.qpccLowerBound k ⌊ε * ↑k⌋₊ δ ≤ ↑t",
+          "note": "The PAC graph reduction transfers the real-power padding bound of Theorem 1.4."
         }
       ]
+    },
+    {
+      "id": "c010",
+      "locator": "Section 4.3, concept family, PDF pp. 16–17",
+      "statement": "The class of size-k coupon sets on a padded product domain with n=k+d has VC dimension d in the parameter regime used in Corollary 4.3.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_corollary43_vcDim",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACClassVC",
+          "statement": "theorem paddedPACClass_corollary43_vcDim : ∀ {d p : ℕ} [inst : NeZero p] {ε : ℝ},\n  0 < ε →\n    ε ≤ 1 / 40 →\n      have k := ⌈↑d / (5 * ε)⌉₊;\n      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass (k + d) k p).vcDim = d",
+          "note": "The rounded Corollary 4.3 concept class has the prescribed VC dimension."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_vcDim",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACClassVC",
+          "statement": "theorem paddedPACClass_vcDim : ∀ {k d p : ℕ} [inst : NeZero p],\n  d ≤ k → (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass (k + d) k p).vcDim = d",
+          "note": "For the paper's family on `k+d` coupons with `k ≥ d`, the VC dimension is exactly `d`."
+        }
+      ]
+    },
+    {
+      "id": "c011",
+      "locator": "Definition 2.1 and Theorem 1.3, proper lower bound, PDF pp. 4 and 16–17",
+      "statement": "For each dimension d≥5 the padded class exhibits a proper quantum learner lower bound of order (d log(1/epsilon)+log(1/delta))/epsilon.",
+      "status": "partial",
+      "gap": "The simultaneous explicit lower bound uses d≥5, 0<epsilon≤1/484, and 0<delta≤1/16, with a padding alphabet chosen independently of delta.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_confidence_lower_bound : ∀ {k d p t D : ℕ} [inst : NeZero p],\n  2 ≤ k →\n    1 ≤ d →\n      ∀ (q : Fin D ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis (k + d) p t)\n        (M :\n          Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n            (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices (k + d) k)) D)\n        {ε δ : ℝ},\n        0 < ε →\n          ε ≤ 1 / 4 →\n            0 < δ →\n              δ ≤ 1 / 16 →\n                QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n                  Real.log (1 / δ) / (16 * ε) ≤ ↑t",
+          "note": "The fixed padded concept class also incurs the logarithmic confidence term."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_two_term_lower_bound : ∀ {d p t D : ℕ} [inst : NeZero p],\n  5 ≤ d →\n    ∀ {ε δ : ℝ},\n      0 < ε →\n        ε ≤ 1 / 484 →\n          0 < δ →\n            δ ≤ 1 / 16 →\n              have k := QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43CouponCount d ε;\n              have l := ⌊ε * ↑k⌋₊;\n              ∀ (q : Fin D ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis (k + d) p t),\n                QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43PaddingTarget k l ≤ ↑p →\n                  ∀\n                    (M :\n                      Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n                        (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices (k + d) k)) D),\n                    QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n                      (↑d * Real.log (1 / ε) + Real.log (1 / δ)) / (32 * ε) ≤ ↑t",
+          "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
+        }
+      ]
+    },
+    {
+      "id": "c012",
+      "locator": "Theorem 1.3, improper upper bound, PDF p. 4 and Section 4.3",
+      "statement": "The padded concepts admit an improper quantum learner using order (d+log(1/delta))/epsilon independent quantum examples.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasisReadout",
+          "statement": "theorem improperQuantumPAC_failure_le : ∀ {n p t d : ℕ} [inst : NeZero p] (S : Finset (Fin n))\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p)),\n  Sᶜ.card ≤ d →\n    ∀ {ε δ : ℝ},\n      ε ≤ 1 →\n        0 < δ →\n          ↑d * Real.log 2 - Real.log δ ≤ ε * ↑t →\n            Qatlib.Foundations.PureStateMath.MeasureProb\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)\n                {a |\n                  ε <\n                    ∑ x,\n                      if\n                          QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingHypothesis Prod.fst a x ≠\n                            QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept S x then\n                        D.prob x\n                      else 0} ≤\n              δ",
+          "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.measureProb_paddedPAC_event",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasisReadout",
+          "statement": "theorem measureProb_paddedPAC_event : ∀ {n p t : ℕ} [inst : NeZero p] (S : Finset (Fin n))\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p))\n  (bad : QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t → Prop) [inst_1 : DecidablePred bad],\n  Qatlib.Foundations.PureStateMath.MeasureProb (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)\n      (Finset.filter bad Finset.univ) =\n    ∑ w,\n      if bad fun i => (w i, QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept S (w i)) then D.probOf w\n      else 0",
+          "note": "The classical postprocessing can test any property of the measured labeled word."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingPAC_failure_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ImproperPAC",
+          "statement": "theorem memorizingPAC_failure_le : ∀ {X I : Type} [inst : Fintype X] [inst_1 : DecidableEq I] {t d : ℕ}\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (index : X → I) (T : Finset I),\n  T.card ≤ d →\n    ∀ {ε δ : ℝ},\n      ε ≤ 1 →\n        0 < δ →\n          ↑d * Real.log 2 - Real.log δ ≤ ε * ↑t →\n            (∑ w,\n                if\n                    ε <\n                      ∑ x,\n                        if\n                            QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingHypothesis index\n                                (fun i => (w i, decide (index (w i) ∉ T))) x ≠\n                              decide (index x ∉ T) then\n                          D.prob x\n                        else 0 then\n                  ∏ i, D.prob (w i)\n                else 0) ≤\n              δ",
+          "note": "The explicit improper PAC sample bound for a target with at most d negative indices."
+        }
+      ]
+    },
+    {
+      "id": "c013",
+      "locator": "Theorem 1.2, Section 3.1 algorithm and Section 3.2 correctness, PDF pp. 3 and 8–12",
+      "statement": "For the unpadded quantum coupon collector, the algorithm achieves the two-regime sample upper bound in Theorem 1.2, including the leading k ln m term when 3m ln(e m) ≤ n.",
+      "status": "open",
+      "gap": "The original unpadded algorithm in Section 3 and its two-regime sample guarantee remain open.",
+      "lean": []
     }
   ],
   "status": "checked_locally",
   "evidence": {
-    "lean_commit": "31495d09d3275ed001fa3601bdde14f7f0d69d45",
+    "lean_commit": "dfaf9bdf41f43499289ecd343a18ec0e096b4468",
     "consumer_path": "verification/ProperQPAC24Consumer.lean",
     "qpcc_consumers": [
       "verification/ProperQPAC24ClassicalConsumer.lean",
       "verification/ProperQPAC24SimulationConsumer.lean",
       "verification/ProperQPAC24RestrictedConsumer.lean"
-    ]
+    ],
+    "pac_consumer": "verification/ProperQPAC24PACConsumer.lean"
   },
   "errata": [
     {
@@ -584,6 +698,234 @@
           "note": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law."
         }
       ]
+    },
+    {
+      "id": "s009",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.bornProb_paddedPACCopies",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasisReadout",
+          "statement": "theorem bornProb_paddedPACCopies : ∀ {n p t : ℕ} [inst : NeZero p] (S : Finset (Fin n))\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p))\n  (a : QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t),\n  Qatlib.Foundations.PureStateMath.BornProb (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D) a =\n    (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACExampleLaw S D).probOf a",
+          "note": "Reading every label and input register in the computational basis recovers the i.i.d. labeled law."
+        }
+      ],
+      "note": "Reading every label and input register in the computational basis recovers the i.i.d. labeled law."
+    },
+    {
+      "id": "s010",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43Padding_suffices",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem corollary43Padding_suffices : ∀ {k l p : ℕ},\n  1 ≤ k →\n    QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43PaddingTarget k l ≤ ↑p →\n      ↑k ^ QatlibQuantumMachineLearning.Papers.ProperQPAC24.qpccLowerBound k l (1 / 8) / (1 / 8) ^ 2 ≤ ↑p",
+          "note": "The original padding target suffices at fixed failure probability `1/8`."
+        }
+      ],
+      "note": "The original padding target suffices at fixed failure probability `1/8`."
+    },
+    {
+      "id": "s011",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.exists_corollary43Padding",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem exists_corollary43Padding : ∀ (k l : ℕ), ∃ p, 0 < p ∧ QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43PaddingTarget k l ≤ ↑p",
+          "note": "A positive natural padding length can meet the fixed target."
+        }
+      ],
+      "note": "A positive natural padding length can meet the fixed target."
+    },
+    {
+      "id": "s012",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.mem_paddedPositiveRegion",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACClassVC",
+          "statement": "theorem mem_paddedPositiveRegion : ∀ {n p : ℕ} [inst : NeZero p] (S : Finset (Fin n)) (x : Fin n × ZMod p),\n  x ∈ QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPositiveRegion S ↔ x.1 ∈ S",
+          "note": "mem_paddedPositiveRegion"
+        }
+      ],
+      "note": "mem_paddedPositiveRegion"
+    },
+    {
+      "id": "s013",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingHypothesis_error",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ImproperPAC",
+          "statement": "theorem memorizingHypothesis_error : ∀ {X I : Type} [inst : Fintype X] [inst_1 : DecidableEq I] {t : ℕ}\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (index : X → I) (T : Finset I) (w : Fin t → X),\n  have data := fun i => (w i, decide (index (w i) ∉ T));\n  (∑ x,\n      if QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingHypothesis index data x ≠ decide (index x ∉ T) then\n        D.prob x\n      else 0) =\n    QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponMass D index\n      (T \\ Finset.image (fun i => index (w i)) Finset.univ)",
+          "note": "Under realizable labels the missed mass equals the probability of misclassification."
+        }
+      ],
+      "note": "Under realizable labels the missed mass equals the probability of misclassification."
+    },
+    {
+      "id": "s014",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.missedCoupon_failure_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.ImproperPAC",
+          "statement": "theorem missedCoupon_failure_le : ∀ {X I : Type} [inst : Fintype X] [inst_1 : DecidableEq I] {t : ℕ}\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (index : X → I) (T : Finset I) {ε : ℝ},\n  ε ≤ 1 →\n    (∑ w,\n        if\n            ε <\n              QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponMass D index\n                (T \\ Finset.image (fun i => index (w i)) Finset.univ) then\n          ∏ i, D.prob (w i)\n        else 0) ≤\n      2 ^ T.card * (1 - ε) ^ t",
+          "note": "Failure on a realizable sample is bounded by a union over subsets of the d negative indices."
+        }
+      ],
+      "note": "Failure on a realizable sample is bounded by a union over subsets of the d negative indices."
+    },
+    {
+      "id": "s015",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.normalized_paddedPACCopies",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem normalized_paddedPACCopies : ∀ {n p t : ℕ} [inst : NeZero p] (S : Finset (Fin n))\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p)),\n  Qatlib.Foundations.PureStateMath.Normalized (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)",
+          "note": "The quantum example oracle produces a normalized state on every realizable law."
+        }
+      ],
+      "note": "The quantum example oracle produces a normalized state on every realizable law."
+    },
+    {
+      "id": "s016",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_has_shattered_size",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACClassVC",
+          "statement": "theorem paddedPACClass_has_shattered_size : ∀ {k d p : ℕ} [inst : NeZero p],\n  d ≤ k → ∃ T, T.card = d ∧ (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass (k + d) k p).Shatters T",
+          "note": "A size-`d` set of distinct coupons can be shattered when there are `k ≥ d` other coupons."
+        }
+      ],
+      "note": "A size-`d` set of distinct coupons can be shattered when there are `k ≥ d` other coupons."
+    },
+    {
+      "id": "s017",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_shatters_card_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACClassVC",
+          "statement": "theorem paddedPACClass_shatters_card_le : ∀ {n k p : ℕ} [inst : NeZero p] {T : Finset (Fin n × ZMod p)},\n  (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass n k p).Shatters T → T.card ≤ n - k",
+          "note": "A shattered set contains at most one point for each coupon and fits into the complement of\nsome size-`k` hypothesis."
+        }
+      ],
+      "note": "A shattered set contains at most one point for each coupon and fits into the complement of\nsome size-`k` hypothesis."
+    },
+    {
+      "id": "s018",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_density",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem paddedPACCopies_density : ∀ {n p t d : ℕ} [inst : NeZero p] (q : Fin d ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t)\n  (S : Finset (Fin n)) (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p)),\n  Qatlib.Foundations.PureStateMath.IsDensityOperator\n    ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n          (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)).submatrix\n      ⇑q ⇑q)",
+          "note": "A PAC tensor input is the pure-state density operator in the POVM coordinates."
+        }
+      ],
+      "note": "A PAC tensor input is the pure-state density operator in the POVM coordinates."
+    },
+    {
+      "id": "s019",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_graph_on_embedding",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem paddedPACCopies_graph_on_embedding : ∀ {n p t : ℕ} [inst : NeZero p] (S : Finset (Fin n)) (hS : S.Nonempty) (f : Fin n → ZMod p)\n  (a : QatlibQuantumMachineLearning.Papers.ProperQPAC24.PadBasis n p t),\n  QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S\n      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponGraphLaw S hS f)\n      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.appendCouponLabels a) =\n    QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies S f a",
+          "note": "Appending true labels to a padded coupon sample gives the PAC graph sample amplitude."
+        }
+      ],
+      "note": "Appending true labels to a padded coupon sample gives the PAC graph sample amplitude."
+    },
+    {
+      "id": "s020",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_graph_zero_outside",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACReduction",
+          "statement": "theorem paddedPACCopies_graph_zero_outside : ∀ {n p t : ℕ} [inst : NeZero p] (S : Finset (Fin n)) (hS : S.Nonempty) (f : Fin n → ZMod p),\n  ∀ a ∉ Set.range ⇑QatlibQuantumMachineLearning.Papers.ProperQPAC24.appendCouponLabels,\n    QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S\n        (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponGraphLaw S hS f) a =\n      0",
+          "note": "For the coupon graph, any PAC basis word carrying a false label has zero amplitude."
+        }
+      ],
+      "note": "For the coupon graph, any PAC basis word carrying a false label has zero amplitude."
+    },
+    {
+      "id": "s021",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_inner_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPACCopies_inner_eq : ∀ {n p t : ℕ} [inst : NeZero p] (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p))\n  (S T : Finset (Fin n)),\n  (Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)\n        (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies T D)).re =\n    (∑ x,\n        if\n            QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept S x =\n              QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept T x then\n          D.prob x\n        else 0) ^\n      t",
+          "note": "The overlap of two example tensor powers is the agreement probability to the sample power."
+        }
+      ],
+      "note": "The overlap of two example tensor powers is the agreement probability to the sample power."
+    },
+    {
+      "id": "s022",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACError_ge_mass",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPACError_ge_mass : ∀ {n p : ℕ} [inst : NeZero p] (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p))\n  (S G : Finset (Fin n)) (y : Fin n × ZMod p),\n  QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept S y ≠\n      QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept G y →\n    D.prob y ≤ QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACError D S G",
+          "note": "The error dominates the mass of any input misclassified by the output hypothesis."
+        }
+      ],
+      "note": "The error dominates the mass of any input misclassified by the output hypothesis."
+    },
+    {
+      "id": "s023",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_log_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_confidence_log_bound : ∀ {t : ℕ} {ε δ : ℝ},\n  0 < ε → ε ≤ 1 / 4 → 0 < δ → δ ≤ 1 / 16 → ((1 - 2 * ε) ^ t) ^ 2 ≤ 4 * δ → Real.log (1 / δ) / (16 * ε) ≤ ↑t",
+          "note": "Turn the squared-overlap bound into an explicit logarithmic confidence lower bound."
+        }
+      ],
+      "note": "Turn the squared-overlap bound into an explicit logarithmic confidence lower bound."
+    },
+    {
+      "id": "s024",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_overlap",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_confidence_overlap : ∀ {n p t d k : ℕ} [inst : NeZero p] (q : Fin d ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t)\n  (M :\n    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) d)\n  {ε δ : ℝ},\n  0 < ε →\n    ε ≤ 1 / 4 →\n      δ ≤ 1 / 2 →\n        QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n          ∀ (S T : ↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) (x y : Fin n × ZMod p),\n            QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑S) x =\n                QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑T) x →\n              QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑S) y ≠\n                  QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑T) y →\n                ((1 - 2 * ε) ^ t) ^ 2 ≤ 4 * δ",
+          "note": "Any learner on two concepts with a common and a differing label needs enough copies for\nthe squared overlap on the hard realizable distribution to fall below four times its error."
+        }
+      ],
+      "note": "Any learner on two concepts with a common and a differing label needs enough copies for\nthe squared overlap on the hard realizable distribution to fall below four times its error."
+    },
+    {
+      "id": "s025",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_testGap_ge_of_two_labels",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_testGap_ge_of_two_labels : ∀ {n p t d k : ℕ} [inst : NeZero p] (q : Fin d ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t)\n  (M :\n    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) d)\n  {ε δ : ℝ},\n  QatlibQuantumMachineLearning.Papers.ProperQPAC24.IsPaddedProperPAC q M ε δ →\n    ∀ (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p))\n      (S T : ↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) (y : Fin n × ZMod p),\n      ε < D.prob y →\n        QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑S) y ≠\n            QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑T) y →\n          1 - 2 * δ ≤\n            Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteOutputDistinguishability.testGap\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw M\n                ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n                      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies (↑S) D)).submatrix\n                  ⇑q ⇑q)\n                ⋯)\n              (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw M\n                ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n                      (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies (↑T) D)).submatrix\n                  ⇑q ⇑q)\n                ⋯)\n              fun G =>\n              decide\n                (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑G) y =\n                  QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑S) y)",
+          "note": "An output test separates successful hypotheses if the true labels differ at an input whose\nmass exceeds the allowed PAC error."
+        }
+      ],
+      "note": "An output test separates successful hypotheses if the true labels differ at an input whose\nmass exceeds the allowed PAC error."
+    },
+    {
+      "id": "s026",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_testGap_le_inner",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_testGap_le_inner : ∀ {n p t d k : ℕ} [inst : NeZero p] (q : Fin d ≃ QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACBasis n p t)\n  (M :\n    Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.FinitePOVM\n      (↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k)) d)\n  (D : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin n × ZMod p)) (S T : Finset (Fin n))\n  (test : ↥(QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponSetChoices n k) → Bool),\n  Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteOutputDistinguishability.testGap\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw M\n        ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n              (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)).submatrix\n          ⇑q ⇑q)\n        ⋯)\n      (Qatlib.Concepts.MbqcFlow.FlowDecision.MeasurementStatisticsExt.povmRecordLaw M\n        ((Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n              (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies T D)).submatrix\n          ⇑q ⇑q)\n        ⋯)\n      test ≤\n    √(1 -\n        (Qatlib.Foundations.PureStateMath.Inner (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies S D)\n              (QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies T D)).re ^\n          2)",
+          "note": "The finite POVM test gap is bounded by the pure-state overlap, in arbitrary coordinates."
+        }
+      ],
+      "note": "The finite POVM test gap is bounded by the pure-state overlap, in arbitrary coordinates."
+    },
+    {
+      "id": "s027",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_point_concepts",
+          "module": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.PACConfidence",
+          "statement": "theorem paddedPAC_two_point_concepts : ∀ {k d p : ℕ} [NeZero p],\n  2 ≤ k →\n    1 ≤ d →\n      ∃ S T x y,\n        QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑S) x =\n            QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑T) x ∧\n          QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑S) y ≠\n            QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACConcept (↑T) y",
+          "note": "Two proper padded concepts agree on a common coupon and disagree on a second coupon."
+        }
+      ],
+      "note": "Two proper padded concepts agree on a common coupon and disagree on a second coupon."
     }
   ]
 }

@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.CaroBoolLin19.ProductFourierLearning
 
 set_option autoImplicit false

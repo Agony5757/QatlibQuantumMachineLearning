@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance
 
 open QatlibQuantumMachineLearning.Papers.LieBarren23

@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Concepts.UnitaryDesign.TracelessNorm
 import QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB
 import QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition

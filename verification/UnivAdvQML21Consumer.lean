@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.UnivAdvQML21.UniversalAdversarial
 
 set_option autoImplicit false

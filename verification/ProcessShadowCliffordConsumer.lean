@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.CliffordMomentBound
 
 open Qatlib.Foundations.PureStateMath (Reg)

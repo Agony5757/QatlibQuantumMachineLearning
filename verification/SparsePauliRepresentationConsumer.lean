@@ -1,4 +1,7 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation
+meta import QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparsePauliRepresentation
 
 open QatlibQuantumMachineLearning.Papers.ProcessShadow23
 

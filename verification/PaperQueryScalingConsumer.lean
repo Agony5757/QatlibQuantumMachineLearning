@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.PaperQueryScaling
 
 open QatlibQuantumMachineLearning.Papers.ProcessShadow23

@@ -1,4 +1,7 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence
+meta import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence
 import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction
 
 open QatlibQuantumMachineLearning.Papers.KernelAccuracy

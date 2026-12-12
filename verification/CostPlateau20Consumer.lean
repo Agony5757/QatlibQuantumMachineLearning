@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness
 import QatlibQuantumMachineLearning.Papers.CostPlateau20.DesignBoundsAndErratum
 

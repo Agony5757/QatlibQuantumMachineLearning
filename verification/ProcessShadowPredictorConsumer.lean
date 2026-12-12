@@ -1,5 +1,8 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.HeisenbergCoefficientBound
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseTrainingCost
+meta import QatlibQuantumMachineLearning.Papers.ProcessShadow23.PauliTrainingResources
 
 open QatlibQuantumMachineLearning.Papers.ProcessShadow23
 

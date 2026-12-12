@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.NormalizedHaar
 
 open MeasureTheory QatlibQuantumMachineLearning.Papers.ScramblerGrad

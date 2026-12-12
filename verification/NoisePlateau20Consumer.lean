@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.NoisePlateau20.PauliNoiseContraction
 import QatlibQuantumMachineLearning.Papers.NoisePlateau20.GradientSuppression
 

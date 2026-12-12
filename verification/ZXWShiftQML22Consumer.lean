@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP
 
 open QatlibQuantumMachineLearning.Papers.ZXWShiftQML22

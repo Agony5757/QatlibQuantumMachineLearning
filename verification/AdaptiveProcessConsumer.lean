@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.AdaptiveQueries
 
 open Qatlib.Foundations.PureStateMath (Reg)
@@ -14,10 +16,7 @@ private noncomputable def routedTest {n : ℕ} (first high low : ProcessQuery (R
 example {n : ℕ} (first high low : ProcessQuery (Reg n))
     (oracle : ProcessQuery (Reg n) → ℝ) (h : 0 < oracle first) :
     (routedTest first high low).transcript () oracle 1 = oracle high := by
-  have firstReply : (routedTest first high low).transcript () oracle 0 = oracle first := by
-    rw [AdaptiveProcessTest.transcript]
-    simp [routedTest]
-  rw [AdaptiveProcessTest.transcript]
-  change oracle (if 0 < (routedTest first high low).transcript () oracle 0 then high else low)
-    = oracle high
-  rw [firstReply, ite_eq_left h]
+  rw [AdaptiveProcessTest.transcript, WellFounded.Nat.fix_eq]
+  simp [routedTest]
+  rw [WellFounded.Nat.fix_eq]
+  simp [h]

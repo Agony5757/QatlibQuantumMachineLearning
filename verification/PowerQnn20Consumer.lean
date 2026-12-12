@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.PowerQnn20.EffectiveDimension
 
 open QatlibQuantumMachineLearning.Papers.PowerQnn20

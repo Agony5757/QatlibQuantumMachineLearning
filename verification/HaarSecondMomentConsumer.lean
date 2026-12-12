@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.HaarSecondMoment
 
 open MeasureTheory QatlibQuantumMachineLearning.Papers.ScramblerGrad

@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerTrainingQueries
 
 open Qatlib.Foundations.PureStateMath (Reg)

@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.KernelPlateau25.Upstream
 
 open Qatlib.Concepts.MonteCarloMean.FinDistBounds

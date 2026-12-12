@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.EmpiricalConcentration
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.StabilizerFeatures
 

@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient
 
 open QatlibQuantumMachineLearning.Papers.SmallInitBP24

@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredPrediction
 
 open MeasureTheory QatlibQuantumMachineLearning.Papers.ProcessShadow23

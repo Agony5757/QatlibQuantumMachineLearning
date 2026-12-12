@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.EndToEndAlgorithmCost
 
 open QatlibQuantumMachineLearning.Papers.ProcessShadow23

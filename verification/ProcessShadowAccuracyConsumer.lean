@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.CalibratedPauliPrediction
 import QatlibQuantumMachineLearning.Papers.ProcessShadow23.MeasuredSeedQueries
 

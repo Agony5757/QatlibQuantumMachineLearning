@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds
 
 open QatlibQuantumMachineLearning.Papers.QmlGeneral23

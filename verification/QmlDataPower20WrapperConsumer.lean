@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Papers.QmlDataPower20.Upstream
 
 open Qatlib.Concepts.ShadowModels.ShadowChannel

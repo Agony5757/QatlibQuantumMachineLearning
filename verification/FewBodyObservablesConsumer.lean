@@ -1,4 +1,7 @@
-import QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale
+module
+
+-- The concrete reduction below also checks the private insertion loop.
+import all QatlibQuantumMachineLearning.Papers.ProcessShadow23.SparseThresholdScale
 
 open Qatlib.Foundations.PureStateMath (Reg)
 open QatlibQuantumMachineLearning.Papers.ProcessShadow23

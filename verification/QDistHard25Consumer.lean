@@ -1,3 +1,5 @@
+module
+
 import QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence
 import QatlibQuantumMachineLearning.Papers.QDistHard25.ScheffeTournament
 import QatlibQuantumMachineLearning.Papers.QDistHard25.CryptoReductions

@@ -3,7 +3,7 @@
 <!-- qatlib-domain-batch:begin -->
 ## 万篇计划领域仓开发规范
 
-每次使用 `qatlib-domain-batch` 建仓或续做时，先读取根 `AGENTS.md`，用技能的 `scripts/align_repository.py` 对齐本节。新仓在 Git 初始化后执行。保留本仓已有的构建、许可与并行工作约定。每次只操作选定仓库和本批自己的分支。
+本仓开发请统一使用 `quantum-atlas-ai/qatlib-dev` 仓内 [`.agents/skills/qatlib-domain-batch`](https://github.com/quantum-atlas-ai/qatlib-dev/tree/main/.agents/skills/qatlib-domain-batch)（`main` 分支权威源）技能。每次使用 `qatlib-domain-batch` 建仓或续做时，先读取根 `AGENTS.md`，用技能的 `scripts/align_repository.py` 对齐本节。新仓在 Git 初始化后执行。保留本仓已有的构建、许可与并行工作约定。每次只操作选定仓库和本批自己的分支。
 
 1. 在个人 GitHub 账号 `Agony5757/<Root>` 建公开独立仓，默认分支为 `main`，fetch/push 均用 SSH `origin`。仓名、Lake 包名与 Lean 根一致。新仓记录模板仓、提交、Lean、Qatlib 和 Metadata 工具锁。普通开发使用 `work/**` 和 PR。
 2. GitHub Issues 是计划和状态的权威入口。长期保持一个「规划」和一个「台账」Issue。默认开启一个有明确范围的「短期计划」，只有两个互不重叠的可执行任务时才开启第二个。每次开始、交接与收口都核对数量。规划列目标、顺序、依赖和后续队列，短期计划写批次、论文版次、阅读顺序、原文义务、证明路线、验收条件与分支，台账追加按提交可回读的结果。三者互链，续做复用现有 Issue，完成的计划附证据并关闭。

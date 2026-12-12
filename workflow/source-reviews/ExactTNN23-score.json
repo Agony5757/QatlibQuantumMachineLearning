@@ -1,11 +1,11 @@
 {
   "paper_id": "ExactTNN23",
   "source_sha256": "45ba0cfe10bea97093d3744ec1e620ef54643a41c19649e486ed85835814b3ce",
-  "library_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+  "library_commit": "a3e9e5b6f786dc98b5d73f57db190ae618ccd32d",
   "dimensions": {
     "math": {
       "target": "Graph readout, amplitude dynamics, exact training, sampling comparisons and the algebraic structure of positive juntas.",
-      "boundary": "The original graph and flag masses, full scan and principal-support expansion are proved. Eqs. (26) and (72) have counterexamples. A rank-one correction restores the refined bound and admits an adaptive guarantee. The optimized junta learner remains open.",
+      "boundary": "Graph readout, amplitude dynamics, exact finite coupon expectation N H_N (N ln N < E[T_N] <= N (ln N + 1)), general n>=1, k<n low-weight preamplification (sin^2 >= 1/2), principal-support expansion, and Algorithm 4's filter invariant, measured-point exactness, and <= n layer convergence are proved. Literal Eqs. (26) and (72) have counterexamples (e001, e002); rank-one joint reflection repairs both generic and preamplified amplification (s051, juntaJointRound_born). Unconditional random-shot O(n) update convergence without layer coverage remains open.",
       "claims": {
         "c001": {
           "core": true,
@@ -185,8 +185,25 @@
         },
         "c007": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.couponExpected_full_eq": {
+              "coverage": "restricted",
+              "note": "Exact finite coupon-collector expectation E[T_N] = N * H_N (repairing literal Eq. (26)'s N ln N refuted by e001)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.couponExpected_log_bounds": {
+              "coverage": "restricted",
+              "note": "Exact finite bounds N ln N < E[T_N] <= N (ln N + 1) for every N >= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.couponExpected_markov_eq": {
+              "coverage": "restricted",
+              "note": "Exact one-step Markov absorption recurrence for uniform coupon collection on N coupons."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.harmonicNum_bounds": {
+              "coverage": "restricted",
+              "note": "Exact harmonic comparison log N < H_N <= log N + 1 for every N >= 1, showing Eq. (26) strictly underestimates the true finite expectation for all N >= 1."
+            }
+          }
         },
         "c009": {
           "core": false,
@@ -279,34 +296,201 @@
         },
         "c015": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_cap_zero": {
               "coverage": "restricted",
               "note": "For n=2 and k=1, the low-weight set has size three, so 0 is a minimizing number of preamplification iterations in Eq. (95)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.angleCap_window_and_half": {
+              "coverage": "full",
+              "note": "For any theta in (0, pi/2), (2 * angleCap theta + 1) * theta lies in [pi/4, 3pi/4], yielding sin^2 >= 1/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_flag_amplitude": {
+              "coverage": "restricted",
+              "note": "Two-flag amplitude of the preamplified joint circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_initial_mass": {
+              "coverage": "restricted",
+              "note": "Initial two-flag Born mass of the preamplified joint circuit equals sin^2(theta) * Pr[T(h)|psi_{<=k}(c)> flags 1]."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_input": {
+              "coverage": "restricted",
+              "note": "Prepared input state of the preamplified joint circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_unitary": {
+              "coverage": "restricted",
+              "note": "Unitarity of the preamplified joint preparation CR(theta) T(h) (|0> tensor |psi_{<=k}(c)>)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_born": {
+              "coverage": "restricted",
+              "note": "Exact BHMT sine law sin^2((2m + 1) alpha) for the repaired rank-one preamplified junta circuit (repairing Eq. (98)–(99) analogously to jointRound)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_flag_sound": {
+              "coverage": "restricted",
+              "note": "Every flagged outcome with nonzero amplitude in the preamplified joint circuit is a genuine error h x != c x."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_normalized": {
+              "coverage": "restricted",
+              "note": "Repaired rank-one preamplified joint circuit remains normalized at every depth m."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_zero": {
+              "coverage": "restricted",
+              "note": "Zero-amplitude coordinates of juntaJointPrep remain zero at every amplification depth m."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampAngle_spec": {
+              "coverage": "full",
+              "note": "For every k < n, the low-weight angle theta_{<=k} lies strictly in (0, pi/2) with sin^2(theta_{<=k}) = N_{<=k} / 2^n."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampCap_minimizes": {
+              "coverage": "full",
+              "note": "Definition 4.4 / Eq. (95) for all k < n: juntaPreampCap n k minimizes |(2p + 1) theta_{<=k} - pi/2|."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampIterate_eq_prepared": {
+              "coverage": "full",
+              "note": "Eq. (93): X_psi (X_{<=k} tensor I) equals Qatlib's preparedAAIterate on graphPrep c."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampOp_unitary": {
+              "coverage": "full",
+              "note": "Definition 4.5 / Eq. (96): the preamplification operator A_{<=k} is unitary for all n, k, c."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampPrep_spec": {
+              "coverage": "restricted",
+              "note": "Unitary coherent preparation of |psi_{<=k}(c)> from the all-zero seed."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_access": {
+              "coverage": "restricted",
+              "note": "Coherent preparation access count for |psi_{<=k}(c)>: 2 p_{<=k} + 1 forward/inverse graphPrep calls and p_{<=k} low-weight phase oracle calls."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_circuit_eq": {
+              "coverage": "full",
+              "note": "Exact circuit realization of |psi_{<=k}(c)> via Qatlib's preparedAACircuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_normalized": {
+              "coverage": "full",
+              "note": "Definition 4.6 / Eq. (97): the preamplified state |psi_{<=k}(c)> is normalized."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_support": {
+              "coverage": "full",
+              "note": "Preamplification preserves exact support on labelGraph c."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreamp_born_and_half": {
+              "coverage": "restricted",
+              "note": "General preamplification Born law (Defs. 4.3–4.6, Eqs. (91)–(97)): for every n >= 1 and k < n, |psi_{<=k}(c)> has exact low-weight probability sin^2((2 p_{<=k} + 1) theta_{<=k}) >= 1/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightInputs_card": {
+              "coverage": "full",
+              "note": "Definition 4.4 / Eq. (94) for general n and k: exact cardinality N_{<=k} = sum_{j=0}^k choose(n, j)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightInputs_card_bounds": {
+              "coverage": "full",
+              "note": "For every k < n, 1 <= N_{<=k} < 2^n."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightMark_tensor_eq_preparedMark": {
+              "coverage": "full",
+              "note": "Eq. (93): X_{<=k} tensor I equals Qatlib's preparedMark on low-weight graph outcomes."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightMark_unitary": {
+              "coverage": "full",
+              "note": "Definition 4.3 / Eq. (91): the low-weight phase oracle X_{<=k} is unitary for all n and k."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample_lowWeight_prob": {
+              "coverage": "full",
+              "note": "Initial Born probability of Hamming weight <= k in |psi(c)> equals N_{<=k} / 2^n."
             }
           }
         },
         "c017": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4Loop_empty_below_layer": {
+              "coverage": "partial_support",
+              "note": "Algorithm 4 makes no updates strictly below the minimal Hamming weight of genuine errors."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4Update_clears_layer": {
+              "coverage": "restricted",
+              "note": "When measured errors cover the minimal Hamming weight layer w, Algorithm 4 eliminates all errors of weight <= w."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4Update_fixes_measured": {
+              "coverage": "full",
+              "note": "Algorithm 4 exactness on all measured inputs: every input in errors union corrects is classified accurately after one update."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4Update_in_filters": {
+              "coverage": "full",
+              "note": "Exact filter invariant (Eq. (90)) for the full level-by-level Algorithm 4 loop: every gate in alg4ToUpdate and alg4Update stays in union_{u in P} upward-filter(u)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4_positive_junta_converges_in_n_updates": {
+              "coverage": "restricted",
+              "note": "Positive k-junta <= n update convergence: starting from the empty network on any positive junta (c(empty) = false), Algorithm 4 preserves inFilters P at every step and reaches exact equality in at most n updates whenever each phase covers the minimal-weight error layer."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.monomialParity_symmDiff": {
+              "coverage": "partial_support",
+              "note": "Toggling a set of monomial gates via symmetric difference XORs the predicted Boolean parity."
+            }
+          }
         },
         "c018": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4_positive_junta_converges_in_n_updates": {
+              "coverage": "restricted",
+              "note": "Positive k-junta <= n update convergence: starting from the empty network on any positive junta (c(empty) = false), Algorithm 4 preserves inFilters P at every step and reaches exact equality in at most n updates whenever each phase covers the minimal-weight error layer."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_born": {
+              "coverage": "restricted",
+              "note": "Exact BHMT sine law sin^2((2m + 1) alpha) for the repaired rank-one preamplified junta circuit (repairing Eq. (98)–(99) analogously to jointRound)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreamp_born_and_half": {
+              "coverage": "restricted",
+              "note": "General preamplification Born law (Defs. 4.3–4.6, Eqs. (91)–(97)): for every n >= 1 and k < n, |psi_{<=k}(c)> has exact low-weight probability sin^2((2 p_{<=k} + 1) theta_{<=k}) >= 1/2."
+            }
+          }
         }
       }
     },
     "asymptotic": {
       "target": "Compare generic sampling schedules and obtain the positive-junta per-update and total complexity estimates.",
-      "boundary": "For n≥8 the Eq. (33) saving holds even after upward rounding. Explicit bounds count the dyadic junta shots. The total naive-learning and optimized junta update estimates remain open.",
+      "boundary": "For n>=8 the Eq. (33) saving holds even after upward rounding; sample-only Algorithm 1 achieves <= 1/20 failure in n+1 phases with O(n^2 2^n) uniform examples (using confidence-calibrated shots); Proposition 4.4 and Algorithm 4 layer convergence yield n * floor(n/2) * 2^k <= total_shots <= n * (n + 3) * 2^k = O(n^2 2^k) in measurement-shot accounting. Unconditional random-shot update count and coherent-replay exponential scaling (e004) remain boundaries.",
       "claims": {
         "c008": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.coupon_uncovered_prob_le": {
+              "coverage": "restricted",
+              "note": "Finite coupon-collector union bound: s uniform draws fail to cover I with probability <= |I| (1 - 1/|I|)^s <= |I| exp(-s/|I|)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.full_error_toggle_reaches_target": {
+              "coverage": "full",
+              "note": "Deterministic layer bound: at most n + 1 full-error toggle updates reach any n-bit target c from any initial h."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naiveRisk_layer_le": {
+              "coverage": "restricted",
+              "note": "Adaptive layer-by-layer failure risk bound <= (n + 1) * 2^n * exp(-s/2^n) for sample-only Algorithm 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naive_algorithm1_95_exact_learning": {
+              "coverage": "restricted",
+              "note": "End-to-end sample-only Algorithm 1 exact learning guarantee (zero coherent reflections): with s = ceil(2^n log(20 (n + 1) 2^n)) shots per phase and n + 1 phases, failure probability <= 1/20 and total uniform quantum examples <= (n + 1) (2^n log(20 (n + 1) 2^n) + 1) = O(n^2 * 2^n)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naive_phase_miss_all_errors_le": {
+              "coverage": "restricted",
+              "note": "One sample-only Algorithm 1 phase of s unamplified copies misses the full error set with probability <= 2^n exp(-s/2^n)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors_all_advances_layer": {
+              "coverage": "partial_support",
+              "note": "Full-error toggling strictly advances the minimal error Hamming weight by at least 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors_clears_layer": {
+              "coverage": "partial_support",
+              "note": "Toggling genuine errors containing all weight-w errors eliminates all errors of Hamming weight <= w."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniform_miss_single_eq": {
+              "coverage": "partial_support",
+              "note": "Exact probability (1 - 1/|I|)^s that s uniform draws miss a fixed element."
+            }
+          }
         },
         "c009": {
           "core": false,
@@ -363,19 +547,37 @@
         },
         "c017": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4Update_clears_layer": {
+              "coverage": "restricted",
+              "note": "When measured errors cover the minimal Hamming weight layer w, Algorithm 4 eliminates all errors of weight <= w."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4_positive_junta_converges_in_n_updates": {
+              "coverage": "restricted",
+              "note": "Positive k-junta <= n update convergence: starting from the empty network on any positive junta (c(empty) = false), Algorithm 4 preserves inFilters P at every step and reaches exact equality in at most n updates whenever each phase covers the minimal-weight error layer."
+            }
+          }
         },
         "c018": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.alg4_positive_junta_converges_in_n_updates": {
+              "coverage": "restricted",
+              "note": "Positive k-junta <= n update convergence: starting from the empty network on any positive junta (c(empty) = false), Algorithm 4 preserves inFilters P at every step and reaches exact equality in at most n updates whenever each phase covers the minimal-weight error layer."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_total_shots_eq101": {
+              "coverage": "restricted",
+              "note": "Eq. (101) total measurement-shot bound under <= n update phases and Proposition 4.4's dyadic 2^k-per-depth schedule: n * floor(n/2) * 2^k <= total_shots <= n * (n + 3) * 2^k = O(n^2 * 2^k) (measurement-shot accounting; coherent reflection replays and copy obstruction remain governed by e003 and e004)."
+            }
+          }
         }
       }
     },
     "circuit": {
       "target": "Implement the example readout and amplification, the controlled rotation, and the low-weight preamplification and refinement of Algorithm 4.",
-      "boundary": "The original coherent sweep, the controlled rotation and the actual initial two-flag probability are checked. The repaired joint-state circuit reaches half success on the sparse schedule. The literal Eq. (72) fails and finite-copy programs cannot provide arbitrary exact graph reflection.",
+      "boundary": "Original coherent sweep, controlled rotation, general n>=1, k<n low-weight preamplification A_{<=k} and |psi_{<=k}(c)> (Defs. 4.3–4.6), and repaired rank-one joint-state amplification for both generic and preamplified circuits are proved. Literal Eq. (72) fails (e002) and finite-copy programs cannot supply exact target reflections (e003).",
       "claims": {
         "c001": {
           "core": true,
@@ -479,24 +681,109 @@
         },
         "c015": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_cap_zero": {
               "coverage": "restricted",
               "note": "For n=2 and k=1, the low-weight set has size three, so 0 is a minimizing number of preamplification iterations in Eq. (95)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_flag_amplitude": {
+              "coverage": "restricted",
+              "note": "Two-flag amplitude of the preamplified joint circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_initial_mass": {
+              "coverage": "restricted",
+              "note": "Initial two-flag Born mass of the preamplified joint circuit equals sin^2(theta) * Pr[T(h)|psi_{<=k}(c)> flags 1]."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_input": {
+              "coverage": "restricted",
+              "note": "Prepared input state of the preamplified joint circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointPrep_unitary": {
+              "coverage": "restricted",
+              "note": "Unitarity of the preamplified joint preparation CR(theta) T(h) (|0> tensor |psi_{<=k}(c)>)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_born": {
+              "coverage": "restricted",
+              "note": "Exact BHMT sine law sin^2((2m + 1) alpha) for the repaired rank-one preamplified junta circuit (repairing Eq. (98)–(99) analogously to jointRound)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_flag_sound": {
+              "coverage": "restricted",
+              "note": "Every flagged outcome with nonzero amplitude in the preamplified joint circuit is a genuine error h x != c x."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_normalized": {
+              "coverage": "restricted",
+              "note": "Repaired rank-one preamplified joint circuit remains normalized at every depth m."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_zero": {
+              "coverage": "restricted",
+              "note": "Zero-amplitude coordinates of juntaJointPrep remain zero at every amplification depth m."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampIterate_eq_prepared": {
+              "coverage": "full",
+              "note": "Eq. (93): X_psi (X_{<=k} tensor I) equals Qatlib's preparedAAIterate on graphPrep c."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampOp_unitary": {
+              "coverage": "full",
+              "note": "Definition 4.5 / Eq. (96): the preamplification operator A_{<=k} is unitary for all n, k, c."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampPrep_spec": {
+              "coverage": "restricted",
+              "note": "Unitary coherent preparation of |psi_{<=k}(c)> from the all-zero seed."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_access": {
+              "coverage": "restricted",
+              "note": "Coherent preparation access count for |psi_{<=k}(c)>: 2 p_{<=k} + 1 forward/inverse graphPrep calls and p_{<=k} low-weight phase oracle calls."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_circuit_eq": {
+              "coverage": "full",
+              "note": "Exact circuit realization of |psi_{<=k}(c)> via Qatlib's preparedAACircuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_normalized": {
+              "coverage": "full",
+              "note": "Definition 4.6 / Eq. (97): the preamplified state |psi_{<=k}(c)> is normalized."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_support": {
+              "coverage": "full",
+              "note": "Preamplification preserves exact support on labelGraph c."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreamp_born_and_half": {
+              "coverage": "restricted",
+              "note": "General preamplification Born law (Defs. 4.3–4.6, Eqs. (91)–(97)): for every n >= 1 and k < n, |psi_{<=k}(c)> has exact low-weight probability sin^2((2 p_{<=k} + 1) theta_{<=k}) >= 1/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightMark_tensor_eq_preparedMark": {
+              "coverage": "full",
+              "note": "Eq. (93): X_{<=k} tensor I equals Qatlib's preparedMark on low-weight graph outcomes."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightMark_unitary": {
+              "coverage": "full",
+              "note": "Definition 4.3 / Eq. (91): the low-weight phase oracle X_{<=k} is unitary for all n and k."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniformExample_lowWeight_prob": {
+              "coverage": "full",
+              "note": "Initial Born probability of Hamming weight <= k in |psi(c)> equals N_{<=k} / 2^n."
             }
           }
         },
         "c018": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaJointRound_born": {
+              "coverage": "restricted",
+              "note": "Exact BHMT sine law sin^2((2m + 1) alpha) for the repaired rank-one preamplified junta circuit (repairing Eq. (98)–(99) analogously to jointRound)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreamp_born_and_half": {
+              "coverage": "restricted",
+              "note": "General preamplification Born law (Defs. 4.3–4.6, Eqs. (91)–(97)): for every n >= 1 and k < n, |psi_{<=k}(c)> has exact low-weight probability sin^2((2 p_{<=k} + 1) theta_{<=k}) >= 1/2."
+            }
+          }
         }
       }
     },
     "resource": {
       "target": "Count oracle uses and measurements in each learning scheme, including the claimed O(n²·2ᵏ) uniform-example cost.",
-      "boundary": "Prepared-word counts, a sufficient full-scan budget and the junta shot schedule are checked. The separate repaired circuit has a finite adaptive coherent-access budget. Its guarantee requires a larger shot floor. Algorithm 4’s total uniform-example cost remains open.",
+      "boundary": "Sample-only Algorithm 1 achieves <= 1/20 error in (n + 1) * ceil(2^n log(20(n+1)2^n)) = O(n^2 2^n) unamplified examples; general preamplification uses 2 p_{<=k} + 1 coherent preparations; Proposition 4.4 combined with <= n Algorithm 4 layer updates uses <= n (n + 3) 2^k measurement shots. Finite-copy reflection obstruction (e003) and exponential coherent reflection count >= 2^{floor(n/2)} 2^k per update (e004) remain confirmed boundaries.",
       "claims": {
         "c005": {
           "core": true,
@@ -572,8 +859,45 @@
         },
         "c008": {
           "core": false,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.coupon_uncovered_prob_le": {
+              "coverage": "restricted",
+              "note": "Finite coupon-collector union bound: s uniform draws fail to cover I with probability <= |I| (1 - 1/|I|)^s <= |I| exp(-s/|I|)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.full_error_toggle_reaches_target": {
+              "coverage": "full",
+              "note": "Deterministic layer bound: at most n + 1 full-error toggle updates reach any n-bit target c from any initial h."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naiveErrors_sound": {
+              "coverage": "partial_support",
+              "note": "Every positive-probability Algorithm 1 measurement record observes only genuine errors."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naiveRisk_layer_le": {
+              "coverage": "restricted",
+              "note": "Adaptive layer-by-layer failure risk bound <= (n + 1) * 2^n * exp(-s/2^n) for sample-only Algorithm 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naive_algorithm1_95_exact_learning": {
+              "coverage": "restricted",
+              "note": "End-to-end sample-only Algorithm 1 exact learning guarantee (zero coherent reflections): with s = ceil(2^n log(20 (n + 1) 2^n)) shots per phase and n + 1 phases, failure probability <= 1/20 and total uniform quantum examples <= (n + 1) (2^n log(20 (n + 1) 2^n) + 1) = O(n^2 * 2^n)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.naive_phase_miss_all_errors_le": {
+              "coverage": "restricted",
+              "note": "One sample-only Algorithm 1 phase of s unamplified copies misses the full error set with probability <= 2^n exp(-s/2^n)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors_all_advances_layer": {
+              "coverage": "partial_support",
+              "note": "Full-error toggling strictly advances the minimal error Hamming weight by at least 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.toggleErrors_clears_layer": {
+              "coverage": "partial_support",
+              "note": "Toggling genuine errors containing all weight-w errors eliminates all errors of Hamming weight <= w."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.uniform_miss_single_eq": {
+              "coverage": "partial_support",
+              "note": "Exact probability (1 - 1/|I|)^s that s uniform draws miss a fixed element."
+            }
+          }
         },
         "c009": {
           "core": false,
@@ -604,11 +928,27 @@
         },
         "c015": {
           "core": true,
-          "extent": "restricted",
+          "extent": "substantial",
           "evidence": {
             "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_cap_zero": {
               "coverage": "restricted",
               "note": "For n=2 and k=1, the low-weight set has size three, so 0 is a minimizing number of preamplification iterations in Eq. (95)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampCap_minimizes": {
+              "coverage": "full",
+              "note": "Definition 4.4 / Eq. (95) for all k < n: juntaPreampCap n k minimizes |(2p + 1) theta_{<=k} - pi/2|."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreampState_access": {
+              "coverage": "restricted",
+              "note": "Coherent preparation access count for |psi_{<=k}(c)>: 2 p_{<=k} + 1 forward/inverse graphPrep calls and p_{<=k} low-weight phase oracle calls."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreamp_born_and_half": {
+              "coverage": "restricted",
+              "note": "General preamplification Born law (Defs. 4.3–4.6, Eqs. (91)–(97)): for every n >= 1 and k < n, |psi_{<=k}(c)> has exact low-weight probability sin^2((2 p_{<=k} + 1) theta_{<=k}) >= 1/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.lowWeightInputs_card": {
+              "coverage": "full",
+              "note": "Definition 4.4 / Eq. (94) for general n and k: exact cardinality N_{<=k} = sum_{j=0}^k choose(n, j)."
             }
           }
         },
@@ -640,8 +980,17 @@
         },
         "c018": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.juntaPreamp_born_and_half": {
+              "coverage": "restricted",
+              "note": "General preamplification Born law (Defs. 4.3–4.6, Eqs. (91)–(97)): for every n >= 1 and k < n, |psi_{<=k}(c)> has exact low-weight probability sin^2((2 p_{<=k} + 1) theta_{<=k}) >= 1/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExactTNN23.junta_total_shots_eq101": {
+              "coverage": "restricted",
+              "note": "Eq. (101) total measurement-shot bound under <= n update phases and Proposition 4.4's dyadic 2^k-per-depth schedule: n * floor(n/2) * 2^k <= total_shots <= n * (n + 3) * 2^k = O(n^2 * 2^k) (measurement-shot accounting; coherent reflection replays and copy obstruction remain governed by e003 and e004)."
+            }
+          }
         }
       }
     }

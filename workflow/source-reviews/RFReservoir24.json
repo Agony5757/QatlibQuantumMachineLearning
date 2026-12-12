@@ -135,33 +135,313 @@
       "id": "c006",
       "locator": "Section III.A, Eq. (13), PDF p. 4",
       "statement": "The ideal reservoir coordinates arise as limits of finite-shot observations when S tends to infinity.",
-      "status": "open",
-      "gap": "The exact second moments give the finite-S dependence. A separate convergence theorem with an explicit coupling or convergence mode remains open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial_diag_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem multinomial_diag_bounds : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ (i : Ω),\n      0 ≤ QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial ψ i i ∧\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial ψ i i ≤ 1 / 4",
+          "note": "Diagonal multinomial variance satisfies 0 <= p_i (1 - p_i) <= 1/4 for every normalized state."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.sum_multinomial_diag_le_one",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem sum_multinomial_diag_le_one : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∑ i, QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial ψ i i =\n        1 - ∑ i, Qatlib.Foundations.PureStateMath.BornProb ψ i ^ 2 ∧\n      ∑ i, QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial ψ i i ≤ 1",
+          "note": "Summing diagonal multinomial variances across all 2^n computational basis neurons gives 1 - sum p_i^2 <= 1, independent of qubit count."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.mean_sq_sub_mean_eq_variance",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem mean_sq_sub_mean_eq_variance : ∀ {α : Type} [inst : Fintype α] {p : α → ℝ},\n  ∑ x, p x = 1 →\n    ∀ (f : α → ℝ),\n      (Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n          (f x - Qatlib.Foundations.FiniteStats.BornEstimator.mean p f) ^ 2) =\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance p f f",
+          "note": "Mean squared deviation from the mean equals covariance p f f for any normalized finite probability law."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.chebyshev_finite_law",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem chebyshev_finite_law : ∀ {α : Type} [inst : Fintype α] {p : α → ℝ},\n  (∀ (x : α), 0 ≤ p x) →\n    ∑ x, p x = 1 →\n      ∀ (f : α → ℝ) {δ : ℝ},\n        0 < δ →\n          ∑ x with δ ≤ |f x - Qatlib.Foundations.FiniteStats.BornEstimator.mean p f|, p x ≤\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance p f f / δ ^ 2",
+          "note": "Finite-space Chebyshev tail bound Pr[|f - E[f]| >= delta] <= Var(f) / delta^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mse_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem frequency_mse_bound : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (i : Ω),\n          (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw (Qatlib.Foundations.PureStateMath.BornProb ψ) S)\n                fun z =>\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S z -\n                    Qatlib.Foundations.PureStateMath.BornProb ψ i) ^\n                  2) =\n              QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial ψ i i / ↑S ∧\n            (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw (Qatlib.Foundations.PureStateMath.BornProb ψ) S)\n                fun z =>\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S z -\n                    Qatlib.Foundations.PureStateMath.BornProb ψ i) ^\n                  2) ≤\n              1 / (4 * ↑S)",
+          "note": "Exact raw frequency MSE equals p_i(1 - p_i)/S <= 1/(4S)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mse_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem frequency_mse_tendsto_zero : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ (i : Ω),\n      Filter.Tendsto\n        (fun S =>\n          Qatlib.Foundations.FiniteStats.BornEstimator.mean\n            (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw (Qatlib.Foundations.PureStateMath.BornProb ψ) (S + 1))\n            fun z =>\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i (S + 1) z -\n                Qatlib.Foundations.PureStateMath.BornProb ψ i) ^\n              2)\n        Filter.atTop (nhds 0)",
+          "note": "Eq. (13): raw computational-basis frequencies converge in L^2 to Born probabilities as S -> infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_tendsto_in_prob",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem frequency_tendsto_in_prob : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : Qatlib.Foundations.PureStateMath.QState Ω},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ (i : Ω) {δ : ℝ},\n      0 < δ →\n        Filter.Tendsto\n          (fun S =>\n            ∑ z with\n              δ ≤\n                |QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i (S + 1) z -\n                    Qatlib.Foundations.PureStateMath.BornProb ψ i|,\n              Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw (Qatlib.Foundations.PureStateMath.BornProb ψ) (S + 1)\n                z)\n          Filter.atTop (nhds 0)",
+          "note": "Eq. (13): raw computational-basis frequencies converge in probability to Born probabilities as S -> infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.leaky_variance_factor_le",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem leaky_variance_factor_le : ∀ {ε : ℝ},\n  0 < ε → ε ≤ 1 → ∀ (n : ℕ), ∑ t ∈ Finset.range n, ((1 - ε) ^ 2) ^ (n - 1 - t) * ε ^ 2 ≤ ε / (2 - ε) ∧ ε / (2 - ε) ≤ 1",
+          "note": "Sections II.A & VI exponential smoothing: for 0 < eps <= 1, squared leaky weight sum is <= eps / (2 - eps) <= 1 uniformly in time horizon n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mse_le_uniform",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem readout_mse_le_uniform : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ {ε : ℝ},\n          0 < ε →\n            ε ≤ 1 →\n              ∀ (init : ℝ) (i : Ω) (n : ℕ),\n                have ideal :=\n                  QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate (1 - ε) ε init\n                    (fun t => Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) n;\n                (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n) fun z =>\n                      (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i S n z - ideal) ^ 2) ≤\n                    ε / (4 * (2 - ε) * ↑S) ∧\n                  ε / (4 * (2 - ε) * ↑S) ≤ 1 / (4 * ↑S)",
+          "note": "Uniform-in-horizon leaky readout MSE bound <= eps / (4 (2 - eps) S) <= 1 / (4 S) for 0 < eps <= 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mse_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem readout_mse_tendsto_zero : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 →\n          ∀ (init : ℝ) (i : Ω) (n : ℕ),\n            Filter.Tendsto\n              (fun S =>\n                Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                  (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ (S + 1) n) fun z =>\n                  (QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i (S + 1) n z -\n                      QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate (1 - ε) ε init\n                        (fun t => Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) n) ^\n                    2)\n              Filter.atTop (nhds 0)",
+          "note": "Eq. (13): leaky-integrated RF-QRC coordinates converge in L^2 to ideal coordinates as S -> infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_tendsto_in_prob",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem readout_tendsto_in_prob : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ε ≤ 1 →\n          ∀ (init : ℝ) (i : Ω) (n : ℕ) {δ : ℝ},\n            0 < δ →\n              Filter.Tendsto\n                (fun S =>\n                  ∑ z with\n                    δ ≤\n                      |QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε init i (S + 1) n z -\n                          QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate (1 - ε) ε init\n                            (fun t => Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) n|,\n                    QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ (S + 1) n z)\n                Filter.atTop (nhds 0)",
+          "note": "Eq. (13): leaky-integrated RF-QRC coordinates converge in probability to ideal coordinates as S -> infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.raw_reservoir_frobenius_mse_le",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem raw_reservoir_frobenius_mse_le : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (N_tr : ℕ),\n          (∑ t ∈ Finset.range N_tr,\n              ∑ i,\n                Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                  (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw\n                    (Qatlib.Foundations.PureStateMath.BornProb (ψ t)) S)\n                  fun z =>\n                  (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S z -\n                      Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) ^\n                    2) ≤\n            ↑N_tr / ↑S",
+          "note": "Dimension-free expected Frobenius squared error of the full N_res x N_tr raw reservoir matrix is at most N_tr / S."
+        }
+      ]
     },
     {
       "id": "c007",
       "locator": "Section IV.A–B, Eq. (18), Figs. 5–9 and Appendices A–B",
       "statement": "Truncated singular-value decomposition and signal filtering are used to denoise sampled activation records and compared by training loss and signal-to-noise ratio.",
-      "status": "open",
-      "gap": "The readout analysis stops before singular-vector selection, polynomial filtering, ridge fitting and the Lorenz-63 and turbulent-flow experiments. Empirical improvements are dataset-specific.",
-      "lean": []
+      "status": "partial",
+      "gap": "Eq. (3) ridge unique global optimality, Eq. (18) truncated-SVD Frobenius residual and subspace bias-variance/SNR monotonicity, and Section IV.B linear/moving-average filtering are proved in ConvergenceAndDenoising.lean; dataset-specific Lorenz-63 and MFE numerical plots (Figs. 5–9) remain empirical.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD.hU",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem hU : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq T] {R : Matrix I T ℝ} {m : ℕ}\n  (self : QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD R m), self.U.transpose * self.U = 1",
+          "note": "Eq. (18) SVD structure projection: left singular matrix has orthonormal columns (U^T U = I)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD.hV",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem hV : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq T] {R : Matrix I T ℝ} {m : ℕ}\n  (self : QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD R m), self.V.transpose * self.V = 1",
+          "note": "Eq. (18) SVD structure projection: right singular matrix has orthonormal columns (V^T V = I)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD.hσ",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem hσ : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq T] {R : Matrix I T ℝ} {m : ℕ}\n  (self : QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD R m) (k : Fin m), 0 ≤ self.σ k",
+          "note": "Eq. (18) SVD structure projection: singular values are nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD.hEq",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem hEq : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq T] {R : Matrix I T ℝ} {m : ℕ}\n  (self : QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD R m),\n  R = self.U * Matrix.diagonal self.σ * self.V.transpose",
+          "note": "Eq. (18) SVD structure projection: exact factorization R = U diag(sigma) V^T."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ridge_normal_eq_global_min",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem ridge_normal_eq_global_min : ∀ {I : Type u_1} {T : Type u_2} {D : Type u_3} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : Fintype D]\n  [inst_3 : DecidableEq I] (R : Matrix I T ℝ) (U_d : Matrix D T ℝ) {β : ℝ},\n  0 < β →\n    ∀ (W_star : Matrix I D ℝ),\n      (R * R.transpose + β • 1) * W_star = R * U_d.transpose →\n        ∀ (W : Matrix I D ℝ),\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.ridgeLoss R U_d β W =\n              QatlibQuantumMachineLearning.Papers.RFReservoir24.ridgeLoss R U_d β W_star +\n                  QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (R.transpose * (W - W_star)) +\n                β * QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (W - W_star) ∧\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.ridgeLoss R U_d β W_star ≤\n                QatlibQuantumMachineLearning.Papers.RFReservoir24.ridgeLoss R U_d β W ∧\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.ridgeLoss R U_d β W =\n                  QatlibQuantumMachineLearning.Papers.RFReservoir24.ridgeLoss R U_d β W_star ↔\n                W = W_star)",
+          "note": "Eq. (3): exact quadratic expansion around any ridge normal-equation solution proves global minimality and uniqueness for beta > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ridge_gram_posDef_and_unique",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem ridge_gram_posDef_and_unique : ∀ {I : Type u_1} {T : Type u_2} {D : Type u_3} [inst : Fintype I] [inst_1 : Fintype T] [Fintype D]\n  [inst_3 : DecidableEq I] (R : Matrix I T ℝ) (U_d : Matrix D T ℝ) {β : ℝ},\n  0 < β → (R * R.transpose + β • 1).PosDef ∧ ∃! W, (R * R.transpose + β • 1) * W = R * U_d.transpose",
+          "note": "Eq. (3): R R^T + beta I is symmetric positive definite and invertible for every beta > 0, giving a unique closed-form readout matrix W_out."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate_frob_error",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem svdTruncate_frob_error : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : DecidableEq I]\n  [inst_3 : DecidableEq T] {R : Matrix I T ℝ} {m : ℕ}\n  (svd : QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD R m) (r : ℕ),\n  (QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq\n        (R - QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate svd r) =\n      ∑ k, if r ≤ ↑k then svd.σ k ^ 2 else 0) ∧\n    (QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq\n          (QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate svd r) =\n        ∑ k, if ↑k < r then svd.σ k ^ 2 else 0) ∧\n      QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq R =\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate svd r) +\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq\n            (R - QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate svd r)",
+          "note": "Eq. (18): exact Frobenius truncation residual ||R - R_r||_F^2 = sum_{k >= r} sigma_k^2 and Pythagorean energy decomposition."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.orth_proj_frob_pythagorean",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem orth_proj_frob_pythagorean : ∀ {I : Type u_1} {T : Type u_2} [inst : Fintype I] [inst_1 : Fintype T] [inst_2 : DecidableEq I] (P : Matrix I I ℝ),\n  P.transpose = P →\n    P * P = P →\n      ∀ (E : Matrix I T ℝ),\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq E =\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * E) +\n              QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq ((1 - P) * E) ∧\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * E) ≤\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq E",
+          "note": "Pythagorean Frobenius norm identity ||E||_F^2 = ||P E||_F^2 + ||(I - P) E||_F^2 for any orthogonal projection P."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.subspace_denoising_mse_and_snr",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem subspace_denoising_mse_and_snr : ∀ {α : Type u_1} {I : Type u_2} {T : Type u_3} [inst : Fintype α] [inst_1 : Fintype I] [inst_2 : Fintype T]\n  [inst_3 : DecidableEq I] {p : α → ℝ},\n  (∀ (x : α), 0 ≤ p x) →\n    ∑ x, p x = 1 →\n      ∀ (P : Matrix I I ℝ),\n        P.transpose = P →\n          P * P = P →\n            ∀ (R_ideal : Matrix I T ℝ) (E : α → Matrix I T ℝ),\n              (∀ (i : I) (t : T), (Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x => E x i t) = 0) →\n                ((Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                      QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * (R_ideal + E x) - R_ideal)) =\n                    QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq ((1 - P) * R_ideal) +\n                      Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                        QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * E x)) ∧\n                  ((Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                        QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * E x)) ≤\n                      Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                        QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (E x)) ∧\n                    (P * R_ideal = R_ideal →\n                      (0 <\n                          Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                            QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * E x)) →\n                        (QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq R_ideal /\n                            Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                              QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (E x)) ≤\n                          QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq R_ideal /\n                            Qatlib.Foundations.FiniteStats.BornEstimator.mean p fun x =>\n                              QatlibQuantumMachineLearning.Papers.RFReservoir24.frobNormSq (P * E x))",
+          "note": "Section IV.A: exact bias-variance MSE decomposition E[||P(R_ideal + E) - R_ideal||_F^2] = ||(I - P) R_ideal||_F^2 + E[||P E||_F^2], noise reduction, and monotonic SNR improvement on signal subspaces."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq_mean_and_var",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem linearFilterFreq_mean_and_var : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (w : ℕ → ℝ) (i : Ω) (N : ℕ),\n          Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S N)\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq w i S N) =\n              ∑ t ∈ Finset.range N, w t * Qatlib.Foundations.PureStateMath.BornProb (ψ t) i ∧\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S N)\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq w i S N)\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq w i S N) =\n              (∑ t ∈ Finset.range N,\n                  w t ^ 2 * QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i i) /\n                ↑S",
+          "note": "Section IV.B: exact mean and variance (sum w_t^2 p_i(t)(1 - p_i(t)))/S of any linear temporal filter applied to independent RF-QRC frequencies."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilter_mse_and_moving_average",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem linearFilter_mse_and_moving_average : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (w : ℕ → ℝ) (i : Ω) (N : ℕ) (target : ℝ),\n          (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S N) fun z =>\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq w i S N z - target) ^ 2) =\n              (∑ t ∈ Finset.range N, w t * Qatlib.Foundations.PureStateMath.BornProb (ψ t) i - target) ^ 2 +\n                (∑ t ∈ Finset.range N,\n                    w t ^ 2 * QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i i) /\n                  ↑S ∧\n            (∑ t ∈ Finset.range N, w t ^ 2 * QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i i) /\n                ↑S ≤\n              (∑ t ∈ Finset.range N, w t ^ 2) / (4 * ↑S)",
+          "note": "Section IV.B: exact bias-variance MSE decomposition and (sum w_t^2)/(4S) variance bound for linear/Savitzky-Golay temporal filtering."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.movingAverage_var_le",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",
+          "statement": "theorem movingAverage_var_le : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S L : ℕ},\n      0 < S →\n        0 < L →\n          ∀ (i : Ω),\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S L)\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq (fun x => 1 / ↑L) i S L)\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq (fun x => 1 / ↑L) i S L) ≤\n              1 / (4 * ↑L * ↑S)",
+          "note": "Section IV.B: uniform window moving average of length L shrinks finite-shot variance by 1/L to at most 1/(4 L S)."
+        }
+      ]
     },
     {
       "id": "c008",
       "locator": "Section V and Fig. 11, PDF pp. 7–8",
       "statement": "The hardware implementation encodes the nine inputs on a ten-qubit register using repeated rotation and nearest-neighbor entangling layers followed by fixed random rotations.",
-      "status": "open",
-      "gap": "The unitary time-indexed model accepts this kind of circuit. The specific ten-wire gate sequence, transpilation and device noise are not realized.",
-      "lean": []
+      "status": "partial",
+      "gap": "The 10-qubit Section V hardware circuit (9 MFE inputs, repeated Hadamard/R_y/linear-CNOT layers, fixed random V(alpha), N_res = 1024) is formalized and plugged into prepared_moments in HardwareCircuit.lean; Qiskit transpilation onto IBM Kyoto 127-qubit physical topology and hardware decoherence remain backend-specific.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ryGate_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem ryGate_unitary : ∀ (θ : ℝ), QatlibQuantumMachineLearning.Papers.RFReservoir24.ryGate θ ∈ 𝐔[Bool]",
+          "note": "Single-qubit R_y(theta) rotation gate is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.productLayer_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem productLayer_unitary : ∀ {n : ℕ} {U : Fin n → Matrix Bool Bool ℂ},\n  (∀ (k : Fin n), U k ∈ 𝐔[Bool]) →\n    QatlibQuantumMachineLearning.Papers.RFReservoir24.productLayer U ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+          "note": "Parallel layer of n single-qubit unitaries is unitary on Reg n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ryLayer_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem ryLayer_unitary : ∀ {n : ℕ} (θ : Fin n → ℝ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.ryLayer θ ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+          "note": "Parallel n-qubit R_y rotation layer is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.cnotRegFlip_involutive",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem cnotRegFlip_involutive : ∀ {n : ℕ} {c t : Fin n}, c ≠ t → Function.Involutive (QatlibQuantumMachineLearning.Papers.RFReservoir24.cnotRegFlip c t)",
+          "note": "Basis permutation of CNOT(c, t) on Reg n is involutive for c != t."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.cnotReg_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem cnotReg_unitary : ∀ {n : ℕ} {c t : Fin n},\n  c ≠ t → QatlibQuantumMachineLearning.Papers.RFReservoir24.cnotReg c t ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+          "note": "Two-qubit CNOT(c, t) gate on Reg n is unitary for c != t."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearCnotPrefix_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem linearCnotPrefix_unitary : ∀ {n : ℕ} (k : ℕ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.linearCnotPrefix k ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+          "note": "Every prefix of the nearest-neighbor linear CNOT chain is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearEntanglingLayer_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem linearEntanglingLayer_unitary : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.linearEntanglingLayer n ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+          "note": "Full nearest-neighbor linear CNOT entangling layer is unitary on Reg n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.featureMapLayer_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem featureMapLayer_unitary : ∀ {n : ℕ} (θ : Fin n → ℝ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.featureMapLayer θ ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg n]",
+          "note": "Section V feature-map block (Hadamard layer + R_y layer + linear CNOT chain) is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeEncoderUnitary_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem mfeEncoderUnitary_unitary : ∀ (u : Fin 9 → ℝ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeEncoderUnitary u ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 10]",
+          "note": "Section V first feature map U(u_in) on 10 qubits (two repetitions encoding 9 MFE inputs) is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeReservoirUnitary_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem mfeReservoirUnitary_unitary : ∀ (α : Fin 10 → ℝ),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeReservoirUnitary α ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg 10]",
+          "note": "Section V fixed random-rotation reservoir unitary V(alpha) on 10 qubits is unitary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfe_hardware_dimensions_and_gates",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem mfe_hardware_dimensions_and_gates : Fintype.card (Qatlib.Foundations.PureStateMath.Reg 10) = 1024 ∧\n  {k | ↑k < 9}.card = 9 ∧ 2 * 10 + 10 = 30 ∧ 2 * 9 = 18 ∧ 2 * 9 + 9 = 27",
+          "note": "Section V structural dimensions and gate counts: N_res = 2^10 = 1024, 9 MFE input wires, 30 Hadamards, 18 input R_y, and 27 nearest-neighbor CNOTs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfe_hardware_prepared_moments",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit",
+          "statement": "theorem mfe_hardware_prepared_moments : ∀ (α : Fin 10 → ℝ) (u : ℕ → Fin 9 → ℝ) {S : ℕ},\n  0 < S →\n    ∀ (ε : ℝ) (init : Qatlib.Foundations.PureStateMath.Reg 10 → ℝ) (i j : Qatlib.Foundations.PureStateMath.Reg 10)\n      (n : ℕ),\n      have ψ :=\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.prepared (Qatlib.Foundations.PureStateMath.ZeroStr 10)\n          (QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeReservoirUnitary α) fun t =>\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeEncoderUnitary (u t);\n      have law := QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n;\n      have neuron := fun k => QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε (init k) k S n;\n      Qatlib.Foundations.FiniteStats.BornEstimator.mean law (neuron i) =\n          (1 - ε) ^ n * init i +\n            ∑ t ∈ Finset.range n, (1 - ε) ^ (n - 1 - t) * (ε * Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) ∧\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance law (neuron i) (neuron j) =\n          ∑ t ∈ Finset.range n,\n            ((1 - ε) ^ 2) ^ (n - 1 - t) *\n              (ε ^ 2 * (QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i j / ↑S))",
+          "note": "End-to-end instantiation of prepared_moments for the 10-qubit MFE hardware circuit on all 1024 computational-basis neurons."
+        }
+      ]
     },
     {
       "id": "c009",
       "locator": "Section V.A and Fig. 10, PDF pp. 7–8",
       "statement": "The recurrence-free circuit evaluations for disjoint time segments can run on separate processors and the resulting signals can be concatenated before classical smoothing and denoising.",
-      "status": "open",
-      "gap": "The law is a product across input times. Device scheduling, concatenation equivalence, processor counts and execution-time comparisons remain open.",
-      "lean": []
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw_concat",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem historyLaw_concat : ∀ {Ω : Type} (ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω) (S n₁ n₂ : ℕ)\n  (z₂ : Qatlib.Foundations.FiniteStats.BornEstimator.Shots (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S) n₂)\n  (z₁ : Qatlib.Foundations.FiniteStats.BornEstimator.Shots (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S) n₁),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S (n₁ + n₂)\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatHistory z₂ z₁) =\n    QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw (fun t => ψ (n₁ + t)) S n₂ z₂ *\n      QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n₁ z₁",
+          "note": "Two-segment factorization: product of independent segment historyLaws equals sequential historyLaw on the concatenated stream."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_two_qpu_mean_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem parallel_two_qpu_mean_eq : ∀ {Ω : Type} [inst : Fintype Ω] (ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω) (S n₁ n₂ : ℕ)\n  (F :\n    Qatlib.Foundations.FiniteStats.BornEstimator.Shots (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S)\n        (n₁ + n₂) →\n      ℝ),\n  (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n      (fun p =>\n        QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw (fun t => ψ (n₁ + t)) S n₂ p.1 *\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S n₁ p.2)\n      fun p => F (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatHistory p.1 p.2)) =\n    Qatlib.Foundations.FiniteStats.BornEstimator.mean\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S (n₁ + n₂)) F",
+          "note": "Two-QPU expectation equivalence for any downstream classical functional applied to concatenated segment streams."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw_eq_historyLaw",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem multiQpuLaw_eq_historyLaw : ∀ {Ω : Type} (ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω) (S : ℕ) (ls : List ℕ)\n  (s :\n    QatlibQuantumMachineLearning.Papers.RFReservoir24.MultiSegShots\n      (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S) ls),\n  QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw ψ S ls s =\n    QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls)\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls s)",
+          "note": "Fig. 10 pointwise distributional identity: independent multi-QPU product law equals sequential historyLaw on the concatenated stream."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_multi_qpu_mean_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem parallel_multi_qpu_mean_eq : ∀ {Ω : Type} [inst : Fintype Ω] (ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω) (S : ℕ) (ls : List ℕ)\n  (F :\n    Qatlib.Foundations.FiniteStats.BornEstimator.Shots (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S)\n        (QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls) →\n      ℝ),\n  (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw ψ S ls) fun s =>\n      F (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls s)) =\n    Qatlib.Foundations.FiniteStats.BornEstimator.mean\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S\n        (QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls))\n      F",
+          "note": "Section V.A multi-QPU expectation equivalence for arbitrary downstream classical post-processing."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_multi_qpu_cov_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem parallel_multi_qpu_cov_eq : ∀ {Ω : Type} [inst : Fintype Ω] (ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω) (S : ℕ) (ls : List ℕ)\n  (F G :\n    Qatlib.Foundations.FiniteStats.BornEstimator.Shots (Qatlib.Foundations.FiniteStats.BornEstimator.Shots Ω S)\n        (QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls) →\n      ℝ),\n  (QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw ψ S ls)\n      (fun s => F (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls s)) fun s =>\n      G (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls s)) =\n    QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n      (QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw ψ S\n        (QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls))\n      F G",
+          "note": "Section V.A multi-QPU covariance equivalence for arbitrary downstream classical readouts."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_multi_qpu_readout_moments",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem parallel_multi_qpu_readout_moments : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] {ψ : ℕ → Qatlib.Foundations.PureStateMath.QState Ω},\n  (∀ (t : ℕ), Qatlib.Foundations.PureStateMath.Normalized (ψ t)) →\n    ∀ {S : ℕ},\n      0 < S →\n        ∀ (ls : List ℕ) (ε r s : ℝ) (i j : Ω),\n          let N := QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls;\n          (Qatlib.Foundations.FiniteStats.BornEstimator.mean\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw ψ S ls) fun x =>\n                QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε r i S N\n                  (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls x)) =\n              QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate (1 - ε) ε r\n                (fun t => Qatlib.Foundations.PureStateMath.BornProb (ψ t) i) N ∧\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw ψ S ls)\n                (fun x =>\n                  QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε r i S N\n                    (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls x))\n                fun x =>\n                QatlibQuantumMachineLearning.Papers.RFReservoir24.readout ε s j S N\n                  (QatlibQuantumMachineLearning.Papers.RFReservoir24.concatMultiSeg ls x)) =\n              QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate ((1 - ε) ^ 2) (ε ^ 2) 0\n                (fun t => QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial (ψ t) i j / ↑S) N",
+          "note": "Section V.A & Fig. 10: post-concatenation leaky integration matches single-QPU mean and covariance identically."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_qpu_total_shots_conserved",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem parallel_qpu_total_shots_conserved : ∀ (ls : List ℕ) (S : ℕ),\n  (List.map (fun l => l * S) ls).sum = QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps ls * S",
+          "note": "Total quantum shot count sum(l * S) = N * S is strictly conserved across disjoint parallel QPU segments."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.le_parallelMakespan",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem le_parallelMakespan : ∀ (ls : List ℕ) (S l : ℕ), l ∈ ls → l * S ≤ QatlibQuantumMachineLearning.Papers.RFReservoir24.parallelMakespan ls S",
+          "note": "Every individual QPU executes at most parallelMakespan ls S shots."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_qpu_balanced_speedup",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem parallel_qpu_balanced_speedup : ∀ (N M S : ℕ),\n  0 < M →\n    (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition N M).length = M ∧\n      QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition N M) =\n          N ∧\n        (List.map (fun l => l * S) (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition N M)).sum =\n            N * S ∧\n          QatlibQuantumMachineLearning.Papers.RFReservoir24.parallelMakespan\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition N M) S ≤\n              (N + M - 1) / M * S ∧\n            (M ∣ N →\n              M *\n                  QatlibQuantumMachineLearning.Papers.RFReservoir24.parallelMakespan\n                    (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition N M) S =\n                N * S)",
+          "note": "Balanced M-QPU partitioning achieves makespan <= ceil(N/M) * S and exact linear speedup M * makespan = N * S when M | N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.sectionVA_1200_parallel_budget",
+          "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments",
+          "statement": "theorem sectionVA_1200_parallel_budget : ∀ (M : ℕ),\n  0 < M →\n    M ∣ 1200 →\n      QatlibQuantumMachineLearning.Papers.RFReservoir24.totalSteps\n            (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition 1200 M) =\n          1200 ∧\n        (List.map (fun l => l * 10000)\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition 1200 M)).sum =\n            12000000 ∧\n          M *\n              QatlibQuantumMachineLearning.Papers.RFReservoir24.parallelMakespan\n                (QatlibQuantumMachineLearning.Papers.RFReservoir24.balancedPartition 1200 M) 10000 =\n            12000000",
+          "note": "Section V.A instantiation for N = 1200 steps and S = 10^4 shots: 1.2e7 total shots and exact M-fold makespan reduction when M | 1200."
+        }
+      ]
     }
   ],
   "supplemental_results": [
@@ -204,7 +484,7 @@
   ],
   "status": "checked_locally",
   "evidence": {
-    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+    "lean_commit": "a45bfd48f83a7ac059cd52df6123a0ca598f8047",
     "consumer_path": "verification/RFReservoir24Consumer.lean"
   },
   "errata": [

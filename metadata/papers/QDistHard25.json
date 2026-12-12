@@ -12,15 +12,16 @@
   "doi": "10.48550/arXiv.2507.01292",
   "source": {
     "kind": "paper",
-    "url": "https://arxiv.org/abs/2507.01292v1",
+    "url": "https://arxiv.org/pdf/2507.01292v1",
     "version": "v1",
-    "sha256": "bae6a226447dacf4de213f1372caf80ca5215173e5d21eb01d3c85c7a1c8301b"
+    "sha256": "2fca142ab010f796ada3fc6b2618d4fe4abda649a2accbae8c17cb6ae25c21c5"
   },
+  "summary": "The paper characterizes the hardness of proper and agnostic quantum and classical distribution learning via one-way puzzles, PP vs BQP, and sampling separations. The Lean formalization proves the reductions of Sections 2–5 and Appendices A–B (Lemma 2.1, Theorems 3.3 and 3.16 with Remark 3.2, Theorem 4.4 and 4.12 with Remark 4.3, Theorems 5.3–5.4 and 5.9–5.13 with Corollaries 5.5–5.6 and Remark 5.10), confirms a literal threshold erratum in Claim 3.7 (Eqs. (30), (56)–(58)) with a Lean counterexample (e001), and formalizes the repaired 1/(2 epsilon) verifier while treating uniform machine time bounds and cited external complexity theorems as explicit model parameters.",
   "claims": [
     {
       "id": "c001",
-      "locator": "Section 3, Theorem 3.3, Lemmas 3.4-3.5, and Claim 3.6",
-      "statement": "Average-case proper quantum distribution learning over puzzle-key distribution pKey achieves expected total variation error at most epsilon if and only if the induced joint puzzle-answer sampler matches the true joint distribution within TV distance epsilon (distributional OWPuzz equivalence), with Markov high-probability error tail bound epsilon / delta and t-sample product TV stability TV(p^{otimes t}, q^{otimes t}) <= t * TV(p, q).",
+      "locator": "Section 3, Theorem 3.3, Remark 3.2, Lemmas 3.4–3.5, Claims 3.6–3.13, and Theorem 3.16",
+      "statement": "Existence of one-way puzzles (OWPuzzs) is equivalent to average-case hardness of proper quantum distribution learning (Theorem 3.3), via Lemma 3.4 (average-case proper QDL hardness implies weak OWPuzzs using MLE verification with t = 16 epsilon^2 n samples via Claims 3.6–3.9, with infinitely-often refinement in Remark 3.2) and Lemma 3.5 (nuQPRGs imply average-case proper QDL hardness via Claims 3.10–3.13); classically this yields the four-way equivalence OWF <-> Classical OWPuzz <-> average-case proper classical DL hardness <-> average-case improper classical DL hardness (Theorem 3.16), alongside finite-key conditional-versus-joint TV equivalence and t-sample i.i.d. product TV stability.",
       "aspects": [
         "math",
         "asymptotic",
@@ -29,217 +30,2457 @@
     },
     {
       "id": "c002",
-      "locator": "Section 4, Theorem 4.4 and Lemmas 4.5, 4.7-4.8",
-      "statement": "Over any hypothesis class covering the support of the target law p, epsilon-approximate KL-agnostic distribution learning is equivalent to epsilon-approximate maximum likelihood estimation (expected log-likelihood maximization), with Pinsker transfer TV(p, q) <= sqrt(KL(p || q) / 2); for Bernoulli target Bern(p) against Bern(1/2 +/- gamma) (0 < gamma < 1/2), a gamma-gap promise separates the KL divergences by at least 8 gamma^2, reducing PP gap decision to KL-agnostic QDL / QMLE.",
+      "locator": "Section 4, Theorem 4.4, Remark 4.3, Lemmas 4.5, 4.7–4.8, Claim 4.9, and Theorem 4.12",
+      "statement": "Three-way equivalence between PP != BQP (respectively PP not contained in ioBQP in Remark 4.3), worst-case hardness of agnostic quantum distribution learning with respect to KL divergence, and worst-case hardness of quantum maximum likelihood estimation (QMLE) (Theorem 4.4), established via Lemma 4.5 (PostBQP-to-QMLE reduction), Lemma 4.7 (smoothed uniform-mixture QMLE-to-KL reduction), and Lemma 4.8 + Claim 4.9 (product-sampler KL-to-QMLE reduction with t = 1000 m^2 epsilon^2 (n + 1 + 2 delta + 1) samples via uniform Hoeffding concentration), together with the classical NP not contained in BPP three-way equivalence (Theorem 4.12), population KL-vs-MLE equivalence, Pinsker transfer, and Bernoulli gamma-gap separation.",
       "aspects": [
         "math",
-        "asymptotic"
+        "asymptotic",
+        "resource"
       ]
     },
     {
       "id": "c003",
-      "locator": "Section 5 and Appendix A, Theorem 5.3, Claims 5.16-5.18, and Eqs. (257)-(262)",
-      "statement": "The pairwise Scheffe test and minimum-distance Yatracos/Scheffe tournament select a hypothesis H_{i*} satisfying TV(D, H_{i*}) <= 3 * min_j TV(D, H_j) + 2 eta under uniform empirical estimation error eta on Scheffe sets; moreover, the ratio-separated set S_gamma(p, q) carries mass gap p(S_gamma) - q(S_gamma) >= TV(p, q) - gamma (Claim 5.18), and any randomized [0,1]-distinguisher with error at most delta on S_gamma and U achieves advantage E_p[d] - E_q[d] >= (1 - delta) * (TV(p, q) - gamma) - delta (Eqs. 257-262).",
+      "locator": "Section 5.1, Section 5.3, and Appendix A: Theorems 5.3, 5.4, 5.13, Corollaries 5.5–5.6, and Claims 5.14–5.18",
+      "statement": "Every PPT keyed sampler family is agnostically distribution-learnable with respect to statistical distance (3 Opt + 1/epsilon) by an explicit PPT^{Sigma^P_3} binary-search prefix learner using t = O(n^2 epsilon^2 (n + delta)) samples and a Stockmeyer approximate Scheffe distinguisher (Theorems 5.3 and 5.13, Claims 5.14–5.18), and every QPT keyed sampler family is agnostically SD-learnable by a PPT^{Sigma^{PP}_2} learner given exact PP sampling and distinguishing oracles (Theorem 5.4, Appendix A), yielding Corollaries 5.5 (NP subseteq BPP -> PPT agnostic classical DL) and 5.6 (PP subseteq BQP -> QPT agnostic quantum DL), alongside pairwise/finite Yatracos-Scheffe 3-approximation and approximate distinguisher advantage bounds.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 5.2 and Appendix B: Assumptions 5.7–5.8, Definition B.1, Theorems 5.9, 5.11–5.12, and Remark 5.10",
+      "statement": "Agnostic QDL hardness against PPT^{Sigma^P_3} (Assumption 5.7) implies SampBQP != SampBPP via Theorem 5.3 (Theorem 5.11); black-box PPT PP-hardness of agnostic QDL (Assumption 5.8) combined with PP not contained in BPP^{Sigma^P_3} likewise implies SampBQP != SampBPP (Theorem 5.12); and under the Quantum Advantage Assumption together with PP not contained in BQP^{Sigma^P_3}, the [KT25]/[CGG24] bridge through average-case hard QPE (Definition B.1) and Lemma 3.5 yields agnostic QDL hardness against QPT^{Sigma^P_3} (Remark 5.10) and hence Assumption 5.7 (Theorem 5.9), alongside finite-class Scheffe sampling-separation transfers.",
       "aspects": [
         "math",
         "asymptotic"
       ]
     },
     {
-      "id": "c004",
-      "locator": "Section 5.2, Theorems 5.11 and 5.12",
-      "statement": "A hard-to-sample target family separated from all classical samplers by TV distance > alpha rules out improper classical distribution learning within TV error alpha (Theorem 5.11); conversely, if every hypothesis in a finite quantum family H is classically simulable within TV error eps_sim and Scheffe probabilities are estimated within eta, the Scheffe tournament learns D within TV error 3 * opt + 4 * eps_sim + 2 * eta, yielding SampBQP != SampBPP from agnostic QDL hardness (Theorem 5.12).",
+      "id": "c005",
+      "locator": "Section 2, Lemma 2.1, Eqs. (12)–(13)",
+      "statement": "Uniform Hoeffding concentration over any finite family of bounded real-valued functions: for a nonempty finite family F : I -> X -> [0, M] (M > 0), accuracy epsilon > 0, failure probability delta > 0, and T >= (M^2 / (2 epsilon^2)) ln(2 |I| / delta) i.i.d. samples, all sample averages concentrate simultaneously within epsilon of their means with probability at least 1 - delta.",
       "aspects": [
         "math",
-        "asymptotic"
+        "asymptotic",
+        "resource"
       ]
     }
   ],
   "theorem_bindings": [
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_iff_average_proper_qdl",
-      "claims": ["c001"],
-      "note": "Exact bidirectional equivalence between distributional OWPuzz breaking and average-case proper QDL (Theorem 3.3, Lemmas 3.4-3.5)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_breaks_distOWPuzz",
-      "claims": ["c001"],
-      "note": "Lemma 3.4 contrapositive direction: average-case proper QDL breaks DistOWPuzz."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_inverter_gives_proper_qdl",
-      "claims": ["c001"],
-      "note": "Lemma 3.5 contrapositive direction: DistOWPuzz inverter yields average-case proper QDL."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_markov_error_event",
-      "claims": ["c001"],
-      "note": "Markov high-probability conversion from average conditional TV error to failure probability <= epsilon / delta."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
-      "claims": ["c001"],
-      "note": "Claim 3.6 t-sample i.i.d. product TV upper bound t * TV(p, q)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_agnostic_iff_qmle_approx",
-      "claims": ["c002"],
-      "note": "Exact equivalence between epsilon-approximate KL-agnostic QDL and QMLE (Theorem 4.4, Lemmas 4.7-4.8)."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_small_implies_tv_le_sqrt",
-      "claims": ["c002"],
-      "note": "Pinsker TV bound TV(p, q) <= sqrt(epsilon / 2) from KL(p || q) <= epsilon."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.four_mul_le_log_bernoulli_odds",
-      "claims": ["c002"],
-      "note": "Derivative proof of 4 gamma <= log((1/2 + gamma) / (1/2 - gamma)) for 0 <= gamma < 1/2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.pp_gap_to_qmle_separation",
-      "claims": ["c002"],
-      "note": "Lemma 4.5 Bernoulli gamma-gap PP reduction giving KL gap >= 8 gamma^2."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_pairwise_winner_bound",
-      "claims": ["c003"],
-      "note": "Pairwise Scheffe 3-approximation error bound with empirical estimation noise eta."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore_le",
-      "claims": ["c003"],
-      "note": "Upper bound on the Yatracos score in terms of TV(D, H_i) + eta."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_yatracos_three_approx",
-      "claims": ["c003"],
-      "note": "Yatracos/Scheffe minimum-distance 3-approximation bound over finite hypothesis classes."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner",
-      "claims": ["c003"],
-      "note": "Existence of an optimal Yatracos/Scheffe tournament minimizer achieving 3 * opt + 2 eta."
-    },
-    {
-      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim518_ratioSeparated_mass_gap",
-      "claims": ["c003"],
-      "note": "Claim 5.18 ratio-separated set mass gap p(S_gamma) - q(S_gamma) >= TV(p, q) - gamma."
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.agnosticSDLearnable_of_oracle_sim",
+      "claims": [
+        "c003"
+      ],
+      "note": "Oracle-simulation transfer lemma preserving AgnosticSDLearnable under 1/(2 eta) TV simulation."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.approx_scheffe_distinguisher_advantage",
-      "claims": ["c003"],
-      "note": "Appendix A Eqs. (257)-(262) distinguishing advantage of an approximate Scheffe classifier."
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (257)–(262): distinguishing advantage of an approximate Scheffe classifier."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.avg_proper_qdl_hard_implies_agnostic_sd_hard",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix B bridge: average-case proper distribution learning hardness directly implies agnostic SD hardness for the underlying keyed sampler against the same learner class."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.binarySearchBit_spec",
+      "claims": [
+        "c003"
+      ],
+      "note": "Binary search subroutine specification for selecting the smaller of two prefix discrepancy minima within 1 / (8 n epsilon)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_10_distinguisher_on_gen",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.10 (Eqs. (78)–(83), (105)–(115)): distinguisher B accepts t(n) i.i.d. samples from Gen(1^n, mu*) with high probability under a proper learner."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_11_distinguisher_on_unif",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.11 (Eqs. (84)–(89), (116)–(130)): distinguisher B rejects t(n) i.i.d. samples from U_n with high probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_12_bad_mu_check_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.12 (Eqs. (90)–(93)): if TV(D(mu, 0), D(mu, 1)) >= 1/n, the distinguisher check fails on wrong keys with probability <= 2 / n^{100}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_13_all_pairs_good",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.13 (Eqs. (94)–(104)): union bound over all mu in [n] showing all pairs pass the consistency check with probability >= 1 - 1 / n^{98}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_6_mle_accuracy",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.6 (Eqs. (32)–(33)): with t = 16 epsilon^2 n i.i.d. samples from D(z), evalMLE outputs z* with TV(D(z), D(z*)) <= 1 / (2 epsilon) with probability >= 1 - 2^{1 - n}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_8_iid_tv_amplification",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.8 (Eqs. (34)–(37), (43)–(55)): if TV(p, q) >= 1 / (2 epsilon), then t = 16 epsilon^2 n i.i.d. samples satisfy TV(p^{otimes t}, q^{otimes t}) >= 1 - 2^{1 - 2n}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_9_likelihood_dominance_prob",
+      "claims": [
+        "c001"
+      ],
+      "note": "Claim 3.9 (Eqs. (38)–(42)): for any two finite distributions p, q, Pr_{x ~ p}[p(x) >= q(x)] >= 1 - TV(p, q)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim4_9_uniform_log_likelihood_transfer",
+      "claims": [
+        "c002"
+      ],
+      "note": "Claim 4.9 (Eqs. (164)–(180)): with t = 1000 m^2 epsilon^2 (n + 1 + (2 delta + 1)) i.i.d. samples from T, uniform Hoeffding concentration (Lemma 2.1) transfers empirical log-likelihood optimality on the product sampler to population KL-agnostic optimality with probability >= 1 - 1/(2 delta)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim518_ratioSeparated_mass_gap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Claim 5.18 (Eqs. (267)–(269)): ratio-separated set mass gap p(S_gamma) - q(S_gamma) >= TV(p, q) - gamma."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_14_prefix_learner_discrepancy",
+      "claims": [
+        "c003"
+      ],
+      "note": "Claim 5.14 (Eqs. (213)–(239)): with probability >= 1 - 1/delta, the binary-search prefix learner outputs a hypothesis whose true Scheffe discrepancy exceeds the optimum by at most 1/(2 epsilon)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_15_uniform_concentration",
+      "claims": [
+        "c003"
+      ],
+      "note": "Claim 5.15 (Eqs. (216)–(222), (240)–(247)): with t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) i.i.d. samples (adjusting the proof-internal constant from 100 to 256 to account for [-1, 1] width 2), empirical discrepancies concentrate uniformly within 1/(8 n epsilon) over all 4^n key pairs with probability >= 1 - 1/delta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_16_ratio_set_accept",
+      "claims": [
+        "c003"
+      ],
+      "note": "Claim 5.16 (Eqs. (255)–(256), (263)–(266)): on ratio-separated points p(x) >= (1 + 1/(8 epsilon)) q(x), estDistinguisher accepts with probability >= 1 - 1/(250 epsilon)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_17_reverse_set_reject",
+      "claims": [
+        "c003"
+      ],
+      "note": "Claim 5.17 (Eqs. (255)–(256), (270)–(272)): on reverse points p(x) <= q(x), estDistinguisher accepts with probability <= 1/(250 epsilon)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_5_np_sub_bpp",
+      "claims": [
+        "c003"
+      ],
+      "note": "Corollary 5.5: combining Theorem 5.3 with Sigma^P_3 <= BPP oracle simulation yields PPT agnostic classical distribution learning."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_6_pp_sub_bqp",
+      "claims": [
+        "c003"
+      ],
+      "note": "Corollary 5.6: combining Theorem 5.4 with Sigma^{PP}_2 <= BQP oracle simulation yields QPT agnostic quantum distribution learning."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_iff_average_proper_qdl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact finite-key bidirectional equivalence between distributional OWPuzz breaking and average-case proper QDL."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_inverter_gives_proper_qdl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Finite-key contrapositive direction: DistOWPuzz inverter yields average-case proper QDL."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner",
+      "claims": [
+        "c003"
+      ],
+      "note": "Existence of an optimal Yatracos/Scheffe tournament minimizer achieving 3 * opt + 2 eta over M + 1 hypotheses."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.four_mul_le_log_bernoulli_odds",
+      "claims": [
+        "c002"
+      ],
+      "note": "Analytic inequality 4 gamma <= log((1/2 + gamma) / (1/2 - gamma)) for 0 <= gamma < 1/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_lower_interval",
+      "claims": [
+        "c005"
+      ],
+      "note": "Lower one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_two_sided_interval",
+      "claims": [
+        "c005"
+      ],
+      "note": "Two-sided Hoeffding tail bound <= 2 exp(-2 T epsilon^2 / (b - a)^2) for i.i.d. samples in [a, b]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_upper_interval",
+      "claims": [
+        "c005"
+      ],
+      "note": "Upper one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_classical_qdl_impossible_of_samp_separation",
-      "claims": ["c004"],
-      "note": "Theorem 5.11 quantitative obstruction: sampling separation rules out improper classical learning."
+      "claims": [
+        "c004"
+      ],
+      "note": "Quantitative obstruction: sampling separation rules out improper classical learning within TV error alpha."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_hardness_implies_proper_hardness",
+      "claims": [
+        "c001"
+      ],
+      "note": "Theorem 3.16 direction (4) => (3): average-case hardness of improper classical distribution learning implies average-case hardness of proper classical distribution learning."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_agnostic_iff_qmle_approx",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact population-level equivalence between epsilon-approximate KL-agnostic distribution learning and QMLE."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_small_implies_tv_le_sqrt",
+      "claims": [
+        "c002"
+      ],
+      "note": "Pinsker TV transfer TV(p, q) <= sqrt(epsilon / 2) from KL(p || q) <= epsilon."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding",
+      "claims": [
+        "c005"
+      ],
+      "note": "Lemma 2.1 (Eqs. (12)–(13)): uniform Hoeffding concentration over any nonempty finite family in [0, M] with T >= (M^2 / (2 epsilon^2)) ln(2 |I| / delta)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding_interval",
+      "claims": [
+        "c005"
+      ],
+      "note": "Lemma 2.1 general interval form: uniform Hoeffding concentration over any finite family taking values in [a, b]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_owpuzz_correct",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lemma 3.4 correctness (Eqs. (29)–(33)): with repaired Vrfy threshold 1/(2 epsilon) and t = 16 epsilon^2 n, the constructed OWPuzz achieves negligible error <= 2^{1 - n}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_proper_qdl_implies_weak_owpuzz",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lemma 3.4 asymptotic reduction: average-case proper DL hardness with parameters (epsilon, delta) implies (1 - 1/(9 delta^2))-secure weak OWPuzzs (using repaired Vrfy threshold 1/(2 epsilon)), parametric in the learner class."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_security_step",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lemma 3.4 finite-n security reduction: any OWPuzz adversary breaking the repaired construction with probability > 1 - 1/(9 delta^2) yields a proper learner succeeding with probability > 1 - 1/delta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_5_nuQPRG_implies_proper_qdl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Lemma 3.5 (Eqs. (66)–(130)): any secure NuQPRG yields average-case hardness of proper distribution learning with epsilon(n) = max 1 n and delta(n) = (max 1 n)^{100}, parametric in the learner/distinguisher class."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_pp_ne_bqp_implies_qmle_hardness",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.5 asymptotic reduction: any language in PostClass \\ BaseClass yields worst-case QMLE hardness (epsilon = 1, delta = 6), parametric in the solver/decider class."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_qmle_decides_postBQP",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.5 (Eqs. (141)–(149)): a (1, 1/6)-approximate QMLE solver for postBQPToSampler B decides L with bounded error >= 2/3."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_mixWeight_bounds",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.7 mixture weight p_n bounds (1/2 <= p_n <= 1) for uniform smoothing."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_point_kl_to_mle_ratio",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.7 (Eqs. (151)–(158)): on point-mass targets delta_x, (1/(2 epsilon))-approximate KL-agnostic optimality for the smoothed sampler implies (1/epsilon)-approximate QMLE likelihood ratio for the original sampler."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_qmle_to_kl_agnostic",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.7 asymptotic reduction: worst-case QMLE hardness implies worst-case KL-agnostic QDL hardness (strictly positive smoothed sampler), parametric in the learner/solver class."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_smoothedSampler_pos",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.7 strict positivity bound >= 2^{-(m(n)+1)} for every output of the smoothed keyed sampler."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_8_kl_agnostic_to_qmle",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.8 asymptotic reduction: worst-case KL-agnostic QDL hardness implies worst-case QMLE hardness on the t-fold product sampler, parametric in the learner/solver class."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.postBQPToSampler_prob_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 4.5 (Eq. (143)): exact output probability formula of the keyed sampler constructed from a PostBQP algorithm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.pp_gap_to_qmle_separation",
+      "claims": [
+        "c002"
+      ],
+      "note": "Bernoulli gamma-gap KL separation >= 8 gamma^2 underlying PP-to-QMLE hardness."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_breaks_distOWPuzz",
+      "claims": [
+        "c001"
+      ],
+      "note": "Finite-key contrapositive direction: average-case proper QDL breaks DistOWPuzz."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_markov_error_event",
+      "claims": [
+        "c001"
+      ],
+      "note": "Markov high-probability conversion from average conditional TV error to failure probability <= epsilon / delta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark3_2_io_proper_qdl_implies_io_weak_owpuzz",
+      "claims": [
+        "c001"
+      ],
+      "note": "Remark 3.2 infinitely-often refinement of Lemma 3.4: i.o. average-case proper DL hardness implies i.o. weak OWPuzzs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_kl_agnostic_to_qmle",
+      "claims": [
+        "c002"
+      ],
+      "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.8."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_qmle_to_kl_agnostic",
+      "claims": [
+        "c002"
+      ],
+      "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.7."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ioBQP_three_way_equiv",
+      "claims": [
+        "c002"
+      ],
+      "note": "Remark 4.3 ioBQP three-way equivalence (PostClass \\ IOBaseClass nonempty <-> ExistsKLAgnosticHardAE <-> ExistsQMLEHardAE) over Section4Model."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_pp_ne_iobqp_implies_ae_qmle_hardness",
+      "claims": [
+        "c002"
+      ],
+      "note": "Remark 4.3 refinement of Lemma 4.5: PostClass \\ IOBaseClass implies all-sufficiently-large worst-case QMLE hardness."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.repaired_claim3_7_soundness",
+      "claims": [
+        "c001"
+      ],
+      "note": "Repaired Claim 3.7: tightening the Eq. (30) Vrfy acceptance threshold from the refuted literal 3/(2 epsilon) (Erratum e001) to 1/(2 epsilon) restores soundness TV(D(z), D(h)) <= 1/epsilon while keeping Samp, t = 16 epsilon^2 n, and completeness >= 1 - 2^{1-n} unchanged."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sampBQP_separation_from_agnostic_hardness",
-      "claims": ["c004"],
-      "note": "Theorem 5.12 quantitative Scheffe tournament transfer from classical simulation to agnostic learning."
+      "claims": [
+        "c004"
+      ],
+      "note": "Quantitative finite-class Scheffe tournament transfer from classical simulation to agnostic learning error 3 opt + 4 eps_sim + 2 eta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "t-sample i.i.d. product TV upper bound TV(p^{otimes t}, q^{otimes t}) <= t * TV(p, q)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_discrepancy_to_agnostic_sd_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (207)–(212): translating an approximate Scheffe discrepancy bound to TV(T, D(h)) <= 3 Opt + 1/epsilon."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_pairwise_winner_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Pairwise Scheffe 3-approximation error bound with empirical estimation noise eta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_yatracos_three_approx",
+      "claims": [
+        "c003"
+      ],
+      "note": "Yatracos/Scheffe minimum-distance 3-approximation bound over finite hypothesis classes."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3AgnosticLearner_correct",
+      "claims": [
+        "c003"
+      ],
+      "note": "Unified agnostic SD learning guarantee (3 Opt + 1/epsilon with probability >= 1 - 1/delta) for sigma3AgnosticLearner given SampleRealization and ApproxScheffeRealization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3PrefixDet_spec",
+      "claims": [
+        "c003"
+      ],
+      "note": "Deterministic Sigma^P_3 prefix-selection learner outputs a key within 1/(4 epsilon) of the minimum empirical discrepancy across all 2^n keys."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_16_classical_four_way_equiv",
+      "claims": [
+        "c001"
+      ],
+      "note": "Theorem 3.16 classical four-way equivalence OWF <-> Classical OWPuzz <-> Proper Classical DL Hardness <-> Improper Classical DL Hardness over Section3Model with external [CGG24]/[KT24]/[HN23] bridges."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_3_owpuzz_iff_average_proper_qdl",
+      "claims": [
+        "c001"
+      ],
+      "note": "Theorem 3.3 (Eqs. (26)–(130)): over Section3Model and external Theorems 2.16 [CGG24] & 2.18 [KT24, CGG24], OWPuzz existence is equivalent to average-case proper QDL hardness (with repaired Claim 3.7 threshold)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_12_classical_three_way_equiv",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorem 4.12 classical three-way equivalence (NP \\ BPP nonempty <-> Agnostic Classical KL DL Hardness <-> Worst-Case Classical MLE Hardness) over Section4Model given Stockmeyer approximate counting."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_4_pp_ne_bqp_iff_kl_agnostic_iff_qmle",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorem 4.4 three-way equivalence (PostClass \\ BaseClass nonempty <-> ExistsKLAgnosticHard <-> ExistsQMLEHard) over Section4Model given external Lemma 4.6 [HH24]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_11_assumption5_7_implies_samp_sep",
+      "claims": [
+        "c004"
+      ],
+      "note": "Theorem 5.11 (Eqs. (186)–(191)): Assumption 5.7 (agnostic QDL hardness against PPT^{Sigma^P_3}) combined with Theorem 5.3 implies SampBQP != SampBPP."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_12_pp_blackbox_implies_samp_sep",
+      "claims": [
+        "c004"
+      ],
+      "note": "Theorem 5.12 (Eqs. (192)–(193)): black-box PPT PP-hardness of agnostic QDL (Assumption 5.8) plus PP not contained in BPP^{Sigma^P_3} implies SampBQP != SampBPP."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_13_approx_scheffe_distinguisher",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 5.13 (Eqs. (253)–(262)): from any (1/(500 epsilon))-accurate multiplicative probability estimator (Stockmeyer), estDistinguisher achieves approximate Scheffe distinguishing advantage within (1 + 1/(4 epsilon)) factor plus 1/(4 epsilon)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_3_sigma3_agnostic_classical_dl",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 5.3 (Section 5.1 & 5.3): explicit PPT^{Sigma^P_3} prefix learner achieves agnostic classical distribution learning w.r.t. statistical distance using t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) samples given SampleRealization and Stockmeyer MultEstimator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_4_sigma2PP_agnostic_quantum_dl",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 5.4 (Section 5.1 & Appendix A): explicit Opt_n-free PPT^{Sigma^{PP}_2} binary-search prefix learner achieves agnostic quantum distribution learning w.r.t. statistical distance given exact B^{PP} SampleRealization (Thm A.2) and ExactPPDistinguisher (Thm A.1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_9_qaa_implies_assumption5_7",
+      "claims": [
+        "c004"
+      ],
+      "note": "Theorem 5.9 & Remark 5.10 (Appendix B): QAA + PP not contained in BQP^{Sigma^P_3} + cited [KT25]/[CGG24] bridge through Definition B.1 + Lemma 3.5 yields agnostic QDL hardness against both QPT^{Sigma^P_3} (Remark 5.10) and PPT^{Sigma^P_3} (Assumption 5.7)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Upper bound on the Yatracos score in terms of TV(D, H_i) + eta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_7_literal_threshold_counterexample",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Exact counterexample for Erratum e001 refuting Claim 3.7 (Eqs. (30), (56)–(58)): with the source's literal Vrfy threshold 3/(2 epsilon), for every epsilon >= 2 there exist distributions pZ, pStar, pH on Bool with TV(pZ, pStar) < 1/(2 epsilon) and TV(pStar, pH) < 3/(2 epsilon) (so literal Vrfy accepts), yet TV(pZ, pH) > 1/epsilon."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.ApproxScheffeRealization.thm513",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Auxiliary structural or interface lemma `ApproxScheffeRealization.thm513` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.ExactPPDistinguisher.exact",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Auxiliary structural or interface lemma `ExactPPDistinguisher.exact` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.MultEstimator.accurate",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Auxiliary structural or interface lemma `MultEstimator.accurate` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.PosPoly.cast_pos",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Real cast positivity for a `PosPoly`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.PosPoly.poly",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "Auxiliary structural or interface lemma `PosPoly.poly` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.PosPoly.pos",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Auxiliary structural or interface lemma `PosPoly.pos` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.SampleRealization.exact",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Auxiliary structural or interface lemma `SampleRealization.exact` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section3Model.lemma3_4_adv_to_learner",
+      "claims": [],
+      "supplemental": "s009",
+      "note": "Auxiliary structural or interface lemma `Section3Model.lemma3_4_adv_to_learner` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section3Model.lemma3_4_eff",
+      "claims": [],
+      "supplemental": "s010",
+      "note": "Closure of Lemma 3.4: `(S, D)` efficient ⇒ `lemma3_4_owpuzz inst ϵ` efficient, and every efficient OWPuzz adversary against it is an efficient learner."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section3Model.lemma3_5_eff",
+      "claims": [],
+      "supplemental": "s011",
+      "note": "Closure of Lemma 3.5: `Gen` efficient ⇒ `nuQPRG_instance Gen` efficient, and every efficient learner induces an efficient distinguisher `distinguisherB A`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section3Model.lemma3_5_learner_to_dist",
+      "claims": [],
+      "supplemental": "s012",
+      "note": "Auxiliary structural or interface lemma `Section3Model.lemma3_5_learner_to_dist` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.lemma4_5_decider",
+      "claims": [],
+      "supplemental": "s013",
+      "note": "Auxiliary structural or interface lemma `Section4Model.lemma4_5_decider` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.lemma4_5_eff",
+      "claims": [],
+      "supplemental": "s014",
+      "note": "Lemma 4.5 closure: `B` efficient ⇒ `postBQPToSampler B` efficient, and `qmleToDecider A` is an efficient decider for every efficient QMLE solver `A`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.lemma4_7_eff",
+      "claims": [],
+      "supplemental": "s015",
+      "note": "Lemma 4.7 closure: smoothing preserves sampler efficiency, and `repeatSampleSolver` maps efficient learners to efficient QMLE solvers."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.lemma4_7_solver",
+      "claims": [],
+      "supplemental": "s016",
+      "note": "Auxiliary structural or interface lemma `Section4Model.lemma4_7_solver` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.lemma4_8_eff",
+      "claims": [],
+      "supplemental": "s017",
+      "note": "Lemma 4.8 closure: `t`-fold product preserves sampler efficiency, and `unflattenSolver` maps efficient product QMLE solvers to efficient `t`-sample learners."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.lemma4_8_learner",
+      "claims": [],
+      "supplemental": "s018",
+      "note": "Auxiliary structural or interface lemma `Section4Model.lemma4_8_learner` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.Section4Model.sampler_min_nonzero",
+      "claims": [],
+      "supplemental": "s019",
+      "note": "Every efficient sampler has a polynomial lower bound `2^{-m(n)}` on nonzero probabilities (Section 4, Eq. (150))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.binarySearchLoop_spec",
+      "claims": [],
+      "supplemental": "s020",
+      "note": "Invariant of `binarySearchLoop`: for `f₀, f₁ ∈ [lo, hi]`, the chosen branch has value at most `min f₀ f₁ + (hi - lo) / 2 ^ k`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.buildPrefix_spec",
+      "claims": [],
+      "supplemental": "s021",
+      "note": "Induction invariant of `buildPrefix`: after `k` steps, `prefixMin score hk (buildPrefix score k hk)` is at most `(min_a score a) + k / 2^n` whenever `score` takes values in `[0, 1]`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.card_bitStr",
+      "claims": [],
+      "supplemental": "s022",
+      "note": "Auxiliary structural or interface lemma `card_bitStr` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.decodeNuKey_encodeNuKey",
+      "claims": [],
+      "supplemental": "s023",
+      "note": "Auxiliary structural or interface lemma `decodeNuKey_encodeNuKey` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.encodeNuKey_injective",
+      "claims": [],
+      "supplemental": "s024",
+      "note": "Auxiliary structural or interface lemma `encodeNuKey_injective` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.evalMLE_maximal",
+      "claims": [],
+      "supplemental": "s025",
+      "note": "Auxiliary structural or interface lemma `evalMLE_maximal` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_bindDist",
+      "claims": [],
+      "supplemental": "s026",
+      "note": "Auxiliary structural or interface lemma `eventProb_bindDist` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_filter_compl",
+      "claims": [],
+      "supplemental": "s027",
+      "note": "Auxiliary structural or interface lemma `eventProb_filter_compl` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_filter_mono",
+      "claims": [],
+      "supplemental": "s028",
+      "note": "Auxiliary structural or interface lemma `eventProb_filter_mono` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_iidDist_eq_probEvent",
+      "claims": [],
+      "supplemental": "s029",
+      "note": "Bridge between `iidDist` and Qatlib's `FinDist.probEvent`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_inter_ge",
+      "claims": [],
+      "supplemental": "s030",
+      "note": "Auxiliary structural or interface lemma `eventProb_inter_ge` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_jointDist_eq_expect",
+      "claims": [],
+      "supplemental": "s031",
+      "note": "Auxiliary structural or interface lemma `eventProb_jointDist_eq_expect` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_mapDist",
+      "claims": [],
+      "supplemental": "s032",
+      "note": "Auxiliary structural or interface lemma `eventProb_mapDist` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_mono",
+      "claims": [],
+      "supplemental": "s033",
+      "note": "Auxiliary structural or interface lemma `eventProb_mono` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_prodDist_fst",
+      "claims": [],
+      "supplemental": "s034",
+      "note": "First-marginal event probability under `prodDist p q`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_prodDist_snd",
+      "claims": [],
+      "supplemental": "s035",
+      "note": "Second-marginal event probability under `prodDist p q`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_union_bound",
+      "claims": [],
+      "supplemental": "s036",
+      "note": "Auxiliary structural or interface lemma `eventProb_union_bound` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventProb_union_two",
+      "claims": [],
+      "supplemental": "s037",
+      "note": "Auxiliary structural or interface lemma `eventProb_union_two` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventuallyAtTop_and",
+      "claims": [],
+      "supplemental": "s038",
+      "note": "Auxiliary structural or interface lemma `eventuallyAtTop_and` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.eventuallyAtTop_implies_infinitelyOften",
+      "claims": [],
+      "supplemental": "s039",
+      "note": "Auxiliary structural or interface lemma `eventuallyAtTop_implies_infinitelyOften` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_attains_prefixMin",
+      "claims": [],
+      "supplemental": "s040",
+      "note": "Auxiliary structural or interface lemma `exists_attains_prefixMin` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_nat_pow_le_two_pow",
+      "claims": [],
+      "supplemental": "s041",
+      "note": "For every `k : ℕ`, `(n + 1) ^ k ≤ 2 ^ n` holds for all sufficiently large `n`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_posPoly_le_two_pow",
+      "claims": [],
+      "supplemental": "s042",
+      "note": "Every positive polynomial is eventually bounded above by `2 ^ n`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exp_neg_le_two_rpow_neg",
+      "claims": [],
+      "supplemental": "s043",
+      "note": "Elementary exponential comparison `exp (-x) ≤ 2 ^ (-x)` for `0 ≤ x`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.expect_bindDist",
+      "claims": [],
+      "supplemental": "s044",
+      "note": "Auxiliary structural or interface lemma `expect_bindDist` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.expect_iidDist_eventProb_map_eq_iidDist_prod",
+      "claims": [],
+      "supplemental": "s045",
+      "note": "Reordering `t` independent samples of `X` and `R` matches `t` i.i.d. draws from `prodDist p q`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.expect_iidDist_mapDist",
+      "claims": [],
+      "supplemental": "s046",
+      "note": "Expectation under `iidDist (mapDist f p) t` equals expectation under `iidDist p t` composed with coordinatewise application of `f`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.expect_iidDist_pointDist",
+      "claims": [],
+      "supplemental": "s047",
+      "note": "Expectation under `iidDist (pointDist x) t` evaluates directly at `fun _ => x`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.expect_trialDiscrepancy",
+      "claims": [],
+      "supplemental": "s048",
+      "note": "Exact expectation of `trialDiscrepancy` under `T ⊗ ρ₁ ⊗ ρ₂ ⊗ ρ₁`: equals `Pr[1 ← Dis(a, b, T)] - Pr[1 ← Dis(a, b, D(a))]`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.finDist_eq_of_tvDist_eq_zero",
+      "claims": [],
+      "supplemental": "s049",
+      "note": "Two finite distributions at total variation distance `0` are identical."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.infinitelyOften_and_eventuallyAtTop",
+      "claims": [],
+      "supplemental": "s050",
+      "note": "Auxiliary structural or interface lemma `infinitelyOften_and_eventuallyAtTop` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.isNegligible_eventually_lt_inv_poly",
+      "claims": [],
+      "supplemental": "s051",
+      "note": "Any negligible function is eventually strictly smaller than `1 / p(n)` for every `PosPoly` `p`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.isNegligible_of_le_eventually",
+      "claims": [],
+      "supplemental": "s052",
+      "note": "Comparison lemma: if `0 ≤ f n ≤ g n` eventually and `g` is negligible, then `f` is negligible."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.isNegligible_two_pow_one_sub",
+      "claims": [],
+      "supplemental": "s053",
+      "note": "`2 ^ (1 - n)` (i.e. `2^{-n + 1}` in Claim 3.6) is negligible."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.klDiv₂_nonneg",
+      "claims": [],
+      "supplemental": "s054",
+      "note": "Auxiliary structural or interface lemma `klDiv₂_nonneg` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.klDiv₂_pointDist",
+      "claims": [],
+      "supplemental": "s055",
+      "note": "Auxiliary structural or interface lemma `klDiv₂_pointDist` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.klDiv₂_sub_eq_expect_log2_ratio",
+      "claims": [],
+      "supplemental": "s056",
+      "note": "Auxiliary structural or interface lemma `klDiv₂_sub_eq_expect_log2_ratio` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.klOpt_le",
+      "claims": [],
+      "supplemental": "s057",
+      "note": "Auxiliary structural or interface lemma `klOpt_le` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.le_klOpt_iff",
+      "claims": [],
+      "supplemental": "s058",
+      "note": "Auxiliary structural or interface lemma `le_klOpt_iff` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.le_two_pow",
+      "claims": [],
+      "supplemental": "s059",
+      "note": "Elementary bound `n ≤ 2 ^ n` for all `n`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.le_two_rpow_iff_log2_le",
+      "claims": [],
+      "supplemental": "s060",
+      "note": "Auxiliary structural or interface lemma `le_two_rpow_iff_log2_le` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.log2_div",
+      "claims": [],
+      "supplemental": "s061",
+      "note": "Auxiliary structural or interface lemma `log2_div` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.log2_le_log2",
+      "claims": [],
+      "supplemental": "s062",
+      "note": "Auxiliary structural or interface lemma `log2_le_log2` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.log2_mul",
+      "claims": [],
+      "supplemental": "s063",
+      "note": "Auxiliary structural or interface lemma `log2_mul` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.log2_one_div",
+      "claims": [],
+      "supplemental": "s064",
+      "note": "Auxiliary structural or interface lemma `log2_one_div` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.log2_two_rpow",
+      "claims": [],
+      "supplemental": "s065",
+      "note": "Auxiliary structural or interface lemma `log2_two_rpow` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.min_prefixMin_snoc_le",
+      "claims": [],
+      "supplemental": "s066",
+      "note": "Auxiliary structural or interface lemma `min_prefixMin_snoc_le` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.not_eventuallyAtTop_iff",
+      "claims": [],
+      "supplemental": "s067",
+      "note": "Auxiliary structural or interface lemma `not_eventuallyAtTop_iff` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.not_infinitelyOften_iff",
+      "claims": [],
+      "supplemental": "s068",
+      "note": "Auxiliary structural or interface lemma `not_infinitelyOften_iff` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.nuQPRG_D_close_implies_eq",
+      "claims": [],
+      "supplemental": "s069",
+      "note": "Separation of `nuQPRG_instance G` distributions: for `n ≥ 1`, if `SD(Gen(1ⁿ, μ), U_n) > 1 / n` and `SD(D(1ⁿ, encode(μ, b)), D(1ⁿ, h)) ≤ 1 / n`, then `h = encode(μ, b)` (Eqs. (119)–(122))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.packNuOut_injective",
+      "claims": [],
+      "supplemental": "s070",
+      "note": "Auxiliary structural or interface lemma `packNuOut_injective` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.prefixExtSet_nonempty",
+      "claims": [],
+      "supplemental": "s071",
+      "note": "Auxiliary structural or interface lemma `prefixExtSet_nonempty` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.prefixMin_le_of_mem",
+      "claims": [],
+      "supplemental": "s072",
+      "note": "Auxiliary structural or interface lemma `prefixMin_le_of_mem` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.prob_mapDist",
+      "claims": [],
+      "supplemental": "s073",
+      "note": "Auxiliary structural or interface lemma `prob_mapDist` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sdOpt_le",
+      "claims": [],
+      "supplemental": "s074",
+      "note": "Auxiliary structural or interface lemma `sdOpt_le` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sdOpt_nonneg",
+      "claims": [],
+      "supplemental": "s075",
+      "note": "Auxiliary structural or interface lemma `sdOpt_nonneg` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.standard_averaging_argument",
+      "claims": [],
+      "supplemental": "s076",
+      "note": "Standard averaging argument (used in Lemma 3.4, Eq. (33) → (34)): if `E_p[f] ≥ 1 - a · b` with `f ≤ 1`, `a > 0`, and `b > 0`, then `Pr_p[f ≥ 1 - b] ≥ 1 - a`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.trialDiscrepancy_mem_Icc",
+      "claims": [],
+      "supplemental": "s077",
+      "note": "Auxiliary structural or interface lemma `trialDiscrepancy_mem_Icc` supporting the QDistHard25 formalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.tvDist_eq_one_of_disjoint_support",
+      "claims": [],
+      "supplemental": "s078",
+      "note": "TV distance equals `1` for distributions with disjoint supports."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.tvDist_mapDist_injective",
+      "claims": [],
+      "supplemental": "s079",
+      "note": "TV distance is preserved by injective pushforward `mapDist f`."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Exact counterexample for Erratum e001 refuting Claim 3.7 (Eqs. (30), (56)–(58)): with the source's literal Vrfy threshold 3/(2 epsilon), for every epsilon >= 2 there exist distributions pZ, pStar, pH on Bool with TV(pZ, pStar) < 1/(2 epsilon) and TV(pStar, pH) < 3/(2 epsilon) (so literal Vrfy accepts), yet TV(pZ, pH) > 1/epsilon.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Auxiliary structural or interface lemma `ApproxScheffeRealization.thm513` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Auxiliary structural or interface lemma `ExactPPDistinguisher.exact` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "Auxiliary structural or interface lemma `MultEstimator.accurate` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s005",
+      "statement": "Real cast positivity for a `PosPoly`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s006",
+      "statement": "Auxiliary structural or interface lemma `PosPoly.poly` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s007",
+      "statement": "Auxiliary structural or interface lemma `PosPoly.pos` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s008",
+      "statement": "Auxiliary structural or interface lemma `SampleRealization.exact` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s009",
+      "statement": "Auxiliary structural or interface lemma `Section3Model.lemma3_4_adv_to_learner` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s010",
+      "statement": "Closure of Lemma 3.4: `(S, D)` efficient ⇒ `lemma3_4_owpuzz inst ϵ` efficient, and every efficient OWPuzz adversary against it is an efficient learner.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s011",
+      "statement": "Closure of Lemma 3.5: `Gen` efficient ⇒ `nuQPRG_instance Gen` efficient, and every efficient learner induces an efficient distinguisher `distinguisherB A`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s012",
+      "statement": "Auxiliary structural or interface lemma `Section3Model.lemma3_5_learner_to_dist` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s013",
+      "statement": "Auxiliary structural or interface lemma `Section4Model.lemma4_5_decider` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s014",
+      "statement": "Lemma 4.5 closure: `B` efficient ⇒ `postBQPToSampler B` efficient, and `qmleToDecider A` is an efficient decider for every efficient QMLE solver `A`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s015",
+      "statement": "Lemma 4.7 closure: smoothing preserves sampler efficiency, and `repeatSampleSolver` maps efficient learners to efficient QMLE solvers.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s016",
+      "statement": "Auxiliary structural or interface lemma `Section4Model.lemma4_7_solver` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s017",
+      "statement": "Lemma 4.8 closure: `t`-fold product preserves sampler efficiency, and `unflattenSolver` maps efficient product QMLE solvers to efficient `t`-sample learners.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s018",
+      "statement": "Auxiliary structural or interface lemma `Section4Model.lemma4_8_learner` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s019",
+      "statement": "Every efficient sampler has a polynomial lower bound `2^{-m(n)}` on nonzero probabilities (Section 4, Eq. (150)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s020",
+      "statement": "Invariant of `binarySearchLoop`: for `f₀, f₁ ∈ [lo, hi]`, the chosen branch has value at most `min f₀ f₁ + (hi - lo) / 2 ^ k`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s021",
+      "statement": "Induction invariant of `buildPrefix`: after `k` steps, `prefixMin score hk (buildPrefix score k hk)` is at most `(min_a score a) + k / 2^n` whenever `score` takes values in `[0, 1]`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s022",
+      "statement": "Auxiliary structural or interface lemma `card_bitStr` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s023",
+      "statement": "Auxiliary structural or interface lemma `decodeNuKey_encodeNuKey` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s024",
+      "statement": "Auxiliary structural or interface lemma `encodeNuKey_injective` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s025",
+      "statement": "Auxiliary structural or interface lemma `evalMLE_maximal` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s026",
+      "statement": "Auxiliary structural or interface lemma `eventProb_bindDist` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s027",
+      "statement": "Auxiliary structural or interface lemma `eventProb_filter_compl` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s028",
+      "statement": "Auxiliary structural or interface lemma `eventProb_filter_mono` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s029",
+      "statement": "Bridge between `iidDist` and Qatlib's `FinDist.probEvent`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s030",
+      "statement": "Auxiliary structural or interface lemma `eventProb_inter_ge` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s031",
+      "statement": "Auxiliary structural or interface lemma `eventProb_jointDist_eq_expect` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s032",
+      "statement": "Auxiliary structural or interface lemma `eventProb_mapDist` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s033",
+      "statement": "Auxiliary structural or interface lemma `eventProb_mono` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s034",
+      "statement": "First-marginal event probability under `prodDist p q`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s035",
+      "statement": "Second-marginal event probability under `prodDist p q`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s036",
+      "statement": "Auxiliary structural or interface lemma `eventProb_union_bound` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s037",
+      "statement": "Auxiliary structural or interface lemma `eventProb_union_two` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s038",
+      "statement": "Auxiliary structural or interface lemma `eventuallyAtTop_and` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s039",
+      "statement": "Auxiliary structural or interface lemma `eventuallyAtTop_implies_infinitelyOften` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s040",
+      "statement": "Auxiliary structural or interface lemma `exists_attains_prefixMin` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s041",
+      "statement": "For every `k : ℕ`, `(n + 1) ^ k ≤ 2 ^ n` holds for all sufficiently large `n`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s042",
+      "statement": "Every positive polynomial is eventually bounded above by `2 ^ n`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s043",
+      "statement": "Elementary exponential comparison `exp (-x) ≤ 2 ^ (-x)` for `0 ≤ x`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s044",
+      "statement": "Auxiliary structural or interface lemma `expect_bindDist` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s045",
+      "statement": "Reordering `t` independent samples of `X` and `R` matches `t` i.i.d. draws from `prodDist p q`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s046",
+      "statement": "Expectation under `iidDist (mapDist f p) t` equals expectation under `iidDist p t` composed with coordinatewise application of `f`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s047",
+      "statement": "Expectation under `iidDist (pointDist x) t` evaluates directly at `fun _ => x`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s048",
+      "statement": "Exact expectation of `trialDiscrepancy` under `T ⊗ ρ₁ ⊗ ρ₂ ⊗ ρ₁`: equals `Pr[1 ← Dis(a, b, T)] - Pr[1 ← Dis(a, b, D(a))]`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s049",
+      "statement": "Two finite distributions at total variation distance `0` are identical.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s050",
+      "statement": "Auxiliary structural or interface lemma `infinitelyOften_and_eventuallyAtTop` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s051",
+      "statement": "Any negligible function is eventually strictly smaller than `1 / p(n)` for every `PosPoly` `p`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s052",
+      "statement": "Comparison lemma: if `0 ≤ f n ≤ g n` eventually and `g` is negligible, then `f` is negligible.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s053",
+      "statement": "`2 ^ (1 - n)` (i.e. `2^{-n + 1}` in Claim 3.6) is negligible.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s054",
+      "statement": "Auxiliary structural or interface lemma `klDiv₂_nonneg` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s055",
+      "statement": "Auxiliary structural or interface lemma `klDiv₂_pointDist` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s056",
+      "statement": "Auxiliary structural or interface lemma `klDiv₂_sub_eq_expect_log2_ratio` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s057",
+      "statement": "Auxiliary structural or interface lemma `klOpt_le` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s058",
+      "statement": "Auxiliary structural or interface lemma `le_klOpt_iff` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s059",
+      "statement": "Elementary bound `n ≤ 2 ^ n` for all `n`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s060",
+      "statement": "Auxiliary structural or interface lemma `le_two_rpow_iff_log2_le` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s061",
+      "statement": "Auxiliary structural or interface lemma `log2_div` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s062",
+      "statement": "Auxiliary structural or interface lemma `log2_le_log2` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s063",
+      "statement": "Auxiliary structural or interface lemma `log2_mul` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s064",
+      "statement": "Auxiliary structural or interface lemma `log2_one_div` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s065",
+      "statement": "Auxiliary structural or interface lemma `log2_two_rpow` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s066",
+      "statement": "Auxiliary structural or interface lemma `min_prefixMin_snoc_le` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s067",
+      "statement": "Auxiliary structural or interface lemma `not_eventuallyAtTop_iff` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s068",
+      "statement": "Auxiliary structural or interface lemma `not_infinitelyOften_iff` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s069",
+      "statement": "Separation of `nuQPRG_instance G` distributions: for `n ≥ 1`, if `SD(Gen(1ⁿ, μ), U_n) > 1 / n` and `SD(D(1ⁿ, encode(μ, b)), D(1ⁿ, h)) ≤ 1 / n`, then `h = encode(μ, b)` (Eqs. (119)–(122)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s070",
+      "statement": "Auxiliary structural or interface lemma `packNuOut_injective` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s071",
+      "statement": "Auxiliary structural or interface lemma `prefixExtSet_nonempty` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s072",
+      "statement": "Auxiliary structural or interface lemma `prefixMin_le_of_mem` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s073",
+      "statement": "Auxiliary structural or interface lemma `prob_mapDist` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s074",
+      "statement": "Auxiliary structural or interface lemma `sdOpt_le` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s075",
+      "statement": "Auxiliary structural or interface lemma `sdOpt_nonneg` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s076",
+      "statement": "Standard averaging argument (used in Lemma 3.4, Eq. (33) → (34)): if `E_p[f] ≥ 1 - a · b` with `f ≤ 1`, `a > 0`, and `b > 0`, then `Pr_p[f ≥ 1 - b] ≥ 1 - a`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s077",
+      "statement": "Auxiliary structural or interface lemma `trialDiscrepancy_mem_Icc` supporting the QDistHard25 formalization.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s078",
+      "statement": "TV distance equals `1` for distributions with disjoint supports.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s079",
+      "statement": "TV distance is preserved by injective pushforward `mapDist f`.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Claim 3.7 (Eqs. (30), (56)–(58)) uses the literal Vrfy acceptance threshold SD(D(z*), D(h)) <= 3/(2 epsilon), which fails to guarantee SD(D(z), D(h)) <= 1/epsilon when SD(D(z), D(z*)) <= 1/(2 epsilon).",
+      "source": {
+        "locator": "Section 3.1, Lemma 3.4, Eq. (30) and Claim 3.7 Eqs. (56)–(58), pp. 13–17",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2507.01292v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Eq. (57) writes SD(D(z), D(h)) <= SD(D(z*), D(h)) - SD(D(z), D(z*)), reversing the sign of the triangle inequality; the valid bound is SD(D(z), D(h)) <= SD(D(z), D(z*)) + SD(D(z*), D(h)) <= 1/(2 epsilon) + 3/(2 epsilon) = 2/epsilon. For every epsilon >= 2, Bernoulli distributions pZ = Bern(0), pStar = Bern(1/(3 epsilon)), pH = Bern(3/(2 epsilon)) satisfy SD(pZ, pStar) = 1/(3 epsilon) < 1/(2 epsilon) and SD(pStar, pH) = 7/(6 epsilon) < 3/(2 epsilon) (so literal Vrfy accepts), yet SD(pZ, pH) = 3/(2 epsilon) > 1/epsilon. Tightening the Vrfy threshold in Eq. (30) to 1/(2 epsilon) preserves Samp, t(n) = 16 epsilon^2 n, and completeness >= 1 - 2^{1-n} (Claim 3.6), while restoring soundness SD(D(z), D(h)) <= 1/epsilon (repaired_claim3_7_soundness, lemma3_4_owpuzz_correct, lemma3_4_proper_qdl_implies_weak_owpuzz)."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_7_literal_threshold_counterexample",
+          "file": "QatlibQuantumMachineLearning/Papers/QDistHard25/ProperOWPuzz.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [],
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Quantitative information-theoretic and cryptographic reductions for quantum distribution learning (Sections 3-5 and Appendix A).",
-      "boundary": "Formalizes the exact distributional OWPuzz <-> average-case proper QDL equivalence (Theorem 3.3, Lemmas 3.4-3.5), Markov high-probability conversion, Claim 3.6 t-sample TV bound, exact KL-agnostic QDL <-> QMLE equivalence (Theorem 4.4, Lemmas 4.7-4.8), self-contained Pinsker inequality (in Concepts.Probability.FiniteDistDivergence), Lemma 4.5 Bernoulli gamma-gap PP separation (>= 8 gamma^2), pairwise and finite-class Yatracos/Scheffe 3-approximation, Claim 5.18 ratio-separated mass gap, Appendix A Eqs. (257)-(262) approximate Scheffe distinguisher advantage, and Theorems 5.11-5.12 sampling-separation transfers. Uniform polynomial-time Turing/QPT circuit complexity models and post-selected BQP/PostBQP simulation subroutines remain outside this edition.",
+      "target": "Cryptographic and complexity-theoretic reductions for quantum and classical distribution learning across Sections 2–5 and Appendices A–B (Lemma 2.1; Theorem 3.3, Remark 3.2, Lemmas 3.4–3.5, Claims 3.6–3.13, Theorem 3.16; Theorem 4.4, Remark 4.3, Lemmas 4.5, 4.7–4.8, Claim 4.9, Theorem 4.12; Theorems 5.3–5.4, 5.9, 5.11–5.13, Corollaries 5.5–5.6, Remark 5.10, Claims 5.14–5.18).",
+      "boundary": "All mathematical reductions, concentration lemmas, binary-search prefix learners, and asymptotic equivalence proofs of Sections 2–5 and Appendices A–B are formalized over finite bitstring distributions, PosPoly, IsNegligible, EventuallyAtTop, and InfinitelyOften. Remaining boundaries: (1) Claim 3.7's literal Vrfy threshold 3/(2 epsilon) is refuted by Erratum e001 and replaced by the sound 1/(2 epsilon) threshold preserving Samp and completeness; (2) uniform Turing/QPT circuit runtime classes and cited external theorems (Thms 2.13–2.18 [CGG24, KT24], [HN23], Lemma 4.6 [HH24], Stockmeyer Thm 2.3, [FR99] Thms A.1–A.2, [KT25] Thms 5.1–5.2, and oracle-collapse simulations) are modeled as explicit typed interface hypotheses (Section3Model, Section4Model, MultEstimator, SampleRealization, ExactPPDistinguisher); (3) Theorem 5.3/Claim 5.15 uses sample polynomial 256 n^2 epsilon^2 (n + 1 + delta) (adjusting the source proof's internal constant 100 for [-1, 1] range width 2), and Theorem 5.4 reuses the Opt_n-free binary-search prefix learner.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_iff_average_proper_qdl",
-          "coverage": "full",
-          "note": "Exact DistOWPuzz <-> average-case proper QDL equivalence (Theorem 3.3, Lemmas 3.4-3.5)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
-          "coverage": "full",
-          "note": "Exact Claim 3.6 t-sample i.i.d. product TV stability bound."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_agnostic_iff_qmle_approx",
-          "coverage": "full",
-          "note": "Exact KL-agnostic QDL <-> QMLE equivalence (Theorem 4.4, Lemmas 4.7-4.8)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.pp_gap_to_qmle_separation",
-          "coverage": "full",
-          "note": "Exact Lemma 4.5 Bernoulli gamma-gap KL separation (>= 8 gamma^2)."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner",
-          "coverage": "full",
-          "note": "Exact Yatracos/Scheffe 3-approximation bound over finite hypothesis classes."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim518_ratioSeparated_mass_gap",
-          "coverage": "full",
-          "note": "Exact Claim 5.18 ratio-separated set mass gap."
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.agnosticSDLearnable_of_oracle_sim",
+          "coverage": "partial_support",
+          "note": "Oracle-simulation transfer lemma preserving AgnosticSDLearnable under 1/(2 eta) TV simulation."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.approx_scheffe_distinguisher_advantage",
           "coverage": "full",
-          "note": "Exact Appendix A Eqs. (257)-(262) approximate Scheffe distinguisher advantage."
+          "note": "Eqs. (257)–(262): distinguishing advantage of an approximate Scheffe classifier."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.avg_proper_qdl_hard_implies_agnostic_sd_hard",
+          "coverage": "full",
+          "note": "Appendix B bridge: average-case proper distribution learning hardness directly implies agnostic SD hardness for the underlying keyed sampler against the same learner class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.binarySearchBit_spec",
+          "coverage": "partial_support",
+          "note": "Binary search subroutine specification for selecting the smaller of two prefix discrepancy minima within 1 / (8 n epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_10_distinguisher_on_gen",
+          "coverage": "full",
+          "note": "Claim 3.10 (Eqs. (78)–(83), (105)–(115)): distinguisher B accepts t(n) i.i.d. samples from Gen(1^n, mu*) with high probability under a proper learner."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_11_distinguisher_on_unif",
+          "coverage": "full",
+          "note": "Claim 3.11 (Eqs. (84)–(89), (116)–(130)): distinguisher B rejects t(n) i.i.d. samples from U_n with high probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_12_bad_mu_check_le",
+          "coverage": "full",
+          "note": "Claim 3.12 (Eqs. (90)–(93)): if TV(D(mu, 0), D(mu, 1)) >= 1/n, the distinguisher check fails on wrong keys with probability <= 2 / n^{100}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_13_all_pairs_good",
+          "coverage": "full",
+          "note": "Claim 3.13 (Eqs. (94)–(104)): union bound over all mu in [n] showing all pairs pass the consistency check with probability >= 1 - 1 / n^{98}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_6_mle_accuracy",
+          "coverage": "full",
+          "note": "Claim 3.6 (Eqs. (32)–(33)): with t = 16 epsilon^2 n i.i.d. samples from D(z), evalMLE outputs z* with TV(D(z), D(z*)) <= 1 / (2 epsilon) with probability >= 1 - 2^{1 - n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_8_iid_tv_amplification",
+          "coverage": "full",
+          "note": "Claim 3.8 (Eqs. (34)–(37), (43)–(55)): if TV(p, q) >= 1 / (2 epsilon), then t = 16 epsilon^2 n i.i.d. samples satisfy TV(p^{otimes t}, q^{otimes t}) >= 1 - 2^{1 - 2n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_9_likelihood_dominance_prob",
+          "coverage": "full",
+          "note": "Claim 3.9 (Eqs. (38)–(42)): for any two finite distributions p, q, Pr_{x ~ p}[p(x) >= q(x)] >= 1 - TV(p, q)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim4_9_uniform_log_likelihood_transfer",
+          "coverage": "full",
+          "note": "Claim 4.9 (Eqs. (164)–(180)): with t = 1000 m^2 epsilon^2 (n + 1 + (2 delta + 1)) i.i.d. samples from T, uniform Hoeffding concentration (Lemma 2.1) transfers empirical log-likelihood optimality on the product sampler to population KL-agnostic optimality with probability >= 1 - 1/(2 delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim518_ratioSeparated_mass_gap",
+          "coverage": "full",
+          "note": "Claim 5.18 (Eqs. (267)–(269)): ratio-separated set mass gap p(S_gamma) - q(S_gamma) >= TV(p, q) - gamma."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_14_prefix_learner_discrepancy",
+          "coverage": "restricted",
+          "note": "Claim 5.14 (Eqs. (213)–(239)): with probability >= 1 - 1/delta, the binary-search prefix learner outputs a hypothesis whose true Scheffe discrepancy exceeds the optimum by at most 1/(2 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_15_uniform_concentration",
+          "coverage": "restricted",
+          "note": "Claim 5.15 (Eqs. (216)–(222), (240)–(247)): with t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) i.i.d. samples (adjusting the proof-internal constant from 100 to 256 to account for [-1, 1] width 2), empirical discrepancies concentrate uniformly within 1/(8 n epsilon) over all 4^n key pairs with probability >= 1 - 1/delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_16_ratio_set_accept",
+          "coverage": "full",
+          "note": "Claim 5.16 (Eqs. (255)–(256), (263)–(266)): on ratio-separated points p(x) >= (1 + 1/(8 epsilon)) q(x), estDistinguisher accepts with probability >= 1 - 1/(250 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_17_reverse_set_reject",
+          "coverage": "full",
+          "note": "Claim 5.17 (Eqs. (255)–(256), (270)–(272)): on reverse points p(x) <= q(x), estDistinguisher accepts with probability <= 1/(250 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_5_np_sub_bpp",
+          "coverage": "restricted",
+          "note": "Corollary 5.5: combining Theorem 5.3 with Sigma^P_3 <= BPP oracle simulation yields PPT agnostic classical distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_6_pp_sub_bqp",
+          "coverage": "restricted",
+          "note": "Corollary 5.6: combining Theorem 5.4 with Sigma^{PP}_2 <= BQP oracle simulation yields QPT agnostic quantum distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_iff_average_proper_qdl",
+          "coverage": "restricted",
+          "note": "Exact finite-key bidirectional equivalence between distributional OWPuzz breaking and average-case proper QDL."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.distOWPuzz_inverter_gives_proper_qdl",
+          "coverage": "restricted",
+          "note": "Finite-key contrapositive direction: DistOWPuzz inverter yields average-case proper QDL."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner",
+          "coverage": "partial_support",
+          "note": "Existence of an optimal Yatracos/Scheffe tournament minimizer achieving 3 * opt + 2 eta over M + 1 hypotheses."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.four_mul_le_log_bernoulli_odds",
+          "coverage": "partial_support",
+          "note": "Analytic inequality 4 gamma <= log((1/2 + gamma) / (1/2 - gamma)) for 0 <= gamma < 1/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_lower_interval",
+          "coverage": "partial_support",
+          "note": "Lower one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_two_sided_interval",
+          "coverage": "partial_support",
+          "note": "Two-sided Hoeffding tail bound <= 2 exp(-2 T epsilon^2 / (b - a)^2) for i.i.d. samples in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_upper_interval",
+          "coverage": "partial_support",
+          "note": "Upper one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_classical_qdl_impossible_of_samp_separation",
+          "coverage": "restricted",
+          "note": "Quantitative obstruction: sampling separation rules out improper classical learning within TV error alpha."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_hardness_implies_proper_hardness",
+          "coverage": "full",
+          "note": "Theorem 3.16 direction (4) => (3): average-case hardness of improper classical distribution learning implies average-case hardness of proper classical distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_agnostic_iff_qmle_approx",
+          "coverage": "restricted",
+          "note": "Exact population-level equivalence between epsilon-approximate KL-agnostic distribution learning and QMLE."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_small_implies_tv_le_sqrt",
+          "coverage": "partial_support",
+          "note": "Pinsker TV transfer TV(p, q) <= sqrt(epsilon / 2) from KL(p || q) <= epsilon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding",
+          "coverage": "full",
+          "note": "Lemma 2.1 (Eqs. (12)–(13)): uniform Hoeffding concentration over any nonempty finite family in [0, M] with T >= (M^2 / (2 epsilon^2)) ln(2 |I| / delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding_interval",
+          "coverage": "generalization",
+          "note": "Lemma 2.1 general interval form: uniform Hoeffding concentration over any finite family taking values in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_owpuzz_correct",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 correctness (Eqs. (29)–(33)): with repaired Vrfy threshold 1/(2 epsilon) and t = 16 epsilon^2 n, the constructed OWPuzz achieves negligible error <= 2^{1 - n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_proper_qdl_implies_weak_owpuzz",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 asymptotic reduction: average-case proper DL hardness with parameters (epsilon, delta) implies (1 - 1/(9 delta^2))-secure weak OWPuzzs (using repaired Vrfy threshold 1/(2 epsilon)), parametric in the learner class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_security_step",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 finite-n security reduction: any OWPuzz adversary breaking the repaired construction with probability > 1 - 1/(9 delta^2) yields a proper learner succeeding with probability > 1 - 1/delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_5_nuQPRG_implies_proper_qdl",
+          "coverage": "full",
+          "note": "Lemma 3.5 (Eqs. (66)–(130)): any secure NuQPRG yields average-case hardness of proper distribution learning with epsilon(n) = max 1 n and delta(n) = (max 1 n)^{100}, parametric in the learner/distinguisher class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_pp_ne_bqp_implies_qmle_hardness",
+          "coverage": "restricted",
+          "note": "Lemma 4.5 asymptotic reduction: any language in PostClass \\ BaseClass yields worst-case QMLE hardness (epsilon = 1, delta = 6), parametric in the solver/decider class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_qmle_decides_postBQP",
+          "coverage": "full",
+          "note": "Lemma 4.5 (Eqs. (141)–(149)): a (1, 1/6)-approximate QMLE solver for postBQPToSampler B decides L with bounded error >= 2/3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_mixWeight_bounds",
+          "coverage": "partial_support",
+          "note": "Lemma 4.7 mixture weight p_n bounds (1/2 <= p_n <= 1) for uniform smoothing."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_point_kl_to_mle_ratio",
+          "coverage": "full",
+          "note": "Lemma 4.7 (Eqs. (151)–(158)): on point-mass targets delta_x, (1/(2 epsilon))-approximate KL-agnostic optimality for the smoothed sampler implies (1/epsilon)-approximate QMLE likelihood ratio for the original sampler."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_qmle_to_kl_agnostic",
+          "coverage": "restricted",
+          "note": "Lemma 4.7 asymptotic reduction: worst-case QMLE hardness implies worst-case KL-agnostic QDL hardness (strictly positive smoothed sampler), parametric in the learner/solver class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_smoothedSampler_pos",
+          "coverage": "partial_support",
+          "note": "Lemma 4.7 strict positivity bound >= 2^{-(m(n)+1)} for every output of the smoothed keyed sampler."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_8_kl_agnostic_to_qmle",
+          "coverage": "restricted",
+          "note": "Lemma 4.8 asymptotic reduction: worst-case KL-agnostic QDL hardness implies worst-case QMLE hardness on the t-fold product sampler, parametric in the learner/solver class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.postBQPToSampler_prob_eq",
+          "coverage": "full",
+          "note": "Lemma 4.5 (Eq. (143)): exact output probability formula of the keyed sampler constructed from a PostBQP algorithm."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.pp_gap_to_qmle_separation",
+          "coverage": "restricted",
+          "note": "Bernoulli gamma-gap KL separation >= 8 gamma^2 underlying PP-to-QMLE hardness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_breaks_distOWPuzz",
+          "coverage": "restricted",
+          "note": "Finite-key contrapositive direction: average-case proper QDL breaks DistOWPuzz."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.proper_qdl_markov_error_event",
+          "coverage": "partial_support",
+          "note": "Markov high-probability conversion from average conditional TV error to failure probability <= epsilon / delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark3_2_io_proper_qdl_implies_io_weak_owpuzz",
+          "coverage": "restricted",
+          "note": "Remark 3.2 infinitely-often refinement of Lemma 3.4: i.o. average-case proper DL hardness implies i.o. weak OWPuzzs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_kl_agnostic_to_qmle",
+          "coverage": "restricted",
+          "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.8."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_qmle_to_kl_agnostic",
+          "coverage": "restricted",
+          "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.7."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ioBQP_three_way_equiv",
+          "coverage": "restricted",
+          "note": "Remark 4.3 ioBQP three-way equivalence (PostClass \\ IOBaseClass nonempty <-> ExistsKLAgnosticHardAE <-> ExistsQMLEHardAE) over Section4Model."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_pp_ne_iobqp_implies_ae_qmle_hardness",
+          "coverage": "restricted",
+          "note": "Remark 4.3 refinement of Lemma 4.5: PostClass \\ IOBaseClass implies all-sufficiently-large worst-case QMLE hardness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.repaired_claim3_7_soundness",
+          "coverage": "restricted",
+          "note": "Repaired Claim 3.7: tightening the Eq. (30) Vrfy acceptance threshold from the refuted literal 3/(2 epsilon) (Erratum e001) to 1/(2 epsilon) restores soundness TV(D(z), D(h)) <= 1/epsilon while keeping Samp, t = 16 epsilon^2 n, and completeness >= 1 - 2^{1-n} unchanged."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sampBQP_separation_from_agnostic_hardness",
+          "coverage": "restricted",
+          "note": "Quantitative finite-class Scheffe tournament transfer from classical simulation to agnostic learning error 3 opt + 4 eps_sim + 2 eta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
+          "coverage": "partial_support",
+          "note": "t-sample i.i.d. product TV upper bound TV(p^{otimes t}, q^{otimes t}) <= t * TV(p, q)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_discrepancy_to_agnostic_sd_bound",
           "coverage": "full",
-          "note": "Exact Theorem 5.12 quantitative Scheffe tournament transfer from classical simulation."
+          "note": "Eqs. (207)–(212): translating an approximate Scheffe discrepancy bound to TV(T, D(h)) <= 3 Opt + 1/epsilon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_pairwise_winner_bound",
+          "coverage": "partial_support",
+          "note": "Pairwise Scheffe 3-approximation error bound with empirical estimation noise eta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_yatracos_three_approx",
+          "coverage": "partial_support",
+          "note": "Yatracos/Scheffe minimum-distance 3-approximation bound over finite hypothesis classes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3AgnosticLearner_correct",
+          "coverage": "restricted",
+          "note": "Unified agnostic SD learning guarantee (3 Opt + 1/epsilon with probability >= 1 - 1/delta) for sigma3AgnosticLearner given SampleRealization and ApproxScheffeRealization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3PrefixDet_spec",
+          "coverage": "full",
+          "note": "Deterministic Sigma^P_3 prefix-selection learner outputs a key within 1/(4 epsilon) of the minimum empirical discrepancy across all 2^n keys."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_16_classical_four_way_equiv",
+          "coverage": "restricted",
+          "note": "Theorem 3.16 classical four-way equivalence OWF <-> Classical OWPuzz <-> Proper Classical DL Hardness <-> Improper Classical DL Hardness over Section3Model with external [CGG24]/[KT24]/[HN23] bridges."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_3_owpuzz_iff_average_proper_qdl",
+          "coverage": "restricted",
+          "note": "Theorem 3.3 (Eqs. (26)–(130)): over Section3Model and external Theorems 2.16 [CGG24] & 2.18 [KT24, CGG24], OWPuzz existence is equivalent to average-case proper QDL hardness (with repaired Claim 3.7 threshold)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_12_classical_three_way_equiv",
+          "coverage": "restricted",
+          "note": "Theorem 4.12 classical three-way equivalence (NP \\ BPP nonempty <-> Agnostic Classical KL DL Hardness <-> Worst-Case Classical MLE Hardness) over Section4Model given Stockmeyer approximate counting."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_4_pp_ne_bqp_iff_kl_agnostic_iff_qmle",
+          "coverage": "restricted",
+          "note": "Theorem 4.4 three-way equivalence (PostClass \\ BaseClass nonempty <-> ExistsKLAgnosticHard <-> ExistsQMLEHard) over Section4Model given external Lemma 4.6 [HH24]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_11_assumption5_7_implies_samp_sep",
+          "coverage": "restricted",
+          "note": "Theorem 5.11 (Eqs. (186)–(191)): Assumption 5.7 (agnostic QDL hardness against PPT^{Sigma^P_3}) combined with Theorem 5.3 implies SampBQP != SampBPP."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_12_pp_blackbox_implies_samp_sep",
+          "coverage": "restricted",
+          "note": "Theorem 5.12 (Eqs. (192)–(193)): black-box PPT PP-hardness of agnostic QDL (Assumption 5.8) plus PP not contained in BPP^{Sigma^P_3} implies SampBQP != SampBPP."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_13_approx_scheffe_distinguisher",
+          "coverage": "full",
+          "note": "Theorem 5.13 (Eqs. (253)–(262)): from any (1/(500 epsilon))-accurate multiplicative probability estimator (Stockmeyer), estDistinguisher achieves approximate Scheffe distinguishing advantage within (1 + 1/(4 epsilon)) factor plus 1/(4 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_3_sigma3_agnostic_classical_dl",
+          "coverage": "restricted",
+          "note": "Theorem 5.3 (Section 5.1 & 5.3): explicit PPT^{Sigma^P_3} prefix learner achieves agnostic classical distribution learning w.r.t. statistical distance using t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) samples given SampleRealization and Stockmeyer MultEstimator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_4_sigma2PP_agnostic_quantum_dl",
+          "coverage": "restricted",
+          "note": "Theorem 5.4 (Section 5.1 & Appendix A): explicit Opt_n-free PPT^{Sigma^{PP}_2} binary-search prefix learner achieves agnostic quantum distribution learning w.r.t. statistical distance given exact B^{PP} SampleRealization (Thm A.2) and ExactPPDistinguisher (Thm A.1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_9_qaa_implies_assumption5_7",
+          "coverage": "restricted",
+          "note": "Theorem 5.9 & Remark 5.10 (Appendix B): QAA + PP not contained in BQP^{Sigma^P_3} + cited [KT25]/[CGG24] bridge through Definition B.1 + Lemma 3.5 yields agnostic QDL hardness against both QPT^{Sigma^P_3} (Remark 5.10) and PPT^{Sigma^P_3} (Assumption 5.7)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.yatracosScore_le",
+          "coverage": "partial_support",
+          "note": "Upper bound on the Yatracos score in terms of TV(D, H_i) + eta."
         }
       ]
     },
     "asymptotic": {
-      "rank": "C",
-      "target": "Quantitative scaling of TV, KL, and distinguishing errors across sample size t, gap gamma, and simulation error eps_sim.",
-      "boundary": "Establishes explicit non-asymptotic bounds t * TV(p, q), 8 gamma^2 KL separation, sqrt(epsilon / 2) Pinsker transfer, 3 * opt + 4 * eps_sim + 2 * eta Scheffe tournament error, and (1 - delta) * (TV(p, q) - gamma) - delta distinguisher advantage. Asymptotic polynomial-time security-parameter classes (negligible/inverse-polynomial families) are not encoded as complexity classes.",
+      "rank": "B",
+      "target": "Asymptotic polynomial/negligible security-parameter scaling, eventually-all vs infinitely-often quantifiers (Remarks 3.2 and 4.3), and sample-complexity scaling across Sections 2–5 and Appendices A–B.",
+      "boundary": "Explicit PosPoly, IsNegligible, EventuallyAtTop, and InfinitelyOften quantifiers are formalized across all Section 3, Section 4, Section 5, and Appendix A–B reductions, including t = 16 epsilon^2 n and 1/(9 delta^2) in Lemma 3.4, n^{100} in Lemma 3.5, t = 1000 m^2 epsilon^2 (n + 1 + 2 delta + 1) in Claim 4.9 / Lemma 4.8, t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) in Claim 5.15 / Theorems 5.3–5.4, and Lemma 2.1's (M^2 / (2 epsilon^2)) ln(2 |I| / delta). Concrete machine-level polynomial-time runtimes of PPT/QPT/oracle reductions remain abstracted inside Section3Model, Section4Model, and oracle-simulation parameters.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.agnosticSDLearnable_of_oracle_sim",
+          "coverage": "partial_support",
+          "note": "Oracle-simulation transfer lemma preserving AgnosticSDLearnable under 1/(2 eta) TV simulation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.avg_proper_qdl_hard_implies_agnostic_sd_hard",
           "coverage": "full",
-          "note": "Linear t-sample TV error growth."
+          "note": "Appendix B bridge: average-case proper distribution learning hardness directly implies agnostic SD hardness for the underlying keyed sampler against the same learner class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_10_distinguisher_on_gen",
+          "coverage": "full",
+          "note": "Claim 3.10 (Eqs. (78)–(83), (105)–(115)): distinguisher B accepts t(n) i.i.d. samples from Gen(1^n, mu*) with high probability under a proper learner."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_11_distinguisher_on_unif",
+          "coverage": "full",
+          "note": "Claim 3.11 (Eqs. (84)–(89), (116)–(130)): distinguisher B rejects t(n) i.i.d. samples from U_n with high probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_12_bad_mu_check_le",
+          "coverage": "full",
+          "note": "Claim 3.12 (Eqs. (90)–(93)): if TV(D(mu, 0), D(mu, 1)) >= 1/n, the distinguisher check fails on wrong keys with probability <= 2 / n^{100}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_13_all_pairs_good",
+          "coverage": "full",
+          "note": "Claim 3.13 (Eqs. (94)–(104)): union bound over all mu in [n] showing all pairs pass the consistency check with probability >= 1 - 1 / n^{98}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_6_mle_accuracy",
+          "coverage": "full",
+          "note": "Claim 3.6 (Eqs. (32)–(33)): with t = 16 epsilon^2 n i.i.d. samples from D(z), evalMLE outputs z* with TV(D(z), D(z*)) <= 1 / (2 epsilon) with probability >= 1 - 2^{1 - n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_8_iid_tv_amplification",
+          "coverage": "full",
+          "note": "Claim 3.8 (Eqs. (34)–(37), (43)–(55)): if TV(p, q) >= 1 / (2 epsilon), then t = 16 epsilon^2 n i.i.d. samples satisfy TV(p^{otimes t}, q^{otimes t}) >= 1 - 2^{1 - 2n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim4_9_uniform_log_likelihood_transfer",
+          "coverage": "full",
+          "note": "Claim 4.9 (Eqs. (164)–(180)): with t = 1000 m^2 epsilon^2 (n + 1 + (2 delta + 1)) i.i.d. samples from T, uniform Hoeffding concentration (Lemma 2.1) transfers empirical log-likelihood optimality on the product sampler to population KL-agnostic optimality with probability >= 1 - 1/(2 delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_14_prefix_learner_discrepancy",
+          "coverage": "restricted",
+          "note": "Claim 5.14 (Eqs. (213)–(239)): with probability >= 1 - 1/delta, the binary-search prefix learner outputs a hypothesis whose true Scheffe discrepancy exceeds the optimum by at most 1/(2 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_15_uniform_concentration",
+          "coverage": "restricted",
+          "note": "Claim 5.15 (Eqs. (216)–(222), (240)–(247)): with t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) i.i.d. samples (adjusting the proof-internal constant from 100 to 256 to account for [-1, 1] width 2), empirical discrepancies concentrate uniformly within 1/(8 n epsilon) over all 4^n key pairs with probability >= 1 - 1/delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_16_ratio_set_accept",
+          "coverage": "full",
+          "note": "Claim 5.16 (Eqs. (255)–(256), (263)–(266)): on ratio-separated points p(x) >= (1 + 1/(8 epsilon)) q(x), estDistinguisher accepts with probability >= 1 - 1/(250 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_17_reverse_set_reject",
+          "coverage": "full",
+          "note": "Claim 5.17 (Eqs. (255)–(256), (270)–(272)): on reverse points p(x) <= q(x), estDistinguisher accepts with probability <= 1/(250 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_5_np_sub_bpp",
+          "coverage": "restricted",
+          "note": "Corollary 5.5: combining Theorem 5.3 with Sigma^P_3 <= BPP oracle simulation yields PPT agnostic classical distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_6_pp_sub_bqp",
+          "coverage": "restricted",
+          "note": "Corollary 5.6: combining Theorem 5.4 with Sigma^{PP}_2 <= BQP oracle simulation yields QPT agnostic quantum distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_lower_interval",
+          "coverage": "partial_support",
+          "note": "Lower one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_two_sided_interval",
+          "coverage": "partial_support",
+          "note": "Two-sided Hoeffding tail bound <= 2 exp(-2 T epsilon^2 / (b - a)^2) for i.i.d. samples in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_upper_interval",
+          "coverage": "partial_support",
+          "note": "Upper one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_classical_qdl_impossible_of_samp_separation",
+          "coverage": "restricted",
+          "note": "Quantitative obstruction: sampling separation rules out improper classical learning within TV error alpha."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.improper_hardness_implies_proper_hardness",
+          "coverage": "full",
+          "note": "Theorem 3.16 direction (4) => (3): average-case hardness of improper classical distribution learning implies average-case hardness of proper classical distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.kl_small_implies_tv_le_sqrt",
+          "coverage": "partial_support",
+          "note": "Pinsker TV transfer TV(p, q) <= sqrt(epsilon / 2) from KL(p || q) <= epsilon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding",
+          "coverage": "full",
+          "note": "Lemma 2.1 (Eqs. (12)–(13)): uniform Hoeffding concentration over any nonempty finite family in [0, M] with T >= (M^2 / (2 epsilon^2)) ln(2 |I| / delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding_interval",
+          "coverage": "generalization",
+          "note": "Lemma 2.1 general interval form: uniform Hoeffding concentration over any finite family taking values in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_owpuzz_correct",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 correctness (Eqs. (29)–(33)): with repaired Vrfy threshold 1/(2 epsilon) and t = 16 epsilon^2 n, the constructed OWPuzz achieves negligible error <= 2^{1 - n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_proper_qdl_implies_weak_owpuzz",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 asymptotic reduction: average-case proper DL hardness with parameters (epsilon, delta) implies (1 - 1/(9 delta^2))-secure weak OWPuzzs (using repaired Vrfy threshold 1/(2 epsilon)), parametric in the learner class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_security_step",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 finite-n security reduction: any OWPuzz adversary breaking the repaired construction with probability > 1 - 1/(9 delta^2) yields a proper learner succeeding with probability > 1 - 1/delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_5_nuQPRG_implies_proper_qdl",
+          "coverage": "full",
+          "note": "Lemma 3.5 (Eqs. (66)–(130)): any secure NuQPRG yields average-case hardness of proper distribution learning with epsilon(n) = max 1 n and delta(n) = (max 1 n)^{100}, parametric in the learner/distinguisher class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_pp_ne_bqp_implies_qmle_hardness",
+          "coverage": "restricted",
+          "note": "Lemma 4.5 asymptotic reduction: any language in PostClass \\ BaseClass yields worst-case QMLE hardness (epsilon = 1, delta = 6), parametric in the solver/decider class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_qmle_decides_postBQP",
+          "coverage": "full",
+          "note": "Lemma 4.5 (Eqs. (141)–(149)): a (1, 1/6)-approximate QMLE solver for postBQPToSampler B decides L with bounded error >= 2/3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_point_kl_to_mle_ratio",
+          "coverage": "full",
+          "note": "Lemma 4.7 (Eqs. (151)–(158)): on point-mass targets delta_x, (1/(2 epsilon))-approximate KL-agnostic optimality for the smoothed sampler implies (1/epsilon)-approximate QMLE likelihood ratio for the original sampler."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_qmle_to_kl_agnostic",
+          "coverage": "restricted",
+          "note": "Lemma 4.7 asymptotic reduction: worst-case QMLE hardness implies worst-case KL-agnostic QDL hardness (strictly positive smoothed sampler), parametric in the learner/solver class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_smoothedSampler_pos",
+          "coverage": "partial_support",
+          "note": "Lemma 4.7 strict positivity bound >= 2^{-(m(n)+1)} for every output of the smoothed keyed sampler."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_8_kl_agnostic_to_qmle",
+          "coverage": "restricted",
+          "note": "Lemma 4.8 asymptotic reduction: worst-case KL-agnostic QDL hardness implies worst-case QMLE hardness on the t-fold product sampler, parametric in the learner/solver class."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.pp_gap_to_qmle_separation",
-          "coverage": "full",
-          "note": "Quadratic 8 gamma^2 KL gap scaling in the PP threshold parameter gamma."
+          "coverage": "restricted",
+          "note": "Bernoulli gamma-gap KL separation >= 8 gamma^2 underlying PP-to-QMLE hardness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark3_2_io_proper_qdl_implies_io_weak_owpuzz",
+          "coverage": "restricted",
+          "note": "Remark 3.2 infinitely-often refinement of Lemma 3.4: i.o. average-case proper DL hardness implies i.o. weak OWPuzzs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_kl_agnostic_to_qmle",
+          "coverage": "restricted",
+          "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.8."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_qmle_to_kl_agnostic",
+          "coverage": "restricted",
+          "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.7."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ioBQP_three_way_equiv",
+          "coverage": "restricted",
+          "note": "Remark 4.3 ioBQP three-way equivalence (PostClass \\ IOBaseClass nonempty <-> ExistsKLAgnosticHardAE <-> ExistsQMLEHardAE) over Section4Model."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_pp_ne_iobqp_implies_ae_qmle_hardness",
+          "coverage": "restricted",
+          "note": "Remark 4.3 refinement of Lemma 4.5: PostClass \\ IOBaseClass implies all-sufficiently-large worst-case QMLE hardness."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sampBQP_separation_from_agnostic_hardness",
-          "coverage": "full",
-          "note": "Explicit 3 * opt + 4 * eps_sim + 2 * eta error transfer."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "C",
-      "target": "Sample-complexity stability and hypothesis-comparison overhead for quantum distribution learning reductions.",
-      "boundary": "Formalizes the linear t-sample TV stability bound TV(p^{otimes t}, q^{otimes t}) <= t * TV(p, q) (Claim 3.6) and the finite-class pairwise Scheffe/Yatracos tournament structure over M + 1 candidate distributions. Concrete gate counts and post-selected QPT circuit runtimes are not formalized in this edition.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
-          "coverage": "full",
-          "note": "Exact linear t-sample TV stability bound (Claim 3.6)."
+          "coverage": "restricted",
+          "note": "Quantitative finite-class Scheffe tournament transfer from classical simulation to agnostic learning error 3 opt + 4 eps_sim + 2 eta."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
+          "coverage": "partial_support",
+          "note": "t-sample i.i.d. product TV upper bound TV(p^{otimes t}, q^{otimes t}) <= t * TV(p, q)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_discrepancy_to_agnostic_sd_bound",
+          "coverage": "full",
+          "note": "Eqs. (207)–(212): translating an approximate Scheffe discrepancy bound to TV(T, D(h)) <= 3 Opt + 1/epsilon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.scheffe_yatracos_three_approx",
+          "coverage": "partial_support",
+          "note": "Yatracos/Scheffe minimum-distance 3-approximation bound over finite hypothesis classes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3AgnosticLearner_correct",
           "coverage": "restricted",
-          "note": "Finite-class Scheffe/Yatracos tournament over M + 1 candidate laws."
+          "note": "Unified agnostic SD learning guarantee (3 Opt + 1/epsilon with probability >= 1 - 1/delta) for sigma3AgnosticLearner given SampleRealization and ApproxScheffeRealization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3PrefixDet_spec",
+          "coverage": "full",
+          "note": "Deterministic Sigma^P_3 prefix-selection learner outputs a key within 1/(4 epsilon) of the minimum empirical discrepancy across all 2^n keys."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_16_classical_four_way_equiv",
+          "coverage": "restricted",
+          "note": "Theorem 3.16 classical four-way equivalence OWF <-> Classical OWPuzz <-> Proper Classical DL Hardness <-> Improper Classical DL Hardness over Section3Model with external [CGG24]/[KT24]/[HN23] bridges."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_3_owpuzz_iff_average_proper_qdl",
+          "coverage": "restricted",
+          "note": "Theorem 3.3 (Eqs. (26)–(130)): over Section3Model and external Theorems 2.16 [CGG24] & 2.18 [KT24, CGG24], OWPuzz existence is equivalent to average-case proper QDL hardness (with repaired Claim 3.7 threshold)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_12_classical_three_way_equiv",
+          "coverage": "restricted",
+          "note": "Theorem 4.12 classical three-way equivalence (NP \\ BPP nonempty <-> Agnostic Classical KL DL Hardness <-> Worst-Case Classical MLE Hardness) over Section4Model given Stockmeyer approximate counting."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_4_pp_ne_bqp_iff_kl_agnostic_iff_qmle",
+          "coverage": "restricted",
+          "note": "Theorem 4.4 three-way equivalence (PostClass \\ BaseClass nonempty <-> ExistsKLAgnosticHard <-> ExistsQMLEHard) over Section4Model given external Lemma 4.6 [HH24]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_11_assumption5_7_implies_samp_sep",
+          "coverage": "restricted",
+          "note": "Theorem 5.11 (Eqs. (186)–(191)): Assumption 5.7 (agnostic QDL hardness against PPT^{Sigma^P_3}) combined with Theorem 5.3 implies SampBQP != SampBPP."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_12_pp_blackbox_implies_samp_sep",
+          "coverage": "restricted",
+          "note": "Theorem 5.12 (Eqs. (192)–(193)): black-box PPT PP-hardness of agnostic QDL (Assumption 5.8) plus PP not contained in BPP^{Sigma^P_3} implies SampBQP != SampBPP."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_13_approx_scheffe_distinguisher",
+          "coverage": "full",
+          "note": "Theorem 5.13 (Eqs. (253)–(262)): from any (1/(500 epsilon))-accurate multiplicative probability estimator (Stockmeyer), estDistinguisher achieves approximate Scheffe distinguishing advantage within (1 + 1/(4 epsilon)) factor plus 1/(4 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_3_sigma3_agnostic_classical_dl",
+          "coverage": "restricted",
+          "note": "Theorem 5.3 (Section 5.1 & 5.3): explicit PPT^{Sigma^P_3} prefix learner achieves agnostic classical distribution learning w.r.t. statistical distance using t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) samples given SampleRealization and Stockmeyer MultEstimator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_4_sigma2PP_agnostic_quantum_dl",
+          "coverage": "restricted",
+          "note": "Theorem 5.4 (Section 5.1 & Appendix A): explicit Opt_n-free PPT^{Sigma^{PP}_2} binary-search prefix learner achieves agnostic quantum distribution learning w.r.t. statistical distance given exact B^{PP} SampleRealization (Thm A.2) and ExactPPDistinguisher (Thm A.1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_9_qaa_implies_assumption5_7",
+          "coverage": "restricted",
+          "note": "Theorem 5.9 & Remark 5.10 (Appendix B): QAA + PP not contained in BQP^{Sigma^P_3} + cited [KT25]/[CGG24] bridge through Definition B.1 + Lemma 3.5 yields agnostic QDL hardness against both QPT^{Sigma^P_3} (Remark 5.10) and PPT^{Sigma^P_3} (Assumption 5.7)."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
       "reason": "The paper establishes cryptographic and complexity-theoretic reductions between distribution learning, OWPuzzs, PP, and SampBQP/SampBPP without specifying a concrete hardware gate compilation theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Explicit sample-complexity polynomials and verifier/oracle query parameters for Lemma 2.1, Lemma 3.4, Lemma 3.5, Lemmas 4.5 & 4.8, and Theorems 5.3–5.4.",
+      "boundary": "Sample counts are explicitly formalized as PosPoly witnesses: t = 16 epsilon^2 n (Claim 3.6 / Lemma 3.4), t = 1000 m^2 epsilon^2 (n + 1 + 2 delta + 1) (Claim 4.9 / Lemma 4.8), t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) (Claim 5.15 / Theorems 5.3–5.4, adjusting the proof-internal constant 100 for [-1, 1] width 2), and Lemma 2.1's exact logarithmic threshold. Concrete circuit gate counts and Turing-machine step counts are not modeled in this edition.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.binarySearchBit_spec",
+          "coverage": "partial_support",
+          "note": "Binary search subroutine specification for selecting the smaller of two prefix discrepancy minima within 1 / (8 n epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_10_distinguisher_on_gen",
+          "coverage": "full",
+          "note": "Claim 3.10 (Eqs. (78)–(83), (105)–(115)): distinguisher B accepts t(n) i.i.d. samples from Gen(1^n, mu*) with high probability under a proper learner."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_11_distinguisher_on_unif",
+          "coverage": "full",
+          "note": "Claim 3.11 (Eqs. (84)–(89), (116)–(130)): distinguisher B rejects t(n) i.i.d. samples from U_n with high probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_12_bad_mu_check_le",
+          "coverage": "full",
+          "note": "Claim 3.12 (Eqs. (90)–(93)): if TV(D(mu, 0), D(mu, 1)) >= 1/n, the distinguisher check fails on wrong keys with probability <= 2 / n^{100}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_13_all_pairs_good",
+          "coverage": "full",
+          "note": "Claim 3.13 (Eqs. (94)–(104)): union bound over all mu in [n] showing all pairs pass the consistency check with probability >= 1 - 1 / n^{98}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_6_mle_accuracy",
+          "coverage": "full",
+          "note": "Claim 3.6 (Eqs. (32)–(33)): with t = 16 epsilon^2 n i.i.d. samples from D(z), evalMLE outputs z* with TV(D(z), D(z*)) <= 1 / (2 epsilon) with probability >= 1 - 2^{1 - n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim3_8_iid_tv_amplification",
+          "coverage": "full",
+          "note": "Claim 3.8 (Eqs. (34)–(37), (43)–(55)): if TV(p, q) >= 1 / (2 epsilon), then t = 16 epsilon^2 n i.i.d. samples satisfy TV(p^{otimes t}, q^{otimes t}) >= 1 - 2^{1 - 2n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim4_9_uniform_log_likelihood_transfer",
+          "coverage": "full",
+          "note": "Claim 4.9 (Eqs. (164)–(180)): with t = 1000 m^2 epsilon^2 (n + 1 + (2 delta + 1)) i.i.d. samples from T, uniform Hoeffding concentration (Lemma 2.1) transfers empirical log-likelihood optimality on the product sampler to population KL-agnostic optimality with probability >= 1 - 1/(2 delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_14_prefix_learner_discrepancy",
+          "coverage": "restricted",
+          "note": "Claim 5.14 (Eqs. (213)–(239)): with probability >= 1 - 1/delta, the binary-search prefix learner outputs a hypothesis whose true Scheffe discrepancy exceeds the optimum by at most 1/(2 epsilon)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.claim5_15_uniform_concentration",
+          "coverage": "restricted",
+          "note": "Claim 5.15 (Eqs. (216)–(222), (240)–(247)): with t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) i.i.d. samples (adjusting the proof-internal constant from 100 to 256 to account for [-1, 1] width 2), empirical discrepancies concentrate uniformly within 1/(8 n epsilon) over all 4^n key pairs with probability >= 1 - 1/delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_5_np_sub_bpp",
+          "coverage": "restricted",
+          "note": "Corollary 5.5: combining Theorem 5.3 with Sigma^P_3 <= BPP oracle simulation yields PPT agnostic classical distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.corollary5_6_pp_sub_bqp",
+          "coverage": "restricted",
+          "note": "Corollary 5.6: combining Theorem 5.4 with Sigma^{PP}_2 <= BQP oracle simulation yields QPT agnostic quantum distribution learning."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.exists_scheffe_yatracos_learner",
+          "coverage": "partial_support",
+          "note": "Existence of an optimal Yatracos/Scheffe tournament minimizer achieving 3 * opt + 2 eta over M + 1 hypotheses."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_lower_interval",
+          "coverage": "partial_support",
+          "note": "Lower one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_two_sided_interval",
+          "coverage": "partial_support",
+          "note": "Two-sided Hoeffding tail bound <= 2 exp(-2 T epsilon^2 / (b - a)^2) for i.i.d. samples in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.hoeffding_iid_upper_interval",
+          "coverage": "partial_support",
+          "note": "Upper one-sided Hoeffding tail bound for i.i.d. samples of a function bounded in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding",
+          "coverage": "full",
+          "note": "Lemma 2.1 (Eqs. (12)–(13)): uniform Hoeffding concentration over any nonempty finite family in [0, M] with T >= (M^2 / (2 epsilon^2)) ln(2 |I| / delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma2_1_uniform_hoeffding_interval",
+          "coverage": "generalization",
+          "note": "Lemma 2.1 general interval form: uniform Hoeffding concentration over any finite family taking values in [a, b]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_owpuzz_correct",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 correctness (Eqs. (29)–(33)): with repaired Vrfy threshold 1/(2 epsilon) and t = 16 epsilon^2 n, the constructed OWPuzz achieves negligible error <= 2^{1 - n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_proper_qdl_implies_weak_owpuzz",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 asymptotic reduction: average-case proper DL hardness with parameters (epsilon, delta) implies (1 - 1/(9 delta^2))-secure weak OWPuzzs (using repaired Vrfy threshold 1/(2 epsilon)), parametric in the learner class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_4_security_step",
+          "coverage": "restricted",
+          "note": "Lemma 3.4 finite-n security reduction: any OWPuzz adversary breaking the repaired construction with probability > 1 - 1/(9 delta^2) yields a proper learner succeeding with probability > 1 - 1/delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma3_5_nuQPRG_implies_proper_qdl",
+          "coverage": "full",
+          "note": "Lemma 3.5 (Eqs. (66)–(130)): any secure NuQPRG yields average-case hardness of proper distribution learning with epsilon(n) = max 1 n and delta(n) = (max 1 n)^{100}, parametric in the learner/distinguisher class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_pp_ne_bqp_implies_qmle_hardness",
+          "coverage": "restricted",
+          "note": "Lemma 4.5 asymptotic reduction: any language in PostClass \\ BaseClass yields worst-case QMLE hardness (epsilon = 1, delta = 6), parametric in the solver/decider class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_5_qmle_decides_postBQP",
+          "coverage": "full",
+          "note": "Lemma 4.5 (Eqs. (141)–(149)): a (1, 1/6)-approximate QMLE solver for postBQPToSampler B decides L with bounded error >= 2/3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_7_qmle_to_kl_agnostic",
+          "coverage": "restricted",
+          "note": "Lemma 4.7 asymptotic reduction: worst-case QMLE hardness implies worst-case KL-agnostic QDL hardness (strictly positive smoothed sampler), parametric in the learner/solver class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.lemma4_8_kl_agnostic_to_qmle",
+          "coverage": "restricted",
+          "note": "Lemma 4.8 asymptotic reduction: worst-case KL-agnostic QDL hardness implies worst-case QMLE hardness on the t-fold product sampler, parametric in the learner/solver class."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark3_2_io_proper_qdl_implies_io_weak_owpuzz",
+          "coverage": "restricted",
+          "note": "Remark 3.2 infinitely-often refinement of Lemma 3.4: i.o. average-case proper DL hardness implies i.o. weak OWPuzzs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_kl_agnostic_to_qmle",
+          "coverage": "restricted",
+          "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.8."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ae_qmle_to_kl_agnostic",
+          "coverage": "restricted",
+          "note": "Remark 4.3 all-sufficiently-large variant of Lemma 4.7."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_ioBQP_three_way_equiv",
+          "coverage": "restricted",
+          "note": "Remark 4.3 ioBQP three-way equivalence (PostClass \\ IOBaseClass nonempty <-> ExistsKLAgnosticHardAE <-> ExistsQMLEHardAE) over Section4Model."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.remark4_3_pp_ne_iobqp_implies_ae_qmle_hardness",
+          "coverage": "restricted",
+          "note": "Remark 4.3 refinement of Lemma 4.5: PostClass \\ IOBaseClass implies all-sufficiently-large worst-case QMLE hardness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sample_product_tv_bound",
+          "coverage": "partial_support",
+          "note": "t-sample i.i.d. product TV upper bound TV(p^{otimes t}, q^{otimes t}) <= t * TV(p, q)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.sigma3AgnosticLearner_correct",
+          "coverage": "restricted",
+          "note": "Unified agnostic SD learning guarantee (3 Opt + 1/epsilon with probability >= 1 - 1/delta) for sigma3AgnosticLearner given SampleRealization and ApproxScheffeRealization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_16_classical_four_way_equiv",
+          "coverage": "restricted",
+          "note": "Theorem 3.16 classical four-way equivalence OWF <-> Classical OWPuzz <-> Proper Classical DL Hardness <-> Improper Classical DL Hardness over Section3Model with external [CGG24]/[KT24]/[HN23] bridges."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem3_3_owpuzz_iff_average_proper_qdl",
+          "coverage": "restricted",
+          "note": "Theorem 3.3 (Eqs. (26)–(130)): over Section3Model and external Theorems 2.16 [CGG24] & 2.18 [KT24, CGG24], OWPuzz existence is equivalent to average-case proper QDL hardness (with repaired Claim 3.7 threshold)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_12_classical_three_way_equiv",
+          "coverage": "restricted",
+          "note": "Theorem 4.12 classical three-way equivalence (NP \\ BPP nonempty <-> Agnostic Classical KL DL Hardness <-> Worst-Case Classical MLE Hardness) over Section4Model given Stockmeyer approximate counting."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem4_4_pp_ne_bqp_iff_kl_agnostic_iff_qmle",
+          "coverage": "restricted",
+          "note": "Theorem 4.4 three-way equivalence (PostClass \\ BaseClass nonempty <-> ExistsKLAgnosticHard <-> ExistsQMLEHard) over Section4Model given external Lemma 4.6 [HH24]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_3_sigma3_agnostic_classical_dl",
+          "coverage": "restricted",
+          "note": "Theorem 5.3 (Section 5.1 & 5.3): explicit PPT^{Sigma^P_3} prefix learner achieves agnostic classical distribution learning w.r.t. statistical distance using t = 256 (max 1 n)^2 epsilon^2 (n + 1 + delta) samples given SampleRealization and Stockmeyer MultEstimator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QDistHard25.theorem5_4_sigma2PP_agnostic_quantum_dl",
+          "coverage": "restricted",
+          "note": "Theorem 5.4 (Section 5.1 & Appendix A): explicit Opt_n-free PPT^{Sigma^{PP}_2} binary-search prefix learner achieves agnostic quantum distribution learning w.r.t. statistical distance given exact B^{PP} SampleRealization (Thm A.2) and ExactPPDistinguisher (Thm A.1)."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "b5a3d2ab6bb1a928dda1175058a937097ae59be6",
-    "note": "Independent review against arXiv:2507.01292v1 (sha256 bae6a226447dacf4de213f1372caf80ca5215173e5d21eb01d3c85c7a1c8301b). All core quantitative information-theoretic and statistical reduction steps of Sections 3, 4, 5, and Appendix A are proved end-to-end on finite probability distributions via the shared Concepts.Probability.FiniteDistDivergence library (including a self-contained derivative proof of Pinsker's inequality): DistOWPuzz <-> average-case proper QDL equivalence, Markov conversion, Claim 3.6 t-sample product bound, KL-agnostic <-> QMLE equivalence, Lemma 4.5 Bernoulli gamma-gap PP separation, Yatracos/Scheffe 3-approximation, Claim 5.18 ratio-separated mass gap, Eqs. (257)-(262) approximate Scheffe distinguisher advantage, and Theorems 5.11-5.12 sampling-separation transfers."
+    "library_commit": "b23dbaa90c5baa85bcc77d42a6823d36497e73bc",
+    "note": "Independent review against arXiv:2507.01292v1 (fresh qatlas PDF sha256 2fca142ab010f796ada3fc6b2618d4fe4abda649a2accbae8c17cb6ae25c21c5, verified layout/pixel-identical to archived bae6a226...). Formalizes all core reductions across Sections 2–5 and Appendices A–B (150 compiled declarations across 6 modules) over PosPoly, IsNegligible, EventuallyAtTop, and InfinitelyOften: Lemma 2.1, Section 3 (Theorem 3.3, Remark 3.2, Lemmas 3.4–3.5, Claims 3.6–3.13, Theorem 3.16), Section 4 (Theorem 4.4, Remark 4.3, Lemmas 4.5, 4.7–4.8, Claim 4.9, Theorem 4.12), Section 5 & Appendices A–B (Theorems 5.3–5.4, 5.9, 5.11–5.13, Corollaries 5.5–5.6, Remark 5.10, Claims 5.14–5.18, Definition B.1). Confirms Erratum e001 on Claim 3.7's literal 3/(2 epsilon) Vrfy threshold with an exact counterexample (s001) and repairs Lemma 3.4 via the 1/(2 epsilon) threshold. Uniform Turing/QPT runtime classes and cited external complexity theorems ([CGG24], [KT24], [HN23], [HH24], Stockmeyer, [FR99], [KT25]) remain explicit typed parameters; Claim 5.15 adjusts proof-internal constant 100 -> 256 for [-1, 1] width 2, and Theorem 5.4 uses Opt_n-free binary search. Score derived by score_paper.py: math=B, asymptotic=B, circuit=not_applicable, resource=B."
   }
 }

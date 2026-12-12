@@ -154,9 +154,9 @@ theorem signed_amplified_haar_variance [MeasurableSpace (Matrix.unitaryGroup (Bo
     signed_amp_ansatz_zero, Matrix.one_mulVec, amplified_trace_coefficient,
     zero_basis_generator_variance, mul_one, mul_div_assoc]
 
-/-- The two coefficients in the trace-bounded signed decomposition. -/
-noncomputable def signedAmplifiedWeight (r : Bool) : ℝ :=
-  (1 + (if r then -1 else 1) * Fintype.card (Bool × K)) / 2
+/-- The two coefficients reconstructing a scalar multiple of Pauli Z. -/
+noncomputable def signedReferenceWeight (a : ℝ) (r : Bool) : ℝ :=
+  (1 + (if r then -1 else 1) * a) / 2
 
 /-- The two system factors are the first-qubit Pauli Z and its negative. -/
 def signedAmplifiedFactor (r : Bool) : Matrix (Bool × K) (Bool × K) ℂ :=
@@ -165,10 +165,10 @@ def signedAmplifiedFactor (r : Bool) : Matrix (Bool × K) (Bool × K) ℂ :=
 omit [Nonempty K] in
 /-- The normalized signed coefficients reconstruct the full observable.
 Their Hermitian factors have zero trace and pair trace bounded by d. -/
-theorem signed_amplified_decomposition :
-    (∑ r, signedAmplifiedWeight (K := K) r) = 1 ∧
-    (∑ r, (signedAmplifiedWeight (K := K) r : ℂ) • signedAmplifiedFactor r) =
-      (signedAmplifiedObservable (K := K)) ∧
+theorem signed_amplified_decomposition (a : ℝ) :
+    (∑ r, signedReferenceWeight a r) = 1 ∧
+    (∑ r, (signedReferenceWeight a r : ℂ) • signedAmplifiedFactor r) =
+      (a : ℂ) • (signedAxisZ (K := K)) ∧
     (∀ r, (signedAmplifiedFactor (K := K) r).IsHermitian) ∧
     (∀ r, (signedAmplifiedFactor (K := K) r).trace = 0) ∧
     (∀ r s, ‖(signedAmplifiedFactor (K := K) r * signedAmplifiedFactor s).trace‖ ≤
@@ -176,14 +176,13 @@ theorem signed_amplified_decomposition :
   have hsq : (signedAxisZ (K := K)) * signedAxisZ = 1 := by
     rw [← pow_two, signed_axis_z_square]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp only [Fintype.sum_bool, signedAmplifiedWeight, Bool.false_eq_true, ite_false,
+  · simp only [Fintype.sum_bool, signedReferenceWeight, Bool.false_eq_true, ite_false,
       ite_true, one_mul, neg_one_mul]
     ring
   · rw [Fintype.sum_bool]
-    simp only [signedAmplifiedFactor, signedAmplifiedWeight, Bool.false_eq_true, ite_false,
+    simp only [signedAmplifiedFactor, signedReferenceWeight, Bool.false_eq_true, ite_false,
       ite_true, one_mul, neg_one_mul, smul_neg]
     rw [add_comm, ← sub_eq_add_neg, ← sub_smul]
-    unfold signedAmplifiedObservable
     congr 1
     push_cast
     ring
@@ -228,5 +227,111 @@ theorem signed_amplified_qubit_variance (m : ℕ)
       (∫ v, (g v)^2 ∂normalizedUnitaryHaar) - (∫ v, g v ∂normalizedUnitaryHaar)^2 := by
   simpa [Fintype.card_prod, Fintype.card_fun, pow_succ, mul_comm] using
     signed_amplified_haar_variance_ge_dimension (fun _ : Fin m => false)
+
+/-- The full training basis, with one input state at every basis index. -/
+def signedTrainingState (i : Bool × K) : Bool × K → ℂ := Pi.single i 1
+
+omit [Nonempty K] in
+/-- The training basis consists of unit vectors and spans the whole system. -/
+theorem signed_training_basis :
+    (∀ i : Bool × K, star (signedTrainingState i) ⬝ᵥ signedTrainingState i = 1) ∧
+    Submodule.span ℂ (Set.range (signedTrainingState (K := K))) = ⊤ := by
+  refine ⟨?_, ?_⟩
+  · intro i
+    simp [signedTrainingState, dotProduct, Pi.star_apply, Pi.single_apply, apply_ite]
+  · rw [show signedTrainingState (K := K) = ⇑(Pi.basisFun ℂ (Bool × K)) by
+      funext i
+      exact (Pi.basisFun_apply ℂ (Bool × K) i).symm]
+    exact (Pi.basisFun ℂ (Bool × K)).span_eq
+
+/-- A spanning ensemble uses a uniform training probability on its basis. -/
+noncomputable def signedTrainingWeight : ℝ := (Fintype.card (Bool × K) : ℝ)⁻¹
+
+omit [DecidableEq K] in
+/-- Uniform training probabilities are strictly positive and sum to one. -/
+theorem signed_training_probabilities :
+    0 < signedTrainingWeight (K := K) ∧
+    (∑ _i : Bool × K, signedTrainingWeight (K := K)) = 1 := by
+  have hcard : (0 : ℝ) < Fintype.card (Bool × K) := by exact_mod_cast Fintype.card_pos
+  refine ⟨inv_pos.mpr hcard, ?_⟩
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, signedTrainingWeight]
+  exact mul_inv_cancel₀ hcard.ne'
+
+/-- Amplify the observable at one basis state by d, and use zero
+observables at the other basis states. Uniform training averages
+therefore retain the chosen term in the cost. -/
+noncomputable def signedTrainingObservable (k : K) (i : Bool × K) :
+    Matrix (Bool × K) (Bool × K) ℂ :=
+  if i = (false, k) then (Fintype.card (Bool × K) : ℂ) • signedAmplifiedObservable else 0
+
+/-- For each training state the signed factors satisfy the same trace
+budget. The zero observable uses zero factors. -/
+def signedTrainingFactor (k : K) (i : Bool × K) (r : Bool) : Matrix (Bool × K) (Bool × K) ℂ :=
+  if i = (false, k) then signedAmplifiedFactor r else 0
+
+omit [Nonempty K] in
+/-- All observables in the spanning ensemble have signed decompositions
+with normalized coefficients and with the same component trace and pair bounds. -/
+theorem signed_training_observable_decomposition (k : K) :
+    let q := signedReferenceWeight ((Fintype.card (Bool × K) : ℝ)^2)
+    (∑ r, q r) = 1 ∧
+    (∀ i, (∑ r, (q r : ℂ) • signedTrainingFactor k i r) = signedTrainingObservable k i) ∧
+    (∀ i r, (signedTrainingFactor k i r).IsHermitian) ∧
+    (∀ i r, (signedTrainingFactor k i r).trace = 0) ∧
+    (∀ i j r s, ‖(signedTrainingFactor k i r * signedTrainingFactor k j s).trace‖ ≤
+      Fintype.card (Bool × K)) := by
+  dsimp only
+  obtain ⟨hw, hsum, hH, hTr, hPair⟩ :=
+    signed_amplified_decomposition (K := K) ((Fintype.card (Bool × K) : ℝ)^2)
+  refine ⟨hw, ?_, ?_, ?_, ?_⟩
+  · intro i
+    by_cases hi : i = (false, k)
+    · simpa [signedTrainingFactor, signedTrainingObservable, hi, signedAmplifiedObservable,
+        smul_smul, pow_two] using hsum
+    · simp [signedTrainingFactor, signedTrainingObservable, hi]
+  · intro i r
+    by_cases hi : i = (false, k) <;> simp [signedTrainingFactor, hi, hH]
+  · intro i r
+    by_cases hi : i = (false, k) <;> simp [signedTrainingFactor, hi, hTr]
+  · intro i j r s
+    by_cases hi : i = (false, k) <;> by_cases hj : j = (false, k)
+    · simpa only [signedTrainingFactor, hi, hj, ite_true] using hPair r s
+    all_goals simp [signedTrainingFactor, hi, hj]
+
+/-- Eq. (C3) specialized to scalar dilation and reference factors and
+the full uniform training basis. -/
+noncomputable def signedSpanningCost (k : K) (θ : ℝ) (V : Matrix.unitaryGroup (Bool × K) ℂ) : ℝ :=
+  ∑ i, signedTrainingWeight (K := K) *
+    learningCost (signedTrainingObservable k i) (pureDensity (signedTrainingState i))
+      (signedAmplifiedAnsatz θ) V
+
+/-- The cost of the spanning ensemble equals the amplified one-state
+cost for every circuit parameter and every target. -/
+theorem signed_spanning_cost_eq (k : K) (θ : ℝ) (V : Matrix.unitaryGroup (Bool × K) ℂ) :
+    signedSpanningCost k θ V =
+      learningCost signedAmplifiedObservable (pureDensity (signedZeroBasis k)) (signedAmplifiedAnsatz θ) V := by
+  unfold signedSpanningCost
+  rw [Finset.sum_eq_single (false, k)]
+  · have hcard : (0 : ℝ) < Fintype.card (Bool × K) := by exact_mod_cast Fintype.card_pos
+    simp only [signedTrainingObservable, ite_true, signedTrainingState, signedTrainingWeight]
+    unfold learningCost
+    rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul,
+      Complex.mul_re, Complex.natCast_re, Complex.natCast_im, zero_mul, sub_zero,
+      ← mul_assoc, inv_mul_cancel₀ hcard.ne', one_mul]
+    rfl
+  · intro i _ hi
+    simp [signedTrainingObservable, hi, learningCost]
+  · simp
+
+/-- The spanning training ensemble still has actual Haar gradient
+variance at least twice the dimension for one plus m system qubits. -/
+theorem signed_spanning_haar_qubit_variance (m : ℕ)
+    [MeasurableSpace (Matrix.unitaryGroup (Bool × (Fin m → Bool)) ℂ)]
+    [BorelSpace (Matrix.unitaryGroup (Bool × (Fin m → Bool)) ℂ)] :
+    let g := fun v => deriv (fun θ => signedSpanningCost (fun _ : Fin m => false) θ v) 0
+    (2 : ℝ) * 2^(m + 1) ≤
+      (∫ v, (g v)^2 ∂normalizedUnitaryHaar) - (∫ v, g v ∂normalizedUnitaryHaar)^2 := by
+  simp only [signed_spanning_cost_eq]
+  exact signed_amplified_qubit_variance m
 
 end QatlibQuantumMachineLearning.Papers.ScramblerGrad

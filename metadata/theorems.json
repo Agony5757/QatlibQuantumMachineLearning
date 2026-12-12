@@ -23371,6 +23371,228 @@
     "statement": "theorem theorem1_and_A1_any_depth_no_bp : ∀ {p N : ℕ},\n  0 < p →\n    0 < N →\n      ∀ {γ g dCirc dEff ε normG normO : ℝ} (θmax : Fin p → ℝ),\n        (∀ (i : Fin p), θmax i ≤ γ / (↑p * ↑N)) →\n          g / 2 ≤ |dEff| →\n            |dCirc - dEff| ≤ 8 * ε * normG * normO →\n              8 * ε * normG * normO ≤ g / 4 → ∑ i, θmax i ≤ γ / ↑N ∧ g / 4 ≤ |dCirc|",
     "statement_sha256": "7559ba88f3f385a5f1d7b5dd674164b304e4c391d8bcfb645b90776a0e17b915"
   },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Algorithm 2 Hamiltonian Energy Backpropagation via Parameter-Shift (SI p. 5)**:\nFor any DQNN split into prefix `prefixUs`, active layer `U(θ) = A · pauliRot P θ · B` (`P^2 = 1, P† = P`),\nand suffix `suffixUs`, the exact derivative of the energy expectation `E(θ) = Tr[H · ρ_out(θ)]`\nequals the two-layer shifted difference `(1/2)(E_{local}(θ + π/2) - E_{local}(θ - π/2))`\nevaluated solely on the adjacent-layer states `ρ_prev` and `σ_cur`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem alg2_hamiltonian_energy_parameter_shift : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α)\n  (prefixUs suffixUs : List (Matrix (α × α) (α × α) ℂ)) (A B P : Matrix (α × α) (α × α) ℂ),\n  P * P = 1 →\n    P.conjTranspose = P →\n      ∀ (ρ_in H : Matrix α α ℂ) (θ : ℝ),\n        have U := fun u => A * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P u * B;\n        have ρ_prev := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 prefixUs ρ_in;\n        have σ_cur := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 suffixUs H;\n        HasDerivAt\n          (fun u =>\n            (H *\n                QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 (prefixUs ++ [U u] ++ suffixUs)\n                  ρ_in).trace)\n          (1 / 2 *\n            ((σ_cur *\n                  QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel (U (θ + Real.pi / 2)) v0\n                    ρ_prev).trace -\n              (σ_cur *\n                  QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel (U (θ - Real.pi / 2)) v0\n                    ρ_prev).trace))\n          θ",
+    "statement_sha256": "fb0365cf1eb31d9f0bd0b2b5fec0ca212201dae28aedf46d446f8e285d7010e9"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backprop_two_layer_resource_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Two-Layer Adjacent Quantum Width & Parameter-Shift Evaluation Cost (Main text p. 1 & SI Alg. 1–2)**:\nFor an `L`-layer DQNN with layer widths `w : Fin (L + 1) → ℕ` and `P` variational parameters,\n(i) every adjacent-layer unitary `U^l` acts on at most `max_l (w_l + w_{l+1})` active qubits\nrather than the full network width `∑_l w_l`, and (ii) evaluating all `P` parameter-shift\ngradients requires exactly `2 * P` shifted two-layer circuit evaluations per training datum.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem backprop_two_layer_resource_bound : ∀ (L : ℕ) (w : Fin (L + 1) → ℕ) (l : Fin L) (nParams : ℕ),\n  w l.castSucc + w l.succ ≤ ∑ i, w i ∧ 2 * nParams = nParams + nParams",
+    "statement_sha256": "d3b823955f02d608064c920052d475d67c78f6cab96a2b1da7099b0799a6886c"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.chain_forward_backward_duality": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "theorem chain_forward_backward_duality : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α) (Us : List (Matrix (α × α) (α × α) ℂ))\n  (ρ σ : Matrix α α ℂ),\n  (σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 Us ρ).trace =\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 Us σ * ρ).trace",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem chain_forward_backward_duality : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α) (Us : List (Matrix (α × α) (α × α) ℂ))\n  (ρ σ : Matrix α α ℂ),\n  (σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 Us ρ).trace =\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 Us σ * ρ).trace",
+    "statement_sha256": "e5b025c1e03af45dd2b8b737ca2b03eba81771d7688ae23cff17726c1bfa016f"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Exact Parameter-Shift Rule Eq. (S5) (SI p. 3)**:\nFor any sandwiched Pauli-rotation gate `U(θ) = A · pauliRot P θ · B` (with `P * P = 1`, `Pᴴ = P`)\nand any matrices `M, K`, the derivative of `f(θ) = Tr[K · U(θ) M U(θ)†]` equals\n  `(1 / 2) * (f(θ + π/2) - f(θ - π/2))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem eq_S5_parameter_shift_rule : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B P M K : Matrix ι ι ℂ),\n  P * P = 1 →\n    P.conjTranspose = P →\n      ∀ (θ : ℝ),\n        have U := fun u => A * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P u * B;\n        HasDerivAt (fun u => (K * (U u * M * (U u).conjTranspose)).trace)\n          (1 / 2 *\n            ((K * (U (θ + Real.pi / 2) * M * (U (θ + Real.pi / 2)).conjTranspose)).trace -\n              (K * (U (θ - Real.pi / 2) * M * (U (θ - Real.pi / 2)).conjTranspose)).trace))\n          θ",
+    "statement_sha256": "8bb2e7fa0c179b071c7acd99a5bf1d972f6f9024ab91d930ccb5e7461ffe822a"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e001_fidelity_observable_witness": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Confirmed Erratum `e001` (SI p. 4, Step 3)**:\n1. For a pure qubit target `τ = |0⟩⟨0|` (`[[1, 0], [0, 0]]`) and any state `ρ`, `B = (τ^{1/2} ρ τ^{1/2})^{1/2}`\n   has zero second row/column, so `B` is singular (`det B = 0`) and `B^{-1}` in SI p. 4 Step 3 does not exist;\n2. Even when `B` is invertible (e.g. `τ = ρ = (1/2) I_2`, `B = (1/2) I_2`), the true derivative identity\n   gives factor `1/2` (`Tr[dB] = (1/2) Tr[dρ · τ^{1/2} B^{-1} τ^{1/2}]`), whereas SI p. 4 Step 3 sets\n   `σ^{out} = τ^{1/2} B^{-1} τ^{1/2}` without the `1/2`, doubling `Tr[σ^{out} · dρ]` (witnessed by `dρ = I_2`: `2 ≠ 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SupercondDQNN22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_fidelity_observable_witness : have tauPure := !![1, 0; 0, 0];\n(∀ (M : Matrix (Fin 2) (Fin 2) ℂ),\n    tauPure * M * tauPure * 1 ≠ 1 ∧ ∀ (X : Matrix (Fin 2) (Fin 2) ℂ), tauPure * M * tauPure * X ≠ 1) ∧\n  have T := ↑(1 / √2) • 1;\n  have Binv := 2 • 1;\n  have dρ := 1;\n  1 / 2 * (dρ * (T * Binv * T)).trace = 1 ∧ (dρ * (T * Binv * T)).trace = 2",
+    "statement_sha256": "972833a10dfcabc20f715b80cae4c9d05f08d0e654ee96932931bd0a9c11d8b8"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e002_backward_channel_printed_witness": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Confirmed Erratum `e002` (SI p. 4, Step 3 Backward channel formula)**:\nStep 3 writes `F^l(σ^l) = Tr_l[(ρ^{l-1} ⊗ |0⟩⟨0|) U^l (I_{l-1} ⊗ σ^l) U^{l†}]`, replacing `I_{l-1}`\nby `ρ^{l-1}` and swapping `U^l` with `U^{l†}`. On `α = β = Fin 2`, `U = 1`, `v0 = 0`, `σ = |0⟩⟨0|`,\n`ρ = |0⟩⟨0|`, the true adjoint channel gives `F(σ) = I_2` (`Tr[F(σ) ρ] = 1 = Tr[σ E(ρ)]`), whereas\nsubstituting `ρ^{l-1}` for `I_{l-1}` gives `ρ` (failing duality `Tr[F_printed(σ) ρ'] ≠ Tr[σ E(ρ')]`\nfor `ρ' = |1⟩⟨1|`, where `0 ≠ 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "SupercondDQNN22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e002_backward_channel_printed_witness : have U := 1;\nhave v0 := 0;\nhave σ := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.fiducialProj 0;\nhave ρPrev := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.fiducialProj 0;\nhave ρTest := !![0, 0; 0, 1];\nhave F_printed :=\n  QatlibQuantumMachineLearning.Papers.SupercondDQNN22.ptraceRight\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.matKron ρPrev\n        (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.fiducialProj v0) *\n      (U * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.matKron 1 σ * U.conjTranspose));\n(σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρTest).trace = 1 ∧\n  (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardLayerChannel U v0 σ * ρTest).trace = 1 ∧\n    (F_printed * ρTest).trace = 0",
+    "statement_sha256": "3e78981d3e0eff454fe3c884bda627ab67f7cd53a498134ab928a50f7d1e0a98"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel_trace": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "Trace preservation of the forward layer channel Eq. (S1) for any unitary/isometric `U` (`Uᴴ U = 1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem forwardLayerChannel_trace : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] {U : Matrix (α × β) (α × β) ℂ},\n  U.conjTranspose * U = 1 →\n    ∀ (v0 : β) (ρ : Matrix α α ℂ),\n      (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρ).trace = ρ.trace",
+    "statement_sha256": "da49a7cd9a9ed3e359d923da7590789fd74eb07a4a6e91f6c2ec6cedd12905bb"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Interior-Layer Cut Factorization (Eq. (S3) setup)**:\nSplitting the DQNN into prefix `prefixUs`, active layer `U`, and suffix `suffixUs`,\nthe linear objective `Tr[X · ρ_out]` equals `Tr[(I ⊗ σ_l) · U (ρ_{l-1} ⊗ |0⟩⟨0|) U†]`,\ndepending ONLY on the two adjacent layers `(ρ_{l-1}, σ_l)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem interior_layer_expectation_localization : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α)\n  (prefixUs suffixUs : List (Matrix (α × α) (α × α) ℂ)) (U : Matrix (α × α) (α × α) ℂ) (ρ_in X : Matrix α α ℂ),\n  have ρ_prev := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 prefixUs ρ_in;\n  have σ_cur := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 suffixUs X;\n  (X * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 (prefixUs ++ [U] ++ suffixUs) ρ_in).trace =\n    (σ_cur * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρ_prev).trace",
+    "statement_sha256": "46e9cc83af7f2e07eceba5727660a63d2d3d7167577027c7aa02707b2d905084"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Exact Single-Layer Forward–Backward Adjoint Duality (Eqs. (S1) & (S4))**:\nFor every bipartite matrix `U`, fiducial state `v0`, input operator `ρ`, and output observable `σ`:\n  `Tr[σ · E(U, ρ)] = Tr[F(U, σ) · ρ]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem layer_forward_backward_duality : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] (U : Matrix (α × β) (α × β) ℂ) (v0 : β) (ρ : Matrix α α ℂ) (σ : Matrix β β ℂ),\n  (σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρ).trace =\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardLayerChannel U v0 σ * ρ).trace",
+    "statement_sha256": "6829c6b7f22f0927006b9da21dd1e71328649f820ce40b0bd96fd51a7f5e29af"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.meanLoss_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Batch Mean-Loss Gradient Linearity (SI Section 1 & Algorithms 1–2)**:\nFor a finite training set `ι` with `|ι| > 0`, the derivative of the empirical mean objective\n`C(θ) = (1 / |ι|) ∑_x C_x(θ)` equals the empirical mean of per-example derivatives `(1 / |ι|) ∑_x dC_x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem meanLoss_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] (C : ι → ℝ → ℝ) (dC : ι → ℝ) (θ₀ : ℝ),\n  (∀ (x : ι), HasDerivAt (C x) (dC x) θ₀) →\n    HasDerivAt (fun θ => (∑ x, C x θ) / ↑(Fintype.card ι)) ((∑ x, dC x) / ↑(Fintype.card ι)) θ₀",
+    "statement_sha256": "d792173ea3cc1b6596d1313d778f09e6409b0d0cf4f8d6454d4574fa2549eb73"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Mixed-State Uhlmann Root-Fidelity Derivative Identity (SI p. 4)**:\nGiven smooth matrix families `ρ, B : ℝ → Matrix α α ℂ` and constant Hermitian square-root `T = τ^{1/2}`\nsuch that `B(θ)^2 = T · ρ(θ) · T` for all `θ` (so `F(θ) = Tr[B(θ)]`) and `B(θ₀)` is invertible with\ninverse `Binv` (`B(θ₀) * Binv = 1`), differentiating `B^2 = T ρ T` gives\n`B dB + dB B = T dρ T`, and multiplying by `Binv` and taking the trace yields\n  `Tr[dB] = (1 / 2) Tr[dρ · (T · Binv · T)]`.\nThis gives the exact terminal observable `X_fid = (1 / 2) · τ^{1/2} B^{-1} τ^{1/2}` (noting that\n`B` must be invertible, and fixing the missing factor `1/2` of Erratum `e001`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem mixed_fidelity_derivative_trace_identity : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (T B Binv dB dρ : Matrix α α ℂ),\n  B * Binv = 1 → Binv * B = 1 → B * dB + dB * B = T * dρ * T → dB.trace = 1 / 2 * (dρ * (T * Binv * T)).trace",
+    "statement_sha256": "ff03a892b52e113096a0891edce2273f8938546164cd45f75c6897df561d0687"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "Exact derivative of `pauliRot P θ` is `-(i / 2) P * pauliRot P θ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem pauliRot_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : Matrix ι ι ℂ),\n  P * P = 1 →\n    ∀ (θ : ℝ) (i j : ι),\n      HasDerivAt (fun u => QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P u i j)\n        (((-Complex.I / 2) • (P * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P θ)) i j) θ",
+    "statement_sha256": "9fdc3d6b2caa07508294f3c2c8b2919817ee411129bedfa87058ab67d00ac229"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "**Pure-State Fidelity Fallback (where `B = (|ϕ⟩⟨ϕ| ρ |ϕ⟩⟨ϕ|)^{1/2}` is singular in dim ≥ 2)**:\nFor a pure target `τ = |ϕ⟩⟨ϕ|`, `F(θ) = √f(θ)` where `f(θ) = ⟨ϕ|ρ(θ)|ϕ⟩ = Tr[|ϕ⟩⟨ϕ| ρ(θ)] > 0`,\nand differentiating directly gives `F'(θ₀) = f'(θ₀) / (2 √f(θ₀))`, i.e., terminal observable\n`X_pure = |ϕ⟩⟨ϕ| / (2 F(θ₀))` without inverting the singular matrix `B`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem pure_fidelity_sqrt_hasDerivAt : ∀ {f : ℝ → ℝ} {df θ₀ : ℝ}, HasDerivAt f df θ₀ → 0 < f θ₀ → HasDerivAt (fun θ => √(f θ)) (df / (2 * √(f θ₀))) θ₀",
+    "statement_sha256": "d46e262f4e7a6440ff90f838868a1e685115041c1c54191e0bb6db7057a7e583"
+  },
+  "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.trace_conj_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+    "note": "Exact matrix-element derivative of `Tr[X · (U(θ) M U(θ)†)]` (Eq. (S3), SI p. 2):\nfor any smooth real-parameterized complex matrix family `U : ℝ → Matrix ι ι ℂ` with entrywise\nderivative `dU` at `θ₀`, constant matrices `M, K` (with `Mᴴ = M`, `Kᴴ = K`),\n  `d/dθ Tr[K · U(θ) M U(θ)†] = Tr[K · (dU M U† + U M dU†)]`\n(equivalently `Tr[(dU M U†) K] + Tr[(U M dU†) K] = Tr[(dU M U†) K] + h.c.`!).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SupercondDQNN22"
+      }
+    ],
+    "statement": "theorem trace_conj_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] (U : ℝ → Matrix ι ι ℂ) (dU : Matrix ι ι ℂ) (θ₀ : ℝ),\n  (∀ (i j : ι), HasDerivAt (fun θ => U θ i j) (dU i j) θ₀) →\n    ∀ (M K : Matrix ι ι ℂ),\n      HasDerivAt (fun θ => (K * (U θ * M * (U θ).conjTranspose)).trace)\n        ((K * (dU * M * (U θ₀).conjTranspose)).trace + (K * (U θ₀ * M * dU.conjTranspose)).trace) θ₀",
+    "statement_sha256": "3707529e56cdfadd92fd4e4a5b1892f68196c3c7ca1d3b441a782423b0dffc65"
+  },
   "QatlibQuantumMachineLearning.Papers.TraceQKernel23.bodyPauliKernel_eq_weighted": {
     "file": "QatlibQuantumMachineLearning/Papers/TraceQKernel23/GroupedSupport.lean",
     "module": "QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedSupport",

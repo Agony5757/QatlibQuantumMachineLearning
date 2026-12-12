@@ -1,0 +1,363 @@
+{
+  "id": "SupercondDQNN22",
+  "title": "Deep quantum neural networks equipped with backpropagation on a superconducting processor",
+  "authors": [
+    "Xiaoxuan Pan",
+    "Zhide Lu",
+    "Weiting Wang",
+    "Ziyue Hua",
+    "Yifang Xu",
+    "Weikang Li",
+    "Weizhou Cai",
+    "Xuegang Li",
+    "Haiyan Wang",
+    "Yi-Pu Song",
+    "Chang-Ling Zou",
+    "Dong-Ling Deng",
+    "Luyan Sun"
+  ],
+  "year": "2022",
+  "venue": "arXiv:2212.02521v1",
+  "arxiv_id": "2212.02521",
+  "doi": "10.48550/arXiv.2212.02521",
+  "cite_key": "SupercondDQNN22",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2212.02521v1",
+    "version": "v1",
+    "sha256": "4bdca970b94db98edfcf1d7218f16c38a103b0d8fb4f1dbd375e8dd84d107a2e"
+  },
+  "summary": "Develops and experimentally demonstrates layered deep quantum neural network (DQNN) training via quantum backpropagation on a six-qubit superconducting processor. Formalizes the forward layer CPTP channel and trace preservation, single- and multi-layer Hilbert-Schmidt forward-backward duality, interior-layer expectation localization, the exact complex-matrix trace derivative Eq. (S3), Pauli-rotation parameter-shift rule Eq. (S5), mixed-state Uhlmann fidelity trace derivative (with repaired factor 1/2 and invertibility condition), pure-state fidelity derivative, batch mean-loss gradient linearity, Algorithm 2 Hamiltonian energy backpropagation, and two-layer active-qubit and parameter-shift evaluation resource bounds, together with confirmed witnesses for two Supplementary Information errata (e001 and e002). Hardware experimental measurements on the six-qubit processor are outside the formal mathematical claims.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Main text Fig. 1 & Supplementary Information Section 1 Eqs. (S1)–(S2), pp. 1–2",
+      "statement": "Each layer of the deep quantum neural network implements a trace-preserving forward channel E^l(rho^{l-1}) = Tr_{l-1}[U^l (rho^{l-1} tensor |0><0|) U^{l dagger}], whose Hilbert-Schmidt adjoint backward channel F^l(sigma^l) satisfies exact single-layer and multi-layer duality, localizing any linear output expectation Tr[X rho^{out}] to the two adjacent layers (rho^{l-1}, sigma^l).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Supplementary Information Section 2 Eqs. (S3)–(S5), pp. 2–3",
+      "statement": "For any smooth layer parameterization U(theta), the trace expectation f(theta) = Tr[K U(theta) M U(theta)^dagger] has exact derivative Tr[K (dU M U^dagger + U M dU^dagger)] (Eq. (S3)); when U(theta) = A exp(-i theta P / 2) B with involutory Hermitian generator P (P^2 = I, P^dagger = P), its derivative satisfies the exact two-point parameter-shift rule (1/2)(f(theta + pi/2) - f(theta - pi/2)) (Eq. (S5)).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Supplementary Information Section 2 & Algorithm 1, pp. 3–5",
+      "statement": "For mixed-state Uhlmann fidelity F(tau, rho) = Tr[B] with B = sqrt(sqrt(tau) rho sqrt(tau)) invertible, the fidelity derivative satisfies d Tr[B] = (1/2) Tr[sqrt(tau) B^{-1} sqrt(tau) d rho] (with explicit factor 1/2 and invertibility condition correcting erratum e001); for pure target states, the fidelity reduces to sqrt(<phi|rho|phi>) with derivative df / (2 sqrt(f)), and empirical batch loss gradients average linearly over the dataset.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Supplementary Information Section 3 & Algorithm 2, pp. 4–5",
+      "statement": "For ground-state Hamiltonian learning (Algorithm 2), the derivative of the energy expectation E(theta) = Tr[H rho^{out}(theta)] with respect to any interior Pauli-rotation parameter theta equals the exact adjacent-layer parameter-shift difference evaluated solely on forward state rho^{l-1} and backpropagated observable sigma^l.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Main text p. 1 & Supplementary Information Algorithms 1–2, pp. 4–5",
+      "statement": "Quantum backpropagation evaluates each interior layer gradient on at most w_{l-1} + w_l active qubits (bounded by the full network width sum_j w_j) and requires exactly 2 P shifted two-layer circuit evaluations per training datum for P variational parameters.",
+      "aspects": [
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel_trace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Trace preservation of unitary forward layer channel E^l."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality",
+      "claims": [
+        "c001"
+      ],
+      "note": "Single-layer Hilbert-Schmidt duality Tr[sigma E^l(rho)] = Tr[F^l(sigma) rho]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.chain_forward_backward_duality",
+      "claims": [
+        "c001"
+      ],
+      "note": "Multi-layer recursive duality across an arbitrary unitary layer list."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact cut factorization localizing Tr[X rho^{out}] to adjacent layers (rho^{l-1}, sigma^l)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.trace_conj_hasDerivAt",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact complex-matrix derivative identity Eq. (S3) for Tr[K U(theta) M U(theta)^dagger]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot_hasDerivAt",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact entrywise derivative of Pauli rotation exp(-i theta P / 2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact parameter-shift rule Eq. (S5) for sandwiched involutory Hermitian generators."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity",
+      "claims": [
+        "c003"
+      ],
+      "note": "Mixed-state Uhlmann fidelity trace derivative with explicit 1/2 factor and invertibility of B."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt",
+      "claims": [
+        "c003"
+      ],
+      "note": "Pure-state square-root fidelity derivative df / (2 sqrt(f)) for f(theta_0) > 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.meanLoss_hasDerivAt",
+      "claims": [
+        "c003"
+      ],
+      "note": "Linearity of empirical mean-loss derivative over finite training datasets."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift",
+      "claims": [
+        "c004"
+      ],
+      "note": "Algorithm 2 exact Hamiltonian energy gradient via two-layer backpropagation and parameter-shift."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backprop_two_layer_resource_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Adjacent two-layer active-qubit bound w_l + w_{l+1} <= sum_j w_j and 2 P shifted evaluations."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e001_fidelity_observable_witness",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Explicit 2x2 maximally-mixed witness showing printed sigma^{out} omits the factor 1/2 (trace 2 vs 1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e002_backward_channel_printed_witness",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Explicit 2x2 witness showing printed Step 3 backward channel breaks adjoint duality (0 != 1)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Explicit finite-dimensional matrix counterexample witnesses confirming Supplementary Information errata e001 (missing 1/2 factor in sigma^{out}) and e002 (misprinted backward channel).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplementary Information p. 4 (Step 3 and Algorithm 1) writes the backpropagated output observable for Uhlmann fidelity as sigma^{out} = sqrt(tau) (sqrt(sqrt(tau) rho sqrt(tau)))^{-1} sqrt(tau), omitting the factor 1/2 from differentiating B^2 = sqrt(tau) rho sqrt(tau) (which gives d Tr[B] = (1/2) Tr[sqrt(tau) B^{-1} sqrt(tau) d rho]) and omitting the requirement that B be invertible (which fails for pure or rank-deficient targets tau).",
+      "source": {
+        "locator": "Supplementary Information Section 3, Step 3 & Algorithm 1, PDF p. 11 (SI p. 4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2212.02521v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Differentiating B(theta)^2 = T rho(theta) T with T = sqrt(tau) gives B dB + dB B = T d rho T; multiplying by B^{-1} and taking the trace yields 2 Tr[dB] = Tr[B^{-1} T d rho T] = Tr[T B^{-1} T d rho], so the true backpropagated observable is (1/2) T B^{-1} T. On 1 qubit with tau = rho = I_2 / 2, Tr[sigma_printed] = 2 != 1 = Tr[sigma_true]. For pure targets tau = |phi><phi|, B has rank <= 1 and is non-invertible, requiring the pure-state formula d sqrt(<phi|rho|phi>) = d<phi|rho|phi> / (2 sqrt(<phi|rho|phi>))."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e001_fidelity_observable_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "Supplementary Information p. 4 (Step 3) misprints the backward channel as F^l(sigma^l) = Tr_l[(rho^{l-1} tensor |0><0|) U^l (I_{l-1} tensor sigma^l) U^{l dagger}], replacing the identity I_{l-1} with rho^{l-1} and swapping U^l with U^{l dagger} relative to the true Hilbert-Schmidt adjoint Tr_l[(I_{l-1} tensor |0><0|) U^{l dagger} (I_{l-1} tensor sigma^l) U^l].",
+      "source": {
+        "locator": "Supplementary Information Section 3, Step 3, PDF p. 11 (SI p. 4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2212.02521v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On Fin 2 x Fin 2 with U = I, v0 = 0, sigma = |0><0|, rho^{l-1} = |0><0|, and test state rho' = |1><1|, Tr[sigma E(rho')] = 1 and Tr[F_true(sigma) rho'] = 1, whereas the printed formula yields Tr[F_printed(sigma) rho'] = 0 != 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e002_backward_channel_printed_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Forward-backward channel duality (Eqs. (S1)–(S2)), interior-layer trace derivative (Eq. (S3)), Pauli-rotation parameter-shift rule (Eq. (S5)), Uhlmann/pure fidelity gradient, empirical batch gradient linearity, and Algorithm 2 Hamiltonian energy gradient.",
+      "boundary": "Formalizes all exact channel duality, trace derivative, parameter-shift, pure-state fidelity, and Hamiltonian energy gradient identities in full; mixed-state Uhlmann fidelity differentiation (c003) takes differentiability and invertibility of B = sqrt(sqrt(tau) rho sqrt(tau)) as explicit hypotheses rather than deriving matrix square-root Fréchet differentiability from scratch, and records confirmed SI errata e001 and e002.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift",
+          "coverage": "full",
+          "note": "Exact Algorithm 2 Hamiltonian energy parameter-shift gradient."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.chain_forward_backward_duality",
+          "coverage": "full",
+          "note": "Multi-layer recursive duality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule",
+          "coverage": "full",
+          "note": "Exact Eq. (S5) parameter-shift rule."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel_trace",
+          "coverage": "full",
+          "note": "Unitary forward channel preserves trace."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization",
+          "coverage": "full",
+          "note": "Exact adjacent-layer cut factorization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality",
+          "coverage": "full",
+          "note": "Exact single-layer Hilbert-Schmidt duality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.meanLoss_hasDerivAt",
+          "coverage": "full",
+          "note": "Exact batch mean-loss gradient linearity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity",
+          "coverage": "restricted",
+          "note": "Proves exact 1/2 trace derivative given differentiable invertible square-root B satisfying B dB + dB B = T d rho T."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot_hasDerivAt",
+          "coverage": "full",
+          "note": "Exact Pauli-rotation derivative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt",
+          "coverage": "full",
+          "note": "Exact pure-state square-root fidelity derivative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.trace_conj_hasDerivAt",
+          "coverage": "full",
+          "note": "Exact Eq. (S3) trace derivative."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper presents finite-depth DQNN backpropagation gradient rules and a six-qubit superconducting experimental demonstration without asymptotic sample-complexity or scaling theorems."
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Layered DQNN unitary channel architecture, interior-layer Pauli-rotation gates U(theta) = A exp(-i theta P / 2) B, and two-layer backpropagation circuits for Algorithms 1 and 2.",
+      "boundary": "Formalizes the exact unitary layer channels, adjacent-layer cut localization, Pauli-rotation gates with involutory Hermitian generators, and Algorithm 2 Hamiltonian energy parameter-shift circuit in full; hardware pulse calibration and physical decoherence characterization on the six-qubit processor are empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift",
+          "coverage": "full",
+          "note": "Exact Algorithm 2 two-layer parameter-shift circuit."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule",
+          "coverage": "full",
+          "note": "Exact two-point parameter-shift rule for Pauli rotations."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization",
+          "coverage": "full",
+          "note": "Exact adjacent-layer circuit cut."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality",
+          "coverage": "full",
+          "note": "Exact layered channel duality."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Active qubit count per adjacent-layer backpropagation step and shifted circuit evaluation count per training datum.",
+      "boundary": "Formalizes the exact active-qubit bound w_l + w_{l+1} <= sum_j w_j and exact 2 P shifted evaluations per datum; physical coherence-time requirements and finite-shot hardware sampling overhead remain outside the formal resource model.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backprop_two_layer_resource_bound",
+          "coverage": "restricted",
+          "note": "Exact adjacent-layer qubit-width bound and 2 P shifted evaluation count; physical coherence-time and shot-noise trade-offs are empirical."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "dc4cb8aa7157f320ab3b6a3d1d238d821c229ae5"
+  }
+}

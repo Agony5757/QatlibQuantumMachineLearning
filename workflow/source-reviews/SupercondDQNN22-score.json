@@ -1,0 +1,141 @@
+{
+  "paper_id": "SupercondDQNN22",
+  "source_sha256": "4bdca970b94db98edfcf1d7218f16c38a103b0d8fb4f1dbd375e8dd84d107a2e",
+  "library_commit": "dc4cb8aa7157f320ab3b6a3d1d238d821c229ae5",
+  "dimensions": {
+    "math": {
+      "target": "Forward-backward channel duality (Eqs. (S1)–(S2)), interior-layer trace derivative (Eq. (S3)), Pauli-rotation parameter-shift rule (Eq. (S5)), Uhlmann/pure fidelity gradient, empirical batch gradient linearity, and Algorithm 2 Hamiltonian energy gradient.",
+      "boundary": "Formalizes all exact channel duality, trace derivative, parameter-shift, pure-state fidelity, and Hamiltonian energy gradient identities in full; mixed-state Uhlmann fidelity differentiation (c003) takes differentiability and invertibility of B = sqrt(sqrt(tau) rho sqrt(tau)) as explicit hypotheses rather than deriving matrix square-root Fréchet differentiability from scratch, and records confirmed SI errata e001 and e002.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel_trace": {
+              "coverage": "full",
+              "note": "Unitary forward channel preserves trace."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality": {
+              "coverage": "full",
+              "note": "Exact single-layer Hilbert-Schmidt duality."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.chain_forward_backward_duality": {
+              "coverage": "full",
+              "note": "Multi-layer recursive duality."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization": {
+              "coverage": "full",
+              "note": "Exact adjacent-layer cut factorization."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.trace_conj_hasDerivAt": {
+              "coverage": "full",
+              "note": "Exact Eq. (S3) trace derivative."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot_hasDerivAt": {
+              "coverage": "full",
+              "note": "Exact Pauli-rotation derivative."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule": {
+              "coverage": "full",
+              "note": "Exact Eq. (S5) parameter-shift rule."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity": {
+              "coverage": "restricted",
+              "note": "Proves exact 1/2 trace derivative given differentiable invertible square-root B satisfying B dB + dB B = T d rho T."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt": {
+              "coverage": "full",
+              "note": "Exact pure-state square-root fidelity derivative."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.meanLoss_hasDerivAt": {
+              "coverage": "full",
+              "note": "Exact batch mean-loss gradient linearity."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift": {
+              "coverage": "full",
+              "note": "Exact Algorithm 2 Hamiltonian energy parameter-shift gradient."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The paper presents finite-depth DQNN backpropagation gradient rules and a six-qubit superconducting experimental demonstration without asymptotic sample-complexity or scaling theorems.",
+      "claims": {}
+    },
+    "circuit": {
+      "target": "Layered DQNN unitary channel architecture, interior-layer Pauli-rotation gates U(theta) = A exp(-i theta P / 2) B, and two-layer backpropagation circuits for Algorithms 1 and 2.",
+      "boundary": "Formalizes the exact unitary layer channels, adjacent-layer cut localization, Pauli-rotation gates with involutory Hermitian generators, and Algorithm 2 Hamiltonian energy parameter-shift circuit in full; hardware pulse calibration and physical decoherence characterization on the six-qubit processor are empirical.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality": {
+              "coverage": "full",
+              "note": "Exact layered channel duality."
+            },
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization": {
+              "coverage": "full",
+              "note": "Exact adjacent-layer circuit cut."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule": {
+              "coverage": "full",
+              "note": "Exact two-point parameter-shift rule for Pauli rotations."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift": {
+              "coverage": "full",
+              "note": "Exact Algorithm 2 two-layer parameter-shift circuit."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Active qubit count per adjacent-layer backpropagation step and shifted circuit evaluation count per training datum.",
+      "boundary": "Formalizes the exact active-qubit bound w_l + w_{l+1} <= sum_j w_j and exact 2 P shifted evaluations per datum; physical coherence-time requirements and finite-shot hardware sampling overhead remain outside the formal resource model.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backprop_two_layer_resource_bound": {
+              "coverage": "restricted",
+              "note": "Exact adjacent-layer qubit-width bound and 2 P shifted evaluation count; physical coherence-time and shot-noise trade-offs are empirical."
+            }
+          }
+        }
+      }
+    }
+  }
+}

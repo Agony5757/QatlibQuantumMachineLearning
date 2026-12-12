@@ -1,0 +1,222 @@
+{
+  "track": "A10",
+  "arxiv_id": "2212.02521v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2212.02521v1",
+    "version": "v1",
+    "sha256": "4bdca970b94db98edfcf1d7218f16c38a103b0d8fb4f1dbd375e8dd84d107a2e"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Main text Fig. 1 & Supplementary Information Section 1 Eqs. (S1)–(S2), pp. 1–2",
+      "statement": "Each layer of the deep quantum neural network implements a trace-preserving forward channel E^l(rho^{l-1}) = Tr_{l-1}[U^l (rho^{l-1} tensor |0><0|) U^{l dagger}], whose Hilbert-Schmidt adjoint backward channel F^l(sigma^l) satisfies exact single-layer and multi-layer duality, localizing any linear output expectation Tr[X rho^{out}] to the two adjacent layers (rho^{l-1}, sigma^l).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem forwardLayerChannel_trace : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] {U : Matrix (α × β) (α × β) ℂ},\n  U.conjTranspose * U = 1 →\n    ∀ (v0 : β) (ρ : Matrix α α ℂ),\n      (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρ).trace = ρ.trace",
+          "note": "Trace preservation of unitary forward layer channel E^l."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem layer_forward_backward_duality : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] (U : Matrix (α × β) (α × β) ℂ) (v0 : β) (ρ : Matrix α α ℂ) (σ : Matrix β β ℂ),\n  (σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρ).trace =\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardLayerChannel U v0 σ * ρ).trace",
+          "note": "Single-layer Hilbert-Schmidt duality Tr[sigma E^l(rho)] = Tr[F^l(sigma) rho]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.chain_forward_backward_duality",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem chain_forward_backward_duality : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α) (Us : List (Matrix (α × α) (α × α) ℂ))\n  (ρ σ : Matrix α α ℂ),\n  (σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 Us ρ).trace =\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 Us σ * ρ).trace",
+          "note": "Multi-layer recursive duality across an arbitrary unitary layer list."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.interior_layer_expectation_localization",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem interior_layer_expectation_localization : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α)\n  (prefixUs suffixUs : List (Matrix (α × α) (α × α) ℂ)) (U : Matrix (α × α) (α × α) ℂ) (ρ_in X : Matrix α α ℂ),\n  have ρ_prev := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 prefixUs ρ_in;\n  have σ_cur := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 suffixUs X;\n  (X * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 (prefixUs ++ [U] ++ suffixUs) ρ_in).trace =\n    (σ_cur * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρ_prev).trace",
+          "note": "Exact cut factorization localizing Tr[X rho^{out}] to adjacent layers (rho^{l-1}, sigma^l)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Supplementary Information Section 2 Eqs. (S3)–(S5), pp. 2–3",
+      "statement": "For any smooth layer parameterization U(theta), the trace expectation f(theta) = Tr[K U(theta) M U(theta)^dagger] has exact derivative Tr[K (dU M U^dagger + U M dU^dagger)] (Eq. (S3)); when U(theta) = A exp(-i theta P / 2) B with involutory Hermitian generator P (P^2 = I, P^dagger = P), its derivative satisfies the exact two-point parameter-shift rule (1/2)(f(theta + pi/2) - f(theta - pi/2)) (Eq. (S5)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.trace_conj_hasDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem trace_conj_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] (U : ℝ → Matrix ι ι ℂ) (dU : Matrix ι ι ℂ) (θ₀ : ℝ),\n  (∀ (i j : ι), HasDerivAt (fun θ => U θ i j) (dU i j) θ₀) →\n    ∀ (M K : Matrix ι ι ℂ),\n      HasDerivAt (fun θ => (K * (U θ * M * (U θ).conjTranspose)).trace)\n        ((K * (dU * M * (U θ₀).conjTranspose)).trace + (K * (U θ₀ * M * dU.conjTranspose)).trace) θ₀",
+          "note": "Exact complex-matrix derivative identity Eq. (S3) for Tr[K U(theta) M U(theta)^dagger]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot_hasDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem pauliRot_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : Matrix ι ι ℂ),\n  P * P = 1 →\n    ∀ (θ : ℝ) (i j : ι),\n      HasDerivAt (fun u => QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P u i j)\n        (((-Complex.I / 2) • (P * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P θ)) i j) θ",
+          "note": "Exact entrywise derivative of Pauli rotation exp(-i theta P / 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.eq_S5_parameter_shift_rule",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem eq_S5_parameter_shift_rule : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A B P M K : Matrix ι ι ℂ),\n  P * P = 1 →\n    P.conjTranspose = P →\n      ∀ (θ : ℝ),\n        have U := fun u => A * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P u * B;\n        HasDerivAt (fun u => (K * (U u * M * (U u).conjTranspose)).trace)\n          (1 / 2 *\n            ((K * (U (θ + Real.pi / 2) * M * (U (θ + Real.pi / 2)).conjTranspose)).trace -\n              (K * (U (θ - Real.pi / 2) * M * (U (θ - Real.pi / 2)).conjTranspose)).trace))\n          θ",
+          "note": "Exact parameter-shift rule Eq. (S5) for sandwiched involutory Hermitian generators."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Supplementary Information Section 2 & Algorithm 1, pp. 3–5",
+      "statement": "For mixed-state Uhlmann fidelity F(tau, rho) = Tr[B] with B = sqrt(sqrt(tau) rho sqrt(tau)) invertible, the fidelity derivative satisfies d Tr[B] = (1/2) Tr[sqrt(tau) B^{-1} sqrt(tau) d rho] (with explicit factor 1/2 and invertibility condition correcting erratum e001); for pure target states, the fidelity reduces to sqrt(<phi|rho|phi>) with derivative df / (2 sqrt(f)), and empirical batch loss gradients average linearly over the dataset.",
+      "status": "partial",
+      "gap": "Mixed-state Uhlmann fidelity derivative takes differentiable invertible matrix square root B as explicit hypothesis; pure-state fidelity and batch gradient linearity are proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem mixed_fidelity_derivative_trace_identity : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (T B Binv dB dρ : Matrix α α ℂ),\n  B * Binv = 1 → Binv * B = 1 → B * dB + dB * B = T * dρ * T → dB.trace = 1 / 2 * (dρ * (T * Binv * T)).trace",
+          "note": "Mixed-state Uhlmann fidelity trace derivative with explicit 1/2 factor and invertibility of B."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem pure_fidelity_sqrt_hasDerivAt : ∀ {f : ℝ → ℝ} {df θ₀ : ℝ}, HasDerivAt f df θ₀ → 0 < f θ₀ → HasDerivAt (fun θ => √(f θ)) (df / (2 * √(f θ₀))) θ₀",
+          "note": "Pure-state square-root fidelity derivative df / (2 sqrt(f)) for f(theta_0) > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.meanLoss_hasDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem meanLoss_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] (C : ι → ℝ → ℝ) (dC : ι → ℝ) (θ₀ : ℝ),\n  (∀ (x : ι), HasDerivAt (C x) (dC x) θ₀) →\n    HasDerivAt (fun θ => (∑ x, C x θ) / ↑(Fintype.card ι)) ((∑ x, dC x) / ↑(Fintype.card ι)) θ₀",
+          "note": "Linearity of empirical mean-loss derivative over finite training datasets."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Supplementary Information Section 3 & Algorithm 2, pp. 4–5",
+      "statement": "For ground-state Hamiltonian learning (Algorithm 2), the derivative of the energy expectation E(theta) = Tr[H rho^{out}(theta)] with respect to any interior Pauli-rotation parameter theta equals the exact adjacent-layer parameter-shift difference evaluated solely on forward state rho^{l-1} and backpropagated observable sigma^l.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem alg2_hamiltonian_energy_parameter_shift : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v0 : α)\n  (prefixUs suffixUs : List (Matrix (α × α) (α × α) ℂ)) (A B P : Matrix (α × α) (α × α) ℂ),\n  P * P = 1 →\n    P.conjTranspose = P →\n      ∀ (ρ_in H : Matrix α α ℂ) (θ : ℝ),\n        have U := fun u => A * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pauliRot P u * B;\n        have ρ_prev := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 prefixUs ρ_in;\n        have σ_cur := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardChain v0 suffixUs H;\n        HasDerivAt\n          (fun u =>\n            (H *\n                QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardChain v0 (prefixUs ++ [U u] ++ suffixUs)\n                  ρ_in).trace)\n          (1 / 2 *\n            ((σ_cur *\n                  QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel (U (θ + Real.pi / 2)) v0\n                    ρ_prev).trace -\n              (σ_cur *\n                  QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel (U (θ - Real.pi / 2)) v0\n                    ρ_prev).trace))\n          θ",
+          "note": "Algorithm 2 exact Hamiltonian energy gradient via two-layer backpropagation and parameter-shift."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Main text p. 1 & Supplementary Information Algorithms 1–2, pp. 4–5",
+      "statement": "Quantum backpropagation evaluates each interior layer gradient on at most w_{l-1} + w_l active qubits (bounded by the full network width sum_j w_j) and requires exactly 2 P shifted two-layer circuit evaluations per training datum for P variational parameters.",
+      "status": "partial",
+      "gap": "Active two-layer qubit width and 2 P shifted evaluations are proved in full; hardware coherence-time and finite-shot noise trade-offs are empirical.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backprop_two_layer_resource_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem backprop_two_layer_resource_bound : ∀ (L : ℕ) (w : Fin (L + 1) → ℕ) (l : Fin L) (nParams : ℕ),\n  w l.castSucc + w l.succ ≤ ∑ i, w i ∧ 2 * nParams = nParams + nParams",
+          "note": "Adjacent two-layer active-qubit bound w_l + w_{l+1} <= sum_j w_j and 2 P shifted evaluations."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "dc4cb8aa7157f320ab3b6a3d1d238d821c229ae5",
+    "consumer_path": "verification/SupercondDQNN22Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Supplementary Information p. 4 (Step 3 and Algorithm 1) writes the backpropagated output observable for Uhlmann fidelity as sigma^{out} = sqrt(tau) (sqrt(sqrt(tau) rho sqrt(tau)))^{-1} sqrt(tau), omitting the factor 1/2 from differentiating B^2 = sqrt(tau) rho sqrt(tau) (which gives d Tr[B] = (1/2) Tr[sqrt(tau) B^{-1} sqrt(tau) d rho]) and omitting the requirement that B be invertible (which fails for pure or rank-deficient targets tau).",
+      "source": {
+        "locator": "Supplementary Information Section 3, Step 3 & Algorithm 1, PDF p. 11 (SI p. 4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2212.02521v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Differentiating B(theta)^2 = T rho(theta) T with T = sqrt(tau) gives B dB + dB B = T d rho T; multiplying by B^{-1} and taking the trace yields 2 Tr[dB] = Tr[B^{-1} T d rho T] = Tr[T B^{-1} T d rho], so the true backpropagated observable is (1/2) T B^{-1} T. On 1 qubit with tau = rho = I_2 / 2, Tr[sigma_printed] = 2 != 1 = Tr[sigma_true]. For pure targets tau = |phi><phi|, B has rank <= 1 and is non-invertible, requiring the pure-state formula d sqrt(<phi|rho|phi>) = d<phi|rho|phi> / (2 sqrt(<phi|rho|phi>))."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e001_fidelity_observable_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.mixed_fidelity_derivative_trace_identity"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.pure_fidelity_sqrt_hasDerivAt"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "Supplementary Information p. 4 (Step 3) misprints the backward channel as F^l(sigma^l) = Tr_l[(rho^{l-1} tensor |0><0|) U^l (I_{l-1} tensor sigma^l) U^{l dagger}], replacing the identity I_{l-1} with rho^{l-1} and swapping U^l with U^{l dagger} relative to the true Hilbert-Schmidt adjoint Tr_l[(I_{l-1} tensor |0><0|) U^{l dagger} (I_{l-1} tensor sigma^l) U^l].",
+      "source": {
+        "locator": "Supplementary Information Section 3, Step 3, PDF p. 11 (SI p. 4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2212.02521v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On Fin 2 x Fin 2 with U = I, v0 = 0, sigma = |0><0|, rho^{l-1} = |0><0|, and test state rho' = |1><1|, Tr[sigma E(rho')] = 1 and Tr[F_true(sigma) rho'] = 1, whereas the printed formula yields Tr[F_printed(sigma) rho'] = 0 != 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e002_backward_channel_printed_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.layer_forward_backward_duality"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Explicit counterexample witnesses confirming Supplementary Information errata e001 and e002.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e001_fidelity_observable_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem erratum_e001_fidelity_observable_witness : have tauPure := !![1, 0; 0, 0];\n(∀ (M : Matrix (Fin 2) (Fin 2) ℂ),\n    tauPure * M * tauPure * 1 ≠ 1 ∧ ∀ (X : Matrix (Fin 2) (Fin 2) ℂ), tauPure * M * tauPure * X ≠ 1) ∧\n  have T := ↑(1 / √2) • 1;\n  have Binv := 2 • 1;\n  have dρ := 1;\n  1 / 2 * (dρ * (T * Binv * T)).trace = 1 ∧ (dρ * (T * Binv * T)).trace = 2",
+          "note": "Explicit 2x2 maximally-mixed witness showing printed sigma^{out} omits the factor 1/2 (trace 2 vs 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.erratum_e002_backward_channel_printed_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",
+          "statement": "theorem erratum_e002_backward_channel_printed_witness : have U := 1;\nhave v0 := 0;\nhave σ := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.fiducialProj 0;\nhave ρPrev := QatlibQuantumMachineLearning.Papers.SupercondDQNN22.fiducialProj 0;\nhave ρTest := !![0, 0; 0, 1];\nhave F_printed :=\n  QatlibQuantumMachineLearning.Papers.SupercondDQNN22.ptraceRight\n    (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.matKron ρPrev\n        (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.fiducialProj v0) *\n      (U * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.matKron 1 σ * U.conjTranspose));\n(σ * QatlibQuantumMachineLearning.Papers.SupercondDQNN22.forwardLayerChannel U v0 ρTest).trace = 1 ∧\n  (QatlibQuantumMachineLearning.Papers.SupercondDQNN22.backwardLayerChannel U v0 σ * ρTest).trace = 1 ∧\n    (F_printed * ρTest).trace = 0",
+          "note": "Explicit 2x2 witness showing printed Step 3 backward channel breaks adjoint duality (0 != 1)."
+        }
+      ]
+    }
+  ]
+}

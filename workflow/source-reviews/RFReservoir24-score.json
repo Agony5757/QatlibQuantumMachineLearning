@@ -1,11 +1,11 @@
 {
   "paper_id": "RFReservoir24",
   "source_sha256": "a0eedce5a52c59fcb11fbf619138ed666a10fdeabe6cd7a6a1cf3718aee66e2b",
-  "library_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+  "library_commit": "a45bfd48f83a7ac059cd52df6123a0ca598f8047",
   "dimensions": {
     "math": {
-      "target": "RF-QRC memory, finite-shot fluctuations, averaging conventions and denoising.",
-      "boundary": "Exact affine history and moments hold for fresh Born draws given a fixed input stream. The filtered process retains correlations. Eq. (17) requires a normalized product for raw columns. Denoising and forecast errors remain outside the proof.",
+      "target": "RF-QRC memory, finite-shot fluctuations, averaging conventions, infinite-shot convergence, ridge optimality, and SVD/filter denoising.",
+      "boundary": "Exact affine history, moments, L^2 and in-probability S -> infinity convergence (c006), Eq. (3) ridge global uniqueness, Eq. (18) truncated SVD residual and subspace bias-variance/SNR monotonicity, and Section IV.B linear/moving-average filtering (c007) are proved. Filtered activations retain temporal correlations (e001), literal unnormalized Eq. (17) fails on deterministic columns (e002), and empirical Lorenz-63/MFE numerical plots remain dataset-specific.",
       "claims": {
         "c001": {
           "core": true,
@@ -91,19 +91,101 @@
         },
         "c006": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.multinomial_diag_bounds": {
+              "coverage": "partial_support",
+              "note": "Diagonal multinomial variance satisfies 0 <= p_i (1 - p_i) <= 1/4 for every normalized state."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.sum_multinomial_diag_le_one": {
+              "coverage": "partial_support",
+              "note": "Summing diagonal multinomial variances across all 2^n computational basis neurons gives 1 - sum p_i^2 <= 1, independent of qubit count."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.mean_sq_sub_mean_eq_variance": {
+              "coverage": "partial_support",
+              "note": "Mean squared deviation from the mean equals covariance p f f for any normalized finite probability law."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.chebyshev_finite_law": {
+              "coverage": "partial_support",
+              "note": "Finite-space Chebyshev tail bound Pr[|f - E[f]| >= delta] <= Var(f) / delta^2."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mse_bound": {
+              "coverage": "full",
+              "note": "Exact raw frequency MSE equals p_i(1 - p_i)/S <= 1/(4S)."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mse_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (13): raw computational-basis frequencies converge in L^2 to Born probabilities as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_tendsto_in_prob": {
+              "coverage": "full",
+              "note": "Eq. (13): raw computational-basis frequencies converge in probability to Born probabilities as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.leaky_variance_factor_le": {
+              "coverage": "partial_support",
+              "note": "Sections II.A & VI exponential smoothing: for 0 < eps <= 1, squared leaky weight sum is <= eps / (2 - eps) <= 1 uniformly in time horizon n."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mse_le_uniform": {
+              "coverage": "full",
+              "note": "Uniform-in-horizon leaky readout MSE bound <= eps / (4 (2 - eps) S) <= 1 / (4 S) for 0 < eps <= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mse_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (13): leaky-integrated RF-QRC coordinates converge in L^2 to ideal coordinates as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_tendsto_in_prob": {
+              "coverage": "full",
+              "note": "Eq. (13): leaky-integrated RF-QRC coordinates converge in probability to ideal coordinates as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.raw_reservoir_frobenius_mse_le": {
+              "coverage": "full",
+              "note": "Dimension-free expected Frobenius squared error of the full N_res x N_tr raw reservoir matrix is at most N_tr / S."
+            }
+          }
         },
         "c007": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.ridge_normal_eq_global_min": {
+              "coverage": "full",
+              "note": "Eq. (3): exact quadratic expansion around any ridge normal-equation solution proves global minimality and uniqueness for beta > 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.ridge_gram_posDef_and_unique": {
+              "coverage": "full",
+              "note": "Eq. (3): R R^T + beta I is symmetric positive definite and invertible for every beta > 0, giving a unique closed-form readout matrix W_out."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate_frob_error": {
+              "coverage": "full",
+              "note": "Eq. (18): exact Frobenius truncation residual ||R - R_r||_F^2 = sum_{k >= r} sigma_k^2 and Pythagorean energy decomposition."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.orth_proj_frob_pythagorean": {
+              "coverage": "partial_support",
+              "note": "Pythagorean Frobenius norm identity ||E||_F^2 = ||P E||_F^2 + ||(I - P) E||_F^2 for any orthogonal projection P."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.subspace_denoising_mse_and_snr": {
+              "coverage": "restricted",
+              "note": "Section IV.A: exact bias-variance MSE decomposition E[||P(R_ideal + E) - R_ideal||_F^2] = ||(I - P) R_ideal||_F^2 + E[||P E||_F^2], noise reduction, and monotonic SNR improvement on signal subspaces."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilterFreq_mean_and_var": {
+              "coverage": "full",
+              "note": "Section IV.B: exact mean and variance (sum w_t^2 p_i(t)(1 - p_i(t)))/S of any linear temporal filter applied to independent RF-QRC frequencies."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilter_mse_and_moving_average": {
+              "coverage": "restricted",
+              "note": "Section IV.B: exact bias-variance MSE decomposition and (sum w_t^2)/(4S) variance bound for linear/Savitzky-Golay temporal filtering."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.movingAverage_var_le": {
+              "coverage": "restricted",
+              "note": "Section IV.B: uniform window moving average of length L shrinks finite-shot variance by 1/L to at most 1/(4 L S)."
+            }
+          }
         }
       }
     },
     "asymptotic": {
-      "target": "Shot-number dependence, infinite-shot limit and denoising of growing activation records.",
-      "boundary": "Exact frequency covariance scales as 1/S. The limit and the behavior of training loss under truncation and filtering remain open.",
+      "target": "Shot-number dependence, infinite-shot limit, and variance scaling under SVD and temporal filtering.",
+      "boundary": "Exact 1/S covariance scaling (c003), uniform-in-horizon L^2 and in-probability S -> infinity convergence with dimension-free N_tr/S matrix MSE (c006), and exact 1/(4 L S) moving-average variance reduction with subspace SNR monotonicity (c007) are proved. Empirical chaotic forecast horizons (Lorenz-63, MFE) remain dataset-specific.",
       "claims": {
         "c003": {
           "core": true,
@@ -117,19 +199,65 @@
         },
         "c006": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mse_bound": {
+              "coverage": "full",
+              "note": "Exact raw frequency MSE equals p_i(1 - p_i)/S <= 1/(4S)."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mse_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (13): raw computational-basis frequencies converge in L^2 to Born probabilities as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_tendsto_in_prob": {
+              "coverage": "full",
+              "note": "Eq. (13): raw computational-basis frequencies converge in probability to Born probabilities as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mse_le_uniform": {
+              "coverage": "full",
+              "note": "Uniform-in-horizon leaky readout MSE bound <= eps / (4 (2 - eps) S) <= 1 / (4 S) for 0 < eps <= 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mse_tendsto_zero": {
+              "coverage": "full",
+              "note": "Eq. (13): leaky-integrated RF-QRC coordinates converge in L^2 to ideal coordinates as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_tendsto_in_prob": {
+              "coverage": "full",
+              "note": "Eq. (13): leaky-integrated RF-QRC coordinates converge in probability to ideal coordinates as S -> infinity."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.raw_reservoir_frobenius_mse_le": {
+              "coverage": "full",
+              "note": "Dimension-free expected Frobenius squared error of the full N_res x N_tr raw reservoir matrix is at most N_tr / S."
+            }
+          }
         },
         "c007": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.svdTruncate_frob_error": {
+              "coverage": "full",
+              "note": "Eq. (18): exact Frobenius truncation residual ||R - R_r||_F^2 = sum_{k >= r} sigma_k^2 and Pythagorean energy decomposition."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.subspace_denoising_mse_and_snr": {
+              "coverage": "restricted",
+              "note": "Section IV.A: exact bias-variance MSE decomposition E[||P(R_ideal + E) - R_ideal||_F^2] = ||(I - P) R_ideal||_F^2 + E[||P E||_F^2], noise reduction, and monotonic SNR improvement on signal subspaces."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearFilter_mse_and_moving_average": {
+              "coverage": "restricted",
+              "note": "Section IV.B: exact bias-variance MSE decomposition and (sum w_t^2)/(4S) variance bound for linear/Savitzky-Golay temporal filtering."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.movingAverage_var_le": {
+              "coverage": "restricted",
+              "note": "Section IV.B: uniform window moving average of length L shrinks finite-shot variance by 1/L to at most 1/(4 L S)."
+            }
+          }
         }
       }
     },
     "circuit": {
-      "target": "Recurrence-free unitary preparation, repeated layers on hardware and parallel acquisition.",
-      "boundary": "The proof constructs the output of each encoder and fixed reservoir unitary acting on a fresh ket. The ten-qubit gate layout and multi-device implementation remain open.",
+      "target": "Recurrence-free unitary preparation, repeated 10-qubit linear-entangling layers on hardware, and parallel multi-QPU acquisition.",
+      "boundary": "Unitary preparation (c001), the explicit 10-qubit Section V MFE hardware circuit with 9 inputs, repeated Hadamard/R_y/linear-CNOT layers, fixed random V(alpha), N_res = 1024, and end-to-end prepared_moments instantiation (c008), and exact multi-QPU disjoint-segment distributional and post-concatenation readout equivalence (c009) are proved. Qiskit transpilation onto physical IBM Kyoto topology and hardware decoherence remain backend-specific.",
       "claims": {
         "c001": {
           "core": true,
@@ -143,19 +271,85 @@
         },
         "c008": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.ryGate_unitary": {
+              "coverage": "partial_support",
+              "note": "Single-qubit R_y(theta) rotation gate is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.productLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Parallel layer of n single-qubit unitaries is unitary on Reg n."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.ryLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Parallel n-qubit R_y rotation layer is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.cnotReg_unitary": {
+              "coverage": "partial_support",
+              "note": "Two-qubit CNOT(c, t) gate on Reg n is unitary for c != t."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.linearEntanglingLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Full nearest-neighbor linear CNOT entangling layer is unitary on Reg n."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.featureMapLayer_unitary": {
+              "coverage": "partial_support",
+              "note": "Section V feature-map block (Hadamard layer + R_y layer + linear CNOT chain) is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeEncoderUnitary_unitary": {
+              "coverage": "full",
+              "note": "Section V first feature map U(u_in) on 10 qubits (two repetitions encoding 9 MFE inputs) is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfeReservoirUnitary_unitary": {
+              "coverage": "full",
+              "note": "Section V fixed random-rotation reservoir unitary V(alpha) on 10 qubits is unitary."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfe_hardware_dimensions_and_gates": {
+              "coverage": "full",
+              "note": "Section V structural dimensions and gate counts: N_res = 2^10 = 1024, 9 MFE input wires, 30 Hadamards, 18 input R_y, and 27 nearest-neighbor CNOTs."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.mfe_hardware_prepared_moments": {
+              "coverage": "full",
+              "note": "End-to-end instantiation of prepared_moments for the 10-qubit MFE hardware circuit on all 1024 computational-basis neurons."
+            }
+          }
         },
         "c009": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.historyLaw_concat": {
+              "coverage": "partial_support",
+              "note": "Two-segment factorization: product of independent segment historyLaws equals sequential historyLaw on the concatenated stream."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_two_qpu_mean_eq": {
+              "coverage": "partial_support",
+              "note": "Two-QPU expectation equivalence for any downstream classical functional applied to concatenated segment streams."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.multiQpuLaw_eq_historyLaw": {
+              "coverage": "full",
+              "note": "Fig. 10 pointwise distributional identity: independent multi-QPU product law equals sequential historyLaw on the concatenated stream."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_multi_qpu_mean_eq": {
+              "coverage": "full",
+              "note": "Section V.A multi-QPU expectation equivalence for arbitrary downstream classical post-processing."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_multi_qpu_cov_eq": {
+              "coverage": "full",
+              "note": "Section V.A multi-QPU covariance equivalence for arbitrary downstream classical readouts."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_multi_qpu_readout_moments": {
+              "coverage": "full",
+              "note": "Section V.A & Fig. 10: post-concatenation leaky integration matches single-QPU mean and covariance identically."
+            }
+          }
         }
       }
     },
     "resource": {
-      "target": "Shot counts for estimating activation statistics and the use of multiple processors.",
-      "boundary": "Each time step uses a positive number S of independent measurements, with exact dependence of raw covariance on S. The implementation gives no multi-processor cost comparison.",
+      "target": "Shot counts for estimating activation statistics and multi-QPU parallel workload distribution.",
+      "boundary": "Exact 1/S single-step shot scaling (c003) and exact multi-QPU shot conservation (sum l_m S = N S), balanced per-QPU makespan <= ceil(N/M) S, exact linear speedup when M | N, and Section V.A 1200-step/10^4-shot budget (c009) are proved.",
       "claims": {
         "c003": {
           "core": true,
@@ -169,8 +363,25 @@
         },
         "c009": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_qpu_total_shots_conserved": {
+              "coverage": "full",
+              "note": "Total quantum shot count sum(l * S) = N * S is strictly conserved across disjoint parallel QPU segments."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.le_parallelMakespan": {
+              "coverage": "partial_support",
+              "note": "Every individual QPU executes at most parallelMakespan ls S shots."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.parallel_qpu_balanced_speedup": {
+              "coverage": "full",
+              "note": "Balanced M-QPU partitioning achieves makespan <= ceil(N/M) * S and exact linear speedup M * makespan = N * S when M | N."
+            },
+            "QatlibQuantumMachineLearning.Papers.RFReservoir24.sectionVA_1200_parallel_budget": {
+              "coverage": "full",
+              "note": "Section V.A instantiation for N = 1200 steps and S = 10^4 shots: 1.2e7 total shots and exact M-fold makespan reduction when M | 1200."
+            }
+          }
         }
       }
     }

@@ -1,0 +1,127 @@
+{
+  "track": "A10",
+  "arxiv_id": "2504.19239v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2504.19239v2",
+    "version": "v2",
+    "sha256": "334a314702ed0afedb57320ff68925a6b338812482928c8b49600c1ffaa4b9e2"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "§§2.1–2.2, Eqs. (2)–(4), p. 4",
+      "statement": "For a fixed image, average the vector-valued patch readouts and compose with a differentiable loss. The directional gradient is the loss derivative on the sum of patch derivatives divided by the patch count.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_gradient",
+          "note": "Chain rule with a common parameter domain and vector-valued predictions. The loss may absorb the fixed scaling and softmax.",
+          "statement": "theorem patch_gradient : ∀ {ι : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Fintype ι] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] {y : ι → E → F} {C : F → ℝ},\n  (∀ (p : ι), Differentiable ℝ (y p)) →\n    Differentiable ℝ C →\n      ∀ (x u : E),\n        (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y) x) u =\n          (↑(Fintype.card ι))⁻¹ *\n            (fderiv ℝ C (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x)) (∑ p, (fderiv ℝ (y p) x) u)"
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "§2.2, Eq. (5), pp. 4–5",
+      "statement": "For twice differentiable readouts and loss, the Hessian applied to u and v is the loss Hessian on the sums of the two patch derivatives scaled by 1/n², plus the loss derivative on the summed mixed derivatives scaled by 1/n.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_hessian",
+          "note": "Differentiates the composed Fréchet derivative, including the dependence of both factors on the parameters. No independence of the patches is assumed.",
+          "statement": "theorem patch_hessian : ∀ {ι : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Fintype ι] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] {y : ι → E → F} {C : F → ℝ},\n  (∀ (p : ι), Differentiable ℝ (y p)) →\n    (∀ (p : ι), Differentiable ℝ (fderiv ℝ (y p))) →\n      Differentiable ℝ C →\n        Differentiable ℝ (fderiv ℝ C) →\n          ∀ (x u v : E),\n            ((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) x) u) v =\n              (↑(Fintype.card ι))⁻¹ ^ 2 *\n                  ((fderiv ℝ (fderiv ℝ C) (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x))\n                      (∑ p, (fderiv ℝ (y p) x) u))\n                    (∑ p, (fderiv ℝ (y p) x) v) +\n                (↑(Fintype.card ι))⁻¹ *\n                  (fderiv ℝ C (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x))\n                    (∑ p, ((fderiv ℝ (fderiv ℝ (y p)) x) u) v)"
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "§2.2, Eq. (6) and the paragraph below it, p. 6",
+      "statement": "For independent C² circuit blocks, the first derivative sums reduce to the two active patches and the second readout term vanishes across different blocks.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.independent_patch_hessian",
+          "note": "A directional support condition holding throughout parameter space implies vanishing of mixed derivatives across blocks by differentiating a zero function and using symmetry. Same-block derivatives may still vanish.",
+          "statement": "theorem independent_patch_hessian : ∀ {ι : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Fintype ι] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] {y : ι → E → F} {C : F → ℝ},\n  (∀ (p : ι), ContDiff ℝ 2 (y p)) →\n    ContDiff ℝ 2 C →\n      ∀ (x u v : E) (j k : ι),\n        (∀ (p : ι), p ≠ j → ∀ (t : E), (fderiv ℝ (y p) t) u = 0) →\n          (∀ (p : ι), p ≠ k → ∀ (t : E), (fderiv ℝ (y p) t) v = 0) →\n            ((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) x) u) v =\n                (↑(Fintype.card ι))⁻¹ ^ 2 *\n                    ((fderiv ℝ (fderiv ℝ C) (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x))\n                        ((fderiv ℝ (y j) x) u))\n                      ((fderiv ℝ (y k) x) v) +\n                  (↑(Fintype.card ι))⁻¹ *\n                    (fderiv ℝ C (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x))\n                      (((fderiv ℝ (fderiv ℝ (y k)) x) u) v) ∧\n              (j ≠ k → ((fderiv ℝ (fderiv ℝ (y k)) x) u) v = 0)"
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "§2.2, parameter sharing and positional bias discussion, p. 5",
+      "statement": "The two inverse-count factors suppress individual entries when the sums of active directional derivatives and the outer derivatives are controlled. With complete sharing the sums can cancel those factors.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_hessian_bound",
+          "note": "Operator-norm estimate with independent explicit bounds for the two summed first derivatives and the summed mixed derivative.",
+          "statement": "theorem patch_hessian_bound : ∀ {ι : Type u_1} {E : Type u_2} {F : Type u_3} [inst : Fintype ι] [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℝ E] [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] {y : ι → E → F} {C : F → ℝ},\n  (∀ (p : ι), Differentiable ℝ (y p)) →\n    (∀ (p : ι), Differentiable ℝ (fderiv ℝ (y p))) →\n      Differentiable ℝ C →\n        Differentiable ℝ (fderiv ℝ C) →\n          ∀ (x u v : E) {A B D : ℝ},\n            ‖∑ p, (fderiv ℝ (y p) x) u‖ ≤ A →\n              ‖∑ p, (fderiv ℝ (y p) x) v‖ ≤ B →\n                ‖∑ p, ((fderiv ℝ (fderiv ℝ (y p)) x) u) v‖ ≤ D →\n                  ‖((fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y)) x) u) v‖ ≤\n                    (↑(Fintype.card ι))⁻¹ ^ 2 *\n                        (‖fderiv ℝ (fderiv ℝ C) (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x)‖ * A *\n                          B) +\n                      (↑(Fintype.card ι))⁻¹ *\n                        (‖fderiv ℝ C (QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean y x)‖ * D)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_sum_bound",
+          "note": "A sum supported on s patches with each contribution bounded by A has norm at most |s| A.",
+          "statement": "theorem patch_sum_bound : ∀ {ι : Type u_1} {F : Type u_3} [inst : Fintype ι] [inst_1 : NormedAddCommGroup F] (z : ι → F) (s : Finset ι) {A : ℝ},\n  (∀ p ∉ s, z p = 0) → (∀ p ∈ s, ‖z p‖ ≤ A) → ‖∑ p, z p‖ ≤ ↑s.card * A"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.shared_patch_hessian",
+          "note": "Replicating the same readout any positive number of times leaves the full Hessian unchanged.",
+          "statement": "theorem shared_patch_hessian : ∀ {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F]\n  [inst_3 : NormedSpace ℝ F] (ι : Type u_4) [inst_4 : Fintype ι] [Nonempty ι] (f : E → F) (C : F → ℝ),\n  fderiv ℝ (fderiv ℝ (C ∘ QatlibQuantumMachineLearning.Papers.PatchLoss25.patchMean fun x => f)) =\n    fderiv ℝ (fderiv ℝ (C ∘ f))"
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix A, Fig. A1, pp. 16–17, §3.1 and Table 2",
+      "statement": "Each depth-d eight-qubit patch uses 48d + 128 variational angles, 64 data positions and 24d + 8 CZ gates. Variational angles are independent per patch, with a separate shared 14 by 14 bias grid.",
+      "status": "proved",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_gate_counts",
+          "note": "Cardinalities for the two encoding blocks, three stacks of d entangling blocks and omitted final CZ ring when d is positive.",
+          "statement": "theorem patch_gate_counts : ∀ (d : ℕ),\n  0 < d →\n    Fintype.card (QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d) = 48 * d + 128 ∧\n      Fintype.card (Fin 2 × Fin 2 × Fin 2 × Fin 8) = 64 ∧ Fintype.card ((Fin (3 * d - 1) ⊕ Fin 2) × Fin 8) = 24 * d + 8"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.PatchLoss25.PatchHessian",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_parameter_counts",
+          "note": "Counts the independent patch slots and adds the image-grid bias parameters exactly once.",
+          "statement": "theorem distributed_parameter_counts : ∀ (n d : ℕ),\n  0 < d →\n    Fintype.card (Fin n × QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d) = n * (48 * d + 128) ∧\n      Fintype.card (Fin n × QatlibQuantumMachineLearning.Papers.PatchLoss25.TrainSlot d ⊕ Fin 14 × Fin 14) =\n        n * (48 * d + 128) + 196"
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c006",
+      "locator": "§3.1, Appendix A and Fig. A1",
+      "statement": "The specified eight-qubit circuit reads out X and Z on the first five sites before averaging, rescaling by 100, softmax and cross-entropy training.",
+      "status": "open",
+      "lean": [],
+      "gap": "The gate slot counts omit the operator semantics of the variational circuit and its Born readouts."
+    },
+    {
+      "id": "c007",
+      "locator": "§§3.2.2–3.2.3, Tables 3 and 5, Fig. 4",
+      "statement": "The reported largest loss-Hessian eigenvalues decrease in the tested patch configurations, with trends in the outlier spectrum as width and depth change.",
+      "status": "open",
+      "lean": [],
+      "gap": "These are empirical observations at trained parameters. A directional bound does not establish spectral monotonicity across architectures or training runs."
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+    "consumer_path": "verification/PatchHessianConsumer.lean"
+  },
+  "errata": []
+}

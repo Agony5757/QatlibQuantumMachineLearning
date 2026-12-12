@@ -1,0 +1,126 @@
+{
+  "paper_id": "PatchLoss25",
+  "source_sha256": "334a314702ed0afedb57320ff68925a6b338812482928c8b49600c1ffaa4b9e2",
+  "library_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+  "dimensions": {
+    "math": {
+      "target": "Averaged-patch gradient, Hessian and independent-block reduction, plus the interpretation of sharing.",
+      "boundary": "The differential identities hold for general vector outputs. Same-block support permits a nonzero term and does not force it. The training spectra are empirical.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_gradient": {
+              "coverage": "full",
+              "note": "Chain rule with a common parameter domain and vector-valued predictions. The loss may absorb the fixed scaling and softmax."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_hessian": {
+              "coverage": "full",
+              "note": "Differentiates the composed Fréchet derivative, including the dependence of both factors on the parameters. No independence of the patches is assumed."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.independent_patch_hessian": {
+              "coverage": "full",
+              "note": "A directional support condition holding throughout parameter space implies vanishing of mixed derivatives across blocks by differentiating a zero function and using symmetry. Same-block derivatives may still vanish."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_hessian_bound": {
+              "coverage": "restricted",
+              "note": "Operator-norm estimate with independent explicit bounds for the two summed first derivatives and the summed mixed derivative."
+            },
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_sum_bound": {
+              "coverage": "restricted",
+              "note": "A sum supported on s patches with each contribution bounded by A has norm at most |s| A."
+            },
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.shared_patch_hessian": {
+              "coverage": "restricted",
+              "note": "Replicating the same readout any positive number of times leaves the full Hessian unchanged."
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Changes in curvature with the number of patches under independent and shared parameters.",
+      "boundary": "Finite inequalities expose the inverse linear and quadratic factors and the support counts. Uniform overlap and loss-derivative bounds for a growing family, and largest-eigenvalue decay, are open.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_hessian_bound": {
+              "coverage": "restricted",
+              "note": "Operator-norm estimate with independent explicit bounds for the two summed first derivatives and the summed mixed derivative."
+            },
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_sum_bound": {
+              "coverage": "restricted",
+              "note": "A sum supported on s patches with each contribution bounded by A has norm at most |s| A."
+            },
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.shared_patch_hessian": {
+              "coverage": "restricted",
+              "note": "Replicating the same readout any positive number of times leaves the full Hessian unchanged."
+            }
+          }
+        },
+        "c007": {
+          "core": false,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "circuit": {
+      "target": "Figure A1 circuit with eight sites, two feature encodings and readout on five sites.",
+      "boundary": "The readouts are differentiable maps. Their realization by the stated unitary architecture is open.",
+      "claims": {
+        "c006": {
+          "core": true,
+          "extent": "open",
+          "evidence": {}
+        }
+      }
+    },
+    "resource": {
+      "target": "Count trainable angles, encoded positions, CZ gates and shared biases in the reported ansatz.",
+      "boundary": "The exact counts use positive integral depth and the last block without a CZ ring. They count the prescribed structural slots, excluding optimizer and simulation costs.",
+      "claims": {
+        "c005": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.patch_gate_counts": {
+              "coverage": "full",
+              "note": "Cardinalities for the two encoding blocks, three stacks of d entangling blocks and omitted final CZ ring when d is positive."
+            },
+            "QatlibQuantumMachineLearning.Papers.PatchLoss25.distributed_parameter_counts": {
+              "coverage": "full",
+              "note": "Counts the independent patch slots and adds the image-grid bias parameters exactly once."
+            }
+          }
+        }
+      }
+    }
+  }
+}

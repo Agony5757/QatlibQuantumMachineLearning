@@ -1,0 +1,415 @@
+{
+  "id": "RFReservoir24",
+  "title": "Optimal training of finitely-sampled quantum reservoir computers for forecasting of chaotic dynamics",
+  "authors": [
+    "Osama Ahmed",
+    "Felix Tennie",
+    "Luca Magri"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2409.01394",
+  "arxiv_id": "2409.01394",
+  "doi": "10.48550/arXiv.2409.01394",
+  "cite_key": "RFReservoir24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2409.01394v1",
+    "version": "v1",
+    "sha256": "a0eedce5a52c59fcb11fbf619138ed666a10fdeabe6cd7a6a1cf3718aee66e2b"
+  },
+  "summary": "A recurrence-free quantum reservoir measures a freshly prepared state at each time and applies a classical leaky update. The implementation derives exact finite-shot means, equal-time and lagged covariances, and the change caused by one past input. It checks the scope of temporal decorrelation and the normalization in Eq. (17).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sections II.A and III, Eqs. (8), (10)–(12), PDF p. 3",
+      "aspects": [
+        "math",
+        "circuit"
+      ],
+      "statement": "In RF-QRC the state at each step is a fresh basis state acted on by an input unitary and a fixed reservoir unitary. Each coordinate of the classical record is updated from its previous value and the current computational-basis probability with weights 1−ε and ε."
+    },
+    {
+      "id": "c002",
+      "locator": "Section III, discussion after Eq. (12) and Section VI, PDF pp. 3 and 9",
+      "aspects": [
+        "math"
+      ],
+      "statement": "A leaky RF-QRC activation can retain information from a previous input without a quantum feedback loop."
+    },
+    {
+      "id": "c003",
+      "locator": "Section III.A, Eqs. (14)–(16), PDF p. 4",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "The centered raw computational-basis frequencies from S independent preparations at a fixed time have multinomial fluctuations of scale 1/√S."
+    },
+    {
+      "id": "c004",
+      "locator": "Section III.A, discussion across Eqs. (13)–(16), PDF p. 4",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Without active recurrence, the paper models finite-sampling noise as uncorrelated across times. Recurrent circuits can propagate sampling noise through feedback."
+    },
+    {
+      "id": "c005",
+      "locator": "Section III.A, Eqs. (16)–(17), PDF p. 4",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Eq. (17) writes the averaged covariance of the scaled noise as the diagonal of the time-mean activity minus the product of the activity matrix and its transpose."
+    },
+    {
+      "id": "c006",
+      "locator": "Section III.A, Eq. (13), PDF p. 4",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "statement": "The ideal reservoir coordinates arise as limits of finite-shot observations when S tends to infinity."
+    },
+    {
+      "id": "c007",
+      "locator": "Section IV.A–B, Eq. (18), Figs. 5–9 and Appendices A–B",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ],
+      "statement": "Truncated singular-value decomposition and signal filtering are used to denoise sampled activation records and compared by training loss and signal-to-noise ratio."
+    },
+    {
+      "id": "c008",
+      "locator": "Section V and Fig. 11, PDF pp. 7–8",
+      "aspects": [
+        "circuit"
+      ],
+      "statement": "The hardware implementation encodes the nine inputs on a ten-qubit register using repeated rotation and nearest-neighbor entangling layers followed by fixed random rotations."
+    },
+    {
+      "id": "c009",
+      "locator": "Section V.A and Fig. 10, PDF pp. 7–8",
+      "aspects": [
+        "resource",
+        "circuit"
+      ],
+      "statement": "The recurrence-free circuit evaluations for disjoint time segments can run on separate processors and the resulting signals can be concatenated before classical smoothing and denoising."
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.prepared_moments",
+      "claims": [
+        "c001"
+      ],
+      "note": "For every finite computational basis, fixed unitary reservoir, sequence of unitary encoders and positive batch size, derive the finite-time mean and covariance for the two-gate preparation of Eq. (11)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mean",
+      "claims": [
+        "c001"
+      ],
+      "note": "The mean at any time is the deterministic Eq. (12) filter applied to Born probabilities of normalized states, with any fixed initial value."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate_expansion",
+      "claims": [
+        "c001"
+      ],
+      "note": "The affine filter has the exact finite geometric sum with the initial term retained."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.single_input_effect",
+      "claims": [
+        "c002"
+      ],
+      "note": "If the probability of one label changes at just one observed time, the change in the mean output equals that probability difference times ε and the appropriate retention power."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.temporal_memory_iff",
+      "claims": [
+        "c002"
+      ],
+      "note": "At a strictly later readout this difference is nonzero exactly when the label probabilities differ and ε is neither zero nor one. The other inputs may differ if they give the same label probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mean",
+      "claims": [
+        "c003"
+      ],
+      "note": "Every label frequency has its Born mean for all S>0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_covariance",
+      "claims": [
+        "c003"
+      ],
+      "note": "The covariance of two frequencies measured in the same batch is (δᵢⱼpᵢ−pᵢpⱼ)/S. The formula includes cross-label dependence and zero-probability labels."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.history_normalized",
+      "claims": [
+        "c004"
+      ],
+      "note": "For a fixed input stream the product of fresh S-shot batch laws is normalized at every horizon."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.history_nonneg",
+      "claims": [
+        "c004"
+      ],
+      "note": "The weights of the time-indexed product are nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.lagged_covariance",
+      "claims": [
+        "c004"
+      ],
+      "note": "For a lag h the filtered covariance is (1−ε)^h times the earlier covariance. At ε=1 and positive lag this gives zero for raw batches."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_covariance",
+      "claims": [
+        "c004"
+      ],
+      "note": "The exact recurrence for the equal-time covariance retains past noise with squared retention and adds the current multinomial term with gain ε²."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.feedback_shot_noise",
+      "claims": [
+        "c004"
+      ],
+      "note": "A one-shot recurrent example prepares the basis state selected by the previous Hadamard bit. The resulting raw covariance is 1/4."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.averaged_raw_covariance",
+      "claims": [
+        "c005"
+      ],
+      "note": "For raw probability columns, S times the time-averaged frequency covariance equals the diagonal of the mean column minus the Gram product divided by the same number of columns."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.shot_covariance",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Covariance of any two score averages of the same S independent outcomes equals one-shot covariance divided by S. The proof uses Qatlib’s recursive product shot law."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.retained_shot_noise",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "A single Hadamard qubit, one shot per time and ε=1/2 give filtered covariance 1/32 between times one and two."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.two_columns_check",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Two identical deterministic basis-state columns contradict the literal unnormalized Gram subtraction in Eq. (17) for every positive shot count."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Covariance of any two score averages of the same S independent outcomes equals one-shot covariance divided by S. The proof uses Qatlib’s recursive product shot law.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "A single Hadamard qubit, one shot per time and ε=1/2 give filtered covariance 1/32 between times one and two.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Two identical deterministic basis-state columns contradict the literal unnormalized Gram subtraction in Eq. (17) for every positive shot count.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "Independent raw measurements need not produce temporally uncorrelated leaky activations.",
+      "source": {
+        "locator": "Section III.A, discussion across Eqs. (13)–(16), PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.01394v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With fixed Hadamard outputs and S=1, the first two leaky records at ε=1/2 have covariance 1/32. The positive-lag covariance vanishes at ε=1, which corresponds to raw frequencies."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.lagged_covariance"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.retained_shot_noise"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "The product term in Eq. (17) is missing time normalization for unscaled probability columns.",
+      "source": {
+        "locator": "Section III.A, Eqs. (16)–(17), PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2409.01394v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For two identical deterministic basis-state columns, the actual scaled frequency variance is zero whereas the displayed diagonal quantity is 1−2=−1. Dividing the product by Ntr gives the correct average for raw columns."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.two_columns_check"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ShotReadout.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.averaged_raw_covariance"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "C",
+      "target": "RF-QRC memory, finite-shot fluctuations, averaging conventions and denoising.",
+      "boundary": "Exact affine history and moments hold for fresh Born draws given a fixed input stream. The filtered process retains correlations. Eq. (17) requires a normalized product for raw columns. Denoising and forecast errors remain outside the proof.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.averaged_raw_covariance",
+          "coverage": "partial_support",
+          "note": "For raw probability columns, S times the time-averaged frequency covariance equals the diagonal of the mean column minus the Gram product divided by the same number of columns."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.feedback_shot_noise",
+          "coverage": "partial_support",
+          "note": "A one-shot recurrent example prepares the basis state selected by the previous Hadamard bit. The resulting raw covariance is 1/4."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_covariance",
+          "coverage": "full",
+          "note": "The covariance of two frequencies measured in the same batch is (δᵢⱼpᵢ−pᵢpⱼ)/S. The formula includes cross-label dependence and zero-probability labels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_mean",
+          "coverage": "partial_support",
+          "note": "Every label frequency has its Born mean for all S>0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.history_nonneg",
+          "coverage": "partial_support",
+          "note": "The weights of the time-indexed product are nonnegative."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.history_normalized",
+          "coverage": "partial_support",
+          "note": "For a fixed input stream the product of fresh S-shot batch laws is normalized at every horizon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.integrate_expansion",
+          "coverage": "partial_support",
+          "note": "The affine filter has the exact finite geometric sum with the initial term retained."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.lagged_covariance",
+          "coverage": "partial_support",
+          "note": "For a lag h the filtered covariance is (1−ε)^h times the earlier covariance. At ε=1 and positive lag this gives zero for raw batches."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.prepared_moments",
+          "coverage": "full",
+          "note": "For every finite computational basis, fixed unitary reservoir, sequence of unitary encoders and positive batch size, derive the finite-time mean and covariance for the two-gate preparation of Eq. (11)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_covariance",
+          "coverage": "partial_support",
+          "note": "The exact recurrence for the equal-time covariance retains past noise with squared retention and adds the current multinomial term with gain ε²."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.readout_mean",
+          "coverage": "full",
+          "note": "The mean at any time is the deterministic Eq. (12) filter applied to Born probabilities of normalized states, with any fixed initial value."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.single_input_effect",
+          "coverage": "full",
+          "note": "If the probability of one label changes at just one observed time, the change in the mean output equals that probability difference times ε and the appropriate retention power."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.temporal_memory_iff",
+          "coverage": "full",
+          "note": "At a strictly later readout this difference is nonzero exactly when the label probabilities differ and ε is neither zero nor one. The other inputs may differ if they give the same label probability."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "C",
+      "target": "Shot-number dependence, infinite-shot limit and denoising of growing activation records.",
+      "boundary": "Exact frequency covariance scales as 1/S. The limit and the behavior of training loss under truncation and filtering remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_covariance",
+          "coverage": "full",
+          "note": "The covariance of two frequencies measured in the same batch is (δᵢⱼpᵢ−pᵢpⱼ)/S. The formula includes cross-label dependence and zero-probability labels."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "C",
+      "target": "Recurrence-free unitary preparation, repeated layers on hardware and parallel acquisition.",
+      "boundary": "The proof constructs the output of each encoder and fixed reservoir unitary acting on a fresh ket. The ten-qubit gate layout and multi-device implementation remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.prepared_moments",
+          "coverage": "full",
+          "note": "For every finite computational basis, fixed unitary reservoir, sequence of unitary encoders and positive batch size, derive the finite-time mean and covariance for the two-gate preparation of Eq. (11)."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "C",
+      "target": "Shot counts for estimating activation statistics and the use of multiple processors.",
+      "boundary": "Each time step uses a positive number S of independent measurements, with exact dependence of raw covariance on S. The implementation gives no multi-processor cost comparison.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency_covariance",
+          "coverage": "full",
+          "note": "The covariance of two frequencies measured in the same batch is (δᵢⱼpᵢ−pᵢpⱼ)/S. The formula includes cross-label dependence and zero-probability labels."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "3eaf3685ed3a13b06e555b1b53a099c3365ccb0a",
+    "note": "The fixed PDF and the finite-shot proofs are compared at Eqs. (10)–(17), including temporal correlations and the raw-column correction. Hardware, denoising and forecast results retain separate boundaries."
+  }
+}

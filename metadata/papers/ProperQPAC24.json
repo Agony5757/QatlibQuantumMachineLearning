@@ -16,7 +16,7 @@
     "version": "v1",
     "sha256": "1db128ac7def39d1d24545932f6fa6161c8075c134078fbe618a0c27b5639c57"
   },
-  "summary": "The paper introduces the Quantum Padded Coupon Collector problem to separate proper and improper quantum PAC learning. This edition formalizes the padded sample ensemble, its Fourier decomposition, the comparison against a stochastic classical learner, and Theorem 1.4 for actual measurements on the original samples.",
+  "summary": "Padded quantum samples separate proper and improper learning on a fixed concept class. This implementation derives the QPCC bound, VC dimension, an explicit two-term proper lower bound and a computational-basis improper upper bound. The separate unpadded algorithm in Section 3 remains open.",
   "claims": [
     {
       "id": "c001",
@@ -92,6 +92,44 @@
         "asymptotic",
         "resource"
       ]
+    },
+    {
+      "id": "c010",
+      "locator": "Section 4.3, concept family, PDF pp. 16–17",
+      "aspects": [
+        "math"
+      ],
+      "statement": "The class of size-k coupon sets on a padded product domain with n=k+d has VC dimension d in the parameter regime used in Corollary 4.3."
+    },
+    {
+      "id": "c011",
+      "locator": "Definition 2.1 and Theorem 1.3, proper lower bound, PDF pp. 4 and 16–17",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "For each dimension d≥5 the padded class exhibits a proper quantum learner lower bound of order (d log(1/epsilon)+log(1/delta))/epsilon."
+    },
+    {
+      "id": "c012",
+      "locator": "Theorem 1.3, improper upper bound, PDF p. 4 and Section 4.3",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "The padded concepts admit an improper quantum learner using order (d+log(1/delta))/epsilon independent quantum examples."
+    },
+    {
+      "id": "c013",
+      "locator": "Theorem 1.2, Section 3.1 algorithm and Section 3.2 correctness, PDF pp. 3 and 8–12",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "For the unpadded quantum coupon collector, the algorithm achieves the two-regime sample upper bound in Theorem 1.2, including the leading k ln m term when 3m ln(e m) ≤ n."
     }
   ],
   "theorem_bindings": [
@@ -625,6 +663,211 @@
       "claims": [],
       "supplemental": "s008",
       "note": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.bornProb_paddedPACCopies",
+      "claims": [],
+      "note": "Reading every label and input register in the computational basis recovers the i.i.d. labeled law.",
+      "supplemental": "s009"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43Padding_suffices",
+      "claims": [],
+      "note": "The original padding target suffices at fixed failure probability `1/8`.",
+      "supplemental": "s010"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_log_rate",
+      "claims": [
+        "c009"
+      ],
+      "note": "A uniform coefficient for the usual `d/ε * log(1/ε)` rate at small error."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.exists_corollary43Padding",
+      "claims": [],
+      "note": "A positive natural padding length can meet the fixed target.",
+      "supplemental": "s011"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_properPAC_quantum_reduction",
+      "claims": [
+        "c003"
+      ],
+      "note": "Lemma 4.2 in the finite POVM model: the compressed learner solves the padded coupon\nproblem on every hidden set and padding function with the same sample count."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.measureProb_paddedPAC_event",
+      "claims": [
+        "c012"
+      ],
+      "note": "The classical postprocessing can test any property of the measured labeled word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.mem_paddedPositiveRegion",
+      "claims": [],
+      "note": "mem_paddedPositiveRegion",
+      "supplemental": "s012"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingHypothesis_error",
+      "claims": [],
+      "note": "Under realizable labels the missed mass equals the probability of misclassification.",
+      "supplemental": "s013"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.memorizingPAC_failure_le",
+      "claims": [
+        "c012"
+      ],
+      "note": "The explicit improper PAC sample bound for a target with at most d negative indices."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.missedCoupon_failure_le",
+      "claims": [],
+      "note": "Failure on a realizable sample is bounded by a union over subsets of the d negative indices.",
+      "supplemental": "s014"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.normalized_paddedPACCopies",
+      "claims": [],
+      "note": "The quantum example oracle produces a normalized state on every realizable law.",
+      "supplemental": "s015"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_corollary43_vcDim",
+      "claims": [
+        "c010"
+      ],
+      "note": "The rounded Corollary 4.3 concept class has the prescribed VC dimension."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_has_shattered_size",
+      "claims": [],
+      "note": "A size-`d` set of distinct coupons can be shattered when there are `k ≥ d` other coupons.",
+      "supplemental": "s016"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_shatters_card_le",
+      "claims": [],
+      "note": "A shattered set contains at most one point for each coupon and fits into the complement of\nsome size-`k` hypothesis.",
+      "supplemental": "s017"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_vcDim",
+      "claims": [
+        "c010"
+      ],
+      "note": "For the paper's family on `k+d` coupons with `k ≥ d`, the VC dimension is exactly `d`."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_density",
+      "claims": [],
+      "note": "A PAC tensor input is the pure-state density operator in the POVM coordinates.",
+      "supplemental": "s018"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_graph_on_embedding",
+      "claims": [],
+      "note": "Appending true labels to a padded coupon sample gives the PAC graph sample amplitude.",
+      "supplemental": "s019"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_graph_zero_outside",
+      "claims": [],
+      "note": "For the coupon graph, any PAC basis word carrying a false label has zero amplitude.",
+      "supplemental": "s020"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACCopies_inner_eq",
+      "claims": [],
+      "note": "The overlap of two example tensor powers is the agreement probability to the sample power.",
+      "supplemental": "s021"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACError_ge_mass",
+      "claims": [],
+      "note": "The error dominates the mass of any input misclassified by the output hypothesis.",
+      "supplemental": "s022"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACError_graph",
+      "claims": [
+        "c003"
+      ],
+      "note": "On the coupon graph, the PAC error counts missing hidden coupons."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACGraph_readout_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "Compressing the PAC measurement along the label injection preserves each Born probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_log_bound",
+      "claims": [],
+      "note": "Turn the squared-overlap bound into an explicit logarithmic confidence lower bound.",
+      "supplemental": "s023"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_lower_bound",
+      "claims": [
+        "c011"
+      ],
+      "note": "The fixed padded concept class also incurs the logarithmic confidence term."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_confidence_overlap",
+      "claims": [],
+      "note": "Any learner on two concepts with a common and a differing label needs enough copies for\nthe squared overlap on the hard realizable distribution to fall below four times its error.",
+      "supplemental": "s024"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43",
+      "claims": [
+        "c009"
+      ],
+      "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_testGap_ge_of_two_labels",
+      "claims": [],
+      "note": "An output test separates successful hypotheses if the true labels differ at an input whose\nmass exceeds the allowed PAC error.",
+      "supplemental": "s025"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_testGap_le_inner",
+      "claims": [],
+      "note": "The finite POVM test gap is bounded by the pure-state overlap, in arbitrary coordinates.",
+      "supplemental": "s026"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_point_concepts",
+      "claims": [],
+      "note": "Two proper padded concepts agree on a common coupon and disagree on a second coupon.",
+      "supplemental": "s027"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound",
+      "claims": [
+        "c011"
+      ],
+      "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.properPAC_qpcc_lower_bound",
+      "claims": [
+        "c009"
+      ],
+      "note": "The PAC graph reduction transfers the real-power padding bound of Theorem 1.4."
     }
   ],
   "supplemental_results": [
@@ -680,6 +923,139 @@
     {
       "id": "s008",
       "statement": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s009",
+      "statement": "Reading every label and input register in the computational basis recovers the i.i.d. labeled law.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s010",
+      "statement": "The original padding target suffices at fixed failure probability `1/8`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s011",
+      "statement": "A positive natural padding length can meet the fixed target.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s012",
+      "statement": "mem_paddedPositiveRegion",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s013",
+      "statement": "Under realizable labels the missed mass equals the probability of misclassification.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s014",
+      "statement": "Failure on a realizable sample is bounded by a union over subsets of the d negative indices.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s015",
+      "statement": "The quantum example oracle produces a normalized state on every realizable law.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s016",
+      "statement": "A size-`d` set of distinct coupons can be shattered when there are `k ≥ d` other coupons.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s017",
+      "statement": "A shattered set contains at most one point for each coupon and fits into the complement of\nsome size-`k` hypothesis.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s018",
+      "statement": "A PAC tensor input is the pure-state density operator in the POVM coordinates.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s019",
+      "statement": "Appending true labels to a padded coupon sample gives the PAC graph sample amplitude.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s020",
+      "statement": "For the coupon graph, any PAC basis word carrying a false label has zero amplitude.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s021",
+      "statement": "The overlap of two example tensor powers is the agreement probability to the sample power.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s022",
+      "statement": "The error dominates the mass of any input misclassified by the output hypothesis.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s023",
+      "statement": "Turn the squared-overlap bound into an explicit logarithmic confidence lower bound.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s024",
+      "statement": "Any learner on two concepts with a common and a differing label needs enough copies for\nthe squared overlap on the hard realizable distribution to fall below four times its error.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s025",
+      "statement": "An output test separates successful hypotheses if the true labels differ at an input whose\nmass exceeds the allowed PAC error.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s026",
+      "statement": "The finite POVM test gap is bounded by the pure-state overlap, in arbitrary coordinates.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s027",
+      "statement": "Two proper padded concepts agree on a common coupon and disagree on a second coupon.",
       "aspects": [
         "math"
       ]
@@ -755,10 +1131,35 @@
   ],
   "coverage_claims": {
     "math": {
-      "rank": "B",
-      "target": "Eqs. (4.1)–(4.8), Lemma 4.1, Lemmas B.1–B.3, Theorem 1.4 and the parameter reduction in Lemma 4.2 and Corollary 4.3.",
-      "boundary": "Actual padded t-copy states, their Fourier signature blocks, the source trace-distance estimate, a normalized stochastic classical simulator, the strict classical threshold, and the general-universe QPCC sample theorem are proved. The support proof handles zero samples and empty canonical sectors. The proper PAC part covers the size-k mismatch conversion and scalar parameter implication. Full proper PAC learner quantification remains open.",
+      "rank": "C",
+      "target": "Coupon collection, its Fourier comparison and classical reduction, the VC class and the two learners.",
+      "boundary": "The padded family is realized by actual quantum examples, measurements and postprocessing. The unpadded Section 3 algorithm and larger-parameter versions of the joint lower bound remain open.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.classicalCouponSuccess_lt_of_samples_lt",
+          "coverage": "full",
+          "note": "Actual classical finite-law lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
+          "coverage": "partial_support",
+          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le",
+          "coverage": "full",
+          "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_properPAC_quantum_reduction",
+          "coverage": "full",
+          "note": "Lemma 4.2 in the finite POVM model: the compressed learner solves the padded coupon\nproblem on every hidden set and padding function with the same sample count."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_proper_pac_to_qpcc_reduction",
+          "coverage": "partial_support",
+          "note": "Lemma 4.2 proper PAC to QPCC reduction."
+        },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB1_mgf_bound",
           "coverage": "full",
@@ -770,34 +1171,9 @@
           "note": "Scalar Hoeffding exponent calculation."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_proper_pac_to_qpcc_reduction",
-          "coverage": "partial_support",
-          "note": "Lemma 4.2 proper PAC to QPCC reduction."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
-          "coverage": "partial_support",
-          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_outcome_prob_eq_classical_draw",
           "coverage": "full",
-          "note": "Exact entries of the average over padding functions."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_mulVec_copies",
-          "coverage": "full",
-          "note": "Concrete t-copy Fourier amplitudes."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks",
-          "coverage": "full",
-          "note": "Orthogonal signature decomposition with corrected frequency labels."
-        },
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_sum_norm_sq",
-          "coverage": "full",
-          "note": "Sum of squared block norms."
+          "note": "Stochastic classical simulation of the comparison ensemble."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_trace_distance_source_bound",
@@ -805,59 +1181,114 @@
           "note": "Trace-distance bound with the source k^t numerator."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_outcome_prob_eq_classical_draw",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply",
           "coverage": "full",
-          "note": "Stochastic classical simulation of the comparison ensemble."
+          "note": "Exact entries of the average over padding functions."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.classicalCouponSuccess_lt_of_samples_lt",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPACClass_corollary43_vcDim",
           "coverage": "full",
-          "note": "Actual classical finite-law lower bound."
+          "note": "The rounded Corollary 4.3 concept class has the prescribed VC dimension."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43",
+          "coverage": "full",
+          "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound",
+          "coverage": "restricted",
+          "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success",
           "coverage": "full",
-          "note": "Theorem 1.4 for arbitrary n ≥ k+5m and all natural t."
+          "note": "Original t-copy samples, one shared unknown function, and arbitrary finite size-k-output POVM for the pointwise task."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks",
+          "coverage": "full",
+          "note": "Orthogonal signature decomposition with corrected frequency labels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_mulVec_copies",
+          "coverage": "full",
+          "note": "Concrete t-copy Fourier amplitudes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_sum_norm_sq",
+          "coverage": "full",
+          "note": "Sum of squared block norms."
         }
       ]
     },
     "asymptotic": {
-      "rank": "B",
-      "target": "Omega((d / eps) log(1 / eps)) proper quantum PAC sample complexity lower bound (Theorem 1.3 & Corollary 4.3).",
-      "boundary": "The scalar parameter choice for d ≥ 5, 0 < epsilon ≤ 1/40 and delta ≤ 1/8 proves t0 ≥ (d/(5 epsilon)) ln(1/(22 epsilon)). Full proper PAC learner quantification and the remaining asymptotic separation terms remain open.",
+      "rank": "C",
+      "target": "Leading proper and improper sample rates and the two-regime unpadded coupon-collector bound.",
+      "boundary": "For d≥5, epsilon≤1/484 and delta≤1/16 the proper lower bound has coefficient 1/32. The improper estimate uses epsilon t ≥ d ln 2 − ln delta. The sharp unpadded rate remains open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
           "coverage": "partial_support",
           "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
-        }
-      ]
-    },
-    "resource": {
-      "rank": "B-",
-      "target": "Quantum sample complexity lower bound t >= t_0(k, l, delta) for QPCC and proper PAC learning.",
-      "boundary": "Theorem 1.4 proves a sample-count lower bound for an arbitrary finite POVM on concrete padded quantum samples. The proper PAC parameter scaling is scalar. Full proper PAC learner quantification remains open.",
-      "covered_by": [
-        {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success",
-          "coverage": "full",
-          "note": "True worst-case QPCC sample-count lower bound."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
-          "coverage": "partial_support",
-          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le",
+          "coverage": "full",
+          "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43",
+          "coverage": "full",
+          "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound",
+          "coverage": "restricted",
+          "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The QPCC result is information-theoretic over arbitrary finite POVMs."
+      "reason": "The work specifies sample and measurement access. It gives no separate gate-synthesis, gate-count, or circuit-depth theorem."
+    },
+    "resource": {
+      "rank": "C",
+      "target": "Number of quantum examples used by each of the proper, improper and unpadded learning procedures.",
+      "boundary": "The QPCC reduction preserves the fixed sample count and the improper learner measures those samples in the computational basis. Section 3 query costs remain open.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
+          "coverage": "partial_support",
+          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.improperQuantumPAC_failure_le",
+          "coverage": "full",
+          "note": "A fixed computational-basis measurement and the memorizing rule realize the improper PAC bound\non the same quantum example state as the proper-learner lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_lower_bound_corollary43",
+          "coverage": "full",
+          "note": "Corollary 4.3 with an explicit leading term and the paper's fixed padding target."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPAC_two_term_lower_bound",
+          "coverage": "restricted",
+          "note": "The leading and confidence terms hold simultaneously for the same padded family, with\nexplicit constants and parameters."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success",
+          "coverage": "full",
+          "note": "Original t-copy samples, one shared unknown function, and arbitrary finite size-k-output POVM for the pointwise task."
+        }
+      ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "31495d09d3275ed001fa3601bdde14f7f0d69d45",
-    "note": "Fixed arXiv:2403.03295v1 through Theorem 1.4. Audited the common hidden function, arbitrary finite POVMs, the k^t trace bound, strict Appendix B threshold, all natural t, prefix compression, and narrower proper PAC dependencies."
+    "library_commit": "dfaf9bdf41f43499289ecd343a18ec0e096b4468",
+    "note": "The fixed source and both quantum-example consumers were checked at the same library commit. Section 3 and the explicit parameter range are recorded separately."
   }
 }

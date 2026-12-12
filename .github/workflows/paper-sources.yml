@@ -1,0 +1,33 @@
+name: Fetch pinned papers
+on:
+  push:
+    branches: [main, 'work/**']
+    paths:
+      - 'workflow/batch-sources.json'
+      - 'metadata/papers/**'
+      - 'workflow/backlog-screening.json'
+      - 'workflow/source-reviews/**'
+      - 'workflow/work-identities.json'
+      - 'metadata/papers.json'
+      - 'scripts/fetch_papers.py'
+      - '.github/workflows/paper-sources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Retrieve every frozen PDF in an empty directory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/paper-tools"
+          . "$RUNNER_TEMP/paper-tools/bin/activate"
+          python -m pip install --no-cache-dir 'qatlas-cli==0.34.0'
+          qatlas --version
+          python scripts/fetch_papers.py --download "$RUNNER_TEMP/papers"

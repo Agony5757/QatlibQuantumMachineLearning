@@ -21,6 +21,30 @@ Each paper has an independent record under `metadata/papers/`. The domain invent
 
 The Metadata export also generates `metadata/reader/`. The catalog and per-Paper or per-Unit files let a browser fetch the relevant theorem statements and Notes from a single pinned GitHub revision.
 
+## Frozen paper sources
+
+The [batch source roster](workflow/batch-sources.json) distinguishes published papers from supporting references for Batches 11A–14 and the Batch 15 reading plan. It records each fixed edition, QAtlas identity, reading scope and PDF digest. The repository [roadmap](https://github.com/Agony5757/QatlibQuantumMachineLearning/issues/4) links to the active plan and acceptance ledger.
+
+With Python 3.11 or newer, create a fresh environment and download the roster's original PDFs to a directory outside the checkout.
+
+```sh
+python3 -m venv ../qml-paper-tools
+. ../qml-paper-tools/bin/activate
+python -m pip install 'qatlas-cli==0.34.0'
+python scripts/fetch_papers.py --list
+python scripts/fetch_papers.py --download ../qml-papers
+```
+
+The downloader uses `qatlas parser <versioned-arxiv-id> -o <directory>` and verifies the PDF header and SHA-256 before keeping a file. It also verifies existing files on subsequent runs. The [source workflow](.github/workflows/paper-sources.yml) repeats the download in an empty directory when source inputs change.
+
+To verify work identities separately on a new machine, log in to the QAtlas registry.
+
+```sh
+qatlas config set server_url https://qatlas.chenzhaoyun.com
+qatlas auth login
+python scripts/fetch_papers.py --check-registry
+```
+
 ## 中文
 
 本库使用 Lean 4 形式化量子学习论文中的数学结果，并维护论文 Metadata 与可复用的 Concepts。试点覆盖 Pauli 预测的经典采样下界、信道影子学习、核方法的特征采样准确率，以及 Haar 随机变分电路的梯度矩。

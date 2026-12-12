@@ -15,7 +15,7 @@
     "version": "v2",
     "sha256": "ac2bc208e6d819f83d83564d6827c8e9f56fdcd626eafda1d66bbf037a783da7"
   },
-  "summary": "Develops quantum algorithms and sample complexity bounds for learning Boolean linear functions from quantum examples drawn from mu-biased product distributions. Formalizes Lemma 4.1 (exact factorized mu-biased Fourier coefficients and Parseval normalization), Theorem 4.2 (generalized Bernstein-Vazirani conditional measurement probabilities, zero false positives, and the sum_i mu_i^2 <= n(1-c)^2 false-negative union bound), Theorem 6.5 (exact quantum example overlap (1 + mu^(d_H(a,b))) / 2), and Lemma 6.6 / Corollary 6.7 (Walsh-Hadamard unitary diagonalization of XOR-structured Gram matrices and their exact matrix square-root diagonal entries).",
+  "summary": "Develops quantum algorithms, copy-complexity upper bounds, information-theoretic and state-discrimination lower bounds, and noise/unknown-bias extensions for learning Boolean linear functions from quantum examples drawn from mu-biased product distributions. Formalizes Lemma 4.1, the actual Algorithm 2 circuit (H_mu tensor H)|psi_a> and Born-rule postselection proof of Theorem 4.2(i)–(v), Algorithm 3 arbitrary-bias copy bound (Theorem 5.1), finite Binomial-Hoeffding and Algorithm 4 small-bias copy bound (Theorem 5.3), classical Omega(n) lower bound (Theorem 6.1), quantum Omega((1/c) ln(1/delta)) lower bound (Lemma 6.3), Walsh-Hadamard Gram diagonalization (Lemma 6.6 / Corollary 6.7), exact nonnegative multi-copy Gram spectrum and repaired Theorem 6.5 Omega(ln n) lower bound (with confirmed erratum e001 on L=0, j=0), and Appendix A random-classification-noise, additive-noise (Lemma A.1), faulty-gate event perturbation (Lemma A.4), and contraction telescoping (Lemma A.6).",
   "claims": [
     {
       "id": "c001",
@@ -27,28 +27,62 @@
     },
     {
       "id": "c002",
-      "locator": "Theorem 4.2(ii),(iv),(v), PDF p. 10",
+      "locator": "Section 4 Algorithm 2 & Theorem 4.2(i)–(v), PDF p. 10",
       "aspects": [
         "math",
         "circuit"
       ],
-      "statement": "Conditioned on j_{n+1} = 1, the generalized Bernstein-Vazirani subroutine outputs a with probability prod_{a_l=1} (1 - mu_l^2), outputs zero probability on any false-positive string (a_i = 0, j_i = 1), and has false-negative probability at most sum_i mu_i^2 <= n (1 - c)^2 for c-bounded distributions."
+      "statement": "Applying the orthogonal mu-biased QFT H_mu tensor H to the normalized quantum example state |psi_a> = sum_x sqrt(D_mu(x)) |x, f^(a)(x)> produces (1/sqrt(2))|0^n, 0> + (1/sqrt(2)) sum_j g_hat_mu^(a)(j) |j, 1>, giving exact postselection probability P[j_{n+1}=0] = P[j_{n+1}=1] = 1/2 and conditional Born distribution P[j=o | j_{n+1}=1] = g_hat_mu^(a)(o)^2 with zero false positives and false-negative union bound <= sum_i mu_i^2 <= n(1-c)^2."
     },
     {
       "id": "c003",
-      "locator": "Theorem 6.5 Gram overlap identity, PDF p. 20",
+      "locator": "Section 5.1 Algorithm 3 & Theorem 5.1, PDF pp. 11–13",
       "aspects": [
-        "math"
+        "math",
+        "asymptotic",
+        "resource"
       ],
-      "statement": "Under constant bias mu, the quantum example state overlap equals <psi_a | psi_b> = (1 + mu^(d_H(a, b))) / 2."
+      "statement": "For any c-bounded product distribution (c in (0, 1]), each coordinate with a_i = 1 is detected in a single run of Algorithm 2 with probability (1/2)(1 - mu_i^2); repeating m >= ln(2 n / delta) / (-ln(1 - c + c^2 / 2)) times and taking componentwise maxima recovers a with failure probability <= (1/2)^m + n (1 - c + c^2 / 2)^m <= delta."
     },
     {
       "id": "c004",
-      "locator": "Lemma 6.6 & Corollary 6.7, PDF pp. 19-20",
+      "locator": "Section 5.2 Algorithm 4 & Theorem 5.3, PDF pp. 14–16",
       "aspects": [
-        "math"
+        "math",
+        "asymptotic",
+        "resource"
       ],
-      "statement": "Any XOR-structured matrix G(a, b) = g(a xor b) is unitarily diagonalized by the normalized Walsh-Hadamard matrix H with eigenvalues 2^n g_hat(a), and when g_hat >= 0 its matrix square root satisfies sqrt(G)(a, a) = (1 / sqrt(2^n)) sum_j sqrt(g_hat(j))."
+      "statement": "For small bias c > 1 - 1/sqrt(2n) (i.e. gamma = 1 - 2 n (1 - c)^2 > 0), taking componentwise majority vote over m = O(gamma^{-2} ln(1/delta)) runs of Algorithm 2 (independent of n) succeeds with probability >= 1 - delta via two Binomial-Hoeffding tail bounds."
+    },
+    {
+      "id": "c005",
+      "locator": "Section 6.1 Theorem 6.1 and Section 6.2 Lemma 6.3, PDF pp. 16–19",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "Any classical learner requires m >= (1 - delta) n - H_2(delta) = Omega(n) examples (from Fano's lower bound, mutual-information subadditivity, balanced parity labels, and H_2(p) <= 1). Any quantum learner on c-bounded product distributions requires m >= (1/(2c)) ln(1/(4 delta (1-delta))) = Omega((1/c) ln(1/delta)) copies via Helstrom discrimination of single-bit-flip example states with exact overlap (1 + mu_i)/2."
+    },
+    {
+      "id": "c006",
+      "locator": "Section 6.2 Lemma 6.6, Corollary 6.7, and Theorem 6.5, PDF pp. 19–22",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "Under constant bias mu in [0, 1), the multi-copy Gram matrix G_m(a, b) = 2^{-n} ((1 + mu^{d_H(a,b)})/2)^m = f_m(a xor b) is unitarily diagonalized by Walsh-Hadamard H with nonnegative Fourier spectrum f_hat_m(j) = 2^{-(n+m)} sum_{L=0}^m C(m,L) ((1+mu^L)/2)^{n-|j|} ((1-mu^L)/2)^{|j|} >= 0. Instantiating Corollary 6.7 with the repaired L=0, j=0 term (fixing erratum e001) yields sqrt(P^{PGM}) <= 2^{-(n+m)/2} + ((sqrt(1+mu) + sqrt(1-mu^m))/2)^n, implying m >= (9/100)(ln n - 1) = Omega(ln n) for n >= 6, delta <= 1/3, and mu >= 1 - 1/ln n."
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix A (A.1 Lemma A.1 & RCN, A.2 Lemma A.4, A.3 Lemma A.6), PDF pp. 28–33",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ],
+      "statement": "Random classification noise rescales post-Hadamard label probabilities by (sqrt(1-eta) +- sqrt(eta))^2 = 1 +- 2 sqrt(eta(1-eta)); additive per-coordinate label noise factorizes the biased Fourier spectrum (Lemma A.1); unit-vector state error eps bounds every Born event probability perturbation by <= eps (Lemma A.4); and contraction/unitary product errors telescope linearly <= sum eps_j (Lemma A.6)."
     }
   ],
   "theorem_bindings": [
@@ -57,14 +91,14 @@
       "claims": [
         "c001"
       ],
-      "note": "Helper: normalization of the mu-biased product distribution D_mu."
+      "note": "Normalization of the mu-biased product distribution D_mu."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma41_biased_fourier_coeff",
       "claims": [
         "c001"
       ],
-      "note": "Lemma 4.1 factorized form: coordinate product formula for g_hat_mu^(a)(j)."
+      "note": "Lemma 4.1 factorized form for g_hat_mu^(a)(j)."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma41_part_i",
@@ -86,6 +120,41 @@
         "c001"
       ],
       "note": "Parseval normalization sum_j g_hat_mu^(a)(j)^2 = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.biasedQFT1_orthogonal",
+      "claims": [
+        "c002"
+      ],
+      "note": "Orthogonality of the single-qubit mu-biased QFT gate H_{mu_i}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.quantumExampleState_normalized",
+      "claims": [
+        "c002"
+      ],
+      "note": "Normalization of the quantum example state |psi_a>."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_postCircuitAmp_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact post-circuit state (H_mu tensor H)|psi_a> amplitudes for j_{n+1} in {0, 1}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_i_postselection_prob",
+      "claims": [
+        "c002"
+      ],
+      "note": "Theorem 4.2(i): exact postselection probabilities P[j_{n+1}=0] = P[j_{n+1}=1] = 1/2 from Born amplitudes."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_born_cond_prob_eq_bvCondProb",
+      "claims": [
+        "c002"
+      ],
+      "note": "Born-rule derivation showing P[j | j_{n+1}=1] = g_hat_mu^(a)(j)^2."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_ii_exact_prob",
@@ -116,36 +185,226 @@
       "note": "Theorem 4.2(v) c-bounded corollary: false-negative probability <= n (1 - c)^2."
     },
     {
-      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_example_inner_product",
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_marginal_coord_detect_prob",
       "claims": [
         "c003"
       ],
-      "note": "Theorem 6.5 overlap identity: <psi_a | psi_b> = (1 + mu^(d_H(a, b))) / 2."
+      "note": "Exact marginal detection probability (1/2)(1 - mu_i^2) when a_i = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem51_alg3_copy_count_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem 5.1: explicit m >= ln(2n/delta) / (-ln(1 - c + c^2/2)) guarantees failure <= delta."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.bernoulli_mgf_hoeffding_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Hoeffding's MGF lemma for Bernoulli(p) variables."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.binomial_hoeffding_upper",
+      "claims": [
+        "c004"
+      ],
+      "note": "Finite Binomial Hoeffding upper tail inequality (Lemma 2.1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem53_alg4_small_bias_bounds",
+      "claims": [
+        "c004"
+      ],
+      "note": "Theorem 5.3: two Binomial-Hoeffding bounds achieving failure <= delta/2 + delta/2 = delta with n-independent m."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem61_classical_sample_lower_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Theorem 6.1: classical lower bound m >= (1 - delta) n - H_2(delta)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.binaryEntropy2_le_one",
+      "claims": [
+        "c005"
+      ],
+      "note": "Binary label entropy bound H_2(p) <= 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.parityBit_balanced_for_nonzero_input",
+      "claims": [
+        "c005"
+      ],
+      "note": "Balanced parity-bit partition on nonzero inputs x != 0^n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.single_bit_flip_overlap",
+      "claims": [
+        "c005"
+      ],
+      "note": "Exact single-bit-flip overlap <psi_a | psi_b> = (1 + mu_{i0})/2 for general product bias."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma63_quantum_bias_lower_bound",
+      "claims": [
+        "c005"
+      ],
+      "note": "Lemma 6.3: Helstrom-based lower bound m >= (1/(2c)) ln(1/(4 delta (1-delta)))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_example_inner_product",
+      "claims": [
+        "c006"
+      ],
+      "note": "Theorem 6.5 one-copy overlap <psi_a | psi_b> = (1 + mu^{d_H(a,b)})/2."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.walshHadamard_mul_self",
       "claims": [
-        "c004"
+        "c006"
       ],
-      "note": "Helper: orthogonality and involution H * H = 1 of the normalized Walsh-Hadamard matrix."
+      "note": "Involution H * H = 1 of the normalized Walsh-Hadamard matrix."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma66_hadamard_diagonalizes_xor_matrix",
       "claims": [
-        "c004"
+        "c006"
       ],
-      "note": "Lemma 6.6: H * G * H = diag(2^n g_hat(a))."
+      "note": "Lemma 6.6: Walsh-Hadamard diagonalization H G H = diag(2^n g_hat)."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.corollary67_xor_matrix_sqrt_diag",
       "claims": [
-        "c004"
+        "c006"
       ],
-      "note": "Corollary 6.7: matrix square root S * S = G and S(a, a) = (1 / sqrt(2^n)) sum_j sqrt(g_hat(j))."
+      "note": "Corollary 6.7: exact diagonal of matrix square root sqrt(G)(a,a)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.multiCopyGram_eq_xorMatrix",
+      "claims": [
+        "c006"
+      ],
+      "note": "Multi-copy Gram matrix G_m(a,b) = xorMatrix(f_m)(a,b)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_gram_fourier_spectrum",
+      "claims": [
+        "c006"
+      ],
+      "note": "Exact Walsh-Fourier spectrum f_hat_m(j) of the multi-copy Gram profile."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_gram_fourier_nonneg",
+      "claims": [
+        "c006"
+      ],
+      "note": "Nonnegativity f_hat_m(j) >= 0 for mu in [0, 1], discharging Corollary 6.7."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_repaired_fourier_upper",
+      "claims": [
+        "c006"
+      ],
+      "note": "Repaired Theorem 6.5 upper bound on f_hat_m(j) splitting j != 0 and j = 0 (fixing erratum e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_repaired_pgm_sqrt_bound",
+      "claims": [
+        "c006"
+      ],
+      "note": "Repaired PGM bound sqrt(P^{PGM}) <= 2^{-(n+m)/2} + ((sqrt(1+mu) + sqrt(1-mu^m))/2)^n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_quantum_log_n_lower_bound",
+      "claims": [
+        "c006"
+      ],
+      "note": "Repaired Theorem 6.5 explicit lower bound m >= (9/100)(ln n - 1) = Omega(ln n) for n >= 6."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.appendixA1_rcn_prob_scaling",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix A.1 random classification noise probability rescaling (sqrt(1-eta) +- sqrt(eta))^2 = 1 +- 2 sqrt(eta(1-eta))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA1_additive_noise_fourier_factorization",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix A.1 Lemma A.1: factorized biased Fourier spectrum under additive coordinate noise."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA4_event_prob_perturbation",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix A.2 Lemma A.4: unit-vector l_2 error eps bounds every Born event probability perturbation by <= eps."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA6_contraction_list_telescoping",
+      "claims": [
+        "c007"
+      ],
+      "note": "Appendix A.3 Lemma A.6: telescoping product error <= sum eps_j for contractions/unitaries."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.erratum_e001_theorem65_L0_j0_witness",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Confirmed erratum e001 witness at n = 1, m = 1, mu = 1/2: f_hat_1(0) = 7/16 > 6/16 = 2^{-1}((1+1/2)/2)^1, showing Caro's p. 21 upper bound fails at j = 0 due to the L = 0 term."
     }
   ],
-  "supplemental_results": [],
-  "errata": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Explicit counterexample witness at n = 1, m = 1, mu = 1/2 confirming erratum e001 on Theorem 6.5 (L = 0, j = 0 term).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "In the proof of Theorem 6.5 (PDF p. 21), Caro upper-bounds f_hat_m(j) = 2^{-(n+m)} sum_{L=0}^m C(m,L) ((1+mu^L)/2)^{n-|j|} ((1-mu^L)/2)^{|j|} by 2^{-n} ((1+mu)/2)^{n-|j|} ((1-mu^m)/2)^{|j|} for all j in {0,1}^n, overlooking that at j = 0^n (|j| = 0) the L = 0 summand equals ((1+mu^0)/2)^n = 1 > ((1+mu)/2)^n.",
+      "source": {
+        "locator": "Section 6.2, proof of Theorem 6.5, PDF p. 21",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1902.08753v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At n = 1, m = 1, mu = 1/2, f_hat_1(0) = (1/4)(1 + 3/4) = 7/16 > 6/16 = 2^{-1}((1 + 1/2)/2)^1. For all j != 0^n (|j| >= 1), the L = 0 term vanishes identically and Caro's bound holds; for j = 0^n, separating L = 0 adds 2^{-(n+m)} to f_hat_m(0) and 2^{-(n+m)/2} to sqrt(P^{PGM}(E)), which preserves Theorem 6.5's Omega(ln n) lower bound (proved explicitly as m >= (9/100)(ln n - 1) for n >= 6, delta <= 1/3, mu >= 1 - 1/ln n)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CaroBoolLin19/LowerBoundsAndPGM.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.erratum_e001_theorem65_L0_j0_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CaroBoolLin19/LowerBoundsAndPGM.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_repaired_fourier_upper"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CaroBoolLin19/LowerBoundsAndPGM.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_quantum_log_n_lower_bound"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [
     {
       "kind": "cites",
@@ -156,13 +415,93 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Lemma 4.1, Theorem 4.2, Theorem 6.5 overlap identity, Lemma 6.6, and Corollary 6.7.",
-      "boundary": "Formalizes the mu-biased Fourier coefficient calculation, Parseval identity, generalized Bernstein-Vazirani outcome probabilities and c-bounded union bound, quantum example overlap identity, and Walsh-Hadamard diagonalization plus square-root diagonal formula for XOR-structured Gram matrices. Noisy/faulty gate amplification (Section 5.2-5.3) and the asymptotic PGM upper-bound chain in the second half of Theorem 6.5 remain outside this edition.",
+      "target": "Lemma 4.1, Algorithm 2 / Theorem 4.2(i)–(v), Theorems 5.1 & 5.3, Theorem 6.1, Lemma 6.3, Lemma 6.6 / Corollary 6.7 / Theorem 6.5, and Appendix A stability results (Lemmas A.1, A.4, A.6 & RCN).",
+      "boundary": "Claims c001–c006 are proved directly on finite product spaces and explicit unitary circuits (with confirmed erratum e001 on Theorem 6.5's L=0, j=0 term and exact repair preserving Omega(ln n)); in c005 (Theorem 6.1) Fano's chain rule and mutual-information subadditivity enter as hypotheses paired with proved H_2 <= 1 and balanced parity counting, and in c006 (Theorem 6.5) Theorem 2.3 (Barnum-Knill P^{opt} <= sqrt(P^{PGM})) enters as an external state-discrimination theorem. In c007 (Appendix A), RCN rescaling, Lemma A.1, Lemma A.4, and Lemma A.6 are proved, while full sample-complexity re-assembly of Theorems A.3, A.5 and Corollaries A.7, A.9 is noted at the boundary.",
       "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_born_cond_prob_eq_bvCondProb",
+          "coverage": "full",
+          "note": "Born-rule derivation of conditional outcome law."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_marginal_coord_detect_prob",
+          "coverage": "full",
+          "note": "Exact (1/2)(1 - mu_i^2) marginal detection probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_postCircuitAmp_eq",
+          "coverage": "full",
+          "note": "Exact (H_mu tensor H)|psi_a> post-circuit amplitudes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.appendixA1_rcn_prob_scaling",
+          "coverage": "full",
+          "note": "Exact RCN probability rescaling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.biasedQFT1_orthogonal",
+          "coverage": "full",
+          "note": "Orthogonal single-qubit mu-biased QFT gate."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.biased_fourier_parseval_sq_sum",
+          "coverage": "full",
+          "note": "Exact Parseval normalization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.binaryEntropy2_le_one",
+          "coverage": "full",
+          "note": "Binary label entropy bound H_2(p) <= 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.binomial_hoeffding_upper",
+          "coverage": "full",
+          "note": "Finite Binomial-Hoeffding upper tail (Lemma 2.1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.corollary67_xor_matrix_sqrt_diag",
+          "coverage": "full",
+          "note": "Corollary 6.7 matrix square-root diagonal."
+        },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma41_biased_fourier_coeff",
           "coverage": "full",
-          "note": "Lemma 4.1 exact mu-biased Fourier coefficients."
+          "note": "Exact mu-biased Fourier coefficients."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma63_quantum_bias_lower_bound",
+          "coverage": "full",
+          "note": "Exact Lemma 6.3 Helstrom lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma66_hadamard_diagonalizes_xor_matrix",
+          "coverage": "full",
+          "note": "Lemma 6.6 Walsh-Hadamard diagonalization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA1_additive_noise_fourier_factorization",
+          "coverage": "full",
+          "note": "Exact Lemma A.1 additive-noise factorization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA4_event_prob_perturbation",
+          "coverage": "full",
+          "note": "Exact Lemma A.4 event perturbation <= eps."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA6_contraction_list_telescoping",
+          "coverage": "full",
+          "note": "Exact Lemma A.6 unitary telescoping."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.single_bit_flip_overlap",
+          "coverage": "full",
+          "note": "Exact single-bit-flip overlap (1 + mu_i)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_i_postselection_prob",
+          "coverage": "full",
+          "note": "Theorem 4.2(i) exact 1/2 postselection probability."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_v_c_bounded",
@@ -170,51 +509,142 @@
           "note": "Theorem 4.2(v) c-bounded union bound."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_example_inner_product",
-          "coverage": "partial_support",
-          "note": "Exact Gram overlap formula underlying Theorem 6.5."
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem51_alg3_copy_count_bound",
+          "coverage": "full",
+          "note": "Exact Theorem 5.1 union bound <= delta."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma66_hadamard_diagonalizes_xor_matrix",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem53_alg4_small_bias_bounds",
           "coverage": "full",
-          "note": "Lemma 6.6 unitary diagonalization of XOR matrices."
+          "note": "Exact Theorem 5.3 two-stage Hoeffding failure bound <= delta."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.corollary67_xor_matrix_sqrt_diag",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem61_classical_sample_lower_bound",
+          "coverage": "restricted",
+          "note": "Theorem 6.1 classical m >= (1-delta)n - H_2(delta) given Fano & subadditivity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_gram_fourier_nonneg",
           "coverage": "full",
-          "note": "Corollary 6.7 exact matrix square-root diagonal formula."
+          "note": "Nonnegativity of multi-copy Gram Fourier spectrum."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_quantum_log_n_lower_bound",
+          "coverage": "full",
+          "note": "Explicit Omega(ln n) lower bound m >= (9/100)(ln n - 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_repaired_pgm_sqrt_bound",
+          "coverage": "full",
+          "note": "Repaired PGM bound including L=0, j=0 term (erratum e001)."
         }
       ]
     },
     "asymptotic": {
-      "rank": "not_applicable",
-      "reason": "The formalized Fourier, measurement-probability, overlap, and spectral identities are exact non-asymptotic bounds; the asymptotic Omega(ln n) PGM tail bound in Theorem 6.5 is deferred."
-    },
-    "resource": {
-      "rank": "not_applicable",
-      "reason": "Sample-copy amplification counts in Algorithms 3-4 are deferred to a future edition."
-    },
-    "circuit": {
-      "rank": "C+",
-      "target": "Generalized Bernstein-Vazirani measurement probabilities (Theorem 4.2).",
-      "boundary": "Formalizes the exact post-measurement outcome distribution of Algorithm 2 (Theorem 4.2(ii),(iv),(v)) at the Fourier-amplitude level; gate-level circuit synthesis of the biased QFT unitary remains outside this edition.",
+      "rank": "B",
+      "target": "Quantum copy complexity upper bounds O((ln(1/(1-c+c^2/2)))^{-1} (ln n + ln(1/delta))) (Thm 5.1) and O((1 - 2n(1-c)^2)^{-2} ln(1/delta)) (Thm 5.3), classical Omega(n) (Thm 6.1), and quantum Omega((1/c) ln(1/delta)) (Lemma 6.3) and Omega(ln n) (Thm 6.5).",
+      "boundary": "All five main sample-complexity scaling rates in Sections 5 and 6 are proved explicitly with non-asymptotic constants (reassessing asymptotic from prior N/A to full/substantial coverage); Appendix A Theorems A.3, A.5 and Corollary A.9 compound rates are noted at the boundary.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_ii_exact_prob",
-          "coverage": "full",
-          "note": "Algorithm 2 exact secret-recovery probability."
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.appendixA1_rcn_prob_scaling",
+          "coverage": "restricted",
+          "note": "RCN rescaling factor; full Theorems A.3/A.5/Cor A.9 copy counts remain at boundary."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_iv_no_false_positives",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma63_quantum_bias_lower_bound",
           "coverage": "full",
-          "note": "Algorithm 2 zero false-positive guarantee."
+          "note": "Explicit Omega((1/c) ln(1/delta)) quantum lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem51_alg3_copy_count_bound",
+          "coverage": "full",
+          "note": "Exact O((ln(1/(1-c+c^2/2)))^{-1} ln(n/delta)) rate."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem53_alg4_small_bias_bounds",
+          "coverage": "full",
+          "note": "Exact n-independent O(gamma^{-2} ln(1/delta)) rate."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem61_classical_sample_lower_bound",
+          "coverage": "full",
+          "note": "Explicit Omega(n) classical lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_quantum_log_n_lower_bound",
+          "coverage": "full",
+          "note": "Explicit Omega(ln n) quantum lower bound (repaired for erratum e001)."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Algorithm 2 mu-biased quantum Fourier sampling circuit (H_mu tensor H)|psi_a> built from orthogonal single-qubit H_{mu_i} and Hadamard H.",
+      "boundary": "Formalizes the exact single-qubit orthogonal matrix H_{mu_i}, multi-qubit tensor product H_mu, normalized example state |psi_a>, post-circuit state (H_mu tensor H)|psi_a>, and Born measurement probabilities of Algorithm 2 (Theorem 4.2(i)–(v)).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_born_cond_prob_eq_bvCondProb",
+          "coverage": "full",
+          "note": "Exact Born conditional distribution."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.alg2_postCircuitAmp_eq",
+          "coverage": "full",
+          "note": "Exact circuit output state amplitudes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.biasedQFT1_orthogonal",
+          "coverage": "full",
+          "note": "Orthogonal single-qubit mu-biased QFT gate."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem42_part_i_postselection_prob",
+          "coverage": "full",
+          "note": "Exact postselection probabilities from Born measurement."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Exact quantum example copy counts m in Algorithms 3 and 4 (Theorems 5.1 & 5.3) and copy/sample lower bounds in Section 6 (Theorem 6.1, Lemma 6.3, Theorem 6.5).",
+      "boundary": "Tracks exact copy counts m for Algorithms 3 & 4 and exact lower bounds for classical examples and quantum copies in Section 6 (reassessing resource from prior N/A); Appendix A unknown-bias estimation copy count Lemma A.8 / Corollary A.9 is noted at the boundary.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemma63_quantum_bias_lower_bound",
+          "coverage": "full",
+          "note": "Exact quantum copy lower bound in (c, delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.lemmaA6_contraction_list_telescoping",
+          "coverage": "restricted",
+          "note": "Linear gate-error accumulation; Lemma A.8 unknown-bias copy count noted at boundary."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem51_alg3_copy_count_bound",
+          "coverage": "full",
+          "note": "Explicit copy count m for Algorithm 3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem53_alg4_small_bias_bounds",
+          "coverage": "full",
+          "note": "Explicit copy count m and postselected count k for Algorithm 4."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem61_classical_sample_lower_bound",
+          "coverage": "full",
+          "note": "Exact classical example lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CaroBoolLin19.theorem65_quantum_log_n_lower_bound",
+          "coverage": "full",
+          "note": "Exact quantum copy lower bound in n."
         }
       ]
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "bdb7f2cc44c4842e4e29337b4089995f87396c18",
-    "note": "Admitted from fixed full-text backlog screening of arXiv:1902.08753v2 (sha256 ac2bc208e6d819f83d83564d6827c8e9f56fdcd626eafda1d66bbf037a783da7) with 13 machine-checked theorems covering Lemma 4.1, Theorem 4.2, Theorem 6.5 overlap, Lemma 6.6, and Corollary 6.7."
+    "library_commit": "f6483ae4b3b30ce28e4edce858d725a437ea8bd6",
+    "note": "Completed all open Batch 20-1 obligations across ProductFourierLearning.lean, CircuitAndAmplification.lean, and LowerBoundsAndPGM.lean (39 compiled declarations) with expanded CaroBoolLin19Consumer. Reassessed asymptotic and resource dimensions from N/A to full/substantial coverage and documented confirmed erratum e001 on Theorem 6.5."
   }
 }

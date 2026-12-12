@@ -16,41 +16,40 @@
     "version": "v1",
     "sha256": "1db128ac7def39d1d24545932f6fa6161c8075c134078fbe618a0c27b5639c57"
   },
-  "summary": "The paper introduces the Quantum Padded Coupon Collector problem to separate proper and improper quantum PAC learning. This edition verifies the Fourier decomposition of actual padded sample batches and the arithmetic components of the sample lower bound.",
+  "summary": "The paper introduces the Quantum Padded Coupon Collector problem to separate proper and improper quantum PAC learning. This edition formalizes the padded sample ensemble, its Fourier decomposition, the comparison against a stochastic classical learner, and Theorem 1.4 for actual measurements on the original samples.",
   "claims": [
     {
       "id": "c001",
-      "locator": "Lemma B.1, PDF pp. 21-22",
+      "locator": "Lemma B.1, PDF pp. 21–22",
       "aspects": [
         "math"
       ],
-      "statement": "Setting lambda = 1/k and s = k ln((k+1)/(l+1)) + c k, the geometric MGF Markov bound telescopes exactly to exp(c), showing that strictly below k ln((k+1)/(l+1)) + k ln(1 - delta) samples the bound is strictly less than 1 - delta."
+      "statement": "Below the logarithmic threshold for seeing k-l distinct coupons, the success probability is strictly less than 1-delta. The geometric MGF calculation gives the same tail bound."
     },
     {
       "id": "c002",
-      "locator": "Lemma B.2 & Lemma B.3, PDF pp. 22-23",
+      "locator": "Lemmas B.2–B.3, PDF pp. 22–23",
       "aspects": [
         "math"
       ],
-      "statement": "For l = 10m in [l + 5m], random size-l completion achieves at least l - m overlaps with probability at most exp(-98m/90) <= 1/e <= 1/2, yielding classical coupon-collector failure probability at least (2 delta)(1/2) = delta."
+      "statement": "After observing at most k-10m distinct coupons in the size k+5m universe, any size-k guess succeeds with probability at most one half under the uniform posterior. For 0 <= delta < 1/2, below the classical logarithmic threshold every stochastic learner has average failure greater than delta when k is at least 10m. For smaller k the threshold is nonpositive."
     },
     {
       "id": "c003",
-      "locator": "Lemma 4.2, PDF pp. 16-17",
+      "locator": "Lemma 4.2, PDF pp. 16–17",
       "aspects": [
         "math"
       ],
-      "statement": "Any proper (eps, delta)-PAC quantum learner for C_{n,k,p} outputs a size-k set S' with |S' \\ S| = |S \\ S'| <= floor(eps k), reducing proper PAC learning to QPCC with l = floor(eps k) mismatches."
+      "statement": "On the padded sample distribution, a proper size-k hypothesis with uniform-on-S error at most epsilon has at most floor(epsilon k) mismatches."
     },
     {
       "id": "c004",
-      "locator": "Theorem 1.4, Corollary 4.3 & Theorem 1.3, PDF pp. 4 & 16-17",
+      "locator": "Theorem 1.4, PDF pp. 4 and 16",
       "aspects": [
         "math",
-        "asymptotic",
         "resource"
       ],
-      "statement": "Theorem 1.4 gives the sample threshold t_0 = k ln((k+1)/(10l+1)) + k ln(1-4 delta) for n >= k+5l, l >= 1, delta in (0,1/4), and p >= k^t_0/delta^2. Its proof uses the success comparison with error sqrt(k^t/p) from Eq. (4.8). Corollary 4.3 derives the explicit (d/(5 eps)) ln(1/(22 eps)) component of the proper PAC sample lower bound."
+      "statement": "If n ≥ k+5m, m ≥ 1, 0 < delta < 1/4 and p ≥ k^t0/delta^2, then a fixed learner that outputs a size-k subset with at most m mismatches with probability at least 1-delta for each hidden set and each fixed padding function requires at least t0 quantum samples."
     },
     {
       "id": "c005",
@@ -67,6 +66,32 @@
         "math"
       ],
       "statement": "The padding character sum vanishes between different modular signatures and equals p^n when the signatures agree. The transformed ensemble is p^(-t) k^(-t) times the sum of the outer products of the disjoint signature vectors, whose squared norms sum to p^t k^t. The signature has zero entries at all coupons absent from the index word."
+    },
+    {
+      "id": "c007",
+      "locator": "Section 4.2, Eqs. (4.7)–(4.8), and Appendix A, PDF pp. 15–16 and 19–20",
+      "statement": "The rotated padded ensemble and the signature-only comparison ensemble differ by trace distance at most sqrt(k^t/p). This bounds the success probability difference for measurements on the original ensemble.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c008",
+      "locator": "Section 4.2, Lemma 4.1, PDF p. 16",
+      "statement": "A classical learner draws uniform padding words independently of its coupon samples. It uses the modular signature of the result to produce the same outcome law as a POVM on the signature-only comparison ensemble.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c009",
+      "locator": "Corollary 4.3 and Theorem 1.3, PDF pp. 4 and 17",
+      "statement": "The explicit leading lower-bound term is (d/(5 epsilon)) ln(1/(22 epsilon)) for the indicated proper PAC parameters.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
     }
   ],
   "theorem_bindings": [
@@ -114,17 +139,16 @@
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem14_qpcc_sample_lower_bound",
-      "claims": [
-        "c004"
-      ],
-      "note": "Arithmetic threshold assembly, conditional on a supplied sqrt(k*t/p) comparison and classical threshold. The fixed source states a k^t numerator in Eq. (4.8)."
+      "claims": [],
+      "note": "Conditional scalar assembly with a k*t numerator.",
+      "supplemental": "s001"
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
       "claims": [
-        "c004"
+        "c009"
       ],
-      "note": "Corollary 4.3 & Theorem 1.3: explicit (d / (5 eps)) ln(1 / (22 eps)) proper quantum PAC lower bound."
+      "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies_apply",
@@ -202,9 +226,465 @@
         "c006"
       ],
       "note": "The modular signature at a coupon not observed in the index word is zero, as used after Eq. (4.6)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.sum_couponPotential_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Finite sample-word potential bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.coupon_distinct_tail",
+      "claims": [
+        "c001"
+      ],
+      "note": "Actual uniform sample-word tail above the distinct-coupon threshold."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.coupon_distinct_tail_below",
+      "claims": [
+        "c001"
+      ],
+      "note": "Strict logarithmic threshold for uniform iid words."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.completion_overlap_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Finite random completion overlap bound via containment counting."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.completion_guess_half",
+      "claims": [
+        "c002"
+      ],
+      "note": "Uniform hypergeometric completion succeeds with probability at most one half."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponWordPosterior",
+      "claims": [
+        "c002"
+      ],
+      "note": "The posterior is uniform over hidden sets consistent with a possible sample word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponGuess_count_half",
+      "claims": [
+        "c002"
+      ],
+      "note": "Any size-k guess obeys the conditional bound, including guesses omitting observations."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.classicalCouponSuccess_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "Success bound for any normalized stochastic decision rule under the actual finite joint law."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.classicalCouponSuccess_lt_of_samples_lt",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma B.3 below the logarithmic threshold for the actual learner."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_all",
+      "claims": [
+        "c004"
+      ],
+      "note": "All natural sample counts for the exact universe and averaged success."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "General n, with success on each hidden set averaged over uniform padding."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success",
+      "claims": [
+        "c004"
+      ],
+      "note": "Original t-copy samples, one shared unknown function, and arbitrary finite size-k-output POVM for the pointwise task."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_trace_distance_source_bound",
+      "claims": [
+        "c007"
+      ],
+      "note": "Source exponent k^t, valid also at t=0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_unrotated_test_gap_le",
+      "claims": [
+        "c007"
+      ],
+      "note": "Finite POVM test gap including transport back to the original basis."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_eq_rotated_zero_samples",
+      "claims": [
+        "c007"
+      ],
+      "note": "The compared matrices coincide at zero samples."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_trace_distance",
+      "claims": [
+        "c007"
+      ],
+      "note": "For positive sample count the tighter squared error bound is k/p."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_eq_classical_draw",
+      "claims": [
+        "c008"
+      ],
+      "note": "Comparison mixture is exactly the average over finite classical coupon/padding words."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_outcome_prob_eq_classical_draw",
+      "claims": [
+        "c008"
+      ],
+      "note": "The average reproduces the induced outcome probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedClassicalGuess_nonneg",
+      "claims": [
+        "c008"
+      ],
+      "note": "Conditional outcome weights are nonnegative."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedClassicalGuess_sum_one",
+      "claims": [
+        "c008"
+      ],
+      "note": "Conditional outcome weights sum to one."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCouponSuccess_le",
+      "claims": [
+        "c008"
+      ],
+      "note": "Combined measurement comparison and classical simulation bound for actual learners."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.card_padding_zero_sum_mul",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Modular counting bounds cancellation of an observed coupon in a uniform padding word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.cancelledPadding_card_mul_le_range",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Modular counting bounds cancellation of an observed coupon in a uniform padding word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.cancelledPadding_card_mul_le",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Modular counting bounds cancellation of an observed coupon in a uniform padding word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.cancelledPadding_pairs_card",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Modular counting bounds cancellation of an observed coupon in a uniform padding word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.cancelledPadding_coupon_pairs_card_mul_le",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Modular counting bounds cancellation of an observed coupon in a uniform padding word."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.supportState_normalized",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.card_smul_outerProduct_supportState",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.supportState_trace_distance",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.supportMixture_self",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.supportMixture_density",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.supportMixture_trace_distance",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.conjugatedCouponPOVM_trace",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourierOnFin_unitary",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_density_on_fin",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedOriginal_readout_prob_eq_rotated",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedFourier_density_on_fin",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_density_on_fin",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedSignature_density_on_fin",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_test_gap_le",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponSuccessAt_le",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedSector_zero_nonempty",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Zero-signature sectors and support mixtures identify the comparison states under the normalized fallback convention."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.canonicalSector_zero_eq_empty",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Zero-signature sectors and support mixtures identify the comparison states under the normalized fallback convention."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedFourier_eq_supportMixture",
+      "claims": [],
+      "supplemental": "s005",
+      "note": "Zero-signature sectors and support mixtures identify the comparison states under the normalized fallback convention."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.mem_couponSetChoices",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "The finite hidden-set and sample-word law permits normalized guesses that include observed coupons."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponWords_card",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "The finite hidden-set and sample-word law permits normalized guesses that include observed coupons."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.exists_couponGuess_with_observations",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "The finite hidden-set and sample-word law permits normalized guesses that include observed coupons."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponWordLikelihood_sum_mul_eq_average",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "The finite hidden-set and sample-word law permits normalized guesses that include observed coupons."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.couponChoice_nonempty",
+      "claims": [],
+      "supplemental": "s006",
+      "note": "The finite hidden-set and sample-word law permits normalized guesses that include observed coupons."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.exists_restrictedCouponGuess",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.restrictCouponGuess_card",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.restrictCouponGuess_mismatches_le",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies_on_embedding",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_zero_outside",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_submatrix_prefix",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.trace_mul_submatrix_supported",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedPrefix_readout_prob_eq",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.relabelCouponPOVM_prob",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.relabelCouponPOVM_test",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.restrictCouponLearner_success_le",
+      "claims": [],
+      "supplemental": "s007",
+      "note": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies_density_on_fin",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_readout_prob_eq_mean",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCouponSuccessAt_eq_mean",
+      "claims": [],
+      "supplemental": "s008",
+      "note": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law."
     }
   ],
-  "supplemental_results": [],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Conditional scalar threshold assembly with a k*t numerator and a supplied classical success bound.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Modular counting bounds cancellation of an observed coupon in a uniform padding word.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Normalized support-vector mixtures bound trace distance in terms of the discarded support fraction.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "Finite density and conjugation identities connect the padded samples to Boolean tests and actual POVMs.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s005",
+      "statement": "Zero-signature sectors and support mixtures identify the comparison states under the normalized fallback convention.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s006",
+      "statement": "The finite hidden-set and sample-word law permits normalized guesses that include observed coupons.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s007",
+      "statement": "Finite prefix embeddings preserve padded samples and permit compression and relabeling of arbitrary POVMs without raising mismatch counts.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s008",
+      "statement": "Averaging Born probabilities over the same fixed hidden padding function recovers the ensemble measurement law.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
   "errata": [
     {
       "id": "e001",
@@ -232,6 +712,38 @@
       "repair": {
         "status": "unrepaired"
       }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c007",
+        "c008"
+      ],
+      "classification": "boundary",
+      "summary": "A positive-mass zero-signature block can have an empty canonical sector, giving zero denominator in the normalized vector in Appendix A.",
+      "source": {
+        "locator": "Appendix A, definition of the normalized comparison vector in the proof of Lemma A.3",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2403.03295v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At positive t the all-zero signature occurs, for example, on a word of all-zero padding phases. Its canonical sector cannot be formed from a nonempty coupon word. A fixed normalized basis state fills that sector, with the lost support probability charged to the trace bound."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/PaddedCouponSimulation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.canonicalSector_zero_eq_empty"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/PaddedCouponSimulation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_trace_distance_source_bound"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
     }
   ],
   "relations": [
@@ -244,8 +756,8 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Eqs. (4.1)–(4.6), Lemmas B.1–B.3, Lemma 4.2, Theorem 1.4 and Corollary 4.3.",
-      "boundary": "The regrouped t-copy state uses one shared padding function. The uniform density average, positive tensor Fourier gate, the modular character sum, and the orthogonal block decomposition and squared-norm sum are proved for finite registers. The earlier Appendix B lemmas give the scalar moment and failure inequalities given their sampling bounds. The full classical learner inequality, Eq. (4.8) and the end-to-end proper PAC sample lower bound remain open in this snapshot.",
+      "target": "Eqs. (4.1)–(4.8), Lemma 4.1, Lemmas B.1–B.3, Theorem 1.4 and the parameter reduction in Lemma 4.2 and Corollary 4.3.",
+      "boundary": "Actual padded t-copy states, their Fourier signature blocks, the source trace-distance estimate, a normalized stochastic classical simulator, the strict classical threshold, and the general-universe QPCC sample theorem are proved. The support proof handles zero samples and empty canonical sectors. The proper PAC part covers the size-k mismatch conversion and scalar parameter implication. Full proper PAC learner quantification remains open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB1_mgf_bound",
@@ -259,18 +771,13 @@
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_proper_pac_to_qpcc_reduction",
-          "coverage": "full",
+          "coverage": "partial_support",
           "note": "Lemma 4.2 proper PAC to QPCC reduction."
         },
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem14_qpcc_sample_lower_bound",
-          "coverage": "partial_support",
-          "note": "Theorem 1.4 lower bound given Eq. (4.8) and Lemma 4.1."
-        },
-        {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
-          "coverage": "full",
-          "note": "Corollary 4.3 explicit Omega((d/eps) log(1/eps)) lower bound."
+          "coverage": "partial_support",
+          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply",
@@ -291,46 +798,66 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_sum_norm_sq",
           "coverage": "full",
           "note": "Sum of squared block norms."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_trace_distance_source_bound",
+          "coverage": "full",
+          "note": "Trace-distance bound with the source k^t numerator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedApprox_outcome_prob_eq_classical_draw",
+          "coverage": "full",
+          "note": "Stochastic classical simulation of the comparison ensemble."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.classicalCouponSuccess_lt_of_samples_lt",
+          "coverage": "full",
+          "note": "Actual classical finite-law lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success",
+          "coverage": "full",
+          "note": "Theorem 1.4 for arbitrary n ≥ k+5m and all natural t."
         }
       ]
     },
     "asymptotic": {
       "rank": "B",
       "target": "Omega((d / eps) log(1 / eps)) proper quantum PAC sample complexity lower bound (Theorem 1.3 & Corollary 4.3).",
-      "boundary": "Formalizes the explicit non-asymptotic lower bound (d / (5 eps)) ln(1 / (22 eps)) for all d >= 5, 0 < eps <= 1/40, and delta <= 1/8.",
+      "boundary": "The scalar parameter choice for d ≥ 5, 0 < epsilon ≤ 1/40 and delta ≤ 1/8 proves t0 ≥ (d/(5 epsilon)) ln(1/(22 epsilon)). Full proper PAC learner quantification and the remaining asymptotic separation terms remain open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
-          "coverage": "full",
-          "note": "Explicit non-asymptotic Omega((d / eps) log(1 / eps)) lower bound."
+          "coverage": "partial_support",
+          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
         }
       ]
     },
     "resource": {
       "rank": "B-",
       "target": "Quantum sample complexity lower bound t >= t_0(k, l, delta) for QPCC and proper PAC learning.",
-      "boundary": "The sample-count assembly consumes a scalar comparison and a classical threshold as hypotheses. The source has a k^t numerator in Eq. (4.8) and the current arithmetic declaration uses k*t. A comparison on actual learners remains open.",
+      "boundary": "Theorem 1.4 proves a sample-count lower bound for an arbitrary finite POVM on concrete padded quantum samples. The proper PAC parameter scaling is scalar. Full proper PAC learner quantification remains open.",
       "covered_by": [
         {
-          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem14_qpcc_sample_lower_bound",
-          "coverage": "partial_support",
-          "note": "Sample complexity lower bound t >= t_0."
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedQuantumCoupon_lower_bound_of_pointwise_success",
+          "coverage": "full",
+          "note": "True worst-case QPCC sample-count lower bound."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
-          "coverage": "full",
-          "note": "Instantiated proper PAC sample count lower bound."
+          "coverage": "partial_support",
+          "note": "Scalar parameter choice and lower-bound inequality for the leading proper PAC term."
         }
       ]
     },
     "circuit": {
       "rank": "not_applicable",
-      "reason": "The formalized proper-vs-improper separation is an information-theoretic sample-complexity lower bound over arbitrary quantum learners."
+      "reason": "The QPCC result is information-theoretic over arbitrary finite POVMs."
     }
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "95855440642fb3f3adf6623ba011a14790baba19",
-    "note": "Pinned arXiv:2403.03295v1 Section 4.1 was independently checked against the positive Fourier phase, the shared padding function, the normalization and both signature indices. The ordinary consumer checks the printed Eq. (4.5) condition and a nonzero two-copy off-diagonal entry under the shared function."
+    "library_commit": "31495d09d3275ed001fa3601bdde14f7f0d69d45",
+    "note": "Fixed arXiv:2403.03295v1 through Theorem 1.4. Audited the common hidden function, arbitrary finite POVMs, the k^t trace bound, strict Appendix B threshold, all natural t, prefix compression, and narrower proper PAC dependencies."
   }
 }

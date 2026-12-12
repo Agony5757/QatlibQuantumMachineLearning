@@ -291,11 +291,10 @@ theorem lemma42_proper_pac_to_qpcc_reduction {n k : ℕ} (hk : 1 ≤ k)
     exact (div_le_iff₀ hk_pos).mp herr
   exact Nat.le_floor hle_real
 
-/-- **Theorem 1.4 (QPCC sample complexity lower bound, PDF pp. 4 & 16)**:
-Combining the spectral padding comparison `opt(T₁) ≤ opt(T₂) + √(k t / p)` (Eq. 4.8)
-with the classical reduction `t < t₀ → opt(T₂) < 1 - 2 δ` (Lemma 4.1 & Lemma B.3),
-any QPCC learner succeeding with probability `opt(T₁) ≥ 1 - δ` for padding alphabet size
-`p ≥ k t / δ²` must use at least `t₀(k, l, δ)` samples. -/
+/-- Conditional scalar threshold assembly with a `√(k t / p)` comparison.
+The fixed source uses `√(k^t / p)` in Eq. (4.8). The sample-model theorem with that
+comparison is `paddedQuantumCoupon_lower_bound_of_pointwise_success` in
+`RestrictedCouponUniverse`. -/
 theorem theorem14_qpcc_sample_lower_bound {k l : ℕ} {t p δ opt_T1 opt_T2 : ℝ}
     (hk : 1 ≤ k) (ht_pos : 0 < t) (hδ_pos : 0 < δ)
     (hp : (k : ℝ) * t / δ ^ 2 ≤ p)

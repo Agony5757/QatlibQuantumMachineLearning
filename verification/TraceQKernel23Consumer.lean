@@ -1,9 +1,9 @@
 module
 
-import QatlibQuantumMachineLearning.Papers.TraceQuantumKernel23.TraceForm
+import QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm
 import Mathlib.Tactic.NormNum
 
-open QatlibQuantumMachineLearning.Papers.TraceQuantumKernel23
+open QatlibQuantumMachineLearning.Papers.TraceQKernel23
 open Qatlib.Foundations.PureStateMath (Reg)
 
 private noncomputable def oneQubitState (b : Bool) : MState (Reg 1) :=

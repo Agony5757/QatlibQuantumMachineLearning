@@ -18,7 +18,7 @@ uniform and subsystem-supported choices of coefficients in Proposition 1.
 -/
 
 @[expose] public section
-namespace QatlibQuantumMachineLearning.Papers.TraceQuantumKernel23
+namespace QatlibQuantumMachineLearning.Papers.TraceQKernel23
 
 open Matrix
 open scoped BigOperators Kronecker
@@ -216,4 +216,4 @@ theorem projectedGaussianKernel_eq_pauli {s e : Type*}
     MState.traceRight_M]
 
 end
-end QatlibQuantumMachineLearning.Papers.TraceQuantumKernel23
+end QatlibQuantumMachineLearning.Papers.TraceQKernel23

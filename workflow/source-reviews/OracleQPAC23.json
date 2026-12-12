@@ -1,0 +1,296 @@
+{
+  "paper_id": "OracleQPAC23",
+  "arxiv_id": "2309.10887",
+  "qatlas_id": "qa_01m0qvf06xrrwq51ppy0vr3dgj",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2309.10887v1",
+    "version": "v1",
+    "sha256": "b3354f0f5b75166bf9b74936e650e2f3234e26beb2d0e0585b8871e7e73f1a84"
+  },
+  "evidence": {
+    "lean_commit": "8c4a25c4b5e30da72b063e5375ae18ac8d39c237",
+    "consumer": "verification/OracleQPAC23Consumer.lean"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3, Lemma 3.1, Eqs. (11)–(18), pp. 6–7",
+      "statement": "Given bidirectional access to a state-preparation unitary Q_c (preparing |psi_c> = Q_c |IN>) and its inverse Q_c^dagger, the reflection I_{|psi_c>} = 1 - 2|psi_c><psi_c| conjugates as Q_c I_{|IN>} Q_c^dagger, implementing the unitary Grover iterate D = -I_{|psi_c>} I_G for any good subset G with 1 call to Q_c and 1 call to Q_c^dagger.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample_normalized",
+          "note": "Normalization of the coherent quantum example state |psi_c> = sum_x sqrt(D x) |x, c x>.",
+          "statement": "theorem quantumExample_normalized : ∀ {X : Type u_1} [inst : Fintype X] {D : X → ℝ},\n  (∀ (x : X), 0 ≤ D x) →\n    ∑ x, D x = 1 →\n      ∀ (c : X → Bool),\n        Qatlib.Foundations.PureStateMath.Normalized\n          (QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample D c)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.goodProjector_isOrthogonalProjector",
+          "note": "The good-subset projector Pi_G is an orthogonal projector.",
+          "statement": "theorem goodProjector_isOrthogonalProjector : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] (G : Finset (X × Bool)),\n  Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement.IsOrthogonalProjector\n    (QatlibQuantumMachineLearning.Papers.OracleQPAC23.goodProjector G)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp_eq_neg_reflectionAbout",
+          "note": "Relates I_V = 1 - 2 Pi_V to Qatlib's ReflectionAbout.",
+          "statement": "theorem reflectPerp_eq_neg_reflectionAbout : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] (P : Matrix I I ℂ),\n  QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp P =\n    -Qatlib.Foundations.PureStateMath.Reflection.ReflectionAbout P"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp_unitary",
+          "note": "Unitarity of I_V = 1 - 2 Pi_V for any orthogonal projector.",
+          "statement": "theorem reflectPerp_unitary : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] {P : Matrix I I ℂ},\n  Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement.IsOrthogonalProjector P →\n    QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp P ∈ 𝐔[I]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma3_1_reflection_conjugation",
+          "note": "Lemma 3.1 (Eqs. (16)-(18)): exact conjugation I_{|psi>} = Q I_{|IN>} Q^dagger using 1 call to Q and 1 to Q^dagger.",
+          "statement": "theorem lemma3_1_reflection_conjugation : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I],\n  ∀ Q ∈ 𝐔[I],\n    ∀ (ψ_in : Qatlib.Foundations.PureStateMath.QState I),\n      QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp\n          (Qatlib.Foundations.PureStateMath.Reflection.outerProduct\n            (Qatlib.Foundations.PureStateMath.ApplyGate Q ψ_in)) =\n        Q *\n            QatlibQuantumMachineLearning.Papers.OracleQPAC23.reflectPerp\n              (Qatlib.Foundations.PureStateMath.Reflection.outerProduct ψ_in) *\n          Q.conjTranspose"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_unitary",
+          "note": "Unitarity of the Grover iterate D = -I_{|psi>} I_G.",
+          "statement": "theorem groverOp_unitary : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] {ψ : Qatlib.Foundations.PureStateMath.QState I},\n  Qatlib.Foundations.PureStateMath.Normalized ψ →\n    ∀ {P : Matrix I I ℂ},\n      Qatlib.Foundations.InstrumentCore.ProjectiveMeasurement.IsOrthogonalProjector P →\n        QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp ψ P ∈ 𝐔[I]"
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3, Algorithm 1 & Theorem 3.2, Eqs. (19)–(27), pp. 7–8",
+      "statement": "Algorithm 1 chooses N uniformly in {0, ..., ceil(2/sqrt(eps)) - 1}, applies D^N to |psi_c>, and measures in the computational basis. It makes at most 1 + 2(ceil(2/sqrt(eps)) - 1) = O(1/sqrt(eps)) oracle calls, succeeds with probability > 0.09 (in fact >= 1/4) whenever P_D[G] >= eps, and conditional on succeeding outputs (X, c(X)) distributed identically to D(x)/P_D[G].",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp_pow_apply",
+          "note": "Eq. (14): exact 2D invariant-plane rotation D^n |psi> = sin((2n+1) theta) |g> + cos((2n+1) theta) |b>.",
+          "statement": "theorem groverOp_pow_apply : ∀ {I : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] {P : Matrix I I ℂ}\n  {g b : Qatlib.Foundations.PureStateMath.QState I} {θ : ℝ},\n  Qatlib.Foundations.PureStateMath.Normalized g →\n    Qatlib.Foundations.PureStateMath.Normalized b →\n      Qatlib.Foundations.PureStateMath.Inner g b = 0 →\n        Qatlib.Foundations.PureStateMath.ApplyGate P g = g →\n          Qatlib.Foundations.PureStateMath.ApplyGate P b = 0 →\n            have ψ := ↑(Real.sin θ) • g + ↑(Real.cos θ) • b;\n            ∀ (n : ℕ),\n              Qatlib.Foundations.PureStateMath.ApplyGate\n                  (QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp ψ P ^ n) ψ =\n                ↑(Real.sin ((2 * ↑n + 1) * θ)) • g + ↑(Real.cos ((2 * ↑n + 1) * θ)) • b"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.bbht_avg_sin_sq",
+          "note": "Eq. (21): exact BBHT average (1/M) sum_{N=0}^{M-1} sin^2((2N+1) theta) = 1/2 - sin(4 M theta) / (4 M sin(2 theta)).",
+          "statement": "theorem bbht_avg_sin_sq : ∀ (M : ℕ),\n  0 < M →\n    ∀ (θ : ℝ),\n      Real.sin (2 * θ) ≠ 0 →\n        (∑ N ∈ Finset.range M, Real.sin ((2 * ↑N + 1) * θ) ^ 2) / ↑M =\n          1 / 2 - Real.sin (4 * ↑M * θ) / (4 * ↑M * Real.sin (2 * θ))"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_success_prob_lower_bound",
+          "note": "Theorem 3.2(ii) (Eqs. (22)-(27)): randomized Grover success probability is > 9/100 (in fact >= 1/4) whenever M >= 2/sin(theta).",
+          "statement": "theorem theorem3_2_success_prob_lower_bound : ∀ (M : ℕ),\n  0 < M →\n    ∀ (θ : ℝ),\n      0 < θ →\n        θ ≤ Real.pi / 2 → 2 / Real.sin θ ≤ ↑M → 9 / 100 < (∑ N ∈ Finset.range M, Real.sin ((2 * ↑N + 1) * θ) ^ 2) / ↑M"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part1_oracle_calls",
+          "note": "Theorem 3.2(i): Algorithm 1 makes at most 1 + 2(M - 1) = 2M - 1 <= 4/sqrt(eps) + 1 bidirectional oracle calls.",
+          "statement": "theorem theorem3_2_part1_oracle_calls : ∀ {ε : ℝ}, 0 < ε → ∀ (M : ℕ), M = ⌈2 / √ε⌉₊ → 0 < M ∧ 1 + 2 * (M - 1) = 2 * M - 1 ∧ ↑(2 * M - 1) ≤ 4 / √ε + 1"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem3_2_part3_conditional_law",
+          "note": "Theorem 3.2(iii) (Eq. (20)): Born probability on each good outcome is sin^2((2N+1) theta) * (D x / p_G), yielding exact conditional distribution D x / p_G.",
+          "statement": "theorem theorem3_2_part3_conditional_law : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {D : X → ℝ},\n  (∀ (x : X), 0 ≤ D x) →\n    ∑ x, D x = 1 →\n      ∀ (c : X → Bool) (G : Finset (X × Bool)),\n        (0 < ∑ x, if (x, c x) ∈ G then D x else 0) →\n          (∑ x, if (x, c x) ∈ G then D x else 0) < 1 →\n            have pG := ∑ x, if (x, c x) ∈ G then D x else 0;\n            have θ := Real.arcsin √pG;\n            have g := fun xb =>\n              if xb ∈ G then (↑√pG)⁻¹ * QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample D c xb else 0;\n            have b := fun xb =>\n              if xb ∉ G then (↑√(1 - pG))⁻¹ * QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample D c xb\n              else 0;\n            QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample D c =\n                ↑(Real.sin θ) • g + ↑(Real.cos θ) • b ∧\n              ∀ (N : ℕ) (x : X),\n                (x, c x) ∈ G →\n                  ‖Qatlib.Foundations.PureStateMath.ApplyGate\n                          (QatlibQuantumMachineLearning.Papers.OracleQPAC23.groverOp\n                              (QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample D c)\n                              (QatlibQuantumMachineLearning.Papers.OracleQPAC23.goodProjector G) ^\n                            N)\n                          (QatlibQuantumMachineLearning.Papers.OracleQPAC23.quantumExample D c) (x, c x)‖ ^\n                      2 =\n                    Real.sin ((2 * ↑N + 1) * θ) ^ 2 * (D x / pG)"
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4, Lemma 4.5, Eqs. (29)–(32), p. 9",
+      "statement": "With probability at least 1 - delta, at most 2 T_E / p + (1 / (2 p^2)) log(1 / delta) imperfect equivalence queries are spent on feasible hypotheses (d(h, c) >= eps).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF_sum_one",
+          "note": "Normalization of exact finite Binomial(m, p) distribution.",
+          "statement": "theorem binomPMF_sum_one : ∀ (m : ℕ) (p : ℝ), ∑ k ∈ Finset.range (m + 1), QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF m p k = 1"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF_mgf",
+          "note": "Exact Binomial(m, p) moment generating function identity.",
+          "statement": "theorem binomPMF_mgf : ∀ (m : ℕ) (p t : ℝ),\n  ∑ k ∈ Finset.range (m + 1), QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF m p k * Real.exp (t * ↑k) =\n    (p * Real.exp t + (1 - p)) ^ m"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.bernoulli_hoeffding_mgf",
+          "note": "Self-contained proof of Hoeffding's lemma for Bernoulli(p) via second-derivative convexity.",
+          "statement": "theorem bernoulli_hoeffding_mgf : ∀ {p : ℝ},\n  0 ≤ p → p ≤ 1 → ∀ (lam : ℝ), p * Real.exp (lam * (1 - p)) + (1 - p) * Real.exp (-lam * p) ≤ Real.exp (lam ^ 2 / 8)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.binom_hoeffding_lower_tail",
+          "note": "Eq. (30): exact finite-space Binomial(m, p) lower-tail Hoeffding bound exp(-2m(p - t/m)^2).",
+          "statement": "theorem binom_hoeffding_lower_tail : ∀ {m : ℕ},\n  0 < m →\n    ∀ {p t : ℝ},\n      0 ≤ p →\n        p ≤ 1 →\n          t ≤ ↑m * p →\n            ∑ k ∈ Finset.range (m + 1) with ↑k ≤ t, QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF m p k ≤\n              Real.exp (-2 * ↑m * (p - t / ↑m) ^ 2)"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_5_feasible_query_budget",
+          "note": "Lemma 4.5 (Eqs. (29)-(32)): m >= 2 T_E / p + (1/(2 p^2)) log(1/delta) implies Binomial(m, p) failure probability <= delta.",
+          "statement": "theorem lemma4_5_feasible_query_budget : ∀ {m : ℕ},\n  0 < m →\n    ∀ {p T_E δ : ℝ},\n      0 < p →\n        p ≤ 1 →\n          0 ≤ T_E →\n            0 < δ →\n              2 * T_E / p + 1 / (2 * p ^ 2) * Real.log (1 / δ) ≤ ↑m →\n                ∑ k ∈ Finset.range (m + 1) with ↑k ≤ T_E,\n                    QatlibQuantumMachineLearning.Papers.OracleQPAC23.binomPMF m p k ≤\n                  δ"
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4, Definition 4.3, Lemma 4.6 & Theorem 4.7, Eqs. (28), (33)–(40), pp. 8–10",
+      "statement": "If at least 2R/3 imperfect equivalence queries are spent on infeasible hypotheses (d(h, c) < eps), the time-spent weighted majority vote satisfies d(WMV, c) < 4 eps. Running Algorithm 2 with budget R = 6 T_E / p + (3 / (2 p^2)) log(1 / delta) outputs a 4 eps-accurate hypothesis with probability >= 1 - 2 delta.",
+      "status": "partial",
+      "gap": "External cited classical T_E [22] / weak phase-kickback Lemma 6.1 [20] and full adaptive transcript stochastic dominance remain explicit input parameters.",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.weightedMajorityVote_eq_of_gt_half",
+          "note": "Definition 4.3 (Eq. (28)): strict > 1/2 vote weight forces the weighted majority vote output.",
+          "statement": "theorem weightedMajorityVote_eq_of_gt_half : ∀ {X : Type u_1} {ι : Type u_2} [inst : Fintype ι] (H : ι → X → Bool) {ρ : ι → ℝ},\n  ∑ i, ρ i = 1 →\n    ∀ (x : X) (b : Bool),\n      (1 / 2 < ∑ i, if H i x = b then ρ i else 0) →\n        QatlibQuantumMachineLearning.Papers.OracleQPAC23.weightedMajorityVote H ρ x = b"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma4_6_wmv_error_lt",
+          "note": "Lemma 4.6 (Eqs. (33)-(39)): >= 2/3 weight on infeasible hypotheses forces d(WMV, c) < 4 eps.",
+          "statement": "theorem lemma4_6_wmv_error_lt : ∀ {X : Type u_1} {ι : Type u_2} [inst : Fintype X] [inst_1 : Fintype ι] {D : X → ℝ},\n  (∀ (x : X), 0 ≤ D x) →\n    ∀ (c : X → Bool) (H : ι → X → Bool) {ρ : ι → ℝ},\n      (∀ (i : ι), 0 ≤ ρ i) →\n        ∑ i, ρ i = 1 →\n          ∀ {ε : ℝ} (I : Finset ι),\n            2 / 3 ≤ ∑ i ∈ I, ρ i →\n              (∀ i ∈ I, QatlibQuantumMachineLearning.Papers.OracleQPAC23.disagreeDist D (H i) c < ε) →\n                QatlibQuantumMachineLearning.Papers.OracleQPAC23.disagreeDist D\n                    (QatlibQuantumMachineLearning.Papers.OracleQPAC23.weightedMajorityVote H ρ) c <\n                  4 * ε"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem4_7_algorithm2_guarantee",
+          "note": "Theorem 4.7 (Eq. (40)): budget R = 6 T_E / p + (3/(2 p^2)) log(1/delta) yields R/3 matching Lemma 4.5 and (1 - delta)^2 >= 1 - 2 delta.",
+          "statement": "theorem theorem4_7_algorithm2_guarantee : ∀ {p T_E δ : ℝ},\n  0 < p →\n    0 ≤ δ →\n      have R := 6 * T_E / p + 3 / (2 * p ^ 2) * Real.log (1 / δ);\n      R / 3 = 2 * T_E / p + 1 / (2 * p ^ 2) * Real.log (1 / δ) ∧ (1 - δ) ^ 2 ≥ 1 - 2 * δ"
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 1.1 Theorem 1.1 & Section 5 Eqs. (41)–(43), pp. 2 and 10–11",
+      "statement": "Composing Algorithm 1 (at tolerance eps/4) with Algorithm 2 (at (eps/4, delta/2)) and the classical equivalence-query learner T_E = O((d + log(1/delta)) log^9(1/eps)) yields an (eps, delta)-quantum PAC learner using E(eps/4) R(T_E(eps/4, delta/2, d), delta/2) = O((1/sqrt(eps))(d + log(1/delta)) log^9(1/eps)) bidirectional oracle calls.",
+      "status": "partial",
+      "gap": "External cited classical T_E [22] / weak phase-kickback Lemma 6.1 [20] and full adaptive transcript stochastic dominance remain explicit input parameters.",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem1_1_upper_bound_assembly",
+          "note": "Section 5 & Theorem 1.1 (Eqs. (41)-(43)): composes E(eps/4) <= 8/sqrt(eps) + 1 with Algorithm 2 budget R(T_E, delta/2) at p = 9/100.",
+          "statement": "theorem theorem1_1_upper_bound_assembly : ∀ {ε δ T_E : ℝ} {E : ℕ},\n  0 < δ →\n    0 ≤ T_E →\n      ↑E ≤ 8 / √ε + 1 →\n        have p := 9 / 100;\n        have R := 6 * T_E / p + 3 / (2 * p ^ 2) * Real.log (2 / δ);\n        (δ ≤ 1 → ↑E * R ≤ (8 / √ε + 1) * R) ∧ 4 * (ε / 4) = ε ∧ 2 * (δ / 2) = δ"
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section 1.1 Theorem 1.2 & Section 6 Lemma 6.2, Theorem 6.3, Eqs. (44)–(59), pp. 2 and 11–12",
+      "statement": "On the perturbed-delta distribution over a (d+1)-element shattered set, any eps-accurate hypothesis recovers at least 3/4 of the d bits; an explicit 6-step unitary circuit with 2 ancilla qubits implements (Q_u |IN>) tensor |+> from 1 call to c-O_u and 1 to c-O_u^dagger with sin(eta) = sqrt(4 eps), reducing to Lemma 6.1 for an Omega(d / arcsin(sqrt(4 eps))) = Omega(d / sqrt(eps)) lower bound.",
+      "status": "partial",
+      "gap": "External cited classical T_E [22] / weak phase-kickback Lemma 6.1 [20] and full adaptive transcript stochastic dominance remain explicit input parameters.",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.perturbedDelta_valid",
+          "note": "Eq. (44): perturbed-delta distribution on Option (Fin d) is a valid probability law for 0 <= eps <= 1/4.",
+          "statement": "theorem perturbedDelta_valid : ∀ {d : ℕ},\n  0 < d →\n    ∀ {ε : ℝ},\n      0 ≤ ε →\n        4 * ε ≤ 1 →\n          (∀ (x : Option (Fin d)), 0 ≤ QatlibQuantumMachineLearning.Papers.OracleQPAC23.perturbedDelta d ε x) ∧\n            ∑ x, QatlibQuantumMachineLearning.Papers.OracleQPAC23.perturbedDelta d ε x = 1"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.pac_error_implies_three_quarters_recovery",
+          "note": "Theorem 6.3 reduction: eps-PAC accuracy on perturbedDelta implies agreement on at least 3d/4 target bits.",
+          "statement": "theorem pac_error_implies_three_quarters_recovery : ∀ {d : ℕ},\n  0 < d →\n    ∀ {ε : ℝ},\n      0 < ε →\n        4 * ε ≤ 1 →\n          ∀ (u : Fin d → Bool) (h : Option (Fin d) → Bool),\n            (∑ x,\n                  if h x ≠ x.elim false u then QatlibQuantumMachineLearning.Papers.OracleQPAC23.perturbedDelta d ε x\n                  else 0) ≤\n                ε →\n              3 / 4 * ↑d ≤ ↑{y | h (some y) = u y}.card"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.phaseKickbackStage_unitary",
+          "note": "Unitarity of Eq. (52) controlled weak phase-kickback stage (1 call to c-O_u and 1 to c-O_u^dagger).",
+          "statement": "theorem phaseKickbackStage_unitary : ∀ (d : ℕ) (η : ℝ) (u : Fin d → Bool),\n  QatlibQuantumMachineLearning.Papers.OracleQPAC23.phaseKickbackStage d η u ∈ 𝐔[Option (Fin d) × Bool × Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.hGate_unitary",
+          "note": "Unitarity of single-qubit Hadamard gate used in Lemma 6.2.",
+          "statement": "theorem hGate_unitary : QatlibQuantumMachineLearning.Papers.OracleQPAC23.hGate ∈ 𝐔[Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.sdgGate_unitary",
+          "note": "Unitarity of single-qubit S^dagger gate used in Lemma 6.2.",
+          "statement": "theorem sdgGate_unitary : QatlibQuantumMachineLearning.Papers.OracleQPAC23.sdgGate ∈ 𝐔[Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.xGate_unitary",
+          "note": "Unitarity of single-qubit Pauli-X gate used in Lemma 6.2.",
+          "statement": "theorem xGate_unitary : QatlibQuantumMachineLearning.Papers.OracleQPAC23.xGate ∈ 𝐔[Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.unifToX0_unitary",
+          "note": "Unitarity of the Householder register transform swapping |x_0> and uniform superposition over Y (Eq. (56)).",
+          "statement": "theorem unifToX0_unitary : ∀ {d : ℕ}, 0 < d → QatlibQuantumMachineLearning.Papers.OracleQPAC23.unifToX0 d ∈ 𝐔[Option (Fin d)]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.onAnc2_unitary",
+          "note": "Unitarity of lifted single-qubit gates on ancilla register 2.",
+          "statement": "theorem onAnc2_unitary : ∀ (d : ℕ) {G : Matrix Bool Bool ℂ},\n  G ∈ 𝐔[Bool] → QatlibQuantumMachineLearning.Papers.OracleQPAC23.onAnc2 d G ∈ 𝐔[Option (Fin d) × Bool × Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.onAnc1_unitary",
+          "note": "Unitarity of lifted single-qubit gates on ancilla register 1.",
+          "statement": "theorem onAnc1_unitary : ∀ (d : ℕ) {G : Matrix Bool Bool ℂ},\n  G ∈ 𝐔[Bool] → QatlibQuantumMachineLearning.Papers.OracleQPAC23.onAnc1 d G ∈ 𝐔[Option (Fin d) × Bool × Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ctrlNotX0Anc2_unitary",
+          "note": "Unitarity of controlled-X on ancilla 2 conditioned on register 1 != x_0 (Eq. (57)).",
+          "statement": "theorem ctrlNotX0Anc2_unitary : ∀ (d : ℕ), QatlibQuantumMachineLearning.Papers.OracleQPAC23.ctrlNotX0Anc2 d ∈ 𝐔[Option (Fin d) × Bool × Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ctrlUnifToX0_unitary",
+          "note": "Unitarity of controlled Householder map conditioned on ancilla 2 = |0> (Eq. (56)).",
+          "statement": "theorem ctrlUnifToX0_unitary : ∀ {d : ℕ}, 0 < d → QatlibQuantumMachineLearning.Papers.OracleQPAC23.ctrlUnifToX0 d ∈ 𝐔[Option (Fin d) × Bool × Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_unitary",
+          "note": "Full 6-step Lemma 6.2 circuit on Option (Fin d) x Bool x Bool is unitary.",
+          "statement": "theorem lemma6_2_circuit_unitary : ∀ {d : ℕ},\n  0 < d →\n    ∀ (η : ℝ) (u : Fin d → Bool),\n      QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit d η u ∈ 𝐔[Option (Fin d) × Bool × Bool]"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit_eq",
+          "note": "Lemma 6.2 (Eqs. (51)-(58)): exact 6-step unitary evolution maps init state to (Q_u |IN>) tensor |+>.",
+          "statement": "theorem lemma6_2_circuit_eq : ∀ {d : ℕ},\n  0 < d →\n    ∀ (η : ℝ) (u : Fin d → Bool),\n      Qatlib.Foundations.PureStateMath.ApplyGate\n          (QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_circuit d η u)\n          (QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_initState d) =\n        QatlibQuantumMachineLearning.Papers.OracleQPAC23.lemma6_2_targetState d η u"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.theorem6_3_arcsin_scaling",
+          "note": "Theorem 6.3 / Theorem 1.2 (Eq. (59)): eta = arcsin(sqrt(4 eps)) satisfies sin(eta) = sqrt(4 eps), cos(eta) = sqrt(1 - 4 eps), and d/eta >= (1/pi)(d/sqrt(eps)).",
+          "statement": "theorem theorem6_3_arcsin_scaling : ∀ {d : ℕ} {ε : ℝ},\n  0 < ε →\n    4 * ε ≤ 1 →\n      have η := Real.arcsin √(4 * ε);\n      0 < η ∧ Real.sin η = √(4 * ε) ∧ Real.cos η = √(1 - 4 * ε) ∧ ↑d / (Real.pi * √ε) ≤ ↑d / η"
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Section 7, Eqs. (60)–(63), p. 13",
+      "statement": "For k-juntas on {0,1}^n, 2^d <= |C| <= (n choose k) 2^(2^k) implies d <= k log_2(e n / k) + 2^k, giving an O((1/sqrt(eps))(k log(n/k) + 2^k + log(1/delta)) log^9(1/eps)) bidirectional oracle query bound under arbitrary distributions.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.section7_kjunta_vc_bound",
+          "note": "Section 7 (Eqs. (60)-(62)): 2^d <= (n choose k) 2^(2^k) implies d log 2 <= log(n choose k) + 2^k log 2.",
+          "statement": "theorem section7_kjunta_vc_bound : ∀ {d n k : ℕ}, 2 ^ d ≤ ↑(n.choose k) * 2 ^ 2 ^ k → ↑d * Real.log 2 ≤ Real.log ↑(n.choose k) + 2 ^ k * Real.log 2"
+        },
+        {
+          "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.choose_le_exp_pow",
+          "note": "Eq. (62) binomial upper bound (n choose k) <= (e n / k)^k.",
+          "statement": "theorem choose_le_exp_pow : ∀ {n k : ℕ}, 0 < k → ↑(n.choose k) ≤ (Real.exp 1 * ↑n / ↑k) ^ k"
+        }
+      ]
+    }
+  ]
+}

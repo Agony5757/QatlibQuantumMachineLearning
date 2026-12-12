@@ -168,7 +168,7 @@ theorem projectedTraceKernel_eq_pauli {n m : ℕ} (ρ σ : MState (Reg n × Reg 
     Finset.sum_ite_eq', Finset.mem_univ, ite_true, pauliObs_zero, traceFeature_kronecker_one,
     MState.traceRight_M]
 
-/-- A normalized equal-weight combination of size-`n) partial-trace kernels is the
+/-- A normalized equal-weight combination of size-`n`) partial-trace kernels is the
 corresponding sum over all lifted Pauli features, before grouping duplicate coordinates
 in Eq. (C7). Each bipartite state can be a different view of the same full state. -/
 theorem projectedTraceKernel_sum_eq_pauli {s e : Type*} [Fintype s] [Fintype e] [DecidableEq e]

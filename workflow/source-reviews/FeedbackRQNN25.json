@@ -1,0 +1,456 @@
+{
+  "track": "A10",
+  "arxiv_id": "2506.16332v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2506.16332v2",
+    "version": "v2",
+    "sha256": "eaa4718757527b710e787286e1ad77f699ae60bab7409f9a88a603fc257a9465"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3, Eqs. (2)–(3) and Section 4.1 Proposition 4.1, Eq. (7), PDF pp. 4–7 & Appendix B.1",
+      "statement": "The block-diagonal multi-controlled circuit U_theta(x, z) with U_1^{(i)} = H R_z(-b^i) prod R_z(-a^i_k y_k) H = R_x(delta^i) and U_2^{(i)} = R_y(gamma^i) is unitary per 4x4 block, induces normalized probabilities Eq. (2), and produces exact component output F_bar_{R,j}^{n,theta}(x, z) = R - 2R(P_1 + P_2) = (1/n) sum_{i=1}^n R cos(gamma^{i,j}) cos(b^{i,j} + a^{i,j} . (x, z)) with exact coordinate partial derivatives and uniform bound |F_bar| <= R. (Corrects qubit count erratum e001: true minimum qubit count is ceil(log_2(4n)) = 2 + ceil(log_2 n), not printed ceil(log_2(2n)).)",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem rzGate_mul : ∀ (α β : ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate α *\n      QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate β =\n    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate (α + β)",
+          "note": "One-parameter group law R_z(alpha) R_z(beta) = R_z(alpha + beta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate_list_prod",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem rzGate_list_prod : ∀ (angles : List ℝ),\n  (List.map QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate angles).prod =\n    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate angles.sum",
+          "note": "Sequential R_z list product folds into a single R_z of the summed angles."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.hadamard_rz_hadamard_eq_rx",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem hadamard_rz_hadamard_eq_rx : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.hadamardGate *\n        QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rzGate θ *\n      QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.hadamardGate =\n    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rxGate θ",
+          "note": "Section 3 gate-folding identity H R_z(theta) H = R_x(theta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rxGate_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem rxGate_unitary : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rxGate θ *\n      (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rxGate θ).conjTranspose =\n    1",
+          "note": "Unitarity of single-qubit rotation gate R_x(theta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.ryGate_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem ryGate_unitary : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.ryGate θ *\n      (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.ryGate θ).conjTranspose =\n    1",
+          "note": "Unitarity of single-qubit rotation gate R_y(theta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.blockGate4_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem blockGate4_unitary : ∀ {m : ℕ} (p : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNBlockParam m) (y : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.blockGate4 p y *\n      (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.blockGate4 p y).conjTranspose =\n    1",
+          "note": "Unitarity of each 4x4 controlled two-qubit block U_bar^(i) = U_1^(i) tensor U_2^(i)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.circuitProb_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem circuitProb_nonneg : ∀ {n m : ℕ} (θ : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNComponentParam n m) (y : Fin m → ℝ)\n  (q : Fin 2 × Fin 2), 0 ≤ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.circuitProb θ y q",
+          "note": "Nonnegativity of measurement outcome probabilities Eq. (2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.circuitProb_sum_one",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem circuitProb_sum_one : ∀ {n m : ℕ},\n  0 < n →\n    ∀ (θ : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNComponentParam n m) (y : Fin m → ℝ),\n      ∑ q, QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.circuitProb θ y q = 1",
+          "note": "Normalization of the four measurement probabilities Eq. (2) for n > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.prop_4_1_rqnn_representation",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem prop_4_1_rqnn_representation : ∀ {n m : ℕ},\n  0 < n →\n    ∀ (R : ℝ) (θ : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNComponentParam n m) (y : Fin m → ℝ),\n      QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R θ y =\n        1 / ↑n * ∑ i, R * Real.cos (θ i).γ * Real.cos ((θ i).b + ∑ k, (θ i).a k * y k)",
+          "note": "Proposition 4.1 (Eq. (7)): exact cosine-average representation of the RQNN output Eq. (3)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent_hasDerivAt_coord",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem rqnnComponent_hasDerivAt_coord : ∀ {n m : ℕ},\n  0 < n →\n    ∀ (R : ℝ) (θ : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNComponentParam n m) (y : Fin m → ℝ)\n      (k : Fin m),\n      HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R θ (Function.update y k t))\n        (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponentPartial R θ k y) (y k)",
+          "note": "Exact coordinate partial derivative of the RQNN component map."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent_abs_le",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem rqnnComponent_abs_le : ∀ {n m : ℕ},\n  0 < n →\n    ∀ {R : ℝ},\n      0 ≤ R →\n        ∀ (θ : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNComponentParam n m) (y : Fin m → ℝ),\n          |QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R θ y| ≤ R",
+          "note": "Uniform bound |F_bar_R^{n,theta}(y)| <= R for R >= 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e001_true_qubit_count",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem erratum_e001_true_qubit_count : ∀ (n : ℕ),\n  1 ≤ n →\n    Nat.clog 2 (4 * n) = 2 + Nat.clog 2 n ∧ 4 * n ≤ 2 ^ (2 + Nat.clog 2 n) ∧ ∃ κ, 2 ^ (2 + Nat.clog 2 n) = 4 * n + 4 * κ",
+          "note": "Repaired Section 3 qubit count ceil(log_2(4n)) = 2 + ceil(log_2 n) with padding n_0 = 4 kappa."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.1 Proposition 4.2 and Corollary 4.3, Eq. (8), PDF pp. 7–8 & Appendices B.2–B.3 (Lemma B.1)",
+      "statement": "For Fourier-represented target maps F_j in F_R with finite second Fourier moment, for any n >= 1 there exists theta achieving simultaneous L^2(mu) value + gradient error <= C_j / n (Proposition 4.2, repaired via polar-sign-folding to fix Appendix B.2 Eq. (22) probability-sum erratum e002). Under finite q-th Fourier moment, Lemma B.1 yields error <= 3 C_j / n with parameter norms ||a^{i,j}||^q <= (2 pi)^q * 3 n ||F_hat_j||_1^{-1} I_{q,j} (Corollary 4.3).",
+      "status": "partial",
+      "gap": "Proved with exact constants on finite-support Fourier targets via repaired polar-sign-folding (e002); continuous Fourier inversion on R^{N+d} is noted at the boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold_spec",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem polarSignFold_spec : ∀ (z : ℂ),\n  |(QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold z).1| = 1 ∧\n    |(QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold z).2| ≤ Real.pi / 2 ∧\n      (∀ (t : ℝ),\n          (z * Complex.exp (Complex.I * ↑t)).re =\n            ‖z‖ *\n              ((QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold z).1 *\n                Real.cos ((QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold z).2 + t))) ∧\n        ∀ (t : ℝ),\n          (Complex.I * z * Complex.exp (Complex.I * ↑t)).re =\n            -‖z‖ *\n              ((QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold z).1 *\n                Real.sin ((QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold z).2 + t))",
+          "note": "Polar-sign-folded decomposition |s|=1, |beta|<=pi/2 repairing Appendix B.2 Eq. (22) (erratum e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSampleBlock_cos_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem polarSampleBlock_cos_eq : ∀ {K m : ℕ} (T : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FiniteFourierTarget K m) {R : ℝ},\n  0 < R →\n    T.l1Norm ≤ R →\n      ∀ (r : Fin K),\n        R * Real.cos (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSampleBlock T R r).γ =\n          (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold (T.coeff r)).1 * T.l1Norm",
+          "note": "Single-sample weight realization R cos(gamma_r) = s_r ||T_hat||_1 for ||T_hat||_1 <= R."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.iid_empirical_mse_le",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem iid_empirical_mse_le : ∀ {K n : ℕ},\n  0 < n →\n    ∀ (p : Fin K → ℝ),\n      (∀ (r : Fin K), 0 ≤ p r) →\n        ∑ r, p r = 1 →\n          ∀ (g : Fin K → ℝ),\n            have μ := ∑ r, p r * g r;\n            ∑ ω, (∏ i, p (ω i)) * (1 / ↑n * ∑ i, g (ω i) - μ) ^ 2 ≤ 1 / ↑n * ∑ r, p r * g r ^ 2",
+          "note": "Exact i.i.d. finite-space empirical MSE variance identity and second-moment upper bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.exists_le_of_expectation_le",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem exists_le_of_expectation_le : ∀ {Ω : Type u_1} [inst : Fintype Ω] (q : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ q ω) → ∑ ω, q ω = 1 → ∀ (U : Ω → ℝ) {M : ℝ}, ∑ ω, q ω * U ω ≤ M → ∃ ω, U ω ≤ M",
+          "note": "Finite probabilistic method existence principle."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.prop_4_2_simultaneous_L2_approx",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem prop_4_2_simultaneous_L2_approx : ∀ {K S n m : ℕ},\n  0 < n →\n    ∀ (T : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FiniteFourierTarget K m) {R : ℝ},\n      0 < T.l1Norm →\n        T.l1Norm ≤ R →\n          ∀ (pts : Fin S → Fin m → ℝ) (μ : Fin S → ℝ),\n            (∀ (s : Fin S), 0 ≤ μ s) →\n              ∑ s, μ s = 1 →\n                have C := T.l1Norm ^ 2 + 4 * Real.pi ^ 2 * T.l1Norm * ∑ r, (∑ l, T.freq r l ^ 2) * ‖T.coeff r‖;\n                ∃ θ,\n                  ∑ s,\n                        μ s *\n                          (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R θ (pts s) -\n                              T.eval (pts s)) ^\n                            2 +\n                      ∑ l,\n                        ∑ s,\n                          μ s *\n                            (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponentPartial R θ l (pts s) -\n                                T.partialEval l (pts s)) ^\n                              2 ≤\n                    C / ↑n",
+          "note": "Repaired Proposition 4.2: existence of theta with simultaneous L^2(mu) value + gradient error <= C / n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.lemma_B_1_simultaneous_markov",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem lemma_B_1_simultaneous_markov : ∀ {K n : ℕ},\n  0 < n →\n    ∀ (p : Fin K → ℝ),\n      (∀ (r : Fin K), 0 ≤ p r) →\n        ∑ r, p r = 1 →\n          ∀ (U : (Fin n → Fin K) → ℝ),\n            (∀ (ω : Fin n → Fin K), 0 ≤ U ω) →\n              ∀ (Y : Fin K → ℝ),\n                (∀ (r : Fin K), 0 ≤ Y r) →\n                  ∀ {M₁ M₂ : ℝ},\n                    0 < M₁ →\n                      0 < M₂ →\n                        ∑ ω, (∏ i, p (ω i)) * U ω ≤ M₁ →\n                          ∑ r, p r * Y r ≤ M₂ → ∃ ω, U ω ≤ 3 * M₁ ∧ ∀ (i : Fin n), Y (ω i) ≤ 3 * ↑n * M₂",
+          "note": "Appendix B.3 Lemma B.1: simultaneous Markov union bound over U and max_i Y_i."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.cor_4_3_bounded_weights_L2_approx",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem cor_4_3_bounded_weights_L2_approx : ∀ {K S n m : ℕ},\n  0 < n →\n    ∀ (qpow : ℕ) (T : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FiniteFourierTarget K m) {R : ℝ},\n      0 < T.l1Norm →\n        T.l1Norm ≤ R →\n          ∀ (pts : Fin S → Fin m → ℝ) (μ : Fin S → ℝ),\n            (∀ (s : Fin S), 0 ≤ μ s) →\n              ∑ s, μ s = 1 →\n                0 < ∑ r, √(∑ l, T.freq r l ^ 2) ^ qpow * ‖T.coeff r‖ →\n                  have C := T.l1Norm ^ 2 + 4 * Real.pi ^ 2 * T.l1Norm * ∑ r, (∑ l, T.freq r l ^ 2) * ‖T.coeff r‖;\n                  have Iq := ∑ r, √(∑ l, T.freq r l ^ 2) ^ qpow * ‖T.coeff r‖;\n                  ∃ θ,\n                    ∑ s,\n                            μ s *\n                              (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R θ (pts s) -\n                                  T.eval (pts s)) ^\n                                2 +\n                          ∑ l,\n                            ∑ s,\n                              μ s *\n                                (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponentPartial R θ l (pts s) -\n                                    T.partialEval l (pts s)) ^\n                                  2 ≤\n                        3 * C / ↑n ∧\n                      ∀ (i : Fin n), √(∑ l, (θ i).a l ^ 2) ^ qpow ≤ (2 * Real.pi) ^ qpow * (3 * ↑n * T.l1Norm⁻¹ * Iq)",
+          "note": "Corollary 4.3 (Eq. (8)): L^2(mu) value + gradient error <= 3C/n with simultaneous q-moment bound on ||a^i||."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.1 Proposition 4.4 & Corollary 4.5, Eqs. (9)–(10), PDF p. 8 & Appendices B.4–B.5",
+      "statement": "Under finite fourth Fourier moment on [-M, M]^{N+d}, the polar-sign-folded sampler satisfies the exact Appendix B.4 Rademacher derivative second-moment bounds (E[W^2 A_k^2 B^2] <= pi^4 ||F_hat||_1 int xi_k^2 |F_hat| and E[W^2 A_k^2 A_l^2] = 16 pi^4 ||F_hat||_1 int xi_k^2 xi_l^2 |F_hat|) and Cauchy-Schwarz aggregation to C_j^infty (Proposition 4.4), and combining C^1 smooth-cutoff approximation with Proposition 4.4 yields uniform C^1 error <= eps on compact X (Corollary 4.5).",
+      "status": "partial",
+      "gap": "Exact polar-sign-folded Rademacher moments, C_j^infty aggregation, and C^1 triangle assembly proved; Ledoux-Talagrand contraction and Whitney C^1 density are external classical inputs.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.prop_4_4_polar_rademacher_moments",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem prop_4_4_polar_rademacher_moments : ∀ {K m : ℕ} (T : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FiniteFourierTarget K m),\n  0 < T.l1Norm →\n    ∀ (k l : Fin m),\n      have p := fun r => ‖T.coeff r‖ / T.l1Norm;\n      have W := fun r => (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold (T.coeff r)).1 * T.l1Norm;\n      have B := fun r => (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold (T.coeff r)).2;\n      have A := fun r j => 2 * Real.pi * T.freq r j;\n      ∑ r, p r * (W r ^ 2 * A r k ^ 2 * B r ^ 2) ≤ Real.pi ^ 4 * T.l1Norm * ∑ r, T.freq r k ^ 2 * ‖T.coeff r‖ ∧\n        ∑ r, p r * (W r ^ 2 * A r k ^ 2 * A r l ^ 2) =\n          16 * Real.pi ^ 4 * T.l1Norm * ∑ r, T.freq r k ^ 2 * T.freq r l ^ 2 * ‖T.coeff r‖",
+          "note": "Appendix B.4 exact derivative Rademacher second-moment bounds under polar-sign-folding (preserving pi^4 and 16 pi^4)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.prop_4_4_constant_aggregation",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem prop_4_4_constant_aggregation : ∀ {m : ℕ} (L1 M I2 I4 : ℝ),\n  0 ≤ L1 →\n    0 ≤ M →\n      0 ≤ I2 →\n        0 ≤ I4 →\n          ∀ (J2 J4 : Fin m → ℝ),\n            (∀ (k : Fin m), 0 ≤ J2 k) →\n              (∀ (k : Fin m), 0 ≤ J4 k) →\n                ∑ k, J2 k = I2 →\n                  ∑ k, J4 k = I4 →\n                    2 * (Real.pi + 1) * L1 + 8 * Real.pi * M * √↑m * √L1 * √I2 +\n                        ∑ k, (4 * Real.pi ^ 2 * √L1 * √(J2 k) + 16 * Real.pi ^ 2 * M * √↑m * √L1 * √(J4 k)) ≤\n                      2 * (Real.pi + 1) * L1 + (8 * Real.pi * M + 4 * Real.pi ^ 2) * √↑m * √L1 * √I2 +\n                        16 * M * Real.pi ^ 2 * ↑m * √L1 * √I4",
+          "note": "Appendix B.4 Eq. (9): Cauchy-Schwarz aggregation from C_j^{infty,k} to C_j^infty."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.cor_4_5_C1_triangle_approx",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem cor_4_5_C1_triangle_approx : ∀ {m : ℕ} {ε : ℝ} (f h g : ℝ) (df dh dg : Fin m → ℝ),\n  |f - h| + √(∑ i, (df i - dh i) ^ 2) ≤ ε / 2 →\n    |h - g| + ∑ i, |dh i - dg i| ≤ ε / 2 → |f - g| + √(∑ i, (df i - dg i) ^ 2) ≤ ε",
+          "note": "Appendix B.5 Corollary 4.5 (Eq. (10)): C^1 triangle assembly using ||v||_2 <= ||v||_1."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4.2 Theorem 4.6, Eq. (12), PDF pp. 8–9 & Appendix C.1 Eqs. (31)–(34)",
+      "statement": "If target state map F is lambda-contractive (lambda in (0, 1)) and approximated uniformly together with its derivatives within C_max / sqrt(n), then for every n > N^2 C_max^2 / (1 - lambda)^2 the RQNN state map is strictly contractive on B_{R sqrt(N)} (hence has the Echo State Property by pullback Cauchy convergence) and the induced filter satisfies sup ||U^F(z)_t - U_bar(z)_t||_2 <= (1 / (1 - lambda)) * sqrt(N) C_max / sqrt(n) (correcting Appendix C.1 spurious Lipschitz-square erratum e003a).",
+      "status": "partial",
+      "gap": "Pullback Cauchy ESP, repaired contractivity threshold (e003a), Jacobian Frobenius bound, and exact Eq. (12) filter error bound proved given uniform C^1 state-map approximation; finite-shot sampling propagation is outside the paper's exact-probability model.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.box_subset_closedEuclidBall",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem box_subset_closedEuclidBall : ∀ {N : ℕ} {R : ℝ},\n  0 ≤ R →\n    ∀ {x : Fin N → ℝ},\n      (∀ (j : Fin N), |x j| ≤ R) → x ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N (R * √↑N)",
+          "note": "Embedding [-R, R]^N subset B_{R sqrt(N)}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.contractive_hasEchoStateProperty",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem contractive_hasEchoStateProperty : ∀ {N d : ℕ} (F : (Fin N → ℝ) → (Fin d → ℝ) → Fin N → ℝ) {ρ lam : ℝ},\n  0 ≤ ρ →\n    0 ≤ lam →\n      lam < 1 →\n        ∀ {D : Set (Fin d → ℝ)},\n          (∀ x ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N ρ,\n              ∀ z ∈ D, F x z ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N ρ) →\n            (∀ x ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N ρ,\n                ∀ y ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N ρ,\n                  ∀ z ∈ D,\n                    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist (F x z) (F y z) ≤\n                      lam * QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist x y) →\n              QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.HasEchoStateProperty F\n                (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N ρ) D",
+          "note": "Pullback Cauchy convergence proving Echo State Property for contractive maps on closed Euclidean balls."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.thm_4_6_contractivity_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem thm_4_6_contractivity_threshold : ∀ {N n : ℕ} {lam Cmax : ℝ},\n  lam < 1 → 0 ≤ Cmax → 0 < n → ↑N ^ 2 * Cmax ^ 2 / (1 - lam) ^ 2 < ↑n → lam + ↑N * Cmax / √↑n < 1",
+          "note": "Theorem 4.6 (Appendix C.1): n > N^2 C_max^2 / (1 - lambda)^2 implies lambda + N C_max / sqrt(n) < 1 (without spurious square)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.jacobian_frobenius_perturbation_le",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem jacobian_frobenius_perturbation_le : ∀ {N : ℕ} {δ : ℝ},\n  0 ≤ δ → ∀ (Δ : Fin N → Fin N → ℝ), (∀ (j : Fin N), ∑ i, |Δ j i| ≤ δ) → √(∑ j, ∑ i, Δ j i ^ 2) ≤ ↑N * δ",
+          "note": "Frobenius norm Jacobian perturbation bound <= N * delta from row L^1 bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.thm_4_6_contractive_filter_approx",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem thm_4_6_contractive_filter_approx : ∀ {N d n : ℕ},\n  0 < n →\n    ∀ (F Fbar : (Fin N → ℝ) → (Fin d → ℝ) → Fin N → ℝ) {M R lam Cmax : ℝ},\n      R ≤ M →\n        0 ≤ lam →\n          lam < 1 →\n            0 ≤ Cmax →\n              ∀ {D : Set (Fin d → ℝ)},\n                (∀ x ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N M,\n                    ∀ y ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N M,\n                      ∀ z ∈ D,\n                        QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist (F x z) (F y z) ≤\n                          lam * QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist x y) →\n                  (∀ x ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N R,\n                      ∀ z ∈ D, ∀ (j : Fin N), |Fbar x z j - F x z j| ≤ Cmax / √↑n) →\n                    ∀ {z : ℤ → Fin d → ℝ},\n                      (∀ t ≤ 0, z t ∈ D) →\n                        ∀ {x xhat : ℤ → Fin N → ℝ},\n                          (∀ t ≤ 0, x t ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N M) →\n                            (∀ t ≤ 0,\n                                xhat t ∈ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.closedEuclidBall N R) →\n                              QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.IsStateSolution F z x →\n                                QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.IsStateSolution Fbar z xhat →\n                                  ∀ t ≤ 0,\n                                    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist (x t) (xhat t) ≤\n                                      1 / (1 - lam) * (√↑N * Cmax / √↑n)",
+          "note": "Theorem 4.6 (Eq. (12) & Eqs. (33)–(34)): exact uniform filter approximation bound (1/(1-lambda)) * sqrt(N) C_max / sqrt(n)."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 4.3 Lemma 4.7, Eq. (15), PDF pp. 9–10 & Appendix C.2 Eq. (35)",
+      "statement": "For any partition of R^N into K blocks and strictly block upper-triangular linear shift-projection preprocessing matrices P_1, ..., P_N (with P_j = 0 on block K), the preprocessed reservoir x_hat_t = (g_j(P_j x_hat_{t-1}, z_t))_j unconditionally has the Echo State Property on all of R^N x R^d without any contractivity assumption, with unique solution determined by K-step finite-memory backward recursion.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.lemma47ShiftMatrix_strictlyBlockUpper",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem lemma47ShiftMatrix_strictlyBlockUpper : ∀ {N K : ℕ} (part : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.StatePartition N K) (l : Fin K → ℕ),\n  (∀ (c : Fin N) (k : Fin K), l k ≤ ↑c → k < part.blockOf c) →\n    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.IsStrictlyBlockUpper part\n      (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.lemma47ShiftMatrix part l)",
+          "note": "Verification that Lemma 4.7 shift matrices P_j are strictly block upper-triangular."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.lemma_4_7_unconditional_esp",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem lemma_4_7_unconditional_esp : ∀ {N d K : ℕ} (part : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.StatePartition N K)\n  (P : Fin N → Matrix (Fin N) (Fin N) ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.IsStrictlyBlockUpper part P →\n    ∀ (g : Fin N → (Fin N → ℝ) → (Fin d → ℝ) → ℝ),\n      QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.HasEchoStateProperty\n        (QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.preprocessedReservoirMap P g) Set.univ Set.univ",
+          "note": "Lemma 4.7 (Eq. (15) & Appendix C.2): unconditional Echo State Property and K-step finite-memory unique solution."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section 4.3 Theorem 4.8, Eqs. (16)–(17), PDF p. 10 & Appendix C.3 Eqs. (36)–(44)",
+      "statement": "Using K-block shift-register linear preprocessing, common (R, n) block alignment via amplitude scaling and pi/2 padding, and readout W projecting onto block 1, a modified RQNN achieves uniform approximation sup ||U(z)_t - U_bar_W(z)_t||_2 <= eps for any causal, time-invariant, fading-memory filter U (repairing Appendix C.3 backward-induction multiplier 2 L_G -> 2 L_G^2, erratum e003b).",
+      "status": "partial",
+      "gap": "Common (R, n) block alignment, repaired 2 L_G^2 delay-line induction (e003b), and end-to-end Eq. (17) universality assembly proved given finite-memory/smooth approximation and Corollary 4.5.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent_align_R_n",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem rqnnComponent_align_R_n : ∀ {n₀ n m : ℕ},\n  0 < n₀ →\n    n₀ ≤ n →\n      ∀ {R₀ R : ℝ},\n        0 < R₀ →\n          R₀ * ↑n ≤ R * ↑n₀ →\n            ∀ (θ₀ : QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.RQNNComponentParam n₀ m),\n              ∃ θ,\n                ∀ (y : Fin m → ℝ),\n                  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R θ y =\n                    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.rqnnComponent R₀ θ₀ y",
+          "note": "Appendix C.3 p. 25 common (R, n) alignment across blocks via gamma rescaling and pi/2 padding."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.thm_4_8_repaired_delay_induction_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem thm_4_8_repaired_delay_induction_sq : ∀ {L_G δ : ℝ},\n  1 ≤ L_G →\n    0 ≤ δ →\n      ∀ (e : ℕ → ℝ),\n        e 0 ≤ δ ^ 2 →\n          (∀ (r : ℕ), e (r + 1) ≤ 2 * δ ^ 2 + 2 * L_G ^ 2 * e r) →\n            ∀ (r : ℕ), e r ≤ (∑ j ∈ Finset.range (r + 1), (2 * L_G ^ 2) ^ (j + 1)) * δ ^ 2",
+          "note": "Repaired Appendix C.3 backward delay-line induction with multiplier 2 L_G^2 (erratum e003b)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.thm_4_8_fading_memory_universality_assembly",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem thm_4_8_fading_memory_universality_assembly : ∀ {m d K : ℕ},\n  2 ≤ K →\n    ∀ {ε L_G : ℝ},\n      0 < ε →\n        1 ≤ L_G →\n          ∀ (HU Gbar Gval xhat1 : Fin m → ℝ) (zWin xDelay : Fin (K - 1) → Fin d → ℝ),\n            QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist HU Gbar ≤ ε / 4 →\n              QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist Gbar Gval ≤ ε / 4 →\n                ∀ (G_of_xDelay : Fin m → ℝ),\n                  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist Gval G_of_xDelay ≤\n                      L_G *\n                        √(∑ r, QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist (zWin r) (xDelay r) ^ 2) →\n                    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist G_of_xDelay xhat1 ≤ ε / 4 →\n                      ∀ (S_geom : ℝ),\n                        S_geom = ∑ r, ∑ j ∈ Finset.range (↑r + 1), (2 * L_G ^ 2) ^ (j + 1) →\n                          0 < S_geom →\n                            (∀ (r : Fin (K - 1)),\n                                QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist (zWin r) (xDelay r) ^ 2 ≤\n                                  (∑ j ∈ Finset.range (↑r + 1), (2 * L_G ^ 2) ^ (j + 1)) *\n                                    (ε / (4 * L_G * √S_geom)) ^ 2) →\n                              QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist HU xhat1 ≤ ε",
+          "note": "Theorem 4.8 (Eq. (17) & Eqs. (36)–(44)): end-to-end fading-memory filter universality assembly <= eps."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "73a943ab57adf2244962f040f263e7243fadb013",
+    "consumer_path": "verification/FeedbackRQNN25Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "typo",
+      "summary": "Sections 3 (p. 5) and 4 (p. 7) state the required qubit count for the n_U = 4n + 4 kappa = 2^{n_bar} block-diagonal unitary as n_bar = 2 + log_2(n + kappa) = ceil(log_2(2n)), undercounting by 1 qubit for every n >= 1; the true minimum qubit count is ceil(log_2(4n)) = 2 + ceil(log_2 n).",
+      "source": {
+        "locator": "Section 3 (PDF p. 5) and Section 4 (PDF p. 7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.16332v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Since 2 + log_2(n + kappa) = log_2(4(n + kappa)) = ceil(log_2(4n)), the printed ceil(log_2(2n)) satisfies 2^{ceil(log_2(2n))} < 4n for EVERY n >= 1 (e.g. at n = 2, 2^{ceil(log_2 4)} = 4 < 8 = 4*2). The asymptotic scaling O(ceil(log_2(eps^{-1}))) is unaffected."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/CircuitAndRepresentation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e001_printed_qubit_count_undercounts"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/CircuitAndRepresentation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e001_concrete_witness_n2"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/CircuitAndRepresentation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e001_true_qubit_count"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B.2 Eq. (22) (p. 18) defines Bernoulli probabilities P(Z_i = 1) = ||Re F_hat_j||_1 / ||F_hat_j||_1 and P(Z_i = 0) = ||Im F_hat_j||_1 / ||F_hat_j||_1, which sum strictly above 1 whenever both Re F_hat_j and Im F_hat_j have positive mass (up to sqrt(2) > 1).",
+      "source": {
+        "locator": "Appendix B.2, Eq. (22), PDF p. 18",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.16332v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At z = 1 + i, (|Re z| + |Im z|) / ||z|| = sqrt(2) > 1, so Eq. (22) fails to define a valid Bernoulli distribution (and renormalizing by ||Re||_1 + ||Im||_1 would inflate |W_i| up to sqrt(2) ||F_hat_j||_1, potentially exceeding R). Replacing the Re/Im split by the polar-sign-folded sampler U_i ~ |F_hat_j(xi)| / ||F_hat_j||_1 with (s, beta) = polarSignFold(F_hat_j(U_i)), W_i = s ||F_hat_j||_1 (|W_i| <= R), B_i = beta in [-pi/2, pi/2] repairs Proposition 4.2, Corollary 4.3, and Proposition 4.4 with the exact stated constants."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/CircuitAndRepresentation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e002_bernoulli_split_exceeds_one"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/CircuitAndRepresentation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.polarSignFold_spec"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/CircuitAndRepresentation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.prop_4_2_simultaneous_L2_approx"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004",
+        "c006"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix C contains two quantitative algebra slips: (a) p. 23 proof of Theorem 4.6 erroneously squares the maximal Jacobian norm (||F_bar(x_1,z) - F_bar(x_2,z)||_2 <= max ||nabla_x F_bar||_2^2 ||x_1 - x_2||_2), which fails for every contraction 0 < L < 1; (b) Appendix C.3 Eq. (39) & p. 25 proof of Theorem 4.8 writes the squared delay-line induction ratio as 2 L_G instead of 2 L_G^2 despite L_G >= 2.",
+      "source": {
+        "locator": "Appendix C.1 (PDF p. 23) and Appendix C.3 Eq. (39) & p. 25",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.16332v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "(a) For F_bar(x) = (1/2)x, L = 1/2 gives L^2 |1 - 0| = 1/4 < 1/2 = |F_bar(1) - F_bar(0)|; dropping the spurious square preserves the exact contractivity threshold n > N^2 C_max^2 / (1 - lambda)^2 and Eq. (12). (b) For all L_G >= 2 and j >= 0, (2 L_G)^(j+1) < 2 L_G^2 (2 L_G)^j; replacing 2 L_G by 2 L_G^2 in C_G repairs the backward induction and yields Eq. (17)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/FilterApproximationAndESP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e003_lip_square_counterexample"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/FilterApproximationAndESP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.thm_4_6_contractivity_threshold"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/FilterApproximationAndESP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e003_thm48_induction_factor_gap"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FeedbackRQNN25/FilterApproximationAndESP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.thm_4_8_repaired_delay_induction_sq"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Supporting single-qubit gates, block/Fourier structures, Euclidean metric lemmas, and state-space definitions.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.abs_sub_le_euclidDist",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem abs_sub_le_euclidDist : ∀ {N : ℕ} (u v : Fin N → ℝ) (i : Fin N), |u i - v i| ≤ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u v",
+          "note": "abs_sub_le_euclidDist"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist_comm",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem euclidDist_comm : ∀ {N : ℕ} (u v : Fin N → ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u v =\n    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist v u",
+          "note": "euclidDist_comm"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist_eq_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem euclidDist_eq_zero : ∀ {N : ℕ} {u v : Fin N → ℝ}, QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u v = 0 → u = v",
+          "note": "euclidDist_eq_zero"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem euclidDist_nonneg : ∀ {N : ℕ} (u v : Fin N → ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u v",
+          "note": "euclidDist_nonneg"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist_self",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem euclidDist_self : ∀ {N : ℕ} (u : Fin N → ℝ), QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u u = 0",
+          "note": "euclidDist_self"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist_triangle",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem euclidDist_triangle : ∀ {N : ℕ} (u v w : Fin N → ℝ),\n  QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u w ≤\n    QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist u v +\n      QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.euclidDist v w",
+          "note": "euclidDist_triangle"
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "Explicit Lean witnesses confirming errata e001 (qubit count), e002 (Eq. (22) Bernoulli split > 1), and e003 (Theorem 4.6 Lipschitz square and Theorem 4.8 induction factor 2 L_G -> 2 L_G^2).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e001_printed_qubit_count_undercounts",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem erratum_e001_printed_qubit_count_undercounts : ∀ (n : ℕ), 1 ≤ n → 2 ^ Nat.clog 2 (2 * n) < 4 * n",
+          "note": "Erratum e001 universal proof: for every n >= 1, 2 ^ ceil(log_2(2n)) < 4n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e001_concrete_witness_n2",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem erratum_e001_concrete_witness_n2 : 2 ^ Nat.clog 2 (2 * 2) = 4 ∧ 4 < 4 * 2 ∧ Nat.clog 2 (4 * 2) = 3 ∧ 2 ^ 3 = 4 * 2",
+          "note": "Erratum e001 concrete n = 2 witness: ceil(log_2(4)) = 2 gives 4 < 8 dimensions vs true ceil(log_2(8)) = 3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e002_bernoulli_split_exceeds_one",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.CircuitAndRepresentation",
+          "statement": "theorem erratum_e002_bernoulli_split_exceeds_one : have z := 1 + Complex.I;\n(|z.re| + |z.im|) / ‖z‖ = √2 ∧ 1 < (|z.re| + |z.im|) / ‖z‖",
+          "note": "Erratum e002 witness at z = 1 + i: (|Re z| + |Im z|) / ||z|| = sqrt(2) > 1, showing Eq. (22) is not a valid probability distribution."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e003_lip_square_counterexample",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem erratum_e003_lip_square_counterexample : have Fbar := fun x => 1 / 2 * x;\nhave L := 1 / 2;\nL ^ 2 * |1 - 0| < |Fbar 1 - Fbar 0|",
+          "note": "Erratum e003a witness: F_bar(x) = (1/2)x violates |F_bar(1) - F_bar(0)| <= (1/2)^2 |1 - 0| (p. 23 spurious square)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.erratum_e003_thm48_induction_factor_gap",
+          "module": "QatlibQuantumMachineLearning.Papers.FeedbackRQNN25.FilterApproximationAndESP",
+          "statement": "theorem erratum_e003_thm48_induction_factor_gap : ∀ {L_G : ℝ}, 2 ≤ L_G → ∀ (j : ℕ), (2 * L_G) ^ (j + 1) < 2 * L_G ^ 2 * (2 * L_G) ^ j",
+          "note": "Erratum e003b witness: for all L_G >= 2 and j, (2 L_G)^(j+1) < 2 L_G^2 (2 L_G)^j, proving Eq. (39)/p. 25 requires 2 L_G^2."
+        }
+      ]
+    }
+  ]
+}

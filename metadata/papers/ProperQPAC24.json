@@ -16,7 +16,7 @@
     "version": "v1",
     "sha256": "1db128ac7def39d1d24545932f6fa6161c8075c134078fbe618a0c27b5639c57"
   },
-  "summary": "Resolves the proper-versus-improper sample complexity separation in quantum PAC learning by introducing the Quantum Padded Coupon Collector (QPCC) problem. Formalizes Lemma B.1 (exact telescoping geometric MGF Chernoff bound), Lemma B.2 (hypergeometric Hoeffding bound exp(-98m/90) <= 1/e <= 1/2), Lemma B.3 (classical failure lower bound (2 delta)(1/2) = delta), Lemma 4.2 (reduction from proper (eps, delta)-PAC learning of C_{n,k,p} to QPCC with l = floor(eps k) mismatches), Theorem 1.4 (QPCC sample lower bound t_0 = k ln((k+1)/(10l+1)) + k ln(1 - 4 delta)), and Corollary 4.3 / Theorem 1.3 (explicit Omega((d/eps) log(1/eps)) proper quantum PAC sample complexity lower bound).",
+  "summary": "The paper introduces the Quantum Padded Coupon Collector problem to separate proper and improper quantum PAC learning. This edition verifies the Fourier decomposition of actual padded sample batches and the arithmetic components of the sample lower bound.",
   "claims": [
     {
       "id": "c001",
@@ -50,7 +50,23 @@
         "asymptotic",
         "resource"
       ],
-      "statement": "Under the spectral padding comparison opt(T_1) <= opt(T_2) + sqrt(k t / p), any QPCC learner with success >= 1 - delta and p >= k t / delta^2 uses at least t_0 = k ln((k+1)/(10l+1)) + k ln(1 - 4 delta) samples; instantiating k = ceil(d / (5 eps)) gives the explicit Omega((d / eps) log(1 / eps)) proper quantum PAC lower bound (d / (5 eps)) ln(1 / (22 eps))."
+      "statement": "Theorem 1.4 gives the sample threshold t_0 = k ln((k+1)/(10l+1)) + k ln(1-4 delta) for n >= k+5l, l >= 1, delta in (0,1/4), and p >= k^t_0/delta^2. Its proof uses the success comparison with error sqrt(k^t/p) from Eq. (4.8). Corollary 4.3 derives the explicit (d/(5 eps)) ln(1/(22 eps)) component of the proper PAC sample lower bound."
+    },
+    {
+      "id": "c005",
+      "locator": "Section 4.1, Eqs. (4.1)–(4.2), PDF pp. 13–14",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Regroup the coupon and padding registers of t copies using the same hidden function. The uniform average over the p^n functions has the entries in Eq. (4.1). Applying the normalized positive Fourier gate on each padding register yields the amplitudes whose outer products give Eq. (4.2)."
+    },
+    {
+      "id": "c006",
+      "locator": "Section 4.1, Eqs. (4.3)–(4.6), PDF pp. 14–15",
+      "aspects": [
+        "math"
+      ],
+      "statement": "The padding character sum vanishes between different modular signatures and equals p^n when the signatures agree. The transformed ensemble is p^(-t) k^(-t) times the sum of the outer products of the disjoint signature vectors, whose squared norms sum to p^t k^t. The signature has zero entries at all coupons absent from the index word."
     }
   ],
   "theorem_bindings": [
@@ -80,7 +96,7 @@
       "claims": [
         "c002"
       ],
-      "note": "Lemma B.2: exact hypergeometric mean 20m/3, deviation 7m/3, and Hoeffding bound exp(-98m/90) <= 1/e <= 1/2."
+      "note": "Computes the exponent in the proposed hypergeometric Hoeffding bound."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB3_classical_failure_lower_bound",
@@ -101,7 +117,7 @@
       "claims": [
         "c004"
       ],
-      "note": "Theorem 1.4: QPCC sample lower bound t >= t_0(k, l, delta)."
+      "note": "Arithmetic threshold assembly, conditional on a supplied sqrt(k*t/p) comparison and classical threshold. The fixed source states a k^t numerator in Eq. (4.8)."
     },
     {
       "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
@@ -109,10 +125,115 @@
         "c004"
       ],
       "note": "Corollary 4.3 & Theorem 1.3: explicit (d / (5 eps)) ln(1 / (22 eps)) proper quantum PAC lower bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedCopies_apply",
+      "claims": [
+        "c005"
+      ],
+      "note": "The regrouped product state is supported on the graph of the same padding function at each sampled coupon."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.normalized_paddedCopies",
+      "claims": [
+        "c005"
+      ],
+      "note": "The original product sample has unit norm for a nonempty coupon set."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply",
+      "claims": [
+        "c005"
+      ],
+      "note": "Entrywise Eq. (4.1), including the factors p^(-n) and k^(-t)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_unitary",
+      "claims": [
+        "c005"
+      ],
+      "note": "The identity on the coupon register tensored with the cyclic Fourier gates is unitary for every positive p."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_mulVec_copies",
+      "claims": [
+        "c005"
+      ],
+      "note": "The actual transformed sample amplitude has the scale p^(-t/2) k^(-t/2) and the positive character of the padding phase."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padding_character_sum",
+      "claims": [
+        "c006"
+      ],
+      "note": "Eq. (4.3) character sum with the row and column frequency words kept distinct."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_entry",
+      "claims": [
+        "c006"
+      ],
+      "note": "The entry is zero outside the common-signature block and has the exact scale inside it."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks",
+      "claims": [
+        "c006"
+      ],
+      "note": "Eq. (4.5) with the corrected row/column frequency condition."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_orthogonal",
+      "claims": [
+        "c006"
+      ],
+      "note": "Different signature vectors are orthogonal because their basis supports are disjoint."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_sum_norm_sq",
+      "claims": [
+        "c006"
+      ],
+      "note": "Eq. (4.6), including zero or empty blocks."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.modularSignature_eq_zero",
+      "claims": [
+        "c006"
+      ],
+      "note": "The modular signature at a coupon not observed in the index word is zero, as used after Eq. (4.6)."
     }
   ],
   "supplemental_results": [],
-  "errata": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c006"
+      ],
+      "classification": "typo",
+      "summary": "The first line of Eq. (4.5) uses the row frequency word in both modular signatures.",
+      "source": {
+        "locator": "Section 4.1, Eq. (4.5)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2403.03295v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The character-sum evaluation immediately above the display compares ms(i,x) with ms(j,y). For n=p=2, t=1, S={0,1}, i=j=0, x=1 and y=0, the printed comparison accepts the pair but the Fourier matrix entry is zero. The downstream Lean consumer checks this pair."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ProperQPAC24/PaddedFourierEnsemble.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
   "relations": [
     {
       "kind": "cites",
@@ -123,8 +244,8 @@
   "coverage_claims": {
     "math": {
       "rank": "B",
-      "target": "Lemmas B.1-B.3, Lemma 4.2, Theorem 1.4, and Corollary 4.3 / Theorem 1.3.",
-      "boundary": "Formalizes the complete Appendix B classical lower-bound chain (telescoping geometric MGF, hypergeometric Hoeffding bound, failure combination), the Lemma 4.2 proper-PAC-to-QPCC reduction, the Theorem 1.4 sample threshold assembly from Eq. (4.8) and Lemma 4.1, and the explicit Corollary 4.3 / Theorem 1.3 Omega((d/eps) log(1/eps)) lower bound. The Section 3 Quantum Coupon Collector upper-bound algorithm and the Section 4.1 spectral derivation of Eq. (4.8) / Lemma 4.1 remain outside this edition.",
+      "target": "Eqs. (4.1)–(4.6), Lemmas B.1–B.3, Lemma 4.2, Theorem 1.4 and Corollary 4.3.",
+      "boundary": "The regrouped t-copy state uses one shared padding function. The uniform density average, positive tensor Fourier gate, the modular character sum, and the orthogonal block decomposition and squared-norm sum are proved for finite registers. The earlier Appendix B lemmas give the scalar moment and failure inequalities given their sampling bounds. The full classical learner inequality, Eq. (4.8) and the end-to-end proper PAC sample lower bound remain open in this snapshot.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB1_mgf_bound",
@@ -133,8 +254,8 @@
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemmaB2_hypergeometric_hoeffding_bound",
-          "coverage": "full",
-          "note": "Lemma B.2 hypergeometric Hoeffding bound."
+          "coverage": "partial_support",
+          "note": "Scalar Hoeffding exponent calculation."
         },
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.lemma42_proper_pac_to_qpcc_reduction",
@@ -150,6 +271,26 @@
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.corollary43_proper_pac_explicit_omega",
           "coverage": "full",
           "note": "Corollary 4.3 explicit Omega((d/eps) log(1/eps)) lower bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddedEnsemble_apply",
+          "coverage": "full",
+          "note": "Exact entries of the average over padding functions."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.paddingFourier_mulVec_copies",
+          "coverage": "full",
+          "note": "Concrete t-copy Fourier amplitudes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.padded_fourier_blocks",
+          "coverage": "full",
+          "note": "Orthogonal signature decomposition with corrected frequency labels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.signatureBlock_sum_norm_sq",
+          "coverage": "full",
+          "note": "Sum of squared block norms."
         }
       ]
     },
@@ -168,7 +309,7 @@
     "resource": {
       "rank": "B-",
       "target": "Quantum sample complexity lower bound t >= t_0(k, l, delta) for QPCC and proper PAC learning.",
-      "boundary": "Formalizes the sample-count lower bound conditional on the spectral padding comparison Eq. (4.8) and Lemma 4.1; gate complexity of the improper learner and QCC upper bound remain outside this edition.",
+      "boundary": "The sample-count assembly consumes a scalar comparison and a classical threshold as hypotheses. The source has a k^t numerator in Eq. (4.8) and the current arithmetic declaration uses k*t. A comparison on actual learners remains open.",
       "covered_by": [
         {
           "fqn": "QatlibQuantumMachineLearning.Papers.ProperQPAC24.theorem14_qpcc_sample_lower_bound",
@@ -189,7 +330,7 @@
   },
   "coverage_review": {
     "status": "reviewed",
-    "library_commit": "bdb7f2cc44c4842e4e29337b4089995f87396c18",
-    "note": "Admitted from fixed full-text backlog screening of arXiv:2403.03295v1 (sha256 1db128ac7def39d1d24545932f6fa6161c8075c134078fbe618a0c27b5639c57) with 8 machine-checked theorems covering Lemmas B.1-B.3, Lemma 4.2, Theorem 1.4, and Corollary 4.3 / Theorem 1.3."
+    "library_commit": "95855440642fb3f3adf6623ba011a14790baba19",
+    "note": "Pinned arXiv:2403.03295v1 Section 4.1 was independently checked against the positive Fourier phase, the shared padding function, the normalization and both signature indices. The ordinary consumer checks the printed Eq. (4.5) condition and a nonzero two-copy off-diagonal entry under the shared function."
   }
 }

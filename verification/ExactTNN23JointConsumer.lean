@@ -1,6 +1,9 @@
 module
 
+import QatlibQuantumMachineLearning.Papers.ExactTNN23.CouponAndNaive
 import QatlibQuantumMachineLearning.Papers.ExactTNN23.JointTraining
+import QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaAlgorithm4
+import QatlibQuantumMachineLearning.Papers.ExactTNN23.JuntaPreamplification
 import QatlibQuantumMachineLearning.Papers.ExactTNN23.ScheduleSaving
 
 open Finset Real
@@ -64,3 +67,28 @@ example {n : ℕ} (hn : 8 ≤ n) :
     (∑ m ∈ range (angleCap (minAngle n) + 1), classShots n m) <
       (2 : ℝ) ^ n * Real.log ((2 : ℝ) ^ n) :=
   classShots_saving hn
+
+-- Batch 18C additions: CouponAndNaive, JuntaPreamplification, JuntaAlgorithm4
+example {N : ℕ} (hN : 1 ≤ N) :
+    (N : ℝ) * Real.log (N : ℝ) < couponExpected N N ∧
+      couponExpected N N ≤ (N : ℝ) * (Real.log (N : ℝ) + 1) :=
+  couponExpected_log_bounds hN
+
+example (n : ℕ) (c h : Reg n → Bool) :
+    naiveRisk c (naivePhaseShots n) (n + 1) h ≤ 1 / 20 :=
+  (naive_algorithm1_95_exact_learning n c h).1
+
+example {n k : ℕ} (hkn : k < n) (c : Reg n → Bool) :
+    1 / 2 ≤ MeasureProb (juntaPreampState c k) (lowWeightGraph n k) :=
+  (juntaPreamp_born_and_half hkn c).2
+
+example {n : ℕ} (c : Finset (Fin n) → Bool) (actives errors corrects : Finset (Finset (Fin n)))
+    (herr : ∀ e ∈ errors, monomialParity actives e ≠ c e)
+    (hcor : ∀ y ∈ corrects, monomialParity actives y = c y) :
+    ∀ x ∈ errors ∪ corrects,
+      monomialParity (alg4Update actives errors corrects) x = c x :=
+  alg4Update_fixes_measured c actives errors corrects herr hcor
+
+example {n : ℕ} (hn : 2 ≤ n) (k : ℕ) :
+    n * ∑ _ ∈ dyadicRounds (refineCap n), 2 ^ k ≤ n * ((n + 3) * 2 ^ k) :=
+  (junta_total_shots_eq101 hn k).2

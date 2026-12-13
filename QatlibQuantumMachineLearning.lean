@@ -20,6 +20,7 @@ public import QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemp
 public import QatlibQuantumMachineLearning.Papers.DataReupload19.BackpropShift
 public import QatlibQuantumMachineLearning.Papers.DataReupload19.SU2Geometry
 public import QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox
+public import QatlibQuantumMachineLearning.Papers.DistQNN22.DataDistributionAndShards
 public import QatlibQuantumMachineLearning.Papers.EQGAN21.SwapTestAndModeCollapse
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CopyObstruction

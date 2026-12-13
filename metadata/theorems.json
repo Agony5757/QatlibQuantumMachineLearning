@@ -30179,6 +30179,38 @@
     "statement": "theorem z2Sign_real : ∀ (z : ZMod 2),\n  star (QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign z) =\n    QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.z2Sign z",
     "statement_sha256": "530d080c53d49d1656371866204fdfa3478c5e04c39c65d07ada2eddf3450fe1"
   },
+  "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.eqS12_half_trace_convention_and_integral_eqS15": {
+    "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/HaarSpaceAndQNFLEndToEnd.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.HaarSpaceAndQNFLEndToEnd",
+    "note": "**Theorem 3 (Eqs. S12–S14 Half-Trace-Distance Check & Integral Derivation of Eq. S15)**:\n(i) **Normalization audit (Eqs. S12–S14)**: on orthogonal basis states `|0⟩, |1⟩ ∈ ℂ²`,\n    `halfTraceDistSq |0⟩ |1⟩ = 1` (consistent with `D ≤ 1` and Eq. S14 `D^2 ≤ 1 - F^2`), whereas\n    the unnormalized Schatten-1 trace norm squared is `fullTraceNormSq |0⟩ |1⟩ = 4 > 1`, proving\n    that Eqs. (S12)–(S15) require the half-trace-distance convention `D = (1/2)‖·‖_1`.\n(ii) **Pointwise argmax fidelity bound**: on `correctLabelEvent y V`, any normalized output state\n     `V ψ` (`∑_j ‖V ψ j‖^2 = 1`) satisfies `1 / d₀ ≤ ‖V ψ (y ψ)‖^2` and hence\n     `halfTraceDistSq (basisKet (y ψ)) (V ψ) ≤ (d₀ - 1) / d₀`; on all inputs,\n     `0 ≤ halfTraceDistSq (basisKet (y ψ)) (V ψ) ≤ 1`.\n(iii) **Integral derivation of Eq. (S15)**: for EVERY probability measure `μ` on `X` and\n      measurable misclassification set `E = (correctLabelEvent y V)ᶜ` with integrable pointwise\n      risk `ψ ↦ halfTraceDistSq (basisKet (y ψ)) (V ψ)`,\n      `∫ ψ, halfTraceDistSq (basisKet (y ψ)) (V ψ) ∂μ ≤ μ.real E + ((d₀ - 1) / d₀) * (1 - μ.real E)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "UnivAdvQML21"
+      }
+    ],
+    "statement": "theorem eqS12_half_trace_convention_and_integral_eqS15 : (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.halfTraceDistSq\n        (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet 0)\n        (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet 1) =\n      1 ∧\n    QatlibQuantumMachineLearning.Papers.UnivAdvQML21.fullTraceNormSq\n        (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet 0)\n        (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet 1) =\n      4) ∧\n  ∀ {X : Type} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] {d₀ : ℕ},\n    1 ≤ d₀ →\n      ∀ (y : X → Fin d₀) (V : X → Fin d₀ → ℂ),\n        (∀ (ψ : X), ∑ j, ‖V ψ j‖ ^ 2 = 1) →\n          MeasurableSet (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.correctLabelEvent y V)ᶜ →\n            MeasureTheory.Integrable\n                (fun ψ =>\n                  QatlibQuantumMachineLearning.Papers.UnivAdvQML21.halfTraceDistSq\n                    (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet (y ψ)) (V ψ))\n                μ →\n              have E := (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.correctLabelEvent y V)ᶜ;\n              (∀ ψ ∈ QatlibQuantumMachineLearning.Papers.UnivAdvQML21.correctLabelEvent y V,\n                  QatlibQuantumMachineLearning.Papers.UnivAdvQML21.halfTraceDistSq\n                      (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet (y ψ)) (V ψ) ≤\n                    (↑d₀ - 1) / ↑d₀) ∧\n                ∫ (ψ : X),\n                    QatlibQuantumMachineLearning.Papers.UnivAdvQML21.halfTraceDistSq\n                      (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.basisKet (y ψ)) (V ψ) ∂μ ≤\n                  μ.real E + (↑d₀ - 1) / ↑d₀ * (1 - μ.real E)",
+    "statement_sha256": "1dec65e69a3a756ca16eea21e008b63f1ef8acfeeedc9f08e8387abff7a495e4"
+  },
+  "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.eqS16_integrated_qnfl_risk_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/HaarSpaceAndQNFLEndToEnd.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.HaarSpaceAndQNFLEndToEnd",
+    "note": "**Theorem 4 (Integrated Double-Expectation Quantum No-Free-Lunch Lower Bound, Eq. S16)**:\nFor measurable target space `(T, ν_T)` and training-set space `(S, ν_S)` (both probability spaces),\nif the pointwise quantum risk `R t s` and misclassification risk `μ_E t s` satisfy Eq. (S15)\npointwise (`R t s ≤ μ_E t s + ((d₀ - 1) / d₀) (1 - μ_E t s)`) and Lemma B1 (Eq. S13) holds for\nthe integrated double expectation `1 - (N^2 + d + 1) / (d (d + 1)) ≤ ∫ t, (∫ s, R t s ∂ν_S) ∂ν_T`,\nthen integrating Eq. (S15) over `ν_S` and `ν_T` and applying `theorem2_qnfl_risk_lower_bound` yields\nthe genuine double-expectation Eq. (S16):\n`1 - (d₀ / (d (d + 1))) * (N^2 + d + 1) ≤ ∫ t, (∫ s, μ_E t s ∂ν_S) ∂ν_T`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "UnivAdvQML21"
+      }
+    ],
+    "statement": "theorem eqS16_integrated_qnfl_risk_lower_bound : ∀ {T : Type u_1} {S : Type u_2} [inst : MeasurableSpace T] [inst_1 : MeasurableSpace S] (ν_T : MeasureTheory.Measure T)\n  [MeasureTheory.IsProbabilityMeasure ν_T] (ν_S : MeasureTheory.Measure S) [MeasureTheory.IsProbabilityMeasure ν_S]\n  {d d₀ N : ℝ},\n  0 < d →\n    0 < d₀ →\n      ∀ (R μ_E : T → S → ℝ),\n        (∀ (t : T) (s : S), R t s ≤ μ_E t s + (d₀ - 1) / d₀ * (1 - μ_E t s)) →\n          (∀ (t : T), MeasureTheory.Integrable (fun s => R t s) ν_S) →\n            (∀ (t : T), MeasureTheory.Integrable (fun s => μ_E t s) ν_S) →\n              MeasureTheory.Integrable (fun t => ∫ (s : S), R t s ∂ν_S) ν_T →\n                MeasureTheory.Integrable (fun t => ∫ (s : S), μ_E t s ∂ν_S) ν_T →\n                  1 - (N ^ 2 + d + 1) / (d * (d + 1)) ≤ ∫ (t : T), ∫ (s : S), R t s ∂ν_S ∂ν_T →\n                    1 - d₀ / (d * (d + 1)) * (N ^ 2 + d + 1) ≤ ∫ (t : T), ∫ (s : S), μ_E t s ∂ν_S ∂ν_T",
+    "statement_sha256": "f9a8d200d8a5fb1ee38b039d00edc47911aad9ce32467051dc040108a25fbed8"
+  },
   "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.eqS8_bonferroni_universal_risk": {
     "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/UniversalAdversarial.lean",
     "module": "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.UniversalAdversarial",
@@ -30274,6 +30306,40 @@
     ],
     "statement": "theorem lemmaA3_ricci_to_normal_levy : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] [inst_1 : MeasurableSpace X] (μ : MeasureTheory.Measure X) {d : ℝ},\n  2 ≤ d →\n    (∀ (H₀ : Set X) (ε : ℝ),\n        0 ≤ ε →\n          1 / 2 ≤ μ.real H₀ →\n            1 - μ.real (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening H₀ ε) ≤\n              √2 * Real.exp (-ε ^ 2 * d * (d / 2) / (2 * (d - 1)))) →\n      QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsNormalLevy μ d (√2) (1 / 4)",
     "statement_sha256": "96e661fbf9f18ee5a7505b62683e9e21d7acd33571005722c157469c091fcd1b"
+  },
+  "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.shared_perturbation_vs_neighborhood_intersection": {
+    "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/HaarSpaceAndQNFLEndToEnd.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.HaarSpaceAndQNFLEndToEnd",
+    "note": "**Theorem 2 (Shared Perturbation vs. Intersecting Individual Neighborhoods, Eqs. S7–S8)**:\n(i) For any pseudo-metric space `X`, family of misclassified sets `E : ι → Set X`, and radius `ε`:\n    - `x ∈ metricThickening (⋂ i, E i) ε ↔ ∃ y, (∀ i, y ∈ E i) ∧ dist x y ≤ ε` (a single shared\n      adversarial sample `y` simultaneously fools all classifiers);\n    - `x ∈ ⋂ i, metricThickening (E i) ε ↔ ∀ i, ∃ y ∈ E i, dist x y ≤ ε` (each classifier admits\n      its own `≤ ε`-close adversarial sample `y_i`);\n    - One-way inclusion always holds: `metricThickening (⋂ i, E i) ε ⊆ ⋂ i, metricThickening (E i) ε`.\n(ii) **Strict reverse failure witness**: on `(Fin 3, fin3UnitDist)` with two classifiers\n     `E₀ = {0}`, `E₁ = {2}`:\n     - `E₀ ∩ E₁ = ∅`, so `metricThickening (⋂ i : Fin 2, E i) ε = ∅` for EVERY `ε : ℝ` (no single\n       shared adversarial sample exists anywhere);\n     - Yet at `ε = 1`, `1 ∈ ⋂ i : Fin 2, metricThickening (E i) 1`, and at `ε = 2`,\n       `⋂ i : Fin 2, metricThickening (E i) 2 = Set.univ`.\nThus Eq. (S8) lower-bounds the per-classifier neighborhood intersection `⋂_i E_{i,ε}`, whereas a\nsingle shared perturbed input corresponds to the strictly smaller set `metricThickening (⋂_i E_i) ε`\n(Eq. S7).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001",
+          "c003"
+        ],
+        "paper_id": "UnivAdvQML21"
+      }
+    ],
+    "statement": "theorem shared_perturbation_vs_neighborhood_intersection : (∀ {X : Type} [inst : PseudoMetricSpace X] {ι : Type} (E : ι → Set X) (ε : ℝ) (x : X),\n    (x ∈ QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (⋂ i, E i) ε ↔\n        ∃ y, (∀ (i : ι), y ∈ E i) ∧ dist x y ≤ ε) ∧\n      (x ∈ ⋂ i, QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (E i) ε ↔\n          ∀ (i : ι), ∃ y ∈ E i, dist x y ≤ ε) ∧\n        (x ∈ QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (⋂ i, E i) ε →\n          x ∈ ⋂ i, QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (E i) ε)) ∧\n  have E := fun i => if i = 0 then {0} else {2};\n  (∀ (ε : ℝ), QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (⋂ i, E i) ε = ∅) ∧\n    1 ∈ ⋂ i, QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (E i) 1 ∧\n      ⋂ i, QatlibQuantumMachineLearning.Papers.UnivAdvQML21.metricThickening (E i) 2 = Set.univ",
+    "statement_sha256": "987bc583ac059d51395cbefbaff2561a5abbe872f434a75b458a3495b9c88900"
+  },
+  "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.su_d_group_and_hilbert_schmidt_invariance": {
+    "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/HaarSpaceAndQNFLEndToEnd.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.HaarSpaceAndQNFLEndToEnd",
+    "note": "**Theorem 1 (SU(d) Group Closure & Unitary Invariance of Normalized Hilbert-Schmidt Metric,\nLemmas A1, A3 & Theorem 2 Eq. S10)**:\nFor every dimension `d ≥ 1`:\n(i) `IsSpecialUnitaryMat` contains `1`, is closed under multiplication and conjugate transpose\n    (inverse), and every `U ∈ SU(d)` satisfies `IsUnitaryMat U`;\n(ii) Left multiplication, right multiplication, and unitary conjugation `ρ ↦ W * ρ * Wᴴ` by any\n     unitary `W` preserve the normalized Hilbert-Schmidt metric identically:\n     - `normalizedHSDist (W * A) (W * B) = normalizedHSDist A B`;\n     - `normalizedHSDist (A * W) (B * W) = normalizedHSDist A B`;\n     - `normalizedHSDist (W * A * Wᴴ) (W * B * Wᴴ) = normalizedHSDist A B`;\n(iii) Metric non-negativity, symmetry, and reflexivity (`normalizedHSDist A A = 0`), plus exact\n      trace preservation `Matrix.trace (W * ρ * Wᴴ) = Matrix.trace ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002",
+          "c004"
+        ],
+        "paper_id": "UnivAdvQML21"
+      }
+    ],
+    "statement": "theorem su_d_group_and_hilbert_schmidt_invariance : ∀ {d : ℕ},\n  (QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsSpecialUnitaryMat 1 ∧\n      ∀ (U V : Matrix (Fin d) (Fin d) ℂ),\n        QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsSpecialUnitaryMat U →\n          QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsSpecialUnitaryMat V →\n            QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsSpecialUnitaryMat (U * V) ∧\n              QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsSpecialUnitaryMat U.conjTranspose) ∧\n    (∀ (W A B : Matrix (Fin d) (Fin d) ℂ),\n        QatlibQuantumMachineLearning.Papers.UnivAdvQML21.IsUnitaryMat W →\n          QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist (W * A) (W * B) =\n              QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist A B ∧\n            QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist (A * W) (B * W) =\n                QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist A B ∧\n              QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist (W * A * W.conjTranspose)\n                    (W * B * W.conjTranspose) =\n                  QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist A B ∧\n                (W * A * W.conjTranspose).trace = A.trace) ∧\n      ∀ (A B : Matrix (Fin d) (Fin d) ℂ),\n        0 ≤ QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist A B ∧\n          QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist A A = 0 ∧\n            QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist A B =\n              QatlibQuantumMachineLearning.Papers.UnivAdvQML21.normalizedHSDist B A",
+    "statement_sha256": "1cfcf9295e4cbceae50537a33a7e65a23d404fafb96a14b4ac7f41ae93dce44e"
   },
   "QatlibQuantumMachineLearning.Papers.UnivAdvQML21.theorem1_universal_adversarial_repaired": {
     "file": "QatlibQuantumMachineLearning/Papers/UnivAdvQML21/UniversalAdversarial.lean",

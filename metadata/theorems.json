@@ -12284,6 +12284,85 @@
     "statement": "theorem vecNorm_sub_le : ∀ {m : ℕ} (u v : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm (u - v) ≤\n    QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm u +\n      QatlibQuantumMachineLearning.Papers.NonUnitalBP24.vecNorm v",
     "statement_sha256": "9d9ffed273a4661729cc6c09d7225c5a808a1f30fdcd5ee9b5e1113bd6240d1a"
   },
+  "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq17_eq18_damped_ode_and_erratum_e003": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+    "note": "**Continuous-Time Constant-Input Linear Response & Confirmed Erratum `e003` (Eqs. (17)–(18))**:\n(i) For constant input `f(t) = c` and decay rate `γ ≠ 0`,\n    `y(t) = y₀ e^{-γ(t - t₀)} + (c / γ) (1 - e^{-γ(t - t₀)})` satisfies the damped ODE\n    `y'(t) = c - γ y(t)` with `y(t₀) = y₀` and is affine in `c`;\n(ii) **Confirmed Erratum `e003`** (Eq. (18), p. 4): for `γ = 1`, `t₀ = 0`, `y(0) = 0`, and\n     ramp input `f(t) = t`, integration by parts gives a **minus** sign before the derivative\n     integral: `y_true(t) = t - (1 - e^{-t})` satisfies `y_true'(t) = t - y_true(t)` and\n     `y_true(0) = 0`, whereas Eq. (18)'s printed `+` sign `y_printed(t) = t + (1 - e^{-t})`\n     satisfies `y_printed'(t) + y_printed(t) = t + 2 ≠ t` for all `t`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "NonlinQRC21"
+      }
+    ],
+    "statement": "theorem eq17_eq18_damped_ode_and_erratum_e003 : ∀ (γ c y₀ t₀ t : ℝ),\n  γ ≠ 0 →\n    have yConst := fun s => y₀ * Real.exp (-γ * (s - t₀)) + c / γ * (1 - Real.exp (-γ * (s - t₀)));\n    have yTrue := fun s => s - (1 - Real.exp (-s));\n    have yPrinted := fun s => s + (1 - Real.exp (-s));\n    yConst t₀ = y₀ ∧\n      HasDerivAt yConst (c - γ * yConst t) t ∧\n        yTrue 0 = 0 ∧\n          HasDerivAt yTrue (t - yTrue t) t ∧\n            HasDerivAt yPrinted (t + 2 - yPrinted t) t ∧ t + 2 - yPrinted t ≠ t - yPrinted t",
+    "statement_sha256": "d0f455061e656df9ede49993965cad636c1039b44ba7b1e7e85711a373acf5ed"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq23_eq24_eq27_coherent_vs_mixed_and_mixture": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+    "note": "**Coherent vs Incoherent Qubit Reset & Convex Channel Mixture (Eqs. (23)–(24), (27))**:\n(i) For coherent reset `ρ_coh(u)` (Eq. (23)) on `u ∈ [0, 1]`:\n    `Tr(Z ρ_coh(u)) = 1 - 2 u` (affine), while `Tr(X ρ_coh(u)) = 2 √(u (1 - u))` is strictly\n    nonlinear (no constants `a, b ∈ ℝ` satisfy `Tr(X ρ_coh(u)) = a + b u` for all `u ∈ [0, 1]`);\n(ii) For incoherent mixed reset `ρ_mix(u)` (Eq. (24)), `Tr(Z ρ_mix(u)) = 1 - 2 u`,\n     `Tr(X ρ_mix(u)) = 0`, and for EVERY observable `B : Matrix (Fin 2) (Fin 2) ℝ`,\n     `Tr(B ρ_mix(u)) = B 0 0 + (B 1 1 - B 0 0) * u` (affine in `u`);\n(iii) For any convex channel mixture `ρ_in(u) = ∑_m f_m(u) • C_m` (Eq. (27)) with affine\n      weights `f_m(u) = a_m + b_m u`, `Tr(B ρ_in(u))` is affine in `u` for every observable `B`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NonlinQRC21"
+      }
+    ],
+    "statement": "theorem eq23_eq24_eq27_coherent_vs_mixed_and_mixture : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype α] [inst_1 : Fintype ι] (B2 : Matrix (Fin 2) (Fin 2) ℝ)\n  (B : Matrix α α ℂ) (C : ι → Matrix α α ℂ) (a b : ι → ℂ),\n  (∀ (u : ℝ),\n      (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliZ2 *\n            QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset u).trace =\n        1 - 2 * u) ∧\n    (∀ (u : ℝ),\n        (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n              QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset u).trace =\n          2 * √(u * (1 - u))) ∧\n      (¬∃ c₀ c₁,\n            ∀ (u : ℝ),\n              0 ≤ u →\n                u ≤ 1 →\n                  (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n                        QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset u).trace =\n                    c₀ + c₁ * u) ∧\n        (∀ (u : ℝ),\n            (B2 * QatlibQuantumMachineLearning.Papers.NonlinQRC21.mixedReset u).trace =\n              B2 0 0 + (B2 1 1 - B2 0 0) * u) ∧\n          QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u => (B * ∑ m, (a m + b m * ↑u) • C m).trace",
+    "statement_sha256": "2e1ce2a4776bd9f1644a9992f46d432854ef7d08f0df0c2241f75cd49556e117"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq31_traceless_unital_and_erratum_e002_nonunital_qubit": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+    "note": "**Hamiltonian & Normal/Unital Dissipators Are Traceless vs Exact Non-Unital Qubit Linear Forcing\n(Section III.B, Eq. (31), & Confirmed Erratum `e002`)**:\n(i) For every finite-dimensional Hamiltonian `H` and observable `B`, `Tr(i (H B - B H)) = 0`;\n(ii) For every finite-dimensional jump operator `L` and observable `B`,\n     `Tr(D_L†(B)) = Tr(B * (L * Lᴴ - Lᴴ * L))`; hence `Tr(D_L†(B)) = 0` whenever `L` is normal\n     (`L * Lᴴ = Lᴴ * L`, i.e., unital dissipator);\n(iii) **Confirmed Erratum `e002`** (refuting Section III.B's claim that Eq. (31)'s dissipator is\n      always trace-zero and that no finite-dimensional system can satisfy condition (i)):\n      on a single qubit (`d = 2`) with `σ_+ = !![0, 0; 1, 0]`, `σ_- = !![0, 1; 0, 0]` and rates\n      `γ_+ = α + u`, `γ_- = α - u` (`|u| ≤ α`), the balanced Lindblad dissipator\n      `L†(B) = (α + u) D_{σ_+}†(B) + (α - u) D_{σ_-}†(B)` satisfies:\n      * `L†(I) = 0`, `L†(X) = -α X`, `L†(Y) = -α Y`,\n      * **`L†(Z) = (-2 u) • I + (-2 α) • Z`** (exact linear inhomogeneous forcing Eq. (17)!)\n      with `Tr(L†(Z)) = -4 u` (nonzero whenever `u ≠ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "NonlinQRC21"
+      }
+    ],
+    "statement": "theorem eq31_traceless_unital_and_erratum_e002_nonunital_qubit : ∀ {α : Type u_1} [inst : Fintype α] (H L B : Matrix α α ℂ) (a u : ℂ),\n  (Complex.I • (H * B - B * H)).trace = 0 ∧\n    (QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator L B).trace =\n        (B * (L * L.conjTranspose - L.conjTranspose * L)).trace ∧\n      (L * L.conjTranspose = L.conjTranspose * L →\n          (QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator L B).trace = 0) ∧\n        have σp := !![0, 0; 1, 0];\n        have σm := !![0, 1; 0, 0];\n        have I2 := !![1, 0; 0, 1];\n        have X2 := !![0, 1; 1, 0];\n        have Y2 := !![0, -Complex.I; Complex.I, 0];\n        have Z2 := !![1, 0; 0, -1];\n        have Ldag := fun O =>\n          (a + u) • QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator σp O +\n            (a - u) • QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator σm O;\n        Ldag I2 = 0 ∧\n          Ldag X2 = -a • X2 ∧ Ldag Y2 = -a • Y2 ∧ Ldag Z2 = -(2 * u) • I2 + -(2 * a) • Z2 ∧ (Ldag Z2).trace = -(4 * u)",
+    "statement_sha256": "7ca823405d452bc8eb1a0129e7679af53bc13b1c02f77b12e53517c5d7229d83"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq5_eq6_basis_linearity_criterion": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+    "note": "**Orthogonal-Basis Linearity Criterion & Change-of-Basis Invariance (Eqs. (5)–(6))**:\nLet `{τ_m}_{m ∈ ι}` be a finite Hilbert–Schmidt orthogonal family of matrices\n(`Tr(τ_mᴴ τ_k) = c_m δ_{m,k}` with `c_m ≠ 0`) and let `ρ(u) = ∑_m a_m(u) • τ_m`:\n(i) Exact projection identity: `Tr(τ_kᴴ * ρ(u)) = c_k * a_k(u)` for all `k, u`;\n(ii) All basis expectations `u ↦ Tr(τ_kᴴ * ρ(u))` are affine in `u` if and only if all basis\n     coefficients `u ↦ a_m(u)` are affine in `u`;\n(iii) If `B_l = ∑_k M_{l,k} • τ_k` is any linear change of basis, then affineness of all `τ_k`\n      expectations implies affineness of all `B_l` expectations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NonlinQRC21"
+      }
+    ],
+    "statement": "theorem eq5_eq6_basis_linearity_criterion : ∀ {α : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Fintype α] [inst_1 : Fintype ι] [inst_2 : DecidableEq ι]\n  (τ : ι → Matrix α α ℂ) (c : ι → ℂ),\n  (∀ (m : ι), c m ≠ 0) →\n    (∀ (k m : ι), ((τ k).conjTranspose * τ m).trace = if k = m then c k else 0) →\n      ∀ (a : ι → ℝ → ℂ) (M : κ → ι → ℂ),\n        have ρ := fun u => ∑ m, a m u • τ m;\n        (∀ (k : ι) (u : ℝ), ((τ k).conjTranspose * ρ u).trace = c k * a k u) ∧\n          ((∀ (k : ι),\n                QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u => ((τ k).conjTranspose * ρ u).trace) ↔\n              ∀ (m : ι), QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR (a m)) ∧\n            ((∀ (k : ι),\n                QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u => ((τ k).conjTranspose * ρ u).trace) →\n              ∀ (l : κ),\n                QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u =>\n                  ((∑ k, M l k • (τ k).conjTranspose) * ρ u).trace)",
+    "statement_sha256": "99a4e012884b0783fb37b085f37d663f4409980dba47869ee1fa167ad6973cb5"
+  },
+  "QatlibQuantumMachineLearning.Papers.NonlinQRC21.erratum_e001_eq23_pauli_x_factor_two": {
+    "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+    "note": "**Confirmed Erratum `e001` (Section III.A.1, p. 5)**:\nFor Eq. (23) `|σ_j⟩ = √(1 - u_j)|0⟩ + √u_j |1⟩`, the paper prints `⟨X⟩ = √(u_j (1 - u_j))`,\nomitting the factor of `2`: at `u = 1/2`, the true expectation `Tr(X ρ_coh(1/2)) = 1`, whereas\nthe printed expression gives `1/2 ≠ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "NonlinQRC21",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq23_pauli_x_factor_two : (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n        QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset (1 / 2)).trace =\n    1 ∧\n  √(1 / 2 * (1 - 1 / 2)) = 1 / 2 ∧\n    (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n          QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset (1 / 2)).trace ≠\n      √(1 / 2 * (1 - 1 / 2))",
+    "statement_sha256": "fe2806b17d5939a0eb1041a13ae21de5ec4c915d442c172987e0bb9e631b2915"
+  },
   "QatlibQuantumMachineLearning.Papers.OracleQPAC23.bbht_avg_sin_sq": {
     "file": "QatlibQuantumMachineLearning/Papers/OracleQPAC23/GroverSubroutine.lean",
     "module": "QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine",

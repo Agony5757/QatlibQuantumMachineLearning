@@ -1,0 +1,61 @@
+{
+  "track": "A10",
+  "arxiv_id": "quant-ph/0107012v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/quant-ph/0107012v2",
+    "version": "v2",
+    "sha256": "11487abadd539b228b934df4092fb342216707cc37d5a82c943fdf3086de9113"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "pp. 2–3, Eqs. (4)–(7)",
+      "statement": "For the linear quantum perceptron |y(t)> = sum_{j=1}^n w_j(t) |x_j> (Eq. (5)) under the outer-product learning rule w_j(t+1) = w_j(t) + eta (|d> - |y(t)>) <x_j| (Eq. (6)), the residual contracts by (1 - eta S) where S = sum ||x_j||^2, giving squared-error factor (1 - n eta)^2 for normalized inputs <x_j|x_j> = 1 (Eq. (7)), geometric convergence to |d> whenever n >= 1 and 0 < eta < 1/n (more generally 0 < eta < 2/n), and exact one-step convergence at eta = 1/n.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.eq7_single_step_general",
+          "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence",
+          "statement": "theorem eq7_single_step_general : ∀ {n : ℕ} (η : ℝ) (d : Fin 2 → ℂ) (x : Fin n → Fin 2 → ℂ) (w : Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n  have S := ∑ j, QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq (x j);\n  have y0 := QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronOutput w x;\n  have y1 :=\n    QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronOutput\n      (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronUpdate η d x w) x;\n  (∀ (a : Fin 2), d a - y1 a = ↑(1 - η * S) * (d a - y0 a)) ∧\n    (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq fun a => d a - y1 a) =\n      (1 - η * S) ^ 2 * QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq fun a => d a - y0 a",
+          "note": "Exact residual scaling (1 - eta S) and squared-error factor (1 - eta S)^2 for general input norms."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.eq7_normalized_inputs_and_iterated",
+          "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence",
+          "statement": "theorem eq7_normalized_inputs_and_iterated : ∀ {n : ℕ} (η : ℝ) (d : Fin 2 → ℂ) (x : Fin n → Fin 2 → ℂ),\n  (∀ (j : Fin n), QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq (x j) = 1) →\n    ∀ (w₀ : Fin n → Matrix (Fin 2) (Fin 2) ℂ) (t : ℕ),\n      have err := fun k =>\n        QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq fun a =>\n          d a -\n            QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronOutput\n              (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronWeights η d x w₀ k) x a;\n      err (t + 1) = (1 - ↑n * η) ^ 2 * err t ∧ err t = ((1 - ↑n * η) ^ 2) ^ t * err 0",
+          "note": "Exact Eq. (7) squared-error factor (1 - n eta)^2 and iterated formula (1 - n eta)^(2t) for normalized inputs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.eq7_convergence_and_one_step_exact",
+          "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence",
+          "statement": "theorem eq7_convergence_and_one_step_exact : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (d : Fin 2 → ℂ) (x : Fin n → Fin 2 → ℂ),\n      (∀ (j : Fin n), QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq (x j) = 1) →\n        ∀ (w₀ : Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n          (∀ (η : ℝ),\n              0 < η →\n                η < 2 / ↑n →\n                  Filter.Tendsto\n                    (fun t =>\n                      QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq fun a =>\n                        d a -\n                          QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronOutput\n                            (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronWeights η d x w₀ t) x a)\n                    Filter.atTop (nhds 0)) ∧\n            (∀ (η : ℝ),\n                0 < η →\n                  η < 1 / ↑n →\n                    Filter.Tendsto\n                      (fun t =>\n                        QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq fun a =>\n                          d a -\n                            QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronOutput\n                              (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronWeights η d x w₀ t) x a)\n                      Filter.atTop (nhds 0)) ∧\n              QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronOutput\n                  (QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronWeights (1 / ↑n) d x w₀ 1) x =\n                d",
+          "note": "Asymptotic convergence ||d - y(t)||^2 -> 0 for 0 < eta < 1/n (and 0 < eta < 2/n) plus exact one-step convergence at eta = 1/n."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "p. 3, attenuation discussion",
+      "statement": "The linear quantum perceptron update rule Eq. (6) does not preserve unitarity of the 2x2 weight operators w_j in general and therefore requires amplitude attenuation rather than pure unitary gates.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.learning_rule_nonunitary_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.LinearPerceptronConvergence",
+          "statement": "theorem learning_rule_nonunitary_witness : have x := fun x => ![1, 0];\nhave d := ![0, 1];\nhave w₀ := fun x => 1;\nhave w₁ := QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.perceptronUpdate (1 / 2) d x w₀ 0;\n(∀ (j : Fin 1), QatlibQuantumMachineLearning.Papers.AltaiskyQNN01.ketNormSq (x j) = 1) ∧\n  (w₀ 0).conjTranspose * w₀ 0 = 1 ∧ w₁.conjTranspose * w₁ ≠ 1",
+          "note": "Explicit witness from w_0 = I_2, |x_0> = |0>, |d> = |1>, eta = 1/2 showing w_1 is non-unitary (requires attenuation)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "c45323620ee23a444b2722aec732f40a81fd6019",
+    "consumer_path": "verification/AltaiskyQNN01Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

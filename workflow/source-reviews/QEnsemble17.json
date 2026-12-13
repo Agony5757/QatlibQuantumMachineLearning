@@ -1,0 +1,237 @@
+{
+  "track": "A10",
+  "arxiv_id": "1704.02146v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1704.02146v1",
+    "version": "v1",
+    "sha256": "c35bff9e577ee2d4cbe245aed31318d898773791a6592107944f5a827f00c69b"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3, pp. 7–8",
+      "statement": "The quantum ensemble state |psi> = (1/sqrt(E chi)) sum_theta sqrt(w_theta) |theta>|f(x_tilde; theta)> is normalized and its single-qubit readout yields class probabilities proportional to the weights of models predicting each class, reproducing the classical weighted-vote collective decision rule Eq. (3) (correcting erratum e001 where E^+ and E^- are swapped on p. 8).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.ensemble_state_probs_and_decision_rule",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem ensemble_state_probs_and_decision_rule : ∀ {Θ : Type u_1} [inst : Fintype Θ] (w : Θ → ℝ),\n  (∀ (θ : Θ), 0 ≤ w θ) →\n    0 < ∑ θ, w θ →\n      ∀ (f : Θ → Bool),\n        have Z := ∑ θ, w θ;\n        have pNeg := ∑ θ, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.ensembleAmp w Z f θ false‖ ^ 2;\n        have pPos := ∑ θ, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.ensembleAmp w Z f θ true‖ ^ 2;\n        pNeg + pPos = 1 ∧\n          pNeg = (∑ θ, if f θ = false then w θ else 0) / Z ∧\n            pPos = (∑ θ, if f θ = true then w θ else 0) / Z ∧\n              pPos - pNeg = (∑ θ, w θ * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ)) / Z ∧\n                (pNeg < pPos ↔ 0 < ∑ θ, w θ * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ))",
+          "note": "Exact ensemble state normalization, label probabilities p(y = +/-1), and equivalence with classical weighted vote Eq. (3)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4, pp. 8–10",
+      "statement": "Preparing the accuracy-entangled state (1/sqrt(|Theta|)) sum_theta |theta> (sqrt(a_theta)|0> + sqrt(1-a_theta)|1>) and postselecting the accuracy qubit on |0> succeeds with exact acceptance probability p_acc = (1/|Theta|) sum_theta a_theta = chi and induces exact accuracy-weighted conditional label probabilities p(y_tilde = b | acc) = (sum_{f(theta)=b} a_theta) / (sum_theta a_theta) (correcting erratum e002 on the p. 10 I tensor sigma_z expectation).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.accuracy_postselection_acceptance_and_conditional",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem accuracy_postselection_acceptance_and_conditional : ∀ {Θ : Type u_1} [inst : Fintype Θ] [Nonempty Θ] (a : Θ → ℝ),\n  (∀ (θ : Θ), 0 ≤ a θ) →\n    (∀ (θ : Θ), a θ ≤ 1) →\n      ∀ (f : Θ → Bool),\n        have E := ↑(Fintype.card Θ);\n        have pAcc := ∑ θ, ∑ b, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.prePostselectAmp a f θ b false‖ ^ 2;\n        have pRej := ∑ θ, ∑ b, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.prePostselectAmp a f θ b true‖ ^ 2;\n        pAcc + pRej = 1 ∧\n          pAcc = (∑ θ, a θ) / E ∧\n            (0 < ∑ θ, a θ →\n              ∀ (b : Bool),\n                (∑ θ, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.prePostselectAmp a f θ b false‖ ^ 2) / pAcc =\n                  (∑ θ, if f θ = b then a θ else 0) / ∑ θ, a θ)",
+          "note": "Exact pre-postselection normalization, acceptance probability p_acc = chi, and conditional label probabilities."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 5, Eqs. (7)–(9), pp. 10–12",
+      "statement": "For point-symmetric classifier families f(x; -theta) = -f(x; theta) on a symmetric parameter space with complementary accuracy a(-theta) = 1 - a(theta), the acceptance probability equals chi = 1/2 identically and the full accuracy-weighted vote collapses to 2 sum_{theta in Theta^+} (a_theta - 1/2) f(x_tilde; theta) = 2 sum_{a_theta > 1/2} (a_theta - 1/2) f(x_tilde; theta), effectively flipping inaccurate models into accurate ones (correcting erratum e003 where Eq. (7) omits the factor of 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.point_symmetric_ensemble_reduction",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem point_symmetric_ensemble_reduction : ∀ {Θ : Type u_1} [inst : Fintype Θ] [DecidableEq Θ] (neg : Θ → Θ),\n  (∀ (θ : Θ), neg (neg θ) = θ) →\n    ∀ (inPos : Θ → Bool),\n      (∀ (θ : Θ), inPos (neg θ) = !inPos θ) →\n        ∀ (a : Θ → ℝ),\n          (∀ (θ : Θ), a (neg θ) = 1 - a θ) →\n            ∀ (f : Θ → Bool),\n              (∀ (θ : Θ), f (neg θ) = !f θ) →\n                2 * ∑ θ, a θ = ↑(Fintype.card Θ) ∧\n                  (∑ θ, a θ * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ) =\n                      2 *\n                        ∑ θ,\n                          if inPos θ = true then\n                            (a θ - 1 / 2) * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ)\n                          else 0) ∧\n                    ∑ θ, a θ * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ) =\n                      2 *\n                        ∑ θ,\n                          if 1 / 2 < a θ then\n                            (a θ - 1 / 2) * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ)\n                          else 0",
+          "note": "Exact chi = 1/2 identity, half-space pairing with factor 2, and accurate-subensemble reduction over {a > 1/2}."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 6, Eqs. (10)–(16), pp. 12–15",
+      "statement": "For the 1D threshold perceptron f(x; o, w_0) = sgn(o (x - w_0)) and class CDFs G_-, G_+, summing orientation-signed accuracies gives a(w_0, +1) - a(w_0, -1) = G_-(w_0) - G_+(w_0), which for any equal-scale symmetric class densities is even about the exact midpoint mu_mid = (mu_- + mu_+)/2 and strictly positive when mu_- < mu_+ (correcting erratum e004 where p. 15 prints mu_- + 0.5(mu_+ + mu_-)).",
+      "status": "partial",
+      "gap": "Exact orientation accuracy difference and equal-scale midpoint symmetry proved for all symmetric CDFs; explicit Gaussian erf antiderivatives Eqs. (13)–(16) left at analytic boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.section6_1d_orientation_diff_and_midpoint_symmetry",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem section6_1d_orientation_diff_and_midpoint_symmetry : ∀ (F : ℝ → ℝ),\n  (∀ (u : ℝ), F (-u) = 1 - F u) →\n    ∀ (μminus μplus σ : ℝ),\n      0 < σ →\n        have Gminus := fun x => F ((x - μminus) / σ);\n        have Gplus := fun x => F ((x - μplus) / σ);\n        have μmid := (μminus + μplus) / 2;\n        (∀ (w₀ : ℝ),\n            QatlibQuantumMachineLearning.Papers.QEnsemble17.accuracy1D Gminus Gplus true w₀ -\n                QatlibQuantumMachineLearning.Papers.QEnsemble17.accuracy1D Gminus Gplus false w₀ =\n              Gminus w₀ - Gplus w₀) ∧\n          (∀ (t : ℝ), Gminus (μmid + t) - Gplus (μmid + t) = Gminus (μmid - t) - Gplus (μmid - t)) ∧\n            (μminus < μplus → StrictMono F → ∀ (w₀ : ℝ), 0 < Gminus w₀ - Gplus w₀)",
+          "note": "Exact 1D orientation accuracy difference G_- - G_+, midpoint evenness about (mu_- + mu_+)/2, and strict positivity for mu_- < mu_+."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "0793bb1716a23acff877b6dd4111950d3a7f38df",
+    "consumer_path": "verification/QEnsemble17Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "On p. 8 (Section 3), after encoding f = -1 in |0> and f = +1 in |1> (p. 7) and defining E^+/- = {theta | f(x_tilde; theta) = +/-1}, the displayed probability formulas swap E^+ and E^-: p(y_tilde = -1) sums over E^+ and p(y_tilde = 1) sums over E^-.",
+      "source": {
+        "locator": "Section 3, p. 8, displayed equations for p(y_tilde = -1) and p(y_tilde = 1)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1704.02146v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On a 1-member ensemble with f(0) = +1 and w(0) = 1, the true probability of measuring |1> (y_tilde = +1) is 1 (sum over E^+), whereas the printed E^- sum yields 0."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QEnsemble17/QuantumEnsembleClassifiers.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e001_section3_swapped_branch_subsets"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "On p. 10 (Section 4), the expectation <psi|I tensor sigma_z|psi> is written as (1/(E chi)) sum_theta a_theta (f(x_tilde; theta) + 1)/2, which is actually p(y_tilde = 1) = <psi|I tensor |1><1||psi> in [0, 1], whereas <psi|I tensor sigma_z|psi> = p(y_tilde = -1) - p(y_tilde = 1) = -(1/(E chi)) sum_theta a_theta f(x_tilde; theta) in [-1, 1].",
+      "source": {
+        "locator": "Section 4, p. 10, unnumbered equation for <psi|I tensor sigma_z|psi>",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1704.02146v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Since pNeg + pPos = 1, pNeg - pPos = 1 - 2 pPos != pPos whenever pPos != 1/3 (e.g., f == -1 gives <sigma_z> = +1 vs printed 0)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QEnsemble17/QuantumEnsembleClassifiers.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e002_section4_sigma_z_vs_projector"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section 5 Eq. (7) (p. 11), pairing theta^+ with theta^- yields (a(theta^+) - (1 - a(theta^+))) f = 2 (a(theta^+) - 1/2) f, but Eq. (7) omits the factor of 2 on the right-hand side (despite Figure 5 plotting 2p - 1).",
+      "source": {
+        "locator": "Section 5, Eq. (7), PDF p. 11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1704.02146v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On Theta = {true, false} with E chi = 1, a(true) = 1, a(false) = 0, f(b) = b, the LHS equals 1 whereas printed Eq. (7) RHS equals 1/2 != 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QEnsemble17/QuantumEnsembleClassifiers.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e003_eq7_missing_factor_two"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section 6 (p. 15, after Eq. (16)), the midpoint between mu_- and mu_+ is printed as mu_hat = mu_- + 0.5(mu_+ + mu_-) instead of mu_- + 0.5(mu_+ - mu_-) = (mu_+ + mu_-)/2.",
+      "source": {
+        "locator": "Section 6, p. 15, line immediately after Eq. (16)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1704.02146v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At mu_- = 2, mu_+ = 4, the printed formula evaluates to 5 whereas the exact midpoint is 3."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QEnsemble17/QuantumEnsembleClassifiers.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e004_section6_midpoint_formula_typo"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirms p. 8 swaps E^+ and E^- in displayed p(y_tilde = -1) and p(y_tilde = 1).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e001_section3_swapped_branch_subsets",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem erratum_e001_section3_swapped_branch_subsets : have w := fun x => 1;\nhave f := fun x => true;\nhave Z := ∑ θ, w θ;\n∑ θ, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.ensembleAmp w Z f θ true‖ ^ 2 = 1 ∧\n  (∑ θ, if f θ = false then w θ else 0) / Z = 0",
+          "note": "Confirms p. 8 swaps E^+ and E^- in displayed p(y_tilde = -1) and p(y_tilde = 1)."
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "Confirms p. 10 displays p(y_tilde = 1) = <I tensor |1><1|> instead of <I tensor sigma_z> = -(sum a_theta f)/(E chi).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e002_section4_sigma_z_vs_projector",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem erratum_e002_section4_sigma_z_vs_projector : ∀ {Θ : Type u_1} [inst : Fintype Θ] (a : Θ → ℝ),\n  (∀ (θ : Θ), 0 ≤ a θ) →\n    0 < ∑ θ, a θ →\n      ∀ (f : Θ → Bool),\n        have Z := ∑ θ, a θ;\n        have pNeg := ∑ θ, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.ensembleAmp a Z f θ false‖ ^ 2;\n        have pPos := ∑ θ, ‖QatlibQuantumMachineLearning.Papers.QEnsemble17.ensembleAmp a Z f θ true‖ ^ 2;\n        pNeg - pPos = (-∑ θ, a θ * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ)) / Z ∧\n          (∑ θ, a θ * ((QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ) + 1) / 2)) / Z = pPos ∧\n            (pPos ≠ 1 / 3 → pNeg - pPos ≠ pPos)",
+          "note": "Confirms p. 10 displays p(y_tilde = 1) = <I tensor |1><1|> instead of <I tensor sigma_z> = -(sum a_theta f)/(E chi)."
+        }
+      ]
+    },
+    {
+      "id": "s003",
+      "note": "Confirms Eq. (7) p. 11 omits the factor 2 before (a(theta^+) - 1/2).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e003_eq7_missing_factor_two",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem erratum_e003_eq7_missing_factor_two : have a := fun b => if b = true then 1 else 0;\nhave f := id;\nhave Eχ := 1;\n(∑ θ, a θ * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f θ)) / Eχ = 1 ∧\n  (a true - 1 / 2) * QatlibQuantumMachineLearning.Papers.QEnsemble17.labelSign (f true) / Eχ = 1 / 2",
+          "note": "Confirms Eq. (7) p. 11 omits the factor 2 before (a(theta^+) - 1/2)."
+        }
+      ]
+    },
+    {
+      "id": "s004",
+      "note": "Confirms p. 15 prints mu_- + 0.5(mu_+ + mu_-) = 5 instead of (mu_- + mu_+)/2 = 3 at mu_- = 2, mu_+ = 4.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QEnsemble17.erratum_e004_section6_midpoint_formula_typo",
+          "module": "QatlibQuantumMachineLearning.Papers.QEnsemble17.QuantumEnsembleClassifiers",
+          "statement": "theorem erratum_e004_section6_midpoint_formula_typo : have μminus := 2;\nhave μplus := 4;\n(μminus + μplus) / 2 = 3 ∧\n  μminus + 1 / 2 * (μplus + μminus) = 5 ∧ μminus + 1 / 2 * (μplus + μminus) ≠ (μminus + μplus) / 2",
+          "note": "Confirms p. 15 prints mu_- + 0.5(mu_+ + mu_-) = 5 instead of (mu_- + mu_+)/2 = 3 at mu_- = 2, mu_+ = 4."
+        }
+      ]
+    }
+  ]
+}

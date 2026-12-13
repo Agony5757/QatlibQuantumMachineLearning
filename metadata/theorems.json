@@ -1725,6 +1725,230 @@
     "statement": "theorem walshHadamard_mul_self : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.CaroBoolLin19.walshHadamard n *\n      QatlibQuantumMachineLearning.Papers.CaroBoolLin19.walshHadamard n =\n    1",
     "statement_sha256": "95efcff3b7620b7ba239f945d13b009f8647d98f7fed4e65e22d9004b867f933"
   },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Amplitude Damping Kraus Completeness, Non-Unitality, and Strict Hilbert-Schmidt Contraction (Section 5.1 Eq. (33))**:\nFor `p ∈ [0, 1]`:\n(i) `K₀† K₀ + K₁† K₁ = I₂` (exact CPTP Kraus completeness, Eq. (31));\n(ii) `Tr[N_AD(ρ)] = Tr[ρ]` for all `2×2` matrices `ρ`;\n(iii) `N_AD(I₂/2) = diag((1+p)/2, (1-p)/2)`, proving non-unitality whenever `p > 0`;\n(iv) For any two trace-1 matrices `ρ₁, ρ₂` (so `Δ = ρ₁ - ρ₂` is traceless, `Δ₁₁ = -Δ₀₀`),\n     `frobNormSq (N_AD(ρ₁) - N_AD(ρ₂)) = (1 - p)² * (‖Δ₀₀‖² + ‖Δ₁₁‖²) + (1 - p) * (‖Δ₀₁‖² + ‖Δ₁₀‖²)\n       ≤ (1 - p) * frobNormSq (ρ₁ - ρ₂)`,\n     strictly contracting Hilbert-Schmidt distance with factor `√(1 - p) < 1` for `p ∈ (0, 1]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem amplitude_damping_kraus_nonunital_and_contraction : ∀ {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ (ρ₁ ρ₂ : Matrix (Fin 2) (Fin 2) ℂ),\n        ρ₁.trace = 1 →\n          ρ₂.trace = 1 →\n            (QatlibQuantumMachineLearning.Papers.ChaoticQRC25.adK0 p).conjTranspose *\n                    QatlibQuantumMachineLearning.Papers.ChaoticQRC25.adK0 p +\n                  (QatlibQuantumMachineLearning.Papers.ChaoticQRC25.adK1 p).conjTranspose *\n                    QatlibQuantumMachineLearning.Papers.ChaoticQRC25.adK1 p =\n                1 ∧\n              (QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitudeDampingChannel p ρ₁).trace = ρ₁.trace ∧\n                QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitudeDampingChannel p ((1 / 2) • 1) 0 0 =\n                    ↑(1 + p) / 2 ∧\n                  QatlibQuantumMachineLearning.Papers.ChaoticQRC25.frobNormSq\n                      (QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitudeDampingChannel p ρ₁ -\n                        QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitudeDampingChannel p ρ₂) ≤\n                    (1 - p) * QatlibQuantumMachineLearning.Papers.ChaoticQRC25.frobNormSq (ρ₁ - ρ₂)",
+    "statement_sha256": "801794104bdae69d06b52ba9c156c2e4b8df4286aa0d8a27445da2604c4105b9"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_eq_heisenberg_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "Equivalent Heisenberg expectation `⟨ψ | (V† |k⟩⟨k| V) | ψ⟩` with `W^{(k)} = V† |k⟩⟨k| V`\nequals the Born probability `|⟨k | V | ψ⟩|²` (Eq. (16), p. 5).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem bornProb_eq_heisenberg_expectation : ∀ {α : Type u_1} [inst : Fintype α] (V : Matrix α α ℂ) (ψ : α → ℂ) (k : α),\n  have Wk := Matrix.of fun a b => star (V k a) * V k b;\n  ∑ a, ∑ b, star (ψ a) * Wk a b * ψ b = ↑(QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb V ψ k)",
+    "statement_sha256": "f9bb2517618da67475df6f38c5aebbce2150713c2f609e7536b72526494da65e"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb_nonneg_and_sum_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "For any unitary matrix `U` (`Uᴴ * U = 1`) and normalized input state `ψ` (`∑ ‖ψ_j‖² = 1`),\nthe computational-basis measurement probabilities `bornProb U ψ` are nonnegative and sum to `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem bornProb_nonneg_and_sum_one : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (U : Matrix α α ℂ),\n  U.conjTranspose * U = 1 →\n    ∀ (ψ : α → ℂ),\n      ∑ j, ‖ψ j‖ ^ 2 = 1 →\n        (∀ (k : α), 0 ≤ QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb U ψ k) ∧\n          ∑ k, QatlibQuantumMachineLearning.Papers.ChaoticQRC25.bornProb U ψ k = 1",
+    "statement_sha256": "59de587244e50edaa52a879f5be1954f3bc5a5c4dd1e5aa83c042b0456b76ecd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizing_channel_contraction": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Depolarizing Channel Properties & Exact Contraction (Section 5.1 Eq. (34) & Eq. (21))**:\nFor `p ∈ [0, 1]`:\n(i) `N_DP` preserves trace (`Tr[N_DP(ρ)] = Tr[ρ]` when `Tr[ρ] = 1`) and is unital (`N_DP(I₂/2) = I₂/2`);\n(ii) `N_DP(ρ₁) - N_DP(ρ₂) = (1 - p) (ρ₁ - ρ₂)` identically, yielding exact Frobenius contraction\n     `frobNormSq (N_DP(ρ₁) - N_DP(ρ₂)) = (1 - p)² * frobNormSq (ρ₁ - ρ₂)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem depolarizing_channel_contraction : ∀ (p : ℝ) (ρ₁ ρ₂ : Matrix (Fin 2) (Fin 2) ℂ),\n  QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizingChannel p ((1 / 2) • 1) = (1 / 2) • 1 ∧\n    (ρ₁.trace = 1 → (QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizingChannel p ρ₁).trace = 1) ∧\n      QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizingChannel p ρ₁ -\n            QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizingChannel p ρ₂ =\n          ↑(1 - p) • (ρ₁ - ρ₂) ∧\n        QatlibQuantumMachineLearning.Papers.ChaoticQRC25.frobNormSq\n            (QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizingChannel p ρ₁ -\n              QatlibQuantumMachineLearning.Papers.ChaoticQRC25.depolarizingChannel p ρ₂) =\n          (1 - p) ^ 2 * QatlibQuantumMachineLearning.Papers.ChaoticQRC25.frobNormSq (ρ₁ - ρ₂)",
+    "statement_sha256": "e0afd30a23de709ddfb6b0d28517f4fd2ab3335467a9d0b86c094352e81be1fd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate_simplex_invariant": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "Simplex invariance of Eq. (14): if `r` and `p` lie on the probability simplex and `ε ∈ [0, 1]`,\nthen `leakyUpdate ε r p` also lies on the probability simplex.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem leakyUpdate_simplex_invariant : ∀ {α : Type u_1} [inst : Fintype α] {ε : ℝ},\n  0 ≤ ε →\n    ε ≤ 1 →\n      ∀ {r p : α → ℝ},\n        (∀ (k : α), 0 ≤ r k) →\n          ∑ k, r k = 1 →\n            (∀ (k : α), 0 ≤ p k) →\n              ∑ k, p k = 1 →\n                (∀ (k : α), 0 ≤ QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate ε r p k) ∧\n                  ∑ k, QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate ε r p k = 1",
+    "statement_sha256": "19e8dcbe3c8dffafe90357cf825787d0349290e872364b67f88a4be422cf6719"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_closed_loop_jacobian_directional": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Recurrent QRC Closed-Loop Autonomous Jacobian via Multivariate Chain Rule (Section 3.3 Eqs. (22)–(23))**:\nFor a recurrent quantum reservoir computer with closed-loop feedback `u(r)_m = ∑_j W_{out, m, j} r_j`\nand Fréchet-differentiable measurement probability `p_k : (ι → ℝ) × (α → ℝ) → ℝ` with partial\nderivatives `du` (`∂p_k/∂u`) and `dr` (`∂p_k/∂r`) at `(u(r), r)`, the directional derivative of the\nautonomous leaky update `G_k(r) = (1 - ε) r_k + ε p_k(u(r), r)` along any perturbation `v : α → ℝ` is\n  `(1 - ε) v_k + ε * (du (W_out v) + dr v)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem recurrent_qrc_closed_loop_jacobian_directional : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype α] [Fintype ι] (ε : ℝ) (Wout : ι → α → ℝ) (p_k : (ι → ℝ) × (α → ℝ) → ℝ)\n  (du : (ι → ℝ) →L[ℝ] ℝ) (dr : (α → ℝ) →L[ℝ] ℝ) (r v : α → ℝ) (k : α),\n  HasFDerivAt p_k (du.coprod dr) (fun m => ∑ j, Wout m j * r j, r) →\n    HasDerivAt\n      (fun s => (1 - ε) * (r k + s * v k) + ε * p_k (fun m => ∑ j, Wout m j * (r j + s * v j), fun j => r j + s * v j))\n      ((1 - ε) * v k + ε * ((du fun m => ∑ j, Wout m j * v j) + dr v)) 0",
+    "statement_sha256": "351891c5cbbb0d01f9b8d43d52a6323c46263523cf6b199f7cfad264299bafe4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_lipschitz_contraction": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Recurrent QRC Contraction Criterion (Section 3.2 Eq. (20))**:\nWhen the recurrent readout map `p(r, u)` is `L`-Lipschitz in `r` under `ℓ¹`,\nthe leaky update `G(r, u) = (1 - ε) r + ε p(r, u)` has contraction constant `γ = (1 - ε) + ε L`;\nin particular `γ < 1` whenever `0 < ε ≤ 1` and `L < 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem recurrent_qrc_lipschitz_contraction : ∀ {α : Type u_1} [inst : Fintype α] {ε L : ℝ},\n  0 ≤ ε →\n    ε ≤ 1 →\n      ∀ {r1 r2 p1 p2 : α → ℝ},\n        ∑ k, |p1 k - p2 k| ≤ L * ∑ k, |r1 k - r2 k| →\n          ∑ k,\n              |QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate ε r1 p1 k -\n                  QatlibQuantumMachineLearning.Papers.ChaoticQRC25.leakyUpdate ε r2 p2 k| ≤\n            (1 - ε + ε * L) * ∑ k, |r1 k - r2 k|",
+    "statement_sha256": "342bad003ddff148ea5bad073a9d555b6632a4a09d9c52d7d6501ddc0e6d466b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.recurrent_qrc_open_loop_conditional_jacobian": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Recurrent QRC Open-Loop Conditional Jacobian (Section 3.3 Eqs. (25)–(26))**:\nHolding the driving signal `u` fixed, the conditional Jacobian entry `∂G_k(r, u) / ∂r_j` of the\nrecurrent leaky update `G_k(r, u) = (1 - ε) r_k + ε p_k(r, u)` equals\n  `(1 - ε) δ_{k, j} + ε * (∂p_k / ∂r_j)(r, u)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem recurrent_qrc_open_loop_conditional_jacobian : ∀ {α : Type u_1} {ι : Type u_2} [inst : DecidableEq α] (ε : ℝ) (p : (α → ℝ) → ι → α → ℝ) (u : ι) (r : α → ℝ) (k j : α)\n  (dp_kj : ℝ),\n  HasDerivAt (fun x => p (Function.update r j x) u k) dp_kj (r j) →\n    HasDerivAt (fun x => (1 - ε) * Function.update r j x k + ε * p (Function.update r j x) u k)\n      ((if k = j then 1 - ε else 0) + ε * dp_kj) (r j)",
+    "statement_sha256": "bf9ddc86767456735cf4df54481818adec01e8e231207dec0a716dc6c4bbc483"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_cle_stability_monotonicity_and_dgs": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**RF-QRC Unconditional Stability, Strict Monotonicity, and DGS Tuning Threshold (Eqs. (11), (27) & Table 1)**:\nFor `dt > 0`:\n(i) For every `ε ∈ (0, 1)`, `λ_CLE(ε, dt) = ln(1 - ε) / dt < 0` (Table 1 Condition (ii), unconditional GS = ESP);\n(ii) `ε ↦ λ_CLE(ε, dt)` is strictly decreasing (injective) on `(0, 1)` (Section 5 p. 13);\n(iii) For any target driving-system most-negative Lyapunov exponent `λ^* < 0`, choosing\n      `1 - Real.exp (dt * λ^*) < ε` (with `ε < 1`) guarantees `λ_CLE(ε, dt) < λ^* < 0`\n      (Table 1 Condition (iii), Differentiable Generalized Synchronization).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem rfqrc_cle_stability_monotonicity_and_dgs : ∀ {dt : ℝ},\n  0 < dt →\n    (∀ (ε : ℝ), 0 < ε → ε < 1 → QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcCLE ε dt < 0) ∧\n      (∀ (ε₁ ε₂ : ℝ),\n          0 < ε₁ →\n            ε₁ < ε₂ →\n              ε₂ < 1 →\n                QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcCLE ε₂ dt <\n                  QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcCLE ε₁ dt) ∧\n        ∀ (lamStar ε : ℝ),\n          lamStar < 0 →\n            1 - Real.exp (dt * lamStar) < ε →\n              ε < 1 → QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcCLE ε dt < lamStar ∧ lamStar < 0",
+    "statement_sha256": "e0925440a662fea2600ca0f1e3ac123d05683650ef8110e3427e9d6c64dc5dbd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_closed_loop_jacobian_directional": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**RF-QRC Closed-Loop Autonomous Jacobian via Chain Rule (Section 3.3 Eq. (24))**:\nWhen `P(r) = I` (recurrence-free QRC), `∂p/∂r = 0` and the autonomous closed-loop update\n`G_k(r) = (1 - ε) r_k + ε p_k(u(r))` along direction `v` has derivative\n  `(1 - ε) v_k + ε * dp_k(u) * (∑_j W_{out, j} v_j)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem rfqrc_closed_loop_jacobian_directional : ∀ {α : Type u_1} [inst : Fintype α] (ε : ℝ) (Wout : α → ℝ) (p_k : ℝ → ℝ) (dp_k : ℝ) (r v : α → ℝ) (k : α),\n  HasDerivAt p_k dp_k (∑ j, Wout j * r j) →\n    HasDerivAt (fun s => (1 - ε) * (r k + s * v k) + ε * p_k (∑ j, Wout j * (r j + s * v j)))\n      ((1 - ε) * v k + ε * (dp_k * ∑ j, Wout j * v j)) 0",
+    "statement_sha256": "b277755c07ed32c717c5ef2fbe23331d8108e163beb793a6d9d791b9ad3c8e4a"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_exact_contraction_and_esp": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**RF-QRC Exact Contraction & Exponential Echo State Property (GS = ESP, Section 3.2 Eq. (20))**:\nFor a recurrence-free QRC (`P(r) = I`), the measurement distribution `p(u)` depends only on the\ndriving input `u`. Therefore two trajectories `r₁, r₂` driven by the same input sequence `u : ℕ → ι`\nsatisfy exact coordinatewise and `ℓ¹` contraction\n  `‖r₁(t) - r₂(t)‖₁ = |1 - ε|^t * ‖r₁(0) - r₂(0)‖₁`,\nso for every `ε ∈ (0, 1]`, the reservoir state asymptotically forgets the initial condition\nexponentially fast (`GS = ESP`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem rfqrc_exact_contraction_and_esp : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype α],\n  ∀ ε ≤ 1,\n    ∀ (p : ι → α → ℝ) (u : ℕ → ι) (r1 r2 : α → ℝ) (t : ℕ),\n      (∀ (k : α),\n          QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcTrajectory ε p u r1 t k -\n              QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcTrajectory ε p u r2 t k =\n            (1 - ε) ^ t * (r1 k - r2 k)) ∧\n        ∑ k,\n            |QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcTrajectory ε p u r1 t k -\n                QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrcTrajectory ε p u r2 t k| =\n          (1 - ε) ^ t * ∑ k, |r1 k - r2 k|",
+    "statement_sha256": "491638db444c42f3519f67cc298974d6adb825d144b8c4d0dd9121e22d31809c"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.rfqrc_open_loop_conditional_jacobian": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**RF-QRC Open-Loop Conditional Jacobian `J_CLE = (1 - ε) I` (Section 3.3 Eq. (27))**:\nSpecializing `recurrent_qrc_open_loop_conditional_jacobian` to a recurrence-free QRC (`P(r) = I`,\nwhere `p(r, u) = p_u` is independent of `r` with driving signal `u` held fixed) gives\n`∂G_k / ∂r_j = (1 - ε) δ_{k, j}`, i.e., `J_CLE = (1 - ε) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem rfqrc_open_loop_conditional_jacobian : ∀ {α : Type u_1} [inst : DecidableEq α] (ε : ℝ) (p_u r : α → ℝ) (k j : α),\n  HasDerivAt (fun x => (1 - ε) * Function.update r j x k + ε * p_u k) (if k = j then 1 - ε else 0) (r j)",
+    "statement_sha256": "9978482172fc7c401daef7e276ad463a9a1e5acb10bbf9082317702f29dade5d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.ridge_regression_global_minimum": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Ridge Regression Global Optimality (Section 3 Eqs. (18)–(19), p. 5)**:\nFor any finite training dataset `(r_t, u_t)_{t ∈ T}` (`r_t ∈ ℝ^N`, `u_t ∈ ℝ`), Tikhonov parameter\n`β ≥ 0`, if `w* : N → ℝ` satisfies the normal equations\n  `∑_t (⟨r_t, w*⟩ - u_t) r_{t, j} + β w*_j = 0` for all `j`,\nthen `w*` globally minimizes the quadratic ridge loss\n  `L(w) = ∑_t (⟨r_t, w⟩ - u_t)² + β ∑_j w_j²`\nwith exact excess loss `L(w) - L(w*) = ∑_t ⟨r_t, w - w*⟩² + β ∑_j (w_j - w*_j)² ≥ 0`\n(strictly positive for `w ≠ w*` whenever `β > 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem ridge_regression_global_minimum : ∀ {T : Type u_1} {N : Type u_2} [inst : Fintype T] [inst_1 : Fintype N] (R : T → N → ℝ) (U : T → ℝ) (β : ℝ),\n  0 ≤ β →\n    ∀ (wStar w : N → ℝ),\n      (∀ (j : N), ∑ t, (∑ i, R t i * wStar i - U t) * R t j + β * wStar j = 0) →\n        have loss := fun v => ∑ t, (∑ i, R t i * v i - U t) ^ 2 + β * ∑ j, v j ^ 2;\n        loss w - loss wStar = ∑ t, (∑ i, R t i * (w i - wStar i)) ^ 2 + β * ∑ j, (w j - wStar j) ^ 2 ∧\n          loss wStar ≤ loss w",
+    "statement_sha256": "bb4a0ba00017bbe10f47f0e473ce92571796224f4df7021bf9259a1094783636"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.unitary_conjugation_preserves_frobNormSq": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",
+    "note": "**Unitary Non-Contractivity (`γ̃ = 1`, Section 3.2 Eq. (21), p. 8)**:\nFor any unitary matrix `U` (`Uᴴ * U = 1`, `U * Uᴴ = 1`), unitary conjugation preserves the\nFrobenius distance `‖U ρ₁ U† - U ρ₂ U†‖_F² = ‖ρ₁ - ρ₂‖_F²` identically. Thus a purely unitary\nquantum update has contraction factor `γ̃ = 1` and cannot exponentially forget initial conditions.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ChaoticQRC25"
+      }
+    ],
+    "statement": "theorem unitary_conjugation_preserves_frobNormSq : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (U A : Matrix α α ℂ),\n  U.conjTranspose * U = 1 →\n    U * U.conjTranspose = 1 →\n      QatlibQuantumMachineLearning.Papers.ChaoticQRC25.frobNormSq (U * A * U.conjTranspose) =\n        QatlibQuantumMachineLearning.Papers.ChaoticQRC25.frobNormSq A",
+    "statement_sha256": "27e840fd913c6fb7c644b03843683b1098fa9bacb086e313282fff69f4cc736e"
+  },
   "QatlibQuantumMachineLearning.Papers.CostPlateau20.autoencoder_cost_faithfulness": {
     "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
     "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",

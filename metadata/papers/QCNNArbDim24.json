@@ -1,0 +1,141 @@
+{
+  "id": "QCNNArbDim24",
+  "title": "Optimizing Quantum Convolutional Neural Network Architectures for Arbitrary Data Dimension",
+  "authors": [
+    "Changwon Lee",
+    "Israel F. Araujo",
+    "Dongha Kim",
+    "Junghan Lee",
+    "Siheon Park",
+    "Ju-Young Ryu",
+    "Daniel K. Park"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2403.19099v1",
+  "arxiv_id": "2403.19099",
+  "doi": "10.48550/arXiv.2403.19099",
+  "cite_key": "QCNNArbDim24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2403.19099v1",
+    "version": "v1",
+    "sha256": "0311ea499ff6d05fe1c52ccbc0f3ac9f7157af736bf8b9214a60111c5aabaaa2"
+  },
+  "summary": "Analyzes four QCNN strategies for arbitrary non-power-of-two input widths K >= 2 (classical data padding, skip pooling, layer-wise qubit padding, and single-ancilla qubit padding). Formalizes the exact ceiling-halving width recursion w_{i+1} = (w_i + Y_i)/2 and final width w_{m-1} = 2, the exact binary-complement ancilla identity 2^m - K = sum_{i < m - 1} Y_i 2^i proving layer-wise ancillas never exceed classical padding and characterizing the unused-ancilla boundary K = 2^m, exact parameterized gate-count and depth comparisons across all four strategies with full Table 3 reconstruction at K = 5, and a 2-layer SWAP witness proving fresh vs. reused ancillas implement distinct quantum channels despite identical resource counts.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sections 3.1–3.2, Tables 1–2 (PDF pp. 5–8)",
+      "statement": "For any input width K >= 2 with 2^(m-1) < K <= 2^m, layer widths w_i = ceil(K / 2^i) and odd-parity indicators Y_i = w_i mod 2 satisfy w_{i+1} = (w_i + Y_i)/2, w_{m-1} = 2, and the exact binary-complement identity 2^m - K = sum_{i < m - 1} Y_i 2^i. Hence layerwiseAncillas <= classicalAncillas and layerwiseAncillas <= m - 1, with layerwiseAncillas = 0 iff K = 2^m (so single-ancilla padding requires 0 ancillas at K = 2^m and 1 ancilla whenever K < 2^m).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections 3.1–3.2 & 4.1–4.2, Tables 1–3 & Fig. 5 (PDF pp. 6–9)",
+      "statement": "For arbitrary conv/pool parameter counts (pConv, pPool) and layer repetitions l_i, unshared parameters satisfy qubitPadParamsOff = skipParamsOff + sum_{i < m-1} Y_i (pConv * l_i + pPool) and skipParamsOff <= qubitPadParamsOff <= classicalParamsOff. At K = 5, m = 3, l = (1, 1, 1) under Ansatz Sets 1 (2, 2) and 2 (15, 0), every Table 3 entry is exactly reconstructed: ancillas (3, 0, 2, 1), depths (8, 10, 8, 8), shared params (12, 45), and unshared params (40, 26, 34, 34) and (195, 135, 165, 165).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.2.2 (PDF p. 7)",
+      "statement": "Layer-wise qubit padding (fresh |0><0| ancilla at each odd layer) and single-ancilla qubit padding (reusing the unreset ancilla from prior odd layers) have identical depth and parameter counts yet induce distinct quantum channels: under two identical SWAP layers starting from |1><1| tensor |0><0|, fresh padding outputs |0><0| (Z-expectation +1) whereas ancilla reuse outputs |1><1| (Z-expectation -1).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ancilla_reuse_channel_nonequivalence",
+      "claims": [
+        "c003"
+      ],
+      "note": "Explicit 2-layer SWAP witness proving fresh vs. unreset reused ancilla yields distinct output density matrices and opposite Z-expectations."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ceiling_halving_and_binary_ancilla_identities",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact ceiling-halving recursion, binary-complement ancilla identity 2^m - K = sum Y_i 2^i, ancilla ordering, and K = 2^m unused-ancilla characterization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.resource_comparisons_and_table3_reconstruction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact strategy parameter-count difference and ordering for all K >= 2 plus complete Table 3 five-qubit reconstruction."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Ceiling-halving recursion, binary-complement ancilla identity, strategy resource ordering, and fresh vs. reused ancilla channel distinction.",
+      "boundary": "Proves all analytical resource identities, exact Table 3 counts, and the explicit 2-layer channel-separation witness; empirical MNIST/Fashion-MNIST accuracy benchmarks in §4 remain outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ancilla_reuse_channel_nonequivalence",
+          "coverage": "full",
+          "note": "Explicit unitary SWAP witness proving channel non-equivalence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ceiling_halving_and_binary_ancilla_identities",
+          "coverage": "full",
+          "note": "Exact identities for all K >= 2 and m >= 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.resource_comparisons_and_table3_reconstruction",
+          "coverage": "full",
+          "note": "General parameter-count formulas and exact Table 3 reconstruction."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper derives exact finite-K resource count tables (Tables 1–3) without asymptotic big-O generalization or query-complexity theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Multi-layer QCNN convolutional/pooling wiring and fresh vs. reused ancilla mid-circuit channel structure (§3.2.2).",
+      "boundary": "Formalizes the explicit 2-qubit SWAP channel-separation circuit and layer-width/ancilla schedules; concrete parameterized 2-qubit ansatz compilation (Fig. 6) is outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ancilla_reuse_channel_nonequivalence",
+          "coverage": "restricted",
+          "note": "Exact 2-layer SWAP circuit witness; full 15-parameter SU(4) convolutional compilation external."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Ancillary qubit counts, circuit depths, and shared/unshared parameter counts across all four QCNN dimension-handling strategies (Tables 1–3).",
+      "boundary": "Exact closed-form resource formulas and full Table 3 verification for all K >= 2, (pConv, pPool), and l_i; hardware compilation overhead and shot budgets are external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ceiling_halving_and_binary_ancilla_identities",
+          "coverage": "full",
+          "note": "Exact ancilla counts and universal upper bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.resource_comparisons_and_table3_reconstruction",
+          "coverage": "full",
+          "note": "Exact depth and parameter comparisons plus Table 3 verification."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "4353b2e126664278591c659701cd7a167fccac8e"
+  }
+}

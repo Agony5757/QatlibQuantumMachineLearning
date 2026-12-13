@@ -215,6 +215,7 @@ public import QatlibQuantumMachineLearning.Papers.TraceQKernel23.GroupedWeights
 public import QatlibQuantumMachineLearning.Papers.TraceQKernel23.SubsystemPauli
 public import QatlibQuantumMachineLearning.Papers.TraceQKernel23.SupportMultiplicity
 public import QatlibQuantumMachineLearning.Papers.TraceQKernel23.TraceForm
+public import QatlibQuantumMachineLearning.Papers.UnifiedQRC24.ReservoirUniversality
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.BellCircuit
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.HardnessAndUnitarity

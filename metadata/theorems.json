@@ -22432,6 +22432,100 @@
     "statement": "theorem theorem4_compilation_hessian_rank : ∀ {M d_g : ℕ} (C : Matrix (Fin M) (Fin d_g) ℝ) (G : Matrix (Fin d_g) (Fin d_g) ℝ), (C * G * C.transpose).rank ≤ d_g",
     "statement_sha256": "e93b75484b3860632db722ec62bbe073ab132582fc31ce65745cacd547659e04"
   },
+  "QatlibQuantumMachineLearning.Papers.QuGAN18.eq11_eq12_qugan_cost_and_equilibrium": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuGAN18/QuantumGradientsAndHessian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian",
+    "note": "**Fair-Coin Reduction & Ideal Generator Equilibrium (Eqs. (11)–(12), (14))**:\nAt fair coin `φ = π / 4`:\n(i) `quganCost Λ (π / 4) ρDR ρDG Z` equals Eq. (12):\n    `1 / 2 + (1 / (4 Λ)) ∑_λ Tr((ρDR λ - ρDG λ) * Z)`;\n(ii) Whenever `ρDG λ = ρDR λ` for all `λ` (ideal generator matching `R`), `quganCost Λ (π / 4) = 1 / 2`\n     identically.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QuGAN18"
+      }
+    ],
+    "statement": "theorem eq11_eq12_qugan_cost_and_equilibrium : ∀ {α : Type u_1} [inst : Fintype α] (Λ : ℕ) (ρDR ρDG : Fin Λ → Matrix α α ℂ) (Z : Matrix α α ℂ),\n  QatlibQuantumMachineLearning.Papers.QuGAN18.quganCost Λ (Real.pi / 4) ρDR ρDG Z =\n      1 / 2 + 1 / (4 * ↑Λ) * ∑ lam, ((ρDR lam - ρDG lam) * Z).trace ∧\n    ((∀ (lam : Fin Λ), ρDG lam = ρDR lam) →\n      QatlibQuantumMachineLearning.Papers.QuGAN18.quganCost Λ (Real.pi / 4) ρDR ρDG Z = 1 / 2)",
+    "statement_sha256": "6c4f6042ed77210b39648f0b1d121b2232ae98a9cf0e8c1c7826d08c3dbfaec3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuGAN18.eq25_eq27_circuit_gradient_and_ancilla": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuGAN18/QuantumGradientsAndHessian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian",
+    "note": "**Exact Circuit Gradient & Ancilla Measurement Circuit (Eqs. (22)–(27), Fig. 5(a))**:\nFor any parametrized gate `U_j` satisfying `U_j'(θ) = -(i/2) h_j U_j(θ)` and\n`(U_jᴴ)'(θ) = (i/2) U_j(θ)ᴴ h_j` (Eq. (22)), arbitrary pre/post unitaries `U_pre, U_post`,\nHermitian generator `h_j = h_jᴴ` and observable `P = Pᴴ`, and any initial state `ρ₀`:\n(i) The expectation `circuitExp ρ₀ P U_post U_pre Uj` has exact derivative Eq. (25):\n    `-(i / 2) * Tr(ρ₀ * U_{j:1}ᴴ * [U_postᴴ * P * U_post, h_j] * U_{j:1})`;\n(ii) The Fig. 5(a) ancilla circuit `V = gradCircuitOp P h_j U_post U_{j:1}` produces expectation\n     `Tr((Z ⊗ I) * V * (|0⟩⟨0| ⊗ ρ₀) * Vᴴ)` identically equal to that exact derivative Eq. (27).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QuGAN18"
+      }
+    ],
+    "statement": "theorem eq25_eq27_circuit_gradient_and_ancilla : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (ρ₀ P h_j U_post U_pre : Matrix α α ℂ),\n  P.conjTranspose = P →\n    h_j.conjTranspose = h_j →\n      ∀ (Uj : ℝ → Matrix α α ℂ) (θ : ℝ),\n        QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt Uj (-(Complex.I / 2) • (h_j * Uj θ)) θ →\n          QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt (fun t => (Uj t).conjTranspose)\n              ((Complex.I / 2) • ((Uj θ).conjTranspose * h_j)) θ →\n            have U_j1 := Uj θ * U_pre;\n            have gradVal :=\n              -(Complex.I / 2) *\n                (ρ₀ * U_j1.conjTranspose *\n                      QatlibQuantumMachineLearning.Papers.QuGAN18.matComm (U_post.conjTranspose * P * U_post) h_j *\n                    U_j1).trace;\n            HasDerivAt (QatlibQuantumMachineLearning.Papers.QuGAN18.circuitExp ρ₀ P U_post U_pre Uj) gradVal θ ∧\n              (QatlibQuantumMachineLearning.Papers.QuGAN18.ancKron QatlibQuantumMachineLearning.Papers.QuGAN18.zGate 1 *\n                    (QatlibQuantumMachineLearning.Papers.QuGAN18.gradCircuitOp P h_j U_post U_j1 *\n                        QatlibQuantumMachineLearning.Papers.QuGAN18.ancInitState ρ₀ *\n                      (QatlibQuantumMachineLearning.Papers.QuGAN18.gradCircuitOp P h_j U_post\n                          U_j1).conjTranspose)).trace =\n                gradVal",
+    "statement_sha256": "f31c8bfc3cc8873ec6760bc60367d6e200274745d50059d4ce106e88a5b4cbd3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuGAN18.eq28_hessian_ordered_commutators": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuGAN18/QuantumGradientsAndHessian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian",
+    "note": "**Ordered Hessian Formula (Eq. (28), Fig. 5(b))**:\nFor a circuit `U(s, t) = U_3 * U_j(t) * U_2 * U_k(s) * U_1` with gate `k` strictly preceding gate `j`\n(`k < j`):\n(i) Differentiating the `θ_j`-gradient Eq. (25) with respect to the earlier parameter `s = θ_k` yields\n    the time-ordered nested commutator with `h_j` inside and `h_k` outside:\n    `-(1 / 4) * Tr(ρ₀ * U_{k:1}ᴴ * [U_{j:k+1}ᴴ * [U_3ᴴ * P * U_3, h_j] * U_{j:k+1}, h_k] * U_{k:1})`;\n(ii) Differentiating the `θ_j`-gradient with respect to `θ_j` itself (diagonal Hessian `k = j`)\n     yields the double commutator:\n    `-(1 / 4) * Tr(ρ₀ * U_{j:1}ᴴ * [[U_3ᴴ * P * U_3, h_j], h_j] * U_{j:1})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "QuGAN18"
+      }
+    ],
+    "statement": "theorem eq28_hessian_ordered_commutators : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (ρ₀ P h_k h_j U_1 U_2 U_3 : Matrix α α ℂ)\n  (Uk Uj : ℝ → Matrix α α ℂ) (θk θj : ℝ),\n  QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt Uk (-(Complex.I / 2) • (h_k * Uk θk)) θk →\n    QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt (fun s => (Uk s).conjTranspose)\n        ((Complex.I / 2) • ((Uk θk).conjTranspose * h_k)) θk →\n      QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt Uj (-(Complex.I / 2) • (h_j * Uj θj)) θj →\n        QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt (fun t => (Uj t).conjTranspose)\n            ((Complex.I / 2) • ((Uj θj).conjTranspose * h_j)) θj →\n          have U_k1 := Uk θk * U_1;\n          have U_jk := Uj θj * U_2;\n          have gradJ_of_s := fun s =>\n            -(Complex.I / 2) *\n              QatlibQuantumMachineLearning.Papers.QuGAN18.circuitExp ρ₀\n                (QatlibQuantumMachineLearning.Papers.QuGAN18.matComm (U_3.conjTranspose * P * U_3) h_j) U_jk U_1 Uk s;\n          have gradJ_of_t := fun t =>\n            -(Complex.I / 2) *\n              QatlibQuantumMachineLearning.Papers.QuGAN18.circuitExp ρ₀\n                (QatlibQuantumMachineLearning.Papers.QuGAN18.matComm (U_3.conjTranspose * P * U_3) h_j) 1 (U_2 * U_k1)\n                Uj t;\n          HasDerivAt gradJ_of_s\n              (-(1 / 4) *\n                (ρ₀ * U_k1.conjTranspose *\n                      QatlibQuantumMachineLearning.Papers.QuGAN18.matComm\n                        (U_jk.conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.QuGAN18.matComm (U_3.conjTranspose * P * U_3) h_j *\n                          U_jk)\n                        h_k *\n                    U_k1).trace)\n              θk ∧\n            HasDerivAt gradJ_of_t\n              (-(1 / 4) *\n                (ρ₀ * (Uj θj * (U_2 * U_k1)).conjTranspose *\n                      QatlibQuantumMachineLearning.Papers.QuGAN18.matComm\n                        (QatlibQuantumMachineLearning.Papers.QuGAN18.matComm (U_3.conjTranspose * P * U_3) h_j) h_j *\n                    (Uj θj * (U_2 * U_k1))).trace)\n              θj",
+    "statement_sha256": "f1113108fc6aba57d138a5fe1da316117b33add130a0ceb41f22c11ff4f5b7a4"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuGAN18.eq30_eq31_qugan_discriminator_and_generator_gradients": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuGAN18/QuantumGradientsAndHessian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian",
+    "note": "**Discriminator & Generator Gradient Formulas (Eqs. (30)–(31))**:\nDifferentiating the fair-coin QuGAN cost function Eq. (12):\n(i) **Discriminator gradient (Eq. (30))**: with respect to gate `U_{D,j}` inside `U_D`,\n    `∂_{θ_{D,j}} V = -(i / (8 Λ)) ∑_λ Tr((ρ^R_λ - ρ^G_λ) * U_{D,j1}ᴴ * [U_{D,post}ᴴ Z U_{D,post}, h^D_j] * U_{D,j1})`;\n(ii) **Generator gradient (Eq. (31))**: with respect to gate `U_{G,j}` inside `U_G` (fixing `U_D`),\n     `∂_{θ_{G,j}} V = (i / (8 Λ)) ∑_λ Tr(ρ^0_λ * U_{G,j1}ᴴ * [U_{G,post}ᴴ (U_Dᴴ Z U_D) U_{G,post}, h^G_j] * U_{G,j1})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QuGAN18"
+      }
+    ],
+    "statement": "theorem eq30_eq31_qugan_discriminator_and_generator_gradients : ∀ {α : Type u_1} [inst : Fintype α] [DecidableEq α] (Λ : ℕ) (Z : Matrix α α ℂ) (ρR ρG : Fin Λ → Matrix α α ℂ)\n  (hD_j U_D_post U_D_pre : Matrix α α ℂ) (UDj : ℝ → Matrix α α ℂ) (θD : ℝ),\n  QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt UDj (-(Complex.I / 2) • (hD_j * UDj θD)) θD →\n    QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt (fun t => (UDj t).conjTranspose)\n        ((Complex.I / 2) • ((UDj θD).conjTranspose * hD_j)) θD →\n      ∀ (ρ0 : Fin Λ → Matrix α α ℂ) (U_D hG_j U_G_post U_G_pre : Matrix α α ℂ) (UGj : ℝ → Matrix α α ℂ) (θG : ℝ),\n        QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt UGj (-(Complex.I / 2) • (hG_j * UGj θG)) θG →\n          QatlibQuantumMachineLearning.Papers.QuGAN18.HasMatDerivAt (fun t => (UGj t).conjTranspose)\n              ((Complex.I / 2) • ((UGj θG).conjTranspose * hG_j)) θG →\n            have U_Dj1 := UDj θD * U_D_pre;\n            have U_Gj1 := UGj θG * U_G_pre;\n            HasDerivAt\n                (fun t =>\n                  1 / 2 +\n                    1 / (4 * ↑Λ) *\n                      ∑ lam,\n                        (QatlibQuantumMachineLearning.Papers.QuGAN18.circuitExp (ρR lam) Z U_D_post U_D_pre UDj t -\n                          QatlibQuantumMachineLearning.Papers.QuGAN18.circuitExp (ρG lam) Z U_D_post U_D_pre UDj t))\n                (-(Complex.I / (8 * ↑Λ)) *\n                  ∑ lam,\n                    ((ρR lam - ρG lam) * U_Dj1.conjTranspose *\n                          QatlibQuantumMachineLearning.Papers.QuGAN18.matComm (U_D_post.conjTranspose * Z * U_D_post)\n                            hD_j *\n                        U_Dj1).trace)\n                θD ∧\n              HasDerivAt\n                (fun t =>\n                  1 / 2 +\n                    1 / (4 * ↑Λ) *\n                      ∑ lam,\n                        ((ρR lam * U_D.conjTranspose * Z * U_D).trace -\n                          QatlibQuantumMachineLearning.Papers.QuGAN18.circuitExp (ρ0 lam) (U_D.conjTranspose * Z * U_D)\n                            U_G_post U_G_pre UGj t))\n                (Complex.I / (8 * ↑Λ) *\n                  ∑ lam,\n                    (ρ0 lam * U_Gj1.conjTranspose *\n                          QatlibQuantumMachineLearning.Papers.QuGAN18.matComm\n                            (U_G_post.conjTranspose * (U_D.conjTranspose * Z * U_D) * U_G_post) hG_j *\n                        U_Gj1).trace)\n                θG",
+    "statement_sha256": "350c359f48333f60c5330d2c846795f65f4a8e38399873ec94b9198814a32464"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuGAN18.erratum_e001_eq16_helstrom_vs_purity_witness": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuGAN18/QuantumGradientsAndHessian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian",
+    "note": "**Confirmed Erratum `e001` (Section II.A.4, Eq. (16), p. 4)**:\nEq. (16) claims `(1/2) C ≤ Pr(Success D | θ_G) ≤ 1 - (1/2) C` where `C = Tr(ρ^R ρ^G)`.\nFor 1-qubit pure states `ρ^R = |0⟩⟨0|` and `ρ^G = |ψ⟩⟨ψ|` (`|ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩`):\n`C = 3/4`, so Eq. (16) asserts `3/8 ≤ Pr(Success) ≤ 5/8`. Yet the projective discriminator\n`Pproj = |φ⟩⟨φ|` (`|φ⟩ = (√3/2)|0⟩ - (1/2)|1⟩`) achieves `Pr(Success) = 3/4 > 5/8 = 1 - C/2`\n(matching the true Helstrom bound `(1 + √(1 - C))/2 = 3/4`), and its complement `1 - Pproj` achieves\n`Pr(Success) = 1/4 < 3/8 = C/2`, violating both sides of Eq. (16).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QuGAN18",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq16_helstrom_vs_purity_witness : have r3 := √3;\nhave ρR := !![1, 0; 0, 0];\nhave ρG := !![3 / 4, r3 / 4; r3 / 4, 1 / 4];\nhave Pproj := !![3 / 4, -(r3 / 4); -(r3 / 4), 1 / 4];\nhave C := (ρR * ρG).trace;\nhave prOpt := 1 / 2 * (Pproj * ρR).trace + 1 / 2 * (1 - (Pproj * ρG).trace);\nhave prFlip := 1 / 2 * ((1 - Pproj) * ρR).trace + 1 / 2 * (1 - ((1 - Pproj) * ρG).trace);\nρR.trace = 1 ∧\n  ρG.trace = 1 ∧\n    Pproj * Pproj = Pproj ∧ C = 3 / 4 ∧ prOpt = 3 / 4 ∧ 1 - 1 / 2 * C < prOpt ∧ prFlip = 1 / 4 ∧ prFlip < 1 / 2 * C",
+    "statement_sha256": "47bc10ecbaf16985e45e15eb3fe75920909ba550c4968c9cf385a21a2eaf4c3b"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuGAN18.erratum_e002_eq17_purity_upper_bound_witness": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuGAN18/QuantumGradientsAndHessian.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian",
+    "note": "**Confirmed Erratum `e002` (Section II.A.4, Eq. (17), p. 4)**:\nEq. (17) claims `r_min ≤ C(θ_G) ≤ Tr((ρ^R)²)`. For `ρ^R = diag(3/4, 1/4)` and `ρ^G = diag(1, 0)`,\nboth are valid unit-trace positive semidefinite density matrices, yet\n`C = Tr(ρ^R ρ^G) = 3/4 > 5/8 = Tr((ρ^R)²)` (the true tight upper bound over all density matrices\n`ρ^G` is the maximal eigenvalue `r_max = 3/4`, not the purity `Tr((ρ^R)²)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QuGAN18",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_eq17_purity_upper_bound_witness : have ρR := !![3 / 4, 0; 0, 1 / 4];\nhave ρG := !![1, 0; 0, 0];\nρR.trace = 1 ∧ ρG.trace = 1 ∧ (ρR * ρG).trace = 3 / 4 ∧ (ρR * ρR).trace = 5 / 8 ∧ (ρR * ρR).trace < (ρR * ρG).trace",
+    "statement_sha256": "ede1e38c53fc953dac4791ef2a13cff754143180de4251e68743c39116dac653"
+  },
   "QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD.hEq": {
     "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ConvergenceAndDenoising.lean",
     "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",

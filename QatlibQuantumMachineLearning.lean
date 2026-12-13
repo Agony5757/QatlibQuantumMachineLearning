@@ -227,5 +227,6 @@ public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.OracleAndTomography
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.PrefixSearch
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.SignedReconstruction
+public import QatlibQuantumMachineLearning.Papers.UnivAdvQML21.HaarSpaceAndQNFLEndToEnd
 public import QatlibQuantumMachineLearning.Papers.UnivAdvQML21.UniversalAdversarial
 public import QatlibQuantumMachineLearning.Papers.ZXWShiftQML22.ShiftNoGoAndBP

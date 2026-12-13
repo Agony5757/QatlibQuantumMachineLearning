@@ -1,0 +1,92 @@
+{
+  "track": "A10",
+  "arxiv_id": "1810.05025v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1810.05025v1",
+    "version": "v1",
+    "sha256": "e8c750e3e8026feb1210128eb69482524e6c33474223eb7d3f09472d75b9d471"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Eq. (1) & p. 3 Kraus channel definitions (pp. 2–3)",
+      "statement": "For p in [0, 1], the depolarizing (W_dp), phase-damping (W_pd), and amplitude-damping (W_ad) Kraus families on p. 3 satisfy trace-preserving Kraus completeness sum M_mu^dagger M_mu = I and preserve trace. By contrast (confirmed erratum e001), Eq. (1) on p. 2 writes sum E_k E_k^dagger <= I with equality for trace-preserving maps, which fails for the paper's own amplitude-damping channel (sum M_mu M_mu^dagger has (0, 0) entry 1 + p > 1 for every p > 0).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq1_p3_kraus_completeness_and_unitality_erratum",
+          "module": "QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder",
+          "statement": "theorem eq1_p3_kraus_completeness_and_unitality_erratum : ∀ (p : ℝ),\n  0 ≤ p →\n    p ≤ 1 →\n      ∑ μ,\n            (QatlibQuantumMachineLearning.Papers.SoftQNN18.depolKraus p μ).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.depolKraus p μ =\n          1 ∧\n        ∑ μ,\n              (QatlibQuantumMachineLearning.Papers.SoftQNN18.phaseDampKraus p μ).conjTranspose *\n                QatlibQuantumMachineLearning.Papers.SoftQNN18.phaseDampKraus p μ =\n            1 ∧\n          ∑ μ,\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampKraus p μ).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampKraus p μ =\n              1 ∧\n            (∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p ρ).trace = ρ.trace ∧\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.phaseDampChan p ρ).trace = ρ.trace ∧\n                    (QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampChan p ρ).trace = ρ.trace) ∧\n              ∑ μ,\n                    QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampKraus p μ *\n                      (QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampKraus p μ).conjTranspose =\n                  !![1 + ↑p, 0; 0, 1 - ↑p] ∧\n                (0 < p →\n                  1 <\n                    ((∑ μ,\n                          QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampKraus p μ *\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampKraus p μ).conjTranspose)\n                        0 0).re)",
+          "note": "Exact sum M_mu^dagger M_mu = I and trace preservation for W_dp, W_pd, W_ad, plus amplitude-damping counterexample confirming Eq. (1) erratum e001."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Eqs. (2)–(5), pp. 3–4",
+      "statement": "For any homogeneous channel W, control state rho_1 with computational-basis populations p_1 = (rho_1)_{0,0}, q_1 = (rho_1)_{1,1}, and target state rho_2, the controlled Kraus operation yields O_{12}(rho_1 otimes rho_2) = p_1 |0><0| otimes rho_2 + q_1 |1><1| otimes W(rho_2) (Eq. (5)), is invariant under computational-basis dephasing on neuron 1, reduces upon tracing out neuron 1 to p_1 rho_2 + q_1 W(rho_2) (Eq. (3)), and preserves unit trace when p_1 + q_1 = 1 and W preserves trace.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq3_eq5_two_neuron_controlled_kraus",
+          "module": "QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder",
+          "statement": "theorem eq3_eq5_two_neuron_controlled_kraus : ∀ {α : Type u_1} [inst : Fintype α] (W : Matrix α α ℂ → Matrix α α ℂ),\n  (∀ (c : ℂ) (X : Matrix α α ℂ), W (c • X) = c • W X) →\n    ∀ (ρ₁ : Matrix (Fin 2) (Fin 2) ℂ) (ρ₂ : Matrix α α ℂ),\n      have p₁ := ρ₁ 0 0;\n      have q₁ := ρ₁ 1 1;\n      QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus W\n            (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂) =\n          p₁ •\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0) ρ₂ +\n            q₁ •\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1) (W ρ₂) ∧\n        QatlibQuantumMachineLearning.Papers.SoftQNN18.trLeft\n              (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus W\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂)) =\n            p₁ • ρ₂ + q₁ • W ρ₂ ∧\n          QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus id\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus W\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂)) =\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus W\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂) ∧\n            (p₁ + q₁ = 1 →\n              ρ₂.trace = 1 →\n                (W ρ₂).trace = 1 →\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.trLeft\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus W\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂))).trace =\n                    1)",
+          "note": "Exact two-neuron controlled Kraus state (Eq. (5)), reduced output channel (Eq. (3)), neuron-1 classical-quantum invariance, and trace preservation."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Eq. (6) & classical-quantum correlation discussion, p. 4",
+      "statement": "A bipartite state p_1 |0><0| otimes A + q_1 |1><1| otimes B with p_1, q_1 != 0 admits a classical-classical representation sum p_{ij} |i><i| otimes U |j><j| U^dagger (Eq. (6)) only if A and B commute. For rho_2 = |+><+| and amplitude damping W_ad(p) (0 < p < 1), [rho_2, W_ad(p)(rho_2)] != 0, certifying non-classicality. However (confirmed erratum e002), nonorthogonality of rho_2 and W(rho_2) alone does not imply quantum correlation: for rho_2 = |0><0| and depolarizing W_dp(p) (0 < p < 1), Tr(rho_2 W_dp(p)(rho_2)) = 1 - 2p/3 != 0 yet the output is strictly classical-classical (U = I).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq6_classical_quantum_commutativity_and_discord_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder",
+          "statement": "theorem eq6_classical_quantum_commutativity_and_discord_witness : ∀ (p₁ q₁ : ℂ),\n  p₁ ≠ 0 →\n    q₁ ≠ 0 →\n      (∀ (A B U : Matrix (Fin 2) (Fin 2) ℂ) (w : Fin 2 → Fin 2 → ℂ),\n          U.conjTranspose * U = 1 →\n            p₁ •\n                    QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                      (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0) A +\n                  q₁ •\n                    QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                      (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1) B =\n                QatlibQuantumMachineLearning.Papers.SoftQNN18.classicalClassicalState U w →\n              A * B = B * A) ∧\n        (∀ (p : ℝ),\n            0 < p →\n              p < 1 →\n                QatlibQuantumMachineLearning.Papers.SoftQNN18.plusState *\n                    QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampChan p\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.plusState ≠\n                  QatlibQuantumMachineLearning.Papers.SoftQNN18.ampDampChan p\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.plusState *\n                    QatlibQuantumMachineLearning.Papers.SoftQNN18.plusState) ∧\n          ∀ (p : ℝ) (ρ₁ : Matrix (Fin 2) (Fin 2) ℂ),\n            0 < p →\n              p < 1 →\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0 *\n                        QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)).trace =\n                    1 - 2 * ↑p / 3 ∧\n                  (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0 *\n                          QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)).trace ≠\n                      0 ∧\n                    ∃ w,\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.depolChan p)\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)) =\n                        QatlibQuantumMachineLearning.Papers.SoftQNN18.classicalClassicalState 1 w",
+          "note": "Necessary commutativity criterion for Eq. (6), amplitude-damping noncommuting discord witness on |+><+|, and depolarizing nonorthogonal classical-classical counterexample e002."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Eq. (7) & three-neuron order discussion, p. 4",
+      "statement": "Applying O_{13} and O_{23} in opposite orders on rho_1 otimes rho_2 otimes rho_3 produces identical (0,0), (0,1), and (1,0) branches and differs on the (1,1) branch by q_1 q_2 |11><11| otimes (W_{13}(W_{23}(rho_3)) - W_{23}(W_{13}(rho_3))), giving exact reduced target difference q_1 q_2 (W_{13}(W_{23}(rho_3)) - W_{23}(W_{13}(rho_3))). For the trace-preserving pair W_{13}(rho) = X rho X and W_{23}(rho) = Tr(rho) |0><0| on rho_3 = |0><0|, the Pauli-Z observable separates the two ordered outputs by exact gap -2 q_1 q_2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SoftQNN18.eq7_three_neuron_order_and_noncommuting_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder",
+          "statement": "theorem eq7_three_neuron_order_and_noncommuting_witness : ∀ {α : Type u_1} [Fintype α] (W₁₃ W₂₃ : Matrix α α ℂ → Matrix α α ℂ),\n  (∀ (c : ℂ) (X : Matrix α α ℂ), W₁₃ (c • X) = c • W₁₃ X) →\n    (∀ (c : ℂ) (X : Matrix α α ℂ), W₂₃ (c • X) = c • W₂₃ X) →\n      W₁₃ 0 = 0 →\n        W₂₃ 0 = 0 →\n          ∀ (ρ₁ ρ₂ : Matrix (Fin 2) (Fin 2) ℂ) (ρ₃ : Matrix α α ℂ),\n            have p₁ := ρ₁ 0 0;\n            have q₁ := ρ₁ 1 1;\n            have p₂ := ρ₂ 0 0;\n            have q₂ := ρ₂ 1 1;\n            have init :=\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂) ρ₃;\n            have out12 :=\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus13 W₁₃\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus23 W₂₃ init);\n            have out21 :=\n              QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus23 W₂₃\n                (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus13 W₁₃ init);\n            out12 =\n                (p₁ * p₂) •\n                        QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0))\n                          ρ₃ +\n                      (p₁ * q₂) •\n                        QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1))\n                          (W₂₃ ρ₃) +\n                    (q₁ * p₂) •\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1)\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0))\n                        (W₁₃ ρ₃) +\n                  (q₁ * q₂) •\n                    QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                      (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1)\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1))\n                      (W₁₃ (W₂₃ ρ₃)) ∧\n              out21 =\n                  (p₁ * p₂) •\n                          QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                              (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)\n                              (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0))\n                            ρ₃ +\n                        (p₁ * q₂) •\n                          QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                              (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0)\n                              (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1))\n                            (W₂₃ ρ₃) +\n                      (q₁ * p₂) •\n                        QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1)\n                            (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0))\n                          (W₁₃ ρ₃) +\n                    (q₁ * q₂) •\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1)\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 1))\n                        (W₂₃ (W₁₃ ρ₃)) ∧\n                QatlibQuantumMachineLearning.Papers.SoftQNN18.trLeft out12 -\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.trLeft out21 =\n                    (q₁ * q₂) • (W₁₃ (W₂₃ ρ₃) - W₂₃ (W₁₃ ρ₃)) ∧\n                  (∀ (X : Matrix (Fin 2) (Fin 2) ℂ),\n                      (QatlibQuantumMachineLearning.Papers.SoftQNN18.bitFlipChan X).trace = X.trace ∧\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.resetZeroChan X).trace = X.trace) ∧\n                    have initW :=\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.kron\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.kron ρ₁ ρ₂)\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.projBit 0);\n                    have o12 :=\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.trLeft\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus13\n                          QatlibQuantumMachineLearning.Papers.SoftQNN18.bitFlipChan\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus23\n                            QatlibQuantumMachineLearning.Papers.SoftQNN18.resetZeroChan initW));\n                    have o21 :=\n                      QatlibQuantumMachineLearning.Papers.SoftQNN18.trLeft\n                        (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus23\n                          QatlibQuantumMachineLearning.Papers.SoftQNN18.resetZeroChan\n                          (QatlibQuantumMachineLearning.Papers.SoftQNN18.ctrlKraus13\n                            QatlibQuantumMachineLearning.Papers.SoftQNN18.bitFlipChan initW));\n                    (QatlibQuantumMachineLearning.Papers.SoftQNN18.pauliZ * (o12 - o21)).trace = -2 * (q₁ * q₂)",
+          "note": "Exact Eq. (7) four-branch expansions for O_{13} o O_{23} vs O_{23} o O_{13}, reduced target difference, and Pauli-Z separation -2 q_1 q_2 for bit-flip vs reset-to-|0>."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "0b109379863fa0b971ed88b109901731d7fe454e",
+    "consumer_path": "verification/SoftQNN18Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "classification": "counterexample",
+      "summary": "Following Eq. (1) (p. 2), the paper states that Kraus operators E_k of O(rho) = sum_k E_k rho E_k^dagger satisfy sum_k E_k E_k^dagger <= I with equality for trace-preserving maps. Trace preservation actually requires sum_k E_k^dagger E_k = I (whereas sum_k E_k E_k^dagger = I is unitality).",
+      "status": "confirmed"
+    },
+    {
+      "id": "e002",
+      "classification": "counterexample",
+      "summary": "On p. 4 following Eq. (6), the paper states that rho_{12}^{out} has quantum correlations 'as far as W_{12}(rho_2^{in}) and rho_2^{in} are nonorthogonal'. Nonorthogonality is neither necessary nor sufficient when the two conditional states commute; the actual condition for non-classicality on neuron 2 (for 0 < p_1 < 1) is noncommutativity [rho_2^{in}, W_{12}(rho_2^{in})] != 0.",
+      "status": "confirmed"
+    }
+  ],
+  "supplemental_results": []
+}

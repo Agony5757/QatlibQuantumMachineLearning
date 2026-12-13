@@ -1,0 +1,92 @@
+{
+  "track": "A10",
+  "arxiv_id": "1908.01364v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1908.01364v1",
+    "version": "v1",
+    "sha256": "4dd3f40d150ede625275f8f1cf3d3966c27aa0ff15cf44c29f6f08cf5c58fd51"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Definitions & Eq. (1), pp. 2–3",
+      "statement": "For any learning machine with finitely many distinguishable trained parameter configurations Theta, exact memorization of all 2^{N m} classical m-bit labelings on N inputs requires |Theta| >= 2^{N m}, hence C = N m <= log_2 |Theta| = W (Eq. (1)), and sum_i log_2 M_i for product parameter spaces; a D = 2^M dimensional quantum parameter state has W = m(2^{2M} - 1) bits.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.eq1_capacity_pigeonhole_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",
+          "statement": "theorem eq1_capacity_pigeonhole_bound : ∀ {Θ : Type u_1} [inst : Fintype Θ] (N m : ℕ) (eval : Θ → Fin N → Fin (2 ^ m)),\n  Function.Surjective eval →\n    2 ^ (N * m) ≤ Fintype.card Θ ∧\n      ↑(N * m) ≤ Real.logb 2 ↑(Fintype.card Θ) ∧\n        ∀ (Nw : ℕ) (M : Fin Nw → ℕ),\n          (∀ (i : Fin Nw), 0 < M i) → Fintype.card Θ = ∏ i, M i → ↑(N * m) ≤ ∑ i, Real.logb 2 ↑(M i)",
+          "note": "Pigeonhole proof of |Theta| >= 2^{Nm} and C = Nm <= log_2 |Theta| = W (Eq. (1))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "p. 5, shot-noise precision scaling",
+      "statement": "When N_w classical readout parameters with range M_max > 0 are resolved to shot-limited precision delta w = c / sqrt(N_s) (c > 0, N_s > 0), the trainable parameter information equals W = N_w (log_2(M_max / c) + (1/2) log_2 N_s), scaling linearly with N_w and logarithmically with measurement shots N_s.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.quantum_param_and_shot_noise_scaling",
+          "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",
+          "statement": "theorem quantum_param_and_shot_noise_scaling : ∀ (M m Nw : ℕ),\n  0 < m →\n    Nw < 2 ^ (2 * M) - 1 →\n      ∀ (Mmax c Ns : ℝ),\n        0 < Mmax →\n          0 < c →\n            0 < Ns →\n              have D := 2 ^ M;\n              m * (D ^ 2 - 1) = m * (2 ^ (2 * M) - 1) ∧\n                m * Nw < m * (D ^ 2 - 1) ∧\n                  ↑Nw * Real.logb 2 (Mmax / (c / √Ns)) = ↑Nw * (Real.logb 2 (Mmax / c) + 1 / 2 * Real.logb 2 Ns)",
+          "note": "Quantum parameter count m(2^{2M} - 1) and exact shot-noise scaling N_w (log_2(M_max/c) + (1/2) log_2 N_s)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Supplemental Material, 'Achieving the capacity upper bound with fQRC', p. 7",
+      "statement": "For a feed-forward reservoir computer with invertible N x N feature matrix R_out (full row rank N = N_w), exact real interpolation w = R_out^{-1} y_T exists uniquely for every y_T in R^N; however, contrary to the Supplement's sufficiency claim (confirmed erratum e001), full rank plus m-bit precision weights does NOT imply C = N_w m = W.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.supplement_full_rank_interpolation_and_erratum_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",
+          "statement": "theorem supplement_full_rank_interpolation_and_erratum_e001 : ∀ {N : ℕ} (R_out : Matrix (Fin N) (Fin N) ℝ),\n  IsUnit R_out.det →\n    (∀ (y : Fin N → ℝ), ∃! w, R_out.mulVec w = y) ∧\n      have R₀ := !![1, 1; 0, 1];\n      IsUnit R₀.det ∧\n        ∀ (Q₀ Q₁ : Finset ℝ),\n          Q₀.card ≤ 2 →\n            ¬∀ (y : Fin 2 → ℝ), (∀ (i : Fin 2), y i = 0 ∨ y i = 1) → ∃ w, w 0 ∈ Q₀ ∧ w 1 ∈ Q₁ ∧ R₀.mulVec w = y",
+          "note": "Exact real interpolation for invertible R_out and explicit 2x2 counterexample confirming erratum e001."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "0063f82ebe4341fc9cb30502b16aafce336ed1c3",
+    "consumer_path": "verification/QNNCapacity19Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In the Supplemental Material ('Achieving the capacity upper bound with fQRC', p. 7), the authors argue that for a square N x N_w reservoir feature matrix R_out with N = N_w and rank(R_out) = N, exact solvability of W_out = R_out^{-1} y_T together with m-bit weights suffices for capacity C = N_w m = W. In fact, real invertibility does not guarantee that the unique real solutions R_out^{-1} y_T for all 2^{Nm} m-bit label vectors y_T lie in a product of m-bit weight alphabets (<= 2^m values per coordinate).",
+      "source": {
+        "locator": "Supplemental Material, 'Achieving the capacity upper bound with fQRC', PDF p. 7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1908.01364v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For N = N_w = 2, m = 1, the unimodular invertible matrix R_0 = !![1, 1; 0, 1] (det = 1) maps the four binary labelings y in {0, 1}^2 uniquely to w in {(0,0), (1,0), (-1,1), (0,1)}, whose first coordinate takes 3 distinct values {-1, 0, 1}; no 1-bit coordinate set Q_0 of cardinality <= 2 can represent all four labelings."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QNNCapacity19/CapacityBoundAndInterpolation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.supplement_full_rank_interpolation_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

@@ -4,11 +4,16 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 ARXIV = r"(?:[0-9]{4}\.[0-9]{4,5}|[A-Za-z][A-Za-z0-9.-]*/[0-9]{7})"
+MAX_ATTEMPTS = 6
+RETRY_BACKOFFS = (5, 10, 20, 40, 60)
+POLITE_DELAY_SECONDS = 3.0
 
 
 def load(path):
@@ -104,15 +109,29 @@ def fetch(paper, directory):
     filename = edition.replace("/", "__") + ".pdf"
     target = directory / filename
     if matches(target, expected):
-        print(f"verified existing {edition} {expected}")
-        return
-    with TemporaryDirectory(dir=directory) as tmp:
-        subprocess.run(["qatlas", "parser", edition, "-o", tmp], check=True)
-        pdf = Path(tmp) / filename
-        if not matches(pdf, expected):
-            raise ValueError(f"{edition}: downloaded PDF differs from the frozen SHA-256 {expected}")
-        pdf.replace(target)
-    print(f"verified {edition} {expected}")
+        print(f"verified existing {edition} {expected}", flush=True)
+        return False
+    last_error = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        with TemporaryDirectory(dir=directory) as tmp:
+            result = subprocess.run(["qatlas", "parser", edition, "-o", tmp])
+            if result.returncode == 0:
+                pdf = Path(tmp) / filename
+                if not matches(pdf, expected):
+                    raise ValueError(f"{edition}: downloaded PDF differs from the frozen SHA-256 {expected}")
+                pdf.replace(target)
+                print(f"verified {edition} {expected}", flush=True)
+                return True
+            last_error = subprocess.CalledProcessError(result.returncode, result.args)
+        if attempt < MAX_ATTEMPTS:
+            delay = RETRY_BACKOFFS[min(attempt - 1, len(RETRY_BACKOFFS) - 1)]
+            print(
+                f"retrying {edition} after transient fetch failure (attempt {attempt}/{MAX_ATTEMPTS}); sleeping {delay}s",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(delay)
+    raise last_error
 
 
 def main():
@@ -142,8 +161,10 @@ def main():
             if version != "qatlas 0.34.0":
                 raise ValueError("use qatlas-cli==0.34.0 to retrieve the frozen PDFs")
             args.download.mkdir(parents=True, exist_ok=True)
-            for paper in papers:
-                fetch(paper, args.download)
+            for idx, paper in enumerate(papers):
+                downloaded = fetch(paper, args.download)
+                if downloaded and idx + 1 < len(papers):
+                    time.sleep(POLITE_DELAY_SECONDS)
     except (OSError, ValueError, TypeError, KeyError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Paper retrieval failed: {error}\n")
 

@@ -20756,6 +20756,54 @@
     "statement": "theorem erratum_e002_eqE2_ks_negative_radicand : have α := 5 / 100;\nhave s := 500;\nReal.log (α / 2) / s < 0 ∧ 0 < Real.log (2 / α) / s ∧ Real.log (2 / α) / s = -(Real.log (α / 2) / s)",
     "statement_sha256": "d0a130aa21260cc854a90f3568ca72a2dab8f15559544936b7a73bed8ae91490"
   },
+  "QatlibQuantumMachineLearning.Papers.QNNCapacity19.eq1_capacity_pigeonhole_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/QNNCapacity19/CapacityBoundAndInterpolation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",
+    "note": "**Classical-Output Memory Capacity Inequality `C ≤ W` (Eq. (1), p. 2)**:\nLet `Θ` be the finite type of distinguishable trained parameter configurations of a learning\nmachine, `N` the number of inputs, and `m` the bit width of each classical output label\n(so there are `(2^m)^N = 2^(N * m)` labelings `Fin N → Fin (2 ^ m)`).\nIf every labeling `y : Fin N → Fin (2 ^ m)` is realized by some trained configuration `θ : Θ`\n(i.e. the evaluation map `eval : Θ → (Fin N → Fin (2 ^ m))` is surjective), then:\n(i) Cardinality bound: `2 ^ (N * m) ≤ Fintype.card Θ`;\n(ii) Information-theoretic bound Eq. (1): `(N * m : ℝ) ≤ Real.logb 2 (Fintype.card Θ)`;\n(iii) Product-parameter specialization: if `Θ ≃ ∀ i : Fin Nw, Fin (M i)` with `M i ≥ 1`, then\n      `(N * m : ℝ) ≤ ∑ i : Fin Nw, Real.logb 2 (M i : ℝ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QNNCapacity19"
+      }
+    ],
+    "statement": "theorem eq1_capacity_pigeonhole_bound : ∀ {Θ : Type u_1} [inst : Fintype Θ] (N m : ℕ) (eval : Θ → Fin N → Fin (2 ^ m)),\n  Function.Surjective eval →\n    2 ^ (N * m) ≤ Fintype.card Θ ∧\n      ↑(N * m) ≤ Real.logb 2 ↑(Fintype.card Θ) ∧\n        ∀ (Nw : ℕ) (M : Fin Nw → ℕ),\n          (∀ (i : Fin Nw), 0 < M i) → Fintype.card Θ = ∏ i, M i → ↑(N * m) ≤ ∑ i, Real.logb 2 ↑(M i)",
+    "statement_sha256": "3f74c6799b2bc618da63031c56c6e72229ca46d0c5eafd8ca41b5dba99dcf666"
+  },
+  "QatlibQuantumMachineLearning.Papers.QNNCapacity19.quantum_param_and_shot_noise_scaling": {
+    "file": "QatlibQuantumMachineLearning/Papers/QNNCapacity19/CapacityBoundAndInterpolation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",
+    "note": "**Quantum Parameterization Degrees of Freedom & Shot-Noise Logarithmic Scaling (pp. 3, 5)**:\n(i) For a `D`-dimensional quantum parameter state (`D = 2^M` for `M` qubits) at `m`-bit precision,\n    `W_Q = m * (D^2 - 1) = m * (2^(2*M) - 1)`, strictly exceeding classical `m * N_w` whenever\n    `N_w < 2^(2*M) - 1` and `m ≥ 1`;\n(ii) For `N_w` parameters with dynamic range `M_max > 0` and shot-limited precision\n     `δw = c / √N_s` (`c > 0`, `N_s > 0`),\n     `N_w * log₂(M_max / (c / √N_s)) = N_w * (log₂(M_max / c) + (1 / 2) * log₂ N_s)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QNNCapacity19"
+      }
+    ],
+    "statement": "theorem quantum_param_and_shot_noise_scaling : ∀ (M m Nw : ℕ),\n  0 < m →\n    Nw < 2 ^ (2 * M) - 1 →\n      ∀ (Mmax c Ns : ℝ),\n        0 < Mmax →\n          0 < c →\n            0 < Ns →\n              have D := 2 ^ M;\n              m * (D ^ 2 - 1) = m * (2 ^ (2 * M) - 1) ∧\n                m * Nw < m * (D ^ 2 - 1) ∧\n                  ↑Nw * Real.logb 2 (Mmax / (c / √Ns)) = ↑Nw * (Real.logb 2 (Mmax / c) + 1 / 2 * Real.logb 2 Ns)",
+    "statement_sha256": "538547922fd1bfa0cef2c72d1c5da53a19c0f7feaf5bc9390f129600e0602ec6"
+  },
+  "QatlibQuantumMachineLearning.Papers.QNNCapacity19.supplement_full_rank_interpolation_and_erratum_e001": {
+    "file": "QatlibQuantumMachineLearning/Papers/QNNCapacity19/CapacityBoundAndInterpolation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",
+    "note": "**Exact Full-Rank Real Interpolation vs. Finite `m`-Bit Representability Counterexample (Supp. p. 7 & Erratum `e001`)**:\n(i) **Real interpolation holds**: for any invertible square feature matrix\n    `R_out : Matrix (Fin N) (Fin N) ℝ` (`IsUnit R_out.det`), every label vector `y : Fin N → ℝ`\n    admits a unique real weight vector `w : Fin N → ℝ` satisfying `R_out *ᵥ w = y`\n    (namely `w = R_out⁻¹ *ᵥ y`);\n(ii) **Confirmed Erratum `e001` (Supplement p. 7 sufficiency gap)**: full row rank\n     `rank(R_out) = N = N_w` and `m`-bit weight precision (`|Q_i| ≤ 2^m` distinct values per\n     weight coordinate) do NOT imply `C = N_w m = W`.\n     For `N = N_w = 2, m = 1`, the unimodular invertible matrix `R₀ = !![1, 1; 0, 1]`\n     (`R₀.det = 1`) maps `(0,0) ↦ (0,0)`, `(1,0) ↦ (1,0)`, `(-1,1) ↦ (0,1)`, and `(0,1) ↦ (1,1)`\n     uniquely onto `{0, 1}²`, requiring **3 distinct values** `{-1, 0, 1}` in the first weight\n     coordinate `w 0`. Hence NO 1-bit coordinate alphabets `Q₀ Q₁ : Finset ℝ` with `Q₀.card ≤ 2`\n     can realize all `2² = 4` binary labelings `y : Fin 2 → ℝ` with `∀ i, y i ∈ ({0, 1} : Set ℝ)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QNNCapacity19"
+      }
+    ],
+    "statement": "theorem supplement_full_rank_interpolation_and_erratum_e001 : ∀ {N : ℕ} (R_out : Matrix (Fin N) (Fin N) ℝ),\n  IsUnit R_out.det →\n    (∀ (y : Fin N → ℝ), ∃! w, R_out.mulVec w = y) ∧\n      have R₀ := !![1, 1; 0, 1];\n      IsUnit R₀.det ∧\n        ∀ (Q₀ Q₁ : Finset ℝ),\n          Q₀.card ≤ 2 →\n            ¬∀ (y : Fin 2 → ℝ), (∀ (i : Fin 2), y i = 0 ∨ y i = 1) → ∃ w, w 0 ∈ Q₀ ∧ w 1 ∈ Q₁ ∧ R₀.mulVec w = y",
+    "statement_sha256": "ac1b19b4e8930947d60d3a5bff8288163e52f826c176021cd3ec494526813bff"
+  },
   "QatlibQuantumMachineLearning.Papers.QStatQuery20.FiniteDist.nonneg": {
     "file": "QatlibQuantumMachineLearning/Papers/QStatQuery20/DimensionAndCommunication.lean",
     "module": "QatlibQuantumMachineLearning.Papers.QStatQuery20.DimensionAndCommunication",

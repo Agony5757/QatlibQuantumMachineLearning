@@ -1,0 +1,124 @@
+{
+  "id": "EQGAN21",
+  "title": "Entangling Quantum Generative Adversarial Networks",
+  "authors": [
+    "Murphy Yuezhen Niu",
+    "Alexander Zlokapa",
+    "Michael Broughton",
+    "Sergio Boixo",
+    "Masoud Mohseni",
+    "Vadim Smelyanskyi",
+    "Hartmut Neven"
+  ],
+  "year": "2021",
+  "venue": "Physical Review Letters 128, 220505 (2022) / arXiv:2105.00080v2",
+  "arxiv_id": "2105.00080",
+  "doi": "10.48550/arXiv.2105.00080",
+  "cite_key": "EQGAN21",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2105.00080v2",
+    "version": "v2",
+    "sha256": "6d3c8096d9b312c46ed2faa10bd406d64a2a236a5fd1e1fee0508eb369dd8eed"
+  },
+  "summary": "Introduces the entangling quantum GAN (EQ-GAN) using a parameterized swap-test discriminator to resolve non-convergence in prior QuGANs. Formalizes the exact controlled partial-swap circuit state evolution Eq. (6) and readout probability Eq. (7) for arbitrary finite-dimensional normalized pure states, exact minimax best-response and Nash-equilibrium conditions (separating equilibrium optimality from gradient-descent convergence), and the full Supplement p. 7 qubit two-cycle mode-collapse example (Eqs. (8)–(9)) verifying optimal Helstrom projectors and constant fidelity 3/4. Sycamore hardware error-suppression experiments and approximate QRAM demonstrations are empirical.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Main Text Eqs. (5)–(7) & Fig. 1, pp. 2–3",
+      "statement": "Under the controlled partial-swap circuit U(theta_d) = exp(-i theta_d CSWAP) sandwiched between ancilla Hadamards on normalized pure inputs |psi>, |zeta>, the ancilla-|0> readout probability equals D_sigma(theta_d, rho) = (1/2)(1 + cos^2 theta_d + sin^2 theta_d |<psi|zeta>|^2) (Eq. (7)), and the minimax objective V(F, theta_d) = 1 - D_sigma = (1/2) sin^2(theta_d)(1 - F) has discriminator best response sin^2 theta_d = 1 (theta_d = pi/2), generator best response F = 1 whenever sin theta_d != 0, and Nash equilibrium at (F = 1, theta_d = pi/2).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Supplementary Material Eqs. (8)–(9), p. 7",
+      "statement": "For the single-qubit states sigma = (I + (sqrt(3)/2) X + (1/2) Y)/2 and rho = (I + (sqrt(3)/2) X - (1/2) Y)/2, optimal Helstrom discrimination in QuGAN produces the exact alternating two-cycle rho -> rho' = (I + Y)/2 -> rho with Tr[rho'(sigma - rho)] = Tr[rho(sigma - rho')] = 1/2 and constant fidelity Tr[sigma rho] = Tr[sigma rho'] = 3/4 < 1.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq6_eq7_controlled_partial_swap_readout",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact Eq. (6) branch derivation and Eq. (7) readout probabilities for normalized pure inputs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq5_eq7_minimax_nash_equilibrium",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact best-response conditions and minimax Nash equilibrium at (F = 1, theta_d = pi/2) (Eqs. (5), (7))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_qugan_two_cycle_mode_collapse",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact purity, spectral differences, optimal Helstrom projectors, and constant 3/4 fidelity of the Supplement two-cycle (Eqs. (8)–(9))."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Controlled partial-swap readout Eq. (6)–(7), minimax Nash equilibrium Eq. (5), and Supplement QuGAN two-cycle Helstrom mode collapse Eqs. (8)–(9).",
+      "boundary": "Formalizes all exact pure-state partial-swap readout, Nash best-response, and qubit Helstrom two-cycle identities in full; mixed-state Uhlmann fidelity extensions and empirical optimization/Sycamore experiments are outside the formal theorem scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq5_eq7_minimax_nash_equilibrium",
+          "coverage": "full",
+          "note": "Exact best-response & saddle-point Nash equilibrium."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq6_eq7_controlled_partial_swap_readout",
+          "coverage": "full",
+          "note": "Exact Eq. (6) & Eq. (7) derivation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_qugan_two_cycle_mode_collapse",
+          "coverage": "full",
+          "note": "Exact qubit two-cycle & Helstrom projectors."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper derives exact finite-dimensional minimax equilibrium and two-cycle identities alongside Sycamore and QRAM experiments without asymptotic convergence-rate or sample-complexity theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Controlled partial-swap ancilla discriminator circuit H exp(-i theta_d CSWAP) H and Helstrom projective discriminator measurement.",
+      "boundary": "Formalizes the exact ancilla-assisted partial-swap circuit Eq. (6)–(7) and exact Helstrom projectors; hardware CZ-compiled destructive ancilla-free swap test (Fig. 9) and G(theta) Sycamore ansatz (Fig. 10) are hardware-specific.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq6_eq7_controlled_partial_swap_readout",
+          "coverage": "restricted",
+          "note": "Exact ancilla partial-swap circuit; destructive ancilla-free Fig. 9 compilation left out."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_qugan_two_cycle_mode_collapse",
+          "coverage": "full",
+          "note": "Exact single-qubit Helstrom projectors."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper discusses O(n) exact QRAM state preparation heuristically without proving new gate- or sample-complexity resource theorems."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "ad82dde564b7ca7dfe432b5b8db2c88a79654de6"
+  }
+}

@@ -153,6 +153,7 @@ public import QatlibQuantumMachineLearning.Papers.QmlDataPower20.Upstream
 public import QatlibQuantumMachineLearning.Papers.QmlGeneral23.MemorizationBounds
 public import QatlibQuantumMachineLearning.Papers.QnnLearn20.Upstream
 public import QatlibQuantumMachineLearning.Papers.QnnOverparam21.LieRankBounds
+public import QatlibQuantumMachineLearning.Papers.QuGAN18.QuantumGradientsAndHessian
 public import QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising
 public import QatlibQuantumMachineLearning.Papers.RFReservoir24.HardwareCircuit
 public import QatlibQuantumMachineLearning.Papers.RFReservoir24.ParallelSegments

@@ -1,0 +1,173 @@
+{
+  "id": "InitDistQGAN23",
+  "title": "A New Initial Distribution for Quantum Generative Adversarial Networks to Load Probability Distributions",
+  "authors": [
+    "Yuichi Sano",
+    "Ryosuke Koga",
+    "Masaya Abe",
+    "Kei Nakagawa"
+  ],
+  "year": "2023",
+  "venue": "arXiv:2306.12303v2",
+  "arxiv_id": "2306.12303",
+  "doi": "10.48550/arXiv.2306.12303",
+  "cite_key": "InitDistQGAN23",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2306.12303v2",
+    "version": "v2",
+    "sha256": "111c9a582dd53a515898c00ea826cd5901b17628124efcfd3c4f8dc62d20ca30"
+  },
+  "summary": "Proposes a shallow initial distribution for quantum GAN generators: an independent single-qubit R_Y layer followed by classical label replacement. Formalizes the joint Born distribution and its pushforward by a permutation, the R_Y group law and R_Y(pi/2)|0> = H|0> depth-0 fusion, confirmed errata e001 (uninitialized u_0 and ascending sort) and e002 (missing square root in theta_i = 2 arccos(r_i), which gives 2pi/3 > pi/2 and Born mass 1/4 on the uniform two-point law) in Algorithm 1, and the corrected rule theta_i = 2 arccos(sqrt(r_i)).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 2.2 Eq. (4), Section 3 & Section 4.3 Eqs. (14)-(16), Fig. 6 (PDF pp. 4-6, 10-11)",
+      "statement": "For n independent qubits prepared as R_Y(theta_i)|0>, the joint Born distribution p_theta(x) = prod_i (cos^2(theta_i/2) if x_i = 0 else sin^2(theta_i/2)) (Eq. (4)) is normalized with all-zero mass prod_i cos^2(theta_i/2), and a classical label replacement by a permutation sigma pushes it forward to a normalized distribution (zero quantum depth). R_Y satisfies the additive group law R_Y(theta_1) R_Y(theta_2) = R_Y(theta_1 + theta_2) (Eq. (14)) and R_Y(pi/2)|0> = (|0> + |1>)/sqrt(2) = H|0> (Eqs. (15)-(16)), allowing the initial R_Y layer to fuse into the generator's first R_Y layer at zero additional quantum depth (d = 0).",
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3, Algorithm 1 (PDF p. 7)",
+      "statement": "Confirming errata e001 (uninitialized u_0 and ascending sort) and e002 (missing square root in theta_i = 2 arccos(r_i)), the printed Algorithm 1 on the uniform two-point distribution (with u_0 = 1) sets theta_1 = 2 arccos(1/2) = 2pi/3 > pi/2, giving |0> Born mass 1/4 != 1/2 (and r^2 < r for every r in (0, 1)). Under the corrected fitting rule (descending sort, u_0 = 1, theta_i = 2 arccos(sqrt(r_i))), every r in [1/2, 1] yields theta in [0, pi/2] with exact |0> Born mass r, strict anti-monotonicity in r, and telescoping all-zero mass prod_{i=1}^n (u_i/u_{i-1}) = u_n/u_0.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule",
+      "claims": [
+        "c002"
+      ],
+      "note": "Algorithm 1 errata e001-e002 (uninitialized u_0, printed 2 arccos(1/2) = 2pi/3 > pi/2 with Born mass 1/4 != 1/2, ryProb r^2 < r) and the corrected rule 2 arccos(sqrt(r)) in [0, pi/2] with exact Born mass r, monotonicity, and telescoping product u_n/u_0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.eq4_eq14_to_eq16_ry_group_and_born_normalization",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact product Born distribution normalization, permutation pushforward normalization, R_Y group law Eq. (14), and R_Y(pi/2)|0> = H|0> Eqs. (15)-(16) justifying depth-0 fusion."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "Algorithm 1 (p. 7) initializes u_1 <- 1 but starts its loop at i = 1 computing r_i = u_i / u_{i-1}, so u_0 is never initialized, and sorts ascending (q_i >= q_{i-1}) while summing the first n/2^i entries, accumulating the smallest rather than largest probabilities.",
+      "source": {
+        "locator": "Section 3, Algorithm 1 (PDF p. 7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2306.12303v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The first loop iteration reads u_0, which the printed initialization never sets, and the ascending sort direction makes the prefix sums accumulate the smallest probabilities (on (1/4, 3/4) giving prefix mass 1/4 < 1/2 rather than 3/4). Lean-side correction: condRatio u 1 = u 1 / u 0 makes the u_0 requirement explicit and the corrected rule initializes u_0 = 1 with descending-sorted probabilities."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/InitDistQGAN23/ProductBornAndLabelReplacement.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Algorithm 1 (p. 7) sets theta_i <- 2 arccos(r_i) (omitting the square root), which violates the paper's stated range 0 <= theta_i <= pi/2 on r_i in [1/2, 1/sqrt(2)) and produces |0> Born probability cos^2(theta_i/2) = r_i^2 < r_i for every r_i in (0, 1).",
+      "source": {
+        "locator": "Section 3, Algorithm 1 (PDF p. 7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2306.12303v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On the uniform two-point distribution (1/2, 1/2) with u_0 = 1, r_1 = 1/2 yields printedAngle (1/2) = 2 pi / 3 > pi / 2 and ryProb (printedAngle (1/2)) false = 1/4 != 1/2, and for every t in (0, 1) ryProb (printedAngle t) false = t^2 < t. Lean-side correction: correctedAngle r = 2 arccos(sqrt(r)) lies in [0, pi/2] for r in [1/2, 1] and achieves exact Born mass ryProb (correctedAngle r) false = r."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/InitDistQGAN23/ProductBornAndLabelReplacement.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Product-form Born distribution of an independent R_Y layer (Eq. (4)), the R_Y group law (Eq. (14)), and the exact angle rule for loading target distributions (Algorithm 1).",
+      "boundary": "Proves normalization and permutation pushforward, the R_Y group law, both Algorithm 1 errata and the corrected rule theta = 2 arccos(sqrt(r)) for conditional ratios in [1/2, 1]; zero-mass branches (u_{i-1} = 0) are outside the [1/2, 1] hypothesis.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule",
+          "coverage": "restricted",
+          "note": "Exact errata e001-e002 witnesses and corrected 2 arccos(sqrt(r)) rule with telescoping product for ratios in [1/2, 1]; zero-mass branches are not covered."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.eq4_eq14_to_eq16_ry_group_and_born_normalization",
+          "coverage": "full",
+          "note": "Exact normalization, all-zero mass, pushforward normalization and R_Y group law."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper's objective is a constant-depth (d = 1, or d = 0 after fusion) initial-distribution construction; its only asymptotic statements (O(2^n) gates for generic state preparation and O(1/epsilon) amplitude estimation) are background on prior work."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Fig. 4b single layer of independent R_Y(theta_i) gates with 0 <= theta_i <= pi/2 producing an arbitrary target law after classical label replacement, and Fig. 6 fusion into the generator's first R_Y layer.",
+      "boundary": "Formalizes the depth-1 R_Y layer Born model, R_Y(pi/2)|0> = H|0>, and corrected angle bounds [0, pi/2] for ratios in [1/2, 1]; the generator's later layers and zero-mass branches are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule",
+          "coverage": "restricted",
+          "note": "Printed angles violate [0, pi/2] and miss target mass; corrected angles lie in [0, pi/2] and hit target mass for r in [1/2, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.eq4_eq14_to_eq16_ry_group_and_born_normalization",
+          "coverage": "full",
+          "note": "Exact layer Born distribution, R_Y fusion law, and R_Y(pi/2)|0> = H|0>."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Shallow-circuit cost of the initial distribution: depth d = 1 as a standalone layer and d = 0 once fused into the generator's first R_Y layer (Fig. 6), with label replacement done classically.",
+      "boundary": "Proves the exact R_Y composition law and R_Y(pi/2)|0> = H|0> justifying depth-0 fusion; the depth-zero accounting is definitional (fusionDepth = 0), with no general circuit-depth cost model.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.eq4_eq14_to_eq16_ry_group_and_born_normalization",
+          "coverage": "restricted",
+          "note": "Exact R_Y fusion identities justifying d = 0; circuit-depth accounting is definitional."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6f12c43f1a807da67cd2d0bae9643c46a6e09fd2"
+  }
+}

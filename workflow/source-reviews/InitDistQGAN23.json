@@ -1,0 +1,104 @@
+{
+  "track": "A10",
+  "arxiv_id": "2306.12303v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2306.12303v2",
+    "version": "v2",
+    "sha256": "111c9a582dd53a515898c00ea826cd5901b17628124efcfd3c4f8dc62d20ca30"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 2.2 Eq. (4), Section 3 & Section 4.3 Eqs. (14)-(16), Fig. 6 (PDF pp. 4-6, 10-11)",
+      "statement": "For n independent qubits prepared as R_Y(theta_i)|0>, the joint Born distribution p_theta(x) = prod_i (cos^2(theta_i/2) if x_i = 0 else sin^2(theta_i/2)) (Eq. (4)) is normalized with all-zero mass prod_i cos^2(theta_i/2), and a classical label replacement by a permutation sigma pushes it forward to a normalized distribution (zero quantum depth). R_Y satisfies the additive group law R_Y(theta_1) R_Y(theta_2) = R_Y(theta_1 + theta_2) (Eq. (14)) and R_Y(pi/2)|0> = (|0> + |1>)/sqrt(2) = H|0> (Eqs. (15)-(16)), allowing the initial R_Y layer to fuse into the generator's first R_Y layer at zero additional quantum depth (d = 0).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.eq4_eq14_to_eq16_ry_group_and_born_normalization",
+          "module": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ProductBornAndLabelReplacement",
+          "statement": "theorem eq4_eq14_to_eq16_ry_group_and_born_normalization : ∀ {n : ℕ} (θ₁ θ₂ : ℝ) (θ : Fin n → ℝ) (σ : (Fin n → Bool) ≃ (Fin n → Bool)),\n  QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate θ₁ *\n        QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate θ₂ =\n      QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate (θ₁ + θ₂) ∧\n    (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp (Real.pi / 2) false = 1 / √2 ∧\n        QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp (Real.pi / 2) true = 1 / √2) ∧\n      (∀ (x : Fin n → Bool), 0 ≤ QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ x) ∧\n        ∑ x, QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ x = 1 ∧\n          (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ fun x => false) = ∏ i, Real.cos (θ i / 2) ^ 2 ∧\n            ∑ y, QatlibQuantumMachineLearning.Papers.InitDistQGAN23.relabeled θ σ y = 1",
+          "note": "Exact product Born distribution normalization, permutation pushforward normalization, R_Y group law Eq. (14), and R_Y(pi/2)|0> = H|0> Eqs. (15)-(16) justifying depth-0 fusion."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3, Algorithm 1 (PDF p. 7)",
+      "statement": "Confirming errata e001 (uninitialized u_0 and ascending sort) and e002 (missing square root in theta_i = 2 arccos(r_i)), the printed Algorithm 1 on the uniform two-point distribution (with u_0 = 1) sets theta_1 = 2 arccos(1/2) = 2pi/3 > pi/2, giving |0> Born mass 1/4 != 1/2 (and r^2 < r for every r in (0, 1)). Under the corrected fitting rule (descending sort, u_0 = 1, theta_i = 2 arccos(sqrt(r_i))), every r in [1/2, 1] yields theta in [0, pi/2] with exact |0> Born mass r, strict anti-monotonicity in r, and telescoping all-zero mass prod_{i=1}^n (u_i/u_{i-1}) = u_n/u_0.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule",
+          "module": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ProductBornAndLabelReplacement",
+          "statement": "theorem algorithm1_errata_e001_e002_and_corrected_rule : ∀ (u : ℕ → ℝ),\n  0 < u 0 →\n    ∀ (n : ℕ),\n      (∀ i ∈ Finset.Icc 1 n, 1 / 2 ≤ u i / u (i - 1) ∧ u i / u (i - 1) ≤ 1) →\n        ∀ (r s : ℝ),\n          1 / 2 ≤ r →\n            r ≤ 1 →\n              1 / 2 ≤ s →\n                s ≤ 1 →\n                  r < s →\n                    QatlibQuantumMachineLearning.Papers.InitDistQGAN23.condRatio u 1 = u 1 / u 0 ∧\n                      (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.printedAngle (1 / 2) = 2 * Real.pi / 3 ∧\n                          Real.pi / 2 < QatlibQuantumMachineLearning.Papers.InitDistQGAN23.printedAngle (1 / 2)) ∧\n                        (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp\n                                (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.printedAngle (1 / 2)) false =\n                              1 / 2 ∧\n                            QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryProb\n                                  (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.printedAngle (1 / 2)) false =\n                                1 / 4 ∧\n                              1 / 4 ≠ 1 / 2) ∧\n                          (∀ (t : ℝ),\n                              0 < t →\n                                t < 1 →\n                                  QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryProb\n                                        (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.printedAngle t) false =\n                                      t ^ 2 ∧\n                                    t ^ 2 < t) ∧\n                            (0 ≤ QatlibQuantumMachineLearning.Papers.InitDistQGAN23.correctedAngle r ∧\n                                QatlibQuantumMachineLearning.Papers.InitDistQGAN23.correctedAngle r ≤ Real.pi / 2) ∧\n                              QatlibQuantumMachineLearning.Papers.InitDistQGAN23.correctedAngle s <\n                                  QatlibQuantumMachineLearning.Papers.InitDistQGAN23.correctedAngle r ∧\n                                QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryProb\n                                      (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.correctedAngle r) false =\n                                    r ∧\n                                  ∏ i ∈ Finset.Icc 1 n,\n                                      QatlibQuantumMachineLearning.Papers.InitDistQGAN23.condRatio u i =\n                                    u n / u 0",
+          "note": "Algorithm 1 errata e001-e002 (uninitialized u_0, printed 2 arccos(1/2) = 2pi/3 > pi/2 with Born mass 1/4 != 1/2, ryProb r^2 < r) and the corrected rule 2 arccos(sqrt(r)) in [0, pi/2] with exact Born mass r, monotonicity, and telescoping product u_n/u_0."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "6f12c43f1a807da67cd2d0bae9643c46a6e09fd2",
+    "consumer_path": "verification/InitDistQGAN23Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "Algorithm 1 (p. 7) initializes u_1 <- 1 but starts its loop at i = 1 computing r_i = u_i / u_{i-1}, so u_0 is never initialized, and sorts ascending (q_i >= q_{i-1}) while summing the first n/2^i entries, accumulating the smallest rather than largest probabilities.",
+      "source": {
+        "locator": "Section 3, Algorithm 1 (PDF p. 7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2306.12303v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The first loop iteration reads u_0, which the printed initialization never sets, and the ascending sort direction makes the prefix sums accumulate the smallest probabilities (on (1/4, 3/4) giving prefix mass 1/4 < 1/2 rather than 3/4). Lean-side correction: condRatio u 1 = u 1 / u 0 makes the u_0 requirement explicit and the corrected rule initializes u_0 = 1 with descending-sorted probabilities."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/InitDistQGAN23/ProductBornAndLabelReplacement.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Algorithm 1 (p. 7) sets theta_i <- 2 arccos(r_i) (omitting the square root), which violates the paper's stated range 0 <= theta_i <= pi/2 on r_i in [1/2, 1/sqrt(2)) and produces |0> Born probability cos^2(theta_i/2) = r_i^2 < r_i for every r_i in (0, 1).",
+      "source": {
+        "locator": "Section 3, Algorithm 1 (PDF p. 7)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2306.12303v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On the uniform two-point distribution (1/2, 1/2) with u_0 = 1, r_1 = 1/2 yields printedAngle (1/2) = 2 pi / 3 > pi / 2 and ryProb (printedAngle (1/2)) false = 1/4 != 1/2, and for every t in (0, 1) ryProb (printedAngle t) false = t^2 < t. Lean-side correction: correctedAngle r = 2 arccos(sqrt(r)) lies in [0, pi/2] for r in [1/2, 1] and achieves exact Born mass ryProb (correctedAngle r) false = r."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/InitDistQGAN23/ProductBornAndLabelReplacement.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.InitDistQGAN23.algorithm1_errata_e001_e002_and_corrected_rule"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

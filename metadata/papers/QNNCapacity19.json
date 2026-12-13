@@ -1,0 +1,164 @@
+{
+  "id": "QNNCapacity19",
+  "title": "The Capacity of Quantum Neural Networks",
+  "authors": [
+    "Logan G. Wright",
+    "Peter L. McMahon"
+  ],
+  "year": "2019",
+  "venue": "arXiv:1908.01364v1",
+  "arxiv_id": "1908.01364",
+  "doi": "10.48550/arXiv.1908.01364",
+  "cite_key": "QNNCapacity19",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1908.01364v1",
+    "version": "v1",
+    "sha256": "4dd3f40d150ede625275f8f1cf3d3966c27aa0ff15cf44c29f6f08cf5c58fd51"
+  },
+  "summary": "Defines memory capacity C for classical, quantum, and hybrid neural networks and bounds it by trainable parameter information W (Eq. (1): C <= W). Formalizes the pigeonhole proof of C <= W for classical outputs, quantum-state parameter count m(2^{2M} - 1) and shot-noise scaling N_w(log_2(M_max/c) + (1/2) log_2 N_s), and separates real full-rank interpolation from m-bit weight representability in the Supplement's fQRC capacity argument (confirming erratum e001 via an explicit 2x2 unimodular counterexample). GBS-fQRC and ELM numerical simulations are empirical.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Definitions & Eq. (1), pp. 2–3",
+      "statement": "For any learning machine with finitely many distinguishable trained parameter configurations Theta, exact memorization of all 2^{N m} classical m-bit labelings on N inputs requires |Theta| >= 2^{N m}, hence C = N m <= log_2 |Theta| = W (Eq. (1)), and sum_i log_2 M_i for product parameter spaces; a D = 2^M dimensional quantum parameter state has W = m(2^{2M} - 1) bits.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "p. 5, shot-noise precision scaling",
+      "statement": "When N_w classical readout parameters with range M_max > 0 are resolved to shot-limited precision delta w = c / sqrt(N_s) (c > 0, N_s > 0), the trainable parameter information equals W = N_w (log_2(M_max / c) + (1/2) log_2 N_s), scaling linearly with N_w and logarithmically with measurement shots N_s.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Supplemental Material, 'Achieving the capacity upper bound with fQRC', p. 7",
+      "statement": "For a feed-forward reservoir computer with invertible N x N feature matrix R_out (full row rank N = N_w), exact real interpolation w = R_out^{-1} y_T exists uniquely for every y_T in R^N; however, contrary to the Supplement's sufficiency claim (confirmed erratum e001), full rank plus m-bit precision weights does NOT imply C = N_w m = W.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.eq1_capacity_pigeonhole_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Pigeonhole proof of |Theta| >= 2^{Nm} and C = Nm <= log_2 |Theta| = W (Eq. (1))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.quantum_param_and_shot_noise_scaling",
+      "claims": [
+        "c002"
+      ],
+      "note": "Quantum parameter count m(2^{2M} - 1) and exact shot-noise scaling N_w (log_2(M_max/c) + (1/2) log_2 N_s)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.supplement_full_rank_interpolation_and_erratum_e001",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact real interpolation for invertible R_out and explicit 2x2 counterexample confirming erratum e001."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In the Supplemental Material ('Achieving the capacity upper bound with fQRC', p. 7), the authors argue that for a square N x N_w reservoir feature matrix R_out with N = N_w and rank(R_out) = N, exact solvability of W_out = R_out^{-1} y_T together with m-bit weights suffices for capacity C = N_w m = W. In fact, real invertibility does not guarantee that the unique real solutions R_out^{-1} y_T for all 2^{Nm} m-bit label vectors y_T lie in a product of m-bit weight alphabets (<= 2^m values per coordinate).",
+      "source": {
+        "locator": "Supplemental Material, 'Achieving the capacity upper bound with fQRC', PDF p. 7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1908.01364v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For N = N_w = 2, m = 1, the unimodular invertible matrix R_0 = !![1, 1; 0, 1] (det = 1) maps the four binary labelings y in {0, 1}^2 uniquely to w in {(0,0), (1,0), (-1,1), (0,1)}, whose first coordinate takes 3 distinct values {-1, 0, 1}; no 1-bit coordinate set Q_0 of cardinality <= 2 can represent all four labelings."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QNNCapacity19/CapacityBoundAndInterpolation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.supplement_full_rank_interpolation_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Classical-output memory capacity bound C <= W (Eq. (1)), quantum-state parameter degrees of freedom, shot-noise logarithmic scaling, and fQRC full-rank interpolation vs m-bit weight representability (Supplement p. 7 & erratum e001).",
+      "boundary": "Formalizes all exact mathematical claims and constructs a rigorous counterexample to the Supplement's m-bit sufficiency step; numerical GBS-fQRC and classical ELM capacity-estimation experiments are empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.eq1_capacity_pigeonhole_bound",
+          "coverage": "full",
+          "note": "Exact pigeonhole proof of Eq. (1) C <= W."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.quantum_param_and_shot_noise_scaling",
+          "coverage": "full",
+          "note": "Exact quantum parameter count and shot-noise log_2(N_s) identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.supplement_full_rank_interpolation_and_erratum_e001",
+          "coverage": "full",
+          "note": "Exact real interpolation and counterexample confirming erratum e001."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Linear scaling of W with parameter count N_w, logarithmic scaling (1/2) N_w log_2(N_s) with shot count N_s, and exponential separation 2^{2M} - 1 vs classical N_w.",
+      "boundary": "Proves the exact finite-N_w, finite-N_s, and finite-M algebraic identities and strict separation; empirical generalization transitions in Fig. 3c-d are numerical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.quantum_param_and_shot_noise_scaling",
+          "coverage": "full",
+          "note": "Exact linear-in-N_w, logarithmic-in-N_s, and exponential-in-M formulas."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The analytical capacity bound Eq. (1) and fQRC linear-readout argument are architecture-agnostic; the 5-mode Gaussian Boson Sampler reservoir is simulated numerically without circuit-level theorems."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Bit-budget lower bound on trainable parameter configurations (W >= C) and shot-limited parameter information scaling W = N_w (log_2(M_max / c) + (1/2) log_2 N_s).",
+      "boundary": "Proves the exact configuration-counting bit bound and shot-precision scaling identity; full statistical shot-noise variance estimation across GBS photon-coincidence observables is empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.eq1_capacity_pigeonhole_bound",
+          "coverage": "full",
+          "note": "Exact parameter bit-capacity lower bound W >= Nm."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.quantum_param_and_shot_noise_scaling",
+          "coverage": "restricted",
+          "note": "Exact algebraic shot-scaling identity given delta w = c / sqrt(N_s); hardware-specific constant c is empirical."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "0063f82ebe4341fc9cb30502b16aafce336ed1c3"
+  }
+}

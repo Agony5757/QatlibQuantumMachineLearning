@@ -23659,6 +23659,54 @@
     "statement": "theorem erratum_e002_eq17_purity_upper_bound_witness : have ρR := !![3 / 4, 0; 0, 1 / 4];\nhave ρG := !![1, 0; 0, 0];\nρR.trace = 1 ∧ ρG.trace = 1 ∧ (ρR * ρG).trace = 3 / 4 ∧ (ρR * ρR).trace = 5 / 8 ∧ (ρR * ρR).trace < (ρR * ρG).trace",
     "statement_sha256": "ede1e38c53fc953dac4791ef2a13cff754143180de4251e68743c39116dac653"
   },
+  "QatlibQuantumMachineLearning.Papers.QuditClass19.eq1_eq2_phase_qudit_and_generalized_hadamard": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuditClass19/SingleQuditClassifier.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuditClass19.SingleQuditClassifier",
+    "note": "**Theorem 1 (Section 2.1 Eqs. (1)–(2))**:\n(i) The generalized Hadamard / QFT matrix `H^(N)` is unitary (`(H^(N))ᴴ H^(N) = 1`) for every\n    `N ≥ 1`;\n(ii) At `N = 2`, `H^(2)` equals the standard Hadamard `(1 / √2) [[1, 1], [1, -1]]`;\n(iii) For every `N ≥ 1`, `w, x : Fin d → ℝ`, the phase-encoded qudit state `encodedQudit w x`\n      is unit-normalized (`∑ k, ‖ψ_k‖² = 1` and `∑ k, star ψ_k * ψ_k = 1`);\n(iv) Its pure density matrix `pureRho (encodedQudit w x)` is Hermitian with unit trace `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QuditClass19"
+      }
+    ],
+    "statement": "theorem eq1_eq2_phase_qudit_and_generalized_hadamard : (∀ (N : ℕ),\n    0 < N →\n      (QatlibQuantumMachineLearning.Papers.QuditClass19.genHadamard N).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.QuditClass19.genHadamard N =\n        1) ∧\n  QatlibQuantumMachineLearning.Papers.QuditClass19.genHadamard 2 = ↑(1 / √2) • !![1, 1; 1, -1] ∧\n    ∀ {N d : ℕ},\n      0 < N →\n        ∀ (w x : Fin d → ℝ),\n          ∑ k, ‖QatlibQuantumMachineLearning.Papers.QuditClass19.encodedQudit w x k‖ ^ 2 = 1 ∧\n            ∑ k,\n                  star (QatlibQuantumMachineLearning.Papers.QuditClass19.encodedQudit w x k) *\n                    QatlibQuantumMachineLearning.Papers.QuditClass19.encodedQudit w x k =\n                1 ∧\n              (QatlibQuantumMachineLearning.Papers.QuditClass19.pureRho\n                      (QatlibQuantumMachineLearning.Papers.QuditClass19.encodedQudit w x)).conjTranspose =\n                  QatlibQuantumMachineLearning.Papers.QuditClass19.pureRho\n                    (QatlibQuantumMachineLearning.Papers.QuditClass19.encodedQudit w x) ∧\n                (QatlibQuantumMachineLearning.Papers.QuditClass19.pureRho\n                      (QatlibQuantumMachineLearning.Papers.QuditClass19.encodedQudit w x)).trace =\n                  1",
+    "statement_sha256": "8d0b457af0146683b0d98ad3fffd475506704b9db17afcbe25bdbf10075ba3b6"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuditClass19.eq5_eq6_class_mixture_born_risk_and_distinctions": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuditClass19/SingleQuditClassifier.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuditClass19.SingleQuditClassifier",
+    "note": "**Theorem 2 (Sections 2.3–2.4 Eqs. (4)–(6))**:\n(i) For any nonempty class counts `m : Fin N → ℕ` (`∀ k, 0 < m k`), unit-normalized class states\n    `ψ k i`, and unitary `U` (`Uᴴ U = 1`), each class density matrix `ρ_k = classRho (ψ k)` is\n    Hermitian with unit trace, propagates as `U ρ_k Uᴴ = (1 / m_k) ∑_i |U ψ_{k,i}⟩⟨U ψ_{k,i}|`\n    with unit trace, and yields diagonal Born probability\n    `(U ρ_k Uᴴ)_{k,k} = (1 / m_k) ∑_i ‖(U ψ_{k,i})_k‖²`;\n(ii) The class-weighted Born risk Eq. (6) `E = (1 / M) ∑_k m_k (1 - p_k)` equals the exact\n     empirical average `(1 / M) ∑_{k,i} (1 - ‖(U ψ_{k,i})_k‖²)` and satisfies `0 ≤ E ≤ 1`;\n(iii) **Risk vs. argmax misclassification (Eq. (4) vs. Eq. (6))**: for any normalized distribution\n      `p : Fin N → ℝ` on outcomes, if `∃ b ≠ k, p k ≤ p b` (misclassified under Eq. (4)), then\n      `p k ≤ 1 / 2` and `1 / 2 ≤ 1 - p k`; conversely, `p = ![3/4, 1/4]` achieves strict argmax\n      correctness (`p 1 < p 0`) while retaining positive Born risk `1 - p 0 = 1/4 > 0`;\n(iv) **Single-shot variance boundary (§2.4)**: for any `p ∈ (0, 1)`, a single computational-basis\n     measurement shot on `U ρ_k Uᴴ` has Bernoulli variance `p (1 - p) > 0` (`1/4` at `p = 1/2`),\n     distinguishing a single-shot sample from direct readout of the ensemble probability `p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QuditClass19"
+      }
+    ],
+    "statement": "theorem eq5_eq6_class_mixture_born_risk_and_distinctions : (∀ {N : ℕ},\n    0 < N →\n      ∀ (m : Fin N → ℕ),\n        (∀ (k : Fin N), 0 < m k) →\n          ∀ (ψ : (k : Fin N) → Fin (m k) → Fin N → ℂ),\n            (∀ (k : Fin N) (i : Fin (m k)), ∑ a, star (ψ k i a) * ψ k i a = 1) →\n              ∀ (U : Matrix (Fin N) (Fin N) ℂ),\n                U.conjTranspose * U = 1 →\n                  (∀ (k : Fin N),\n                      (QatlibQuantumMachineLearning.Papers.QuditClass19.classRho (ψ k)).conjTranspose =\n                          QatlibQuantumMachineLearning.Papers.QuditClass19.classRho (ψ k) ∧\n                        (QatlibQuantumMachineLearning.Papers.QuditClass19.classRho (ψ k)).trace = 1 ∧\n                          U * QatlibQuantumMachineLearning.Papers.QuditClass19.classRho (ψ k) * U.conjTranspose =\n                              ↑(1 / ↑(m k)) •\n                                ∑ i, QatlibQuantumMachineLearning.Papers.QuditClass19.pureRho (U.mulVec (ψ k i)) ∧\n                            (U * QatlibQuantumMachineLearning.Papers.QuditClass19.classRho (ψ k) *\n                                    U.conjTranspose).trace =\n                                1 ∧\n                              (U * QatlibQuantumMachineLearning.Papers.QuditClass19.classRho (ψ k) * U.conjTranspose) k\n                                  k =\n                                ↑(1 / ↑(m k) * ∑ i, ‖U.mulVec (ψ k i) k‖ ^ 2)) ∧\n                    have M := ∑ k, ↑(m k);\n                    have p := fun k => 1 / ↑(m k) * ∑ i, ‖U.mulVec (ψ k i) k‖ ^ 2;\n                    have E := 1 / M * ∑ k, ↑(m k) * (1 - p k);\n                    E = 1 / M * ∑ k, ∑ i, (1 - ‖U.mulVec (ψ k i) k‖ ^ 2) ∧ 0 ≤ E ∧ E ≤ 1) ∧\n  (∀ {N : ℕ} (p : Fin N → ℝ),\n      (∀ (a : Fin N), 0 ≤ p a) → ∑ a, p a = 1 → ∀ (k b : Fin N), b ≠ k → p k ≤ p b → p k ≤ 1 / 2 ∧ 1 / 2 ≤ 1 - p k) ∧\n    (have p2 := ![3 / 4, 1 / 4];\n      ∑ a, p2 a = 1 ∧ p2 1 < p2 0 ∧ 1 - p2 0 = 1 / 4 ∧ 0 < 1 - p2 0) ∧\n      (∀ (p : ℝ), 0 < p → p < 1 → 0 < p * (1 - p)) ∧ 1 / 2 * (1 - 1 / 2) = 1 / 4",
+    "statement_sha256": "fd00c4d282780521ec3c139a2833c164cb302a8f391f7ed629e16c5065a3d8b0"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuditClass19.sec4_parameter_count_comparison_and_boundary": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuditClass19/SingleQuditClassifier.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuditClass19.SingleQuditClassifier",
+    "note": "**Theorem 3 (Section 4 p. 10 & Table 1)**:\n(i) For every `d : ℕ` and `N ≥ 1`, `qClassifierParams d N < fcnnPaperParams d N` holds if and only\n    if `N² - 1 < N * d`;\n(ii) Whenever `d ≥ N ≥ 1`, `qClassifierParams d N < fcnnPaperParams d N` holds unconditionally,\n     covering all four Table 1 benchmarks: CANCER `(27, 2): 30 < 81`, SONAR `(60, 2): 63 < 180`,\n     IRIS `(4, 3): 12 < 16`, and IRIS(2) `(4, 2): 7 < 12`;\n(iii) **Boundary witness (`d < N`)**: at `(d, N) = (2, 3)` we have `qClassifierParams 2 3 = 10 > 8 = fcnnPaperParams 2 3`,\n      and at `(d, N) = (2, 4)` we have `qClassifierParams 2 4 = 17 > 10 = fcnnPaperParams 2 4` and\n      `17 > 12 = fcnnAffineParams 2 4`, proving §4's parameter-reduction claim requires the `d ≥ N` regime;\n(iv) For every `d > N`, the standard 0-hidden-layer affine count `fcnnAffineParams d N = N d + N`\n     is strictly smaller than the paper's `(N + 1) d`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QuditClass19"
+      }
+    ],
+    "statement": "theorem sec4_parameter_count_comparison_and_boundary : (∀ (d N : ℕ),\n    1 ≤ N →\n      (QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams d N <\n          QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams d N ↔\n        N ^ 2 - 1 < N * d)) ∧\n  (∀ (d N : ℕ),\n      1 ≤ N →\n        N ≤ d →\n          QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams d N <\n            QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams d N) ∧\n    (QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 27 2 = 30 ∧\n        QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams 27 2 = 81 ∧\n          QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 60 2 = 63 ∧\n            QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams 60 2 = 180 ∧\n              QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 4 3 = 12 ∧\n                QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams 4 3 = 16 ∧\n                  QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 4 2 = 7 ∧\n                    QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams 4 2 = 12) ∧\n      (QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams 2 3 <\n            QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 2 3 ∧\n          QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams 2 4 <\n              QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 2 4 ∧\n            QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnAffineParams 2 4 <\n              QatlibQuantumMachineLearning.Papers.QuditClass19.qClassifierParams 2 4) ∧\n        ∀ (d N : ℕ),\n          N < d →\n            QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnAffineParams d N <\n              QatlibQuantumMachineLearning.Papers.QuditClass19.fcnnPaperParams d N",
+    "statement_sha256": "7e0e449bdd7839c88c12de1f89074345642e9142acac3ccb1fc735f0ab06c2cc"
+  },
   "QatlibQuantumMachineLearning.Papers.RFReservoir24.HasSVD.hEq": {
     "file": "QatlibQuantumMachineLearning/Papers/RFReservoir24/ConvergenceAndDenoising.lean",
     "module": "QatlibQuantumMachineLearning.Papers.RFReservoir24.ConvergenceAndDenoising",

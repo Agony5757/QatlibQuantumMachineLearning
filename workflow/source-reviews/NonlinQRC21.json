@@ -1,0 +1,165 @@
+{
+  "track": "A10",
+  "arxiv_id": "2107.00147v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2107.00147v1",
+    "version": "v1",
+    "sha256": "039b12e9b22fc1317797ed3e9b857494c6629c6af831fb5ee873f8cc86ba263d"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II.A, Eqs. (5)–(6), p. 3",
+      "statement": "For any Hilbert–Schmidt orthogonal operator basis {tau_m} (Tr(tau_m^dagger tau_k) = c_m delta_{m,k}, c_m != 0), a discrete input encoding rho(u) = sum_m a_m(u) tau_m yields affine expectations Tr(tau_k^dagger rho(u)) = c_k a_k(u) if and only if every basis coefficient a_m(u) is affine in u, and affineness is preserved under any linear change of operator basis.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq5_eq6_basis_linearity_criterion",
+          "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+          "statement": "theorem eq5_eq6_basis_linearity_criterion : ∀ {α : Type u_1} {ι : Type u_2} {κ : Type u_3} [inst : Fintype α] [inst_1 : Fintype ι] [inst_2 : DecidableEq ι]\n  (τ : ι → Matrix α α ℂ) (c : ι → ℂ),\n  (∀ (m : ι), c m ≠ 0) →\n    (∀ (k m : ι), ((τ k).conjTranspose * τ m).trace = if k = m then c k else 0) →\n      ∀ (a : ι → ℝ → ℂ) (M : κ → ι → ℂ),\n        have ρ := fun u => ∑ m, a m u • τ m;\n        (∀ (k : ι) (u : ℝ), ((τ k).conjTranspose * ρ u).trace = c k * a k u) ∧\n          ((∀ (k : ι),\n                QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u => ((τ k).conjTranspose * ρ u).trace) ↔\n              ∀ (m : ι), QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR (a m)) ∧\n            ((∀ (k : ι),\n                QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u => ((τ k).conjTranspose * ρ u).trace) →\n              ∀ (l : κ),\n                QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u =>\n                  ((∑ k, M l k • (τ k).conjTranspose) * ρ u).trace)",
+          "note": "Exact projection identity, iff affine-coefficient criterion, and change-of-basis invariance (Eqs. (5)–(6))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III.A.1–III.A.2, Eqs. (23)–(24), (27), p. 5",
+      "statement": "Coherent qubit re-initialization |sigma(u)> = sqrt(1 - u)|0> + sqrt(u)|1> (Eq. (23)) yields affine <Z> = 1 - 2u but strictly nonlinear <X> = 2 sqrt(u(1 - u)) (correcting erratum e001, which omits the factor of 2); in contrast, incoherent mixed reset (1 - u)|0><0| + u|1><1| (Eq. (24)) and arbitrary affine convex channel mixtures sum_m f_m(u) C_m(rho) (Eq. (27)) produce affine expectations for every observable.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq23_eq24_eq27_coherent_vs_mixed_and_mixture",
+          "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+          "statement": "theorem eq23_eq24_eq27_coherent_vs_mixed_and_mixture : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype α] [inst_1 : Fintype ι] (B2 : Matrix (Fin 2) (Fin 2) ℝ)\n  (B : Matrix α α ℂ) (C : ι → Matrix α α ℂ) (a b : ι → ℂ),\n  (∀ (u : ℝ),\n      (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliZ2 *\n            QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset u).trace =\n        1 - 2 * u) ∧\n    (∀ (u : ℝ),\n        (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n              QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset u).trace =\n          2 * √(u * (1 - u))) ∧\n      (¬∃ c₀ c₁,\n            ∀ (u : ℝ),\n              0 ≤ u →\n                u ≤ 1 →\n                  (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n                        QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset u).trace =\n                    c₀ + c₁ * u) ∧\n        (∀ (u : ℝ),\n            (B2 * QatlibQuantumMachineLearning.Papers.NonlinQRC21.mixedReset u).trace =\n              B2 0 0 + (B2 1 1 - B2 0 0) * u) ∧\n          QatlibQuantumMachineLearning.Papers.NonlinQRC21.IsAffineR fun u => (B * ∑ m, (a m + b m * ↑u) • C m).trace",
+          "note": "Exact <Z> = 1 - 2u, <X> = 2 sqrt(u(1 - u)) nonlinearity proof for coherent reset vs affine mixed reset Eq. (24) and affine channel mixtures Eq. (27)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section II.B Eqs. (17)–(18) & Section III.B Eq. (31), pp. 4, 6",
+      "statement": "In finite dimensions, every Hamiltonian commutator i[H, B] and every normal/unital adjoint Lindblad dissipator (L L^dagger = L^dagger L) has trace zero, preventing an identity forcing term; however (confirming erratum e002), non-unital finite-dimensional Lindbladians need not have zero trace (Tr(D_L^dagger(B)) = Tr(B [L, L^dagger])), and a balanced 1-qubit dissipator (alpha + u) D_{sigma_+}^dagger + (alpha - u) D_{sigma_-}^dagger realizes exact linear inhomogeneous forcing L^dagger(Z) = -2u I - 2 alpha Z (with L^dagger(I) = 0, L^dagger(X) = -alpha X, L^dagger(Y) = -alpha Y). Under constant input c, y'(t) = c - gamma y(t) has exact affine-in-c response, while Eq. (18) reverses the sign of the time-derivative integral (erratum e003).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq31_traceless_unital_and_erratum_e002_nonunital_qubit",
+          "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+          "statement": "theorem eq31_traceless_unital_and_erratum_e002_nonunital_qubit : ∀ {α : Type u_1} [inst : Fintype α] (H L B : Matrix α α ℂ) (a u : ℂ),\n  (Complex.I • (H * B - B * H)).trace = 0 ∧\n    (QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator L B).trace =\n        (B * (L * L.conjTranspose - L.conjTranspose * L)).trace ∧\n      (L * L.conjTranspose = L.conjTranspose * L →\n          (QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator L B).trace = 0) ∧\n        have σp := !![0, 0; 1, 0];\n        have σm := !![0, 1; 0, 0];\n        have I2 := !![1, 0; 0, 1];\n        have X2 := !![0, 1; 1, 0];\n        have Y2 := !![0, -Complex.I; Complex.I, 0];\n        have Z2 := !![1, 0; 0, -1];\n        have Ldag := fun O =>\n          (a + u) • QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator σp O +\n            (a - u) • QatlibQuantumMachineLearning.Papers.NonlinQRC21.adjDissipator σm O;\n        Ldag I2 = 0 ∧\n          Ldag X2 = -a • X2 ∧ Ldag Y2 = -a • Y2 ∧ Ldag Z2 = -(2 * u) • I2 + -(2 * a) • Z2 ∧ (Ldag Z2).trace = -(4 * u)",
+          "note": "Tracelessness of Hamiltonian and normal/unital dissipators plus explicit d = 2 non-unital qubit counterexample realizing L^dagger(Z) = -2u I - 2 alpha Z (confirming erratum e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq17_eq18_damped_ode_and_erratum_e003",
+          "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+          "statement": "theorem eq17_eq18_damped_ode_and_erratum_e003 : ∀ (γ c y₀ t₀ t : ℝ),\n  γ ≠ 0 →\n    have yConst := fun s => y₀ * Real.exp (-γ * (s - t₀)) + c / γ * (1 - Real.exp (-γ * (s - t₀)));\n    have yTrue := fun s => s - (1 - Real.exp (-s));\n    have yPrinted := fun s => s + (1 - Real.exp (-s));\n    yConst t₀ = y₀ ∧\n      HasDerivAt yConst (c - γ * yConst t) t ∧\n        yTrue 0 = 0 ∧\n          HasDerivAt yTrue (t - yTrue t) t ∧\n            HasDerivAt yPrinted (t + 2 - yPrinted t) t ∧ t + 2 - yPrinted t ≠ t - yPrinted t",
+          "note": "Exact constant-input damped ODE linear response Eq. (17) and ramp-input witness confirming the integration-by-parts sign error in Eq. (18) (erratum e003)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "769edc2b17360d17a8c14403c66a17762f4ddbba",
+    "consumer_path": "verification/NonlinQRC21Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section III.A.1 (p. 5), for the coherent reset state |sigma_j> = sqrt(1 - u_j)|0> + sqrt(u_j)|1> (Eq. (23)), the paper writes <X> = sqrt(u_j(1 - u_j)), omitting the factor of 2: the exact expectation is <sigma_j|X|sigma_j> = 2 sqrt(u_j(1 - u_j)).",
+      "source": {
+        "locator": "Section III.A.1, text below Eq. (23), PDF p. 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2107.00147v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At u = 1/2, |sigma> = (|0> + |1>)/sqrt(2) = |+> has Tr(X |+><+|) = 1, whereas sqrt((1/2)(1 - 1/2)) = 1/2 != 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.erratum_e001_eq23_pauli_x_factor_two"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section III.B (p. 6, below Eq. (31)), the authors claim that the adjoint Lindblad dissipator term is trace-zero for every Hermitian observable B_k and conclude that no finite-dimensional system can satisfy condition (i) (linear inhomogeneous forcing proportional to I). In fact Tr(D_L^dagger(B)) = Tr(B [L, L^dagger]) vanishes in general only for normal/unital jump operators; a balanced non-unital 1-qubit dissipator (alpha + u) D_{sigma_+}^dagger + (alpha - u) D_{sigma_-}^dagger satisfies L^dagger(Z) = -2u I - 2 alpha Z (with L^dagger(I) = 0, L^dagger(X) = -alpha X, L^dagger(Y) = -alpha Y), realizing condition (i) exactly in dimension d = 2.",
+      "source": {
+        "locator": "Section III.B, Eq. (31) and following paragraph, PDF p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2107.00147v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Direct matrix computation in dimension d = 2 gives L^dagger(Z) = (-2u) I + (-2 alpha) Z with Tr(L^dagger(Z)) = -4u != 0 for u != 0, yielding the exact linear inhomogeneous ODE d/dt <Z> = -2u - 2 alpha <Z>."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq31_traceless_unital_and_erratum_e002_nonunital_qubit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section II.B Eq. (18) (p. 4), integrating Eq. (17) (d/dt <B_n> = f_{1,n}(u(t)) - gamma_n <B_n>) by parts yields a minus sign before the derivative integral (- int_{t_0}^t ds e^{-gamma_n(t - s)} C_n) plus the initial-state term gamma_n e^{-gamma_n(t - t_0)} <B_n(t_0)>, whereas Eq. (18) prints a plus sign (+ int).",
+      "source": {
+        "locator": "Section II.B, Eq. (18), PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2107.00147v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At gamma = 1, t_0 = 0, y(0) = 0, f(t) = t, the exact solution y_true(t) = t - (1 - e^{-t}) satisfies y_true' + y_true = t, whereas Eq. (18)'s plus sign y_printed(t) = t + (1 - e^{-t}) satisfies y_printed' + y_printed = t + 2 != t."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NonlinQRC21/InputEncodingLinearity.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.eq17_eq18_damped_ode_and_erratum_e003"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Witness at u = 1/2 confirming <X> = 1 for Eq. (23) coherent reset whereas printed sqrt(u(1 - u)) gives 1/2 (erratum e001).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.erratum_e001_eq23_pauli_x_factor_two",
+          "module": "QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity",
+          "statement": "theorem erratum_e001_eq23_pauli_x_factor_two : (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n        QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset (1 / 2)).trace =\n    1 ∧\n  √(1 / 2 * (1 - 1 / 2)) = 1 / 2 ∧\n    (QatlibQuantumMachineLearning.Papers.NonlinQRC21.pauliX2 *\n          QatlibQuantumMachineLearning.Papers.NonlinQRC21.coherentReset (1 / 2)).trace ≠\n      √(1 / 2 * (1 - 1 / 2))",
+          "note": "Witness at u = 1/2 confirming <X> = 1 for Eq. (23) coherent reset whereas printed sqrt(u(1 - u)) gives 1/2 (erratum e001)."
+        }
+      ]
+    }
+  ]
+}

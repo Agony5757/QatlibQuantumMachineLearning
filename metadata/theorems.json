@@ -8503,6 +8503,70 @@
     "statement": "theorem thm_4_8_repaired_delay_induction_sq : ∀ {L_G δ : ℝ},\n  1 ≤ L_G →\n    0 ≤ δ →\n      ∀ (e : ℕ → ℝ),\n        e 0 ≤ δ ^ 2 →\n          (∀ (r : ℕ), e (r + 1) ≤ 2 * δ ^ 2 + 2 * L_G ^ 2 * e r) →\n            ∀ (r : ℕ), e r ≤ (∑ j ∈ Finset.range (r + 1), (2 * L_G ^ 2) ^ (j + 1)) * δ ^ 2",
     "statement_sha256": "6e23c31bf8d3a7cc6b070fbb665369d0c3c74ac381d963204b4411f45ab08a2a"
   },
+  "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.eq1_eq13_gate_model_and_loss": {
+    "file": "QatlibQuantumMachineLearning/Papers/GateQNNTrain19/GateModelAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+    "note": "**Pauli-Exp Gate Unitarity, Readout Loss Range, & Layered Product (Eqs. (1)–(13), (27)–(28))**:\n(i) `pauliExpGate θ` is unitary (`Uᴴ U = 1`), commutes with `pauliX`\n    (`pauliX * U(θ) = U(θ) * pauliX`), and satisfies `pauliZ * U(θ) = U(-θ) * pauliZ`;\n(ii) For measured readout `y ∈ [-1, 1]` and binary label `l ∈ {-1, 1}`, the loss\n    `roundLoss y l = 1 - l y` lies in `[0, 2]` and equals `0` iff `y = l`;\n(iii) For any gates `U₀, U₁, U₂ : Matrix (Fin d) (Fin d) ℂ` and state `x₀`, the linear transition recursion\n    (Eq. (28)) composes as the right-applied product\n    `U₂ * (U₁ * (U₀ * x₀)) = U₂ * U₁ * U₀ * x₀`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "GateQNNTrain19"
+      }
+    ],
+    "statement": "theorem eq1_eq13_gate_model_and_loss : ∀ {d : ℕ},\n  (∀ (θ : ℝ),\n      (QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ =\n          1 ∧\n        QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliX *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ =\n            QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliX ∧\n          QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliZ *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ =\n            QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate (-θ) *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliZ) ∧\n    (∀ (y l : ℝ),\n        -1 ≤ y →\n          y ≤ 1 →\n            l = 1 ∨ l = -1 →\n              0 ≤ QatlibQuantumMachineLearning.Papers.GateQNNTrain19.roundLoss y l ∧\n                QatlibQuantumMachineLearning.Papers.GateQNNTrain19.roundLoss y l ≤ 2 ∧\n                  (QatlibQuantumMachineLearning.Papers.GateQNNTrain19.roundLoss y l = 0 ↔ y = l)) ∧\n      ∀ (U₀ U₁ U₂ : Matrix (Fin d) (Fin d) ℂ) (x₀ : Matrix (Fin d) (Fin 1) ℂ), U₂ * (U₁ * (U₀ * x₀)) = U₂ * U₁ * U₀ * x₀",
+    "statement_sha256": "d45a9855698e14d3016fd67ecfedb6af7e0270fcd0307091e7fb248162ec4e6f"
+  },
+  "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.prop1_thm1_dag_and_linear_transition": {
+    "file": "QatlibQuantumMachineLearning/Papers/GateQNNTrain19/GateModelAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+    "note": "**Proposition 1 & Theorem 1: Chain Environmental Graph is a DAG & Transition Linearity**:\n(i) Every arc of `chainArcs L` strictly increases the vertex index, hence there is no nontrivial\n    directed cycle (the graph is a DAG) and `0, 1, ..., L` is a valid topological order;\n(ii) The transition `x ↦ U * x` is linear in the propagated state.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GateQNNTrain19"
+      }
+    ],
+    "statement": "theorem prop1_thm1_dag_and_linear_transition : (∀ (L : ℕ), ∀ s ∈ QatlibQuantumMachineLearning.Papers.GateQNNTrain19.chainArcs L, ↑s.1 < ↑s.2) ∧\n  ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (a b : ℂ) (x y : Matrix (Fin d) (Fin 1) ℂ),\n    U * (a • x + b • y) = a • (U * x) + b • (U * y)",
+    "statement_sha256": "ee69c06d6f3a7a20e3cb40f655eabb4d9604f01e1e521f2f99b4c5d1bb4f2972"
+  },
+  "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.thm2_rqnn_unrolling_and_backward": {
+    "file": "QatlibQuantumMachineLearning/Papers/GateQNNTrain19/GateModelAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+    "note": "**Theorem 2: RQNN Finite Unrolling & Backward Error Recursion (Eqs. (47)–(57))**:\nFor recurrent gate `W : Matrix (Fin d) (Fin d) ℂ`, initial state `H₀`, diagonal Jacobian factor `D₀`, and\nfinal error `δ_L : Matrix (Fin d) (Fin 1) ℂ`:\n(i) Forward unrolling `H_{t+1} = W H_t` gives the exact closed form `H_r = W^r H₀`;\n(ii) Backward recursion `δ_t = (D₀ W)ᵀ δ_{t+1}` gives the exact closed form\n     `δ_ν = ((D₀ W)ᵀ)^n δ_L` after `n` steps.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "GateQNNTrain19"
+      }
+    ],
+    "statement": "theorem thm2_rqnn_unrolling_and_backward : ∀ {d : ℕ} (W D₀ : Matrix (Fin d) (Fin d) ℂ) (H₀ δ_L : Matrix (Fin d) (Fin 1) ℂ),\n  (∀ (r : ℕ), (fun H => W * H)^[r] H₀ = W ^ r * H₀) ∧\n    ∀ (n : ℕ), (fun δ => (D₀ * W).transpose * δ)^[n] δ_L = (D₀ * W).transpose ^ n * δ_L",
+    "statement_sha256": "23ac20d9457a0ab122f707374222554f0c4eeba8320db191987f0c0a35e85093"
+  },
+  "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.thm3_thm4_lemma1_step_cost_and_descent_audit": {
+    "file": "QatlibQuantumMachineLearning/Papers/GateQNNTrain19/GateModelAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+    "note": "**Theorem 3/4 & Lemma 1: Exact Sweep Cost & Descent Audit (`e001`)**:\n(i) **Lemma 1 cost audit**: with `L` gate parameters and central finite differences, the exact\n     parameter-sweep cost is `2L + R` circuit evaluations per training step; Lemma 1's `O(|S|)`\n     with `|S| = L` counts parameter updates only and omits the `2L` shifted evaluations and `R`\n     loss measurement rounds;\n(ii) **Erratum (`e001`, Eqs. (111)–(117))**: the recurrent update\n     `θ_{r+1} = θ_r - λ ∑_{k=1}^r g_k` accumulates past-round gradients and need not descend the\n     current-round loss — explicit scalar witness `L₁(θ) = θ²`, `L₂ ≡ 1/2`, `θ₀ = 1`:\n     `g₁ = 2 θ₀`, `g₂ = 0`, `ω₂ = λ g₁`, yet `L₂(θ₀ - ω₂) = L₂(θ₀) = 1/2`;\n(iii) **Exact quadratic descent identity (corrected criterion)**: for `L(θ) = θ²` (`β = 2`\n      Lipschitz gradient), any `0 < λ ≤ 1`, and `g = 2θ`:\n      `L(θ - λ g) = L(θ) - λ(1 - λ) * g ^ 2 ≤ L(θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "GateQNNTrain19"
+      }
+    ],
+    "statement": "theorem thm3_thm4_lemma1_step_cost_and_descent_audit : (∀ (L R : ℕ), QatlibQuantumMachineLearning.Papers.GateQNNTrain19.paramSweepCost L R = 2 * L + R) ∧\n  (∀ (θ₀ lr : ℝ),\n      0 < lr →\n        have L₁ := fun θ => θ ^ 2;\n        have L₂ := fun x => 1 / 2;\n        have g₁ := 2 * θ₀;\n        have g₂ := 0;\n        have ω₂ := lr * (g₁ + g₂);\n        L₁ θ₀ = θ₀ ^ 2 ∧ g₂ = 0 ∧ L₂ (θ₀ - ω₂) = L₂ θ₀ ∧ L₂ θ₀ = 1 / 2) ∧\n    ∀ (θ lr : ℝ),\n      0 < lr →\n        lr ≤ 1 →\n          have L := fun θ => θ ^ 2;\n          have g := 2 * θ;\n          L (θ - lr * g) = L θ - lr * (1 - lr) * g ^ 2 ∧ L θ - lr * (1 - lr) * g ^ 2 ≤ L θ",
+    "statement_sha256": "fe13c5d0e05c0add238ff4b7c25166c8249de5aa3611649b2ed60d93561141b7"
+  },
   "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.erratum_e001_theorem412_complex_mixing_witness": {
     "file": "QatlibQuantumMachineLearning/Papers/GuptaZiaQNN02/ThresholdAndEqualityCircuits.lean",
     "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",

@@ -1,0 +1,166 @@
+{
+  "track": "A10",
+  "arxiv_id": "1806.06871v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1806.06871v1",
+    "version": "v1",
+    "sha256": "4fb3cc131736bae51621b10103ab291d43ea221de36b0f4df63ee3aff9ae024f"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II Eqs. (3)–(9), pp. 3–4",
+      "statement": "Elementary single- and two-mode Gaussian gates (rotation R(phi), squeezing S(r), phaseless beamsplitter BS(theta)) are exact symplectic transformations satisfying M^T Omega M = Omega, symplectic matrices form a multiplicative group, and any Euler/Bloch-Messiah product K_2 (Sigma oplus Sigma^{-1}) K_1 is symplectic.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem blockMat_mul : ∀ {N : ℕ} (A₁ B₁ C₁ D₁ A₂ B₂ C₂ D₂ : Matrix (Fin N) (Fin N) ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat A₁ B₁ C₁ D₁ *\n      QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat A₂ B₂ C₂ D₂ =\n    QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat (A₁ * A₂ + B₁ * C₂) (A₁ * B₂ + B₁ * D₂) (C₁ * A₂ + D₁ * C₂)\n      (C₁ * B₂ + D₁ * D₂)",
+          "note": "Block 2N x 2N matrix multiplication rule."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat_transpose",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem blockMat_transpose : ∀ {N : ℕ} (A B C D : Matrix (Fin N) (Fin N) ℝ),\n  (QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat A B C D).transpose =\n    QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat A.transpose C.transpose B.transpose D.transpose",
+          "note": "Block 2N x 2N matrix transpose rule."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat_one",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem blockMat_one : ∀ (N : ℕ), QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat 1 0 0 1 = 1",
+          "note": "Block 2N x 2N identity matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.isSymplectic_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem isSymplectic_mul : ∀ {N : ℕ} {M₁ M₂ : Matrix (Bool × Fin N) (Bool × Fin N) ℝ},\n  QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic M₁ →\n    QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic M₂ →\n      QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic (M₁ * M₂)",
+          "note": "Multiplicative closure of the symplectic group Sp(2N, R)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.elementary_gaussian_gates_symplectic",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem elementary_gaussian_gates_symplectic : ∀ (φ θ : ℝ) {N : ℕ} (r : Fin N → ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic\n      (QatlibQuantumMachineLearning.Papers.CVQNN18.singleRotMat φ) ∧\n    QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic\n        (QatlibQuantumMachineLearning.Papers.CVQNN18.multiSqueezeMat r) ∧\n      QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic\n        (QatlibQuantumMachineLearning.Papers.CVQNN18.beamsplitterMat θ)",
+          "note": "Exact symplecticity of R(phi), multi-mode S(r), and BS(theta) (Eqs. (3), (5), (6))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.euler_bloch_messiah_symplectic",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem euler_bloch_messiah_symplectic : ∀ {N : ℕ} {K₁ K₂ : Matrix (Bool × Fin N) (Bool × Fin N) ℝ} (r : Fin N → ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic K₁ →\n    QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic K₂ →\n      QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic\n        (K₂ * QatlibQuantumMachineLearning.Papers.CVQNN18.multiSqueezeMat r * K₁)",
+          "note": "Symplecticity of Euler / Bloch-Messiah decomposition K_2 (Sigma oplus Sigma^{-1}) K_1 (Eq. (9))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II Eqs. (10)–(12), p. 4",
+      "statement": "A block matrix K = [[C, D], [-D, C]] is both orthogonal and symplectic iff C D^T = D C^T and C C^T + D D^T = I, iff U = C + i D is unitary (Sp(2N, R) cap O(2N, R) = U(N)); in particular C oplus C is orthogonal and symplectic for any orthogonal C.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.orth_symplectic_iff_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem orth_symplectic_iff_unitary : ∀ {N : ℕ} (C D : Matrix (Fin N) (Fin N) ℝ),\n  have K := QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat C D (-D) C;\n  have U := C.map Complex.ofReal + Complex.I • D.map Complex.ofReal;\n  (C * D.transpose = D * C.transpose ∧ C * C.transpose + D * D.transpose = 1 ↔ U * U.conjTranspose = 1) ∧\n    (C * D.transpose = D * C.transpose ∧ C * C.transpose + D * D.transpose = 1 →\n        K * K.transpose = 1 ∧\n          K * QatlibQuantumMachineLearning.Papers.CVQNN18.symplecticForm N * K.transpose =\n            QatlibQuantumMachineLearning.Papers.CVQNN18.symplecticForm N) ∧\n      (C.transpose * C = 1 →\n        (QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat C 0 0 C).transpose *\n              QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat C 0 0 C =\n            1 ∧\n          QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic\n            (QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat C 0 0 C))",
+          "note": "Exact equivalence of Sp(2N, R) cap O(2N, R) with U(N) (Eqs. (10)–(12)) and C oplus C specialization."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III.A–B Eqs. (16)–(29), pp. 5–7",
+      "statement": "Composing phaseless interferometers O_1 oplus O_1 and O_2 oplus O_2, local squeezing S(r) with r_i = -ln c_i (correcting erratum e001 where printed r_i = ln c_i gives 1/c_i), real displacement d, and pointwise non-Gaussian activation phi reproduces an arbitrary full-rank classical feedforward layer x |-> phi(O_2 Sigma O_1 x + d) without mixing x and p quadratures.",
+      "status": "partial",
+      "gap": "Finite-dimensional phase-space SVD embedding and erratum e001 repair are proved in full; unbounded quadrature-eigenstate Hilbert-space representation Eq. (28) remains at operator boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.classical_layer_svd_embedding",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem classical_layer_svd_embedding : ∀ {N : ℕ} (O₁ O₂ : Matrix (Fin N) (Fin N) ℝ) (c : Fin N → ℝ),\n  (∀ (i : Fin N), 0 < c i) →\n    ∀ (d : Fin N → ℝ) (ϕ : ℝ → ℝ) (x : Fin N → ℝ),\n      have r := fun i => -Real.log (c i);\n      have Smat := Matrix.diagonal c;\n      have W := O₂ * Smat * O₁;\n      have M :=\n        QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat O₂ 0 0 O₂ *\n            QatlibQuantumMachineLearning.Papers.CVQNN18.multiSqueezeMat r *\n          QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat O₁ 0 0 O₁;\n      (∀ (i : Fin N), ϕ (∑ j, M (false, i) (false, j) * x j + d i) = ϕ ((W.mulVec x + d) i)) ∧\n        ∀ (i j : Fin N), M (false, i) (true, j) = 0 ∧ M (true, i) (false, j) = 0",
+          "note": "Exact quadrature-decoupled classical neural network SVD embedding x |-> phi(O_2 Sigma O_1 x + d) (Eqs. (19)–(26))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.finite_energy_gaussian_affine_and_ideal_limit",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem finite_energy_gaussian_affine_and_ideal_limit : ∀ {N : ℕ} (W Wp : Matrix (Fin N) (Fin N) ℝ) (σ : ℝ),\n  0 < σ →\n    have Vx := (σ ^ 2 / 2) • 1;\n    have Vp := (1 / (2 * σ ^ 2)) • 1;\n    have V := QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat Vx 0 0 Vp;\n    have M := QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat W 0 0 Wp;\n    σ ^ 2 / 2 * (1 / (2 * σ ^ 2)) = 1 / 4 ∧\n      M * V * M.transpose =\n          QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat ((σ ^ 2 / 2) • (W * W.transpose)) 0 0\n            ((1 / (2 * σ ^ 2)) • (Wp * Wp.transpose)) ∧\n        ∀ (ε : ℝ), 0 < ε → σ ^ 2 / 2 < ε → 1 / (4 * ε) < 1 / (2 * σ ^ 2)",
+          "note": "Exact finite-energy Gaussian covariance transformation M V(sigma) M^T, minimum uncertainty product 1/4 for sigma > 0, and diverging momentum variance 1/(2 sigma^2) > 1/(4 eps) as sigma -> 0+ separating finite-energy states from ideal position eigenstates."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section III.D & Appendix B Eqs. (30)–(33), (B1)–(B10), pp. 8–9, 18",
+      "statement": "The two-mode controlled-X (CX) gate is symplectic and composes with (x, 0) |-> (x, phi(x)) to implement the exact residual map (x, 0) |-> (x, x + phi(x)). Moreover, a periodic translation-invariant quadratic Hamiltonian H commuting with T oplus T generates symplectic powers (Omega H)^k commuting with T oplus T, which holds iff every block M_uv is periodic Toeplitz (1D convolution, M_uv(i+1, j+1) = M_uv(i, j)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.residual_cx_symplectic_and_action",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem residual_cx_symplectic_and_action : ∀ (x : ℝ) (ϕ : ℝ → ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQNN18.IsSymplectic QatlibQuantumMachineLearning.Papers.CVQNN18.cxSymplecticMat ∧\n    have v := fun x_1 =>\n      match x_1 with\n      | (false, 0) => x\n      | (false, 1) => ϕ x\n      | (true, snd) => 0;\n    QatlibQuantumMachineLearning.Papers.CVQNN18.cxSymplecticMat.mulVec v (false, 0) = x ∧\n      QatlibQuantumMachineLearning.Papers.CVQNN18.cxSymplecticMat.mulVec v (false, 1) = x + ϕ x",
+          "note": "Exact symplecticity and residual action (x, phi(x)) |-> (x, x + phi(x)) of CX (Eqs. (31)–(33))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.appendixB_translation_invariance_iff_block_toeplitz",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem appendixB_translation_invariance_iff_block_toeplitz : ∀ (N : ℕ) (Mxx Mxp Mpx Mpp : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ),\n  have T := QatlibQuantumMachineLearning.Papers.CVQNN18.shiftMat N;\n  have TT := QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat T 0 0 T;\n  (T.transpose * T = 1 ∧\n      T * T.transpose = 1 ∧\n        QatlibQuantumMachineLearning.Papers.CVQNN18.symplecticForm (N + 1) * TT =\n          TT * QatlibQuantumMachineLearning.Papers.CVQNN18.symplecticForm (N + 1)) ∧\n    (∀ (H : Matrix (Bool × Fin (N + 1)) (Bool × Fin (N + 1)) ℝ),\n        H * TT = TT * H →\n          ∀ (k : ℕ),\n            (QatlibQuantumMachineLearning.Papers.CVQNN18.symplecticForm (N + 1) * H) ^ k * TT =\n              TT * (QatlibQuantumMachineLearning.Papers.CVQNN18.symplecticForm (N + 1) * H) ^ k) ∧\n      (QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat Mxx Mxp Mpx Mpp * TT =\n          TT * QatlibQuantumMachineLearning.Papers.CVQNN18.blockMat Mxx Mxp Mpx Mpp ↔\n        ∀ (i j : Fin (N + 1)),\n          Mxx (i + 1) (j + 1) = Mxx i j ∧\n            Mxp (i + 1) (j + 1) = Mxp i j ∧ Mpx (i + 1) (j + 1) = Mpx i j ∧ Mpp (i + 1) (j + 1) = Mpp i j)",
+          "note": "Exact equivalence [M, T oplus T] = 0 <=> block-circulant/Toeplitz M_uv and generator power closure (Eqs. (B4)–(B10))."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "2ad2d3694b36fc801304f5e08415a05dda337731",
+    "consumer_path": "verification/CVQNN18Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section III.B (PDF p. 6, immediately after Eq. (21)), the paper defines c_i = exp(-r_i) and then writes 'An arbitrary positive scaling c_i can thus be achieved by taking r_i = log(c_i)', omitting the minus sign. Taking r_i = log(c_i) yields scaling exp(-log(c_i)) = 1 / c_i != c_i for every c_i > 0 with c_i != 1; the correct squeezing parameter is r_i = -log(c_i).",
+      "source": {
+        "locator": "Section III.B, paragraph after Eq. (21), PDF p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1806.06871v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Since S(r_i) scales x_i by c_i = exp(-r_i), solving exp(-r_i) = c_i gives r_i = -log(c_i), whereas r_i = log(c_i) gives exp(-r_i) = c_i^{-1} (e.g., at c = 2, 1/2 != 2)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQNN18/SymplecticLayersAndEmbedding.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.erratum_e001_squeezing_log_sign_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQNN18/SymplecticLayersAndEmbedding.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.classical_layer_svd_embedding"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Witness confirming erratum e001 on squeezing parameter sign r_i = -log(c_i).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQNN18.erratum_e001_squeezing_log_sign_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",
+          "statement": "theorem erratum_e001_squeezing_log_sign_witness : ∀ {c : ℝ}, 0 < c → c ≠ 1 → Real.exp (- -Real.log c) = c ∧ Real.exp (-Real.log c) = c⁻¹ ∧ Real.exp (-Real.log c) ≠ c",
+          "note": "Proves exp(-(-log c)) = c whereas printed r = log c gives exp(-log c) = c^{-1} != c for every c > 0, c != 1."
+        }
+      ]
+    }
+  ]
+}

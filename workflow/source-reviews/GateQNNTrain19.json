@@ -1,0 +1,98 @@
+{
+  "track": "A10",
+  "arxiv_id": "1909.01048v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1909.01048v1",
+    "version": "v1",
+    "sha256": "5258624cf10b4e51da6a3e7d1b21eb62dd2a8932fd69b7b924769e2ccdd7a895"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Eqs. (1), (9)-(13), (27)-(28), pp. 5-9",
+      "statement": "The Pauli-exponential gate U(theta) = cos(theta) I - i sin(theta) X (Eq. (1) with P = X) is exactly unitary and commutes with its own generator X, while the Pauli-Z reflection flips the sign of the angle; the per-round readout loss L = 1 - l y for binary label l in {-1, 1} and measured readout y in [-1, 1] lies in [0, 2] and vanishes exactly when y = l; the layered gate product composes associatively along the linear transition recursion.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.eq1_eq13_gate_model_and_loss",
+          "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+          "statement": "theorem eq1_eq13_gate_model_and_loss : ∀ {d : ℕ},\n  (∀ (θ : ℝ),\n      (QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ =\n          1 ∧\n        QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliX *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ =\n            QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliX ∧\n          QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliZ *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate θ =\n            QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliExpGate (-θ) *\n              QatlibQuantumMachineLearning.Papers.GateQNNTrain19.pauliZ) ∧\n    (∀ (y l : ℝ),\n        -1 ≤ y →\n          y ≤ 1 →\n            l = 1 ∨ l = -1 →\n              0 ≤ QatlibQuantumMachineLearning.Papers.GateQNNTrain19.roundLoss y l ∧\n                QatlibQuantumMachineLearning.Papers.GateQNNTrain19.roundLoss y l ≤ 2 ∧\n                  (QatlibQuantumMachineLearning.Papers.GateQNNTrain19.roundLoss y l = 0 ↔ y = l)) ∧\n      ∀ (U₀ U₁ U₂ : Matrix (Fin d) (Fin d) ℂ) (x₀ : Matrix (Fin d) (Fin 1) ℂ), U₂ * (U₁ * (U₀ * x₀)) = U₂ * U₁ * U₀ * x₀",
+          "note": "Exact Pauli-exp gate unitarity, X-commutation and Z-reflection identities, readout loss range/zero criterion, and layered product associativity (Eqs. (1), (9)-(13), (27)-(28))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Proposition 1 and Theorems 1-2, Eqs. (23), (47)-(57)",
+      "statement": "Every arc of the chain environmental graph strictly increases the vertex index, so the graph has no nontrivial directed cycle and 0, 1, ..., L is a topological order (Proposition 1); the transition x -> U x is linear (Theorem 1); the recurrent unrolling H_{t+1} = W H_t and the backward error recursion delta_t = (D_0 W)^T delta_{t+1} admit the exact closed forms H_r = W^r H_0 and delta_nu = ((D_0 W)^T)^n delta_L (Theorem 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.prop1_thm1_dag_and_linear_transition",
+          "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+          "statement": "theorem prop1_thm1_dag_and_linear_transition : (∀ (L : ℕ), ∀ s ∈ QatlibQuantumMachineLearning.Papers.GateQNNTrain19.chainArcs L, ↑s.1 < ↑s.2) ∧\n  ∀ {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) (a b : ℂ) (x y : Matrix (Fin d) (Fin 1) ℂ),\n    U * (a • x + b • y) = a • (U * x) + b • (U * y)",
+          "note": "Chain arcs strictly increase the vertex index (DAG / topological order) and the transition x -> U x is linear (Proposition 1, Theorem 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.thm2_rqnn_unrolling_and_backward",
+          "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+          "statement": "theorem thm2_rqnn_unrolling_and_backward : ∀ {d : ℕ} (W D₀ : Matrix (Fin d) (Fin d) ℂ) (H₀ δ_L : Matrix (Fin d) (Fin 1) ℂ),\n  (∀ (r : ℕ), (fun H => W * H)^[r] H₀ = W ^ r * H₀) ∧\n    ∀ (n : ℕ), (fun δ => (D₀ * W).transpose * δ)^[n] δ_L = (D₀ * W).transpose ^ n * δ_L",
+          "note": "Exact closed forms of the recurrent forward unrolling and backward error recursion (Theorem 2, Eqs. (47)-(57))."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Theorems 3-4, Lemma 1 and Algorithm 2, Sections 5.1-5.2, Eqs. (111)-(117)",
+      "statement": "Lemma 1 charges only the O(|S|) gate-parameter updates; under central finite differences over L gate parameters plus R loss measurement rounds one training step costs exactly 2L + R circuit evaluations. The recurrent update of Eqs. (111)-(112), theta_{r+1} = theta_r - lambda sum_{k=1}^r g_k, accumulates past-round gradients and need not descend the current-round loss (counterexample L_1(theta) = theta^2, L_2 = 1/2, theta_0 = 1 gives g_1 = 2, g_2 = 0, omega_2 = 2 lambda, yet L_2(theta_0 - omega_2) = L_2(theta_0) = 1/2), whereas the exact quadratic descent identity L(theta - lambda g) = L(theta) - lambda (1 - lambda) g^2 <= L(theta) holds for L(theta) = theta^2, g = 2 theta and 0 < lambda <= 1.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.thm3_thm4_lemma1_step_cost_and_descent_audit",
+          "module": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.GateModelAndTraining",
+          "statement": "theorem thm3_thm4_lemma1_step_cost_and_descent_audit : (∀ (L R : ℕ), QatlibQuantumMachineLearning.Papers.GateQNNTrain19.paramSweepCost L R = 2 * L + R) ∧\n  (∀ (θ₀ lr : ℝ),\n      0 < lr →\n        have L₁ := fun θ => θ ^ 2;\n        have L₂ := fun x => 1 / 2;\n        have g₁ := 2 * θ₀;\n        have g₂ := 0;\n        have ω₂ := lr * (g₁ + g₂);\n        L₁ θ₀ = θ₀ ^ 2 ∧ g₂ = 0 ∧ L₂ (θ₀ - ω₂) = L₂ θ₀ ∧ L₂ θ₀ = 1 / 2) ∧\n    ∀ (θ lr : ℝ),\n      0 < lr →\n        lr ≤ 1 →\n          have L := fun θ => θ ^ 2;\n          have g := 2 * θ;\n          L (θ - lr * g) = L θ - lr * (1 - lr) * g ^ 2 ∧ L θ - lr * (1 - lr) * g ^ 2 ≤ L θ",
+          "note": "Exact 2L + R sweep cost, erratum e001 counterexample for Eqs. (111)-(117), and the corrected quadratic descent identity."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "55d2e21ca2cad636b05e0d363e684c9f71421e4d",
+    "consumer_path": "verification/GateQNNTrain19Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Eqs. (111)-(112) (and (117)) update every gate parameter by theta_{r+1} = theta_r - lambda sum_{k=1}^r g_k, accumulating the gradients of all past measurement rounds. Theorem 4 calls this backpropagation an optimal learning in the sense of gradient descent, but the accumulated step is not a gradient step on the current-round loss and need not decrease it.",
+      "source": {
+        "locator": "Section 5.2, Algorithm 2 Step 5, Eqs. (111)-(117), PDF pp. 23-24",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1909.01048v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "With L_1(theta) = theta^2, L_2 = 1/2, theta_0 = 1: g_1 = 2, g_2 = 0, omega_2 = 2 lambda, so theta_2 = theta_0 - omega_2 while L_2(theta_2) = L_2(theta_0) = 1/2; the current-round loss does not strictly decrease."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/GateQNNTrain19/GateModelAndTraining.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.GateQNNTrain19.thm3_thm4_lemma1_step_cost_and_descent_audit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

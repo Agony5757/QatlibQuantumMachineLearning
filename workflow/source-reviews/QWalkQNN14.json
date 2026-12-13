@@ -1,0 +1,92 @@
+{
+  "track": "A10",
+  "arxiv_id": "1404.0159v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1404.0159v1",
+    "version": "v1",
+    "sha256": "0b408d962728aaff00a03c50d39b99e86b1d791f5a0d6d2745b479a91ce62546"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section IV A, Eqs. (9)–(11), p. 5",
+      "statement": "The normalized neural firing probability Eq. (9) lies in [0, 1] for N >= 2; the neuron-updating coin Eq. (10) satisfies C_upd(p)^dagger C_upd(p) = !![1, 1-2p; 1-2p, 1] and is unitary iff p = 1/2 (failing unitarity for all p != 1/2), in contrast to the standard biased Hadamard coin Eq. (11) which is unitary for all 0 <= p <= 1.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq9_to_eq11_coin_unitarity_dichotomy",
+          "module": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.HypercubeStochasticQWalk",
+          "statement": "theorem eq9_to_eq11_coin_unitarity_dichotomy : ∀ (N : ℕ),\n  2 ≤ N →\n    ∀ (S : ℝ),\n      -↑(N - 1) ≤ S →\n        S ≤ ↑(N - 1) →\n          ∀ (p : ℝ),\n            0 ≤ p →\n              p ≤ 1 →\n                have p_fire := (S + ↑(N - 1)) / (2 * ↑(N - 1));\n                (0 ≤ p_fire ∧ p_fire ≤ 1) ∧\n                  (QatlibQuantumMachineLearning.Papers.QWalkQNN14.updateCoin p).conjTranspose *\n                        QatlibQuantumMachineLearning.Papers.QWalkQNN14.updateCoin p =\n                      !![1, ↑(1 - 2 * p); ↑(1 - 2 * p), 1] ∧\n                    ((QatlibQuantumMachineLearning.Papers.QWalkQNN14.updateCoin p).conjTranspose *\n                            QatlibQuantumMachineLearning.Papers.QWalkQNN14.updateCoin p =\n                          1 ↔\n                        p = 1 / 2) ∧\n                      (QatlibQuantumMachineLearning.Papers.QWalkQNN14.biasedHadamardCoin p).conjTranspose *\n                          QatlibQuantumMachineLearning.Papers.QWalkQNN14.biasedHadamardCoin p =\n                        1",
+          "note": "Firing probability bounds Eq. (9), exact coin Gram matrix Eq. (10) iff p = 1/2, and biased Hadamard unitarity Eq. (11)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections II & IV B, Eq. (5), pp. 3, 6",
+      "statement": "The GKLS stochastic quantum walk Lindbladian Eq. (5) preserves trace (Tr(L(rho)) = 0) and Hermiticity for any Hermitian Hamiltonian H and finite jump operators L_k; any isolated sink state |s><s| with zero Hamiltonian couplings and zero outgoing jumps is an exact stationary state L(|s><s|) = 0 with exact instantaneous inflow gamma * sum_{k : dst k = s} rho_{src k, src k}.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq5_gkls_trace_hermiticity_and_sink_stationarity",
+          "module": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.HypercubeStochasticQWalk",
+          "statement": "theorem eq5_gkls_trace_hermiticity_and_sink_stationarity : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype α] [inst_1 : Fintype ι] [inst_2 : DecidableEq α] (κ γ : ℝ)\n  (H : Matrix α α ℂ),\n  H.conjTranspose = H →\n    ∀ (L : ι → Matrix α α ℂ) (ρ : Matrix α α ℂ) (s : α),\n      (∀ (j : α), H s j = 0 ∧ H j s = 0) →\n        ∀ (src dst : ι → α),\n          (∀ (k : ι), src k ≠ s) →\n            (QatlibQuantumMachineLearning.Papers.QWalkQNN14.gklsGen κ γ H L ρ).trace = 0 ∧\n              (ρ.conjTranspose = ρ →\n                  (QatlibQuantumMachineLearning.Papers.QWalkQNN14.gklsGen κ γ H L ρ).conjTranspose =\n                    QatlibQuantumMachineLearning.Papers.QWalkQNN14.gklsGen κ γ H L ρ) ∧\n                QatlibQuantumMachineLearning.Papers.QWalkQNN14.gklsGen κ γ H\n                      (fun k => QatlibQuantumMachineLearning.Papers.QWalkQNN14.edgeJump (src k) (dst k))\n                      (QatlibQuantumMachineLearning.Papers.QWalkQNN14.basisProj s) =\n                    0 ∧\n                  QatlibQuantumMachineLearning.Papers.QWalkQNN14.gklsGen κ γ H\n                      (fun k => QatlibQuantumMachineLearning.Papers.QWalkQNN14.edgeJump (src k) (dst k)) ρ s s =\n                    ↑γ * ∑ k, if dst k = s then ρ (src k) (src k) else 0",
+          "note": "Exact GKLS trace/Hermiticity preservation, isolated sink stationarity, and sink inflow rate Eq. (5)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV B–C, Figs. 5–6, pp. 6–7",
+      "statement": "On the 3-quron hypercube with initial state 000 and symmetric sinks 011, 101 (Fig. 6), the bit-0/bit-1 swap automorphism fixes 000, swaps 011 <-> 101, and preserves Hamming distances and minimum sink distances (forcing equal sink probabilities); confirming erratum e001, the prose rule (strict < on p. 6 col. 1) and displayed formula (non-strict <= on p. 6 col. 2) disagree on equal-distance adjacent vertices 001 <-> 011 in the Fig. 5 network.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.fig5_fig6_hypercube_symmetry_and_erratum_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.HypercubeStochasticQWalk",
+          "statement": "theorem fig5_fig6_hypercube_symmetry_and_erratum_e001 : have x0 := ![false, false, false];\nhave s1 := ![false, true, true];\nhave s2 := ![true, false, true];\nhave l5 := ![true, false, true];\nhave m5 := ![true, true, true];\nhave u5 := ![false, false, true];\nhave v5 := ![false, true, true];\n(QatlibQuantumMachineLearning.Papers.QWalkQNN14.hammingDist x0 s1 = 2 ∧\n    QatlibQuantumMachineLearning.Papers.QWalkQNN14.hammingDist x0 s2 = 2) ∧\n  (∀ (x : Fin 3 → Bool),\n      QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 (QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 x) =\n        x) ∧\n    (QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 x0 = x0 ∧\n        QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 s1 = s2 ∧\n          QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 s2 = s1) ∧\n      (∀ (x y : Fin 3 → Bool),\n          QatlibQuantumMachineLearning.Papers.QWalkQNN14.hammingDist\n              (QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 x)\n              (QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 y) =\n            QatlibQuantumMachineLearning.Papers.QWalkQNN14.hammingDist x y) ∧\n        (∀ (x : Fin 3 → Bool),\n            QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist s1 s2\n                (QatlibQuantumMachineLearning.Papers.QWalkQNN14.swap01 x) =\n              QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist s1 s2 x) ∧\n          QatlibQuantumMachineLearning.Papers.QWalkQNN14.hammingDist u5 v5 = 1 ∧\n            QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 u5 = 1 ∧\n              QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 v5 = 1 ∧\n                ¬QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 v5 <\n                      QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 u5 ∧\n                  QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 v5 ≤\n                      QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 u5 ∧\n                    QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 u5 ≤\n                      QatlibQuantumMachineLearning.Papers.QWalkQNN14.minSinkDist l5 m5 v5",
+          "note": "Fig. 6 hypercube bit-swap symmetry proof and Fig. 5 edge-convention mismatch confirming erratum e001."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "bbd3b01dcd2e24b77b0576389526b0829aa45e49",
+    "consumer_path": "verification/QWalkQNN14Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section IV B (p. 6), the prose states 'If both vertices sharing an edge have the same distance to a sink, no jump operator is attributed to that edge' (strict inequality <), whereas the displayed set definition of i -> j on p. 6 col. 2 writes min[d_H(j, l), d_H(j, m)] <= min[d_H(i, l), d_H(i, m)] (non-strict <=). On the paper's Fig. 5 3-quron hypercube (sinks l = 101, m = 111), adjacent vertices 001 and 011 have equal minimum distance 1 to {101, 111}, yielding 0 jumps under the prose rule vs bidirectional jumps 001 <-> 011 under the displayed formula.",
+      "source": {
+        "locator": "Section IV B, PDF p. 6 (col. 1 prose vs col. 2 displayed definition of i -> j)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1404.0159v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Decided explicitly on Fin 3 -> Bool: d_H(001, 011) = 1 and minSinkDist 101 111 001 = minSinkDist 101 111 011 = 1, satisfying <= in both directions while failing strict <."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QWalkQNN14/HypercubeStochasticQWalk.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.fig5_fig6_hypercube_symmetry_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

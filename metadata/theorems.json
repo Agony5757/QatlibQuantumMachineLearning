@@ -2218,6 +2218,70 @@
     "statement": "theorem theorem5_prop2_finite_shot_certificate : (∀ (K : ℕ) (C : Fin K) (ε ζ : ℝ) (ŷ_σ y_σ y_ρ : Fin K → ℝ),\n    (∀ (k : Fin K), |ŷ_σ k - y_σ k| ≤ ζ) →\n      (∀ (k : Fin K), Real.exp (-ε) * y_σ k ≤ y_ρ k ∧ y_ρ k ≤ Real.exp ε * y_σ k) →\n        (∀ (k : Fin K), k ≠ C → Real.exp (2 * ε) * (ŷ_σ k + ζ) < ŷ_σ C - ζ) → ∀ (k : Fin K), k ≠ C → y_ρ k < y_ρ C) ∧\n  (∀ (K : ℕ) (N ζ β : ℝ) (p_bad : Fin K → ℝ),\n      0 < K →\n        0 < ζ →\n          β < 1 →\n            (∀ (k : Fin K), p_bad k ≤ 2 * Real.exp (-2 * N * ζ ^ 2)) →\n              1 / (2 * ζ ^ 2) * Real.log (2 * ↑K / (1 - β)) ≤ N →\n                β ≤ 1 - 2 * ↑K * Real.exp (-2 * N * ζ ^ 2) ∧\n                  1 - 2 * ↑K * Real.exp (-2 * N * ζ ^ 2) ≤ 1 - ∑ k, p_bad k) ∧\n    ∀ (K : ℕ) (N ζ : ℝ), 2 ≤ K → 1 - 2 * ↑K * Real.exp (-2 * N * ζ ^ 2) < 1 - 2 * Real.exp (-2 * N * ζ ^ 2)",
     "statement_sha256": "ca870ccabc1f9c1e6eb4ceeb5d2936b28f5f04b2b3896815c77a94206d7cc256"
   },
+  "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.eq6_single_qubit_shot_mse_chebyshev_and_nondeterminism": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticMapQRC26/FiniteSamplingAndDegree.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.FiniteSamplingAndDegree",
+    "note": "**Section VII.C Eq. (6) (p. 8): Exact finite-shot Pauli-`X` MSE, Chebyshev tail, and RMS vs. deterministic gap.**\nFor `M ≥ 1` i.i.d. Pauli-`X` shots with `Pr(+1) = p ∈ [0, 1]` and mean `μ = 2p - 1`:\n(i) Unbiasedness: `E[X̄] = μ`;\n(ii) Exact MSE: `E[(X̄ - μ)²] = (1 - μ²) / M ≤ 1 / M` (matching `Δ(X) = √((1 - μ²)/M)`);\n(iii) Chebyshev tail: for every `t > 0`, the total probability of shot sequences with `|X̄(s) - μ| ≥ t`\n      is at most `((1 - μ²) / M) / t² ≤ 1 / (M t²)`;\n(iv) Non-deterministic boundary: whenever `0 < p < 1`, the all-`+1` realization `s* = fun _ => true`\n     occurs with strictly positive probability `p^M > 0` and has error `|X̄(s*) - μ| = 2(1 - p) > 0`\n     independent of `M`, showing that Eq. (6)'s `O(1/√M)` is an RMS/statistical bound rather than a\n     deterministic worst-case guarantee.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ChaoticMapQRC26"
+      }
+    ],
+    "statement": "theorem eq6_single_qubit_shot_mse_chebyshev_and_nondeterminism : ∀ (M : ℕ),\n  0 < M →\n    ∀ (p t : ℝ),\n      0 ≤ p →\n        p ≤ 1 →\n          0 < t →\n            have μ := 2 * p - 1;\n            QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotExpect p\n                  QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotMean =\n                μ ∧\n              (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotExpect p fun s =>\n                    (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotMean s - μ) ^ 2) =\n                  (1 - μ ^ 2) / ↑M ∧\n                (1 - μ ^ 2) / ↑M ≤ 1 / ↑M ∧\n                  ∑ s with t ≤ |QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotMean s - μ|,\n                        ∏ k, QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotProb p (s k) ≤\n                      (1 - μ ^ 2) / ↑M / t ^ 2 ∧\n                    (0 < p →\n                      p < 1 →\n                        0 < ∏ k, QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotProb p ((fun x => true) k) ∧\n                          |(QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.shotMean fun x => true) - μ| =\n                            2 * (1 - p))",
+    "statement_sha256": "20f9bcf6158cd1aaef70f28681df52eadba2b7150149f6d5bf90a3e2609170aa"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.eq7_to_eq10_readout_propagation_and_shot_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticMapQRC26/FiniteSamplingAndDegree.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.FiniteSamplingAndDegree",
+    "note": "**Section VII.C Eqs. (7)–(10) & p. 9: Vector feature error, Cauchy–Schwarz propagation, and shot bound.**\nFor `d = n_I + n_H` readout qubits with Pauli-`X` expectations `μ : Fin d → ℝ` (`|μ i| ≤ 1`),\n`M ≥ 1` shots per observable, readout matrix `W : Matrix (Fin r) (Fin d) ℝ` with operator 2-norm\nbound `C_W ≥ 0` (`∀ v, vecNorm2 (W *ᵥ v) ≤ C_W * vecNorm2 v`), and scalar readout `w : Fin d → ℝ`:\n(i) Exact ℓ₂ norm of the standard-error vector `m_Δ i = √((1 - (μ i)²) / M)`:\n    `vecNorm2 m_Δ = √(∑_i (1 - (μ i)²) / M) ≤ √(d / M)`;\n(ii) Scalar Cauchy–Schwarz (Eq. (10)): `|∑_i w i * v i| ≤ vecNorm2 w * vecNorm2 v`;\n(iii) Matrix propagation (Eq. (10)): `vecNorm2 (W *ᵥ m_Δ) ≤ C_W * √(d / M)`;\n(iv) Corrected shot requirement: for every `ε > 0`, `(d : ℝ) * C_W ^ 2 / ε ^ 2 ≤ (M : ℝ)` implies\n     `vecNorm2 (W *ᵥ m_Δ) ≤ ε`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ChaoticMapQRC26"
+      }
+    ],
+    "statement": "theorem eq7_to_eq10_readout_propagation_and_shot_bound : ∀ {r d : ℕ} (M : ℕ),\n  0 < M →\n    ∀ (μ : Fin d → ℝ),\n      (∀ (i : Fin d), |μ i| ≤ 1) →\n        ∀ (w : Fin d → ℝ) (W : Matrix (Fin r) (Fin d) ℝ) (CW ε : ℝ),\n          0 ≤ CW →\n            (∀ (v : Fin d → ℝ),\n                QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 (W.mulVec v) ≤\n                  CW * QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 v) →\n              0 < ε →\n                have mΔ := fun i => QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.stdErr M (μ i);\n                QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 mΔ = √(∑ i, (1 - μ i ^ 2) / ↑M) ∧\n                  QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 mΔ ≤ √(↑d / ↑M) ∧\n                    (∀ (v : Fin d → ℝ),\n                        |∑ i, w i * v i| ≤\n                          QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 w *\n                            QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 v) ∧\n                      QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 (W.mulVec mΔ) ≤ CW * √(↑d / ↑M) ∧\n                        (↑d * CW ^ 2 / ε ^ 2 ≤ ↑M →\n                          QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.vecNorm2 (W.mulVec mΔ) ≤ ε)",
+    "statement_sha256": "2ed2e3edd3fa23769441f7b8109d89e0866255055dee325a85db5cc87c5974fa"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.errata_e001_e002_page9_missing_squares": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticMapQRC26/FiniteSamplingAndDegree.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.FiniteSamplingAndDegree",
+    "note": "**Confirmed Errata `e001` & `e002` (Section VII.C, p. 9)**:\n(i) **`e001` (missing square in `1 - ⟨X_i⟩`)**: p. 9 prints\n    `‖m_Δ‖₂ = √(∑_i (1 - ⟨X_i⟩) / M) ≤ √((n_I + n_H)/M)` instead of `1 - ⟨X_i⟩²`. At `d = 1`,\n    `⟨X₁⟩ = -1` (an exact `|-⟩` eigenstate of `X`), the true standard error is `√((1 - (-1)²)/M) = 0`,\n    whereas the printed formula gives `√((1 - (-1))/M) = √(2/M) > √(1/M)` for every `M ≥ 1`,\n    violating the immediately stated bound `≤ √(1/M)`.\n(ii) **`e002` (missing square in `(n_I + n_H) ‖W‖₂ / ε² ≤ M`)**: p. 9 omits the square on `‖W‖₂`\n     in the shot-number threshold. At `d = 1`, `‖W‖₂ = 10`, `ε = 1`, `M = 10` satisfies the printed\n     condition `1 * 10 / 1² ≤ 10`, yet `‖W‖₂ √(d / M) = 10 / √10 > 1 = ε` (strictly violating Eq. (10);\n     the true threshold is `1 * 10² / 1² = 100`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ChaoticMapQRC26"
+      }
+    ],
+    "statement": "theorem errata_e001_e002_page9_missing_squares : ∀ (M : ℕ),\n  0 < M →\n    (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.stdErr M (-1) = 0 ∧\n        √((1 - -1) / ↑M) = √(2 / ↑M) ∧ √(1 / ↑M) < √((1 - -1) / ↑M)) ∧\n      1 * 10 / 1 ^ 2 ≤ 10 ∧ 1 < 10 * √(1 / 10) ∧ 1 * 10 ^ 2 / 1 ^ 2 = 100",
+    "statement_sha256": "b8ca580d37b3cba6256e436799ae40a79b54e3bf92330f779718d4260d3afe7b"
+  },
+  "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.sec6A_iterated_polynomial_degree_and_logistic_expansion": {
+    "file": "QatlibQuantumMachineLearning/Papers/ChaoticMapQRC26/FiniteSamplingAndDegree.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.FiniteSamplingAndDegree",
+    "note": "**Section VI.A (p. 5): Exact degree `μ^k` of `k`-fold polynomial iterates and 2-step logistic map.**\n(i) For any real polynomial `P : Polynomial ℝ` with `P.natDegree = μ ≥ 1` and any `k : ℕ`,\n    `(polyIterate P k).natDegree = μ ^ k` (pure polynomial-degree induction, separate from the\n    empirical `n*_rep = μ_max` hypothesis).\n(ii) For the logistic map `P_r(x) = r x (1 - x)` with `r ≠ 0`:\n     `P_r.natDegree = 2`, `(polyIterate (logisticPoly r) k).natDegree = 2 ^ k`, and the 2-step\n     iterate satisfies the exact expansion printed on p. 5:\n     `P_r(P_r(x)) = -r³ x⁴ + 2 r³ x³ - r²(1 + r) x² + r² x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ChaoticMapQRC26"
+      }
+    ],
+    "statement": "theorem sec6A_iterated_polynomial_degree_and_logistic_expansion : ∀ (P : Polynomial ℝ) (μ k : ℕ),\n  P.natDegree = μ →\n    1 ≤ μ →\n      ∀ (r : ℝ),\n        r ≠ 0 →\n          (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.polyIterate P k).natDegree = μ ^ k ∧\n            (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.logisticPoly r).natDegree = 2 ∧\n              (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.polyIterate\n                      (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.logisticPoly r) k).natDegree =\n                  2 ^ k ∧\n                ∀ (x : ℝ),\n                  Polynomial.eval x\n                      (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.polyIterate\n                        (QatlibQuantumMachineLearning.Papers.ChaoticMapQRC26.logisticPoly r) 2) =\n                    -r ^ 3 * x ^ 4 + 2 * r ^ 3 * x ^ 3 - r ^ 2 * (1 + r) * x ^ 2 + r ^ 2 * x",
+    "statement_sha256": "beb8ae535bc4258c1828c3742fa7a599fe98a2e9dd6ae1771b5a3a94ff707b62"
+  },
   "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.amplitude_damping_kraus_nonunital_and_contraction": {
     "file": "QatlibQuantumMachineLearning/Papers/ChaoticQRC25/SynchronizationAndJacobian.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ChaoticQRC25.SynchronizationAndJacobian",

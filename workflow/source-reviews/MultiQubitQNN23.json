@@ -1,0 +1,104 @@
+{
+  "track": "A10",
+  "arxiv_id": "2105.02756v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2105.02756v2",
+    "version": "v2",
+    "sha256": "5fed6e1a0719a1a1f86ec8669cb7cc37d78d4cde053af1fc6e811bdc5243bdfe"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Results, Eqs. (1)–(4), (10)–(11), pp. 2, 4",
+      "statement": "The quantum perceptron activation f(x) = (1/2)(1 + x / sqrt(1 + x^2)) satisfies 0 < f(x) < 1, f(x) > 1/2 iff x > 0, and 1 - f(x) = f(-x). For the Ising Hamiltonian H(x, Omega) = (1/2)(x sigma_z + Omega sigma_x) (Omega > 0, sigma_z = diag(-1, 1)), |Phi(x/Omega)> = sqrt(1 - f(x/Omega))|0> + sqrt(f(x/Omega))|1> (Eq. (4)) is an exact eigenstate with eigenvalue (1/2)sqrt(x^2 + Omega^2), and the perceptron unitary satisfies U^dagger sigma_z U = (1 - 2 f(x)) sigma_z + 2 sqrt(f(x)(1 - f(x))) sigma_x (Eq. (11)), giving excitation probability (1/2)(1 + <0|U^dagger sigma_z U|0>) = f(x) (Eq. (10)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.eq1_to_eq11_perceptron_eigenstate_and_heisenberg",
+          "module": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.MultiQubitPotentials",
+          "statement": "theorem eq1_to_eq11_perceptron_eigenstate_and_heisenberg : ∀ (x Ω : ℝ),\n  0 < Ω →\n    (0 < QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x ∧\n        QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x < 1) ∧\n      (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x > 1 / 2 ↔ x > 0) ∧\n        1 - QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x =\n            QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation (-x) ∧\n          (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronHam x Ω).mulVec\n                (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.eigenState (x / Ω)) =\n              (1 / 2 * √(x ^ 2 + Ω ^ 2)) • QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.eigenState (x / Ω) ∧\n            (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronGate x).transpose *\n                  QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronGate x =\n                1 ∧\n              (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronGate x).transpose *\n                      QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.pauliZ *\n                    QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronGate x =\n                  (1 - 2 * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x) •\n                      QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.pauliZ +\n                    (2 *\n                        √(QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x *\n                            (1 - QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x))) •\n                      QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.pauliX ∧\n                1 / 2 *\n                    (1 +\n                      ((QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronGate x).transpose *\n                            QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.pauliZ *\n                          QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.perceptronGate x)\n                        0 0) =\n                  QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.activation x",
+          "note": "Exact activation bounds, Ising eigenstate verification (Eq. (4)), unitary orthogonality, 2x2 Heisenberg identity (Eq. (11)), and readout probability f(x) (Eq. (10))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Results, Eqs. (12), (14)–(18), (22), Figs. 2–3, pp. 4–6",
+      "statement": "Without multi-qubit cross terms, no affine potential separates XOR (Eqs. (14)–(17)) or 3-bit primality (Fig. 2(c), LSB encoding A = a_1 + 2a_2 + 4a_3). Adding w_m sigma_1^z sigma_2^z (Eqs. (12), (22)) realizes XOR and the CNOT truth table, and adding w_m sigma_2^z sigma_3^z (Eq. (18)) realizes 3-bit primality via 2a_2 + a_3 - 2a_2 a_3 + a_1 > 1 in both {0, 1} bit and {-1, +1} Pauli spin conventions.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.eq12_to_eq22_xor_and_cnot_representability",
+          "module": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.MultiQubitPotentials",
+          "statement": "theorem eq12_to_eq22_xor_and_cnot_representability : (∀ (w₁ w₂ b τ : ℝ),\n    ¬∀ (b₁ b₂ : Bool),\n        w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁ +\n                w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂ +\n              b >\n            τ ↔\n          (b₁ != b₂) = true) ∧\n  (∀ (w₁ w₂ b τ : ℝ),\n      ¬∀ (b₁ b₂ : Bool),\n          w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₁ +\n                  w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂ +\n                b >\n              τ ↔\n            (b₁ != b₂) = true) ∧\n    ∀ (b₁ b₂ : Bool),\n      have s₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁;\n      have s₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂;\n      have z₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₁;\n      have z₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂;\n      s₁ + s₂ - 2 * s₁ * s₂ = 1 / 2 - 1 / 2 * (z₁ * z₂) ∧\n        (s₁ > 1 / 2 ↔ b₁ = true) ∧ (s₁ + s₂ - 2 * s₁ * s₂ > 1 / 2 ↔ (b₁ != b₂) = true)",
+          "note": "Affine impossibility for XOR in both {0,1} and {-1,+1} conventions plus explicit cross-term potentials for XOR and CNOT."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.eq18_three_bit_prime_search",
+          "module": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.MultiQubitPotentials",
+          "statement": "theorem eq18_three_bit_prime_search : (∀ (w₁ w₂ w₃ b τ : ℝ),\n    ¬∀ (a₁ a₂ a₃ : Bool),\n        w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal a₁ +\n                  w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal a₂ +\n                w₃ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal a₃ +\n              b >\n            τ ↔\n          QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.isPrime3 a₁ a₂ a₃ = true) ∧\n  (∀ (w₁ w₂ w₃ b τ : ℝ),\n      ¬∀ (a₁ a₂ a₃ : Bool),\n          w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin a₁ +\n                    w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin a₂ +\n                  w₃ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin a₃ +\n                b >\n              τ ↔\n            QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.isPrime3 a₁ a₂ a₃ = true) ∧\n    ∀ (a₁ a₂ a₃ : Bool),\n      have s₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal a₁;\n      have s₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal a₂;\n      have s₃ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal a₃;\n      have z₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin a₁;\n      have z₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin a₂;\n      have z₃ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin a₃;\n      2 * s₂ + s₃ - 2 * s₂ * s₃ + s₁ = 1 / 2 * z₁ + 1 / 2 * z₂ + 3 / 2 - 1 / 2 * (z₂ * z₃) ∧\n        (2 * s₂ + s₃ - 2 * s₂ * s₃ + s₁ > 1 ↔\n          QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.isPrime3 a₁ a₂ a₃ = true)",
+          "note": "Affine impossibility for 3-bit primality (via 1+6 = 2+5) plus explicit bit and Pauli potentials matching Fig. 2(c)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Results, Eqs. (23)–(25), Figs. 5–6, pp. 6–8",
+      "statement": "Toffoli y_3 = s_3 xor (s_1 and s_2) is not linearly separable without multi-qubit terms; in the {0, 1} bit convention, Eq. (23) with s_1 s_2 s_3 realizes Toffoli exactly (whereas in {-1, +1} spin convention without pairwise terms, z_1 z_2 z_3 alone cannot). For the Fredkin gate (Eqs. (24)–(25), Fig. 6), confirming erratum e001, no potential of the form w_1 u_1 + g(u_2, u_3) — in particular w_31 sigma_1^z + w_32 sigma_2^z + w_33 sigma_3^z + b_3 + w_m sigma_2^z sigma_3^z in either {0, 1} or {-1, +1} convention — can represent y_3 or y_2; adding control-coupled cross terms s_1 s_2, s_1 s_3 realizes the exact Fredkin truth table.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.eq23_toffoli_representability_and_spin_convention",
+          "module": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.MultiQubitPotentials",
+          "statement": "theorem eq23_toffoli_representability_and_spin_convention : (∀ (w₁ w₂ w₃ b τ : ℝ),\n    ¬∀ (b₁ b₂ b₃ : Bool),\n        w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁ +\n                  w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂ +\n                w₃ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₃ +\n              b >\n            τ ↔\n          (b₃ != (b₁ && b₂)) = true) ∧\n  (∀ (b₁ b₂ b₃ : Bool),\n      have s₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁;\n      have s₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂;\n      have s₃ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₃;\n      (s₁ > 1 / 2 ↔ b₁ = true) ∧\n        (s₂ > 1 / 2 ↔ b₂ = true) ∧\n          (s₁ + s₂ + 2 * s₃ - 1 / 2 - 4 * (s₁ * s₂ * s₃) > 1 / 2 ↔ (b₃ != (b₁ && b₂)) = true)) ∧\n    ∀ (w₁ w₂ w₃ b wm τ : ℝ),\n      ¬∀ (b₁ b₂ b₃ : Bool),\n          w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₁ +\n                      w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂ +\n                    w₃ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₃ +\n                  b +\n                wm *\n                  (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₁ *\n                      QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂ *\n                    QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₃) >\n              τ ↔\n            (b₃ != (b₁ && b₂)) = true",
+          "note": "Affine impossibility for Toffoli, explicit {0,1} Eq. (23) witness, and impossibility of {-1,+1} z_1 z_2 z_3 without pairwise terms."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.erratum_e001_eq24_eq25_fredkin_obstruction_and_correction",
+          "module": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.MultiQubitPotentials",
+          "statement": "theorem erratum_e001_eq24_eq25_fredkin_obstruction_and_correction : (∀ (w₁ w₂ w₃ b wm τ : ℝ),\n    ¬∀ (b₁ b₂ b₃ : Bool),\n        w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁ +\n                    w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂ +\n                  w₃ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₃ +\n                b +\n              wm *\n                (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂ *\n                  QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₃) >\n            τ ↔\n          (if b₁ = true then b₂ else b₃) = true) ∧\n  (∀ (w₁ w₂ w₃ b wm τ : ℝ),\n      ¬∀ (b₁ b₂ b₃ : Bool),\n          w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₁ +\n                      w₂ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂ +\n                    w₃ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₃ +\n                  b +\n                wm *\n                  (QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂ *\n                    QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₃) >\n              τ ↔\n            (if b₁ = true then b₂ else b₃) = true) ∧\n    (∀ (w₁ τ : ℝ) (g : Bool → Bool → ℝ),\n        ¬∀ (b₁ b₂ b₃ : Bool),\n            w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁ + g b₂ b₃ > τ ↔\n              (if b₁ = true then b₂ else b₃) = true) ∧\n      (∀ (w₁ τ : ℝ) (g : Bool → Bool → ℝ),\n          ¬∀ (b₁ b₂ b₃ : Bool),\n              w₁ * QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁ + g b₂ b₃ > τ ↔\n                (if b₁ = true then b₃ else b₂) = true) ∧\n        ∀ (b₁ b₂ b₃ : Bool),\n          have s₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₁;\n          have s₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₂;\n          have s₃ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToReal b₃;\n          have z₁ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₁;\n          have z₂ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₂;\n          have z₃ := QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.bitToSpin b₃;\n          s₂ + s₁ * s₃ - s₁ * s₂ = 1 / 2 + (z₂ + z₃) / 4 + (z₁ * z₃ - z₁ * z₂) / 4 ∧\n            s₃ + s₁ * s₂ - s₁ * s₃ = 1 / 2 + (z₂ + z₃) / 4 + (z₁ * z₂ - z₁ * z₃) / 4 ∧\n              (s₁ > 1 / 2 ↔ b₁ = true) ∧\n                (s₂ + s₁ * s₃ - s₁ * s₂ > 1 / 2 ↔ (if b₁ = true then b₃ else b₂) = true) ∧\n                  (s₃ + s₁ * s₂ - s₁ * s₃ > 1 / 2 ↔ (if b₁ = true then b₂ else b₃) = true)",
+          "note": "General additive-in-control obstruction refuting Eqs. (24)–(25) for Fredkin in both {0,1} and {-1,+1} conventions (erratum e001), plus explicit control-coupled corrections for y_2 and y_3."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "afc79279e9443c018184495be96a0bc780c8a82f",
+    "consumer_path": "verification/MultiQubitQNN23Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Eqs. (24)–(25) (p. 7) and Fig. 6(b) (p. 8) claim that the Fredkin (Controlled-SWAP) third output y_3 = (if b_1 then b_2 else b_3) is realized by the single-layer potential x_3 = w_31 sigma_1^z + w_32 sigma_2^z + w_33 sigma_3^z + b_3 + w_m sigma_2^z sigma_3^z. In fact, in any potential of the form w_1 u(b_1) + g(b_2, b_3) — including Eqs. (24)–(25) in both {0, 1} bit and {-1, +1} Pauli spin conventions — flipping the control bit b_1 shifts the score by a constant independent of (b_2, b_3), whereas y_3(0,0,1) = 1, y_3(1,0,1) = 0 forces w_1 < 0 and y_3(0,1,0) = 0, y_3(1,1,0) = 1 forces w_1 > 0, a contradiction. The same obstruction affects y_2; control-coupled cross terms (s_1 s_2, s_1 s_3) are required.",
+      "source": {
+        "locator": "Results, Eqs. (24)–(25) and Fig. 6(b), PDF pp. 7–8",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2105.02756v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Linear-inequality contradiction on the four basis inputs 001, 101, 010, 110 in both {0, 1} and {-1, +1} conventions; corrected potentials s_2 + s_1 s_3 - s_1 s_2 and s_3 + s_1 s_2 - s_1 s_3 realize the full 8-row Fredkin truth table."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/MultiQubitQNN23/MultiQubitPotentials.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.MultiQubitQNN23.erratum_e001_eq24_eq25_fredkin_obstruction_and_correction"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

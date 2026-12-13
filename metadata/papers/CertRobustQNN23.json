@@ -1,0 +1,243 @@
+{
+  "id": "CertRobustQNN23",
+  "title": "Certified Robustness of Quantum Classifiers against Adversarial Examples through Quantum Noise",
+  "authors": [
+    "Jhih-Cing Huang",
+    "Yu-Lin Tsai",
+    "Chao-Han Huck Yang",
+    "Cheng-Fang Su",
+    "Chia-Mu Yu",
+    "Pin-Yu Chen",
+    "Sy-Yen Kuo"
+  ],
+  "year": "2023",
+  "venue": "arXiv:2211.00887v2",
+  "arxiv_id": "2211.00887",
+  "doi": "10.48550/arXiv.2211.00887",
+  "cite_key": "CertRobustQNN23",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2211.00887v2",
+    "version": "v2",
+    "sha256": "adf64db88f65fb1d4c067a74c99d38353c2d24798fa3c18c84ae7f0b3569fab8"
+  },
+  "summary": "Links quantum differential privacy under random Pauli-X rotation noise to certified adversarial robustness for quantum classifiers (Lemmas 1 & 3, Proposition 2, Theorems 4–6, Appendix A Eqs. (2)–(6)). Formalizes exact Pauli-X rotation unitarity and true cos^2(theta/2) Born probabilities, audits and repairs three confirmed errata (e001: Appendix A Eq. (2) exceeding 1 at sqrt(2) and lower/upper tan bound swap; e002: X-basis rotation-mixture counterexample to unguarded Lemma 3 and positive score floor c_0 > 0 repair; e003: missing K-class union-bound factor in Theorem 5), and proves Theorems 4 and 6 plus the repaired finite-shot K-class certificate.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 4.1 Lemma 1 & Appendix A Eqs. (2)–(6), pp. 3, 6",
+      "statement": "A single-qubit Pauli-X rotation R_x(theta) is unitary and yields true Born probability cos^2(theta/2) in [0, 1]. By contrast (confirmed erratum e001), Appendix A Eq. (2) writes a linear-in-cos/sin surrogate score that exceeds 1 (evaluating to sqrt(2) > 1 at n = 1, theta = pi/4, y_0 = y_1 = 1) and substitutes the lower bound h_1 where the upper bound h_2 is needed. Under the surrogate Eq. (2) model with corrected upper bound 0 <= tan(theta_i) <= h_2 and y_1 + y_2 = 1, y_1 > (1 + h_2)^n / 2 implies y_tilde_1 > y_tilde_2.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.2 Lemma 3, p. 3",
+      "statement": "Under an explicit positive score floor c_0 > 0 (y_tilde_k(sigma), y_tilde_k(rho) >= c_0) and trace-distance sensitivity |y_tilde_k(rho) - y_tilde_k(sigma)| <= tau_D, the classifier satisfies epsilon-quantum differential privacy exp(-epsilon) y_tilde_k(sigma) <= y_tilde_k(rho) <= exp(epsilon) y_tilde_k(sigma) with epsilon = log(1 + tau_D / c_0). Without such a positive score floor (confirmed erratum e002), Lemma 3 fails: every mixture of Pauli-X rotations leaves |+><+| and |-><-| invariant, so sigma = |+><+| and rho_delta = (1 - delta)|+><+| + delta|-><-| (trace distance delta > 0) have X-basis scores y_tilde_-(sigma) = 0 and y_tilde_-(rho_delta) = delta > 0, ruling out any finite epsilon.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.3 Theorems 4 & 6, pp. 3–4",
+      "statement": "Under simultaneous epsilon-DP for all K classes, the infinite-sampling margin y_tilde_C(sigma) > exp(2 epsilon) max_{k != C} y_tilde_k(sigma) implies C = argmax_k y_tilde_k(rho) (Theorem 4). In the binary case with B = y_tilde_0(sigma) / y_tilde_1(sigma) and epsilon = log(1 + tau_D / c_0), B > exp(2 epsilon) is equivalent to tau_D < (sqrt(B) - 1) c_0, certifying y_tilde_0(rho) > y_tilde_1(rho) (Theorem 6).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4.1 Proposition 2 & Section 4.3 Theorem 5, pp. 3–4",
+      "statement": "On the simultaneous K-class confidence event |y_hat_k(sigma) - y_tilde_k(sigma)| <= zeta for all k in Fin K, the empirical margin y_hat_C(sigma) - zeta > exp(2 epsilon) (y_hat_k(sigma) + zeta) certifies C = argmax_k y_tilde_k(rho). By the K-class union bound over per-class Hoeffding tails 2 exp(-2 N zeta^2), this simultaneous event holds with probability at least 1 - 2 K exp(-2 N zeta^2) >= beta whenever N >= (1 / (2 zeta^2)) log(2 K / (1 - beta)). By contrast (confirmed erratum e003), Theorem 5 omits the factor K and reports 1 - 2 exp(-2 N zeta^2), which strictly overstates the simultaneous K-class confidence for every K >= 2.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.appendixA_eq2_surrogate_audit_and_lemma1",
+      "claims": [
+        "c001"
+      ],
+      "note": "Unitarity and true cos^2(theta/2) Born probability of R_x(theta), sqrt(2) > 1 erratum e001 witness for Eq. (2), and repaired surrogate Lemma 1 with upper bound h_2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.lemma3_xbasis_counterexample_and_floor_repair",
+      "claims": [
+        "c002"
+      ],
+      "note": "X-basis rotation-mixture counterexample confirming erratum e002 and repaired epsilon = log(1 + tau_D / c_0) DP bound under positive score floor c_0 > 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem4_theorem6_dp_certified_robustness",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact K-class infinite-sampling label transfer (Theorem 4) and exact binary certified radius equivalence tau_D < (sqrt(B) - 1) c_0 (Theorem 6)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem5_prop2_finite_shot_certificate",
+      "claims": [
+        "c004"
+      ],
+      "note": "Deterministic confidence-event transfer, exact K-class union bound 1 - 2 K exp(-2 N zeta^2) and sample complexity, plus K >= 2 erratum e003 separation."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix A Eq. (2) models the noisy Born probability under Pauli-X rotations linearly in cos(theta_i) and sin(theta_i) rather than quadratically via cos^2(theta_i/2), sin^2(theta_i/2), and Eqs. (5)–(6) substitute the lower bound h_1 where the upper bound h_2 is needed.",
+      "source": {
+        "locator": "Appendix A, Eqs. (2)–(6), PDF p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2211.00887v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For n = 1, theta = pi/4, y_k(sigma) = y_k(sigma_1) = 1, Eq. (2) evaluates to cos(pi/4)(1 + tan(pi/4)) = sqrt(2) > 1, which cannot be a quantum Born probability (whereas true Tr(|0><0| R_x(theta)|0><0|R_x(theta)^dagger) = cos^2(theta/2) in [0, 1]). Lean-side correction: Proved exact cos^2(theta/2) Born probability for actual R_x(theta) rotations, formalized the sqrt(2) > 1 witness for Eq. (2), and proved the corrected algebraic Lemma 1 under the surrogate model using the upper bound h_2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CertRobustQNN23/RotationNoiseRobustness.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.appendixA_eq2_surrogate_audit_and_lemma1"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Lemma 3 claims epsilon = log(1 + tau_D / t^n) quantum differential privacy for random Pauli-X rotation noise without assuming a positive score floor y_tilde_k(sigma) >= c_0 > 0.",
+      "source": {
+        "locator": "Section 4.2, Lemma 3, PDF p. 3",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2211.00887v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Every Pauli-X rotation R_x(theta) fixes |+><+| and |-><-|, hence any probability mixture of X-rotations fixes both eigenstates. For X-basis measurement {|+><+|, |-><-|} and sigma = |+><+|, rho_delta = (1 - delta)|+><+| + delta|-><-| (trace distance delta > 0), y_tilde_-(sigma) = 0 while y_tilde_-(rho_delta) = delta > 0, so no finite epsilon satisfies y_tilde_-(rho_delta) <= exp(epsilon) y_tilde_-(sigma). Lean-side correction: Proved the exact X-basis rotation-mixture counterexample and formalized the repaired Lemma 3 with epsilon = log(1 + tau_D / c_0) under an explicit positive score floor c_0 > 0."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CertRobustQNN23/RotationNoiseRobustness.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.lemma3_xbasis_counterexample_and_floor_repair"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004"
+      ],
+      "classification": "boundary",
+      "summary": "Theorem 5 states that for a K-multiclass classifier with N samples per class, the certified label holds with probability at least 1 - 2 exp(-2 N zeta^2), omitting the union-bound factor K required for simultaneous concentration across all K classes.",
+      "source": {
+        "locator": "Section 4.3, Theorem 5, PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2211.00887v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For K >= 2 classes, a simultaneous Hoeffding confidence event across all K class estimates has union-bound failure probability 2 K exp(-2 N zeta^2) > 2 exp(-2 N zeta^2), so 1 - 2 K exp(-2 N zeta^2) < 1 - 2 exp(-2 N zeta^2) strictly. Lean-side correction: Formalized exact K-class union-bound confidence 1 - 2 K exp(-2 N zeta^2) and sample complexity N >= (1 / (2 zeta^2)) log(2 K / (1 - beta)), alongside the strict gap for all K >= 2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CertRobustQNN23/RotationNoiseRobustness.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem5_prop2_finite_shot_certificate"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Appendix A surrogate score audit and Lemma 1, Lemma 3 X-basis counterexample and positive-floor DP bound, Theorems 4 and 6 certified robustness and binary radius, and Theorem 5 / Proposition 2 finite-shot K-class certificate.",
+      "boundary": "Formalizes all theoretical lemmas, propositions, and theorems in Sections 4.1–4.3 and Appendix A together with exact witnesses and repairs for e001–e003; Section 5 IBM 7-qubit noise simulations are empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.appendixA_eq2_surrogate_audit_and_lemma1",
+          "coverage": "full",
+          "note": "Exact R_x(theta) Born probability, e001 sqrt(2) > 1 witness, and repaired surrogate Lemma 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.lemma3_xbasis_counterexample_and_floor_repair",
+          "coverage": "full",
+          "note": "Exact X-basis rotation-mixture counterexample e002 and positive-floor epsilon = log(1 + tau_D / c_0) repair."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem4_theorem6_dp_certified_robustness",
+          "coverage": "full",
+          "note": "Exact K-class Theorem 4 transfer and exact binary Theorem 6 radius equivalence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem5_prop2_finite_shot_certificate",
+          "coverage": "full",
+          "note": "Exact deterministic confidence-event transfer, K-class union bound, and e003 separation."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "All bounds are exact finite-sample and non-asymptotic algebraic/probabilistic inequalities without asymptotic scaling theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Single-qubit Pauli-X rotation noise gates R_x(theta), arbitrary finite mixtures of X-rotations, and Z-/X-basis projective measurements.",
+      "boundary": "Formalizes exact single-qubit R_x(theta) unitarity, Born probabilities, and finite X-rotation mixtures; multi-qubit VQC classifier ansatz and amplitude-encoding circuit synthesis (Sec. 2/5) are treated model-agnostically as in Algorithm 1.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.appendixA_eq2_surrogate_audit_and_lemma1",
+          "coverage": "restricted",
+          "note": "Single-qubit R_x(theta) rotation unitary and Born readout formalized; n-qubit tensor circuit left abstract."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.lemma3_xbasis_counterexample_and_floor_repair",
+          "coverage": "full",
+          "note": "Arbitrary finite mixtures of R_x(theta) and X-basis projective measurement formalized."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Finite-shot sampling complexity N >= (1 / (2 zeta^2)) log(2 K / (1 - beta)) for K-class simultaneous confidence beta (Proposition 2 / Theorem 5).",
+      "boundary": "Formalizes the exact K-class Hoeffding union-bound sample complexity inversion assuming per-class Hoeffding tail bounds; the underlying i.i.d. Bernoulli measure-space Hoeffding proof itself is taken as hypothesis.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem5_prop2_finite_shot_certificate",
+          "coverage": "restricted",
+          "note": "Exact K-class union-bound probability and sample-complexity inversion from per-class Hoeffding tail inputs."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "763d15507f230a5bbe1c6d7cc40c1fe3f6c1e908"
+  }
+}

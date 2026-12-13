@@ -1,0 +1,98 @@
+{
+  "track": "A10",
+  "arxiv_id": "2211.00887v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2211.00887v2",
+    "version": "v2",
+    "sha256": "adf64db88f65fb1d4c067a74c99d38353c2d24798fa3c18c84ae7f0b3569fab8"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 4.1 Lemma 1 & Appendix A Eqs. (2)–(6), pp. 3, 6",
+      "statement": "A single-qubit Pauli-X rotation R_x(theta) is unitary and yields true Born probability cos^2(theta/2) in [0, 1]. By contrast (confirmed erratum e001), Appendix A Eq. (2) writes a linear-in-cos/sin surrogate score that exceeds 1 (evaluating to sqrt(2) > 1 at n = 1, theta = pi/4, y_0 = y_1 = 1) and substitutes the lower bound h_1 where the upper bound h_2 is needed. Under the surrogate Eq. (2) model with corrected upper bound 0 <= tan(theta_i) <= h_2 and y_1 + y_2 = 1, y_1 > (1 + h_2)^n / 2 implies y_tilde_1 > y_tilde_2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.appendixA_eq2_surrogate_audit_and_lemma1",
+          "module": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.RotationNoiseRobustness",
+          "statement": "theorem appendixA_eq2_surrogate_audit_and_lemma1 : (∀ (θ : ℝ),\n    (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ =\n        1 ∧\n      (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.proj0 *\n                (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ *\n                    QatlibQuantumMachineLearning.Papers.CertRobustQNN23.proj0 *\n                  (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ).conjTranspose)).trace.re =\n          Real.cos (θ / 2) ^ 2 ∧\n        0 ≤ Real.cos (θ / 2) ^ 2 ∧ Real.cos (θ / 2) ^ 2 ≤ 1) ∧\n  ((QatlibQuantumMachineLearning.Papers.CertRobustQNN23.eq2Surrogate 1 (fun x => Real.pi / 4) 1 fun x => 1) = √2 ∧\n      1 < QatlibQuantumMachineLearning.Papers.CertRobustQNN23.eq2Surrogate 1 (fun x => Real.pi / 4) 1 fun x => 1) ∧\n    ∀ (n : ℕ) (θ : Fin n → ℝ) (h₂ y1_0 y2_0 : ℝ) (y1 y2 : Fin n → ℝ),\n      (∀ (i : Fin n), 0 < Real.cos (θ i)) →\n        (∀ (i : Fin n), 0 ≤ Real.tan (θ i) ∧ Real.tan (θ i) ≤ h₂) →\n          y1_0 + y2_0 = 1 →\n            (∀ (i : Fin n), 0 ≤ y1 i) →\n              (∀ (i : Fin n), 0 ≤ y2 i ∧ y2 i ≤ 1) →\n                (1 + h₂) ^ n / 2 < y1_0 →\n                  QatlibQuantumMachineLearning.Papers.CertRobustQNN23.eq2Surrogate n θ y2_0 y2 <\n                    QatlibQuantumMachineLearning.Papers.CertRobustQNN23.eq2Surrogate n θ y1_0 y1",
+          "note": "Unitarity and true cos^2(theta/2) Born probability of R_x(theta), sqrt(2) > 1 erratum e001 witness for Eq. (2), and repaired surrogate Lemma 1 with upper bound h_2."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.2 Lemma 3, p. 3",
+      "statement": "Under an explicit positive score floor c_0 > 0 (y_tilde_k(sigma), y_tilde_k(rho) >= c_0) and trace-distance sensitivity |y_tilde_k(rho) - y_tilde_k(sigma)| <= tau_D, the classifier satisfies epsilon-quantum differential privacy exp(-epsilon) y_tilde_k(sigma) <= y_tilde_k(rho) <= exp(epsilon) y_tilde_k(sigma) with epsilon = log(1 + tau_D / c_0). Without such a positive score floor (confirmed erratum e002), Lemma 3 fails: every mixture of Pauli-X rotations leaves |+><+| and |-><-| invariant, so sigma = |+><+| and rho_delta = (1 - delta)|+><+| + delta|-><-| (trace distance delta > 0) have X-basis scores y_tilde_-(sigma) = 0 and y_tilde_-(rho_delta) = delta > 0, ruling out any finite epsilon.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.lemma3_xbasis_counterexample_and_floor_repair",
+          "module": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.RotationNoiseRobustness",
+          "statement": "theorem lemma3_xbasis_counterexample_and_floor_repair : (∀ (θ : ℝ),\n    QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ *\n            QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projPlus *\n          (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ).conjTranspose =\n        QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projPlus ∧\n      QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ *\n            QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus *\n          (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotX θ).conjTranspose =\n        QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus) ∧\n  (∀ {m : ℕ} (w θ : Fin m → ℝ),\n      ∑ j, w j = 1 →\n        ∀ (δ : ℝ),\n          0 < δ →\n            QatlibQuantumMachineLearning.Papers.CertRobustQNN23.xPerturbedState δ -\n                  QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projPlus =\n                ↑δ •\n                  (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus -\n                    QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projPlus) ∧\n              (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus *\n                        QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotXMixture w θ\n                          QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projPlus).trace.re =\n                  0 ∧\n                (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus *\n                          QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotXMixture w θ\n                            (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.xPerturbedState δ)).trace.re =\n                    δ ∧\n                  ∀ (ε : ℝ),\n                    ¬(QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus *\n                              QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotXMixture w θ\n                                (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.xPerturbedState δ)).trace.re ≤\n                        Real.exp ε *\n                          (QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projMinus *\n                                QatlibQuantumMachineLearning.Papers.CertRobustQNN23.rotXMixture w θ\n                                  QatlibQuantumMachineLearning.Papers.CertRobustQNN23.projPlus).trace.re) ∧\n    ∀ (τ_D c_0 y_σ y_ρ : ℝ),\n      0 ≤ τ_D →\n        0 < c_0 →\n          |y_ρ - y_σ| ≤ τ_D →\n            c_0 ≤ y_σ →\n              c_0 ≤ y_ρ →\n                have ε := Real.log (1 + τ_D / c_0);\n                0 ≤ ε ∧ Real.exp (-ε) * y_σ ≤ y_ρ ∧ y_ρ ≤ Real.exp ε * y_σ",
+          "note": "X-basis rotation-mixture counterexample confirming erratum e002 and repaired epsilon = log(1 + tau_D / c_0) DP bound under positive score floor c_0 > 0."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.3 Theorems 4 & 6, pp. 3–4",
+      "statement": "Under simultaneous epsilon-DP for all K classes, the infinite-sampling margin y_tilde_C(sigma) > exp(2 epsilon) max_{k != C} y_tilde_k(sigma) implies C = argmax_k y_tilde_k(rho) (Theorem 4). In the binary case with B = y_tilde_0(sigma) / y_tilde_1(sigma) and epsilon = log(1 + tau_D / c_0), B > exp(2 epsilon) is equivalent to tau_D < (sqrt(B) - 1) c_0, certifying y_tilde_0(rho) > y_tilde_1(rho) (Theorem 6).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem4_theorem6_dp_certified_robustness",
+          "module": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.RotationNoiseRobustness",
+          "statement": "theorem theorem4_theorem6_dp_certified_robustness : (∀ (K : ℕ) (C : Fin K) (ε : ℝ) (y_σ y_ρ : Fin K → ℝ),\n    (∀ (k : Fin K), Real.exp (-ε) * y_σ k ≤ y_ρ k ∧ y_ρ k ≤ Real.exp ε * y_σ k) →\n      (∀ (k : Fin K), k ≠ C → Real.exp (2 * ε) * y_σ k < y_σ C) → ∀ (k : Fin K), k ≠ C → y_ρ k < y_ρ C) ∧\n  ∀ (c_0 τ_D y_σ0 y_σ1 y_ρ0 y_ρ1 : ℝ),\n    0 < c_0 →\n      0 ≤ τ_D →\n        0 < y_σ0 →\n          0 < y_σ1 →\n            have B := y_σ0 / y_σ1;\n            have ε := Real.log (1 + τ_D / c_0);\n            (Real.exp (2 * ε) < B ↔ τ_D < (√B - 1) * c_0) ∧\n              (Real.exp (-ε) * y_σ0 ≤ y_ρ0 ∧ y_ρ1 ≤ Real.exp ε * y_σ1 → τ_D < (√B - 1) * c_0 → y_ρ1 < y_ρ0)",
+          "note": "Exact K-class infinite-sampling label transfer (Theorem 4) and exact binary certified radius equivalence tau_D < (sqrt(B) - 1) c_0 (Theorem 6)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4.1 Proposition 2 & Section 4.3 Theorem 5, pp. 3–4",
+      "statement": "On the simultaneous K-class confidence event |y_hat_k(sigma) - y_tilde_k(sigma)| <= zeta for all k in Fin K, the empirical margin y_hat_C(sigma) - zeta > exp(2 epsilon) (y_hat_k(sigma) + zeta) certifies C = argmax_k y_tilde_k(rho). By the K-class union bound over per-class Hoeffding tails 2 exp(-2 N zeta^2), this simultaneous event holds with probability at least 1 - 2 K exp(-2 N zeta^2) >= beta whenever N >= (1 / (2 zeta^2)) log(2 K / (1 - beta)). By contrast (confirmed erratum e003), Theorem 5 omits the factor K and reports 1 - 2 exp(-2 N zeta^2), which strictly overstates the simultaneous K-class confidence for every K >= 2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.theorem5_prop2_finite_shot_certificate",
+          "module": "QatlibQuantumMachineLearning.Papers.CertRobustQNN23.RotationNoiseRobustness",
+          "statement": "theorem theorem5_prop2_finite_shot_certificate : (∀ (K : ℕ) (C : Fin K) (ε ζ : ℝ) (ŷ_σ y_σ y_ρ : Fin K → ℝ),\n    (∀ (k : Fin K), |ŷ_σ k - y_σ k| ≤ ζ) →\n      (∀ (k : Fin K), Real.exp (-ε) * y_σ k ≤ y_ρ k ∧ y_ρ k ≤ Real.exp ε * y_σ k) →\n        (∀ (k : Fin K), k ≠ C → Real.exp (2 * ε) * (ŷ_σ k + ζ) < ŷ_σ C - ζ) → ∀ (k : Fin K), k ≠ C → y_ρ k < y_ρ C) ∧\n  (∀ (K : ℕ) (N ζ β : ℝ) (p_bad : Fin K → ℝ),\n      0 < K →\n        0 < ζ →\n          β < 1 →\n            (∀ (k : Fin K), p_bad k ≤ 2 * Real.exp (-2 * N * ζ ^ 2)) →\n              1 / (2 * ζ ^ 2) * Real.log (2 * ↑K / (1 - β)) ≤ N →\n                β ≤ 1 - 2 * ↑K * Real.exp (-2 * N * ζ ^ 2) ∧\n                  1 - 2 * ↑K * Real.exp (-2 * N * ζ ^ 2) ≤ 1 - ∑ k, p_bad k) ∧\n    ∀ (K : ℕ) (N ζ : ℝ), 2 ≤ K → 1 - 2 * ↑K * Real.exp (-2 * N * ζ ^ 2) < 1 - 2 * Real.exp (-2 * N * ζ ^ 2)",
+          "note": "Deterministic confidence-event transfer, exact K-class union bound 1 - 2 K exp(-2 N zeta^2) and sample complexity, plus K >= 2 erratum e003 separation."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "763d15507f230a5bbe1c6d7cc40c1fe3f6c1e908",
+    "consumer_path": "verification/CertRobustQNN23Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "classification": "counterexample",
+      "summary": "Appendix A Eq. (2) models the noisy Born probability under Pauli-X rotations linearly in cos(theta_i) and sin(theta_i) rather than quadratically via cos^2(theta_i/2), sin^2(theta_i/2), and Eqs. (5)–(6) substitute the lower bound h_1 where the upper bound h_2 is needed.",
+      "status": "confirmed"
+    },
+    {
+      "id": "e002",
+      "classification": "counterexample",
+      "summary": "Lemma 3 claims epsilon = log(1 + tau_D / t^n) quantum differential privacy for random Pauli-X rotation noise without assuming a positive score floor y_tilde_k(sigma) >= c_0 > 0.",
+      "status": "confirmed"
+    },
+    {
+      "id": "e003",
+      "classification": "boundary",
+      "summary": "Theorem 5 states that for a K-multiclass classifier with N samples per class, the certified label holds with probability at least 1 - 2 exp(-2 N zeta^2), omitting the union-bound factor K required for simultaneous concentration across all K classes.",
+      "status": "confirmed"
+    }
+  ],
+  "supplemental_results": []
+}

@@ -1,0 +1,185 @@
+{
+  "id": "PhotonicQCNN25",
+  "title": "Photonic Quantum Convolutional Neural Networks with Adaptive State Injection",
+  "authors": [
+    "Léo Monbroussou",
+    "Beatrice Polacchi",
+    "Verena Yacoub",
+    "Eugenio Caruccio",
+    "Giovanni Rodari",
+    "Francesco Hoch",
+    "Gonzalo Carvacho",
+    "Nicolò Spagnolo",
+    "Taira Giordani",
+    "Mattia Bossi",
+    "Abhiram Rajan",
+    "Niki Di Giano",
+    "Riccardo Albiero",
+    "Francesco Ceccarelli",
+    "Roberto Osellame",
+    "Elham Kashefi",
+    "Fabio Sciarrino"
+  ],
+  "year": "2025",
+  "venue": "arXiv:2504.20989v1",
+  "arxiv_id": "2504.20989",
+  "doi": "10.48550/arXiv.2504.20989",
+  "cite_key": "PhotonicQCNN25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2504.20989v1",
+    "version": "v1",
+    "sha256": "f35135e5fe4755ea80383a8ffce071dce9bff357e42d65f0e46ee9d31ba013e0"
+  },
+  "summary": "Introduces a linear-optical photonic quantum convolutional neural network (PQCNN) using tensor encoding and adaptive state-injection pooling. Formalizes normalization preservation under unitary register convolutions, exact 1D and 2D (9-branch) Kraus completeness and trace preservation of the 4x4 -> 2x2 adaptive state-injection pooling channel, and exact entrywise evaluation of the pooled 4x4 density matrix Eq. (D1), confirming erratum e001 where the printed (1, 1) entry duplicates x_13^2 + x_14^2 (giving trace 2 at x_13 = 1 and trace 0 at x_22 = 1) and proving the repaired pooling-window formula. Integrated photonic chip experiments and BAS/MNIST accuracy benchmarks are empirical.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section II.A–B, Eqs. (1)–(2)",
+      "statement": "Unitary linear-optical register convolutions U_1 tensor U_2 preserve the tensor-encoded single-photon-per-register normalization sum_{i,j} ||x_{i,j}||^2 = 1.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II.C & Appendix D (Def. 1, Fig. 9, Eq. (D1), pp. 16–17)",
+      "statement": "The 9-branch 2-register 4x4 -> 2x2 adaptive state-injection pooling Kraus channel satisfies exact Kraus completeness sum K_m^T K_m = I_16, conserves one photon per retained register and trace sum_{i,j} x_{i,j}^2, reproduces every off-diagonal entry of Eq. (D1), and produces the four exact 2x2 pooling-window diagonal sums (repairing confirmed erratum e001 where printed Eq. (D1) writes x_11^2 + x_12^2 + x_13^2 + x_14^2 instead of x_11^2 + x_12^2 + x_21^2 + x_22^2).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.registerConv_preserves_norm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact normalization conservation under separable unitary register convolutions U_1 tensor U_2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.poolKraus_complete_and_trace_preserving",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact 1D and 2D Kraus completeness and exact trace preservation Tr[Phi_pool(|x><x|)] = sum x_{i,j}^2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.eqD1_repaired_exact_entries",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact closed-form evaluation of all 4 pooling-window diagonals and all 6 off-diagonal entries of Phi_pool(|x><x|)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.erratum_e001_eqD1_printed_trace_counterexamples",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Normalized single-pixel inputs x_13 = 1 and x_22 = 1 give printed Eq. (D1) traces 2 and 0 respectively, whereas the true Kraus channel has trace 1."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Formal trace-2 and trace-0 counterexamples confirming erratum e001 in printed Eq. (D1).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In Appendix D Eq. (D1) (p. 17), the (1, 1) diagonal entry is printed as x_11^2 + x_12^2 + x_13^2 + x_14^2 instead of the first 2x2 pooling window x_11^2 + x_12^2 + x_21^2 + x_22^2. Consequently x_13^2 and x_14^2 are duplicated in both (1, 1) and (2, 2) while x_21^2 and x_22^2 are omitted, giving trace 2 on normalized input x_13 = 1 and trace 0 on normalized input x_22 = 1. (Additionally, the line below Eq. (D1) writes |x><x| = diag(x_11^2, ..., x_44^2), whereas only a coherent pure state produces the off-diagonals.)",
+      "source": {
+        "locator": "Appendix D, Eq. (D1), PDF p. 17",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2504.20989v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact evaluation of the 9-branch Kraus channel yields (0,0) = x_11^2 + x_12^2 + x_21^2 + x_22^2 with trace 1, whereas printed Eq. (D1) has trace 2 at x_13 = 1 and trace 0 at x_22 = 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PhotonicQCNN25/PoolingKrausAndErratum.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.erratum_e001_eqD1_printed_trace_counterexamples"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PhotonicQCNN25/PoolingKrausAndErratum.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.eqD1_repaired_exact_entries"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Tensor-encoded register convolution norm conservation (Eqs. (1)–(2)), 9-branch state-injection pooling Kraus completeness and trace preservation, and exact entrywise evaluation of Eq. (D1) with erratum e001 repair.",
+      "boundary": "Formalizes all exact linear-optical convolution norm conservation, Kraus CPTP completeness, trace preservation, repaired Eq. (D1) entries, and erratum e001 counterexamples in full; multi-photon dense-layer boson permanent dynamics and BAS/MNIST benchmarks are empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.eqD1_repaired_exact_entries",
+          "coverage": "full",
+          "note": "Exact 16-entry derivation repairing Eq. (D1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.poolKraus_complete_and_trace_preserving",
+          "coverage": "full",
+          "note": "Exact 1D/2D Kraus completeness and trace preservation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.registerConv_preserves_norm",
+          "coverage": "full",
+          "note": "Exact separable unitary convolution norm conservation."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper presents a near-term photonic QCNN architecture and experimental benchmarks without formal asymptotic learning or convergence theorems."
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Linear-optical register convolutional unitaries and adaptive measurement-and-injection pooling Kraus branches.",
+      "boundary": "Formalizes the exact single-photon-per-register unitary convolution action and exact 9-branch 4x4 -> 2x2 state-injection Kraus operators; 12-mode/8-mode experimental chip beam-splitter decompositions and post-selection emulations are hardware-specific.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.eqD1_repaired_exact_entries",
+          "coverage": "full",
+          "note": "Exact pooled density matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.poolKraus_complete_and_trace_preserving",
+          "coverage": "full",
+          "note": "Exact 9-branch state-injection Kraus operators."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicQCNN25.registerConv_preserves_norm",
+          "coverage": "full",
+          "note": "Exact linear-optical register convolution."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "Table II and Appendix D give architectural mode/photon tables (m', k', 2k') for concrete layouts without standalone sample- or query-complexity theorems."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "e26ce84363c030f086ccfce86b2d8695c5dc185d"
+  }
+}

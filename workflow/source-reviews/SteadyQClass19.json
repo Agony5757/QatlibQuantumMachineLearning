@@ -1,0 +1,64 @@
+{
+  "track": "A10",
+  "arxiv_id": "1810.02261v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1810.02261v2",
+    "version": "v2",
+    "sha256": "3a6da1acfd7fe745dc4417f177b66aaf0ac332247e706b32fb8104ea7b5a48de"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 2, Eqs. (1)–(4), pp. 2–3",
+      "statement": "The exchange-collision propagator U_{SR}(tau) = exp(-i H_{SR} tau) for H_{SR} = (h/2)(sigma_z^R + sigma_z^S) + J(sigma_+^R sigma_-^S + sigma_-^R sigma_+^S) is unitary; the resulting single-collision CPTP channel on a diagonal system state of magnetization z and pure reservoir state |psi_theta><psi_theta| preserves unit trace and updates magnetization to z' = cos^2(J tau) z + sin^2(J tau) cos(theta), converging geometrically to z_R = cos(theta) with factor (cos^2(J tau))^n after n collisions.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq1_eq4_exchange_collision_and_homogenization",
+          "module": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.CollisionSteadyState",
+          "statement": "theorem eq1_eq4_exchange_collision_and_homogenization : ∀ (γ φ z θ : ℝ),\n  (QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ φ).conjTranspose *\n        QatlibQuantumMachineLearning.Papers.SteadyQClass19.exchangeUnitary γ φ =\n      1 ∧\n    ((QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ).trace = 1 ∧\n        (QatlibQuantumMachineLearning.Papers.SteadyQClass19.pauliZ *\n                QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ).trace.re =\n          Real.cos θ) ∧\n      ((QatlibQuantumMachineLearning.Papers.SteadyQClass19.collisionChan γ φ\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.diagState z)\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ)).trace =\n            1 ∧\n          (QatlibQuantumMachineLearning.Papers.SteadyQClass19.pauliZ *\n                  QatlibQuantumMachineLearning.Papers.SteadyQClass19.collisionChan γ φ\n                    (QatlibQuantumMachineLearning.Papers.SteadyQClass19.diagState z)\n                    (QatlibQuantumMachineLearning.Papers.SteadyQClass19.resState θ)).trace.re =\n            Real.cos γ ^ 2 * z + Real.sin γ ^ 2 * Real.cos θ) ∧\n        ∀ (z_0 z_R : ℝ) (n : ℕ),\n          (fun w => Real.cos γ ^ 2 * w + Real.sin γ ^ 2 * z_R)^[n] z_0 - z_R = (Real.cos γ ^ 2) ^ n * (z_0 - z_R)",
+          "note": "Exact unitarity of U_{SR}, exact single-collision magnetization update cos^2(J tau) z + sin^2(J tau) cos(theta), and n-collision geometric homogenization."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.1, Eqs. (5)–(6), pp. 3–4",
+      "statement": "For N reservoirs mixed with convex weights q_i >= 0 (sum q_i = 1), exchange angles gamma_i = J_i tau, and reservoir magnetizations z_i = cos(theta_i), whenever S = sum q_i sin^2(gamma_i) > 0, the mixed collision update z -> (sum q_i cos^2(gamma_i)) z + sum q_i sin^2(gamma_i) z_i is a contraction with factor 1 - S in [0, 1) and unique steady-state magnetization z_ss = (sum q_i sin^2(gamma_i) z_i) / S, reducing to sum q_i z_i for equal couplings.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.eq5_eq6_multi_reservoir_steady_state",
+          "module": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.CollisionSteadyState",
+          "statement": "theorem eq5_eq6_multi_reservoir_steady_state : ∀ {N : ℕ} (q γ z_R : Fin N → ℝ),\n  (∀ (i : Fin N), 0 ≤ q i) →\n    ∑ i, q i = 1 →\n      0 < ∑ i, q i * Real.sin (γ i) ^ 2 →\n        have S := ∑ i, q i * Real.sin (γ i) ^ 2;\n        have α := ∑ i, q i * Real.cos (γ i) ^ 2;\n        (α = 1 - S ∧ 0 ≤ α ∧ α < 1) ∧\n          (∀ (z : ℝ),\n              QatlibQuantumMachineLearning.Papers.SteadyQClass19.mixMagStep q γ z_R z = z ↔\n                z = QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R) ∧\n            (∀ (z_0 : ℝ) (n : ℕ),\n                (QatlibQuantumMachineLearning.Papers.SteadyQClass19.mixMagStep q γ z_R)^[n] z_0 -\n                    QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R =\n                  (1 - S) ^ n * (z_0 - QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R)) ∧\n              ∀ (γ_0 : ℝ),\n                (∀ (i : Fin N), γ i = γ_0) →\n                  QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R = ∑ i, q i * z_R i",
+          "note": "Contraction factor 1 - S, unique fixed point z_ss, exact geometric convergence (1 - S)^n, and equal-coupling reduction sum q_i z_i."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sections 3.1–3.3, Figs. 3–5 & Eq. (10), pp. 4–9",
+      "statement": "From z_ss >= 0: (i) in two-reservoir coupling space (|up>, |down>, 0 <= gamma_1, gamma_2 <= pi/2), z_ss >= 0 <-> gamma_1 >= gamma_2 (exact linear boundary); (ii) in two-reservoir angle space (theta_1, theta_2 in [0, pi], equal couplings), z_ss = cos((theta_1 + theta_2)/2) cos((theta_1 - theta_2)/2) >= 0 <-> theta_1 + theta_2 <= pi (exact linear boundary); (iii) in three-reservoir angle space (Section 3.2, Fig. 5(f)), z_ss = (cos theta_1 + cos theta_2 + cos theta_3)/3 is linear in Bloch-z features but NOT linearly separable in angle space [0, pi]^3 (u = (0, 3pi/4, 3pi/4) and v = (3pi/4, 0, 3pi/4) both have z_ss < 0 while their midpoint (3pi/8, 3pi/8, 3pi/4) has z_ss > 0); (iv) uniform preparation depolarization (Eq. (10), epsilon < 1) scales z_ss by (1 - epsilon) > 0 without changing its sign.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.stationary_readout_decisions_and_3input_nonconvexity",
+          "module": "QatlibQuantumMachineLearning.Papers.SteadyQClass19.CollisionSteadyState",
+          "statement": "theorem stationary_readout_decisions_and_3input_nonconvexity : (∀ (γ_1 γ_2 : ℝ),\n    0 ≤ γ_1 →\n      γ_1 ≤ Real.pi / 2 →\n        0 ≤ γ_2 →\n          γ_2 ≤ Real.pi / 2 →\n            0 < Real.sin γ_1 ^ 2 + Real.sin γ_2 ^ 2 →\n              have z_ss := (Real.sin γ_1 ^ 2 - Real.sin γ_2 ^ 2) / (Real.sin γ_1 ^ 2 + Real.sin γ_2 ^ 2);\n              0 ≤ z_ss ↔ γ_2 ≤ γ_1) ∧\n  (∀ (θ_1 θ_2 : ℝ),\n      0 ≤ θ_1 →\n        θ_1 ≤ Real.pi →\n          0 ≤ θ_2 →\n            θ_2 ≤ Real.pi →\n              (Real.cos θ_1 + Real.cos θ_2) / 2 = Real.cos ((θ_1 + θ_2) / 2) * Real.cos ((θ_1 - θ_2) / 2) ∧\n                (0 ≤ (Real.cos θ_1 + Real.cos θ_2) / 2 ↔ θ_1 + θ_2 ≤ Real.pi)) ∧\n    ((Real.cos 0 + Real.cos (3 * Real.pi / 4) + Real.cos (3 * Real.pi / 4)) / 3 < 0 ∧\n        (Real.cos (3 * Real.pi / 4) + Real.cos 0 + Real.cos (3 * Real.pi / 4)) / 3 < 0 ∧\n          0 < (Real.cos (3 * Real.pi / 8) + Real.cos (3 * Real.pi / 8) + Real.cos (3 * Real.pi / 4)) / 3) ∧\n      ∀ {N : ℕ} (q γ z_R : Fin N → ℝ),\n        ∀ ε < 1,\n          (QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ fun i => (1 - ε) * z_R i) =\n              (1 - ε) * QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R ∧\n            ((0 ≤ QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ fun i => (1 - ε) * z_R i) ↔\n              0 ≤ QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R)",
+          "note": "Exact linear boundaries in 2-input coupling and angle spaces, exact 3-input angle-space nonconvexity witness, and Eq. (10) uniform depolarization sign invariance."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "72b37ca46700284d4f1959665a2ac53ed8c1f37d",
+    "consumer_path": "verification/SteadyQClass19Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

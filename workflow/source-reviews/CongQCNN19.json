@@ -1,0 +1,119 @@
+{
+  "track": "A10",
+  "arxiv_id": "1810.03787v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1810.03787v2",
+    "version": "v2",
+    "sha256": "83ae4f347947b1364ecb88b7d90fea55a8fee5be94649858edfeeda32a67dd80"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Figs. 2b-3 (PDF pp. 4-5) & Methods Eqs. (7)-(9), (12)-(14) (PDF pp. 8-10)",
+      "statement": "For the Rydberg-blockade convolution-pooling unitary U_CP built from C_z Z, C_x Z and C_x C_x X gates (Eqs. (12)-(14)) on an arbitrary 1D cluster-state register, the Heisenberg recursion obeys U_CP^dagger X_i U_CP = X_(i-2) X_i X_(i+2) (Eq. (8)) and U_CP^dagger Z_i U_CP = 1/2 (Z_i + Z_(i-2) X_(i-1) + X_(i+1) Z_(i+2) - Z_(i-2) X_(i-1) Z_i X_(i+1) Z_(i+2)) (corrected Eq. (9)), whose syndrome multiplier is +1 on (+1,+1), (-1,+1), (+1,-1) and -1 exclusively on (-1,-1) (justifying the cluster-state fixed point and isolated X-error correction); confirming erratum e001, the printed Eq. (9) carries minus signs on the two middle terms and evaluates to -1 on the error-free cluster state (+1,+1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CongQCNN19.eq8_eq9_cluster_qcnn_heisenberg_and_erratum_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.CongQCNN19.ClusterQCNNAndQEC",
+          "statement": "theorem eq8_eq9_cluster_qcnn_heisenberg_and_erratum_e001 : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α]\n  (S : QatlibQuantumMachineLearning.Papers.CongQCNN19.ClusterStencil α),\n  S.Valid →\n    (QatlibQuantumMachineLearning.Papers.CongQCNN19.clusterUCP S).conjTranspose * S.X2 *\n          QatlibQuantumMachineLearning.Papers.CongQCNN19.clusterUCP S =\n        S.X0 * S.X2 * S.X4 ∧\n      (QatlibQuantumMachineLearning.Papers.CongQCNN19.clusterUCP S).conjTranspose * S.Z2 *\n            QatlibQuantumMachineLearning.Papers.CongQCNN19.clusterUCP S =\n          (1 / 2) • (S.Z2 + S.Z0 * S.X1 + S.X3 * S.Z4 - S.Z0 * S.X1 * S.Z2 * S.X3 * S.Z4) ∧\n        (QatlibQuantumMachineLearning.Papers.CongQCNN19.correctedEq9Mult 1 1 = 1 ∧\n            QatlibQuantumMachineLearning.Papers.CongQCNN19.correctedEq9Mult (-1) 1 = 1 ∧\n              QatlibQuantumMachineLearning.Papers.CongQCNN19.correctedEq9Mult 1 (-1) = 1 ∧\n                QatlibQuantumMachineLearning.Papers.CongQCNN19.correctedEq9Mult (-1) (-1) = -1) ∧\n          QatlibQuantumMachineLearning.Papers.CongQCNN19.printedEq9Mult 1 1 = -1 ∧\n            QatlibQuantumMachineLearning.Papers.CongQCNN19.printedEq9Mult (-1) 1 = 1 ∧\n              QatlibQuantumMachineLearning.Papers.CongQCNN19.correctedEq9Mult 1 1 ≠\n                QatlibQuantumMachineLearning.Papers.CongQCNN19.printedEq9Mult 1 1",
+          "note": "Exact Heisenberg Eqs. (8)-(9) for arbitrary register size and the corrected-vs-printed syndrome multipliers (erratum e001)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (5) (PDF p. 6) & Methods Eq. (15), p. 11 (PDF p. 13)",
+      "statement": "For the anisotropic single-qubit Pauli channel N_1 (Eq. (15)) with error probabilities (p_x, p_y, p_z), the overlap f_q (Eq. (5)) averaged over the six Pauli eigenstates is f_q = 1 - (2/3)(p_x + p_y + p_z), so the total logical error probability is 1.5 (1 - f_q).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CongQCNN19.eq5_eq15_pauli_channel_overlap_and_logical_error",
+          "module": "QatlibQuantumMachineLearning.Papers.CongQCNN19.ClusterQCNNAndQEC",
+          "statement": "theorem eq5_eq15_pauli_channel_overlap_and_logical_error : ∀ (px py pz : ℝ),\n  have overlap := fun k =>\n    (QatlibQuantumMachineLearning.Papers.CongQCNN19.pauliEigenRho k *\n        QatlibQuantumMachineLearning.Papers.CongQCNN19.pauliChannel px py pz\n          (QatlibQuantumMachineLearning.Papers.CongQCNN19.pauliEigenRho k)).trace;\n  overlap 0 = ↑(1 - py - pz) ∧\n    overlap 1 = ↑(1 - py - pz) ∧\n      overlap 2 = ↑(1 - px - pz) ∧\n        overlap 3 = ↑(1 - px - pz) ∧\n          overlap 4 = ↑(1 - px - py) ∧\n            overlap 5 = ↑(1 - px - py) ∧\n              1 / 6 * ∑ k, overlap k = ↑(1 - 2 / 3 * (px + py + pz)) ∧\n                3 / 2 * (1 - 1 / 6 * ∑ k, overlap k) = ↑(px + py + pz)",
+          "note": "Exact six-state Pauli-eigenstate overlaps, f_q = 1 - (2/3)(p_x + p_y + p_z) and p_tot = 1.5 (1 - f_q)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Abstract (PDF p. 1), 'Experimental implementation' (PDF pp. 6-7) & Methods pp. 10-11",
+      "statement": "A depth-d cluster QCNN on N qubits (N -> N/3 per unit) uses 7N/3^k multi-qubit gates in unit k = 1, ..., d-1 plus N/3^(d-1) C_z Z gates in the fully connected layer, totalling (7N/2)(1 - 3^(1-d)) + N 3^(1-d) <= (9/2) N = O(N) multi-qubit gates (confirming erratum e002: Methods p. 10 prints 3^(k-1) instead of 3^k per layer, summing to 3 times the stated total for d >= 2), with O(log N) variational parameters (illustrated by 2 * (4^3 - 1) = 126 parameters for the two-layer N = 9 QEC circuit).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CongQCNN19.rydberg_gate_counts_erratum_e002_and_qcnn_params",
+          "module": "QatlibQuantumMachineLearning.Papers.CongQCNN19.ClusterQCNNAndQEC",
+          "statement": "theorem rydberg_gate_counts_erratum_e002_and_qcnn_params : ∀ (N : ℝ),\n  0 < N →\n    ∀ (d : ℕ),\n      1 ≤ d →\n        ∑ k ∈ Finset.range (d - 1), QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesCorrected N k +\n              N / 3 ^ (d - 1) =\n            7 * N / 2 * (1 - 1 / 3 ^ (d - 1)) + N / 3 ^ (d - 1) ∧\n          ∑ k ∈ Finset.range (d - 1), QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesPrinted N k =\n              3 * (7 * N / 2 * (1 - 1 / 3 ^ (d - 1))) ∧\n            (2 ≤ d →\n                7 * N / 2 * (1 - 1 / 3 ^ (d - 1)) <\n                  ∑ k ∈ Finset.range (d - 1),\n                    QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesPrinted N k) ∧\n              ∑ k ∈ Finset.range (d - 1),\n                      QatlibQuantumMachineLearning.Papers.CongQCNN19.rydbergLayerGatesCorrected N k +\n                    N / 3 ^ (d - 1) ≤\n                  9 / 2 * N ∧\n                2 * (4 ^ 3 - 1) = 126",
+          "note": "Per-layer gate sums, exact total (7N/2)(1 - 3^(1-d)) + N 3^(1-d) <= (9/2) N, factor-of-3 erratum e002, and the two-layer N = 9 parameter count 126."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "af12c5000a607d2b5fd8c8b7875a88f99f50cd41",
+    "consumer_path": "verification/CongQCNN19Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Methods Eq. (9) prints minus signs on the two middle terms of the Heisenberg-evolved Z_i, whereas the circuit built from Eqs. (12)-(14) gives plus signs; the printed multiplier (1 - lambda_1 - lambda_3 - lambda_1 lambda_3)/2 yields -1 on the error-free cluster state (+1, +1), contradicting the deterministic +1 syndrome required by Figs. 2b-3.",
+      "source": {
+        "locator": "Methods Eq. (9) (PDF p. 8)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1810.03787v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Direct Pauli conjugation of the 11-gate Rydberg-blockade circuit U_CP gives 1/2 (Z_i + Z_(i-2) X_(i-1) + X_(i+1) Z_(i+2) - Z_(i-2) X_(i-1) Z_i X_(i+1) Z_(i+2)). At (+1, +1) the printed multiplier is -1 while the exact multiplier is +1; the exact multiplier is -1 exclusively at (-1, -1), the isolated X error syndrome. Lean-side correction: eq8_eq9_cluster_qcnn_heisenberg_and_erratum_e001 proves the corrected Eq. (9) and contrasts both multipliers."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CongQCNN19/ClusterQCNNAndQEC.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CongQCNN19.eq8_eq9_cluster_qcnn_heisenberg_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "Methods p. 10 prints the per-unit multi-qubit gate counts as 4N/3^(k-1), N/3^(k-1) and 2N/3^(k-1), an index off by one relative to the 3^k that matches the paper's own total (7N/2)(1 - 3^(1-d)) + N 3^(1-d); the printed per-unit counts sum to (21N/2)(1 - 3^(1-d)), exactly 3 times that total for every d >= 2, N > 0.",
+      "source": {
+        "locator": "Methods 'Experimental implementation' (PDF p. 10)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1810.03787v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Summing 7N/3^k over k = 1, ..., d-1 gives (7N/2)(1 - 3^(1-d)), matching the paper's stated total, whereas summing the printed 7N/3^(k-1) gives 3 * (7N/2)(1 - 3^(1-d)) > (7N/2)(1 - 3^(1-d)) for every d >= 2 and N > 0. Lean-side correction: rydberg_gate_counts_erratum_e002_and_qcnn_params proves both sums and the corrected per-layer 7N/3^k formula."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CongQCNN19/ClusterQCNNAndQEC.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CongQCNN19.rydberg_gate_counts_erratum_e002_and_qcnn_params"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

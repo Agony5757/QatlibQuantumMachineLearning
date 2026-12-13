@@ -1,0 +1,142 @@
+{
+  "track": "A10",
+  "arxiv_id": "quant-ph/0201144v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/quant-ph/0201144v1",
+    "version": "v1",
+    "sha256": "d2fe96a75d8077836ef3a8454b8b8ee4274ff98fc9f9a7d09ad67cea6f023d1e"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 4.5 Lemma 4.2, Figures 5–6, pp. 10–11",
+      "statement": "Every threshold gate Th_{n, Delta}(x) is simulated identically by a depth-2 equality-threshold circuit EC(Delta + 1, 2) of weight bound O(n) checking sum x_i != k for k = 0, ..., Delta - 1 and thresholding the count at Delta - 1.",
+      "status": "partial",
+      "gap": "Gate-level Lemma 4.2(1) simulation proved in full; multi-level depth-(d+1) circuit collapse noted at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.lemma42_th_by_ec",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem lemma42_th_by_ec : ∀ {n : ℕ} (Δ : ℕ) (x : Fin n → Bool),\n  have level2 := fun k => decide (∑ i, QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ (x i) - ↑↑k ≠ 0);\n  have level1 := decide (∑ k, QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ (level2 k) - (↑Δ - 1) ≠ 0);\n  level1 = QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.thGate (↑Δ) x",
+          "note": "Exact depth-2 EC(Delta + 1, 2) simulation of Th_{n, Delta} (Lemma 4.2(1))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.5 Lemmas 4.3–4.5, Figures 7–10, pp. 12–15",
+      "statement": "Every weighted equality-threshold gate Et_w(x) is simulated identically by a depth-2 weighted threshold circuit TC(3, 2) of the same weight bound (Lemma 4.3); negative weights and complemented outputs are eliminated without increasing the weight bound (Lemma 4.4); and NAND(x_1, x_2) is simulated by Et_{1, 1, -2}(x_1, x_2, 1) of weight bound 2 (Lemma 4.5).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.lemma43_et_by_weighted_tc",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem lemma43_et_by_weighted_tc : ∀ {n : ℕ} (w : Fin n → ℤ) (x : Fin n → Bool),\n  have g1 := QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.wthGate w 1 x;\n  have g2 := QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.wthGate (fun i => -w i) 1 x;\n  decide\n      (1 ≤\n        QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ g1 +\n          QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ g2) =\n    QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.etGate w x",
+          "note": "Exact depth-2 weighted TC(3, 2) simulation of Et_w (Lemma 4.3(1))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.lemma44_weight_sign_and_complement",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem lemma44_weight_sign_and_complement : ∀ {n : ℕ} (w : Fin n → ℤ) (Δ : ℤ) (x : Fin n → Bool) (i₀ : Fin n),\n  (Δ - w i₀ ≤\n        -w i₀ * (1 - QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ (x i₀)) +\n          ∑ i ∈ Finset.univ.erase i₀, w i * QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ (x i) ↔\n      Δ ≤ ∑ i, w i * QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.bitZ (x i)) ∧\n    (!decide\n          (QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.wthGate w Δ x =\n            QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.wthGate (fun i => -w i) (1 - Δ) x)) =\n      true",
+          "note": "Exact negative-weight elimination and output complementation (Lemma 4.4)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.lemma45_nand_by_et",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem lemma45_nand_by_et : ∀ (x₁ x₂ : Bool), QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.etGate ![1, 1, -2] ![x₁, x₂, true] = !(x₁ && x₂)",
+          "note": "Exact Et_{1,1,-2} simulation of NAND (Lemma 4.5(1))."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.5 Theorem 4.6 & Corollaries 4.7–4.11, pp. 15–17",
+      "statement": "When simulating EC(s, d) of weight bound w by a QNN(O(d log s), 2d), entrywise amplitude/weight perturbation epsilon at a normalized unitary row induces inner-product error at most s epsilon^2 + 2 sqrt(s) epsilon, and the level-by-level precision bound epsilon_{l+1} <= 1 / (3^{l+1} s^{(l+1)/2} w) contracts inductively to epsilon_l <= 1 / (3^l s^{l/2} w), requiring O(log w + d log s) bits of precision.",
+      "status": "partial",
+      "gap": "Cauchy-Schwarz perturbation bound and inductive precision contraction proved in full; full banded unitary matrix construction and Corollaries 4.7–4.11 noted at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.theorem46_inner_product_error_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem theorem46_inner_product_error_bound : ∀ {s : ℕ} (w w' x x' : Fin s → ℝ) (ε : ℝ),\n  0 ≤ ε →\n    ∑ j, w j ^ 2 = 1 →\n      ∑ j, x j ^ 2 ≤ 1 →\n        (∀ (j : Fin s), |w' j - w j| ≤ ε) →\n          (∀ (j : Fin s), |x' j - x j| ≤ ε) → |∑ j, w' j * x' j - ∑ j, w j * x j| ≤ ↑s * ε ^ 2 + 2 * √↑s * ε",
+          "note": "Cauchy-Schwarz inner-product perturbation bound s eps^2 + 2 sqrt(s) eps (Theorem 4.6 p. 17)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.theorem46_error_recurrence_step",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem theorem46_error_recurrence_step : ∀ {s : ℕ} {w ε_next : ℝ} {l : ℕ},\n  1 ≤ s →\n    1 ≤ w →\n      0 ≤ ε_next →\n        ε_next ≤ 1 / (3 ^ (l + 1) * √↑s ^ (l + 1) * w) → ↑s * ε_next ^ 2 + 2 * √↑s * ε_next ≤ 1 / (3 ^ l * √↑s ^ l * w)",
+          "note": "Inductive precision contraction epsilon_{l+1} -> epsilon_l preserving 1 / (3^l s^{l/2} w) (Theorem 4.6 p. 17)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4.5 Theorem 4.12, p. 18",
+      "statement": "To simulate a complex-valued s-qubit QNN(s, d) of precision p by integer equality-threshold gates EC(ceil(d/2) 2^s, ceil(d/2)), combining real and imaginary weighted sums as R + M * I vanishes iff R = 0 and I = 0 whenever M > |R|; correcting erratum e001 (where printed M = 2^{ceil(log s + p)} permits cross-talk across 2^s amplitudes), choosing M > 2^{s + p} (e.g., 2^{s + p + 1}) guarantees exact separation.",
+      "status": "partial",
+      "gap": "Repaired complex-to-integer separation and erratum e001 proved in full; multi-layer circuit compilation noted at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.theorem412_repaired_complex_to_int_separation",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem theorem412_repaired_complex_to_int_separation : ∀ (R I M : ℤ), 0 < M → |R| < M → (R + M * I = 0 ↔ R = 0 ∧ I = 0)",
+          "note": "Exact complex-to-integer zero-testing equivalence R + M I = 0 <=> R = 0 /\\ I = 0 for |R| < M (Theorem 4.12 repaired)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "386a0c85a9381fa9e514b59bb75b1b8818417bca",
+    "consumer_path": "verification/GuptaZiaQNN02Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "In the proof of Theorem 4.12 (PDF p. 18), the authors combine real and imaginary parts of a 2^s-amplitude unitary row into a single integer Et gate by scaling the imaginary weights by 2^{2 ceil(log s + p)} and the real weights by 2^{ceil(log s + p)} (relative factor 2^{ceil(log s + p)} = O(s 2^p)). Because the sum contains 2^s terms (not s terms), the real sum can reach 2^{s + p}, causing real/imaginary mixing and false zeros; exact separation requires relative factor > 2^{s + p}.",
+      "source": {
+        "locator": "Section 4.5, proof of Theorem 4.12, PDF p. 18",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/quant-ph/0201144v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At s = 4 qubits (2^4 = 16 amplitudes) and precision p = 1, 2^{ceil(log_2 4 + 1)} = 2^3 = 8, whereas 2^s * 2^p = 32. Setting R = 8 (sum of eight +1 real entries) and I = -1 (one -1 imaginary entry) gives R + 8 * I = 0 despite R != 0 and I != 0. Using M > 2^{s + p} (e.g., M = 2^{s + p + 1} = 64) guarantees R + M * I = 0 <=> R = 0 and I = 0."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/GuptaZiaQNN02/ThresholdAndEqualityCircuits.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.erratum_e001_theorem412_complex_mixing_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/GuptaZiaQNN02/ThresholdAndEqualityCircuits.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.theorem412_repaired_complex_to_int_separation"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Explicit counterexample witness confirming Theorem 4.12 erratum e001.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.erratum_e001_theorem412_complex_mixing_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.GuptaZiaQNN02.ThresholdAndEqualityCircuits",
+          "statement": "theorem erratum_e001_theorem412_complex_mixing_witness : have s := 4;\nhave p := 1;\nhave M_printed := 2 ^ (2 + p);\nhave M_repaired := 2 ^ (s + p + 1);\nhave R := 8;\nhave I := -1;\nR ≤ 2 ^ s * 2 ^ p ∧ (R ≠ 0 ∧ I ≠ 0 ∧ R + M_printed * I = 0) ∧ 2 ^ s * 2 ^ p < M_repaired ∧ R + M_repaired * I ≠ 0",
+          "note": "Explicit counterexample at s = 4, p = 1 where printed scaling 2^{ceil(log s + p)} = 8 permits R = 8, I = -1 => R + 8 I = 0 (false zero), repaired by M = 2^{s + p + 1} = 64."
+        }
+      ]
+    }
+  ]
+}

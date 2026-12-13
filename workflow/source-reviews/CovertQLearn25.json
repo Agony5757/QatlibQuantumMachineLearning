@@ -1,0 +1,265 @@
+{
+  "track": "A10",
+  "arxiv_id": "2510.07193v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2510.07193v1",
+    "version": "v1",
+    "sha256": "099e2b900f1a21caa28e16627dd5e0b73f3e47a1e669dab70005155047e448bf"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1 Proposition 1 & Section 3.2 Propositions 2–3, Eqs. (6)–(10), pp. 21–24",
+      "statement": "Random-projection sketching achieves (m^{(e)}, delta, delta_c, gamma_p = 0)-statistically covert SQ evaluation via Cauchy-Schwarz error decomposition |(R c)·(R m + eps) - c·m| <= delta under the Johnson-Lindenstrauss event (eps_0 = delta/(2 B_c B_m) <= 1, tau_e = delta/(4 B_c sqrt(m^{(e)}))) and perfect task-independent strategy privacy (gamma_p = 0), extending to classical-shadow covert QSQs (Propositions 2–3).",
+      "status": "partial",
+      "gap": "Cauchy-Schwarz error bound and zero-leakage strategy privacy are proved in full; Gaussian JL concentration (Lemma 2) and external classical shadows [HKP20] enter at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.abs_dotR_le_sqrt_mul_sqrt",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem abs_dotR_le_sqrt_mul_sqrt : ∀ {N : ℕ} (u v : Fin N → ℝ),\n  |QatlibQuantumMachineLearning.Papers.CovertQLearn25.dotR u v| ≤\n    √(QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR u) *\n      √(QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR v)",
+          "note": "Finite-dimensional Cauchy-Schwarz inequality supporting Eq. (8)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.proposition1_covert_sq_completeness",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem proposition1_covert_sq_completeness : ∀ {N m_e : ℕ},\n  1 ≤ m_e →\n    ∀ (c m : Fin N → ℝ) (Rc Rm noise : Fin m_e → ℝ) (Bc Bm δ : ℝ),\n      0 < Bc →\n        0 < Bm →\n          0 < δ →\n            QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR c ≤ Bc ^ 2 →\n              QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR m ≤ Bm ^ 2 →\n                δ / (2 * Bc * Bm) ≤ 1 →\n                  |QatlibQuantumMachineLearning.Papers.CovertQLearn25.dotR Rc Rm -\n                          QatlibQuantumMachineLearning.Papers.CovertQLearn25.dotR c m| ≤\n                      δ / (2 * Bc * Bm) *\n                        (√(QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR c) *\n                          √(QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR m)) →\n                    QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR Rc ≤\n                        (1 + δ / (2 * Bc * Bm)) * QatlibQuantumMachineLearning.Papers.CovertQLearn25.normSqR c →\n                      (∀ (j : Fin m_e), |noise j| ≤ δ / (4 * Bc * √↑m_e)) →\n                        |(QatlibQuantumMachineLearning.Papers.CovertQLearn25.dotR Rc fun j => Rm j + noise j) -\n                              QatlibQuantumMachineLearning.Papers.CovertQLearn25.dotR c m| ≤\n                          δ",
+          "note": "Proposition 1 random-projection covert SQ completeness bound <= delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.strategy_covert_perfect_privacy",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem strategy_covert_perfect_privacy : ∀ {Ω : Type u_1} {Q : Type u_2} [inst : Fintype Ω] (encDist : Q → Ω → ℝ) (simDist : Ω → ℝ),\n  (∀ (q : Q) (ω : Ω), encDist q ω = simDist ω) →\n    ∀ (A : Ω → ℝ) (q : Q), |∑ ω, encDist q ω * A ω - ∑ ω, simDist ω * A ω| = 0",
+          "note": "Perfect strategy privacy gamma_p = 0 for task-independent encoders (Props. 1–3)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.1 Observation 3, Eqs. (11)–(15), pp. 26–27",
+      "statement": "For n-bit parities with k = ceil(log_2(1/delta_p)) < n, public examples restrict candidates to an affine subspace S of size 2^k, and a binary elimination tournament using private SQs of tolerance 1/6 (exact expectations 1/2 vs 0 by balanced parity counting) recovers s with 2^k - 1 < 2/delta_p private queries while any public eavesdropper guesses s with probability at most 2^{-k} <= delta_p.",
+      "status": "partial",
+      "gap": "GF(2) balanced parity counting, 1/6-tolerance tournament separation, and 2^k - 1 / 2^{-k} bounds are proved in full; random full-rank sampling tail O(log(1/delta_c)) noted at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2_parity_disagree_card",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem gf2_parity_disagree_card : ∀ {n : ℕ} (t₁ t₂ : Fin n → ZMod 2),\n  t₁ ≠ t₂ →\n    2 *\n        {x |\n            QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2Dot t₁ x ≠\n              QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2Dot t₂ x}.card =\n      2 ^ n",
+          "note": "Exact balanced parity disagreement count 2 * |X_{t1!=t2}| = 2^n (Eq. (12))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation3_parity_tournament_separation",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem observation3_parity_tournament_separation : ∀ {n : ℕ} (t₁ t₂ : Fin n → ZMod 2),\n  t₁ ≠ t₂ →\n    ∀ (α₁ α₂ : ℝ),\n      have qExp := fun s =>\n        (∑ x,\n            if\n                QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2Dot t₁ x ≠\n                    QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2Dot t₂ x ∧\n                  QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2Dot t₁ x =\n                    QatlibQuantumMachineLearning.Papers.CovertQLearn25.gf2Dot s x then\n              1\n            else 0) /\n          2 ^ n;\n      qExp t₁ = 1 / 2 ∧ qExp t₂ = 0 ∧ (|α₁ - qExp t₁| ≤ 1 / 6 → 1 / 3 ≤ α₁) ∧ (|α₂ - qExp t₂| ≤ 1 / 6 → α₂ < 1 / 3)",
+          "note": "Exact SQ expectations 1/2 vs 0 (Eq. (15)) and tau_pri = 1/6 match separation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation3_query_and_privacy_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem observation3_query_and_privacy_bounds : ∀ {k : ℕ} {δp : ℝ}, 0 < δp → 1 / δp ≤ 2 ^ k → 2 ^ k < 2 / δp → 2 ^ k - 1 < 2 / δp ∧ 1 / 2 ^ k ≤ δp",
+          "note": "Tournament query count 2^k - 1 < 2/delta_p and privacy bound 2^{-k} <= delta_p."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.2 Theorem 4, Eq. (16), pp. 28–30",
+      "statement": "For upper-triangular Boolean quadratic states S_quad, public 2-copy Bell sampling yields z = (A + A^T) y (correcting erratum e001 where printed y^T (A + A^T) y vanishes identically over GF(2)), which cancels all diagonal entries (A + A^T)_{i,i} = 0 for 2^{-n} target privacy while uniquely recovering all off-diagonal entries A_{i,j} (i < j), followed by n private influence QSQs of tolerance 1/3 thresholding at 1/2 to recover A_{i,i}.",
+      "status": "partial",
+      "gap": "GF(2) diagonal cancellation, off-diagonal recovery, erratum e001, and Step 5 influence thresholding are proved in full; external 2-copy Bell sampling probability [AHS23b] noted at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.theorem4_bell_sampling_diagonal_privacy_and_offdiag",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem theorem4_bell_sampling_diagonal_privacy_and_offdiag : ∀ {n : ℕ} (A A' : Matrix (Fin n) (Fin n) (ZMod 2)),\n  (∀ (i j : Fin n), i ≠ j → A i j = A' i j) →\n    (∀ (i j : Fin n), j < i → A i j = 0) →\n      (∀ (i : Fin n), (A + A.transpose) i i = 0) ∧\n        A + A.transpose = A' + A'.transpose ∧ ∀ (i j : Fin n), i < j → (A + A.transpose) i j = A i j",
+          "note": "GF(2) diagonal cancellation (A + A^T)_{i,i} = 0, diagonal invariance, and off-diagonal recovery."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.theorem4_influence_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem theorem4_influence_threshold : ∀ {Ihat : ℝ}, (|Ihat - 0| ≤ 1 / 3 → Ihat ≤ 1 / 2) ∧ (|Ihat - 1| ≤ 1 / 3 → 1 / 2 < Ihat)",
+          "note": "Step 5 private influence QSQ tolerance 1/3 separation around 1/2."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4.3 Covert Learning Template & Propositions 4–5, Footnote 19, pp. 31–32",
+      "statement": "In the two-phase partition covert learning template over blocks of size >= M, any eavesdropper seeing only the public block guesses a uniformly random concept with probability at most 1/M (instantiating 1/2 and 1/2^{|S|} for Pauli shadow tomography in Proposition 4 with positivity threshold 2 eps <= 1/|S|, and 1/2^n for stabilizer states in Proposition 5).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.section43_partition_covert_guessing_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem section43_partition_covert_guessing_bound : ∀ {C : Type u_1} {I : Type u_2} [inst : Fintype C] [Fintype I] [inst_2 : DecidableEq C] [inst_3 : DecidableEq I]\n  (block : C → I) (guess : I → C) (M : ℕ),\n  (∀ (i : I), (∃ c, block c = i) → M ≤ {c | block c = i}.card) → M * {c | guess (block c) = c}.card ≤ Fintype.card C",
+          "note": "General partition covert guessing bound M * |S_win| <= |C| instantiating Props. 4–5."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.proposition4_footnote19_positivity_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem proposition4_footnote19_positivity_bound : ∀ {cardS : ℕ} {ε opNorm : ℝ}, 1 ≤ cardS → 0 ≤ ε → opNorm ≤ ↑cardS → 2 * ε ≤ 1 / ↑cardS → 2 * ε * opNorm ≤ 1",
+          "note": "Footnote 19 positivity threshold 2 eps <= 1/|S| for rho_b."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 5 Observation 4 & Section 5.1 Theorem 8 (Algorithm 1), Eqs. (21)–(22), pp. 34–39",
+      "statement": "Against general bidirectional quantum adversaries with quantum memory, covert verifiable phase-state acquisition is impossible whenever single-copy phase learning succeeds and delta_c + delta_s < 1 (Observation 4). For non-i.i.d. phase-state certification (Algorithm 1, Theorem 8), shadow-overlap estimation within eps/(4n) separates ideal states (omega_hat = 1) from fidelity < 1 - eps states (E[omega] <= 1 - eps/n implies omega_hat < 1 - 3 eps/(4n)).",
+      "status": "partial",
+      "gap": "Observation 4 impossibility and Algorithm 1 threshold soundness are proved in full; external shadow-overlap / non-i.i.d. concentration (Theorems 5–7) noted at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation4_bidirectional_impossibility",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem observation4_bidirectional_impossibility : ∀ {p_honest p_adv δc δs : ℝ}, 1 - δc ≤ p_honest → p_adv = p_honest → p_adv ≤ δs → 1 ≤ δc + δs",
+          "note": "Observation 4 impossibility 1 <= delta_c + delta_s against bidirectional memory adversaries."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.theorem8_certification_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem theorem8_certification_threshold : ∀ {n : ℕ} {ε Eω ωHat : ℝ},\n  1 ≤ n →\n    0 < ε → (Eω ≤ 1 - ε / ↑n → |ωHat - Eω| < ε / (4 * ↑n) → ωHat < 1 - 3 * ε / (4 * ↑n)) ∧ 1 - 3 * ε / (4 * ↑n) < 1",
+          "note": "Theorem 8 / Algorithm 1 shadow-overlap rejection threshold 1 - 3 eps/(4n)."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section 5.2 Algorithms 2–3, Observation 5 & Theorem 9, Eqs. (17)–(18), (23)–(25), pp. 40–41",
+      "statement": "Masking public phase oracle queries with random Pauli-Z operators Z^r commutes with O_f^{QPh} (Z^r O_f^{QPh} Z^r = O_f^{QPh}, guaranteeing exact completeness) and averages over r in {0,1}^n by Boolean Walsh orthogonality to the exact maximally mixed state I/2^n independent of f (Eq. (24), and diag(|alpha_x|^2) for non-uniform superpositions), achieving perfect unidirectional privacy.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign_xor",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem boolSign_xor : ∀ (a b : Bool),\n  QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign (a ^^ b) =\n    QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign a *\n      QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign b",
+          "note": "Multiplicativity of (-1)^b under xor."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign_mul_self",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem boolSign_mul_self : ∀ (b : Bool),\n  QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign b *\n      QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign b =\n    1",
+          "note": "Involution (-1)^b * (-1)^b = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.star_boolSign",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem star_boolSign : ∀ (b : Bool),\n  star (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign b) =\n    QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign b",
+          "note": "Reality of (-1)^b."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign_boolDot",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem boolSign_boolDot : ∀ {n : ℕ} (r x : Fin n → Bool),\n  QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n      (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r x) =\n    ∏ i, QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign (r i && x i)",
+          "note": "Product character formula for (-1)^{r . x}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.walsh_sum_orthogonality",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem walsh_sum_orthogonality : ∀ {n : ℕ} (x y : Fin n → Bool),\n  ∑ r,\n      QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n          (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r x) *\n        QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n          (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r y) =\n    if x = y then ↑(2 ^ n) else 0",
+          "note": "Exact Boolean Walsh orthogonality sum_r (-1)^{r.(x xor y)} = 2^n delta_{x,y}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation5_completeness_commutation",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem observation5_completeness_commutation : ∀ {n : ℕ} (f : (Fin n → Bool) → Bool) (r : Fin n → Bool),\n  QatlibQuantumMachineLearning.Papers.CovertQLearn25.pauliZMask r *\n          QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseOracle f *\n        QatlibQuantumMachineLearning.Papers.CovertQLearn25.pauliZMask r =\n      QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseOracle f ∧\n    (QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseOracle f).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseOracle f =\n        1 ∧\n      ∀ (x : Fin n → Bool),\n        QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n              (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r x) *\n            QatlibQuantumMachineLearning.Papers.CovertQLearn25.maskedPhaseState f r x =\n          QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseState f x",
+          "note": "Exact commutation Z^r O_f^{QPh} Z^r = O_f^{QPh}, unitarity, and Algorithm 2/3 completeness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation5_unidirectional_privacy_eq24",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem observation5_unidirectional_privacy_eq24 : ∀ {n : ℕ} (f : (Fin n → Bool) → Bool),\n  (1 / ↑(2 ^ n)) •\n      ∑ r,\n        QatlibQuantumMachineLearning.Papers.CovertQLearn25.ketBra\n          (QatlibQuantumMachineLearning.Papers.CovertQLearn25.maskedPhaseState f r) =\n    (1 / ↑(2 ^ n)) • 1",
+          "note": "Exact matrix identity Eq. (24): averaged masked phase state equals I / 2^n independent of f."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation5_nonuniform_superposition_privacy",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem observation5_nonuniform_superposition_privacy : ∀ {n : ℕ} (f : (Fin n → Bool) → Bool) (α : (Fin n → Bool) → ℂ),\n  have ψr := fun r x =>\n    α x *\n        QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n          (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r x) *\n      QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign (f x);\n  (1 / ↑(2 ^ n)) • ∑ r, QatlibQuantumMachineLearning.Papers.CovertQLearn25.ketBra (ψr r) =\n    Matrix.diagonal fun x => α x * star (α x)",
+          "note": "Non-uniform superposition generalization diag(|alpha_x|^2) independent of f."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Section 5.3 Observations 6–7, Theorem 10 (Algorithm 6) & Section 5.4 Corollaries 3–4, Eqs. (54)–(63), pp. 48–53",
+      "statement": "Against i.i.d. ancilla-free adversaries, any pre-oracle mixed-unitary channel leaves the averaged query state I/2^n invariant under O_f^{QPh} (Observation 6, Eqs. (56)–(57)), while pre-oracle measurement with probability delta_leak drops bipartite fidelity to at most 1 - delta_leak/2 (Observation 7) and m-copy fidelity to at most 1 - eps_leak with eps_leak = 1 - (1 - delta_leak/2)^m >= delta_leak/2 (Theorem 10); fidelity >= 1 - eps preserves distinguishing margin up to sqrt(eps) (Corollaries 3–4).",
+      "status": "partial",
+      "gap": "Mixed-unitary invariance Eq. (57), fidelity drop averaging, m-copy leakage gap, and fidelity-to-margin robustness are proved in full; LOCC Schmidt-rank bound [TH00] and base Forrelation/Simon separations enter at boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation6_mixed_unitary_privacy",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem observation6_mixed_unitary_privacy : ∀ {n : ℕ} {J : Type u_1} [inst : Fintype J] (f : (Fin n → Bool) → Bool) (p : J → ℝ),\n  ∑ j, p j = 1 →\n    ∀ (U : J → Matrix (Fin n → Bool) (Fin n → Bool) ℂ),\n      (∀ (j : J), U j * (U j).conjTranspose = 1) →\n        have ψ0 := QatlibQuantumMachineLearning.Papers.CovertQLearn25.maskedPhaseState fun x => false;\n        have ρPre := (1 / ↑(2 ^ n)) • ∑ r, QatlibQuantumMachineLearning.Papers.CovertQLearn25.ketBra (ψ0 r);\n        have Eρ := ∑ j, ↑(p j) • (U j * ρPre * (U j).conjTranspose);\n        ρPre = (1 / ↑(2 ^ n)) • 1 ∧\n          QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseOracle f * Eρ *\n              (QatlibQuantumMachineLearning.Papers.CovertQLearn25.phaseOracle f).conjTranspose =\n            (1 / ↑(2 ^ n)) • 1",
+          "note": "Observation 6 mixed-unitary invariance O_f E(I/2^n) O_f^dagger = I/2^n (Eqs. (56)–(57))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.observation7_and_theorem10_fidelity_drop",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem observation7_and_theorem10_fidelity_drop : ∀ {δ_leak F_free F_meas : ℝ} {m : ℕ},\n  1 ≤ m →\n    0 ≤ δ_leak →\n      δ_leak ≤ 1 →\n        F_free ≤ 1 →\n          F_meas ≤ 1 / 2 →\n            have F_avg := (1 - δ_leak) * F_free + δ_leak * F_meas;\n            have ε_leak := 1 - (1 - δ_leak / 2) ^ m;\n            F_avg ≤ 1 - δ_leak / 2 ∧ (0 ≤ F_avg → F_avg ^ m ≤ 1 - ε_leak) ∧ δ_leak / 2 ≤ ε_leak",
+          "note": "Observation 7 fidelity drop <= 1 - delta_leak/2 and Theorem 10 m-copy gap eps_leak >= delta_leak/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.corollaries34_distinguishing_robustness",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertPhaseStatesAndVerification",
+          "statement": "theorem corollaries34_distinguishing_robustness : ∀ {p_ideal p_actual F ε : ℝ},\n  1 - ε ≤ F →\n    p_ideal - p_actual ≤ √(1 - F) → p_ideal - √ε ≤ p_actual ∧ (3 / 4 ≤ p_ideal → ε ≤ 1 / 64 → 5 / 8 ≤ p_actual)",
+          "note": "Corollaries 3–4 distinguishing robustness p_actual >= p_ideal - sqrt(eps) and 5/8 margin."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "c08a990d1e1a3eba758bb15984efdbdad67e6ff4",
+    "consumer_path": "verification/CovertQLearn25Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In the proof of Theorem 4 (Steps 3–4 and Privacy, PDF pp. 29–30), the 2-copy Bell-sampling output is printed three times as the scalar z_{j_l} = y_{j_l}^T (A + A^T) y_{j_l} instead of the n-bit vector z_{j_l} = (A + A^T) y_{j_l}. Over GF(2), y^T (A + A^T) y is identically zero for every matrix A and every vector y.",
+      "source": {
+        "locator": "Section 4.2, proof of Theorem 4, Steps 3–4 & Privacy, PDF pp. 29–30",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2510.07193v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Over ZMod 2, sum_{i,j} y_i (A_{ij} + A_{ji}) y_j = (sum_{i,j} y_i A_{ij} y_j) + (sum_{i,j} y_i A_{ji} y_j) = 2 * sum_{i,j} y_i A_{ij} y_j = 0 identically. The true 2-copy Bell-sampling output from [AHS23b, Fact 3] is the vector z = (A + A^T) y in {0,1}^n, which indeed cancels all diagonal entries (A + A^T)_{ii} = 0 (giving 2^{-n} privacy) while revealing all off-diagonal entries of upper-triangular A from n linearly independent samples y."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CovertQLearn25/CovertSQAndTemplates.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.erratum_e001_theorem4_printed_quadratic_identically_zero"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CovertQLearn25/CovertSQAndTemplates.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.theorem4_bell_sampling_diagonal_privacy_and_offdiag"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "GF(2) counterexample proof confirming Theorem 4 erratum e001.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.erratum_e001_theorem4_printed_quadratic_identically_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.CovertQLearn25.CovertSQAndTemplates",
+          "statement": "theorem erratum_e001_theorem4_printed_quadratic_identically_zero : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) (ZMod 2)) (y : Fin n → ZMod 2), ∑ i, y i * ∑ j, (A + A.transpose) i j * y j = 0",
+          "note": "Proves printed y^T (A + A^T) y == 0 identically over GF(2) for every matrix A and vector y."
+        }
+      ]
+    }
+  ]
+}

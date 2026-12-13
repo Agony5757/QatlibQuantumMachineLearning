@@ -1,0 +1,150 @@
+{
+  "id": "QWalkQNN14",
+  "title": "Quantum walks on graphs representing the firing patterns of a quantum neural network",
+  "authors": [
+    "Maria Schuld",
+    "Ilya Sinayskiy",
+    "Francesco Petruccione"
+  ],
+  "year": "2014",
+  "venue": "Physical Review A 89, 032333 (2014) / arXiv:1404.0159v1",
+  "arxiv_id": "1404.0159",
+  "doi": "10.1103/PhysRevA.89.032333",
+  "cite_key": "QWalkQNN14",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1404.0159v1",
+    "version": "v1",
+    "sha256": "0b408d962728aaff00a03c50d39b99e86b1d791f5a0d6d2745b479a91ce62546"
+  },
+  "summary": "Proposes quantum walks on the N-quron hypercube of firing patterns to model associative memory. Formalizes the firing-probability normalization Eq. (9) and coin unitarity dichotomy proving the neuron-updating coin Eq. (10) is unitary iff p = 1/2 (contrasted with biased Hadamard Eq. (11)), trace/Hermiticity preservation and isolated-sink stationarity/inflow of the GKLS Stochastic Quantum Walk Eq. (5), exact bit-swap symmetry of the Fig. 6 3-quron associative recall example, and confirmed erratum e001 documenting the strict (<) vs non-strict (<=) jump-edge convention mismatch on Fig. 5. Numerical mixing-time trajectories for N = 3, 4 (Figs. 5–7) are empirical.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section IV A, Eqs. (9)–(11), p. 5",
+      "statement": "The normalized neural firing probability Eq. (9) lies in [0, 1] for N >= 2; the neuron-updating coin Eq. (10) satisfies C_upd(p)^dagger C_upd(p) = !![1, 1-2p; 1-2p, 1] and is unitary iff p = 1/2 (failing unitarity for all p != 1/2), in contrast to the standard biased Hadamard coin Eq. (11) which is unitary for all 0 <= p <= 1.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections II & IV B, Eq. (5), pp. 3, 6",
+      "statement": "The GKLS stochastic quantum walk Lindbladian Eq. (5) preserves trace (Tr(L(rho)) = 0) and Hermiticity for any Hermitian Hamiltonian H and finite jump operators L_k; any isolated sink state |s><s| with zero Hamiltonian couplings and zero outgoing jumps is an exact stationary state L(|s><s|) = 0 with exact instantaneous inflow gamma * sum_{k : dst k = s} rho_{src k, src k}.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV B–C, Figs. 5–6, pp. 6–7",
+      "statement": "On the 3-quron hypercube with initial state 000 and symmetric sinks 011, 101 (Fig. 6), the bit-0/bit-1 swap automorphism fixes 000, swaps 011 <-> 101, and preserves Hamming distances and minimum sink distances (forcing equal sink probabilities); confirming erratum e001, the prose rule (strict < on p. 6 col. 1) and displayed formula (non-strict <= on p. 6 col. 2) disagree on equal-distance adjacent vertices 001 <-> 011 in the Fig. 5 network.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq5_gkls_trace_hermiticity_and_sink_stationarity",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact GKLS trace/Hermiticity preservation, isolated sink stationarity, and sink inflow rate Eq. (5)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq9_to_eq11_coin_unitarity_dichotomy",
+      "claims": [
+        "c001"
+      ],
+      "note": "Firing probability bounds Eq. (9), exact coin Gram matrix Eq. (10) iff p = 1/2, and biased Hadamard unitarity Eq. (11)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.fig5_fig6_hypercube_symmetry_and_erratum_e001",
+      "claims": [
+        "c003"
+      ],
+      "note": "Fig. 6 hypercube bit-swap symmetry proof and Fig. 5 edge-convention mismatch confirming erratum e001."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section IV B (p. 6), the prose states 'If both vertices sharing an edge have the same distance to a sink, no jump operator is attributed to that edge' (strict inequality <), whereas the displayed set definition of i -> j on p. 6 col. 2 writes min[d_H(j, l), d_H(j, m)] <= min[d_H(i, l), d_H(i, m)] (non-strict <=). On the paper's Fig. 5 3-quron hypercube (sinks l = 101, m = 111), adjacent vertices 001 and 011 have equal minimum distance 1 to {101, 111}, yielding 0 jumps under the prose rule vs bidirectional jumps 001 <-> 011 under the displayed formula.",
+      "source": {
+        "locator": "Section IV B, PDF p. 6 (col. 1 prose vs col. 2 displayed definition of i -> j)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1404.0159v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Decided explicitly on Fin 3 -> Bool: d_H(001, 011) = 1 and minSinkDist 101 111 001 = minSinkDist 101 111 011 = 1, satisfying <= in both directions while failing strict <."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QWalkQNN14/HypercubeStochasticQWalk.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.fig5_fig6_hypercube_symmetry_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Coin non-unitarity of Eq. (10) vs unitarity of Eq. (11), GKLS Eq. (5) trace/Hermiticity preservation and sink stationarity, Fig. 6 hypercube symmetry, and Fig. 5 edge-convention audit (erratum e001).",
+      "boundary": "Formalizes all exact algebraic, open-system generator, and finite hypercube symmetry properties; continuous-time ODE integration for mixing-time plots (Figs. 5–7) and general-N associative-memory convergence are empirical in the paper.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq5_gkls_trace_hermiticity_and_sink_stationarity",
+          "coverage": "full",
+          "note": "Exact GKLS trace/Hermiticity preservation, sink stationarity, and inflow rate."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq9_to_eq11_coin_unitarity_dichotomy",
+          "coverage": "full",
+          "note": "Exact coin Gram matrix iff p = 1/2 and biased Hadamard unitarity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.fig5_fig6_hypercube_symmetry_and_erratum_e001",
+          "coverage": "restricted",
+          "note": "Exact Fig. 6 automorphism symmetry and Fig. 5 edge-convention audit; numerical mixing-time speed-up curves (Fig. 7) are empirical."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper simulates finite 3- and 4-dimensional hypercubes numerically and remarks qualitatively on possible higher-dimensional speed-ups without asymptotic theorems."
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Discrete-time coin operators Eqs. (10)–(11) and non-unitarity obstruction to unitary discrete quantum walks.",
+      "boundary": "Formalizes exact 2x2 coin operators Eqs. (10)–(11) and proves the exact unitarity characterization; physical circuit compilation of the GKLS Lindbladian is not specified in the paper.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QWalkQNN14.eq9_to_eq11_coin_unitarity_dichotomy",
+          "coverage": "full",
+          "note": "Exact 2x2 coin unitarity dichotomy Eqs. (10)–(11)."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper does not prove mixing-time bounds or sample/gate resource theorems (Fig. 7 mixing times are numerical)."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "bbd3b01dcd2e24b77b0576389526b0829aa45e49"
+  }
+}

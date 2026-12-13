@@ -1,0 +1,102 @@
+{
+  "track": "A10",
+  "arxiv_id": "2211.07056v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2211.07056v1",
+    "version": "v1",
+    "sha256": "e2d0515426c870984db42b9505ec10d6088facab29c50e99c9421fe2e0531f57"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section V.A, Eq. (8), p. 17",
+      "statement": "For the basis-encoding state |D> = (1/sqrt(M)) sum_{m=1}^M |x^{(m)}> with sample multiplicities c(b), its exact squared norm equals (1/M) sum_b c(b)^2 >= 1 and equals 1 if and only if all M data points are pairwise distinct (witnessed by M = 2 repeated samples giving norm^2 = 2 != 1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DistQNN22.eq8_basis_encoding_norm_iff_distinct",
+          "module": "QatlibQuantumMachineLearning.Papers.DistQNN22.DataDistributionAndShards",
+          "statement": "theorem eq8_basis_encoding_norm_iff_distinct : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {M : ℕ},\n  1 ≤ M →\n    ∀ (x : Fin M → α),\n      ∑ b, QatlibQuantumMachineLearning.Papers.DistQNN22.multiplicity x b = M ∧\n        ∑ b, ‖QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp x b‖ ^ 2 =\n            (∑ b, ↑(QatlibQuantumMachineLearning.Papers.DistQNN22.multiplicity x b) ^ 2) / ↑M ∧\n          1 ≤ ∑ b, ‖QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp x b‖ ^ 2 ∧\n            (∑ b, ‖QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp x b‖ ^ 2 = 1 ↔ Function.Injective x)",
+          "note": "Exact multiplicity squared-norm formula (1/M) sum c(b)^2 >= 1 and iff distinctness criterion (Eq. (8))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DistQNN22.eq8_repeated_sample_unnormalized_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.DistQNN22.DataDistributionAndShards",
+          "statement": "theorem eq8_repeated_sample_unnormalized_witness : have x := fun x => false;\n∑ b, ‖QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp x b‖ ^ 2 = 2 ∧\n  ∑ b, ‖QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp x b‖ ^ 2 ≠ 1",
+          "note": "Explicit M = 2 repeated-sample witness yielding squared norm 2 != 1."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section V.A, Eqs. (6)–(10), pp. 16–18",
+      "statement": "For M = K L pairwise distinct samples partitioned into L equal shards of size K (repairing erratum e001 in Eq. (7d) where D_L starts at (L - 1) K + 1 rather than L - 1), each shard state |D_j> has unit norm, distinct shards are pairwise orthogonal, |D> = (1/sqrt(L)) sum_j |D_j|, total gate work L (N K) = N M is conserved, per-node gate depth drops by factor L, and total qubit count scales to L N.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DistQNN22.distinct_data_shard_normalization_and_orthogonality",
+          "module": "QatlibQuantumMachineLearning.Papers.DistQNN22.DataDistributionAndShards",
+          "statement": "theorem distinct_data_shard_normalization_and_orthogonality : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {K L : ℕ},\n  1 ≤ K →\n    1 ≤ L →\n      ∀ (x : Fin (K * L) → α),\n        Function.Injective x →\n          (∀ (j : Fin L),\n              ∑ b,\n                  ‖QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp\n                        (QatlibQuantumMachineLearning.Papers.DistQNN22.shardData x j) b‖ ^\n                    2 =\n                1) ∧\n            (∀ (j₁ j₂ : Fin L),\n                j₁ ≠ j₂ →\n                  ∑ b,\n                      star\n                          (QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp\n                            (QatlibQuantumMachineLearning.Papers.DistQNN22.shardData x j₁) b) *\n                        QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp\n                          (QatlibQuantumMachineLearning.Papers.DistQNN22.shardData x j₂) b =\n                    0) ∧\n              ∀ (b : α),\n                QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp x b =\n                  1 / ↑√↑L *\n                    ∑ j,\n                      QatlibQuantumMachineLearning.Papers.DistQNN22.basisEncAmp\n                        (QatlibQuantumMachineLearning.Papers.DistQNN22.shardData x j) b",
+          "note": "Unit shard norms, pairwise shard orthogonality, and exact global superposition |D> = (1/sqrt(L)) sum_j |D_j>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DistQNN22.data_distribution_resource_reconciliation",
+          "module": "QatlibQuantumMachineLearning.Papers.DistQNN22.DataDistributionAndShards",
+          "statement": "theorem data_distribution_resource_reconciliation : ∀ (N K L : ℕ),\n  have M := K * L;\n  L * (N * K) = N * M ∧ (1 ≤ L → N * K ≤ N * M) ∧ (1 ≤ L → N ≤ L * N)",
+          "note": "Exact reconciliation of total work L(NK) = NM, per-node depth NK, and total qubits LN for M = KL."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "27940abd3ec67fb018f300355d11ca93c247a6b1",
+    "consumer_path": "verification/DistQNN22Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section V Eq. (7d) (p. 16), the last shard is written D_L = {x^{(L-1)}, ..., x^{(M)}}, omitting the factor K and +1 from Eq. (7c)'s general formula ((j - 1) K + 1). The correct first index of D_L is (L - 1) K + 1.",
+      "source": {
+        "locator": "Section V, Eq. (7d), PDF p. 16",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2211.07056v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At K = 3, L = 2 (M = 6), printed L - 1 = 1 overlaps D_1 = {1, 2, 3}, whereas (L - 1) K + 1 = 4."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DistQNN22/DataDistributionAndShards.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DistQNN22.erratum_e001_eq7d_last_shard_start_index"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Confirms Eq. (7d) prints start index L - 1 instead of (L - 1) K + 1 (at K = 3, L = 2: 1 overlaps D_1 instead of starting at 4).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DistQNN22.erratum_e001_eq7d_last_shard_start_index",
+          "module": "QatlibQuantumMachineLearning.Papers.DistQNN22.DataDistributionAndShards",
+          "statement": "theorem erratum_e001_eq7d_last_shard_start_index : have K := 3;\nhave L := 2;\nhave printedStart := L - 1;\nhave repairedStart := (L - 1) * K + 1;\nprintedStart = 1 ∧ repairedStart = 4 ∧ printedStart ≤ K ∧ K < repairedStart",
+          "note": "Confirms Eq. (7d) prints start index L - 1 instead of (L - 1) K + 1 (at K = 3, L = 2: 1 overlaps D_1 instead of starting at 4)."
+        }
+      ]
+    }
+  ]
+}

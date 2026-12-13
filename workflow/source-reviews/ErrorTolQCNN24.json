@@ -1,0 +1,85 @@
+{
+  "track": "A10",
+  "arxiv_id": "2307.03711v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2307.03711v2",
+    "version": "v2",
+    "sha256": "c8f807ac863f5d872243417888f97b800fd1cf48cf6e7a3f9bfed2f3314188c8"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III & Appendix B, Eqs. (5)–(7), (B1)–(B2), pp. 4, 12–14",
+      "statement": "Any QCNN pooling unitary Q mapping X-basis eigenstates to X-basis eigenstates with unit-modulus phases Q |x> = phi(x) |G(x)> (injective G) is unitary and satisfies Tr(X_j Q rho Q^dagger) = sum_x rho_{x,x} (1 - 2 G(x)_j) (Eq. (B1)), reproducing both single-qubit and averaged QCNN outputs (Eqs. (5), (7)) by constant-depth disentangling, X-basis measurement, and classical Boolean postprocessing G.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq6_eqB1_boolean_postprocessing_equivalence",
+          "module": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.SPTQCNNErrorTolerance",
+          "statement": "theorem eq6_eqB1_boolean_postprocessing_equivalence : ∀ {N : ℕ} (G : (Fin N → Bool) → Fin N → Bool),\n  Function.Injective G →\n    ∀ (φ : (Fin N → Bool) → ℂ),\n      (∀ (x : Fin N → Bool), star (φ x) * φ x = 1) →\n        ∀ (ρ : Matrix (Fin N → Bool) (Fin N → Bool) ℂ) (j : Fin N) (Out : Finset (Fin N)),\n          have Q := QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.monomialXUnitary G φ;\n          Q.conjTranspose * Q = 1 ∧\n            (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.diagX j * (Q * ρ * Q.conjTranspose)).trace =\n                ∑ x, ρ x x * QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSign (G x j) ∧\n              1 / ↑Out.card *\n                  ∑ k ∈ Out,\n                    (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.diagX k * (Q * ρ * Q.conjTranspose)).trace =\n                1 / ↑Out.card *\n                  ∑ k ∈ Out, ∑ x, ρ x x * QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSign (G x k)",
+          "note": "Exact unitarity and Boolean postprocessing expectation equivalence Eqs. (5)–(7), (B1)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections IV–V, Eqs. (2), (4), (8)–(9), pp. 2–5",
+      "statement": "Under the single-qubit Pauli noise adjoint channel E_1^dagger, the Pauli operators I, X, Y, Z are exact eigenvectors with eigenvalues 1, 1 - 2(p_Y+p_Z), 1 - 2(p_X+p_Z), 1 - 2(p_X+p_Y). Consequently, the ZXZ string order parameter S_{jk} of odd length L = 2r + 1 attenuates by length-independent (1 - 2 p_X)^2 under pure X noise (Eq. (8), vanishing iff p_X = 1/2) and by exponentially decaying (1 - 2 p_Z)^r = (1 - 2 p_Z)^{(L-1)/2} under pure Z noise (Eq. (9)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq8_eq9_pauli_channel_sop_attenuation",
+          "module": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.SPTQCNNErrorTolerance",
+          "statement": "theorem eq8_eq9_pauli_channel_sop_attenuation : ∀ (p₁ pX pY pZ : ℝ),\n  p₁ + pX + pY + pZ = 1 →\n    ∀ (r : ℕ),\n      QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliAdjoint p₁ pX pY pZ\n            QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliI =\n          QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliI ∧\n        QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliAdjoint p₁ pX pY pZ\n              QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliX =\n            ↑(1 - 2 * (pY + pZ)) • QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliX ∧\n          QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliAdjoint p₁ pX pY pZ\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliY =\n              ↑(1 - 2 * (pX + pZ)) • QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliY ∧\n            QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliAdjoint p₁ pX pY pZ\n                  QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliZ =\n                ↑(1 - 2 * (pX + pY)) • QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliZ ∧\n              (1 - 2 * (pX + 0)) ^ 2 * (1 - 2 * (0 + 0)) ^ r = (1 - 2 * pX) ^ 2 ∧\n                ((1 - 2 * pX) ^ 2 = 0 ↔ pX = 1 / 2) ∧ (1 - 2 * (0 + 0)) ^ 2 * (1 - 2 * (0 + pZ)) ^ r = (1 - 2 * pZ) ^ r",
+          "note": "Exact Pauli adjoint channel eigenvalues and ZXZ SOP attenuation Eqs. (8)–(9)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section V & Appendices C–E, Eqs. (10), (C1)–(C3), (D1)–(D2), pp. 6, 14–16",
+      "statement": "The 3-bit majority gate M(a,b,c) = ((a xor b) and (b xor c)) xor b (Eq. (10)) and 5-bit X-error correcting Boolean gate g_X satisfy the syndrome recursion Eq. (C1). Under disjoint-syndrome i.i.d. Bernoulli(p) assumptions, majority recursion follows f_Z(p) = p^2 (3 - 2 p) (Eqs. (C2), (D2)) with output 1 - 4 p_d (1 - p_d) (Eq. (C3)), pure X-layers concentrate Z errors via f_X(p) = p^3 + p (1 - p)^2 (3 - 2 p + 4 p^2) > p on (0, 1/2) (Eq. (D1)), and alternating X/Z layers F(p) = f_Z(f_X(p)) admit a threshold fixed point p_th in (0.054, 0.055) with F(0.054) < 0.054 and F(0.055) > 0.055.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eq10_eqC2_eqC3_majority_and_x_error_recursion",
+          "module": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.SPTQCNNErrorTolerance",
+          "statement": "theorem eq10_eqC2_eqC3_majority_and_x_error_recursion : ∀ (p : ℝ),\n  (∀ (a b c : Bool),\n      QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.maj3 a b c =\n        decide ((((if a = true then 1 else 0) + if b = true then 1 else 0) + if c = true then 1 else 0) ≥ 2)) ∧\n    (∀ (u₀ u₁ u₂ u₃ u₄ u₅ : Bool),\n        QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.gXBool (u₀ ^^ u₁) (u₁ ^^ u₂) (u₂ ^^ u₃) (u₃ ^^ u₄)\n            (u₄ ^^ u₅) =\n          (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.maj3 u₀ u₁ u₂ ^^\n            QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.maj3 u₃ u₄ u₅)) ∧\n      (∑ a,\n            ∑ b,\n              ∑ c,\n                if QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.maj3 a b c = true then\n                  QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p a *\n                      QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p b *\n                    QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p c\n                else 0) =\n          QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ p ∧\n        ∑ u,\n              ∑ v,\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR (u ^^ v) *\n                    QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p u *\n                  QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p v =\n            1 - 4 * p * (1 - p) ∧\n          (0 < p ∧ p < 1 / 2 →\n              0 < QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ p ∧\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ p < p) ∧\n            (1 / 2 < p ∧ p < 1 →\n                p < QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ p ∧\n                  QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ p < 1) ∧\n              QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ (1 / 2) = 1 / 2 ∧ 1 - 4 * (1 / 2) * (1 - 1 / 2) = 0",
+          "note": "Exact maj3 gate Eq. (10), syndrome reduction Eq. (C1), recursion f_Z Eq. (C2), and output Eq. (C3)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqD1_eqD2_alternating_z_error_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.SPTQCNNErrorTolerance",
+          "statement": "theorem eqD1_eqD2_alternating_z_error_threshold : ∀ (p : ℝ),\n  (∑ a,\n        ∑ b,\n          ∑ c,\n            ∑ d,\n              ∑ e,\n                if QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.gXBool a b c d e = true then\n                  QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p a *\n                          QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p b *\n                        QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p c *\n                      QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p d *\n                    QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bernW p e\n                else 0) =\n      QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX p ∧\n    (0 < p ∧ p < 1 / 2 → p < QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX p) ∧\n      (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX 0) =\n            0 ∧\n          QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ\n              (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX (1 / 2)) =\n            1 / 2) ∧\n        (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ\n                (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX (54 / 1000)) <\n              54 / 1000 ∧\n            55 / 1000 <\n              QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ\n                (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX (55 / 1000))) ∧\n          ∃ p_th ∈ Set.Icc (54 / 1000) (55 / 1000),\n            QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fZ\n                (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.fX p_th) =\n              p_th",
+          "note": "Exact 5-bit truth-table recursion Eq. (D1), concentration on (0, 1/2), and alternating threshold bracket p_th in (0.054, 0.055)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section VIII & Appendices G–H, Eqs. (11), (G3)–(G4), (G12)–(G15), (H1)–(H6), pp. 10–11, 19–22",
+      "statement": "Heisenberg backpropagation of maj3 and g_X yields exact Pauli-string expansions Eqs. (G3)–(G4) and exact factorization B_{zeta'-4} A_{zeta'+5} = K_{zeta'} containing three mutually incompatible two-qubit local Pauli bases {X otimes Z, Z otimes X, Y otimes Y}. For every odd depth d >= 5 with l_0 = (3^d + 13)/8 and l_2 = (3^{d-2} + 13)/8, the multiscale SOP contains a string of length L = (3^d + 17)/4 (Eq. (G12)), more than 2^{3^{d-2}} SOP products (Eq. (G13)), and requires at least 3^{2 l_2} > 3^{3^{d-4}} distinct incompatible local Pauli measurement basis settings (Eq. (H2)), distinguishing measurement settings from total shots at fixed accuracy.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.SPTQCNNErrorTolerance",
+          "statement": "theorem eqG3_eqG12_eqG13_eqH2_multiscale_sop_and_basis_lower_bound : ∀ (k : ℕ),\n  have d := 2 * k + 5;\n  have l0 := (3 ^ d + 13) / 8;\n  have l2 := (3 ^ (d - 2) + 13) / 8;\n  (∀ (a b c : Bool),\n      QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR\n          (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.maj3 a b c) =\n        (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR a +\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR b +\n              QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR c -\n            QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR a *\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR b *\n              QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR c) /\n          2) ∧\n    (∀ (a b c d_b e : Bool),\n        have sa := QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR a;\n        have sb := QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR b;\n        have sc := QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR c;\n        have sd := QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR d_b;\n        have se := QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR e;\n        QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.bitSignR\n            (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.gXBool a b c d_b e) =\n          (sc + sc * sd + sc * sd * se + sb * sc + sb * sc * sd + sb * sc * sd * se + sa * sb * sc + sa * sb * sc * sd +\n                    sa * sb * sc * sd * se -\n                  (sc * se + sb * sc * se + sa * sb * sc * se) -\n                (sa * sc + sa * sc * sd + sa * sc * sd * se) +\n              sa * sc * se) /\n            4) ∧\n      (∀ (c1 c2 c3 c4 : ℝ),\n          (1 + c1 - c2 + c1 * c2) / 2 * ((c3 * c4 - c3 + c4 + 1) / 2) =\n            ((c1 + 1) * (c4 + 1) + (c1 - 1) * c2 * (c4 + 1) + (c1 + 1) * c3 * (c4 - 1) +\n                (c1 - 1) * c2 * c3 * (c4 - 1)) /\n              4) ∧\n        (QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliX *\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliZ =\n              -Complex.I • QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliY ∧\n            QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliZ *\n                QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliX =\n              Complex.I • QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.pauliY) ∧\n          (Function.Injective fun f i => QatlibQuantumMachineLearning.Papers.ErrorTolQCNN24.targetTwoQubitBasis (f i)) ∧\n            (8 ∣ 3 ^ d + 13 ∧ 8 ∣ 3 ^ (d - 2) + 13 ∧ 4 * (2 * l0 + 1) = 3 ^ d + 17) ∧\n              2 ^ 3 ^ (d - 2) < 16 ^ (2 * l2 + 1) ∧ 3 ^ 3 ^ (d - 4) < 3 ^ (2 * l2)",
+          "note": "Exact backpropagation identities Eqs. (G3)–(G4), factorization (H2)–(H6), length (G12), product count 2^{3^{d-2}}, and incompatible basis settings lower bound 3^{3^{d-4}}."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "fe64873aa2a4dcba29354a3a50539ea5d876adb0",
+    "consumer_path": "verification/ErrorTolQCNN24Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

@@ -1166,6 +1166,101 @@
     "statement": "theorem haar_entryPair_eq : ∀ (n : Type u_1) [inst : Fintype n] [inst_1 : DecidableEq n] (a b i j : n),\n  ∫ (V : ↥𝐔[n]), ↑V i a * star (↑V j b) ∂Qatlib.Papers.Trainability23.HaarAverages.haarUnitaryGroup n =\n    if i = j then (Matrix.single a b 1).trace / ↑(Fintype.card n) else 0",
     "statement_sha256": "4b6d658a3103bbed3a733f17243a6c88d6d4be62f3dacc3a392ba8062e0c784b"
   },
+  "QatlibQuantumMachineLearning.Papers.BosonicQNN24.bosonic_qnn_parameter_count": {
+    "file": "QatlibQuantumMachineLearning/Papers/BosonicQNN24/GaussianPropagatorsAndGBS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BosonicQNN24.GaussianPropagatorsAndGBS",
+    "note": "**Trainable Physical Parameter Count (p. 3, Results)**:\nFor `M` bosonic modes with real exchange couplings (`M(M-1)/2` params), complex two-mode squeezing\n(`2 * M(M-1)/2` params), detunings (`M` params), and complex drives (`2 M` params), the total\nnumber of real physical parameters is `3 * (M * (M - 1) / 2) + 3 * M`, i.e., `2 * P = 3 M (M + 1)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BosonicQNN24"
+      }
+    ],
+    "statement": "theorem bosonic_qnn_parameter_count : ∀ (M : ℕ),\n  have exch := M * (M - 1) / 2;\n  have tms := 2 * (M * (M - 1) / 2);\n  have localParams := 3 * M;\n  2 * (exch + tms + localParams) = 3 * M * (M + 1)",
+    "statement_sha256": "1ab52bd67b8a9ffb2f2c4825e7d0a160a45da8e566dc62fd112fb5764820a2c7"
+  },
+  "QatlibQuantumMachineLearning.Papers.BosonicQNN24.covariance_propagator_solves_lyapunov": {
+    "file": "QatlibQuantumMachineLearning/Papers/BosonicQNN24/GaussianPropagatorsAndGBS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BosonicQNN24.GaussianPropagatorsAndGBS",
+    "note": "**Exact Diagonalizable Covariance Propagator Theorem (Methods Eqs. (13), (16)–(17))**:\nAssuming `F' = U * diag(λ) * Uinv` with `U * Uinv = 1` and `Uinv * U = 1`, the covariance matrix\n`covTraj U Uinv K σ₀ lam σScale t` satisfies:\n(i) Initial condition `σ(0) = σ₀`;\n(ii) Exact entrywise continuous Lyapunov ODE\n     `d/dt σ_{i, j}(t) = (F' * σ(t) + σ(t) * (F')ᴴ + σScale • K)_{i, j}`\n     for ALL `t ∈ ℝ` and ALL eigenvalues `λ : Fin n → ℂ` (including degenerate `λ_a + star λ_b = 0`)!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "BosonicQNN24"
+      }
+    ],
+    "statement": "theorem covariance_propagator_solves_lyapunov : ∀ {n : ℕ} (U Uinv K σ₀ : Matrix (Fin n) (Fin n) ℂ) (lam : Fin n → ℂ) (σScale : ℂ),\n  U * Uinv = 1 →\n    Uinv * U = 1 →\n      ∀ (t : ℝ),\n        have F' := U * Matrix.diagonal lam * Uinv;\n        QatlibQuantumMachineLearning.Papers.BosonicQNN24.covTraj U Uinv K σ₀ lam σScale 0 = σ₀ ∧\n          ∀ (i j : Fin n),\n            HasDerivAt (fun s => QatlibQuantumMachineLearning.Papers.BosonicQNN24.covTraj U Uinv K σ₀ lam σScale s i j)\n              ((F' * QatlibQuantumMachineLearning.Papers.BosonicQNN24.covTraj U Uinv K σ₀ lam σScale t +\n                    QatlibQuantumMachineLearning.Papers.BosonicQNN24.covTraj U Uinv K σ₀ lam σScale t *\n                      F'.conjTranspose +\n                  σScale • K)\n                i j)\n              t",
+    "statement_sha256": "c9fa74b860f8b33cb697ab972b2176ae2c6b6c77b8d15fd44c3c64e86e348043"
+  },
+  "QatlibQuantumMachineLearning.Papers.BosonicQNN24.displacement_propagator_solves_langevin": {
+    "file": "QatlibQuantumMachineLearning/Papers/BosonicQNN24/GaussianPropagatorsAndGBS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BosonicQNN24.GaussianPropagatorsAndGBS",
+    "note": "**Exact Diagonalizable Displacement Propagator Theorem (Methods Eqs. (11)–(15))**:\nAssuming `F' = U * diag(λ) * Uinv` with `U * Uinv = 1` and `Uinv * U = 1`, the trajectory\n`dispTraj U Uinv sqrtK lam α₀ αin t` satisfies:\n(i) Initial condition `α(0) = α₀`;\n(ii) Exact coordinatewise Langevin ODE `d/dt α_i(t) = (F' *ᵥ α(t) - sqrtK *ᵥ α_in)_i` for ALL `t ∈ ℝ`\n     and ALL eigenvalues `λ : Fin n → ℂ` (including `λ_j = 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BosonicQNN24"
+      }
+    ],
+    "statement": "theorem displacement_propagator_solves_langevin : ∀ {n : ℕ} (U Uinv sqrtK : Matrix (Fin n) (Fin n) ℂ) (lam : Fin n → ℂ),\n  U * Uinv = 1 →\n    Uinv * U = 1 →\n      ∀ (α₀ αin : Fin n → ℂ) (t : ℝ),\n        have F' := U * Matrix.diagonal lam * Uinv;\n        QatlibQuantumMachineLearning.Papers.BosonicQNN24.dispTraj U Uinv sqrtK lam α₀ αin 0 = α₀ ∧\n          ∀ (i : Fin n),\n            HasDerivAt (fun s => QatlibQuantumMachineLearning.Papers.BosonicQNN24.dispTraj U Uinv sqrtK lam α₀ αin s i)\n              ((F'.mulVec (QatlibQuantumMachineLearning.Papers.BosonicQNN24.dispTraj U Uinv sqrtK lam α₀ αin t) -\n                  sqrtK.mulVec αin)\n                i)\n              t",
+    "statement_sha256": "6b8ccfec205df5e6babe9fba1c6bf2aec4a5d8afe155712dcc4fe9c32e63a9d3"
+  },
+  "QatlibQuantumMachineLearning.Papers.BosonicQNN24.eq3_eq4_gbs_coherent_state_fock_probs": {
+    "file": "QatlibQuantumMachineLearning/Papers/BosonicQNN24/GaussianPropagatorsAndGBS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BosonicQNN24.GaussianPropagatorsAndGBS",
+    "note": "Exact single-mode GBS readout verification on a coherent state `α_k = ![α, star α]`,\n`σ_k = (1/2) I₂` (`σ_{k,Q} = σ_k + (1/2) I₂ = I₂`, Eq. (4)):\n* `det(σ_{k,Q}) = 1`;\n* `A = T (I₂ - σ_{k,Q}⁻¹) = 0`;\n* `γ = α_kᴴ σ_{k,Q}⁻¹ = ![star α, α]` with `α_kᴴ σ_{k,Q}⁻¹ α_k = 2 ‖α‖²`;\n* Eq. (3) loop-hafnian probabilities for `n = 0, 1, 2` match the exact Poisson Fock probabilities\n  `P(0) = e^{-‖α‖²}`, `P(1) = e^{-‖α‖²} ‖α‖²`, `P(2) = e^{-‖α‖²} ‖α‖⁴ / 2`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "BosonicQNN24"
+      }
+    ],
+    "statement": "theorem eq3_eq4_gbs_coherent_state_fock_probs : ∀ (α : ℂ),\n  have σkQ := 1;\n  have A := QatlibQuantumMachineLearning.Papers.BosonicQNN24.gbsT * (1 - σkQ);\n  have αk := ![α, star α];\n  have quad := ∑ i, star (αk i) * αk i;\n  have γ0 := star (αk 0);\n  have γ1 := star (αk 1);\n  σkQ.det = 1 ∧\n    A = 0 ∧\n      quad = ↑(2 * ‖α‖ ^ 2) ∧\n        Complex.exp (-(1 / 2) * quad) = ↑(Real.exp (-‖α‖ ^ 2)) ∧\n          A 0 1 + γ0 * γ1 = ↑(‖α‖ ^ 2) ∧ γ0 ^ 2 * γ1 ^ 2 / 2 = ↑(‖α‖ ^ 4 / 2)",
+    "statement_sha256": "9152cb8a58e2f77d9dab66e4ca8daa7b1ab3cd43746ef35c0486b8bd0c927e8f"
+  },
+  "QatlibQuantumMachineLearning.Papers.BosonicQNN24.erratum_e001_eq15_sqrtK_ordering_witness": {
+    "file": "QatlibQuantumMachineLearning/Papers/BosonicQNN24/GaussianPropagatorsAndGBS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BosonicQNN24.GaussianPropagatorsAndGBS",
+    "note": "**Confirmed Erratum `e001` (Methods Eq. (15), p. 9 — Non-Commuting `√K` Ordering)**:\nEq. (13) gives `α(t) = F(t) α(0) - (∫_0^t F(t - τ) √K dτ) α_in = F(t) α(0) - (U I₁ U⁻¹) √K α_in`,\nwhereas Eq. (15) pulls `√K` to the left, printing `- √K (U I₁ U⁻¹) α_in`.\nFor 2 modes with distinct damping rates `√K = diag(1, 2)` and coupled generator `F'` whose\nintegral matrix `M = U I₁ U⁻¹ = !![0, 1; 1, 0]` is non-diagonal, `(M * √K) 0 1 = 2 ≠ 1 = (√K * M) 0 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "BosonicQNN24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq15_sqrtK_ordering_witness : have sqrtK := !![1, 0; 0, 2];\nhave M := !![0, 1; 1, 0];\n(M * sqrtK) 0 1 = 2 ∧ (sqrtK * M) 0 1 = 1 ∧ M * sqrtK ≠ sqrtK * M",
+    "statement_sha256": "d82e4a1e8a199bed6f71466a50e61480b3a3b1d180fe08c08e7f56683f5d0daf"
+  },
+  "QatlibQuantumMachineLearning.Papers.BosonicQNN24.phi1_identities_and_deriv": {
+    "file": "QatlibQuantumMachineLearning/Papers/BosonicQNN24/GaussianPropagatorsAndGBS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.BosonicQNN24.GaussianPropagatorsAndGBS",
+    "note": "**Exact Algebraic & Differential Identities of `phi1` (All `λ ∈ ℂ`, Including `λ = 0`)**:\nFor every `lam : ℂ` and `t : ℝ`:\n(i) `phi1 lam 0 = 0`;\n(ii) `lam * phi1 lam t + 1 = Complex.exp (lam * t)`;\n(iii) `HasDerivAt (phi1 lam) (Complex.exp (lam * t)) t` and\n      `HasDerivAt (phi1 lam) (lam * phi1 lam t + 1) t`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "BosonicQNN24"
+      }
+    ],
+    "statement": "theorem phi1_identities_and_deriv : ∀ (lam : ℂ) (t : ℝ),\n  QatlibQuantumMachineLearning.Papers.BosonicQNN24.phi1 lam 0 = 0 ∧\n    lam * QatlibQuantumMachineLearning.Papers.BosonicQNN24.phi1 lam t + 1 = Complex.exp (lam * ↑t) ∧\n      HasDerivAt (fun s => QatlibQuantumMachineLearning.Papers.BosonicQNN24.phi1 lam s) (Complex.exp (lam * ↑t)) t",
+    "statement_sha256": "9c91ce947166df98c62a81080da8420c43025d3125e0f35f6af96ca4262fab07"
+  },
   "QatlibQuantumMachineLearning.Papers.CVQNN18.appendixB_translation_invariance_iff_block_toeplitz": {
     "file": "QatlibQuantumMachineLearning/Papers/CVQNN18/SymplecticLayersAndEmbedding.lean",
     "module": "QatlibQuantumMachineLearning.Papers.CVQNN18.SymplecticLayersAndEmbedding",

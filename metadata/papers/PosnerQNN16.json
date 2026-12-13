@@ -1,0 +1,135 @@
+{
+  "id": "PosnerQNN16",
+  "title": "Posner computing: a quantum neural network model",
+  "authors": [
+    "James L. Ulrich"
+  ],
+  "year": "2016",
+  "venue": "arXiv:1601.07137v2",
+  "arxiv_id": "1601.07137",
+  "doi": "10.48550/arXiv.1601.07137",
+  "cite_key": "PosnerQNN16",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1601.07137v2",
+    "version": "v2",
+    "sha256": "3005e62d35bef5447728749c9074762b4da70404fd0fd8edc19b5bc2ccdd4944"
+  },
+  "summary": "Defines Simple Posner R-Networks (SPN-R) and proves Theorem 4.1 constructing a two-layer quantum circuit from Hadamard, two-level bias gates, and controlled two-level swaps that computes an n-bit classical function with probability > 1/2 under Eq. (3). Formalizes exact unitarity of the two-level bias and swap gates, exact recursive and closed-form target amplitudes and > 1/2 measurement probability for arbitrary n-bit functions, and extends the paper's computer verification (1 < n <= 26) by proving constructively that Eq. (3) admits a valid angle theta in (0, pi/2) for EVERY integer n >= 1 (with boundary audit at n = 1). Quipper code listing in the appendix is implementation code.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 4.1, Theorem 4.1, pp. 5–6",
+      "statement": "Each two-level bias gate U_{0,k}(theta) built from [[cos theta, sin theta], [sin theta, -cos theta]] on Span{|0>, |k>} is symmetric and unitary (orthogonal), and each controlled two-level basis swap S_{0,t} is unitary and maps the |0> amplitude directly to |t>.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.1, Theorem 4.1 & Eq. (3), pp. 5–6",
+      "statement": "Starting from H^{otimes n} |0>, sequentially applying U_{0,1}(theta), ..., U_{0, 2^n - 1}(theta) produces exact |0> amplitude a_0 = (1/sqrt(2^n)) (cos^{2^n - 1}(theta) + sum_{i=0}^{2^n - 2} cos^i(theta) sin(theta)) = (1/sqrt(2^n))(cos^{2^n - 1}(theta) + (1 - cos^{2^n - 1}(theta)) sin(theta) / (1 - cos(theta))); swapping |0> with |f(b)> places a_0 on |f(b)> and yields measurement success probability a_0^2 > 1/2 whenever Eq. (3) holds.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.1, Eq. (3) & p. 6 parameter discussion",
+      "statement": "For EVERY integer n >= 1 (extending the paper's computer verification 1 < n <= 26 to all n >= 1), there exists an angle theta in (0, pi/2) satisfying Eq. (3) (explicitly theta = pi/4 for n = 1, 2 and theta = 3 / (2 sqrt(2^n)) for all n >= 3); at n = 1 the Quipper divisor formula theta_1 = pi/2 achieves boundary equality 1/sqrt(2) rather than strict inequality.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_angle_existence_all_n",
+      "claims": [
+        "c003"
+      ],
+      "note": "Constructive proof of existence of theta in (0, pi/2) satisfying Eq. (3) for ALL n >= 1 plus boundary audit at n = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_target_amplitude_and_success_prob",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact recursive |0> amplitude, geometric closed form, controlled-swap readout, and > 1/2 success probability under Eq. (3)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact symmetry/orthogonality of U_{0,k}(theta) and orthogonality/action of S_{0,t}."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Unitarity of two-level bias and controlled-swap gates, exact recursive and closed-form target amplitude, > 1/2 success probability under Eq. (3), and existence of valid angle theta in (0, pi/2) for all n >= 1.",
+      "boundary": "Formalizes the complete mathematical proof of Theorem 4.1 and resolves Eq. (3) constructively for all n >= 1; motivating biochemical Posner-molecule background in Sec. 3 is external physics context.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_angle_existence_all_n",
+          "coverage": "full",
+          "note": "Constructive existence of valid theta in (0, pi/2) for all n >= 1 and n = 1 boundary audit."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_target_amplitude_and_success_prob",
+          "coverage": "full",
+          "note": "Exact amplitude recursion, closed form, controlled-swap readout, and > 1/2 success probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal",
+          "coverage": "full",
+          "note": "Exact unitarity of U_{0,k}(theta) and S_{0,t}."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Persistence of strict > 1/2 success probability as n -> infinity (extending finite computer verification 1 < n <= 26 to all n >= 1 via theta = 3 / (2 sqrt(2^n))).",
+      "boundary": "Proves uniform lower bound > 1/sqrt(2) on the target amplitude for every n >= 3 (hence all n >= 1).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_angle_existence_all_n",
+          "coverage": "full",
+          "note": "Uniform amplitude lower bound > 1/sqrt(2) across all n >= 1."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Two-layer SPN-R circuit built from H^{otimes n}, 2^n - 1 two-level bias gates U_{0,k}(theta), and controlled two-level basis swaps S_{0, f(b)}.",
+      "boundary": "Formalizes the exact matrix unitaries, sequential application, and controlled-swap readout; Quipper Gray-code synthesis into elementary CNOT/Z-rotation gates (Appendix) is not compiled.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_target_amplitude_and_success_prob",
+          "coverage": "restricted",
+          "note": "Exact two-level circuit action; Quipper elementary-gate synthesis in Appendix not formalized."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal",
+          "coverage": "full",
+          "note": "Exact two-level gate and swap unitaries."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper states no gate-count, depth, or query-complexity theorems (the construction uses 2^n - 1 bias gates and 2^n controlled swaps by definition)."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "7b898d60561bc886aa57024488f3930fff3c77a5"
+  }
+}

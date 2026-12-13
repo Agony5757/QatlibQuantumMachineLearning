@@ -1,0 +1,64 @@
+{
+  "track": "A10",
+  "arxiv_id": "1601.07137v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1601.07137v2",
+    "version": "v2",
+    "sha256": "3005e62d35bef5447728749c9074762b4da70404fd0fd8edc19b5bc2ccdd4944"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 4.1, Theorem 4.1, pp. 5–6",
+      "statement": "Each two-level bias gate U_{0,k}(theta) built from [[cos theta, sin theta], [sin theta, -cos theta]] on Span{|0>, |k>} is symmetric and unitary (orthogonal), and each controlled two-level basis swap S_{0,t} is unitary and maps the |0> amplitude directly to |t>.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias_and_basisSwap_orthogonal",
+          "module": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.PosnerTwoLayerNetwork",
+          "statement": "theorem twoLevelBias_and_basisSwap_orthogonal : ∀ {N : ℕ} [inst : NeZero N] (k : Fin N) (hk : k ≠ 0) (θ : ℝ) (t : Fin N) (v : Fin N → ℝ),\n  (QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias k hk θ).transpose =\n      QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias k hk θ ∧\n    (QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias k hk θ).transpose *\n          QatlibQuantumMachineLearning.Papers.PosnerQNN16.twoLevelBias k hk θ =\n        1 ∧\n      (QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap t).transpose *\n            QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap t =\n          1 ∧\n        (QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap t).mulVec v t = v 0",
+          "note": "Exact symmetry/orthogonality of U_{0,k}(theta) and orthogonality/action of S_{0,t}."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.1, Theorem 4.1 & Eq. (3), pp. 5–6",
+      "statement": "Starting from H^{otimes n} |0>, sequentially applying U_{0,1}(theta), ..., U_{0, 2^n - 1}(theta) produces exact |0> amplitude a_0 = (1/sqrt(2^n)) (cos^{2^n - 1}(theta) + sum_{i=0}^{2^n - 2} cos^i(theta) sin(theta)) = (1/sqrt(2^n))(cos^{2^n - 1}(theta) + (1 - cos^{2^n - 1}(theta)) sin(theta) / (1 - cos(theta))); swapping |0> with |f(b)> places a_0 on |f(b)> and yields measurement success probability a_0^2 > 1/2 whenever Eq. (3) holds.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_target_amplitude_and_success_prob",
+          "module": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.PosnerTwoLayerNetwork",
+          "statement": "theorem eq3_target_amplitude_and_success_prob : ∀ (n : ℕ),\n  1 ≤ n →\n    ∀ (θ : ℝ) (f : Fin (2 ^ n) → Fin (2 ^ n)) (b : Fin (2 ^ n)),\n      have u := fun x => 1 / √↑(2 ^ n);\n      have ψ₂ := QatlibQuantumMachineLearning.Papers.PosnerQNN16.applyBiasSeq θ (2 ^ n - 1) ⋯ u;\n      have A :=\n        1 / √↑(2 ^ n) * (Real.cos θ ^ (2 ^ n - 1) + ∑ i ∈ Finset.range (2 ^ n - 1), Real.cos θ ^ i * Real.sin θ);\n      ψ₂ 0 = A ∧\n        (QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap (f b)).mulVec ψ₂ (f b) = A ∧\n          (Real.cos θ ≠ 1 →\n              A =\n                1 / √↑(2 ^ n) *\n                  (Real.cos θ ^ (2 ^ n - 1) + (1 - Real.cos θ ^ (2 ^ n - 1)) * Real.sin θ / (1 - Real.cos θ))) ∧\n            (1 / √2 < A → 1 / 2 < (QatlibQuantumMachineLearning.Papers.PosnerQNN16.basisSwap (f b)).mulVec ψ₂ (f b) ^ 2)",
+          "note": "Exact recursive |0> amplitude, geometric closed form, controlled-swap readout, and > 1/2 success probability under Eq. (3)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.1, Eq. (3) & p. 6 parameter discussion",
+      "statement": "For EVERY integer n >= 1 (extending the paper's computer verification 1 < n <= 26 to all n >= 1), there exists an angle theta in (0, pi/2) satisfying Eq. (3) (explicitly theta = pi/4 for n = 1, 2 and theta = 3 / (2 sqrt(2^n)) for all n >= 3); at n = 1 the Quipper divisor formula theta_1 = pi/2 achieves boundary equality 1/sqrt(2) rather than strict inequality.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.eq3_angle_existence_all_n",
+          "module": "QatlibQuantumMachineLearning.Papers.PosnerQNN16.PosnerTwoLayerNetwork",
+          "statement": "theorem eq3_angle_existence_all_n : ∀ (n : ℕ),\n  1 ≤ n →\n    (∃ θ,\n        0 < θ ∧\n          θ < Real.pi / 2 ∧\n            1 / √2 <\n              1 / √↑(2 ^ n) *\n                (Real.cos θ ^ (2 ^ n - 1) + ∑ i ∈ Finset.range (2 ^ n - 1), Real.cos θ ^ i * Real.sin θ)) ∧\n      1 / √↑(2 ^ 1) *\n          (Real.cos (Real.pi / 2) ^ (2 ^ 1 - 1) +\n            ∑ i ∈ Finset.range (2 ^ 1 - 1), Real.cos (Real.pi / 2) ^ i * Real.sin (Real.pi / 2)) =\n        1 / √2",
+          "note": "Constructive proof of existence of theta in (0, pi/2) satisfying Eq. (3) for ALL n >= 1 plus boundary audit at n = 1."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "7b898d60561bc886aa57024488f3930fff3c77a5",
+    "consumer_path": "verification/PosnerQNN16Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

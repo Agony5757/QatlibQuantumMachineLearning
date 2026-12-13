@@ -1,0 +1,92 @@
+{
+  "track": "A10",
+  "arxiv_id": "2311.18144v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2311.18144v2",
+    "version": "v2",
+    "sha256": "2b2c7feed50be4850f27ed0ae4106e0e5e9dbc2906c53ef97f1ef1b599e32238"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Sections II–IV, Eqs. (10)–(16), & Theorem 1 (PDF pp. 4–5)",
+      "statement": "Under the continuous-time constant-relative-dQNTK Lotka-Volterra ODE Eq. (10) (distinct from discrete gradient-descent convergence), C = K(t) - 2 lambda eps(t) is conserved (Eq. (11)), reducing Eq. (10) to the logistic ODE K'(t) = eta (C - K(t)) K(t) (Eq. (12)) with sign trichotomy C <=> 0 iff zeta = eps mu / K^2 <=> 1/2 (Eq. (13)). Exact closed-form solutions satisfy Eq. (10) across all three branches: frozen-kernel exponential error decay (C > 0, Eq. (14)), critical polynomial 1/(eta t + 1/K_0) decay (C = 0, Eq. (15)), and frozen-error exponential kernel decay (C < 0, Eq. (16)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.thm1_lotka_volterra_conservation_and_three_branches",
+          "module": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.LotkaVolterraAndHaarTransition",
+          "statement": "theorem thm1_lotka_volterra_conservation_and_three_branches : (∀ (eps K : ℝ → ℝ) (η lam t : ℝ),\n    HasDerivAt eps (-η * eps t * K t) t →\n      HasDerivAt K (-2 * η * lam * eps t * K t) t →\n        HasDerivAt (fun s => K s - 2 * lam * eps s) 0 t ∧ HasDerivAt K (η * (K t - 2 * lam * eps t - K t) * K t) t) ∧\n  (∀ (K eps mu : ℝ),\n      0 < K →\n        have lam := mu / K;\n        have C := K - 2 * lam * eps;\n        have zeta := eps * mu / K ^ 2;\n        C = (1 - 2 * zeta) * K ∧ (0 < C ↔ zeta < 1 / 2) ∧ (C = 0 ↔ zeta = 1 / 2) ∧ (C < 0 ↔ 1 / 2 < zeta)) ∧\n    (∀ (η lam C K₀ t : ℝ),\n        0 < η →\n          0 < lam →\n            0 < C →\n              C < K₀ →\n                0 ≤ t →\n                  QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelK η C K₀ 0 = K₀ ∧\n                    QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelK η C K₀ t -\n                          2 * lam * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelEps η lam C K₀ t =\n                        C ∧\n                      HasDerivAt (QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelEps η lam C K₀)\n                          (-η * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelEps η lam C K₀ t *\n                            QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelK η C K₀ t)\n                          t ∧\n                        HasDerivAt (QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelK η C K₀)\n                            (-2 * η * lam *\n                                QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelEps η lam C K₀ t *\n                              QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelK η C K₀ t)\n                            t ∧\n                          C < QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelK η C K₀ t ∧\n                            2 * lam * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenKernelEps η lam C K₀ t ≤\n                              (K₀ - C) * Real.exp (-(η * C) * t)) ∧\n      (∀ (η lam K₀ t : ℝ),\n          0 < η →\n            0 < lam →\n              0 < K₀ →\n                0 ≤ t →\n                  QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalK η K₀ 0 = K₀ ∧\n                    QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalK η K₀ t -\n                          2 * lam * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalEps η lam K₀ t =\n                        0 ∧\n                      HasDerivAt (QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalEps η lam K₀)\n                          (-η * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalEps η lam K₀ t *\n                            QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalK η K₀ t)\n                          t ∧\n                        HasDerivAt (QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalK η K₀)\n                            (-2 * η * lam * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalEps η lam K₀ t *\n                              QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalK η K₀ t)\n                            t ∧\n                          0 < QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvCriticalK η K₀ t) ∧\n        ∀ (η lam A K₀ t : ℝ),\n          0 < η →\n            0 < lam →\n              0 < A →\n                0 < K₀ →\n                  0 ≤ t →\n                    QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀ 0 = K₀ ∧\n                      QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀ t -\n                            2 * lam * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorEps η lam A K₀ t =\n                          -A ∧\n                        HasDerivAt (QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorEps η lam A K₀)\n                            (-η * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorEps η lam A K₀ t *\n                              QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀ t)\n                            t ∧\n                          HasDerivAt (QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀)\n                              (-2 * η * lam *\n                                  QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorEps η lam A K₀ t *\n                                QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀ t)\n                              t ∧\n                            0 < QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀ t ∧\n                              QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lvFrozenErrorK η A K₀ t ≤\n                                K₀ * Real.exp (-(η * A) * t)",
+          "note": "Exact ODE conservation Eq. (11), logistic reduction Eq. (12), index trichotomy Eq. (13), and exact closed-form HasDerivAt solutions & decay bounds for all three Theorem 1 branches."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section V Lemma 2, Section XI Theorem 3 Eqs. (35)–(37), & Appendix L Eqs. (L2)–(L3), (L9)–(L10), (L65)–(L68)",
+      "statement": "Confirming erratum e001, §XI pp. 10–11 state R = O_0 - 1 > 0 (O_0 = 1 + R) for O_0 > 1 while Theorem 3 Eq. (35) and Appendix L Eq. (L3) use F_0 = O_0 + R with R = min(1 - O_0, 0) <= 0; substituting positive R into Eq. (35) yields infeasible fidelity > 1 and K_inf < 0. In terms of feasible projector fidelity F_0 in (0, 1), K_RH > 0 and zeta_asym(L, d, O_0, F_0) vanishes at F_0 = O_0 < 1, equals 1 - 1/(2 F_0) + d/L -> 1/2 + d/L at O_0 = 1, and exceeds (O_0 - 1)/(3(1 - F_0)) -> +infinity as F_0 -> 1^- for O_0 > 1 (Lemma 2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.thm3_lemma2_restricted_haar_and_erratum_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.LotkaVolterraAndHaarTransition",
+          "statement": "theorem thm3_lemma2_restricted_haar_and_erratum_e001 : (∀ (L d O₀ : ℝ),\n    0 < L →\n      0 < d →\n        1 < O₀ →\n          1 < O₀ + (O₀ - 1) ∧\n            QatlibQuantumMachineLearning.Papers.QNNDynTrans24.thm3PrintedK L d O₀ (O₀ - 1) < 0 ∧\n              O₀ + min (1 - O₀) 0 = 1 ∧\n                QatlibQuantumMachineLearning.Papers.QNNDynTrans24.thm3PrintedK L d O₀ (min (1 - O₀) 0) = 0) ∧\n  (∀ (L d F₀ : ℝ),\n      0 < L → 1 < d → 0 < F₀ → F₀ < 1 → 0 < QatlibQuantumMachineLearning.Papers.QNNDynTrans24.restrictedHaarK L d F₀) ∧\n    (∀ (L d O₀ : ℝ),\n        0 < L →\n          0 < d →\n            0 < O₀ → O₀ < 1 → QatlibQuantumMachineLearning.Papers.QNNDynTrans24.restrictedHaarZetaAsym L d O₀ O₀ = 0) ∧\n      (∀ (L d F₀ : ℝ),\n          0 < L →\n            0 < d →\n              0 < F₀ →\n                F₀ < 1 →\n                  QatlibQuantumMachineLearning.Papers.QNNDynTrans24.restrictedHaarZetaAsym L d 1 F₀ =\n                    1 - 1 / (2 * F₀) + d / L) ∧\n        ∀ (L d O₀ F₀ : ℝ),\n          0 < L →\n            0 < d →\n              1 < O₀ →\n                3 / 4 < F₀ →\n                  F₀ < 1 →\n                    (O₀ - 1) / (3 * (1 - F₀)) <\n                      QatlibQuantumMachineLearning.Papers.QNNDynTrans24.restrictedHaarZetaAsym L d O₀ F₀",
+          "note": "Confirmed erratum e001 (positive R gives infeasible fidelity > 1 and K_inf < 0 in Eq. (35)), feasible-fidelity K_RH positivity, and all three Lemma 2 dynamical-index regimes."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section XI Lemma 4 Eqs. (38)–(40) & Theorem 5 Eq. (44) (PDF p. 11)",
+      "statement": "Under the Haar 4-design ensemble for traceless observables (tr(O^2) > 0, d > 1, L > 0), K_0 and lambda_0 scale linearly in L, and the squared relative fluctuation Var[K_0] / K_{0,asym}^2 equals 3/L + tr(O^4)/tr(O^2)^2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.lemma4_thm5_haar_moments_and_fluctuation",
+          "module": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.LotkaVolterraAndHaarTransition",
+          "statement": "theorem lemma4_thm5_haar_moments_and_fluctuation : ∀ (L d trO2 trO3 trO4 c : ℝ),\n  0 < L →\n    1 < d →\n      0 < trO2 →\n        have K0asym := L * trO2 / (2 * d ^ 2);\n        0 < QatlibQuantumMachineLearning.Papers.QNNDynTrans24.haarK0 L d trO2 ∧\n          QatlibQuantumMachineLearning.Papers.QNNDynTrans24.haarK0 (c * L) d trO2 =\n              c * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.haarK0 L d trO2 ∧\n            QatlibQuantumMachineLearning.Papers.QNNDynTrans24.haarLambda0 (c * L) d trO2 trO3 =\n                c * QatlibQuantumMachineLearning.Papers.QNNDynTrans24.haarLambda0 L d trO2 trO3 ∧\n              QatlibQuantumMachineLearning.Papers.QNNDynTrans24.haarVarK0Traceless L d trO2 trO4 / K0asym ^ 2 =\n                3 / L + trO4 / trO2 ^ 2",
+          "note": "Exact linear depth scaling of K_0, lambda_0 and exact relative variance decomposition 3/L + tr(O^4)/tr(O^2)^2."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "fc854c256d82e4e05dd8a0f40e962ac3d610e96c",
+    "consumer_path": "verification/QNNDynTrans24Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section XI pp. 10–11 define R = O_0 - 1 > 0 for O_0 > 1 (writing <O> = O_0 - R - kappa and O_0 = 1 + R), contradicting Theorem 3 Eq. (35)–(37) and Appendix L Eq. (L3) which use F_0 = O_0 + R with R = min(1 - O_0, 0) <= 0. Substituting the positive R = O_0 - 1 into Eq. (35) yields infeasible projector fidelity O_0 + R = 2 O_0 - 1 > 1 and strictly negative QNTK K_inf < 0 for every O_0 > 1, L > 0, d > 0 (and literal evaluation of Eq. (36) at R = 1 - O_0 divides by zero).",
+      "source": {
+        "locator": "Section XI Theorem 3 & surrounding text (PDF pp. 10–11) vs. Appendix L Eqs. (L2)–(L3) (PDF pp. 47–48)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2311.18144v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For any L > 0, d > 0, O_0 > 1, O_0 + (O_0 - 1) = 2 O_0 - 1 > 1 and (L/(2d))(2 O_0 - 1)(2 - 2 O_0) < 0, whereas R = min(1 - O_0, 0) gives O_0 + R = 1 and K_inf = 0. Lean-side correction: thm3_lemma2_restricted_haar_and_erratum_e001 proves the contradiction and parameterizes zeta_asym directly by feasible fidelity F_0 in (0, 1) approaching min(O_0, 1)^-."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QNNDynTrans24/LotkaVolterraAndHaarTransition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QNNDynTrans24.thm3_lemma2_restricted_haar_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

@@ -4355,6 +4355,100 @@
     "statement": "theorem erratum_e001_eq7d_last_shard_start_index : have K := 3;\nhave L := 2;\nhave printedStart := L - 1;\nhave repairedStart := (L - 1) * K + 1;\nprintedStart = 1 ∧ repairedStart = 4 ∧ printedStart ≤ K ∧ K < repairedStart",
     "statement_sha256": "fd67d1cae94bc208b152931030e68bbd5e3479910b756990093e5ca777c6c888"
   },
+  "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1_simultaneous_intertwining": {
+    "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling",
+    "note": "**Standard AE Symmetry Operators & AE 1 Simultaneous Intertwining (Eqs. (6), (9)–(13))**:\nOn a square `2^m × 2^m` image (`n = 2m`), let `R_ref = permMat (reflEquiv m m)` (`I^{⊗ m} ⊗ X^{⊗ m}`),\n`R_rot = permMat (rotEquiv m m)` (`X^{⊗ 2m}`), and `A₁ = permMat (ae1Equiv m)` (transversal CNOT):\n(i) `A₁` is a Hermitian unitary basis-permutation matrix (`A₁ᴴ = A₁`, `A₁ * A₁ = 1`);\n(ii) `A₁` **simultaneously** intertwines BOTH reflection and 180° rotation:\n     `A₁ * R_ref * A₁ᴴ = R_rot` (Eq. (12)) AND `A₁ * R_rot * A₁ᴴ = R_ref` (Eq. (13));\n(iii) For *any* invertible matrix `A` (`A_inv * A = 1`, `A * A_inv = 1`), if\n      `A * R_ref * A_inv = R_rot` then automatically `A_inv * R_rot * A = R_ref`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EQCNNEmbed24"
+      }
+    ],
+    "statement": "theorem ae1_simultaneous_intertwining : ∀ (m : ℕ),\n  have R_ref :=\n    QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n      (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.reflEquiv m m);\n  have R_rot :=\n    QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n      (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.rotEquiv m m);\n  have A₁ :=\n    QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n      (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1Equiv m);\n  A₁.conjTranspose = A₁ ∧\n    A₁ * A₁ = 1 ∧\n      A₁ * R_ref * A₁.conjTranspose = R_rot ∧\n        A₁ * R_rot * A₁.conjTranspose = R_ref ∧\n          ∀ (A A_inv : Matrix ((Fin m → Bool) × (Fin m → Bool)) ((Fin m → Bool) × (Fin m → Bool)) ℂ),\n            A_inv * A = 1 → A * A_inv = 1 → A * R_ref * A_inv = R_rot → A_inv * R_rot * A = R_ref",
+    "statement_sha256": "411e272591c86a2ec4bfdd7c143c8da7452e110935530d4d98094743e6dcb66d"
+  },
+  "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae2_intertwining_and_incompatibility": {
+    "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling",
+    "note": "**Basis-Permuted AE 2 Intertwining & Simultaneous Incompatibility (Eq. (14))**:\nFor every square `2^m × 2^m` image (`m ≥ 1`), let `R_ref = permMat (reflEquiv m m)`,\n`R_rot = permMat (rotEquiv m m)`, `AltX = permMat (altXEquiv m)`, and `P_int = bijMat (interleaveEquiv m)`:\n(i) `P_int` is unitary (`P_int * P_intᴴ = 1`, `P_intᴴ * P_int = 1`) and intertwines `R_ref` to `AltX`:\n    `P_int * R_ref * P_intᴴ = AltX`;\n(ii) `P_rot := P_int * permMat (ae1Equiv m)` is unitary and intertwines `R_rot` to `AltX`:\n     `P_rot * R_rot * P_rotᴴ = AltX`;\n(iii) **Simultaneous incompatibility**: for `m ≥ 1`, `R_ref ≠ R_rot`, and therefore NO single\n      invertible matrix `A` (`A_inv * A = 1`, `A * A_inv = 1`) can simultaneously satisfy BOTH\n      `A * R_ref * A_inv = AltX` and `A * R_rot * A_inv = AltX`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "EQCNNEmbed24"
+      }
+    ],
+    "statement": "theorem ae2_intertwining_and_incompatibility : ∀ (m : ℕ),\n  1 ≤ m →\n    have R_ref :=\n      QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n        (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.reflEquiv m m);\n    have R_rot :=\n      QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n        (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.rotEquiv m m);\n    have AltX :=\n      QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n        (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.altXEquiv m);\n    have P_int :=\n      QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.bijMat\n        (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.interleaveEquiv m);\n    have P_rot :=\n      P_int *\n        QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.permMat\n          (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.ae1Equiv m);\n    P_int * R_ref * P_int.conjTranspose = AltX ∧\n      P_rot * R_rot * P_rot.conjTranspose = AltX ∧\n        R_ref ≠ R_rot ∧\n          ∀ (A : Matrix (Fin (2 * m) → Bool) ((Fin m → Bool) × (Fin m → Bool)) ℂ)\n            (A_inv : Matrix ((Fin m → Bool) × (Fin m → Bool)) (Fin (2 * m) → Bool) ℂ),\n            A_inv * A = 1 → A * A_inv = 1 → ¬(A * R_ref * A_inv = AltX ∧ A * R_rot * A_inv = AltX)",
+    "statement_sha256": "ba8a39b6a4b33fda39bb1ba946da0033572386c1da72c3734702834c72ce0860"
+  },
+  "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.eq1_eq2_eq3_invariant_readout": {
+    "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling",
+    "note": "**Invariant Readout from Commuting Layers and Observables (Eqs. (1)–(3))**:\nFor any unitary representation operator `R` (`Rᴴ * R = 1`), any operator `U` commuting with `R`\n(`R * U = U * R`), and any observable `M` commuting with `R` (`R * M = M * R`):\n(i) The Heisenberg-evolved observable `Uᴴ * M * U` commutes with `R` (Eq. (2));\n(ii) For every density operator `ρ`, the readout expectation is strictly group-invariant (Eq. (1)):\n     `Tr(M * (U * (R * ρ * Rᴴ) * Uᴴ)) = Tr(M * (U * ρ * Uᴴ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EQCNNEmbed24"
+      }
+    ],
+    "statement": "theorem eq1_eq2_eq3_invariant_readout : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (R U M ρ : Matrix α α ℂ),\n  R.conjTranspose * R = 1 →\n    R * R.conjTranspose = 1 →\n      R * U = U * R →\n        R * M = M * R →\n          R * (U.conjTranspose * M * U) = U.conjTranspose * M * U * R ∧\n            (M * (U * (R * ρ * R.conjTranspose) * U.conjTranspose)).trace = (M * (U * ρ * U.conjTranspose)).trace",
+    "statement_sha256": "cb1c77e8ebfcb620dc2a0b14177a4cf7a118be7903833ce685454fa09c301667"
+  },
+  "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.erratum_e001_eq3_not_necessary_witness": {
+    "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling",
+    "note": "**Confirmed Erratum `e001` (Section II.B, Eq. (3), p. 3)**:\nEq. (3) claims that `(U_θ, M)` forms an EQNN *\"if and only if\"* `[R(g), U_θ] = 0` and\n`[R(g), M] = 0`. On 1 qubit with `R = X`, `U = H` (Hadamard), and `M = Z`:\n`R` and `U` are unitary, `Uᴴ M U = X` satisfies Eq. (2) (`[R, Uᴴ M U] = 0`) and exact label\ninvariance Eq. (1), YET BOTH `[R, U] ≠ 0` and `[R, M] ≠ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EQCNNEmbed24",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq3_not_necessary_witness : have R := !![0, 1; 1, 0];\nhave s := (↑√2)⁻¹;\nhave U := !![s, s; s, -s];\nhave M := !![1, 0; 0, -1];\nR.conjTranspose * R = 1 ∧\n  U.conjTranspose * U = 1 ∧\n    U.conjTranspose * M * U = R ∧\n      R * (U.conjTranspose * M * U) = U.conjTranspose * M * U * R ∧ R * U ≠ U * R ∧ R * M ≠ M * R",
+    "statement_sha256": "2b6b70831c25724b85fec9296fb05667c097aad08be73553bcaceab777436f20"
+  },
+  "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.erratum_e002_eq8_eigenvector_ratio_not_permutation": {
+    "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling",
+    "note": "**Confirmed Erratum `e002` (Section II.C, Eqs. (7)–(8), p. 5)**:\nEqs. (7)–(8) claim that forming `A = N M⁻¹` from eigenvector matrices `M` of `R(g)` and `N` of\n`R'(g)` with `M⁻¹ R M = N⁻¹ R' N` yields the desired basis-permuting matrix `A`.\nOn 2 qubits with `R = I ⊗ X` and `R' = X ⊗ X`, the explicit eigenvector matrices `M, N`\n(whose columns are eigenvectors of `R` and `R'` with matching eigenvalue order `+1, +1, -1, -1`)\nsatisfy `M⁻¹ R M = N⁻¹ R' N` and `(N M⁻¹) R (N M⁻¹)⁻¹ = R'`, YET `A = N M⁻¹` has entries\n`A 0 2 = 1/2` and `A 1 3 = -1 ∉ {0, 1}` and is therefore NOT a permutation matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "EQCNNEmbed24",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_eq8_eigenvector_ratio_not_permutation : have R := !![0, 1, 0, 0; 1, 0, 0, 0; 0, 0, 0, 1; 0, 0, 1, 0];\nhave R' := !![0, 0, 0, 1; 0, 0, 1, 0; 0, 1, 0, 0; 1, 0, 0, 0];\nhave D := !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1];\nhave M := !![1, 0, 1, 0; 1, 0, -1, 0; 0, 1, 0, 1; 0, 1, 0, -1];\nhave M_inv := !![1 / 2, 1 / 2, 0, 0; 0, 0, 1 / 2, 1 / 2; 1 / 2, -1 / 2, 0, 0; 0, 0, 1 / 2, -1 / 2];\nhave N := !![1, 1, 1, 0; 1, -1, 0, 1; 1, -1, 0, -1; 1, 1, -1, 0];\nhave A := N * M_inv;\nM_inv * M = 1 ∧\n  M * M_inv = 1 ∧ R * M = M * D ∧ R' * N = N * D ∧ A * R = R' * A ∧ A 0 2 = 1 / 2 ∧ A 1 3 = -1 ∧ A 1 3 ≠ 0 ∧ A 1 3 ≠ 1",
+    "statement_sha256": "69a7be6f4819e808bace09d47fd014ec3b457f7f57f8af9ae2bef4b3878d7b18"
+  },
+  "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB_factorized_symmetry": {
+    "file": "QatlibQuantumMachineLearning/Papers/EQCNNEmbed24/EquivariantEmbeddingAndPooling.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.EquivariantEmbeddingAndPooling",
+    "note": "**Partial-Trace Equivariance & Trivialization under Pooling (Section II.B & III)**:\nFor any bipartite register `α × β`, density operator `ρ`, kept-register operator `R_A`, and\nunitary traced-out symmetry `R_B` (`R_Bᴴ * R_B = 1`):\n(i) `Tr_B((R_A ⊗ R_B) ρ (R_A ⊗ R_B)ᴴ) = R_A * (Tr_B ρ) * R_Aᴴ`;\n(ii) When `R_A = 1` (e.g., tracing out all `X`-acted qubits in AE 2), the reduced state is\n     strictly invariant: `Tr_B((1 ⊗ R_B) ρ (1 ⊗ R_B)ᴴ) = Tr_B ρ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "EQCNNEmbed24"
+      }
+    ],
+    "statement": "theorem partialTraceB_factorized_symmetry : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] (R_A : Matrix α α ℂ) (R_B : Matrix β β ℂ),\n  R_B.conjTranspose * R_B = 1 →\n    ∀ (ρ : Matrix (α × β) (α × β) ℂ),\n      QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB\n            (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.kronMat R_A R_B * ρ *\n              (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.kronMat R_A R_B).conjTranspose) =\n          R_A * QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB ρ * R_A.conjTranspose ∧\n        (R_A = 1 →\n          QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB\n              (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.kronMat R_A R_B * ρ *\n                (QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.kronMat R_A R_B).conjTranspose) =\n            QatlibQuantumMachineLearning.Papers.EQCNNEmbed24.partialTraceB ρ)",
+    "statement_sha256": "30bcf329402cc2227fad9819bb6479a22d0786d95eec5b956824386b6321c79c"
+  },
   "QatlibQuantumMachineLearning.Papers.EQGAN21.eq5_eq7_minimax_nash_equilibrium": {
     "file": "QatlibQuantumMachineLearning/Papers/EQGAN21/SwapTestAndModeCollapse.lean",
     "module": "QatlibQuantumMachineLearning.Papers.EQGAN21.SwapTestAndModeCollapse",

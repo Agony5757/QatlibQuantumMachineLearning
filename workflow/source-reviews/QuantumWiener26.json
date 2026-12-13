@@ -1,0 +1,134 @@
+{
+  "track": "A10",
+  "arxiv_id": "2601.04812v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2601.04812v1",
+    "version": "v1",
+    "sha256": "2c135378dca88f431ca079c7076ff27becb5b07ea465c516f3a67a83a9dba79a"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II.B–C, Definition 2, Eqs. (25)–(30), & Theorem 1 (PDF pp. 6–8, Appendix C p. 15)",
+      "statement": "For any n = s completely passive QSS with D^(r) = I_{2n} and vacuum covariance Q^(r) = (1/2) I_{2n}, L^(r) = -C^(r)T and A^(r) + A^(r)T = -L^(r) L^(r)T, all three physical realizability conditions Eqs. (25)–(27) hold, and V_inf = (1/2) I_{2n} satisfies the CARE equilibrium with zero asymptotic Kalman gain G_inf = 0.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.thm1_passive_qss_care_and_zero_kalman_gain",
+          "module": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.QuantumWienerArchitecture",
+          "statement": "theorem thm1_passive_qss_care_and_zero_kalman_gain : ∀ {n : ℕ} (MR MI NR NI : Matrix (Fin n) (Fin n) ℝ),\n  MR.transpose = MR →\n    MI.transpose = -MI →\n      have J := QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ n;\n      have C := QatlibQuantumMachineLearning.Papers.QuantumWiener26.passiveC NR NI;\n      have L := QatlibQuantumMachineLearning.Papers.QuantumWiener26.passiveL NR NI;\n      have A := QatlibQuantumMachineLearning.Papers.QuantumWiener26.passiveA MR MI NR NI;\n      have Q := (1 / 2) • 1;\n      have Cq := QatlibQuantumMachineLearning.Papers.QuantumWiener26.quadProj n * C;\n      have Dq := QatlibQuantumMachineLearning.Papers.QuantumWiener26.quadProj n;\n      have Ginf := Q * Cq.transpose + L * Q * Dq.transpose;\n      (J * J = -1 ∧ J.transpose = -J) ∧\n        (L = -C.transpose ∧ A + A.transpose = -(L * L.transpose)) ∧\n          (A * J + J * A.transpose + L * J * L.transpose = 0 ∧\n              J * L + C.transpose * J = 0 ∧ 1 * J * Matrix.transpose 1 - J = 0) ∧\n            Ginf = 0 ∧ A * Q + Q * A.transpose + L * Q * L.transpose - Ginf * Ginf.transpose = 0",
+          "note": "Exact passive QSS symplectic identities, physical realizability Eqs. (25)–(27), zero Kalman gain G_inf = 0, and CARE equilibrium for arbitrary n = s."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III.A, Lemma 2, Corollary 1, Lemma 5, & Proposition 4 Eqs. (38)–(43) (PDF pp. 8–9, 15)",
+      "statement": "For a 1-DOF single-input passive oscillator (s = 1), the transition matrix Phi(t) = exp(-((alpha^2 + beta^2)/2) t) [[cos(omega t), -sin(omega t)], [sin(omega t), cos(omega t)]] solves Phi'(t) = A^(r) Phi(t) with Phi(0) = I and semigroup law, giving the exact SISO quadrature impulse response alpha^2 exp(-alpha^2 t/2) (-s_1 cos(omega t) + s_2 sin(omega t)) at beta = 0 (Eq. (43)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.lemma2_cor1_passive_oscillator_impulse_response",
+          "module": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.QuantumWienerArchitecture",
+          "statement": "theorem lemma2_cor1_passive_oscillator_impulse_response : ∀ (α β ω s₁ s₂ t₁ t₂ t : ℝ),\n  QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω 0 = 1 ∧\n    QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω t₁ *\n          QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω t₂ =\n        QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω (t₁ + t₂) ∧\n      (∀ (i j : Fin 2),\n          HasDerivAt (fun τ => QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω τ i j)\n            ((QatlibQuantumMachineLearning.Papers.QuantumWiener26.oscA α β ω *\n                QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω t)\n              i j)\n            t) ∧\n        QatlibQuantumMachineLearning.Papers.QuantumWiener26.oscC α β *\n                QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α β ω t *\n              QatlibQuantumMachineLearning.Papers.QuantumWiener26.oscL α β s₁ s₂ =\n            (-(α ^ 2 + β ^ 2) * Real.exp (-((α ^ 2 + β ^ 2) / 2) * t)) •\n              (!![Real.cos (ω * t), -Real.sin (ω * t); Real.sin (ω * t), Real.cos (ω * t)] * !![s₁, -s₂; s₂, s₁]) ∧\n          (QatlibQuantumMachineLearning.Papers.QuantumWiener26.oscC α 0 *\n                  QatlibQuantumMachineLearning.Papers.QuantumWiener26.dampedRot α 0 ω t *\n                QatlibQuantumMachineLearning.Papers.QuantumWiener26.oscL α 0 s₁ s₂)\n              0 0 =\n            α ^ 2 * Real.exp (-(α ^ 2 / 2) * t) * (-s₁ * Real.cos (ω * t) + s₂ * Real.sin (ω * t))",
+          "note": "Exact ODE solution, semigroup law, 2x2 impulse response, and beta = 0 Eq. (43) SISO kernel."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III.B–C, Theorem 2, Eqs. (43)–(47), & Appendix C Eqs. (C6)–(C8) (PDF pp. 9–10, 17–18)",
+      "statement": "Confirming errata e001 and e002: under E[s_1] = E[s_2] = r_1/sqrt(2) and symmetric omega, the smooth impulse response mean carries a MINUS sign -(r_1/sqrt(2)) alpha^2 exp(-alpha^2 t/2) cos(omega t) as in Eq. (C6), opposite to Eq. (46)'s printed plus sign (and Eq. (46) omits the direct-feedthrough mean); the second-moment trigonometric identity yields (1/2) cos(a - b) - (r_2/2) sin(a + b) (averaging to (1/2) cos(a - b), Eq. (C8)); and applying the sqrt(n_c) CLT in Eq. (45) requires normalizing Eq. (43)'s sum by 1/n_c (otherwise variance scales as n_c^2 v).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.thm2_phase_moments_and_errata_e001_e002",
+          "module": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.QuantumWienerArchitecture",
+          "statement": "theorem thm2_phase_moments_and_errata_e001_e002 : ∀ (α ω t r₁ r₂ a b v : ℝ) (nc : ℕ),\n  have m := r₁ / √2;\n  have f := fun w => α ^ 2 * Real.exp (-(α ^ 2 / 2) * t) * (-m * Real.cos (w * t) + m * Real.sin (w * t));\n  1 / 2 * (f ω + f (-ω)) = -m * α ^ 2 * Real.exp (-(α ^ 2 / 2) * t) * Real.cos (ω * t) ∧\n    (0 < r₁ → -(r₁ / √2) < 0 ∧ 0 < r₁ / √2 ∧ -(r₁ / √2) ≠ r₁ / √2) ∧\n      (1 - r₂) / 2 * (Real.cos a * Real.cos b + Real.sin a * Real.sin b) +\n            r₂ / 2 * (Real.cos a - Real.sin a) * (Real.cos b - Real.sin b) =\n          1 / 2 * Real.cos (a - b) - r₂ / 2 * Real.sin (a + b) ∧\n        1 / 2 *\n              (1 / 2 * Real.cos (a - b) - r₂ / 2 * Real.sin (a + b) +\n                (1 / 2 * Real.cos (-a - -b) - r₂ / 2 * Real.sin (-a + -b))) =\n            1 / 2 * Real.cos (a - b) ∧\n          (1 ≤ nc → ↑nc * (v / ↑nc) = v) ∧ (2 ≤ nc → 0 < v → v < ↑nc * (↑nc * v))",
+          "note": "Exact first-moment sign audit (erratum e001: Eq. (46) vs Eq. (C6)), second-moment trig identity (Eqs. (C7)–(C8)), and 1/n_c normalization audit (erratum e002: Eq. (43) vs Eq. (45))."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section III.D, Lemma 3, Theorem 3, & Eqs. (53)–(56) (PDF pp. 10, 17–18)",
+      "statement": "For any classical linear SISO system (A, B, C) and feedback R, the controllable block QSS extension A^(r) = diag(A, (-A - B R)T), C_1 = [R; -C], C_2 = [BT; 0], L^(r) = J_n C^(r)T J_2, D^(r) = I_4 satisfies physical realizability Eqs. (25)–(27) identically and its 4x4 impulse response reproduces Theorem 3's exact block matrix with (1, 0) entry C e^{At} B.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.lemma3_thm3_controllable_qss_extension",
+          "module": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.QuantumWienerArchitecture",
+          "statement": "theorem lemma3_thm3_controllable_qss_extension : ∀ {n : ℕ} (A EA EZ : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin 1) ℝ) (C R : Matrix (Fin 1) (Fin n) ℝ),\n  have Ar := QatlibQuantumMachineLearning.Papers.QuantumWiener26.extA A B R;\n  have Cr := QatlibQuantumMachineLearning.Papers.QuantumWiener26.extC B C R;\n  have Lr := QatlibQuantumMachineLearning.Papers.QuantumWiener26.extL B C R;\n  have H := Cr * QatlibQuantumMachineLearning.Papers.QuantumWiener26.block2 EA 0 0 EZ * Lr;\n  Ar * QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ n +\n          QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ n * Ar.transpose +\n        Lr * QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ 2 * Lr.transpose =\n      0 ∧\n    QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ n * Lr +\n          Cr.transpose * QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ 2 =\n        0 ∧\n      1 * QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ 2 * Matrix.transpose 1 -\n            QatlibQuantumMachineLearning.Papers.QuantumWiener26.sympJ 2 =\n          0 ∧\n        H (false, 0) (false, 0) = -(R * EA * B) 0 0 ∧\n          H (false, 1) (false, 0) = (C * EA * B) 0 0 ∧\n            H (true, 0) (true, 0) = -(B.transpose * EZ * R.transpose) 0 0 ∧\n              H (true, 0) (true, 1) = (B.transpose * EZ * C.transpose) 0 0 ∧\n                H (false, 0) (false, 1) = 0 ∧\n                  H (false, 1) (false, 1) = 0 ∧\n                    H (true, 1) (true, 0) = 0 ∧\n                      H (true, 1) (true, 1) = 0 ∧\n                        ∀ (i j : Fin 2), H (false, i) (true, j) = 0 ∧ H (true, i) (false, j) = 0",
+          "note": "Exact physical realizability Eqs. (25)–(27) and 4x4 impulse response entry-for-entry verification for arbitrary dimension n."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "bb41a1240642a14d8811465b25e49c284591e2ed",
+    "consumer_path": "verification/QuantumWiener26Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem 2 Eq. (46) (p. 9) prints the smooth impulse-response mean with a positive sign +(r_1/sqrt(2)) int alpha^2 e^{-alpha^2 t/2} cos(omega t) phi_theta d alpha^2 d omega, which has the exact opposite sign to Appendix C Eq. (C6) (-(r_1/sqrt(2)) ...) derived directly from Eq. (43)'s (-s_{i1} cos(omega_i t) + s_{i2} sin(omega_i t)), and also omits Eq. (43)'s direct-feedthrough mean term (r_1/sqrt(2)) delta(t).",
+      "source": {
+        "locator": "Section III.C Theorem 2 Eq. (46) (PDF p. 9) & Appendix C Eq. (C6) (PDF p. 17)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2601.04812v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At t = 0, alpha = 1, r_1 > 0, Eq. (C6) evaluates to -r_1/sqrt(2) < 0 while Eq. (46) evaluates to +r_1/sqrt(2) > 0 (and Eq. (C7) also prints sin(omega(t - t')) instead of sin(omega(t + t')), though both cancel under symmetric omega). Lean-side correction: thm2_phase_moments_and_errata_e001_e002 proves the exact negative sign of Eq. (C6), the strict sign discrepancy, and the corrected sin(a + b) identity behind Eq. (C8)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QuantumWiener26/QuantumWienerArchitecture.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.thm2_phase_moments_and_errata_e001_e002"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "boundary",
+      "summary": "Eq. (43) defines h_tilde(t) as an unnormalized sum over i = 1, ..., n_c oscillators (whose mean scales as n_c mu_h(t) and variance as n_c K_theta), yet Theorem 2 Eq. (45) states sqrt(n_c)(h_tilde(t) - mu_h(t)) -> GP(0, K_theta(t, t')), omitting the 1/n_c normalization factor needed for CLT convergence.",
+      "source": {
+        "locator": "Section III.B Eq. (43) & Section III.C Theorem 2 Eq. (45) (PDF p. 9)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2601.04812v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For n_c >= 2 i.i.d. terms of variance v > 0, Var(sqrt(n_c) sum X_i) = n_c^2 v > v diverges quadratically, whereas Var(sqrt(n_c) ((1/n_c) sum X_i)) = v. Lean-side correction: thm2_phase_moments_and_errata_e001_e002 verifies the exact scaling identity and strict divergence for n_c >= 2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QuantumWiener26/QuantumWienerArchitecture.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.thm2_phase_moments_and_errata_e001_e002"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

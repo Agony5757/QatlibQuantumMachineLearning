@@ -1,0 +1,55 @@
+{
+  "track": "A10",
+  "arxiv_id": "2105.00080v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2105.00080v2",
+    "version": "v2",
+    "sha256": "6d3c8096d9b312c46ed2faa10bd406d64a2a236a5fd1e1fee0508eb369dd8eed"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Main Text Eqs. (5)–(7) & Fig. 1, pp. 2–3",
+      "statement": "Under the controlled partial-swap circuit U(theta_d) = exp(-i theta_d CSWAP) sandwiched between ancilla Hadamards on normalized pure inputs |psi>, |zeta>, the ancilla-|0> readout probability equals D_sigma(theta_d, rho) = (1/2)(1 + cos^2 theta_d + sin^2 theta_d |<psi|zeta>|^2) (Eq. (7)), and the minimax objective V(F, theta_d) = 1 - D_sigma = (1/2) sin^2(theta_d)(1 - F) has discriminator best response sin^2 theta_d = 1 (theta_d = pi/2), generator best response F = 1 whenever sin theta_d != 0, and Nash equilibrium at (F = 1, theta_d = pi/2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq6_eq7_controlled_partial_swap_readout",
+          "module": "QatlibQuantumMachineLearning.Papers.EQGAN21.SwapTestAndModeCollapse",
+          "statement": "theorem eq6_eq7_controlled_partial_swap_readout : ∀ {α : Type u_1} [inst : Fintype α] (θ : ℝ) (ψ ζ : α → ℂ),\n  QatlibQuantumMachineLearning.Papers.EQGAN21.ketNormSq ψ = 1 →\n    QatlibQuantumMachineLearning.Papers.EQGAN21.ketNormSq ζ = 1 →\n      (∀ (i j : α),\n          have pre0 := Complex.exp (-(Complex.I * ↑θ)) * (ψ i * ζ j);\n          have pre1 := ↑(Real.cos θ) * (ψ i * ζ j) - Complex.I * ↑(Real.sin θ) * (ζ i * ψ j);\n          1 / 2 * (pre0 + pre1) = QatlibQuantumMachineLearning.Papers.EQGAN21.swapBranch0 θ ψ ζ i j ∧\n            1 / 2 * (pre0 - pre1) = QatlibQuantumMachineLearning.Papers.EQGAN21.swapBranch1 θ ψ ζ i j) ∧\n        ∑ i, ∑ j, ‖QatlibQuantumMachineLearning.Papers.EQGAN21.swapBranch1 θ ψ ζ i j‖ ^ 2 =\n            1 / 2 * Real.sin θ ^ 2 * (1 - QatlibQuantumMachineLearning.Papers.EQGAN21.pureFidelity ψ ζ) ∧\n          ∑ i, ∑ j, ‖QatlibQuantumMachineLearning.Papers.EQGAN21.swapBranch0 θ ψ ζ i j‖ ^ 2 =\n            1 / 2 * (1 + Real.cos θ ^ 2 + Real.sin θ ^ 2 * QatlibQuantumMachineLearning.Papers.EQGAN21.pureFidelity ψ ζ)",
+          "note": "Exact Eq. (6) branch derivation and Eq. (7) readout probabilities for normalized pure inputs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.eq5_eq7_minimax_nash_equilibrium",
+          "module": "QatlibQuantumMachineLearning.Papers.EQGAN21.SwapTestAndModeCollapse",
+          "statement": "theorem eq5_eq7_minimax_nash_equilibrium : ∀ (F θd : ℝ),\n  0 ≤ F →\n    F ≤ 1 →\n      have V := fun f θ => 1 - 1 / 2 * (1 + Real.cos θ ^ 2 + Real.sin θ ^ 2 * f);\n      V F θd = 1 / 2 * Real.sin θd ^ 2 * (1 - F) ∧\n        0 ≤ V F θd ∧\n          V F θd ≤ V F (Real.pi / 2) ∧\n            (Real.sin θd ≠ 0 → (V F θd = 0 ↔ F = 1)) ∧\n              V 1 θd = 0 ∧ V 1 (Real.pi / 2) = 0 ∧ V 1 (Real.pi / 2) ≤ V F (Real.pi / 2)",
+          "note": "Exact best-response conditions and minimax Nash equilibrium at (F = 1, theta_d = pi/2) (Eqs. (5), (7))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Supplementary Material Eqs. (8)–(9), p. 7",
+      "statement": "For the single-qubit states sigma = (I + (sqrt(3)/2) X + (1/2) Y)/2 and rho = (I + (sqrt(3)/2) X - (1/2) Y)/2, optimal Helstrom discrimination in QuGAN produces the exact alternating two-cycle rho -> rho' = (I + Y)/2 -> rho with Tr[rho'(sigma - rho)] = Tr[rho(sigma - rho')] = 1/2 and constant fidelity Tr[sigma rho] = Tr[sigma rho'] = 3/4 < 1.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EQGAN21.supplement_qugan_two_cycle_mode_collapse",
+          "module": "QatlibQuantumMachineLearning.Papers.EQGAN21.SwapTestAndModeCollapse",
+          "statement": "theorem supplement_qugan_two_cycle_mode_collapse : (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma.conjTranspose =\n      QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma ∧\n    QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma.trace = 1 ∧\n      QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma * QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma =\n        QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma) ∧\n  (QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho.conjTranspose =\n        QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho ∧\n      QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho.trace = 1 ∧\n        QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho * QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho =\n          QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho) ∧\n    (QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime.conjTranspose =\n          QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime ∧\n        QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime.trace = 1 ∧\n          QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime *\n              QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime =\n            QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime) ∧\n      (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma - QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho =\n            (1 / 2) • QatlibQuantumMachineLearning.Papers.EQGAN21.pauliY ∧\n          QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma -\n                QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho =\n              (1 / 2) • QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime -\n                (1 / 2) • (1 - QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime) ∧\n            (QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime *\n                  (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma -\n                    QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho)).trace =\n              1 / 2) ∧\n        (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma -\n                QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime =\n              (1 / 2) • QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho -\n                (1 / 2) • (1 - QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho) ∧\n            (QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho *\n                  (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma -\n                    QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime)).trace =\n              1 / 2) ∧\n          (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma *\n                  QatlibQuantumMachineLearning.Papers.EQGAN21.quganRho).trace =\n              3 / 4 ∧\n            (QatlibQuantumMachineLearning.Papers.EQGAN21.quganSigma *\n                  QatlibQuantumMachineLearning.Papers.EQGAN21.quganRhoPrime).trace =\n              3 / 4",
+          "note": "Exact purity, spectral differences, optimal Helstrom projectors, and constant 3/4 fidelity of the Supplement two-cycle (Eqs. (8)–(9))."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "ad82dde564b7ca7dfe432b5b8db2c88a79654de6",
+    "consumer_path": "verification/EQGAN21Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

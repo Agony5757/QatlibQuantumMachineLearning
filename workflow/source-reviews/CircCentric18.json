@@ -1,0 +1,64 @@
+{
+  "track": "A10",
+  "arxiv_id": "1804.00633v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1804.00633v1",
+    "version": "v1",
+    "sha256": "cbac8da3edf2daa673f01315581690cbbabe5634c6bbf7e83b7afd35aae600b2"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II.B Eq. (6) & Section IV.C Eqs. (12)–(14) (PDF pp. 5, 10)",
+      "statement": "The parametric single-qubit gate e^{i phi} G(alpha, beta, gamma) (Eq. 6) is strictly unitary for all real angles; its exact partial derivatives satisfy the CLCU formulas d_alpha G = G(alpha + pi/2, beta, gamma) (Eq. 12), d_beta G = (1/2) G(alpha, beta + pi/2, 0) + (1/2) G(alpha, beta + pi/2, pi) (Eq. 13), d_gamma G = (1/2) G(alpha, 0, gamma + pi/2) + (1/2) G(alpha, pi, gamma + pi/2) (Eq. 14), and d_mu C(G) = (1/2)(C(d_mu G) - C(-d_mu G)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.gateG_unitary_and_clcu_derivatives",
+          "module": "QatlibQuantumMachineLearning.Papers.CircCentric18.CircuitCentricClassifier",
+          "statement": "theorem gateG_unitary_and_clcu_derivatives : ∀ (α β γ φ : ℝ),\n  have Gφ := Complex.exp (Complex.I * ↑φ) • QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α β γ;\n  Gφ.conjTranspose * Gφ = 1 ∧\n    (∀ (i j : Fin 2),\n        HasDerivAt (fun a => QatlibQuantumMachineLearning.Papers.CircCentric18.gateG a β γ i j)\n          (QatlibQuantumMachineLearning.Papers.CircCentric18.gateG (α + Real.pi / 2) β γ i j) α) ∧\n      (∀ (i j : Fin 2),\n          HasDerivAt (fun b => QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α b γ i j)\n            (((1 / 2) • QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α (β + Real.pi / 2) 0 +\n                (1 / 2) • QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α (β + Real.pi / 2) Real.pi)\n              i j)\n            β) ∧\n        (∀ (i j : Fin 2),\n            HasDerivAt (fun c => QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α β c i j)\n              (((1 / 2) • QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α 0 (γ + Real.pi / 2) +\n                  (1 / 2) • QatlibQuantumMachineLearning.Papers.CircCentric18.gateG α Real.pi (γ + Real.pi / 2))\n                i j)\n              γ) ∧\n          ∀ (D : Matrix (Fin 2) (Fin 2) ℂ),\n            (1 / 2) •\n                (QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate D -\n                  QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate (-D)) =\n              QatlibQuantumMachineLearning.Papers.CircCentric18.kron2 !![0, 0; 0, 1] D",
+          "note": "Unitarity of Eq. (6), rigorous HasDerivAt proofs of Eqs. (12)–(14) CLCU derivatives, and controlled-gate derivative decomposition."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections III.A–B & IV.E.1, Observation 2 & Fig. 4 (PDF pp. 6–7, 11)",
+      "statement": "Every controlled diagonalizable gate satisfies C(Q diag(e^{i lambda}, e^{i(lambda+phi)}) Q^dagger) = (I tensor Q) C(P(phi)) (I tensor Q^dagger) (P(lambda) tensor I) and R_Z commutes with C(P(phi)) on either wire (Observation 2); K code blocks on n qubits require Kn + sum_k n/gcd(n, r_k) <= 2Kn gates (giving 32 + 1 = 33 gates and 100 parameters for 2^8 = 256 inputs in Fig. 4); the 4-qubit r = 1 example prepares a normalized state with maximally mixed marginal rho_{01} = (1/4) I_4.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.observation2_resources_and_entangling_example",
+          "module": "QatlibQuantumMachineLearning.Papers.CircCentric18.CircuitCentricClassifier",
+          "statement": "theorem observation2_resources_and_entangling_example : (∀ (Q : Matrix (Fin 2) (Fin 2) ℂ),\n    Q * Q.conjTranspose = 1 →\n      ∀ (lam φ : ℝ),\n        have D := !![Complex.exp (Complex.I * ↑lam), 0; 0, Complex.exp (Complex.I * (↑lam + ↑φ))];\n        QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate (Q * D * Q.conjTranspose) =\n          QatlibQuantumMachineLearning.Papers.CircCentric18.kron2 1 Q *\n                QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate\n                  (QatlibQuantumMachineLearning.Papers.CircCentric18.phaseGate φ) *\n              QatlibQuantumMachineLearning.Papers.CircCentric18.kron2 1 Q.conjTranspose *\n            QatlibQuantumMachineLearning.Papers.CircCentric18.kron2\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.phaseGate lam) 1) ∧\n  (∀ (θ φ : ℝ),\n      QatlibQuantumMachineLearning.Papers.CircCentric18.kron2 (QatlibQuantumMachineLearning.Papers.CircCentric18.rotZ θ)\n              1 *\n            QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.phaseGate φ) =\n          QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.phaseGate φ) *\n            QatlibQuantumMachineLearning.Papers.CircCentric18.kron2\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.rotZ θ) 1 ∧\n        QatlibQuantumMachineLearning.Papers.CircCentric18.kron2 1\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.rotZ θ) *\n            QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.phaseGate φ) =\n          QatlibQuantumMachineLearning.Papers.CircCentric18.ctrlGate\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.phaseGate φ) *\n            QatlibQuantumMachineLearning.Papers.CircCentric18.kron2 1\n              (QatlibQuantumMachineLearning.Papers.CircCentric18.rotZ θ)) ∧\n    (∀ (n K : ℕ) (r : Fin K → ℕ),\n        QatlibQuantumMachineLearning.Papers.CircCentric18.codeBlockGateCount n r ≤ 2 * K * n) ∧\n      (QatlibQuantumMachineLearning.Papers.CircCentric18.codeBlockGateCount 8 ![1, 3] = 32 ∧\n          3 * (QatlibQuantumMachineLearning.Papers.CircCentric18.codeBlockGateCount 8 ![1, 3] + 1) + 1 = 100 ∧\n            2 ^ 8 = 256) ∧\n        have ψ := fun p => if p = (0, 0) ∨ p = (1, 3) ∨ p = (2, 1) ∨ p = (3, 2) then 1 / 2 else 0;\n        ∑ p, (starRingEnd ℂ) (ψ p) * ψ p = 1 ∧\n          (Matrix.of fun a b => ∑ c, ψ (a, c) * (starRingEnd ℂ) (ψ (b, c))) = (1 / 4) • 1",
+          "note": "Observation 2 exact 4x4 controlled-gate diagonalization and R_Z commutation, code-block gate count bound <= 2Kn, Fig. 4 verification, and 4-qubit maximally mixed marginal witness."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Sections II.C, IV.C & IV.E.3, Eq. (8) & Observation 3 (PDF pp. 5–6, 10–12)",
+      "statement": "Under standard sigma_z = diag(+1, -1), p(q_0 = 0) = (1 + E(sigma_z))/2 and p(q_0 = 1) = (1 - E(sigma_z))/2; the Hadamard-test interference circuit yields p(a = 0) = 1/2 + (1/2) Re<A|B> (Observation 3); across an L-gate unitary circuit, input perturbations are preserved identically (||U phi - U phi'|| = ||phi - phi'||) and gate errors accumulate at most additively (<= ||phi - phi'|| + (sum_l eps_l)||phi'||, yielding 4 L delta when eps_l <= 4 delta).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CircCentric18.readout_hadamard_test_and_unitary_noise",
+          "module": "QatlibQuantumMachineLearning.Papers.CircCentric18.CircuitCentricClassifier",
+          "statement": "theorem readout_hadamard_test_and_unitary_noise : (∀ {ι : Type u_1} [inst : Fintype ι] (ψ : Fin 2 × ι → ℂ),\n    ∑ p, ‖ψ p‖ ^ 2 = 1 →\n      have p0 := ∑ k, ‖ψ (0, k)‖ ^ 2;\n      have p1 := ∑ k, ‖ψ (1, k)‖ ^ 2;\n      have ez := p0 - p1;\n      p0 = (1 + ez) / 2 ∧ p1 = (1 - ez) / 2) ∧\n  (∀ {ι : Type u_2} [inst : Fintype ι] (A B : ι → ℂ),\n      ∑ k, ‖A k‖ ^ 2 = 1 →\n        ∑ k, ‖B k‖ ^ 2 = 1 →\n          have pZero := ∑ k, ‖1 / 2 * (A k + B k)‖ ^ 2;\n          have reInner := ∑ k, ((starRingEnd ℂ) (A k) * B k).re;\n          pZero = 1 / 2 + 1 / 2 * reInner ∧ reInner = 2 * pZero - 1) ∧\n    ∀ {E : Type u_3} [inst : SeminormedAddCommGroup E] (L : ℕ) (U U' : Fin L → E → E),\n      (∀ (l : Fin L) (x y : E), ‖U l x - U l y‖ = ‖x - y‖) →\n        (∀ (l : Fin L) (x : E), ‖U' l x‖ = ‖x‖) →\n          ∀ (ε : Fin L → ℝ),\n            (∀ (l : Fin L) (x : E), ‖U l x - U' l x‖ ≤ ε l * ‖x‖) →\n              ∀ (ϕ ϕ' : E) (applySeq : (n : ℕ) → (Fin n → E → E) → E → E),\n                (∀ (F : Fin 0 → E → E) (x : E), applySeq 0 F x = x) →\n                  (∀ (n : ℕ) (F : Fin (n + 1) → E → E) (x : E),\n                      applySeq (n + 1) F x = F ⟨n, ⋯⟩ (applySeq n (fun i => F i.castSucc) x)) →\n                    ‖applySeq L U ϕ - applySeq L U ϕ'‖ = ‖ϕ - ϕ'‖ ∧\n                      ‖applySeq L U ϕ - applySeq L U' ϕ'‖ ≤ ‖ϕ - ϕ'‖ + (∑ l, ε l) * ‖ϕ'‖",
+          "note": "First-qubit sigma_z readout identities, Observation 3 Hadamard-test interference formula, and Section IV.E.3 unitary non-amplification of input and gate noise."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "07d175a85601d3472f42b0af51460d5721ca641b",
+    "consumer_path": "verification/CircCentric18Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

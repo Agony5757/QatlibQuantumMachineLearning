@@ -1,0 +1,127 @@
+{
+  "track": "A10",
+  "arxiv_id": "1904.00043v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1904.00043v2",
+    "version": "v2",
+    "sha256": "c7074b17fdf24f81bc175c198384174ec32fe80e94d66b7ea65d02dc95ea4656"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Appendix D, Eqs. (D2)–(D4), pp. 10–11",
+      "statement": "For any unitary generator U and normalized initial state |psi>, the Born measurement probabilities p_theta^j = ||(U psi)_j||^2 satisfy p_theta^j >= 0 and sum_j p_theta^j = 1, and for fixed discriminator scores 0 < D_j <= 1 the expected batch generator loss L_G(p, D) = -sum_j p_j log(D_j) is nonnegative.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb_simplex_and_loss_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.QGANLoad19.BornLossAndParamShift",
+          "statement": "theorem bornProb_simplex_and_loss_nonneg : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (U : Matrix α α ℂ),\n  U.conjTranspose * U = 1 →\n    ∀ (ψ : α → ℂ),\n      ∑ k, ‖ψ k‖ ^ 2 = 1 →\n        ∀ (D : α → ℝ),\n          (∀ (j : α), 0 < D j) →\n            (∀ (j : α), D j ≤ 1) →\n              (∀ (j : α), 0 ≤ QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb U ψ j) ∧\n                ∑ j, QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb U ψ j = 1 ∧\n                  0 ≤\n                    QatlibQuantumMachineLearning.Papers.QGANLoad19.genLoss\n                      (QatlibQuantumMachineLearning.Papers.QGANLoad19.bornProb U ψ) D",
+          "note": "Exact Born probability nonnegativity, unit normalization under U^dagger U = I, and nonnegativity of L_G(p, D) for 0 < D_j <= 1 (Eqs. (D2)–(D4))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Appendix D, Eqs. (D3), (D5)–(D6), pp. 10–11",
+      "statement": "For any finite-dimensional circuit |psi(theta)> = W (R_Y(theta) tensor I) |v> containing a single occurrence of R_Y(theta), every Born probability p_theta^j has exact derivative (1/2)(p_{theta + pi/2}^j - p_{theta - pi/2}^j), and the full-support generator loss Eq. (D3) has exact derivative -(1/2) sum_j (p_{theta + pi/2}^j - p_{theta - pi/2}^j) log(D_j) (correcting erratum e001 in Eq. (D5), which prints sum_{j=1}^m instead of j = 0, ..., 2^n - 1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.eqD6_single_ry_parameter_shift_and_loss_grad",
+          "module": "QatlibQuantumMachineLearning.Papers.QGANLoad19.BornLossAndParamShift",
+          "statement": "theorem eqD6_single_ry_parameter_shift_and_loss_grad : ∀ {β : Type u_1} {γ : Type u_2} [inst : Fintype β] [inst_1 : Fintype γ] (W : γ → Fin 2 × β → ℂ) (v : Fin 2 × β → ℂ)\n  (D : γ → ℝ) (θ : ℝ),\n  (∀ (j : γ),\n      HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v t j)\n        (1 / 2 *\n          (QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (θ + Real.pi / 2) j -\n            QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (θ - Real.pi / 2) j))\n        θ) ∧\n    HasDerivAt\n      (fun t =>\n        QatlibQuantumMachineLearning.Papers.QGANLoad19.genLoss\n          (QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v t) D)\n      (-∑ j,\n          1 / 2 *\n              (QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (θ + Real.pi / 2) j -\n                QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (θ - Real.pi / 2) j) *\n            Real.log (D j))\n      θ",
+          "note": "Exact (+/- pi/2) parameter-shift derivative for Born probabilities and full-support generator loss L_G under single-occurrence R_Y(theta) (Eqs. (D3), (D6))."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "7120568129a90138dfbdf6ef8576837fdeccf88b",
+    "consumer_path": "verification/QGANLoad19Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In Appendix D Eq. (D5) (p. 11), the gradient of the generator loss L_G(phi, theta) is summed over j = 1, ..., m (the classical batch size), dropping the j = 0 computational basis state and mis-indexing the upper limit relative to Eq. (D3)'s sum over j = 0, ..., 2^n - 1.",
+      "source": {
+        "locator": "Appendix D, Eq. (D5) vs Eq. (D3), PDF pp. 10–11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1904.00043v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For a 1-qubit generator R_Y(theta)|0> with D(0) = e^{-1}, D(1) = 1 at theta = pi/2, the true derivative of Eq. (D3) is -1/2, whereas summing from j = 1 yields 0."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QGANLoad19/BornLossAndParamShift.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e001_eqD5_dropped_zero_state_witness"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [],
+      "classification": "counterexample",
+      "summary": "In Appendix E Eq. (E2) (p. 11), the two-sample Kolmogorov–Smirnov acceptance bound is printed as sqrt(ln(alpha/2)/s) for alpha = 0.05, s = 500 without the minus sign; since 0 < alpha/2 < 1, ln(alpha/2)/s < 0 has no real square root, and the intended positive radicand is -ln(alpha/2)/s = ln(2/alpha)/s.",
+      "source": {
+        "locator": "Appendix E, Eq. (E2), PDF p. 11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1904.00043v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At alpha = 5/100 and s = 500, Real.log (alpha / 2) / s < 0 whereas Real.log (2 / alpha) / s = -(Real.log (alpha / 2) / s) > 0."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QGANLoad19/BornLossAndParamShift.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e002_eqE2_ks_negative_radicand"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "1-qubit witness (|g_theta> = R_Y(theta)|0>, D(0) = e^{-1}, D(1) = 1, theta = pi/2) confirming Eq. (D5) starting at j = 1 gives 0 != -1/2 (erratum e001).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e001_eqD5_dropped_zero_state_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.QGANLoad19.BornLossAndParamShift",
+          "statement": "theorem erratum_e001_eqD5_dropped_zero_state_witness : have W := fun j p => if j = p.1 then 1 else 0;\nhave v := fun p => if p.1 = 0 then 1 else 0;\nhave D := ![Real.exp (-1), 1];\nhave trueGrad :=\n  -∑ j,\n      1 / 2 *\n          (QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (Real.pi / 2 + Real.pi / 2) j -\n            QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (Real.pi / 2 - Real.pi / 2) j) *\n        Real.log (D j);\nhave eqD5GradStartingAt1 :=\n  -(1 / 2 *\n        (QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (Real.pi / 2 + Real.pi / 2) 1 -\n          QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v (Real.pi / 2 - Real.pi / 2) 1) *\n      Real.log (D 1));\nHasDerivAt\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.QGANLoad19.genLoss\n        (QatlibQuantumMachineLearning.Papers.QGANLoad19.singleRYProb W v t) D)\n    trueGrad (Real.pi / 2) ∧\n  trueGrad = -(1 / 2) ∧ eqD5GradStartingAt1 = 0 ∧ trueGrad ≠ eqD5GradStartingAt1",
+          "note": "1-qubit witness (|g_theta> = R_Y(theta)|0>, D(0) = e^{-1}, D(1) = 1, theta = pi/2) confirming Eq. (D5) starting at j = 1 gives 0 != -1/2 (erratum e001)."
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "Confirms Eq. (E2) omits the minus sign in the KS threshold sqrt(ln(alpha/2)/s) at alpha = 0.05, s = 500, where ln(alpha/2)/s < 0 whereas -ln(alpha/2)/s = ln(2/alpha)/s > 0 (erratum e002).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QGANLoad19.erratum_e002_eqE2_ks_negative_radicand",
+          "module": "QatlibQuantumMachineLearning.Papers.QGANLoad19.BornLossAndParamShift",
+          "statement": "theorem erratum_e002_eqE2_ks_negative_radicand : have α := 5 / 100;\nhave s := 500;\nReal.log (α / 2) / s < 0 ∧ 0 < Real.log (2 / α) / s ∧ Real.log (2 / α) / s = -(Real.log (α / 2) / s)",
+          "note": "Confirms Eq. (E2) omits the minus sign in the KS threshold sqrt(ln(alpha/2)/s) at alpha = 0.05, s = 500, where ln(alpha/2)/s < 0 whereas -ln(alpha/2)/s = ln(2/alpha)/s > 0 (erratum e002)."
+        }
+      ]
+    }
+  ]
+}

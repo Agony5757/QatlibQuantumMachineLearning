@@ -1,0 +1,117 @@
+{
+  "track": "A10",
+  "arxiv_id": "2207.01578v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2207.01578v2",
+    "version": "v2",
+    "sha256": "0e314ed1c9d270b8e214e457ca9cb099e958ebbfeac559f776f634996ae5b7b7"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3.2 ①, Eqs. (5)–(8) & Lemma 3.1, p. 4",
+      "statement": "Under the gate conventions RX(theta) = [[cos(theta/2), -i sin(theta/2)], [-i sin(theta/2), cos(theta/2)]] and CRX(gamma) = diag(1, 1) (+) RX(gamma), RX(0) = RX(4*pi) = I, CRX(0) = CRX(4*pi) = I, and RX(2*pi) = -I are global-phase gates c*I (|c| = 1) that preserve every computational-basis probability and observable expectation and are hence prunable (Lemma 3.1). By contrast, CRX(2*pi) = diag(1, 1, -1, -1) introduces a relative phase rather than an overall scalar and sends the Bell statistic <v|CRX(2*pi)|v> to 0 (v = |00> + |11>, <v|v> = 2), so it is not a pruning level.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.eq5_eq6_eq7_eq8_pruning_levels_and_relative_phase",
+          "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+          "statement": "theorem eq5_eq6_eq7_eq8_pruning_levels_and_relative_phase : QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate 0 = 1 ∧\n  QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (4 * Real.pi) = 1 ∧\n    QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate 0 = 1 ∧\n      QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (4 * Real.pi) = 1 ∧\n        QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (2 * Real.pi) = -1 ∧\n          QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi) =\n              !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1] ∧\n            ¬QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n                QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi)",
+          "note": "Exact gate identities RX(0)=RX(4*pi)=I, CRX(0)=CRX(4*pi)=I, RX(2*pi)=-I, CRX(2*pi)=diag(1,1,-1,-1), and non-prunability of CRX(2*pi)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.lemma3_1_global_phase_gates_are_unobservable",
+          "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+          "statement": "theorem lemma3_1_global_phase_gates_are_unobservable : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℂ),\n  star c * c = 1 →\n    ∀ (ψ : ι → ℂ) (O : Matrix ι ι ℂ),\n      (c • 1).mulVec ψ = c • ψ ∧\n        (∀ (x : ι), star ((c • 1).mulVec ψ x) * (c • 1).mulVec ψ x = star (ψ x) * ψ x) ∧\n          ∑ x, star ((c • 1).mulVec ψ x) * O.mulVec ((c • 1).mulVec ψ) x = ∑ x, star (ψ x) * O.mulVec ψ x ∧\n            ∑ x,\n                  star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                    QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n                2 ∧\n              ∑ x,\n                    star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                      (QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi)).mulVec\n                        QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n                  0 ∧\n                ∀ (d : ℂ),\n                  star d * d = 1 →\n                    ∑ x,\n                        star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                          (d • 1).mulVec QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n                      d * 2",
+          "note": "Global-phase unobservability (probabilities and expectations) for c*I (|c|=1) vs Bell-vector witness separating CRX(2*pi) from every c*I."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.2 ① Lemma 3.1 & Fig. 4(a), (b), (d), (e), pp. 4–5",
+      "statement": "Restricted to [0, 4*pi], the pruning levels of RX, RY, and RZ are exactly {0, 2*pi, 4*pi} (with G(0) = G(4*pi) = I and G(2*pi) = -I), whereas the pruning levels of CRY are exactly {0, 4*pi} because CRY(2*pi) = diag(1, 1, -1, -1) is not a global phase (in Fig. 4(d) it acts as a quantization level).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.lemma3_1_rx_ry_rz_cry_pruning_levels",
+          "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+          "statement": "theorem lemma3_1_rx_ry_rz_cry_pruning_levels : ∀ (θ : ℝ),\n  0 ≤ θ →\n    θ ≤ 4 * Real.pi →\n      (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate\n            θ ↔\n          θ = 0 ∨ θ = 2 * Real.pi ∨ θ = 4 * Real.pi) ∧\n        (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n              QatlibQuantumMachineLearning.Papers.CompVQC22.ryGate θ ↔\n            θ = 0 ∨ θ = 2 * Real.pi ∨ θ = 4 * Real.pi) ∧\n          (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n                QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate θ ↔\n              θ = 0 ∨ θ = 2 * Real.pi ∨ θ = 4 * Real.pi) ∧\n            (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n                  QatlibQuantumMachineLearning.Papers.CompVQC22.cryGate θ ↔\n                θ = 0 ∨ θ = 4 * Real.pi) ∧\n              QatlibQuantumMachineLearning.Papers.CompVQC22.ryGate (2 * Real.pi) = -1 ∧\n                QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (2 * Real.pi) = -1 ∧\n                  QatlibQuantumMachineLearning.Papers.CompVQC22.cryGate (2 * Real.pi) =\n                    !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1]",
+          "note": "Exact characterization of pruning levels on [0, 4*pi] for RX, RY, RZ ({0, 2*pi, 4*pi}) and CRY ({0, 4*pi})."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.2 ② Eq. (9), Lemma 3.2, Table 1, Fig. 4(d) & Corollary 3.1, pp. 3–5",
+      "statement": "In the IBM basis set {CX, ID, RZ, SX, X}, RX(theta) decomposes up to global phase into 5 basis gates RZ(5*pi/2)*SX*RZ(theta+pi)*SX*RZ(pi/2) = i*RX(theta) for generic theta, 3 basis gates RZ(-pi)*SX*RZ(-pi) = e^{i*pi/4}*RX(3*pi/2) at theta = 3*pi/2, and 1 basis gate RX(pi/2) = e^{-i*pi/4}*SX at theta = pi/2, matching Table 1 depths 5, 3, 1. Under Lemma 3.2, quantization levels are parameters whose compiled depth is strictly below the maximum (5 for RX, 10 for CRY); on Fig. 4(d)'s CRY table {0, pi, 2*pi, 3*pi, 4*pi}, depth 0 corresponds to {0, 4*pi} and strict depth in (0, 10) to {pi, 2*pi, 3*pi}; by Corollary 3.1 a compiler whose basis already contains RX (constant depth 1) has no quantization levels.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.eq9_rx_basis_decompositions_and_table1_depth",
+          "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+          "statement": "theorem eq9_rx_basis_decompositions_and_table1_depth : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (5 * Real.pi / 2) *\n              QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate *\n            QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (θ + Real.pi) *\n          QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate *\n        QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (Real.pi / 2) =\n      Complex.I • QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate θ ∧\n    QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (-Real.pi) *\n            QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate *\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (-Real.pi) =\n        QatlibQuantumMachineLearning.Papers.CompVQC22.qphase (Real.pi / 4) •\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (3 * Real.pi / 2) ∧\n      QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (Real.pi / 2) =\n          (QatlibQuantumMachineLearning.Papers.CompVQC22.qphase (Real.pi / 4))⁻¹ •\n            QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate ∧\n        QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (Real.pi / 4) = 5 ∧\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (3 * Real.pi / 2) = 3 ∧\n            QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (Real.pi / 2) = 1",
+          "note": "Exact matrix identities for the three Eq. (9) RX basis decompositions up to global phase and matching Table 1 depths 5, 3, 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.lemma3_2_table1_levels_and_cor3_1_compilation_awareness",
+          "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+          "statement": "theorem lemma3_2_table1_levels_and_cor3_1_compilation_awareness : (∀ (σ : ℝ), QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth σ ≤ 5) ∧\n  QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (Real.pi / 4) = 5 ∧\n    (∀ (β : ℝ),\n        QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel\n            QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth β ↔\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth β < 5) ∧\n      QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (3 * Real.pi / 2) ∧\n        (¬∃ β, QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel (fun x => 1) β) ∧\n          (∀ (σ : ℝ), QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth σ ≤ 10) ∧\n            QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth (Real.pi / 4) = 10 ∧\n              ∀ (β : ℝ),\n                β = 0 ∨ β = Real.pi ∨ β = 2 * Real.pi ∨ β = 3 * Real.pi ∨ β = 4 * Real.pi →\n                  (QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β = 0 ↔ β = 0 ∨ β = 4 * Real.pi) ∧\n                    (0 < QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β ∧\n                          QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β < 10 ↔\n                        β = Real.pi ∨ β = 2 * Real.pi ∨ β = 3 * Real.pi) ∧\n                      QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel\n                        QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β",
+          "note": "Lemma 3.2 max-depth characterization for RX (max 5) and CRY (max 10), Fig. 4(d) partition of CRY compression levels, and Corollary 3.1 compilation-awareness theorem."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "c1fda34076dd3e2b161a8c6325c0b17413a4cd8e",
+    "consumer_path": "verification/CompVQC22Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Fig. 4(f) (p. 5) lists pi as a compression level for CRZ and the accompanying text states that 'Figures 4(e)-(f) only contain the pruning levels without quantization levels'. However, under the Qiskit convention CRZ(gamma) = diag(1, 1, 1, e^{i*gamma}), CRZ(pi) = diag(1, 1, 1, -1) (the controlled-Z gate), and under the symmetric convention CRZ'(pi) = diag(-i, -i, -i, i); neither acts as a global phase c*I (|c|=1), and both map the Bell statistic <v|.|v> (v = |00> + |11>, <v|v> = 2) to 0. Hence pi is not a pruning level of CRZ under Lemma 3.1.",
+      "source": {
+        "locator": "Section 3.2 ③, Fig. 4(f) and accompanying paragraph, PDF p. 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2207.01578v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Direct matrix evaluation gives CRZ(pi) 0 0 = 1 != -1 = CRZ(pi) 3 3 and CRZ'(pi) 0 0 = -i != i = CRZ'(pi) 3 3, contradicting G(pi) = c*I, and both give <v|G(pi)|v> = 0 on v = |00> + |11>."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.erratum_e001_fig4f_crz_pi_is_not_a_pruning_level"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Witness confirming erratum e001: CRZ(pi) = diag(1, 1, 1, -1) and symmetric CRZ'(pi) = diag(-i, -i, -i, i) are neither global phases nor pruning levels under Lemma 3.1, and both send <v|.|v> to 0 for v = |00> + |11>.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CompVQC22.erratum_e001_fig4f_crz_pi_is_not_a_pruning_level",
+          "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+          "statement": "theorem erratum_e001_fig4f_crz_pi_is_not_a_pruning_level : QatlibQuantumMachineLearning.Papers.CompVQC22.crzGate Real.pi = !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, -1] ∧\n  QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi) =\n      !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1] ∧\n    ¬QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel QatlibQuantumMachineLearning.Papers.CompVQC22.crzGate\n          Real.pi ∧\n      ¬QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n            QatlibQuantumMachineLearning.Papers.CompVQC22.crzSymGate Real.pi ∧\n        ∑ x,\n              star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n            2 ∧\n          ∑ x,\n                star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                  (QatlibQuantumMachineLearning.Papers.CompVQC22.crzGate Real.pi).mulVec\n                    QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n              0 ∧\n            ∑ x,\n                star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                  (QatlibQuantumMachineLearning.Papers.CompVQC22.crzSymGate Real.pi).mulVec\n                    QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n              0",
+          "note": "Witness confirming erratum e001: CRZ(pi) = diag(1, 1, 1, -1) and symmetric CRZ'(pi) = diag(-i, -i, -i, i) are neither global phases nor pruning levels under Lemma 3.1, and both send <v|.|v> to 0 for v = |00> + |11>."
+        }
+      ]
+    }
+  ]
+}

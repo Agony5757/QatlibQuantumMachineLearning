@@ -2427,6 +2427,101 @@
     "statement": "theorem lemma2_to_lemma6_clifford_conjugation_and_ops : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (P Q : Matrix α α ℂ),\n  P.conjTranspose = P →\n    P * P = 1 →\n      ∀ (θ : ℝ) (L m n N c : ℕ),\n        1 ≤ L →\n          (P * Q = Q * P →\n              (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ).conjTranspose * Q *\n                  QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ =\n                Q) ∧\n            (P * Q = -(Q * P) →\n                (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ).conjTranspose * Q *\n                      QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ =\n                    ↑(Real.cos θ) • Q + (Complex.I * ↑(Real.sin θ)) • (P * Q) ∧\n                  (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P 0).conjTranspose * Q *\n                        QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P 0 =\n                      Q ∧\n                    (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P (Real.pi / 2)).conjTranspose * Q *\n                          QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P (Real.pi / 2) =\n                        Complex.I • (P * Q) ∧\n                      (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P Real.pi).conjTranspose * Q *\n                            QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P Real.pi =\n                          -Q ∧\n                        (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P\n                                  (3 * Real.pi / 2)).conjTranspose *\n                              Q *\n                            QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P (3 * Real.pi / 2) =\n                          -Complex.I • (P * Q)) ∧\n              m * (2 * L + 1) * (c * n ^ 2) ≤ 3 * c * L * m * n ^ 2 ∧\n                N * (4 * L) * (m * (2 * L + 1) * (c * n ^ 2)) ≤ 12 * c * N * L ^ 2 * m * n ^ 2",
     "statement_sha256": "137a8192b589c1c919550299680b4ca111352d16ce570bfa12beaa22b023f3f8"
   },
+  "QatlibQuantumMachineLearning.Papers.CompVQC22.eq5_eq6_eq7_eq8_pruning_levels_and_relative_phase": {
+    "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+    "note": "**Pruning levels of `RX` and `CRX` (Section 3.2 ①, Eqs. (5)–(8), p. 4)**:\n(i) Eq. (7): `RX(0) = RX(4π) = I` and `CRX(0) = CRX(4π) = I`, so `0` and `4π` are pruning levels;\n(ii) Eq. (8): `RX(2π) = -I` only flips the global phase and is prunable, while\n`CRX(2π) = diag(1, 1, -1, -1)` flips the target register conditioned on control `|1⟩` and is not of\nthe form `c • I` with `|c| = 1`, hence is not a pruning level.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CompVQC22"
+      }
+    ],
+    "statement": "theorem eq5_eq6_eq7_eq8_pruning_levels_and_relative_phase : QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate 0 = 1 ∧\n  QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (4 * Real.pi) = 1 ∧\n    QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate 0 = 1 ∧\n      QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (4 * Real.pi) = 1 ∧\n        QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (2 * Real.pi) = -1 ∧\n          QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi) =\n              !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1] ∧\n            ¬QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n                QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi)",
+    "statement_sha256": "0d83e7014b35fc9bcd8c6462e49ebc55dd1603959c90f5d1bedd810634891100"
+  },
+  "QatlibQuantumMachineLearning.Papers.CompVQC22.eq9_rx_basis_decompositions_and_table1_depth": {
+    "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+    "note": "**Eq. (9) basis-gate decompositions of `RX` (Section 3.2 ②, p. 3) and Table 1 depths (p. 4)**:\n(i) `RZ(5π/2) · SX · RZ(θ + π) · SX · RZ(π/2) = i · RX(θ)` (5 sequential basis gates);\n(ii) `RZ(-π) · SX · RZ(-π) = e^{iπ/4} · RX(3π/2)` (3 basis gates);\n(iii) `RX(π/2) = e^{-iπ/4} · SX` (1 basis gate);\neach equality holds up to the displayed global phase. The IBM compiled depths of Table 1 agree with\nthe gate counts: `5` for a generic parameter (`θ = π/4`), `3` for `θ = 3π/2`, and `1` for `θ = π/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CompVQC22"
+      }
+    ],
+    "statement": "theorem eq9_rx_basis_decompositions_and_table1_depth : ∀ (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (5 * Real.pi / 2) *\n              QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate *\n            QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (θ + Real.pi) *\n          QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate *\n        QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (Real.pi / 2) =\n      Complex.I • QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate θ ∧\n    QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (-Real.pi) *\n            QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate *\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (-Real.pi) =\n        QatlibQuantumMachineLearning.Papers.CompVQC22.qphase (Real.pi / 4) •\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (3 * Real.pi / 2) ∧\n      QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate (Real.pi / 2) =\n          (QatlibQuantumMachineLearning.Papers.CompVQC22.qphase (Real.pi / 4))⁻¹ •\n            QatlibQuantumMachineLearning.Papers.CompVQC22.sxGate ∧\n        QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (Real.pi / 4) = 5 ∧\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (3 * Real.pi / 2) = 3 ∧\n            QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (Real.pi / 2) = 1",
+    "statement_sha256": "978f4aeb07901c5d1b324cf54ab297d0cbe4cf75181daa6b1182cfd59142c3f4"
+  },
+  "QatlibQuantumMachineLearning.Papers.CompVQC22.erratum_e001_fig4f_crz_pi_is_not_a_pruning_level": {
+    "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+    "note": "**Confirmed erratum `e001` (Fig. 4(f) and the sentence \"Figures 4(e)-(f) only contain the pruning\nlevels without quantization levels\", p. 5)**: Fig. 4(f) lists `π` as a compression level of `CRZ`.\nUnder the Qiskit convention `CRZ(γ) = diag(1, 1, 1, e^{iγ})`, `CRZ(π) = diag(1, 1, 1, -1)` (the\ncontrolled-`Z` gate) puts a relative phase `-1` on `|11⟩` only, exactly the kind of matrix that\nEq. (8) declares non-prunable for `CRX(2π) = diag(1, 1, -1, -1)`; under the symmetric convention\n`CRZ'(π) = diag(-i, -i, -i, i)`. Neither is of the form `c • I` with `|c| = 1`, and both send the\nBell statistic `⟨v|·|v⟩` (`v = |00⟩ + |11⟩`, `⟨v|v⟩ = 2`) to `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "CompVQC22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem erratum_e001_fig4f_crz_pi_is_not_a_pruning_level : QatlibQuantumMachineLearning.Papers.CompVQC22.crzGate Real.pi = !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, -1] ∧\n  QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi) =\n      !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1] ∧\n    ¬QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel QatlibQuantumMachineLearning.Papers.CompVQC22.crzGate\n          Real.pi ∧\n      ¬QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n            QatlibQuantumMachineLearning.Papers.CompVQC22.crzSymGate Real.pi ∧\n        ∑ x,\n              star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n            2 ∧\n          ∑ x,\n                star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                  (QatlibQuantumMachineLearning.Papers.CompVQC22.crzGate Real.pi).mulVec\n                    QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n              0 ∧\n            ∑ x,\n                star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                  (QatlibQuantumMachineLearning.Papers.CompVQC22.crzSymGate Real.pi).mulVec\n                    QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n              0",
+    "statement_sha256": "1fc80cdc469290cc880c09620593bb6562886cab759a827ec4c4557b878795c0"
+  },
+  "QatlibQuantumMachineLearning.Papers.CompVQC22.lemma3_1_global_phase_gates_are_unobservable": {
+    "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+    "note": "**Lemma 3.1 (Section 3.2 ①, p. 4): gates acting as `c • I` with `|c| = 1` are prunable.**\nFor every register `ι`, state vector `ψ`, and observable `O`:\n(i) `(c • I) ψ = c ψ`;\n(ii) every basis-outcome probability `|ψ x|²` is unchanged;\n(iii) every expectation `⟨ψ| O |ψ⟩ = ∑_x ψ(x)* (Oψ)(x)` is unchanged.\nThe gate `CRX(2π)` of Eq. (8) fails the hypothesis on the Bell vector `v = |00⟩ + |11⟩`\n(`∑_x |v x|² = 2`): `⟨v| CRX(2π) |v⟩ = 0`, whereas any prunable gate `d • I` gives\n`⟨v| d I |v⟩ = 2 d ≠ 0`; for the normalized state `|Φ⁺⟩ = v / √2` the outcome probability on\n`|Φ⁺⟩` changes from `1` to `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CompVQC22"
+      }
+    ],
+    "statement": "theorem lemma3_1_global_phase_gates_are_unobservable : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (c : ℂ),\n  star c * c = 1 →\n    ∀ (ψ : ι → ℂ) (O : Matrix ι ι ℂ),\n      (c • 1).mulVec ψ = c • ψ ∧\n        (∀ (x : ι), star ((c • 1).mulVec ψ x) * (c • 1).mulVec ψ x = star (ψ x) * ψ x) ∧\n          ∑ x, star ((c • 1).mulVec ψ x) * O.mulVec ((c • 1).mulVec ψ) x = ∑ x, star (ψ x) * O.mulVec ψ x ∧\n            ∑ x,\n                  star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                    QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n                2 ∧\n              ∑ x,\n                    star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                      (QatlibQuantumMachineLearning.Papers.CompVQC22.crxGate (2 * Real.pi)).mulVec\n                        QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n                  0 ∧\n                ∀ (d : ℂ),\n                  star d * d = 1 →\n                    ∑ x,\n                        star (QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x) *\n                          (d • 1).mulVec QatlibQuantumMachineLearning.Papers.CompVQC22.bellVec x =\n                      d * 2",
+    "statement_sha256": "50532165d9aaadd76cc4d30b19000a6743a96646404ee4e8ec3cd74ea1176244"
+  },
+  "QatlibQuantumMachineLearning.Papers.CompVQC22.lemma3_1_rx_ry_rz_cry_pruning_levels": {
+    "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+    "note": "**Lemma 3.1 on `[0, 4π]` (Section 3.2 ①, p. 4; Fig. 4(a), (b), (d), (e), p. 5)**:\nFor parameters restricted to `[0, 4π]`, the pruning levels of `RX`, `RY` and `RZ` are exactly\n`{0, 2π, 4π}` (`G(0) = G(4π) = I`, `G(2π) = -I`), while the pruning levels of `CRY` are exactly\n`{0, 4π}`: `CRY(2π) = diag(1, 1, -1, -1)` flips only the target register conditioned on the control,\nso it is not of the form `c • I` with `|c| = 1` (in Fig. 4(d) it is a quantization level).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CompVQC22"
+      }
+    ],
+    "statement": "theorem lemma3_1_rx_ry_rz_cry_pruning_levels : ∀ (θ : ℝ),\n  0 ≤ θ →\n    θ ≤ 4 * Real.pi →\n      (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel QatlibQuantumMachineLearning.Papers.CompVQC22.rxGate\n            θ ↔\n          θ = 0 ∨ θ = 2 * Real.pi ∨ θ = 4 * Real.pi) ∧\n        (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n              QatlibQuantumMachineLearning.Papers.CompVQC22.ryGate θ ↔\n            θ = 0 ∨ θ = 2 * Real.pi ∨ θ = 4 * Real.pi) ∧\n          (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n                QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate θ ↔\n              θ = 0 ∨ θ = 2 * Real.pi ∨ θ = 4 * Real.pi) ∧\n            (QatlibQuantumMachineLearning.Papers.CompVQC22.IsPruningLevel\n                  QatlibQuantumMachineLearning.Papers.CompVQC22.cryGate θ ↔\n                θ = 0 ∨ θ = 4 * Real.pi) ∧\n              QatlibQuantumMachineLearning.Papers.CompVQC22.ryGate (2 * Real.pi) = -1 ∧\n                QatlibQuantumMachineLearning.Papers.CompVQC22.rzGate (2 * Real.pi) = -1 ∧\n                  QatlibQuantumMachineLearning.Papers.CompVQC22.cryGate (2 * Real.pi) =\n                    !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, -1, 0; 0, 0, 0, -1]",
+    "statement_sha256": "99b1fa5d6ce6be733fd5737150b1c54e5b28fbea02cd170fe4a01abe0e4d5934"
+  },
+  "QatlibQuantumMachineLearning.Papers.CompVQC22.lemma3_2_table1_levels_and_cor3_1_compilation_awareness": {
+    "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",
+    "note": "**Lemma 3.2, Table 1, Fig. 4(d) and Corollary 3.1 (Section 3.2 ②–③, pp. 4–5)**:\n(i) The maximum IBM compiled depth of `RX` is `5` (attained at every non-listed parameter) and of `CRY`\n    is `10`; by Lemma 3.2 a parameter is a quantization level iff its compiled depth is below the maximum;\n    `3π/2` is a quantization level of `RX` (depth `3`).\n(ii) Corollary 3.1 (compilation awareness): for a compiler whose basis set already contains `RX`\n    (constant depth `1`) there is no quantization level at all.\n(iii) Fig. 4(d): on the compression-level table `T(CRY) = {0, π, 2π, 3π, 4π}`, the parameters of\n    compiled depth `0` are exactly `{0, 4π}` (pruning levels) and those of depth strictly between\n    `0` and `10` are exactly `{π, 2π, 3π}` (quantization levels).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CompVQC22"
+      }
+    ],
+    "statement": "theorem lemma3_2_table1_levels_and_cor3_1_compilation_awareness : (∀ (σ : ℝ), QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth σ ≤ 5) ∧\n  QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (Real.pi / 4) = 5 ∧\n    (∀ (β : ℝ),\n        QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel\n            QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth β ↔\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth β < 5) ∧\n      QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel\n          QatlibQuantumMachineLearning.Papers.CompVQC22.rxCompiledDepth (3 * Real.pi / 2) ∧\n        (¬∃ β, QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel (fun x => 1) β) ∧\n          (∀ (σ : ℝ), QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth σ ≤ 10) ∧\n            QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth (Real.pi / 4) = 10 ∧\n              ∀ (β : ℝ),\n                β = 0 ∨ β = Real.pi ∨ β = 2 * Real.pi ∨ β = 3 * Real.pi ∨ β = 4 * Real.pi →\n                  (QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β = 0 ↔ β = 0 ∨ β = 4 * Real.pi) ∧\n                    (0 < QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β ∧\n                          QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β < 10 ↔\n                        β = Real.pi ∨ β = 2 * Real.pi ∨ β = 3 * Real.pi) ∧\n                      QatlibQuantumMachineLearning.Papers.CompVQC22.IsQuantizationLevel\n                        QatlibQuantumMachineLearning.Papers.CompVQC22.cryCompiledDepth β",
+    "statement_sha256": "336e020fd42bdd4019e93e8d2008094e79cd333eb7884dd5cf4c0083d328a610"
+  },
   "QatlibQuantumMachineLearning.Papers.CostPlateau20.autoencoder_cost_faithfulness": {
     "file": "QatlibQuantumMachineLearning/Papers/CostPlateau20/WarmupAndFaithfulness.lean",
     "module": "QatlibQuantumMachineLearning.Papers.CostPlateau20.WarmupAndFaithfulness",

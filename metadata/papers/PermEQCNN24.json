@@ -1,0 +1,199 @@
+{
+  "id": "PermEQCNN24",
+  "title": "Permutation-equivariant quantum convolutional neural networks",
+  "authors": [
+    "Sreetama Das",
+    "Filippo Caruso"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2404.18198v1",
+  "arxiv_id": "2404.18198",
+  "doi": "10.48550/arXiv.2404.18198",
+  "cite_key": "PermEQCNN24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2404.18198v1",
+    "version": "v1",
+    "sha256": "5cb3a54e65c1701045704a9891e0c34a0546dad70634216f82115580cf9f8443"
+  },
+  "summary": "Constructs equivariant QCNNs for spatial subgroups of S_n via pixel-to-qubit embedding reordering (Eqs. (2)–(12)) and a stochastic S_n-equivariant QCNN realized via auxiliary selector/readout registers (Eq. (13), Fig. 5, Appendix A Eqs. (A1)–(A4)). Formalizes Eq. (2) commutation equivariance, the 4x4 reflection embedding conjugation and pooling invariance (identifying confirmed erratum e001 that Eq. (8) is the order-2 pi half-turn rather than an order-4 pi/2 quarter-turn), exact Appendix A controlled-unitary partial trace and ancilla Pauli-Z readout, S_4 permutation invariance via 12-branch reindexing, and exact halving vs constant-drop pooling branch scaling. Section III MNIST and graph-state PennyLane benchmarks are empirical.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section II.B–C, Eqs. (2)–(12), Figs. 1–3 (pp. 2–5)",
+      "statement": "Under Eq. (2) ([R(g), U] = 0 and [R(g), M] = 0), Tr(M U (R rho R^dagger) U^dagger) = Tr(M U rho U^dagger). For a 4x4 pixel-encoded image, the explicit bijection pi conjugates natural-order reflection Eq. (3) into index reversal rev16 (Eq. (4)) preserving the pooling chain Eqs. (5)–(7). However (confirmed erratum e001), Eq. (8) R_rot = {I, rev16} is the order-2 pi (180-degree) half-turn rather than a pi/2 (90-degree) quarter-turn (which has order 4 and does not preserve the Fig. 3 pooling set {5..12}); under the true Klein four-group <R_ref, rev16>, Eqs. (9)–(12) and the Fig. 3 7th-neighbor edge map hold.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Appendix A, Eqs. (A1)–(A4) & Fig. 5 (pp. 7, 10–11)",
+      "statement": "Initializing selector register A_1 in uniform superposition |Psi_{A1}> over m branches and readout ancilla A_2 in |0>, applying controlled branch unitaries V_a and controlled swaps S_a with S_a^dagger (I otimes sigma_z) S_a = M_a otimes I, and tracing out A_1 yields the exact uniform mixture (1/m) sum V_a rho_1 V_a^dagger (Eq. (A2)), joint state rho_3' (Eq. (A3)), and Pauli-Z expectation m = (1/m) sum Tr(M_a V_a rho_1 V_a^dagger) (Eq. (A4)).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section II.C.3, Fig. 4 & Appendix A (pp. 6–7, 10–11)",
+      "statement": "For n = 4 qubits, the 12 ordered choices (k, l) (k != l) of surviving pair {k, l} and measured output qubit k yield an exact S_4-invariant Eq. (A4) average readout m(P_pi rho P_pi^dagger) = m(rho) for every pi in S_4 whenever C_1 is S_4-equivariant and the shared 2-qubit gate C_2 and single-qubit observables M transform covariantly under S_4.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section II.C.3, Eq. (13) & Fig. 4 (pp. 6–7)",
+      "statement": "The halving pooling schedule Eq. (13) has P_half(r) = prod_{t=0}^{r-1} C(2^{r-t}, 2^{r-t-1}) branches: P_half(1) = 2, P_half(2) = 12 (24 with controlled-rotation pooling orientations), P_half(3) = 840, and grows exponentially as P_half(r) >= 2^{2^r - 1} for all r >= 1; by contrast, dropping constant m qubits for k layers yields at most n^{k m} branches (polynomial in n).",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.appendixA_controlled_mixture_and_readout",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact controlled-unitary partial trace Eq. (A2), controlled-swap state Eq. (A3), and ancilla Pauli-Z readout identity Eq. (A4)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq13_pooling_branch_counts_and_scaling",
+      "claims": [
+        "c004"
+      ],
+      "note": "Exact Eq. (13) halving counts (2, 12, 24, 840), exponential lower bound 2^{2^r - 1}, and constant-drop polynomial upper bound n^{k m}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq2_equivariance_and_spatial_embeddings",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (2) commutation equivariance, 4x4 reflection embedding conjugation Eqs. (3)–(7), Eq. (8) erratum e001 witness (order-2 pi-rotation vs order-4 pi/2-rotation), and Klein-four Eqs. (9)–(12) + 7th-neighbor pairing."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.s4_stochastic_qcnn_permutation_invariance",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact 12-branch cardinality and S_4-permutation invariance by bijective reindexing over ordered choices (k, l)."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section II.C.2, Fig. 1, and Eq. (8) (pp. 3, 5), the paper labels R_rot = {I^{otimes 16}, SWAP_{1,16} SWAP_{2,15} ... SWAP_{8,9}} as the 'pi/2-rotation' (quarter-turn) symmetry group. On a 4x4 grid, k -> 17 - k maps (r, c) -> (3 - r, 3 - c), which is the order-2 pi (180-degree) half-turn, not a 90-degree quarter-turn.",
+      "source": {
+        "locator": "Section II.C.2, Fig. 1 & Eq. (8), PDF pp. 3, 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2404.18198v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "A true 90-degree clockwise quarter-turn rotQuarterCW(r, c) = (c, 3 - r) has order 4 (rotQuarterCW^2 = rev16 != id), maps pixel 1=(0,0) to 4=(0,3) != 16, and maps pixel 5=(1,0) in the Fig. 3 pooling subset {5..12} to pixel 3=(0,2) outside {5..12}. By contrast, rev16 = R_rot in Eq. (8) is an involution commuting with reflection R_ref (forming the Klein four-group Z_2 x Z_2) and preserves Eqs. (9)–(12). Lean-side correction: Formalized the exact Klein four-group <R_ref, rev16> (reflection + 180-degree pi-rotation) symmetries of Eqs. (8)–(12) alongside the explicit witness separating true order-4 pi/2 quarter-turn rotQuarterCW from Eq. (8)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/PermEQCNN24/StochasticPermEQCNN.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq2_equivariance_and_spatial_embeddings"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Eq. (2) equivariance, 4x4 reflection/rotation permutation embeddings and erratum e001, Appendix A controlled mixture and Pauli-Z readout (Eqs. (A1)–(A4)), S_4 invariance by 12-branch reindexing, and Eq. (13) branch-count scaling.",
+      "boundary": "Formalizes all algebraic, group-theoretic, channel-readout, and combinatorial claims in Section II and Appendix A; Section III PennyLane MNIST and 4-vertex graph-state training benchmarks are empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.appendixA_controlled_mixture_and_readout",
+          "coverage": "full",
+          "note": "Exact controlled mixture, partial trace, and ancilla Pauli-Z readout Eqs. (A2)–(A4)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq13_pooling_branch_counts_and_scaling",
+          "coverage": "full",
+          "note": "Exact Eq. (13) counts, exponential lower bound 2^{2^r - 1}, and constant-drop polynomial bound n^{k m}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq2_equivariance_and_spatial_embeddings",
+          "coverage": "full",
+          "note": "Eq. (2) equivariance, reflection embedding Eqs. (3)–(7), Eq. (8) erratum e001, and Klein-four Eqs. (9)–(12)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.s4_stochastic_qcnn_permutation_invariance",
+          "coverage": "full",
+          "note": "Exact 12-branch S_4 permutation invariance by bijective subset reindexing."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Exponential branch growth P_half(r) >= 2^{2^r - 1} in n = 2^r under halving vs polynomial n^{k m} under constant-drop pooling (Eq. (13), p. 6).",
+      "boundary": "Proves exact non-asymptotic exponential lower bound for all r >= 1 and polynomial upper bound for all n, m, k.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq13_pooling_branch_counts_and_scaling",
+          "coverage": "full",
+          "note": "Exact exponential lower bound and constant-drop polynomial upper bound."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "4x4 spatial embedding circuits (Figs. 2–3), controlled-unitary and controlled-SWAP auxiliary circuit (Fig. 5, Appendix A), and symmetric S_4-equivariant ansatz structure (Fig. 7(c)).",
+      "boundary": "Formalizes the exact permutation actions, controlled-unitary/controlled-SWAP channel and Pauli-Z readout identity, and S_4 invariance from gate covariance; concrete multi-qubit Rot/R_xx gate matrix decomposition of Fig. 7(a)–(c) is abstracted via equivariance/covariance hypotheses.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.appendixA_controlled_mixture_and_readout",
+          "coverage": "full",
+          "note": "Exact controlled-unitary and controlled-SWAP auxiliary circuit channel and Pauli-Z readout."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq2_equivariance_and_spatial_embeddings",
+          "coverage": "restricted",
+          "note": "Exact qubit-permutation embeddings and pooling closures formalized; Fig. 7(a)–(b) elementary gate decompositions abstracted."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.s4_stochastic_qcnn_permutation_invariance",
+          "coverage": "restricted",
+          "note": "Exact S_4 invariance under shared covariant C_1, C_2, M; explicit Fig. 7(c) R_xx decomposition abstracted."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Number of stochastic QCNN branches P under halving (Eq. (13)) vs constant-drop pooling schedules (p. 6).",
+      "boundary": "Formalizes exact branch counts, exponential halving lower bound, and polynomial constant-drop upper bound; auxiliary-register state preparation gate depth for |Psi_{A1}> is not compiled.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PermEQCNN24.eq13_pooling_branch_counts_and_scaling",
+          "coverage": "restricted",
+          "note": "Exact branch counts and exponential/polynomial bounds proved; |Psi_{A1}> preparation circuit gate count not compiled."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "64498fae52c48a870a7d593b1b26e0ac89cff212"
+  }
+}

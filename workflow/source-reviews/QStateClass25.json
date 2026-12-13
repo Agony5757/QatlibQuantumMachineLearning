@@ -1,0 +1,98 @@
+{
+  "track": "A10",
+  "arxiv_id": "2504.06622v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2504.06622v1",
+    "version": "v1",
+    "sha256": "2a25ed9347d5a28acf78941bb4ad2c7311fc4b24d6ade118b0070ab803b1115c"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III A, Eqs. (4)–(8), pp. 3–4",
+      "statement": "For valid parameter ranges (0 <= n_f <= 1, i.e., alpha beta <= 0 for n_f = 1 - exp(alpha beta); and -1 <= p <= 1 for q_0 = (1+p)/2, q_1 = (1-p)/2), the single-qubit Amplitude Damping (AD) Kraus operators k_0, k_1 and Random Telegraph Noise (RTN) Kraus operators K_0, K_1 satisfy exact completeness k_0^dagger k_0 + k_1^dagger k_1 = I and K_0^dagger K_0 + K_1^dagger K_1 = I.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStateClass25.eq4_to_eq8_kraus_completeness",
+          "module": "QatlibQuantumMachineLearning.Papers.QStateClass25.DilationCircuitsAndSeparability",
+          "statement": "theorem eq4_to_eq8_kraus_completeness : ∀ (nf α β p : ℝ),\n  0 ≤ nf →\n    nf ≤ 1 →\n      -1 ≤ p →\n        p ≤ 1 →\n          have q0 := (1 + p) / 2;\n          have q1 := (1 - p) / 2;\n          (QatlibQuantumMachineLearning.Papers.QStateClass25.adK0 nf).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.QStateClass25.adK0 nf +\n                (QatlibQuantumMachineLearning.Papers.QStateClass25.adK1 nf).conjTranspose *\n                  QatlibQuantumMachineLearning.Papers.QStateClass25.adK1 nf =\n              1 ∧\n            (0 ≤ 1 - Real.exp (α * β) ∧ 1 - Real.exp (α * β) ≤ 1 ↔ α * β ≤ 0) ∧\n              (0 ≤ q0 ∧ 0 ≤ q1 ∧ q0 + q1 = 1) ∧\n                (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0).conjTranspose *\n                      QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0 +\n                    (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK1 q1).conjTranspose *\n                      QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK1 q1 =\n                  1",
+          "note": "Exact AD & RTN Kraus completeness and parameter-domain characterization Eqs. (4)–(8)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III A, Eqs. (9)–(13), p. 4",
+      "statement": "The Sz.-Nagy two-qubit block dilation U = [[K, D_L], [D_R, -K^dagger]] with separate right defect D_R = sqrt(I - K^dagger K) and left defect D_L = sqrt(I - K K^dagger) is exact unitary for AD k_0, k_1 and RTN K_0, K_1; confirming erratum e001, Eq. (9) misprints the upper-right block as D_i^dagger (adjoint of D_i), which differs from D_L1 for non-normal AD k_1 and breaks unitarity when substituted literally.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStateClass25.eq9_to_eq13_block_dilation_unitarity_and_erratum_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.QStateClass25.DilationCircuitsAndSeparability",
+          "statement": "theorem eq9_to_eq13_block_dilation_unitarity_and_erratum_e001 : ∀ (K DL DR : Matrix (Fin 2) (Fin 2) ℂ),\n  DR.conjTranspose = DR →\n    DL.conjTranspose = DL →\n      K.conjTranspose * K + DR * DR = 1 →\n        K * K.conjTranspose + DL * DL = 1 →\n          K * DR = DL * K →\n            ∀ (nf q0 : ℝ),\n              0 ≤ nf →\n                nf ≤ 1 →\n                  0 ≤ q0 →\n                    q0 ≤ 1 →\n                      have U := QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation K DL DR;\n                      (U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1) ∧\n                        (have Uad0 :=\n                            QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                              (QatlibQuantumMachineLearning.Papers.QStateClass25.adK0 nf)\n                              (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR0 nf)\n                              (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR0 nf);\n                          Uad0.conjTranspose * Uad0 = 1) ∧\n                          (have Uad1 :=\n                              QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                                (QatlibQuantumMachineLearning.Papers.QStateClass25.adK1 nf)\n                                (QatlibQuantumMachineLearning.Papers.QStateClass25.adDL1 nf)\n                                (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR1 nf);\n                            Uad1.conjTranspose * Uad1 = 1) ∧\n                            (have Urtn0 :=\n                                QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0)\n                                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 (1 - q0))\n                                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 (1 - q0));\n                              Urtn0.conjTranspose * Urtn0 = 1) ∧\n                              (have Urtn1 :=\n                                  QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                                    (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK1 (1 - q0))\n                                    (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0)\n                                    (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0);\n                                Urtn1.conjTranspose * Urtn1 = 1) ∧\n                                (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR1 0).conjTranspose ≠\n                                    QatlibQuantumMachineLearning.Papers.QStateClass25.adDL1 0 ∧\n                                  have Ubad :=\n                                    QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                                      (QatlibQuantumMachineLearning.Papers.QStateClass25.adK1 0)\n                                      (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR1 0).conjTranspose\n                                      (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR1 0);\n                                  (Ubad.conjTranspose * Ubad) (1, 0) (1, 0) = 2 ∧ Ubad.conjTranspose * Ubad ≠ 1",
+          "note": "General & instantiated Sz.-Nagy block dilation unitarity with separate D_L, D_R and confirmed erratum e001."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III A–B & Fig. 2, pp. 3–4",
+      "statement": "Applying the two-qubit AD/RTN dilated gates to |0> otimes (alpha|0> + beta|1>) yields exact concurrence determinants alpha beta sqrt(1-n_f) (AD0), beta^2 sqrt(n_f(1-n_f)) (AD1), 0 (RTN0), and 2 alpha beta sqrt(q_0(1-q_0)) (RTN1), completely characterizing boundary separability parameters; sequential three-qubit AD0 dilations yield closed-form single-qubit reduced purities separating A-B-C, AB-C, and genuinely entangled ABC (including GHZ) classes.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStateClass25.fig2A_two_qubit_separability_constraints",
+          "module": "QatlibQuantumMachineLearning.Papers.QStateClass25.DilationCircuitsAndSeparability",
+          "statement": "theorem fig2A_two_qubit_separability_constraints : ∀ (α β : ℂ) (nf q0 : ℝ),\n  0 ≤ nf →\n    nf ≤ 1 →\n      0 ≤ q0 →\n        q0 ≤ 1 →\n          have init := fun p => if p.1 = 0 then if p.2 = 0 then α else β else 0;\n          have ψAD0 :=\n            (QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.adK0 nf)\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR0 nf)\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR0 nf)).mulVec\n              init;\n          have ψAD1 :=\n            (QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.adK1 nf)\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.adDL1 nf)\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.adDR1 nf)).mulVec\n              init;\n          have ψRTN0 :=\n            (QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0)\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 (1 - q0))\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 (1 - q0))).mulVec\n              init;\n          have ψRTN1 :=\n            (QatlibQuantumMachineLearning.Papers.QStateClass25.blockDilation\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK1 (1 - q0))\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0)\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.rtnK0 q0)).mulVec\n              init;\n          (QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψAD0 = α * β * ↑√(1 - nf) ∧\n              (QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψAD0 = 0 ↔ α = 0 ∨ β = 0 ∨ nf = 1)) ∧\n            (QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψAD1 = β ^ 2 * ↑√(1 - nf) * ↑√nf ∧\n                (QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψAD1 = 0 ↔ β = 0 ∨ nf = 0 ∨ nf = 1)) ∧\n              QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψRTN0 = 0 ∧\n                QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψRTN1 = 2 * α * β * ↑√(1 - q0) * ↑√q0 ∧\n                  (QatlibQuantumMachineLearning.Papers.QStateClass25.twoQubitDet ψRTN1 = 0 ↔\n                    α = 0 ∨ β = 0 ∨ q0 = 0 ∨ q0 = 1)",
+          "note": "Exact two-qubit generated states and concurrence/determinant separability boundaries."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStateClass25.fig2B_three_qubit_purity_classes",
+          "module": "QatlibQuantumMachineLearning.Papers.QStateClass25.DilationCircuitsAndSeparability",
+          "statement": "theorem fig2B_three_qubit_purity_classes : ∀ (a b n1 n2 : ℝ),\n  0 ≤ a →\n    0 ≤ b →\n      a + b = 1 →\n        0 ≤ n1 →\n          n1 ≤ 1 →\n            0 ≤ n2 →\n              n2 ≤ 1 →\n                have purA := a ^ 2 + b ^ 2 + 2 * a * b * n1;\n                have purB := (a + b * n1) ^ 2 + (b * (1 - n1)) ^ 2 + 2 * b ^ 2 * n1 * (1 - n1) * n2;\n                have purC :=\n                  (a + b * n1 + b * (1 - n1) * n2) ^ 2 + (b * (1 - n1) * (1 - n2)) ^ 2 +\n                    2 * (b * (1 - n1)) ^ 2 * n2 * (1 - n2);\n                purA = 1 - 2 * a * b * (1 - n1) ∧\n                  purB = 1 - 2 * b * (1 - n1) * (a + b * n1 * (1 - n2)) ∧\n                    purC = 1 - 2 * b * (1 - n1) * (1 - n2) * (a + b * n1) ∧\n                      (n1 = 1 → purA = 1 ∧ purB = 1 ∧ purC = 1) ∧\n                        (0 < a ∧ 0 < b ∧ n1 < 1 ∧ n2 = 1 → purA < 1 ∧ purB < 1 ∧ purC = 1) ∧\n                          (0 < a ∧ 0 < b ∧ n1 < 1 ∧ n2 < 1 → purA < 1 ∧ purB < 1 ∧ purC < 1) ∧\n                            (a = 1 / 2 ∧ b = 1 / 2 ∧ n1 = 0 ∧ n2 = 0 → purA = 1 / 2 ∧ purB = 1 / 2 ∧ purC = 1 / 2)",
+          "note": "Exact three-qubit reduced purities separating A-B-C, AB-C, and ABC/GHZ classes."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "70539a42217648480a54098b4e6c94aa72d8b837",
+    "consumer_path": "verification/QStateClass25Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "In Section III A Eq. (9) (p. 4), the Sz.-Nagy block dilation is written with upper-right block D_i^dagger (adjoint of D_i = sqrt(I - k_i^dagger k_i)), while Eqs. (11) & (13) redefine the symbol D_i^dagger := sqrt(I - k_i k_i^dagger). For the non-normal Amplitude Damping Kraus operator k_1, the right defect D_R1 = diag(1, sqrt(n_f)) is Hermitian, so its literal adjoint D_R1^dagger = D_R1 differs from the required left defect D_L1 = diag(sqrt(n_f), 1) for every 0 <= n_f < 1; substituting the literal adjoint breaks unitarity.",
+      "source": {
+        "locator": "Section III A, Eqs. (9), (12)–(13), PDF p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2504.06622v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At n_f = 0, (adDR1 0)^dagger = diag(1, 0) != diag(0, 1) = adDL1 0, and substituting (adDR1 0)^dagger into Eq. (9) gives (U_bad^dagger * U_bad) (1, 0) (1, 0) = 2 != 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStateClass25/DilationCircuitsAndSeparability.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStateClass25.eq9_to_eq13_block_dilation_unitarity_and_erratum_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

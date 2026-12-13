@@ -1,0 +1,307 @@
+{
+  "track": "A10",
+  "arxiv_id": "2607.07572v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2607.07572v1",
+    "version": "v1",
+    "sha256": "f9f870ba50f08fb635384fecdc74beab75b6656ca44320353be957c7e21e9373"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3 Definition 1, Propositions 1–2 & Appendix A Eqs. (6)–(9), (35)–(41)",
+      "statement": "Any concept class with VC-dimension >= 2 admits an opposite pair (Definition 1). If C has opposite pairs with supremum squared overlap F, its quantum sample complexity satisfies t_Q >= c_L (d/eps + ln(1/delta)(1/eps + 1/(-ln F))) for eps <= 1/8, delta <= 1/100 (Proposition 1); for two-state C = 2^{{|psi_1>, |psi_2>}}, the two-branch constant/Helstrom algorithm matches this bound tightly at Theta(ln(1/delta)(1/eps + 1/(-ln F))) (Proposition 2).",
+      "status": "partial",
+      "gap": "Classical VC lower bound and empirical label-union step enter as explicit inputs alongside proved Helstrom inversion and upper-branch inequalities.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.oppositePair_of_shatters_two",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem oppositePair_of_shatters_two : ∀ {X : Type u_1} (C : Set (X → Bool)) (x y : X),\n  (∀ (b₁ b₂ : Bool), ∃ c ∈ C, c x = b₁ ∧ c y = b₂) →\n    QatlibQuantumMachineLearning.Papers.QStatePAC26.IsOppositePair C x y",
+          "note": "VC-dimension >= 2 implies existence of an opposite pair (Definition 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.helstrom_error_inversion",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem helstrom_error_inversion : ∀ {F δ t : ℝ},\n  0 < F →\n    F < 1 →\n      0 ≤ t → 0 < δ → δ ≤ 1 / 2 → 1 / 2 * (1 - √(1 - F ^ t)) ≤ δ → Real.log (1 / (4 * δ * (1 - δ))) / -Real.log F ≤ t",
+          "note": "Exact Helstrom error inversion t >= ln(1/(4 delta (1 - delta))) / (-ln F) (Appendix A Eq. (41))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition1_opposite_pair_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition1_opposite_pair_lower_bound : ∀ {d ε δ F t cL : ℝ},\n  0 < cL →\n    0 < F →\n      F < 1 →\n        0 ≤ t →\n          0 < δ →\n            δ ≤ 1 / 100 →\n              cL * ((d + Real.log (1 / δ)) / ε) ≤ t →\n                1 / 2 * (1 - √(1 - F ^ t)) ≤ δ →\n                  min cL (1 / 2) / 2 * (d / ε + Real.log (1 / δ) * (1 / ε + 1 / -Real.log F)) ≤ t",
+          "note": "Proposition 1 joint VC + opposite-pair sample lower bound (Eq. (6))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition2_two_state_upper_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition2_two_state_upper_bound : ∀ {ε δ F t : ℝ},\n  0 < ε →\n    ε < 1 →\n      0 < δ →\n        0 < F →\n          F < 1 →\n            0 ≤ t →\n              Real.log (4 / δ) / ε ≤ t →\n                2 * Real.log (1 / δ) / -Real.log F ≤ t → (1 - ε) ^ t ≤ δ / 4 ∧ 1 / 2 * (1 - √(1 - F ^ t)) ≤ δ / 2",
+          "note": "Proposition 2 two-state constant-branch and Helstrom upper bounds (Eqs. (7)–(9))."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3 Proposition 3, Eq. (10), p. 5",
+      "statement": "On the four-state domain {|0>, |1>, |+>, |->} with uniform distribution D, the concepts c_1 = {|0>, |1>} and c_2 = {|+>, |->} have finite VC-dimension d = 4 and finite -ln F = ln 2 yet produce identical sample density matrices sigma_D^{c_1} = sigma_D^{c_2} = (I_2/2) tensor (I_2/2), so C is not PAC-learnable from quantum examples.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition3_four_state_indistinguishable",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition3_four_state_indistinguishable : have σ1 :=\n  (1 / 4) •\n    (QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0)\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1) +\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1)\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1) +\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus)\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n      QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n        (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ketMinus)\n        (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0));\nhave σ2 :=\n  (1 / 4) •\n    (QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0)\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1)\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus)\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1) +\n      QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n        (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ketMinus)\n        (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1));\nhave τ2 := QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron ((1 / 2) • 1) ((1 / 2) • 1);\nσ1 = τ2 ∧\n  σ2 = τ2 ∧\n    σ1 = σ2 ∧\n      ‖∑ i,\n              star (QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0 i) *\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus i‖ ^\n          2 =\n        1 / 2",
+          "note": "Proposition 3 exact 4x4 matrix identity sigma_D^{c1} = sigma_D^{c2} = (I_2/2) tensor (I_2/2) with F = 1/2."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4 Theorem 1 & Appendix B Eqs. (12)–(14), (42)–(55)",
+      "statement": "For any concept class C over quantum states, hypothesis disagreement continuity |dist_D - dist_{D'}| <= 2 d_TV(D, D') reduces PAC learning to discriminating t-copy states sigma_D^{c tensor t} and sigma_{D'}^{c' tensor t} whenever dist_{D, D'}(c, c') > 3 eps and d_TV(D, D') <= eps/2, yielding the quantum Chernoff lower bound t_Q >= c_L (d/eps + ln(1/delta)(1/eps + 1/Lambda_C(3 eps))).",
+      "status": "partial",
+      "gap": "Audenaert trace-norm to quantum Chernoff inequality [20] enters as explicit input; TV-continuity, hypothesis separation, and inversion are proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist_triangle",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem conceptDist_triangle : ∀ {X : Type u_1} [inst : Fintype X] (D : QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist X)\n  (c₁ c₂ c₃ : X → Bool),\n  QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D c₁ c₃ ≤\n    QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D c₁ c₂ +\n      QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D c₂ c₃",
+          "note": "Triangle inequality for concept disagreement distance (Appendix B Eq. (48))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.abs_conceptDist_sub_le_two_tvDist",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem abs_conceptDist_sub_le_two_tvDist : ∀ {X : Type u_1} [inst : Fintype X] (D D' : QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist X)\n  (c₁ c₂ : X → Bool),\n  |QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D c₁ c₂ -\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D' c₁ c₂| ≤\n    2 * QatlibQuantumMachineLearning.Papers.QStatePAC26.tvDist D D'",
+          "note": "Total-variation continuity |dist_D - dist_{D'}| <= 2 d_TV(D, D') (Appendix B Eq. (49))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_hypothesis_separation",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem theorem1_hypothesis_separation : ∀ {X : Type u_1} [inst : Fintype X] (D D' : QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist X)\n  (c c' h : X → Bool) (ε : ℝ),\n  3 * ε < QatlibQuantumMachineLearning.Papers.QStatePAC26.minConceptDist D D' c c' →\n    QatlibQuantumMachineLearning.Papers.QStatePAC26.tvDist D D' ≤ ε / 2 →\n      (QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D h c ≤ ε →\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.minConceptDist D D' h c ≤ ε ∧\n            ε < QatlibQuantumMachineLearning.Papers.QStatePAC26.minConceptDist D D' h c') ∧\n        (QatlibQuantumMachineLearning.Papers.QStatePAC26.conceptDist D' h c' ≤ ε →\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.minConceptDist D D' h c' ≤ ε ∧\n            ε < QatlibQuantumMachineLearning.Papers.QStatePAC26.minConceptDist D D' h c)",
+          "note": "Appendix B Eqs. (47)–(52) hypothesis-discrimination separation under min-distance > 3 eps and d_TV <= eps/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem1_chernoff_sample_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem theorem1_chernoff_sample_lower_bound : ∀ {C_Q δ t : ℝ},\n  0 < C_Q →\n    0 ≤ t →\n      0 < δ →\n        δ ≤ 1 / 2 →\n          1 / 2 * (1 - √(1 - Real.exp (-C_Q) ^ (2 * t))) ≤ δ → Real.log (1 / (4 * δ * (1 - δ))) / (2 * C_Q) ≤ t",
+          "note": "Theorem 1 quantum Chernoff inversion t >= ln(1/(4 delta (1-delta))) / (2 C_Q) (Eq. (55))."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4 Propositions 4–6, Definition 2 & Appendix C Eqs. (15)–(24), (56)–(70)",
+      "statement": "For two-state C = 2^{{|psi_0>, |psi_1>}}, min{-ln F, alpha(1-F)} <= Lambda_C(alpha) <= -ln F (Proposition 4). For any C with d >= 2 and alpha <= 1/2, Lambda_C(alpha) <= min{-ln F, 2 alpha} via C_Q <= ||rho - sigma||_1 (Proposition 5). For density-matrix opposite pairs (Definition 2), Lambda_C(alpha) <= B_C (Proposition 6).",
+      "status": "partial",
+      "gap": "Proposition 5 takes Audenaert C_Q <= -ln(1 - ||rho - sigma||_1 / 2) as input; Propositions 4, 6 and the analytic bound -ln(1 - d/2) <= d are proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_c0_c2_chernoff_lower",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition4_c0_c2_chernoff_lower : ∀ {p₀ α F : ℝ}, p₀ ≤ 1 - α → F < 1 → 0 < p₀ + (1 - p₀) * F → α * (1 - F) ≤ -Real.log (p₀ + (1 - p₀) * F)",
+          "note": "Proposition 4 {c_0, c_2} Chernoff lower bound alpha(1 - F) (Appendix C Eq. (64))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_c2_c3_holder_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition4_c2_c3_holder_bound : ∀ {p₀ q₀ s : ℝ},\n  0 ≤ p₀ → p₀ ≤ 1 → 0 ≤ q₀ → q₀ ≤ 1 → 0 ≤ s → s ≤ 1 → p₀ ^ s * (1 - q₀) ^ (1 - s) + (1 - p₀) ^ s * q₀ ^ (1 - s) ≤ 1",
+          "note": "Proposition 4 {c_2, c_3} weighted AM-GM / Hölder bound <= 1 (Appendix C Eqs. (67)–(68))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition4_two_state_lambda_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition4_two_state_lambda_bounds : ∀ {α F Λ : ℝ},\n  α * (1 - F) ≤ Λ ∨ -Real.log F ≤ Λ →\n    (∀ (x : ℝ), x ≥ α * (1 - F) ∨ x ≥ -Real.log F → min (-Real.log F) (α * (1 - F)) ≤ x) →\n      Λ ≤ -Real.log F → min (-Real.log F) (α * (1 - F)) ≤ Λ ∧ Λ ≤ -Real.log F",
+          "note": "Proposition 4 two-sided bound min{-ln F, alpha(1-F)} <= Lambda_C(alpha) <= -ln F (Eq. (15))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition5_chernoff_le_trace_norm",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition5_chernoff_le_trace_norm : ∀ {d₁ : ℝ}, 0 ≤ d₁ → d₁ ≤ 1 → -Real.log (1 - d₁ / 2) ≤ d₁ / (2 - d₁) ∧ d₁ / (2 - d₁) ≤ d₁",
+          "note": "Proposition 5 inequality -ln(1 - d_1/2) <= d_1/(2 - d_1) <= d_1 for d_1 <= 1 (Eqs. (19)–(21))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition6_density_opposite_admissible",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition6_density_opposite_admissible : ∀ {X : Type u_1} [inst : Fintype X] (D : QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist X) (c c' : X → Bool)\n  (α : ℝ),\n  0 ≤ α →\n    α < 1 →\n      (∀ (x : X), D.prob x > 0 → c x ≠ c' x) →\n        α < QatlibQuantumMachineLearning.Papers.QStatePAC26.minConceptDist D D c c' ∧\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.tvDist D D ≤ α / 6",
+          "note": "Definition 2 & Proposition 6 admissibility of density-matrix opposite pairs in Lambda_C(alpha) (Eq. (24))."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 4 Proposition 7 & Appendix D Eqs. (25), (71)–(93)",
+      "statement": "On {|0>, |+>, |+y>, |1>} with c_1 = {|+>, |1>} and c_2 = {|+y>, |1>}, exact Bloch spectral calculation yields Tr(sqrt(A) sqrt(B)) = 1 - alpha^2 / (2(1 + sqrt(2 alpha(1-alpha)))) >= 1 - alpha^2/2, hence Lambda_C(alpha) <= alpha^2 and an Omega(1/eps^2) sample lower bound, while Pauli X/Y expectation estimation on label-conditioned states learns C with O(eps^{-3} ln(1/delta)) samples.",
+      "status": "partial",
+      "gap": "Bloch spectral Hellinger affinity, Lambda_C(alpha) <= alpha^2, Pauli expectations Eq. (91), and decision consistency are proved in full; Hoeffding concentration of empirical Pauli estimates noted as boundary.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_chernoff_quadratic_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition7_chernoff_quadratic_bound : ∀ {α : ℝ},\n  0 < α →\n    α ≤ 1 →\n      have w2 := α ^ 2 + (1 - α) ^ 2;\n      have aff := 1 / 2 * (1 + √(1 - w2)) + 1 / 2 * (1 - √(1 - w2)) * ((1 - α) ^ 2 / w2);\n      aff = 1 - α ^ 2 / (2 * (1 + √(2 * α * (1 - α)))) ∧ 1 - α ^ 2 / 2 ≤ aff ∧ -Real.log aff ≤ α ^ 2",
+          "note": "Proposition 7 exact Hellinger affinity 1 - alpha^2/(2(1+sqrt(2 alpha(1-alpha)))) >= 1 - alpha^2/2 and -ln aff <= alpha^2 (Eqs. (87)–(88))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_pauli_expectations",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition7_pauli_expectations : ∀ (α αTilde β βTilde : ℝ),\n  have ρ1_1 :=\n    ↑α •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus +\n      ↑(1 - α) •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1;\n  have ρ1_0 :=\n    ↑αTilde •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlusY +\n      ↑(1 - αTilde) •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0;\n  have ρ2_1 :=\n    ↑β •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlusY +\n      ↑(1 - β) •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1;\n  have ρ2_0 :=\n    ↑βTilde •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus +\n      ↑(1 - βTilde) •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0;\n  ((ρ1_1 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliX).trace = ↑α ∧\n      (ρ1_1 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliY).trace = 0) ∧\n    ((ρ1_0 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliX).trace = 0 ∧\n        (ρ1_0 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliY).trace = ↑αTilde) ∧\n      ((ρ2_1 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliX).trace = 0 ∧\n          (ρ2_1 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliY).trace = ↑β) ∧\n        (ρ2_0 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliX).trace = ↑βTilde ∧\n          (ρ2_0 * QatlibQuantumMachineLearning.Papers.QStatePAC26.pauliY).trace = 0",
+          "note": "Proposition 7 exact Pauli X and Y expectation values on label-conditioned states (Eq. (91))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_decision_consistency",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem proposition7_decision_consistency : ∀ {ε α βTilde X1 Y1 X0 Y0 : ℝ},\n  0 < ε →\n    ε / 2 < α →\n      ε / 2 < βTilde →\n        (|X1 - α| ≤ ε / 100 → |Y1 - 0| ≤ ε / 100 → ε * (1 / 2 - 1 / 50) ≤ |X1 - Y1| ∧ Y1 < X1) ∧\n          (|X0 - βTilde| ≤ ε / 100 → |Y0 - 0| ≤ ε / 100 → ε * (1 / 2 - 1 / 50) ≤ |X0 - Y0| ∧ Y0 < X0)",
+          "note": "Proposition 7 consistent-label separation and hypothesis selection rule (Appendix D pp. 19–20)."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section 5 Theorem 2, Eq. (27) & Appendices E–F Lemmas 1–2, Eqs. (26)–(27), (94)–(106)",
+      "statement": "For linearly independent unit states {|psi_i>}_{i=1}^N with Gram matrix G, the optimal constant-inconclusive unambiguous discrimination POVM achieves inconclusive probability 1 - lambda_min(G) (Lemma 1), yielding the PAC upper bound t_Q <= c_U (d + ln(1/delta)) / (eps lambda_min(G)) via Chernoff lower-tail reduction (Theorem 2); moreover lambda_min(G) <= 1 - max_{i!=j} |<psi_i|psi_j>| <= -ln max_{i!=j} |<psi_i|psi_j>| <= (1/2)(-ln F) (Lemma 2 & Eq. (27)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.stateCols_conjTranspose_mul_self",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem stateCols_conjTranspose_mul_self : ∀ {d : Type u_1} {N : Type u_2} [inst : Fintype d] (ψ : N → d → ℂ),\n  (QatlibQuantumMachineLearning.Papers.QStatePAC26.stateCols ψ).conjTranspose *\n      QatlibQuantumMachineLearning.Papers.QStatePAC26.stateCols ψ =\n    QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ",
+          "note": "Gram identity H^dagger H = G (Appendix E Eq. (97))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_optimality",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem lemma1_unambiguous_povm_optimality : ∀ {d : Type u_1} {N : Type u_2} [inst : Fintype d] [inst_1 : Fintype N] [inst_2 : DecidableEq N]\n  [inst_3 : DecidableEq d] (ψ ϕ : N → d → ℂ) (p : ℝ),\n  (∀ (i j : N), ∑ a, star (ϕ i a) * ψ j a = if i = j then 1 else 0) →\n    have Λsum := ∑ i, QatlibQuantumMachineLearning.Papers.QStatePAC26.rankOneOp (ϕ i);\n    have Λ0 := 1 - ↑p • Λsum;\n    (QatlibQuantumMachineLearning.Papers.QStatePAC26.stateCols ψ).conjTranspose * Λ0 *\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.stateCols ψ =\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ - ↑p • 1 ∧\n      ((∀ (w : d → ℂ), 0 ≤ (QatlibQuantumMachineLearning.Papers.QStatePAC26.quadForm Λ0 w).re) →\n        ∀ (u : N → ℂ),\n          p * QatlibQuantumMachineLearning.Papers.QStatePAC26.vecNormSq u ≤\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.quadForm\n                (QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ) u).re)",
+          "note": "Lemma 1 optimality direction H^dagger Lambda_0 H = G - p I >= 0 implying p <= lambda_min(G)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma1_unambiguous_povm_achievable",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem lemma1_unambiguous_povm_achievable : ∀ {d : Type u_1} {N : Type u_2} [inst : Fintype d] [inst_1 : Fintype N] [inst_2 : DecidableEq N]\n  [inst_3 : DecidableEq d] (ψ : N → d → ℂ) (Ginv : Matrix N N ℂ) (lamMin : ℝ),\n  QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ * Ginv = 1 →\n    Ginv.conjTranspose = Ginv →\n      (∀ (u : N → ℂ),\n          lamMin * QatlibQuantumMachineLearning.Papers.QStatePAC26.vecNormSq u ≤\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.quadForm\n                (QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ) u).re) →\n        have ϕ := fun i a => ∑ k, ψ k a * Ginv k i;\n        (∀ (i j : N), ∑ a, star (ϕ i a) * ψ j a = if i = j then 1 else 0) ∧\n          ∀ (w : d → ℂ),\n            0 ≤\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.quadForm\n                  (1 - ↑lamMin • ∑ i, QatlibQuantumMachineLearning.Papers.QStatePAC26.rankOneOp (ϕ i)) w).re",
+          "note": "Lemma 1 achievability via explicit biorthogonal dual states |phi_i> = (H G^{-1}) e_i achieving p = lambda_min(G)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_chernoff_sample_upper_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem theorem2_chernoff_sample_upper_bound : ∀ {C d ε δ lamMin α : ℝ},\n  0 < C →\n    0 ≤ d →\n      0 < ε →\n        ε ≤ 1 →\n          0 < δ →\n            δ < 1 →\n              0 < lamMin →\n                α < 1 →\n                  1 ≤ C * α ^ 2 / (2 * (1 - α)) →\n                    have t := C * (d + Real.log (1 / δ)) / ε;\n                    have tQ := t / (lamMin * (1 - α));\n                    Real.exp (-(α ^ 2 * t / (2 * (1 - α)))) ≤ δ ∧\n                      tQ = C / (1 - α) * ((d + Real.log (1 / δ)) / (ε * lamMin))",
+          "note": "Theorem 2 multiplicative Chernoff lower-tail bound and sample count t_Q = (C/(1-alpha))(d+ln(1/delta))/(eps lambda_min(G))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.theorem2_exists_alpha",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem theorem2_exists_alpha : ∀ {C : ℝ}, 0 < C → ∃ α, 0 < α ∧ α < 1 ∧ 1 ≤ C * α ^ 2 / (2 * (1 - α))",
+          "note": "Existence of constant alpha in (0, 1) with C alpha^2 / (2(1-alpha)) >= 1 for any C > 0 (Appendix E p. 21)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.lemma2_and_eq27_spectral_overlap_chain",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem lemma2_and_eq27_spectral_overlap_chain : ∀ {d : Type u_1} {N : Type u_2} [inst : Fintype d] [inst_1 : Fintype N] [DecidableEq N] (ψ : N → d → ℂ) (lamMin : ℝ),\n  (∀ (i : N), QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ i i = 1) →\n    (∀ (u : N → ℂ),\n        lamMin * QatlibQuantumMachineLearning.Papers.QStatePAC26.vecNormSq u ≤\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.quadForm\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ) u).re) →\n      ∀ (i j : N), i ≠ j → lamMin ≤ 1 - ‖QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ i j‖",
+          "note": "Lemma 2 & Appendix F pairwise spectral bound lambda_min(G) <= 1 - |<psi_i|psi_j>|."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.eq27_log_fidelity_inequalities",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem eq27_log_fidelity_inequalities : ∀ {m F : ℝ}, 0 < F → √F ≤ m → 1 - m ≤ -Real.log m ∧ -Real.log m ≤ 1 / 2 * -Real.log F",
+          "note": "Eq. (27) chain 1 - m <= -ln m <= (1/2)(-ln F) for sqrt(F) <= m."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Section 6 Propositions 8–9, Eqs. (29)–(34)",
+      "statement": "With k-copy quantum examples |psi>^{tensor k} over finite domain X, Gershgorin's bound gives lambda_min(G^{(k)}) >= 1 - (|X|-1) max_{i!=j} |<psi_i|psi_j>|^k, so k >= ln(2|X|)/(-ln m) yields lambda_min(G^{(k)}) > 1/2 and classical O((d + ln(1/delta))/eps) sample complexity (Proposition 8); over infinite state spaces, there exist VC-dimension-1 concept classes unlearnable for any finite copy-count function k(eps, delta) (Proposition 9).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_gershgorin_gram_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem proposition8_gershgorin_gram_lower_bound : ∀ {d : Type u_1} {N : Type u_2} [inst : Fintype d] [inst_1 : Fintype N] [DecidableEq N] (ψ : N → d → ℂ) (k : ℕ) (m : ℝ),\n  0 ≤ m →\n    (∀ (i : N), QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ i i = 1) →\n      (∀ (i j : N), i ≠ j → ‖QatlibQuantumMachineLearning.Papers.QStatePAC26.gramMatrix ψ i j‖ ≤ m) →\n        ∀ (u : N → ℂ),\n          (1 - (↑(Fintype.card N) - 1) * m ^ k) * QatlibQuantumMachineLearning.Papers.QStatePAC26.vecNormSq u ≤\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.quadForm\n                (QatlibQuantumMachineLearning.Papers.QStatePAC26.multiCopyGram ψ k) u).re",
+          "note": "Proposition 8 Gershgorin lower bound lambda_min(G^{(k)}) >= 1 - (|X|-1) m^k (Eq. (32))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition8_copy_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem proposition8_copy_threshold : ∀ {cardX : ℕ} {m : ℝ} {k : ℕ},\n  1 ≤ cardX → 0 < m → m < 1 → Real.log (2 * ↑cardX) / -Real.log m ≤ ↑k → 1 / 2 < 1 - (↑cardX - 1) * m ^ k",
+          "note": "Proposition 8 threshold k >= ln(2|X|)/(-ln m) giving lambda_min(G^{(k)}) > 1/2 (Eq. (33))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition9_unlearnable_for_any_finite_k",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.UnambiguousUpperBounds",
+          "statement": "theorem proposition9_unlearnable_for_any_finite_k : ∀ {k : ℕ} {δ T : ℝ},\n  1 ≤ k →\n    0 < δ →\n      δ < 1 / 2 →\n        ∃ m,\n          have F := Real.cos (1 / (↑m + 2)) ^ 2;\n          0 < F ∧ F < 1 ∧ T < Real.log (1 / (4 * δ * (1 - δ))) / (-↑k * Real.log F)",
+          "note": "Proposition 9 explicit qubit family cos^2(1/(m+2)) -> 1 forcing arbitrarily large sample complexity for any finite k(eps, delta) (Eq. (34))."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "3c13b8e12aa488d44ec3329805a74181e0aedb23",
+    "consumer_path": "verification/QStatePAC26Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c005"
+      ],
+      "classification": "typo",
+      "summary": "In Appendix D, Eq. (72) (PDF p. 17), for concept c_1 = {|+>, |1>}, the final term of sigma_D^{c_1} is misprinted as (1 - alpha) |1><1| tensor |0><0| instead of (1 - alpha) |1><1| tensor |1><1|.",
+      "source": {
+        "locator": "Appendix D, Eq. (72), PDF p. 17",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2607.07572v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Since c_1(|1>) = 1, Eq. (11) requires the |1><1| term to carry label projector |1><1|, which is indeed what Eqs. (75) and (91) use in the remainder of Appendix D. At alpha = 1/2, the true state sigma_D^{c_1} has label-1 block trace 1/2, whereas the literally printed Eq. (72) has label-1 block trace 1/4 != 1/2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatePAC26/ChernoffAndLowerBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.erratum_e001_eq72_label_typo_witness"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QStatePAC26/ChernoffAndLowerBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.proposition7_pauli_expectations"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "note": "Erratum e001 witness",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.erratum_e001_eq72_label_typo_witness",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem erratum_e001_eq72_label_typo_witness : have α := 1 / 2;\nhave σ_true :=\n  (1 / 2) •\n    ((1 - α) •\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0)\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n          α •\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus)\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1) +\n        α •\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlusY)\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n      (1 - α) •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1)\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1));\nhave σ_printed :=\n  (1 / 2) •\n    ((1 - α) •\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0)\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n          α •\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlus)\n              (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n                QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1) +\n        α •\n          QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ketPlusY)\n            (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n              QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0) +\n      (1 - α) •\n        QatlibQuantumMachineLearning.Papers.QStatePAC26.matKron\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ket1)\n          (QatlibQuantumMachineLearning.Papers.QStatePAC26.pureProj\n            QatlibQuantumMachineLearning.Papers.QStatePAC26.ket0));\n∑ i, σ_true (i, 1) (i, 1) = 1 / 2 ∧ ∑ i, σ_printed (i, 1) (i, 1) = 1 / 4 ∧ σ_true ≠ σ_printed",
+          "note": "Explicit witness at alpha = 1/2 confirming Eq. (72) misprints |1><1| tensor |0><0| instead of |1><1| tensor |1><1|."
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "note": "FiniteDist probability axioms",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist.nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem nonneg : ∀ {X : Type u_1} [inst : Fintype X] (self : QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist X) (x : X),\n  0 ≤ self.prob x",
+          "note": "Nonnegativity field projection of FiniteDist."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist.sum_one",
+          "module": "QatlibQuantumMachineLearning.Papers.QStatePAC26.ChernoffAndLowerBounds",
+          "statement": "theorem sum_one : ∀ {X : Type u_1} [inst : Fintype X] (self : QatlibQuantumMachineLearning.Papers.QStatePAC26.FiniteDist X),\n  ∑ x, self.prob x = 1",
+          "note": "Unit-sum field projection of FiniteDist."
+        }
+      ]
+    }
+  ]
+}

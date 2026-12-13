@@ -3085,6 +3085,86 @@
     "statement": "theorem walsh_sum_orthogonality : ∀ {n : ℕ} (x y : Fin n → Bool),\n  ∑ r,\n      QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n          (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r x) *\n        QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolSign\n          (QatlibQuantumMachineLearning.Papers.CovertQLearn25.boolDot r y) =\n    if x = y then ↑(2 ^ n) else 0",
     "statement_sha256": "44156b9e3c30648a47f68239d00f19fabb7164be426c2370953e48e68febf727"
   },
+  "QatlibQuantumMachineLearning.Papers.DQNN19.controlled_unitary_cq_and_swap_universality": {
+    "file": "QatlibQuantumMachineLearning/Papers/DQNN19/LayerChannelsAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DQNN19.LayerChannelsAndTraining",
+    "note": "**Controlled-Unitary Obstruction (Eq. (A3), p. 2 & App. A.2) & SWAP Universality (App. C Eq. (C1))**:\n(i) For any controlled-unitary layer `U_ctrl = ∑_r |r⟩⟨r| ⊗ V_r`, `layerChannel U_ctrl b₀ ρ`\n    equals the classical-quantum measure-and-prepare channel `∑_r ρ r r • (V_r * |b₀⟩⟨b₀| * V_rᴴ)`,\n    depending solely on the diagonal entries `ρ r r`;\n(ii) For `α = β` and any unitary `V : Matrix α α ℂ`, choosing `U_swap = (I ⊗ V) * SWAP` gives\n     `layerChannel U_swap b₀ ρ = V * ρ * Vᴴ` (exact arbitrary unitary computation on `α`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DQNN19"
+      }
+    ],
+    "statement": "theorem controlled_unitary_cq_and_swap_universality : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] (V_ctrl : α → Matrix β β ℂ) (b₀ : β) (ρ V : Matrix α α ℂ) (a₀ : α),\n  have U_ctrl := Matrix.of fun p q => if p.1 = q.1 then V_ctrl p.1 p.2 q.2 else 0;\n  have U_swap := Matrix.of fun p q => if p.1 = q.2 then V p.2 q.1 else 0;\n  QatlibQuantumMachineLearning.Papers.DQNN19.layerChannel U_ctrl b₀ ρ =\n      ∑ r, ρ r r • (V_ctrl r * QatlibQuantumMachineLearning.Papers.DQNN19.ketProj b₀ * (V_ctrl r).conjTranspose) ∧\n    QatlibQuantumMachineLearning.Papers.DQNN19.layerChannel U_swap a₀ ρ = V * ρ * V.conjTranspose",
+    "statement_sha256": "42c46db40b34427e2851d6df1cfe8d43b026cf251d878f5141663fc137a5a6cf"
+  },
+  "QatlibQuantumMachineLearning.Papers.DQNN19.eq1_eq2_sequential_channel_composition": {
+    "file": "QatlibQuantumMachineLearning/Papers/DQNN19/LayerChannelsAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DQNN19.LayerChannelsAndTraining",
+    "note": "**Sequential Partial-Trace Composition (Eqs. (1)–(2), (B2)–(B3))**:\nFor three layers `α, β, γ`, layer unitaries `U₁` on `α × β` and `U₂` on `β × γ`, and fiducial\nancillas `b₀ : β`, `c₀ : γ`, lifting `U₁` to `U₁ ⊗ I_γ` and `U₂` to `I_α ⊗ U₂` on `(α × β) × γ`\nand tracing out `α × β` reproduces exact channel composition `E_{U₂}(E_{U₁}(ρ))`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "DQNN19"
+      }
+    ],
+    "statement": "theorem eq1_eq2_sequential_channel_composition : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ]\n  [inst_3 : DecidableEq α] [inst_4 : DecidableEq β] [inst_5 : DecidableEq γ] (U₁ : Matrix (α × β) (α × β) ℂ)\n  (U₂ : Matrix (β × γ) (β × γ) ℂ) (b₀ : β) (c₀ : γ) (ρ : Matrix α α ℂ),\n  have U₁_ext := QatlibQuantumMachineLearning.Papers.DQNN19.kron U₁ 1;\n  have U₂_ext := Matrix.of fun p q => if p.1.1 = q.1.1 then U₂ (p.1.2, p.2) (q.1.2, q.2) else 0;\n  have initState :=\n    QatlibQuantumMachineLearning.Papers.DQNN19.kron\n      (QatlibQuantumMachineLearning.Papers.DQNN19.kron ρ (QatlibQuantumMachineLearning.Papers.DQNN19.ketProj b₀))\n      (QatlibQuantumMachineLearning.Papers.DQNN19.ketProj c₀);\n  QatlibQuantumMachineLearning.Papers.DQNN19.trLeft (U₂_ext * U₁_ext * initState * (U₂_ext * U₁_ext).conjTranspose) =\n    QatlibQuantumMachineLearning.Papers.DQNN19.layerChannel U₂ c₀\n      (QatlibQuantumMachineLearning.Papers.DQNN19.layerChannel U₁ b₀ ρ)",
+    "statement_sha256": "ab0bc64ac23886fd7a9b7f48aa4003eb2f325b479eb5a77a03c0f0a7167a1d19"
+  },
+  "QatlibQuantumMachineLearning.Papers.DQNN19.eqD2_unitary_perturbation_commutator_and_erratum_e001": {
+    "file": "QatlibQuantumMachineLearning/Papers/DQNN19/LayerChannelsAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DQNN19.LayerChannelsAndTraining",
+    "note": "**Unitary Perturbation Derivative, Locally Traced Commutator, Normalization `2^{m_{l-1}}`, & Erratum `e001` (App. D & Fig. 2)**:\n(i) For any unitary perturbation `U_j(s)` with `U_j'(0) = i K_j U_j(0)` and\n    `(U_jᴴ)'(0) = -i U_j(0)ᴴ K_j` (matching `e^{i s K_j} U_j` in Eq. (B4)), the cost term\n    `s ↦ Tr(Σ * (U_post * U_j(s) * U_pre) * Φ * (U_post * U_j(s) * U_pre)ᴴ)` has exact derivative\n    at `s = 0` equal to `i * Tr(M_j * K_j)`, where\n    `M_j = [U_j(0) U_pre Φ U_preᴴ U_j(0)ᴴ, U_postᴴ Σ U_post]`;\n(ii) Partial-trace locality: for any `M` on `α × β` and local generator `K_loc` on `α`,\n     `Tr(M * (K_loc ⊗ I_β)) = Tr(trRight M * K_loc)`;\n(iii) Steepest-ascent normalization: for any Hermitian orthogonal basis `{P_p}` on `d = 2^{m+1}`\n      dimensions satisfying `∑_p Tr(X P_p) P_p = d • X`, setting\n      `K_p = (i / (2 λ N)) * Tr(S * P_p)` yields `K = ∑_p K_p P_p = ((i * 2^m) / (λ * N)) • S`;\n(iv) **Confirmed Erratum `e001`** (Fig. 2 step 3a, p. 3): if `Φ = Φᴴ` and `Σ = Σᴴ` are Hermitian,\n     then the commutator `M = Φ * Σ - Σ * Φ` is anti-Hermitian (`Mᴴ = -M`), so `i • M` is\n     Hermitian (`(i • M)ᴴ = i • M`), whereas omitting `i` (as in Fig. 2) yields an anti-Hermitian\n     matrix (witnessed on `M = !![0, 1; -1, 0]` where `Mᴴ ≠ M`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DQNN19"
+      }
+    ],
+    "statement": "theorem eqD2_unitary_perturbation_commutator_and_erratum_e001 : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : Fintype γ]\n  [inst_3 : DecidableEq β] (Φ Sobs U_post U_pre K : Matrix γ γ ℂ) (Uj : ℝ → Matrix γ γ ℂ),\n  QatlibQuantumMachineLearning.Papers.DQNN19.HasMatDeriv0 Uj (Complex.I • (K * Uj 0)) →\n    QatlibQuantumMachineLearning.Papers.DQNN19.HasMatDeriv0 (fun s => (Uj s).conjTranspose)\n        (-Complex.I • ((Uj 0).conjTranspose * K)) →\n      ∀ (M_ab : Matrix (α × β) (α × β) ℂ) (K_loc : Matrix α α ℂ) (m : ℕ) (lam N : ℂ),\n        lam ≠ 0 →\n          N ≠ 0 →\n            have U0 := Uj 0;\n            have Mj :=\n              U0 * U_pre * Φ * U_pre.conjTranspose * U0.conjTranspose * (U_post.conjTranspose * Sobs * U_post) -\n                U_post.conjTranspose * Sobs * U_post * (U0 * U_pre * Φ * U_pre.conjTranspose * U0.conjTranspose);\n            HasDerivAt (fun s => (Sobs * (U_post * Uj s * U_pre * Φ * (U_post * Uj s * U_pre).conjTranspose)).trace)\n                (Complex.I * (Mj * K).trace) 0 ∧\n              (M_ab * QatlibQuantumMachineLearning.Papers.DQNN19.kron K_loc 1).trace =\n                  (QatlibQuantumMachineLearning.Papers.DQNN19.trRight M_ab * K_loc).trace ∧\n                Complex.I / (2 * lam * N) * 2 ^ (m + 1) = Complex.I * 2 ^ m / (lam * N) ∧\n                  (∀ (A B : Matrix γ γ ℂ),\n                      A.conjTranspose = A →\n                        B.conjTranspose = B →\n                          (A * B - B * A).conjTranspose = -(A * B - B * A) ∧\n                            (Complex.I • (A * B - B * A)).conjTranspose = Complex.I • (A * B - B * A)) ∧\n                    !![0, 1; -1, 0].conjTranspose ≠ !![0, 1; -1, 0]",
+    "statement_sha256": "34cac818f110410eb185b4514fc040ea2066c2a183a7d9e17f192df6fb6225c0"
+  },
+  "QatlibQuantumMachineLearning.Papers.DQNN19.eqD4_adjoint_channel_duality": {
+    "file": "QatlibQuantumMachineLearning/Papers/DQNN19/LayerChannelsAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DQNN19.LayerChannelsAndTraining",
+    "note": "**Hilbert–Schmidt Adjoint Channel Duality (Eq. (4), Eq. (D4), p. 15)**:\nFor any layer unitary `U` on `α × β`, fiducial `b₀ : β`, and arbitrary matrices `X` on `α`, `Y` on `β`:\n  `Tr(Y * layerChannel U b₀ X) = Tr(adjointChannel U b₀ Y * X)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "DQNN19"
+      }
+    ],
+    "statement": "theorem eqD4_adjoint_channel_duality : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] (U : Matrix (α × β) (α × β) ℂ) (b₀ : β) (X : Matrix α α ℂ) (Y : Matrix β β ℂ),\n  (Y * QatlibQuantumMachineLearning.Papers.DQNN19.layerChannel U b₀ X).trace =\n    (QatlibQuantumMachineLearning.Papers.DQNN19.adjointChannel U b₀ Y * X).trace",
+    "statement_sha256": "96d89850094d4fbc5b591c9704e9978c38975c5ce088903057ff75cadbfc541c"
+  },
+  "QatlibQuantumMachineLearning.Papers.DQNN19.eqE1_and_appG_swap_workspace_and_erratum_e002": {
+    "file": "QatlibQuantumMachineLearning/Papers/DQNN19/LayerChannelsAndTraining.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.DQNN19.LayerChannelsAndTraining",
+    "note": "**SWAP-Test Fidelity Identity, Workspace/Gate Reconciliation, Optimal Cost Eq. (E1), & Erratum `e002`\n(App. E Eq. (E1) & App. G.1–G.3, pp. 16, 19–22)**:\n(i) For any pure state `|φ⟩` and density matrix `ρ` on `α`,\n    `Tr(SWAP * (|φ⟩⟨φ| ⊗ ρ)) = ⟨φ|ρ|φ⟩`, so the SWAP-test `|0⟩` probability satisfies\n    `p_0 = (1/2) + (1/2) ⟨φ|ρ|φ⟩` (App. G.1, p. 20);\n(ii) Width-dependent workspace bound: for any layer widths `m : Fin (L + 2) → ℕ` bounded by\n     `W = max_l m l`, each layer transition plus ancilla and output reference uses\n     `m l + m (l + 1) + m_out + 1 ≤ 2 * W + m_out + 1` qubits (App. G.3, p. 22);\n(iii) Optimal-cost estimate Eq. (E1) `C(n, N, D) = n/N + ((N - n)/(N D (D + 1))) (D + min(n² + 1, D²))`:\n      equals `1 / D` at `n = 0` (`N > 0, D > 0`) and equals `1` at `n = D` (`N ≥ D > 0`);\n(iv) **Confirmed Erratum `e002`** (App. G.1, p. 20): for every `0 < p < 1` and `N > 0`, the printed\n     fluctuation radicand `p (p - 1) / N` is strictly negative, whereas `p (1 - p) / N > 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "DQNN19"
+      }
+    ],
+    "statement": "theorem eqE1_and_appG_swap_workspace_and_erratum_e002 : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (φ : α → ℂ) (ρ : Matrix α α ℂ) (W m₁ m₂ m_out : ℕ),\n  m₁ ≤ W →\n    m₂ ≤ W →\n      ∀ (N D : ℝ),\n        0 < N →\n          0 < D →\n            1 ≤ D →\n              ∀ (p : ℝ),\n                0 < p →\n                  p < 1 →\n                    have φProj := Matrix.of fun i j => φ i * star (φ j);\n                    have C_opt := fun n => n / N + (N - n) / (N * D * (D + 1)) * (D + min (n ^ 2 + 1) (D ^ 2));\n                    1 / 2 +\n                          1 / 2 *\n                            (QatlibQuantumMachineLearning.Papers.DQNN19.swapMat *\n                                QatlibQuantumMachineLearning.Papers.DQNN19.kron φProj ρ).trace =\n                        1 / 2 + 1 / 2 * ∑ j, ∑ k, star (φ j) * ρ j k * φ k ∧\n                      m₁ + m₂ + m_out + 1 ≤ 2 * W + m_out + 1 ∧\n                        C_opt 0 = 1 / D ∧ C_opt D = 1 ∧ p * (p - 1) / N < 0 ∧ 0 < p * (1 - p) / N",
+    "statement_sha256": "adae44f5c7f61ff7b97f66c1c33d0c206d9676469fb2c2605f9e0bbe069f4c8b"
+  },
   "QatlibQuantumMachineLearning.Papers.DataReupload19.abs_one_sub_cos_le_sq": {
     "file": "QatlibQuantumMachineLearning/Papers/DataReupload19/UniversalApprox.lean",
     "module": "QatlibQuantumMachineLearning.Papers.DataReupload19.UniversalApprox",

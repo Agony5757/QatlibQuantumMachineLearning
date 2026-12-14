@@ -1,0 +1,64 @@
+{
+  "track": "D01",
+  "arxiv_id": "1911.12021v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1911.12021v1",
+    "version": "v1",
+    "sha256": "2c29fc117fcaca09dd68731d8eddab5aeb1bddd364665aba2b8f98efc59f0ef4"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II.B, Eqs. (5)–(7) (pp. 2–3)",
+      "statement": "For Hermitian magnetization operator I_z and unitary encodings U(x), the feature operator A(x) = U(x) I_z U(x)^dag is Hermitian; the kernel k_NMR(x_i, x_j) = Re Tr(A(x_i) A(x_j)) is real-valued, symmetric, positive semidefinite across any finite dataset, has constant diagonal Tr(I_z^2), obeys |k_NMR(x_i, x_j)| <= Tr(I_z^2), and satisfies the cyclic Loschmidt-echo readout identity Tr(A(x_i) A(x_j)) = Tr((U(x_j)^dag U(x_i)) I_z (U(x_i)^dag U(x_j)) I_z).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magnetization_gram_psd_and_echo_identity",
+          "module": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.NMREchoKernel",
+          "statement": "theorem magnetization_gram_psd_and_echo_identity : (∀ {d M : ℕ} (Iz : Matrix (Fin d) (Fin d) ℂ) (U : Fin M → Matrix (Fin d) (Fin d) ℂ),\n    Iz.IsHermitian →\n      (∀ (i : Fin M), (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magFeature Iz (U i)).IsHermitian) ∧\n        (∀ (i j : Fin M),\n            QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U i) (U j) =\n              QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U j) (U i)) ∧\n          ∀ (c : Fin M → ℝ),\n            ∑ i, ∑ j, c i * c j * QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U i) (U j) =\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.hsNormSq\n                  (∑ i, ↑(c i) • QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magFeature Iz (U i)) ∧\n              0 ≤ ∑ i, ∑ j, c i * c j * QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U i) (U j)) ∧\n  (∀ {d : ℕ} (Iz Ui Uj : Matrix (Fin d) (Fin d) ℂ),\n      Iz.IsHermitian →\n        Ui.conjTranspose * Ui = 1 →\n          Uj.conjTranspose * Uj = 1 →\n            QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz Ui Ui =\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.hsNormSq Iz ∧\n              |QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz Ui Uj| ≤\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.hsNormSq Iz) ∧\n    ∀ {d : ℕ} (Iz Ui Uj : Matrix (Fin d) (Fin d) ℂ),\n      (QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magFeature Iz Ui *\n            QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magFeature Iz Uj).trace =\n        (Uj.conjTranspose * Ui * Iz * (Uj.conjTranspose * Ui).conjTranspose * Iz).trace",
+          "note": "Hermiticity of A(x), Gram symmetry/PSD/diagonal/Cauchy-Schwarz bound, and cyclic Loschmidt-echo readout identity Eqs. (5)–(7)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II.B, Eq. (8) (p. 3)",
+      "statement": "For traceless Hermitian I_z (Tr(I_z) = 0) and thermal equilibrium state rho_eq = (1/d)(I + eps I_z + R), evolving under W = U(x_j)^dag U(x_i) and measuring I_z yields Re Tr(W rho_eq W^dag I_z) = (eps / d) k_NMR(x_i, x_j) + (1 / d) Re Tr(W R W^dag I_z), with the higher-order remainder explicitly bounded by |Re Tr(W R W^dag I_z)| <= ||R||_HS ||I_z||_HS.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.thermal_linear_response_and_remainder_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.NMREchoKernel",
+          "statement": "theorem thermal_linear_response_and_remainder_bound : ∀ {d : ℕ} (Iz Ui Uj R : Matrix (Fin d) (Fin d) ℂ) (ε : ℝ),\n  0 < d →\n    Iz.IsHermitian →\n      R.IsHermitian →\n        Iz.trace = 0 →\n          Uj.conjTranspose * Ui * (Uj.conjTranspose * Ui).conjTranspose = 1 →\n            (Uj.conjTranspose * Ui).conjTranspose * (Uj.conjTranspose * Ui) = 1 →\n              have W := Uj.conjTranspose * Ui;\n              have ρeq := ↑(1 / ↑d) • (1 + ↑ε • Iz + R);\n              (W * ρeq * W.conjTranspose * Iz).trace.re =\n                  ε / ↑d * QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz Ui Uj +\n                    1 / ↑d * (W * R * W.conjTranspose * Iz).trace.re ∧\n                |(W * ρeq * W.conjTranspose * Iz).trace.re -\n                      ε / ↑d * QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz Ui Uj| ≤\n                  1 / ↑d * √(QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.hsNormSq R) *\n                    √(QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.hsNormSq Iz)",
+          "note": "Exact thermal linear-response readout Eq. (8) for traceless I_z plus explicit Hilbert-Schmidt remainder bound."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III, Eqs. (9)–(10) (pp. 3–4)",
+      "statement": "Under 1D phase-rotated evolution U(x) = R_z(x) V_0 R_z(x)^dag where R_z is a one-parameter unitary group commuting with I_z, the NMR kernel depends solely on the difference x_i - x_j and is even (k_NMR(x_i, x_j) = k_NMR(x_i - x_j, 0) = k_NMR(x_j - x_i, 0)); for D-dimensional sequential phase-rotated evolutions Eq. (9), uniform phase shifts x -> x + delta * 1 leave the kernel strictly invariant.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.phase_covariance_and_shift_invariance",
+          "module": "QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.NMREchoKernel",
+          "statement": "theorem phase_covariance_and_shift_invariance : ∀ {d : ℕ} (Iz V₀ : Matrix (Fin d) (Fin d) ℂ) (Rz : ℝ → Matrix (Fin d) (Fin d) ℂ),\n  Rz 0 = 1 →\n    (∀ (x y : ℝ), Rz (x + y) = Rz x * Rz y) →\n      (∀ (x : ℝ), (Rz x).conjTranspose = Rz (-x)) →\n        (∀ (x : ℝ), Rz x * Iz = Iz * Rz x) →\n          have U1 := fun x => Rz x * V₀ * (Rz x).conjTranspose;\n          (∀ (x : ℝ),\n              QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.magFeature Iz (U1 x) =\n                Rz x * (V₀ * Iz * V₀.conjTranspose) * (Rz x).conjTranspose) ∧\n            (∀ (x y : ℝ),\n                QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U1 x) (U1 y) =\n                    QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U1 (x - y)) (U1 0) ∧\n                  QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U1 (x - y)) (U1 0) =\n                    QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (U1 (y - x)) (U1 0)) ∧\n              ∀ (xs ys : List ℝ) (δ : ℝ),\n                have Useq := fun l => (List.map U1 l).prod;\n                Useq (List.map (fun x => x + δ) xs) = Rz δ * Useq xs * (Rz δ).conjTranspose ∧\n                  QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (Useq (List.map (fun x => x + δ) xs))\n                      (Useq (List.map (fun x => x + δ) ys)) =\n                    QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.nmrKernel Iz (Useq xs) (Useq ys)",
+          "note": "Exact 1D shift-invariance/evenness and D-dimensional uniform-shift covariance under phase-rotated evolutions Eqs. (9)–(10)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "9b56a7274f42631fc6ce41e89a13562a9302cf58",
+    "consumer_path": "verification/NuclearSpinQK19Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

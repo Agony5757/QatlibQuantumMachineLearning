@@ -97,6 +97,7 @@ public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LimitSetsAndNIBP
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LocalPauliScaling
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.QubitBall
 public import QatlibQuantumMachineLearning.Papers.NonlinQRC21.InputEncodingLinearity
+public import QatlibQuantumMachineLearning.Papers.NuclearSpinQK19.NMREchoKernel
 public import QatlibQuantumMachineLearning.Papers.OracleQPAC23.GroverSubroutine
 public import QatlibQuantumMachineLearning.Papers.OracleQPAC23.ImperfectEQ
 public import QatlibQuantumMachineLearning.Papers.OracleQPAC23.LowerBoundCircuit

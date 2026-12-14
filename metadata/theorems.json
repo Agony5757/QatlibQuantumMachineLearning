@@ -24904,6 +24904,54 @@
     "statement": "theorem two_columns_check : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] (i : Ω) {S : ℕ},\n  0 < S →\n    have p := Qatlib.Foundations.PureStateMath.BornProb (Qatlib.Foundations.PureStateMath.Ket i) i;\n    (∑ _t ∈ Finset.range 2,\n          ↑S *\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n              (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw\n                (Qatlib.Foundations.PureStateMath.BornProb (Qatlib.Foundations.PureStateMath.Ket i)) S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)) /\n        2 ≠\n      (p + p) / 2 - (p * p + p * p)",
     "statement_sha256": "2d689c21eb7f3e40e7e4ebd6853d2bae704572f66a1a0413b6aa6bcccf0fe3b3"
   },
+  "QatlibQuantumMachineLearning.Papers.SQCNN3D22.cross_entropy_and_joint_loss_lower_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/SQCNN3D22/Scalable3DQCNN.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.Scalable3DQCNN",
+    "note": "**Theorem 3 (Cross-Entropy Non-Negativity & Joint RF-Train Loss Lower Bound, Eqs. 3–4)**:\nFor `C ≥ 1` classes with predicted probabilities `0 < p_c ≤ 1`, batch size `B ≥ 1`, `λ ≥ 0`, and\n`M ≥ 2` normalized filters in dimension `D ≥ 1`:\n(i) `0 ≤ crossEntropyLoss p`, with `crossEntropyLoss p = 0 ↔ ∀ c, p c = 1`;\n(ii) The joint batch-averaged training objective Eq. (4),\n     `L_train = (1 / B) ∑_{b < B} (L_CE(p_b) + λ * L_RF(ψ_b))`, satisfies\n     `λ * max 0 (((M : ℝ) - (D : ℝ)) / ((D : ℝ) * ((M : ℝ) - 1))) ≤ L_train`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SQCNN3D22"
+      }
+    ],
+    "statement": "theorem cross_entropy_and_joint_loss_lower_bound : ∀ {C B D M : ℕ},\n  1 ≤ C →\n    1 ≤ B →\n      1 ≤ D →\n        2 ≤ M →\n          ∀ (p : Fin B → Fin C → ℝ),\n            (∀ (b : Fin B) (c : Fin C), 0 < p b c) →\n              (∀ (b : Fin B) (c : Fin C), p b c ≤ 1) →\n                ∀ (ψ : Fin B → Fin M → Fin D → ℂ),\n                  (∀ (b : Fin B) (m : Fin M), ∑ i, ‖ψ b m i‖ ^ 2 = 1) →\n                    ∀ (lam : ℝ),\n                      0 ≤ lam →\n                        (∀ (b : Fin B),\n                            0 ≤ QatlibQuantumMachineLearning.Papers.SQCNN3D22.crossEntropyLoss (p b) ∧\n                              (QatlibQuantumMachineLearning.Papers.SQCNN3D22.crossEntropyLoss (p b) = 0 ↔\n                                ∀ (c : Fin C), p b c = 1)) ∧\n                          lam * max 0 ((↑M - ↑D) / (↑D * (↑M - 1))) ≤\n                            1 / ↑B *\n                              ∑ b,\n                                (QatlibQuantumMachineLearning.Papers.SQCNN3D22.crossEntropyLoss (p b) +\n                                  lam * QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss (ψ b))",
+    "statement_sha256": "ceb4ee2c2b166b38382bb8c5e42e7eb72836ec722e5b2dcfb00e7c9fd88ffe8c"
+  },
+  "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range": {
+    "file": "QatlibQuantumMachineLearning/Papers/SQCNN3D22/Scalable3DQCNN.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.Scalable3DQCNN",
+    "note": "**Theorem 1 (3D Reuploading Steps, Controlled-U Unitarity, & Local Pauli-Z Expectation Range,\nEq. 1 & §§II.B, III.B)**:\n(i) For every kernel size `κ` and qubit count `q ≥ 1`, `κ ^ 3 ≤ q * reuploadSteps κ q` and\n    `q * reuploadSteps κ q < κ ^ 3 + q`, with Fig. 1 / Fig. 2 values\n    `reuploadSteps 2 4 = 2`, `reuploadSteps 3 4 = 7`, `reuploadSteps 4 4 = 16`;\n(ii) For every `2 × 2` unitary `U` (`Uᴴ * U = 1`), the two-qubit gate `controlledU U` is unitary\n     (`(controlledU U)ᴴ * controlledU U = 1`);\n(iii) For any normalized state `ψ : Fin 2 × ι → ℂ` (`∑ ‖ψ p‖^2 = 1`), the local Pauli-`Z`\n      observable expectation `⟨O⟩ = ∑_k ‖ψ (0, k)‖^2 - ∑_k ‖ψ (1, k)‖^2` satisfies `-1 ≤ ⟨O⟩ ≤ 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SQCNN3D22"
+      }
+    ],
+    "statement": "theorem reuploading_cu_unitarity_and_observable_range : (∀ (κ q : ℕ),\n    1 ≤ q →\n      κ ^ 3 ≤ q * QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploadSteps κ q ∧\n        q * QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploadSteps κ q < κ ^ 3 + q) ∧\n  (QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploadSteps 2 4 = 2 ∧\n      QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploadSteps 3 4 = 7 ∧\n        QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploadSteps 4 4 = 16) ∧\n    (∀ (U : Matrix (Fin 2) (Fin 2) ℂ),\n        U.conjTranspose * U = 1 →\n          (QatlibQuantumMachineLearning.Papers.SQCNN3D22.controlledU U).conjTranspose *\n              QatlibQuantumMachineLearning.Papers.SQCNN3D22.controlledU U =\n            1) ∧\n      ∀ {ι : Type} [inst : Fintype ι] (ψ : Fin 2 × ι → ℂ),\n        ∑ p, ‖ψ p‖ ^ 2 = 1 →\n          have expZ := ∑ k, ‖ψ (0, k)‖ ^ 2 - ∑ k, ‖ψ (1, k)‖ ^ 2;\n          -1 ≤ expZ ∧ expZ ≤ 1",
+    "statement_sha256": "69125009b35793894adc9f520ac9516bd7ba38d9c267291cb60ba3cefc378492"
+  },
+  "QatlibQuantumMachineLearning.Papers.SQCNN3D22.rf_loss_bounds_welch_floor_and_orthogonality": {
+    "file": "QatlibQuantumMachineLearning/Papers/SQCNN3D22/Scalable3DQCNN.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.Scalable3DQCNN",
+    "note": "**Theorem 2 (RF-Train Regularizer Bounds, Orthogonality Attainment, & Welch Diversity Floor,\n§III.C Eq. 2)**:\nFor `M ≥ 2` normalized filter pure states `ψ : Fin M → Fin D → ℂ` in Hilbert dimension `D ≥ 1`:\n(i) `0 ≤ rfLoss ψ ≤ 1`, and if all filters are identical (`∀ m, ψ m = ψ₀`) then `rfLoss ψ = 1`;\n(ii) **Welch diversity floor**:\n     `((M : ℝ) - (D : ℝ)) / ((D : ℝ) * ((M : ℝ) - 1)) ≤ rfLoss ψ` ALWAYS!\n     In particular, whenever `D < M` (scaling filters past Hilbert dimension `2^q`), `0 < rfLoss ψ`;\n(iii) Conversely, when `M ≤ D`, the computational-basis filter family `ψ_m = |m⟩` is normalized\n      and achieves exact `rfLoss ψ = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SQCNN3D22"
+      }
+    ],
+    "statement": "theorem rf_loss_bounds_welch_floor_and_orthogonality : (∀ {D M : ℕ},\n    1 ≤ D →\n      2 ≤ M →\n        ∀ (ψ : Fin M → Fin D → ℂ),\n          (∀ (m : Fin M), ∑ i, ‖ψ m i‖ ^ 2 = 1) →\n            0 ≤ QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss ψ ∧\n              QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss ψ ≤ 1 ∧\n                (↑M - ↑D) / (↑D * (↑M - 1)) ≤ QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss ψ ∧\n                  (D < M → 0 < QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss ψ)) ∧\n  (∀ {D M : ℕ},\n      2 ≤ M →\n        ∀ (ψ₀ : Fin D → ℂ),\n          ∑ i, ‖ψ₀ i‖ ^ 2 = 1 → (QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss fun x => ψ₀) = 1) ∧\n    ∀ {D M : ℕ},\n      M ≤ D →\n        have basis := fun m i => if ↑i = ↑m then 1 else 0;\n        (∀ (m : Fin M), ∑ i, ‖basis m i‖ ^ 2 = 1) ∧ QatlibQuantumMachineLearning.Papers.SQCNN3D22.rfLoss basis = 0",
+    "statement_sha256": "97cf3525f29a42d1507e800e8c4442180d7ba1b5226c970614c45f3c48c053d9"
+  },
   "QatlibQuantumMachineLearning.Papers.ScramblerGrad.bounded_density_has_strong_cp_order": {
     "file": "QatlibQuantumMachineLearning/Papers/ScramblerGrad/DensityTwirl.lean",
     "module": "QatlibQuantumMachineLearning.Papers.ScramblerGrad.DensityTwirl",

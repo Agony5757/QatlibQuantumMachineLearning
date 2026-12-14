@@ -1,0 +1,131 @@
+{
+  "id": "SQCNN3D22",
+  "title": "3D Scalable Quantum Convolutional Neural Networks for Point Cloud Data Processing in Classification Applications",
+  "authors": [
+    "Hankyul Baek",
+    "Won Joon Yun",
+    "Joongheon Kim"
+  ],
+  "year": "2022",
+  "venue": "arXiv:2210.09728v1",
+  "arxiv_id": "2210.09728",
+  "doi": "10.48550/arXiv.2210.09728",
+  "cite_key": "SQCNN3D22",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2210.09728v1",
+    "version": "v1",
+    "sha256": "08c77ffff36551efafd8485a3034dd276028d542cab07fcaaa6d332b899c343f"
+  },
+  "summary": "Introduces 3D scalable QCNN (sQCNN-3D) with multi-qubit data reuploading and reverse-fidelity regularization (RF-Train) for point-cloud classification. Formalizes the 3D patch reuploading depth ceil(kappa^3 / q) (Eq. 1, verifying Fig. 1's q = 4, kappa in {2,3,4}), exact unitarity of controlled-U quanvolutional gates and local Pauli-Z observable range [-1, 1], exact RF-Train bounds 0 <= L_RF <= 1 with orthogonal attainment at M <= D and the Welch diversity lower bound (M - D)/(D(M - 1)) <= L_RF proving a strict positive fidelity floor whenever filter count M exceeds Hilbert dimension D = 2^q, and cross-entropy non-negativity with joint batch loss lower bound (Eqs. 3–4).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sections II.B & III.B, Eq. (1) & Fig. 1 (PDF pp. 2–4)",
+      "statement": "Multi-qubit data reuploading of a kappa x kappa x kappa 3D voxel patch on q >= 1 qubits takes reuploadSteps(kappa, q) = ceil(kappa^3 / q) steps (giving 2, 7, 16 at q = 4 for kappa = 2, 3, 4); every 2-qubit controlled-U filter gate with unitary U is unitary; local Pauli-Z measurement expectations lie in [-1, 1].",
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III.C, Eq. (2) (PDF p. 4)",
+      "statement": "For M >= 2 normalized filter pure states in Hilbert dimension D = 2^q >= 1, the RF-Train reverse-fidelity regularizer L_RF = (1/(M(M-1))) sum_{m != m'} |<psi_m|psi_{m'}>|^2 satisfies 0 <= L_RF <= 1 (reaching 1 when all filters coincide and 0 for orthogonal filters when M <= D) and obeys the universal Welch diversity floor (M - D)/(D(M - 1)) <= L_RF, forcing L_RF > 0 whenever M > D.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III.C, Eqs. (3)–(4) (PDF p. 4)",
+      "statement": "For predicted probabilities p_c in (0, 1], cross-entropy L_CE = -(1/C) sum_c log(p_c) >= 0 (vanishing iff every p_c = 1), so the batch-averaged joint objective L_train = (1/B) sum_b (L_CE + lambda L_RF) with lambda >= 0 is bounded below by lambda * max(0, (M - D)/(D(M - 1))).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.cross_entropy_and_joint_loss_lower_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Cross-entropy non-negativity/zero characterization (Eq. 3) and joint batch loss lower bound (Eq. 4)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact ceil(kappa^3 / q) reuploading steps, controlled-U unitarity, and local Pauli-Z range [-1, 1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.rf_loss_bounds_welch_floor_and_orthogonality",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact L_RF in [0, 1], identical-filter ceiling 1, orthogonal-filter attainment for M <= D, and Welch diversity floor (M - D)/(D(M - 1)) <= L_RF."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "3D reuploading schedule, controlled-U unitarity, RF-Train reverse-fidelity bounds & Welch diversity floor (Eq. 2), and joint cross-entropy + RF loss bounds (Eqs. 3–4).",
+      "boundary": "Proves all analytical bounds including the exact Welch floor and orthogonality characterization; empirical ModelNet/ShapeNet classification benchmarks (§IV) are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.cross_entropy_and_joint_loss_lower_bound",
+          "coverage": "full",
+          "note": "Complete proof of Eqs. (3)–(4) bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
+          "coverage": "full",
+          "note": "Exact step bounds, CU unitarity, and Pauli-Z range."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.rf_loss_bounds_welch_floor_and_orthogonality",
+          "coverage": "full",
+          "note": "Complete proof of [0, 1] range, Welch lower bound, and M <= D orthogonality."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper presents finite-size filter architecture and empirical benchmarks without asymptotic convergence or sample-complexity theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "3D data-reuploading quanvolutional circuit with controlled-U gates and local Pauli-Z measurements (§§II.B, III.B).",
+      "boundary": "Formalizes controlled-U 2-qubit unitarity, local Pauli-Z observable bounds, and reuploading step counts; full multi-layer PQC compilation and classical FCN readout weights are external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
+          "coverage": "restricted",
+          "note": "Exact CU unitarity and local measurement range; multi-layer PQC native compilation external."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Multi-qubit reuploading layer count ceil(kappa^3 / q) as a function of 3D kernel size kappa and qubit budget q (Eq. 1, Fig. 1).",
+      "boundary": "Formalizes exact reuploading step counts for all kappa and q >= 1; full circuit gate depth across FCN/training epochs is external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.reuploading_cu_unitarity_and_observable_range",
+          "coverage": "restricted",
+          "note": "Exact reuploading step count ceil(kappa^3 / q); total training gate/shot budget external."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "a7f408e226c431ca49f08004a87bd53433eb6093"
+  }
+}

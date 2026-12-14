@@ -1,0 +1,126 @@
+{
+  "id": "IQGAN22",
+  "title": "IQGAN: Robust Quantum Generative Adversarial Network for Image Synthesis On NISQ Devices",
+  "authors": [
+    "Cheng Chu",
+    "Grant Skipper",
+    "Martin Swany",
+    "Fan Chen"
+  ],
+  "year": "2022",
+  "venue": "arXiv:2210.16857v2",
+  "arxiv_id": "2210.16857",
+  "doi": "10.48550/arXiv.2210.16857",
+  "cite_key": "IQGAN22",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2210.16857v2",
+    "version": "v2",
+    "sha256": "7bc5457a3ab25e31b2035a009224f1179a87992eae18e192a22fd39f41b1e740"
+  },
+  "summary": "Proposes IQGAN, a NISQ-oriented quantum GAN with a trainable encoder and a two-qubit-gate-free generator. Formalizes the SWAP-test probability bounds P_0 in [1/2, 1] and fidelity loss L = 2(1 - P_0) (Eq. 1), exact angle-encoding 2k*pi periodicity (Eqs. 2–4) plus reflection degeneracy inside [0, pi], exact reachability of global optimum F = 1 by a 0-2QG product generator on separable angle-encoded targets contrasted with the Bell-state obstruction F <= 1/2 (L >= 1/2) on entangled targets, and Table 3 hardware cost comparisons proving IQGAN's b-independent 2QG count n strictly beats EQ-GAN ((b+1)n) and QuGAN21 (4bn).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sections 2.1–2.2, Eqs. (1)–(4) (PDF p. 2)",
+      "statement": "For normalized pure states, SWAP-test probability P_0 = (1 + F)/2 satisfies 1/2 <= P_0 <= 1 with fidelity loss L = 1 - F = 2(1 - P_0). Under single-qubit angle encoding |psi(theta)> = (cos(theta/2), sin(theta/2)), fidelity equals cos^2((theta_rho - theta_sigma)/2), is strictly invariant under all 2k*pi shifts (Eq. 4), and exhibits reflection degeneracy even inside [0, pi].",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections 2.2 & 3.2 (PDF pp. 2–3)",
+      "statement": "For any n-qubit separable angle-encoded target state, an entanglement-free single-qubit product generator achieves exact global-optimum fidelity 1 (zero loss) with 2k_j*pi periodicity; conversely, for the 2-qubit Bell state |Phi^+>, every normalized product state |a> tensor |b> has fidelity at most 1/2 (loss at least 1/2).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.3, Table 3 (PDF p. 3)",
+      "statement": "Across input size n >= 1 and VQC block count b >= 1, QuGAN21, EQ-GAN, and IQGAN all use 2n+1 qubits; IQGAN holds two-qubit gate count constant at n (saving b*n over EQ-GAN's (b+1)n and (4b-1)n over QuGAN21's 4bn) while matching EQ-GAN's 2nb parameters and saving 3nb over QuGAN21's 5nb.",
+      "aspects": [
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact product-state fidelity 1 reachability vs. Bell-state <= 1/2 fidelity ceiling for 0-2QG generators."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_and_angle_encoding_periodicity",
+      "claims": [
+        "c001"
+      ],
+      "note": "SWAP-test probability bounds, fidelity loss identity Eq. (1), exact 2k*pi angle periodicity Eqs. (2)–(4), and [0, pi] reflection degeneracy."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.table3_hardware_cost_comparison",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact Table 3 qubit, 1QG, 2QG, and parameter comparisons for all n >= 1, b >= 1."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "SWAP-test fidelity loss (Eq. 1), angle-encoding periodicity (Eqs. 2–4), and product-state vs. entangled-state fidelity bounds (§§2.2, 3.2).",
+      "boundary": "Proves all analytical fidelity, periodicity, product-reachability, and Bell-obstruction results; empirical MNIST/CIFAR10 benchmarks and PennyLane/ibmq_quito training experiments (§4) are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction",
+          "coverage": "full",
+          "note": "Exact separable optimality and Bell-state <= 1/2 obstruction."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.swap_test_and_angle_encoding_periodicity",
+          "coverage": "full",
+          "note": "Complete proof of Eqs. (1)–(4) and reflection witness."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper gives exact Table 3 resource expressions in (n, b) without asymptotic convergence or sample-complexity theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Entanglement-free single-qubit product generator ansatz vs. entangled target states (§3.2).",
+      "boundary": "Formalizes the exact expressivity boundary of zero-2QG product generators on separable vs. Bell targets; full arcsin trainable encoder pretraining circuit and CSWAP decomposition are external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.product_generator_reachability_and_bell_obstruction",
+          "coverage": "restricted",
+          "note": "Exact product-vs-Bell boundary; trainable encoder pretraining and CSWAP native decomposition external."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Table 3 qubit, single-qubit gate, two-qubit gate, and parameter counts comparing IQGAN, EQ-GAN, and QuGAN21 (§3.3).",
+      "boundary": "Formalizes all Table 3 formulas and strict reductions for all n >= 1, b >= 1; empirical Table 2 normalized simulator cost ratios are external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IQGAN22.table3_hardware_cost_comparison",
+          "coverage": "full",
+          "note": "Exact Table 3 resource formulas and strict 2QG/parameter inequalities."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "cfeaef1460f29f3244513335f2455771c77adc8f"
+  }
+}

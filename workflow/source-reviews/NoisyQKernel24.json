@@ -1,0 +1,119 @@
+{
+  "track": "D01",
+  "arxiv_id": "2401.17526v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2401.17526v1",
+    "version": "v1",
+    "sha256": "62fc71bfc58a0ed507fd2167a8e6e16849e329eee977a765995c83086deab789"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Sections II–III, Theorem III.1, Eqs. (20)–(22) (pp. 3–6)",
+      "statement": "Under depolarization rate p in [0, 1] on Hilbert dimension D > 0, the depolarized kernel K_tilde = (1 - p) K + p / D deviates from the completely depolarized kernel K_bar = 1 / D by |(1 - p)(K - 1 / D)| <= (1 - p)(1 + 1 / D); invertible kernel matrices satisfy the resolvent identity A^{-1} - B^{-1} = A^{-1}(B - A)B^{-1}; and the Eq. (20)/(22) Neumann bound wrapper f(z) = (z + 8 sqrt(z / lambda)) / (1 - z) is nonnegative, monotone, and strictly above z / lambda on the convergence domain 0 <= z < 1, while turning negative for z > 1 (confirmed boundary erratum e001).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolarized_kernel_resolvent_and_domain_audit",
+          "module": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower",
+          "statement": "theorem depolarized_kernel_resolvent_and_domain_audit : (∀ (p D k : ℝ),\n    0 ≤ p →\n      p ≤ 1 →\n        0 < D →\n          0 ≤ k →\n            k ≤ 1 →\n              QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolKernel p D k -\n                    QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstKernel D =\n                  (1 - p) * (k - 1 / D) ∧\n                |QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolKernel p D k -\n                      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstKernel D| ≤\n                  (1 - p) * (1 + 1 / D)) ∧\n  (∀ {n : ℕ} (A B A_inv B_inv : Matrix (Fin n) (Fin n) ℝ),\n      A_inv * A = 1 → B * B_inv = 1 → A_inv - B_inv = A_inv * (B - A) * B_inv) ∧\n    (∀ (lam z₁ z₂ : ℝ),\n        0 < lam →\n          0 ≤ z₁ →\n            z₁ ≤ z₂ →\n              z₂ < 1 →\n                z₁ / lam ≤ z₁ / lam / (1 - z₁) ∧\n                  0 ≤ QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam z₁ ∧\n                    QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam 0 = 0 ∧\n                      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam z₁ ≤\n                        QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam z₂) ∧\n      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper 1 2 < 0",
+          "note": "Depolarized kernel deviation, exact resolvent identity, Neumann-domain monotonicity on [0, 1), and z = 2 counterexample witnessing erratum e001."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III Theorem III.5 & Appendix E Lemma E.1 Eq. (E4) (pp. 6–7, 15–16)",
+      "statement": "Finite-shot Bernoulli kernel estimators satisfy entry variance k(1-k)/m <= 1/(4m); the invertibility shot budget m >= (4 n / lambda^2) log(n / delta_0) ensures n exp(-lambda^2 m / (4 n)) <= delta_0, and the estimation shot budget m >= (n^2 / (2 lambda^2 eps^2)) log(4 n^2 / delta) ensures (n / lambda) sqrt(log(4 n^2 / delta) / (2 m)) <= eps; for App. E Eq. (E4)'s elementary matrices E^{(ij)}, off-diagonal squares satisfy (E^{(ij)})^2 = (1/2)(E^{(ii)} + E^{(jj)}) whereas diagonal squares satisfy (E^{(ii)})^2 = 2 E^{(ii)} with diagonal entry 4 rather than 2 (confirmed erratum e002).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets",
+          "module": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower",
+          "statement": "theorem lemmaE1_diagonal_audit_and_shot_budgets : (∀ {n : ℕ} (i j : Fin n),\n    i ≠ j →\n      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i j *\n          QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i j =\n        (1 / 2) •\n          (QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i +\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE j j)) ∧\n  (∀ {n : ℕ} (i : Fin n),\n      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i *\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i =\n          QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i +\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i ∧\n        (QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i *\n                QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i)\n              i i =\n            4 ∧\n          ((1 / 2) •\n                (QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i +\n                  QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i))\n              i i =\n            2) ∧\n    (∀ (k m : ℝ), 0 ≤ k → k ≤ 1 → 0 < m → k * (1 - k) / m ≤ 1 / (4 * m)) ∧\n      (∀ (n : ℕ) (lam δ₀ m : ℝ),\n          1 ≤ n →\n            0 < lam →\n              0 < δ₀ →\n                δ₀ ≤ ↑n → 4 * ↑n / lam ^ 2 * Real.log (↑n / δ₀) ≤ m → ↑n * Real.exp (-(lam ^ 2 * m / (4 * ↑n))) ≤ δ₀) ∧\n        ∀ (n : ℕ) (lam ε δ m : ℝ),\n          1 ≤ n →\n            0 < lam →\n              0 < ε →\n                0 < δ →\n                  δ ≤ 4 * ↑n ^ 2 →\n                    0 < m →\n                      ↑n ^ 2 / (2 * lam ^ 2 * ε ^ 2) * Real.log (4 * ↑n ^ 2 / δ) ≤ m →\n                        ↑n / lam * √(Real.log (4 * ↑n ^ 2 / δ) / (2 * m)) ≤ ε",
+          "note": "Lemma E.1 off-diagonal square identity, diagonal factor-2 audit witnessing erratum e002, Bernoulli variance bound, and exact invertibility/estimation shot-budget thresholds."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III Definition III.3 & Corollary III.4 (pp. 5–6)",
+      "statement": "The completely depolarized regularized kernel matrix (1/D) J + lambda I admits the exact Sherman-Morrison inverse (1/lambda) I - (1 / (lambda (D lambda + n))) J; the resulting worst-case kernel predictor is strictly constant h_bar(x) = (sum_j y_j) / (D lambda + n), bounded by n / (D lambda + n) when |y_j| <= 1, and identically 0 for balanced labels sum_j y_j = 0.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.sherman_morrison_worst_hypothesis_and_balanced_labels",
+          "module": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower",
+          "statement": "theorem sherman_morrison_worst_hypothesis_and_balanced_labels : (∀ (n : ℕ) (D lam : ℝ),\n    0 < D →\n      0 < lam →\n        QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstRegMat n D lam *\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstRegInv n D lam =\n          1) ∧\n  (∀ {n : ℕ} (D lam : ℝ) (y : Fin n → ℝ),\n      0 < D →\n        0 < lam →\n          QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstHypothesis D lam y = (∑ j, y j) / (D * lam + ↑n)) ∧\n    (∀ {n : ℕ} (D lam : ℝ) (y : Fin n → ℝ),\n        0 < D →\n          0 < lam →\n            (∀ (j : Fin n), |y j| ≤ 1) →\n              |QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstHypothesis D lam y| ≤ ↑n / (D * lam + ↑n)) ∧\n      ∀ {n : ℕ} (D lam : ℝ) (y : Fin n → ℝ),\n        0 < D → 0 < lam → ∑ j, y j = 0 → QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstHypothesis D lam y = 0",
+          "note": "Exact Sherman-Morrison inverse of (1/D)J + lambda I, constant worst-case predictor h_bar, label-magnitude bound, and balanced-label vanishing."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "4aad82d6e779289cbf3c512962b3ea6eb7fd611c",
+    "consumer_path": "verification/NoisyQKernel24Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "boundary",
+      "summary": "Eqs. (20)/(22) and Theorems III.1/III.5 omit the Neumann-series convergence hypothesis z = (n / lambda)(1 - p)(1 + 1 / D) < 1; for z > 1 (e.g., z = 2, lambda = 1) the printed upper-bound wrapper (z + 8 sqrt(z / lambda)) / (1 - z) is strictly negative.",
+      "source": {
+        "locator": "Section III, Theorem III.1, Eqs. (20)–(22), pp. 5–6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.17526v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact evaluation eq20Wrapper 1 2 < 0 in depolarized_kernel_resolvent_and_domain_audit."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisyQKernel24/NoisyKernelPower.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolarized_kernel_resolvent_and_domain_audit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "Appendix E Lemma E.1 Eq. (E4) writes (E^{(ij)})^2 = (1/2)(E^{(ii)} + E^{(jj)}) for all i, j, which holds for i != j but misses a factor of 2 on the diagonal i = j where E^{(ii)} = 2 |i><i| gives (E^{(ii)})^2 = 4 |i><i| = E^{(ii)} + E^{(ii)} (entry 4 != 2).",
+      "source": {
+        "locator": "Appendix E, Lemma E.1, Eq. (E4), p. 15",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.17526v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact matrix identity (symElemE i i * symElemE i i) i i = 4 vs ((1/2) • (symElemE i i + symElemE i i)) i i = 2 in lemmaE1_diagonal_audit_and_shot_budgets."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisyQKernel24/NoisyKernelPower.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

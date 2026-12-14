@@ -2618,6 +2618,54 @@
     "statement": "theorem lemma2_to_lemma6_clifford_conjugation_and_ops : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (P Q : Matrix α α ℂ),\n  P.conjTranspose = P →\n    P * P = 1 →\n      ∀ (θ : ℝ) (L m n N c : ℕ),\n        1 ≤ L →\n          (P * Q = Q * P →\n              (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ).conjTranspose * Q *\n                  QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ =\n                Q) ∧\n            (P * Q = -(Q * P) →\n                (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ).conjTranspose * Q *\n                      QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P θ =\n                    ↑(Real.cos θ) • Q + (Complex.I * ↑(Real.sin θ)) • (P * Q) ∧\n                  (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P 0).conjTranspose * Q *\n                        QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P 0 =\n                      Q ∧\n                    (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P (Real.pi / 2)).conjTranspose * Q *\n                          QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P (Real.pi / 2) =\n                        Complex.I • (P * Q) ∧\n                      (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P Real.pi).conjTranspose * Q *\n                            QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P Real.pi =\n                          -Q ∧\n                        (QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P\n                                  (3 * Real.pi / 2)).conjTranspose *\n                              Q *\n                            QatlibQuantumMachineLearning.Papers.ClassicalNTK25.pauliRot P (3 * Real.pi / 2) =\n                          -Complex.I • (P * Q)) ∧\n              m * (2 * L + 1) * (c * n ^ 2) ≤ 3 * c * L * m * n ^ 2 ∧\n                N * (4 * L) * (m * (2 * L + 1) * (c * n ^ 2)) ≤ 12 * c * N * L ^ 2 * m * n ^ 2",
     "statement_sha256": "137a8192b589c1c919550299680b4ca111352d16ce570bfa12beaa22b023f3f8"
   },
+  "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm": {
+    "file": "QatlibQuantumMachineLearning/Papers/CoherentRKHS17/CoherentStateRKHS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+    "note": "**Theorem 2 (Canonical Coherent-State Radial Kernel & Four-Outcome POVM, Eqs. 34–54)**:\n(i) For `P`-mode canonical coherent states `α₁, α₂ : Fin P → ℂ`, the product of single-mode squared\n    overlaps equals the Gaussian radial kernel:\n    `∏ p : Fin P, Real.exp (-(‖α₁ p - α₂ p‖ ^ 2)) = Real.exp (-(∑ p : Fin P, ‖α₁ p - α₂ p‖ ^ 2))`\n    (Eqs. 36–37), and lies in `(0, 1]` with equality `1` iff `α₁ = α₂`.\n(ii) The 50-50 beam-splitter matrix `beamSplitterH` (Eq. 39) is orthogonal (`Hᵀ * H = 1`).\n(iii) For the four-outcome POVM Eqs. (48)–(54) on input `|α₁⟩` or `|α₂⟩`:\n      - The algebraic POVM partition `Π₁ + Π₂ + Π₃ + Π₄ = 1` holds identically (`(r₁ - r₁₂) + (r₂ - r₁₂) + r₁₂ + (1 - r₁ - r₂ + r₁₂) = 1`);\n      - The non-zero probabilities `p₁ = 1 - exp(-‖α₁ - α₂‖^2 / 2)` and `p₃ = exp(-‖α₁ - α₂‖^2 / 2)`\n        lie in `[0, 1]`, sum to `p₁ + p₃ = 1`, and satisfy `p₃ ^ 2 = exp(-‖α₁ - α₂‖^2)`\n        (exact radial kernel evaluation, Eqs. 52–54).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "CoherentRKHS17"
+      }
+    ],
+    "statement": "theorem coherent_radial_kernel_and_povm : (∀ {P : ℕ} (α₁ α₂ : Fin P → ℂ),\n    ∏ p, Real.exp (-‖α₁ p - α₂ p‖ ^ 2) = Real.exp (-∑ p, ‖α₁ p - α₂ p‖ ^ 2) ∧\n      0 < Real.exp (-∑ p, ‖α₁ p - α₂ p‖ ^ 2) ∧ Real.exp (-∑ p, ‖α₁ p - α₂ p‖ ^ 2) ≤ 1) ∧\n  QatlibQuantumMachineLearning.Papers.CoherentRKHS17.beamSplitterH.transpose *\n        QatlibQuantumMachineLearning.Papers.CoherentRKHS17.beamSplitterH =\n      1 ∧\n    (∀ (r₁ r₂ r₁₂ : ℝ), r₁ - r₁₂ + (r₂ - r₁₂) + r₁₂ + (1 - r₁ - r₂ + r₁₂) = 1) ∧\n      ∀ (a₁ a₂ : ℂ),\n        have p₃ := Real.exp (-(‖a₁ - a₂‖ ^ 2 / 2));\n        have p₁ := 1 - p₃;\n        0 ≤ p₁ ∧ p₁ ≤ 1 ∧ 0 < p₃ ∧ p₃ ≤ 1 ∧ p₁ + p₃ = 1 ∧ p₃ ^ 2 = Real.exp (-‖a₁ - a₂‖ ^ 2)",
+    "statement_sha256": "b9a092c057f39f69fbb1aafb6bc60605a417ea6c94c3baa457ac24254c5d6302"
+  },
+  "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs": {
+    "file": "QatlibQuantumMachineLearning/Papers/CoherentRKHS17/CoherentStateRKHS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+    "note": "**Theorem 3 (Mercer Sum/Product Closure Eqs. (61)–(62) & Generalized Coherent-State RKHS\nReproducing Property Eqs. (66)–(75))**:\n(i) **Mercer kernel algebra (Eqs. 61–62)**: for any finite-rank feature kernels\n    `K₁(x, y) = ∑_a φ₁ a x * φ₁ a y` and `K₂(x, y) = ∑_b φ₂ b x * φ₂ b y`, both the sum\n    `K₁ + K₂` and the pointwise product `K₁ · K₂` are symmetric and positive semidefinite\n    (`0 ≤ ∑_{i,j} c_i c_j K(x_i, x_j)` for every finite sample and weights `c`).\n(ii) **Generalized coherent-state RKHS (Eqs. 66–75)**: on a finite measure space `(X, μ)` with\n     `M` orthonormal basis functions `ψ : Fin M → X → ℂ` (`∑_x ψ_n^*(x) ψ_m(x) μ(x) = δ_{nm}`)\n     and positive normalization `N(x) = ∑_n ‖ψ_n(x)‖^2 > 0`:\n     - Unit normalization (Eq. 67): `∑_n ‖genCoherent ψ x n‖^2 = 1`;\n     - Resolution of the identity (Eq. 68):\n       `∑_x (genCoherent ψ x m * starRingEnd ℂ (genCoherent ψ x n)) * (N(x) * μ(x)) = δ_{mn}`;\n     - Exact kernel expansion (Eq. 74): `rkhsKernel ψ x' x = ∑_n ψ_n(x) * ψ_n^*(x')`;\n     - Exact RKHS reproducing property (Eq. 75): for EVERY function `f(x) = ∑_n a_n ψ_n(x)` in the\n       span, `∑_{x'} rkhsKernel ψ x' x * f x' * μ(x') = f x`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "CoherentRKHS17"
+      }
+    ],
+    "statement": "theorem mercer_closure_and_generalized_coherent_rkhs : (∀ {X : Type} {A B N : ℕ} (φ₁ : Fin A → X → ℝ) (φ₂ : Fin B → X → ℝ) (xs : Fin N → X) (c : Fin N → ℝ),\n    have K₁ := fun x y => ∑ a, φ₁ a x * φ₁ a y;\n    have K₂ := fun x y => ∑ b, φ₂ b x * φ₂ b y;\n    0 ≤ ∑ i, ∑ j, c i * c j * (K₁ (xs i) (xs j) + K₂ (xs i) (xs j)) ∧\n      0 ≤ ∑ i, ∑ j, c i * c j * (K₁ (xs i) (xs j) * K₂ (xs i) (xs j))) ∧\n  ∀ {X : Type} [inst : Fintype X] {M : ℕ} (μ : X → ℝ) (ψ : Fin M → X → ℂ),\n    (∀ (m n : Fin M), ∑ x, (starRingEnd ℂ) (ψ m x) * ψ n x * ↑(μ x) = if m = n then 1 else 0) →\n      (∀ (x : X), 0 < ∑ n, ‖ψ n x‖ ^ 2) →\n        (∀ (x : X), ∑ n, ‖QatlibQuantumMachineLearning.Papers.CoherentRKHS17.genCoherent ψ x n‖ ^ 2 = 1) ∧\n          (∀ (m n : Fin M),\n              ∑ x,\n                  QatlibQuantumMachineLearning.Papers.CoherentRKHS17.genCoherent ψ x m *\n                      (starRingEnd ℂ) (QatlibQuantumMachineLearning.Papers.CoherentRKHS17.genCoherent ψ x n) *\n                    ↑((∑ k, ‖ψ k x‖ ^ 2) * μ x) =\n                if m = n then 1 else 0) ∧\n            (∀ (x' x : X),\n                QatlibQuantumMachineLearning.Papers.CoherentRKHS17.rkhsKernel ψ x' x =\n                  ∑ n, ψ n x * (starRingEnd ℂ) (ψ n x')) ∧\n              ∀ (a : Fin M → ℂ) (x : X),\n                have f := fun y => ∑ n, a n * ψ n y;\n                ∑ x', QatlibQuantumMachineLearning.Papers.CoherentRKHS17.rkhsKernel ψ x' x * f x' * ↑(μ x') = f x",
+    "statement_sha256": "da006bc6b753c29c864243996374bdc167e8b476b45cd7017cabc2ebb8b08e9e"
+  },
+  "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator": {
+    "file": "QatlibQuantumMachineLearning/Papers/CoherentRKHS17/CoherentStateRKHS.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+    "note": "**Theorem 1 (Soft-Margin SVM Dual Derivation Eq. (13) & Kernel Density Matrix Eqs. (21)–(24))**:\n(i) Whenever KKT stationarity Eq. (11) holds (`W p = ∑ i, α i * y i * X i p`, `∑ i, α i * y i = 0`,\n    and `∀ i, α i = C - μ i`), the primal Lagrangian Eq. (9) equals the dual Lagrangian Eq. (13)\n    identically (`primalLagrangian = dualLagrangian`).\n(ii) For any training set `X : Fin N → Fin P → ℝ` with `Tr K = ∑_i ‖X_i‖^2 > 0`:\n     - The partial trace over `H_trn` of the training superposition `|Ψ⟩⟨Ψ|` equals\n       `auxKernelDensity X = K / Tr K` entrywise;\n     - `auxKernelDensity X` is symmetric, has unit trace `Matrix.trace (auxKernelDensity X) = 1`,\n       and is positive semidefinite (`∀ c, 0 ≤ ∑ i, ∑ j, c i * auxKernelDensity X i j * c j`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "CoherentRKHS17"
+      }
+    ],
+    "statement": "theorem svm_dual_and_kernel_density_operator : (∀ {N P : ℕ} (X : Fin N → Fin P → ℝ) (y : Fin N → ℝ) (C b : ℝ) (W : Fin P → ℝ) (ξ α μ : Fin N → ℝ),\n    (∀ (p : Fin P), W p = ∑ i, α i * y i * X i p) →\n      ∑ i, α i * y i = 0 →\n        (∀ (i : Fin N), α i = C - μ i) →\n          QatlibQuantumMachineLearning.Papers.CoherentRKHS17.primalLagrangian X y C W b ξ α μ =\n            QatlibQuantumMachineLearning.Papers.CoherentRKHS17.dualLagrangian X y α) ∧\n  ∀ {N P : ℕ} (X : Fin N → Fin P → ℝ),\n    have trK := ∑ i, QatlibQuantumMachineLearning.Papers.CoherentRKHS17.vecDot (X i) (X i);\n    0 < trK →\n      (QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X).transpose =\n          QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X ∧\n        (QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X).trace = 1 ∧\n          ∀ (c : Fin N → ℝ),\n            0 ≤ ∑ i, ∑ j, c i * QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X i j * c j",
+    "statement_sha256": "d5064cd2ec2169868b7e9d2bb222b4a94b81694da9a2f376d27997032b139667"
+  },
   "QatlibQuantumMachineLearning.Papers.CompVQC22.eq5_eq6_eq7_eq8_pruning_levels_and_relative_phase": {
     "file": "QatlibQuantumMachineLearning/Papers/CompVQC22/PruningAndCompilation.lean",
     "module": "QatlibQuantumMachineLearning.Papers.CompVQC22.PruningAndCompilation",

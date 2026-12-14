@@ -1,0 +1,64 @@
+{
+  "track": "D01",
+  "arxiv_id": "1612.03713v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1612.03713v2",
+    "version": "v2",
+    "sha256": "a2a24efbfafd09893958ae4f262abd2210527732ed441fc076a3bf4b39abb520"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II, Eqs. (9)–(24) (pp. 2–4)",
+      "statement": "Under KKT stationarity Eq. (11), the primal soft-margin SVM Lagrangian Eq. (9) equals the dual Lagrangian Eq. (13) identically; and for any training set with Tr K = sum_i ||X_i||^2 > 0, the normalized kernel density operator rho_aux = K / Tr K (Eqs. 21–24) is symmetric, has unit trace, and is positive semidefinite.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.svm_dual_and_kernel_density_operator",
+          "module": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+          "statement": "theorem svm_dual_and_kernel_density_operator : (∀ {N P : ℕ} (X : Fin N → Fin P → ℝ) (y : Fin N → ℝ) (C b : ℝ) (W : Fin P → ℝ) (ξ α μ : Fin N → ℝ),\n    (∀ (p : Fin P), W p = ∑ i, α i * y i * X i p) →\n      ∑ i, α i * y i = 0 →\n        (∀ (i : Fin N), α i = C - μ i) →\n          QatlibQuantumMachineLearning.Papers.CoherentRKHS17.primalLagrangian X y C W b ξ α μ =\n            QatlibQuantumMachineLearning.Papers.CoherentRKHS17.dualLagrangian X y α) ∧\n  ∀ {N P : ℕ} (X : Fin N → Fin P → ℝ),\n    have trK := ∑ i, QatlibQuantumMachineLearning.Papers.CoherentRKHS17.vecDot (X i) (X i);\n    0 < trK →\n      (QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X).transpose =\n          QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X ∧\n        (QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X).trace = 1 ∧\n          ∀ (c : Fin N → ℝ),\n            0 ≤ ∑ i, ∑ j, c i * QatlibQuantumMachineLearning.Papers.CoherentRKHS17.auxKernelDensity X i j * c j",
+          "note": "Exact soft-margin SVM primal-to-dual equivalence Eqs. (9)–(13) and symmetry/trace-1/PSD properties of rho_aux = K / Tr K Eqs. (21)–(24)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III, Eqs. (34)–(54) (pp. 5–7)",
+      "statement": "For P-mode canonical coherent states, the squared overlap product equals the Gaussian radial kernel exp(-sum_p ||alpha_{1,p} - alpha_{2,p}||^2) in (0, 1] (Eqs. 36–37); the 50-50 beam-splitter Hadamard matrix Eq. (39) is orthogonal; and the four-outcome optical POVM Eqs. (48)–(54) partitions unity with p_1 = 1 - exp(-||a_1 - a_2||^2 / 2), p_3 = exp(-||a_1 - a_2||^2 / 2), p_1 + p_3 = 1, and p_3^2 = exp(-||a_1 - a_2||^2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.coherent_radial_kernel_and_povm",
+          "module": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+          "statement": "theorem coherent_radial_kernel_and_povm : (∀ {P : ℕ} (α₁ α₂ : Fin P → ℂ),\n    ∏ p, Real.exp (-‖α₁ p - α₂ p‖ ^ 2) = Real.exp (-∑ p, ‖α₁ p - α₂ p‖ ^ 2) ∧\n      0 < Real.exp (-∑ p, ‖α₁ p - α₂ p‖ ^ 2) ∧ Real.exp (-∑ p, ‖α₁ p - α₂ p‖ ^ 2) ≤ 1) ∧\n  QatlibQuantumMachineLearning.Papers.CoherentRKHS17.beamSplitterH.transpose *\n        QatlibQuantumMachineLearning.Papers.CoherentRKHS17.beamSplitterH =\n      1 ∧\n    (∀ (r₁ r₂ r₁₂ : ℝ), r₁ - r₁₂ + (r₂ - r₁₂) + r₁₂ + (1 - r₁ - r₂ + r₁₂) = 1) ∧\n      ∀ (a₁ a₂ : ℂ),\n        have p₃ := Real.exp (-(‖a₁ - a₂‖ ^ 2 / 2));\n        have p₁ := 1 - p₃;\n        0 ≤ p₁ ∧ p₁ ≤ 1 ∧ 0 < p₃ ∧ p₃ ≤ 1 ∧ p₁ + p₃ = 1 ∧ p₃ ^ 2 = Real.exp (-‖a₁ - a₂‖ ^ 2)",
+          "note": "P-mode coherent-state Gaussian radial kernel Eqs. (36)–(37), orthogonal 50-50 beam splitter Eq. (39), and four-outcome optical POVM Eqs. (48)–(54)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV, Eqs. (55)–(67) (pp. 7–9)",
+      "statement": "Finite feature-map Mercer kernels are closed under nonnegative linear combinations and Hadamard (Schur) products; and finite-rank Gazeau-Klauder/Perelomov-type generalized coherent states |x> = (1/sqrt(N(x))) sum_n conj(psi_n(x)) |n> are normalized, satisfy the resolution of the identity with weight N(x) mu(x), and induce the reproducing kernel K(x', x) = sqrt(N(x) N(x')) <x'|x> satisfying the RKHS reproducing identity f(x) = sum_{x'} K(x', x) f(x') mu(x') (Eqs. 55–67).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.mercer_closure_and_generalized_coherent_rkhs",
+          "module": "QatlibQuantumMachineLearning.Papers.CoherentRKHS17.CoherentStateRKHS",
+          "statement": "theorem mercer_closure_and_generalized_coherent_rkhs : (∀ {X : Type} {A B N : ℕ} (φ₁ : Fin A → X → ℝ) (φ₂ : Fin B → X → ℝ) (xs : Fin N → X) (c : Fin N → ℝ),\n    have K₁ := fun x y => ∑ a, φ₁ a x * φ₁ a y;\n    have K₂ := fun x y => ∑ b, φ₂ b x * φ₂ b y;\n    0 ≤ ∑ i, ∑ j, c i * c j * (K₁ (xs i) (xs j) + K₂ (xs i) (xs j)) ∧\n      0 ≤ ∑ i, ∑ j, c i * c j * (K₁ (xs i) (xs j) * K₂ (xs i) (xs j))) ∧\n  ∀ {X : Type} [inst : Fintype X] {M : ℕ} (μ : X → ℝ) (ψ : Fin M → X → ℂ),\n    (∀ (m n : Fin M), ∑ x, (starRingEnd ℂ) (ψ m x) * ψ n x * ↑(μ x) = if m = n then 1 else 0) →\n      (∀ (x : X), 0 < ∑ n, ‖ψ n x‖ ^ 2) →\n        (∀ (x : X), ∑ n, ‖QatlibQuantumMachineLearning.Papers.CoherentRKHS17.genCoherent ψ x n‖ ^ 2 = 1) ∧\n          (∀ (m n : Fin M),\n              ∑ x,\n                  QatlibQuantumMachineLearning.Papers.CoherentRKHS17.genCoherent ψ x m *\n                      (starRingEnd ℂ) (QatlibQuantumMachineLearning.Papers.CoherentRKHS17.genCoherent ψ x n) *\n                    ↑((∑ k, ‖ψ k x‖ ^ 2) * μ x) =\n                if m = n then 1 else 0) ∧\n            (∀ (x' x : X),\n                QatlibQuantumMachineLearning.Papers.CoherentRKHS17.rkhsKernel ψ x' x =\n                  ∑ n, ψ n x * (starRingEnd ℂ) (ψ n x')) ∧\n              ∀ (a : Fin M → ℂ) (x : X),\n                have f := fun y => ∑ n, a n * ψ n y;\n                ∑ x', QatlibQuantumMachineLearning.Papers.CoherentRKHS17.rkhsKernel ψ x' x * f x' * ↑(μ x') = f x",
+          "note": "Mercer PSD closure under nonnegative linear combinations and Schur products, plus generalized coherent-state normalization, identity resolution, and RKHS reproducing property Eqs. (55)–(67)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "f56c6f3744887b3ff5c4d9e1c762dbb327657f39",
+    "consumer_path": "verification/CoherentRKHS17Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

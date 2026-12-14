@@ -1,0 +1,107 @@
+{
+  "track": "D01",
+  "arxiv_id": "2505.20337v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2505.20337v1",
+    "version": "v1",
+    "sha256": "59c73a2c3bd60df31a8c9b384b5ecfe0aa3b002662c2a61da8872456fc8d45b1"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Appendices B, C & F: Lemma B.6, Corollary C.11, Lemma F.1 (pp. 15, 22, 27)",
+      "statement": "Every d-dimensional probability spectrum satisfies 1/d <= sum p_i^2 <= 1 (Lemma F.1); Petz-Renyi-2 divergence D_2(rho||rho_I) = log_2(2^N purity) lies in [0, N] and vanishes iff purity = 2^{-N}; whenever L sigma^2 >= (N+2) ln 2 + 2 ln(1/eps), 1 + (2^N - 1) e^{-L sigma^2} <= (4 + eps^2)/4, sqrt(1 - 4/(4+eps^2)) = eps/sqrt(4+eps^2) <= eps/2 (Lemma B.6), and spectral Holder yields |Tr(H (E[rho] - rho_I))| <= eps for observables with eigenvalues in [-1, 1].",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DeepReup25.purity_divergence_bridge_and_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.DeepReup25.DeepReupload",
+          "statement": "theorem purity_divergence_bridge_and_threshold : (∀ {d : ℕ} (p : Fin d → ℝ),\n    0 < d → (∀ (i : Fin d), 0 ≤ p i) → ∑ i, p i = 1 → 1 / ↑d ≤ ∑ i, p i ^ 2 ∧ ∑ i, p i ^ 2 ≤ 1) ∧\n  (∀ (N : ℕ) (p : ℝ),\n      1 / 2 ^ N ≤ p →\n        p ≤ 1 →\n          0 ≤ QatlibQuantumMachineLearning.Papers.DeepReup25.petzRenyi2ToMixed N p ∧\n            QatlibQuantumMachineLearning.Papers.DeepReup25.petzRenyi2ToMixed N p ≤ ↑N ∧\n              (QatlibQuantumMachineLearning.Papers.DeepReup25.petzRenyi2ToMixed N p = 0 ↔ p = 1 / 2 ^ N)) ∧\n    (∀ (ε : ℝ), 0 < ε → √(1 - 4 / (4 + ε ^ 2)) = ε / √(4 + ε ^ 2) ∧ ε / √(4 + ε ^ 2) ≤ ε / 2) ∧\n      (∀ (N : ℕ) (ε σ2 L : ℝ),\n          0 < ε →\n            0 < σ2 →\n              (↑N + 2) * Real.log 2 + 2 * Real.log (1 / ε) ≤ L * σ2 →\n                1 + (2 ^ N - 1) * Real.exp (-(L * σ2)) ≤ (4 + ε ^ 2) / 4) ∧\n        ∀ {d : ℕ} (ε : ℝ) (a h : Fin d → ℝ), (∀ (i : Fin d), |h i| ≤ 1) → ∑ i, |a i| ≤ ε → |∑ i, h i * a i| ≤ ε",
+          "note": "Lemma F.1 spectral purity bounds, Petz-Renyi-2 range [0, N], Lemma B.6 square-root bridge, Corollary C.11 exponential threshold constant, and spectral Holder step."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.1 Theorem 3.1 & Appendix C: Lemmas C.3–C.9, Theorem C.10 (pp. 6, 18–22)",
+      "statement": "Single-qubit rotations R_z(x), R_y(x) obey the exact Pauli conjugation rules of Lemma C.3 / Eqs. (C.2)–(C.3); for Gaussian expectation factors A_i = e^{-sigma_i^2/2} <= e^{-sigma^2/2}, the 3x3 expected encoding transfer block T = T_z(mu_3,A_3) T_y(mu_2,A_2) T_z(mu_1,A_1) contracts Euclidean norm squared by at most c = e^{-sigma^2} (Lemma C.8); and across L layers interleaved with arbitrary norm-preserving orthogonal Pauli transfer blocks H_l, ||beta_circ||_2^2 <= e^{-L sigma^2} ||alpha_circ||_2^2, yielding D_2(E[rho]||rho_I) <= log_2(1 + (2^N - 1) e^{-L sigma^2}) (Theorem 3.1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DeepReup25.pauli_transfer_contraction_and_thm31",
+          "module": "QatlibQuantumMachineLearning.Papers.DeepReup25.DeepReupload",
+          "statement": "theorem pauli_transfer_contraction_and_thm31 : (∀ (x : ℝ),\n    QatlibQuantumMachineLearning.Papers.DeepReup25.rotZ x * QatlibQuantumMachineLearning.Papers.DeepReup25.pauliX *\n          (QatlibQuantumMachineLearning.Papers.DeepReup25.rotZ x).conjTranspose =\n        ↑(Real.cos x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliX +\n          ↑(Real.sin x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliY ∧\n      QatlibQuantumMachineLearning.Papers.DeepReup25.rotZ x * QatlibQuantumMachineLearning.Papers.DeepReup25.pauliY *\n            (QatlibQuantumMachineLearning.Papers.DeepReup25.rotZ x).conjTranspose =\n          -↑(Real.sin x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliX +\n            ↑(Real.cos x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliY ∧\n        QatlibQuantumMachineLearning.Papers.DeepReup25.rotY x * QatlibQuantumMachineLearning.Papers.DeepReup25.pauliZ *\n              (QatlibQuantumMachineLearning.Papers.DeepReup25.rotY x).conjTranspose =\n            ↑(Real.cos x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliZ +\n              ↑(Real.sin x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliX ∧\n          QatlibQuantumMachineLearning.Papers.DeepReup25.rotY x *\n                QatlibQuantumMachineLearning.Papers.DeepReup25.pauliX *\n              (QatlibQuantumMachineLearning.Papers.DeepReup25.rotY x).conjTranspose =\n            -↑(Real.sin x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliZ +\n              ↑(Real.cos x) • QatlibQuantumMachineLearning.Papers.DeepReup25.pauliX) ∧\n  (∀ (μ₁ μ₂ μ₃ A₁ A₂ A₃ c : ℝ) (v : Fin 3 → ℝ),\n      A₁ ^ 2 ≤ 1 →\n        A₂ ^ 2 ≤ c →\n          A₃ ^ 2 ≤ c →\n            c ≤ 1 →\n              QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq\n                  ((QatlibQuantumMachineLearning.Papers.DeepReup25.expBlockR μ₁ μ₂ μ₃ A₁ A₂ A₃).mulVec v) ≤\n                c * QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq v) ∧\n    ∀ {d : ℕ} (c : ℝ),\n      0 ≤ c →\n        ∀ (L : ℕ) (T H : Fin L → (Fin d → ℝ) → Fin d → ℝ) (α : Fin d → ℝ),\n          (∀ (l : Fin L) (v : Fin d → ℝ),\n              QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq (T l v) ≤\n                c * QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq v) →\n            (∀ (l : Fin L) (v : Fin d → ℝ),\n                QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq (H l v) =\n                  QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq v) →\n              QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq\n                  (List.foldl (fun v l => H l (T l v)) α (List.finRange L)) ≤\n                c ^ L * QatlibQuantumMachineLearning.Papers.DeepReup25.vecNormSq α",
+          "note": "Exact Lemma C.3 Pauli conjugation for R_z/R_y, Lemma C.8 3x3 expected transfer-block contraction ||T v||_2^2 <= c ||v||_2^2, and Theorem 3.1 / C.10 L-layer inductive decay."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.2 Theorem 3.2 & Appendix D: Lemmas D.4–D.5, Theorem D.6 (pp. 6, 23–26)",
+      "statement": "Single-qubit Pauli rotations satisfy 2|sin((phi_1 - phi_2)/2)| <= |phi_1 - phi_2| (Lemma D.4), giving approximation error <= 3 P L N * 2^{-q} <= delta when 2^q >= 3 P L N / delta (Theorem D.5). However (confirmed erratum e001), literal Theorem 3.2 / Theorem D.6 is FALSE: for N = 1, P = 2, H = sigma_z (h_I = 0), U_{p,l} = I, and i.i.d. x_{l,i} ~ N(0, sigma^2), the exact 9x9 two-copy Bloch transfer matrix proves E_x[h_2(x, I)] >= 1/3 - (1/2)(e^{-L sigma^2} + e^{-3 L sigma^2 / 2}), which exceeds eps for every eps in (0, 1/4] and every L >= (1/sigma^2)[3 ln 2 + 2 ln(1/eps)].",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DeepReup25.repeated_upload_approx_and_thm32_counterexample",
+          "module": "QatlibQuantumMachineLearning.Papers.DeepReup25.DeepReupload",
+          "statement": "theorem repeated_upload_approx_and_thm32_counterexample : (∀ (φ₁ φ₂ : ℝ), 2 * |Real.sin ((φ₁ - φ₂) / 2)| ≤ |φ₁ - φ₂|) ∧\n  (∀ (P L N q : ℕ) (δ : ℝ), 0 < δ → ↑(3 * P * L * N) ≤ δ * 2 ^ q → ↑(3 * P * L * N) / 2 ^ q ≤ δ) ∧\n    (∀ (s2 : ℝ) (L : ℕ),\n        0 < s2 →\n          1 / 3 - 1 / 2 * (Real.exp (-(↑L * s2)) + Real.exp (-(3 / 2 * (↑L * s2)))) ≤\n            QatlibQuantumMachineLearning.Papers.DeepReup25.repeatedTwoExpectedZ s2 L) ∧\n      ∀ (ε s2 : ℝ) (L : ℕ),\n        0 < ε →\n          ε ≤ 1 / 4 →\n            0 < s2 →\n              3 * Real.log 2 + 2 * Real.log (1 / ε) ≤ ↑L * s2 →\n                ε < |QatlibQuantumMachineLearning.Papers.DeepReup25.repeatedTwoExpectedZ s2 L - 0|",
+          "note": "Lemma D.4 / Theorem D.5 binary-digit approximation budget plus full machine-checked 9x9 two-copy Bloch transfer-matrix counterexample refuting literal Theorem 3.2 / D.6 (erratum e001)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 3.3 Proposition 3.3 & Appendix E Propositions E.1–E.2 (pp. 6, 26–27)",
+      "statement": "Whenever a model satisfies |E[h_S] - h_I| <= eps: (1) for binary classification with h_S in [0, 1] and h_I = 1/2, the prediction error R_C(h_S) = E[|1 - h_S|] satisfies |R_C(h_S) - 1/2| <= eps (Prop. E.1); (2) for regression with h_I = 0, R_L(h_S) = E[|f - h_S|] satisfies R_L(h_S) >= |E[f]| - eps >= E[f] - eps (Prop. E.2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DeepReup25.prediction_error_bounds_prop33",
+          "module": "QatlibQuantumMachineLearning.Papers.DeepReup25.DeepReupload",
+          "statement": "theorem prediction_error_bounds_prop33 : (∀ {M : ℕ} (w h : Fin M → ℝ) (ε : ℝ),\n    (∀ (m : Fin M), 0 ≤ w m) →\n      ∑ m, w m = 1 →\n        (∀ (m : Fin M), 0 ≤ h m ∧ h m ≤ 1) → |∑ m, w m * h m - 1 / 2| ≤ ε → |∑ m, w m * |1 - h m| - 1 / 2| ≤ ε) ∧\n  ∀ {M : ℕ} (w f h : Fin M → ℝ) (ε : ℝ),\n    (∀ (m : Fin M), 0 ≤ w m) →\n      |∑ m, w m * h m| ≤ ε → |∑ m, w m * f m| - ε ≤ ∑ m, w m * |f m - h m| ∧ ∑ m, w m * f m - ε ≤ ∑ m, w m * |f m - h m|",
+          "note": "Exact proofs of Proposition E.1 (binary classification error near 1/2) and Proposition E.2 (regression prediction error lower bound)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "2c6e7e87f3ab1b109834c811c3a1407e98de5902",
+    "consumer_path": "verification/DeepReup25Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem 3.2 (Theorem D.6) claims |E_x[h_P(x, theta)] - h_I| <= eps for arbitrary repetition count P >= 1 whenever L >= (1/sigma^2)[(N+2) ln 2 + 2 ln(1/eps)]. This is false already at N = 1, P = 2, H = sigma_z (h_I = 0), U_{p,l} = I, and i.i.d. x_{l,i} ~ N(0, sigma^2): E_x[h_2(x, I)] converges to 1/3 (Haar average of (O^2)_{zz} on SO(3)) and satisfies E_x[h_2(x, I)] >= 1/3 - (1/2)(e^{-L sigma^2} + e^{-3 L sigma^2 / 2}) > 1/4 >= eps for every eps in (0, 1/4] and every L meeting the depth threshold. The proof in App. D erroneously applies Corollary C.11 to H' = V_2^dag ... V_P^dag H V_P ... V_2 as if H' were data-independent, ignoring that V_2, ..., V_P are controlled on the auxiliary register holding the same encoded data x_tilde.",
+      "source": {
+        "locator": "Section 3.2 Theorem 3.2 & Appendix D Theorem D.6 (pp. 6, 25–26)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2505.20337v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked by repeated_upload_approx_and_thm32_counterexample via the exact symmetric PSD 9x9 two-copy Bloch transfer matrix M(sigma^2) = M_z M_y M_z, proving E_x[h_2(x, I)] >= 1/3 - (1/2)(e^{-L sigma^2} + e^{-3 L sigma^2 / 2}) and |E_x[h_2] - 0| > eps for all eps in (0, 1/4], sigma^2 > 0, and L sigma^2 >= 3 ln 2 + 2 ln(1/eps)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DeepReup25/DeepReupload.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DeepReup25.repeated_upload_approx_and_thm32_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

@@ -1,0 +1,64 @@
+{
+  "track": "A10",
+  "arxiv_id": "2508.12383v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2508.12383v2",
+    "version": "v2",
+    "sha256": "5f29e6371111748d6b7e1e79609532b6d88c19806d6304bc2bdfbd7320b8ac9a"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Appendix E, Eqs. (E4)–(E8) (PDF p. 13)",
+      "statement": "The single-spin Lindblad relaxation superoperator R[rho] with jump operators L_+ = sqrt((1-p)/(2T_1)) sigma_+, L_- = sqrt((1+p)/(2T_1)) sigma_-, L_z = sqrt(1/(2T_phi)) sigma_z satisfies Tr(R[rho]) = 0, fixes rho_eq = (1/2) diag(1+p, 1-p) (Eq. E7), drives longitudinal polarization at rate -1/T_1 toward p, and damps off-diagonal coherences at exact rate T_2^{-1} = (2T_1)^{-1} + T_phi^{-1} (Eq. E8), with exact exponential trajectories.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SpinQRC25.lindblad_relaxation_equilibrium_and_eqE8",
+          "module": "QatlibQuantumMachineLearning.Papers.SpinQRC25.SpinReservoirDynamics",
+          "statement": "theorem lindblad_relaxation_equilibrium_and_eqE8 : ∀ {T1 Tphi p : ℝ},\n  0 < T1 →\n    0 < Tphi →\n      -1 ≤ p →\n        p ≤ 1 →\n          (∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n              (QatlibQuantumMachineLearning.Papers.SpinQRC25.lindbladRelax T1 Tphi p ρ).trace = 0) ∧\n            QatlibQuantumMachineLearning.Papers.SpinQRC25.lindbladRelax T1 Tphi p\n                  (QatlibQuantumMachineLearning.Papers.SpinQRC25.rhoEq p) =\n                0 ∧\n              (∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n                  ρ 0 0 + ρ 1 1 = 1 →\n                    QatlibQuantumMachineLearning.Papers.SpinQRC25.lindbladRelax T1 Tphi p ρ 0 0 -\n                        QatlibQuantumMachineLearning.Papers.SpinQRC25.lindbladRelax T1 Tphi p ρ 1 1 =\n                      -↑T1⁻¹ * (ρ 0 0 - ρ 1 1 - ↑p)) ∧\n                (∀ (ρ : Matrix (Fin 2) (Fin 2) ℂ),\n                    QatlibQuantumMachineLearning.Papers.SpinQRC25.lindbladRelax T1 Tphi p ρ 0 1 =\n                        -↑(QatlibQuantumMachineLearning.Papers.SpinQRC25.invT2 T1 Tphi) * ρ 0 1 ∧\n                      QatlibQuantumMachineLearning.Papers.SpinQRC25.lindbladRelax T1 Tphi p ρ 1 0 =\n                        -↑(QatlibQuantumMachineLearning.Papers.SpinQRC25.invT2 T1 Tphi) * ρ 1 0) ∧\n                  ∀ (pz0 c0 t : ℝ),\n                    HasDerivAt (fun s => p + (pz0 - p) * Real.exp (-s / T1))\n                        (-(p + (pz0 - p) * Real.exp (-t / T1) - p) / T1) t ∧\n                      HasDerivAt\n                        (fun s => c0 * Real.exp (-s * QatlibQuantumMachineLearning.Papers.SpinQRC25.invT2 T1 Tphi))\n                        (-QatlibQuantumMachineLearning.Papers.SpinQRC25.invT2 T1 Tphi *\n                          (c0 * Real.exp (-t * QatlibQuantumMachineLearning.Papers.SpinQRC25.invT2 T1 Tphi)))\n                        t",
+          "note": "Exact trace preservation, Eq. (E7) equilibrium fixed point, longitudinal T_1 ODE, and derivation of Eq. (E8) T_2^{-1} = (2T_1)^{-1} + T_phi^{-1}."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Eq. (1) & Appendix I (PDF pp. 2, 18)",
+      "statement": "Under n-step relaxation evolution with tau > 0 and T_1, T_phi > 0, initial longitudinal and transverse state separations contract geometrically by exp(-n tau / T_1) < 1 and exp(-n tau / T_2) < 1 (fading memory), whereas purely unitary evolution rho -> U rho U^dagger preserves Hilbert-Schmidt distance identically so initial-state differences never decay.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SpinQRC25.fading_memory_contraction_vs_unitary_invariance",
+          "module": "QatlibQuantumMachineLearning.Papers.SpinQRC25.SpinReservoirDynamics",
+          "statement": "theorem fading_memory_contraction_vs_unitary_invariance : (∀ {T1 Tphi τ : ℝ},\n    0 < T1 →\n      0 < Tphi →\n        0 < τ →\n          ∀ (n : ℕ),\n            1 ≤ n →\n              ∀ (p pz1 pz2 c1 c2 : ℝ),\n                have r1 := Real.exp (-(↑n * τ) / T1);\n                have r2 := Real.exp (-(↑n * τ) * QatlibQuantumMachineLearning.Papers.SpinQRC25.invT2 T1 Tphi);\n                0 < r1 ∧\n                  r1 < 1 ∧\n                    0 < r2 ∧\n                      r2 < 1 ∧\n                        |p + (pz1 - p) * r1 - (p + (pz2 - p) * r1)| = r1 * |pz1 - pz2| ∧\n                          |c1 * r2 - c2 * r2| = r2 * |c1 - c2|) ∧\n  ∀ {d : ℕ} (U ρ σ : Matrix (Fin d) (Fin d) ℂ),\n    U.conjTranspose * U = 1 →\n      U * U.conjTranspose = 1 →\n        ((U * (ρ - σ) * U.conjTranspose).conjTranspose * (U * (ρ - σ) * U.conjTranspose)).trace =\n          ((ρ - σ).conjTranspose * (ρ - σ)).trace",
+          "note": "Geometric relaxation contraction vs. exact unitary Hilbert-Schmidt distance preservation (Appendix I)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix B, Eqs. (B1)–(B3) (PDF p. 10)",
+      "statement": "Time-multiplexed linear readout sum_j w_j Tr(U_j rho U_j^dagger O_j) + b equals Tr(rho sum_j w_j U_j^dagger O_j U_j) + b (Eq. B2); under the N-spin Ising Hamiltonian H = sum_i pi nu_i sigma_z^(i) + sum_{i<j} (pi/2) J_{ij} sigma_z^(i) sigma_z^(j), the spin-0 raising transition has exact energy shift -(2 pi nu_0 + pi sum_{n=1}^{N-1} (-1)^{q_n} J_{0,n}) across all 2^{N-1} spectator bitstrings (Eq. B3).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SpinQRC25.time_multiplexed_duality_and_ising_eqB3",
+          "module": "QatlibQuantumMachineLearning.Papers.SpinQRC25.SpinReservoirDynamics",
+          "statement": "theorem time_multiplexed_duality_and_ising_eqB3 : (∀ {d K : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) (U O : Fin K → Matrix (Fin d) (Fin d) ℂ) (w : Fin K → ℂ) (b : ℂ),\n    ∑ j, w j * (U j * ρ * (U j).conjTranspose * O j).trace + b =\n      (ρ * ∑ j, w j • ((U j).conjTranspose * O j * U j)).trace + b) ∧\n  (∀ {N : ℕ} (ν : Fin (N + 1) → ℝ) (J : Fin (N + 1) → Fin (N + 1) → ℝ) (q' : Fin N → Bool) (t : ℝ),\n      have ω :=\n        2 * Real.pi * ν 0 + Real.pi * ∑ n, QatlibQuantumMachineLearning.Papers.SpinQRC25.spinSign (q' n) * J 0 n.succ;\n      QatlibQuantumMachineLearning.Papers.SpinQRC25.isingEnergy ν J\n              (QatlibQuantumMachineLearning.Papers.SpinQRC25.consSpin true q') -\n            QatlibQuantumMachineLearning.Papers.SpinQRC25.isingEnergy ν J\n              (QatlibQuantumMachineLearning.Papers.SpinQRC25.consSpin false q') =\n          -ω ∧\n        Complex.exp\n              (Complex.I *\n                  ↑(QatlibQuantumMachineLearning.Papers.SpinQRC25.isingEnergy ν J\n                      (QatlibQuantumMachineLearning.Papers.SpinQRC25.consSpin true q')) *\n                ↑t) *\n            Complex.exp\n              (-Complex.I *\n                  ↑(QatlibQuantumMachineLearning.Papers.SpinQRC25.isingEnergy ν J\n                      (QatlibQuantumMachineLearning.Papers.SpinQRC25.consSpin false q')) *\n                ↑t) =\n          Complex.exp (-Complex.I * ↑ω * ↑t)) ∧\n    ∀ (N : ℕ), Fintype.card (Fin N → Bool) = 2 ^ N",
+          "note": "Exact Heisenberg readout duality Eq. (B2) and N-spin Ising transition-frequency formula with 2^{N-1} coherences (Eq. B3)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "9cea2b690bccb503169709e6113f6e7c69b02e8f",
+    "consumer_path": "verification/SpinQRC25Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

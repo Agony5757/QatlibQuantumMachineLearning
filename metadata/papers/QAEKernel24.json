@@ -1,0 +1,157 @@
+{
+  "id": "QAEKernel24",
+  "title": "Quadratic speed-ups in quantum kernelized binary classification",
+  "authors": [
+    "Jungyun Lee",
+    "Daniel K. Park"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2403.17453v1",
+  "arxiv_id": "2403.17453",
+  "doi": "10.48550/arXiv.2403.17453",
+  "cite_key": "QAEKernel24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2403.17453v1",
+    "version": "v1",
+    "sha256": "ffddf10c576242ac31ad12e08903585405ccae125daab6cacd2293575d092b85"
+  },
+  "summary": "Combines simplified quantum kernelized binary classifiers (SHC/SSC) with quantum amplitude estimation (QAE) to achieve a quadratic query speedup in classification margin. Formalizes the exact 2-qubit Clifford readout reduction CNOT (Z tensor Z) CNOT^dag = I tensor Z, simplified ancilla probabilities Pr(0) = (1+s)/2 and Pr(1) = (1-s)/2 with expectation <sigma_z^a> = s and exact tie-breaking threshold Pr(1) < 1/2 <-> s > 0 (Eqs. 15–18); the Brassard QAE worst-case error bound pi/N_q + pi^2/N_q^2 composed with nonzero margin Delta = |a - 1/2| > 0 ensuring exact classification preservation whenever N_q > 2 pi / Delta and N_q >= 2 pi (Eq. 13); and exact geometric oracle-call accounting for t-qubit QPE-based QAE (2^{t+1} - 2 Grover calls, 2^{t+1} - 1 including initial A, strictly below Table 1's 2^{t+1}) contrasted against Chebyshev Monte Carlo scaling 1/(4 delta Delta^2) while explicitly recording coherent (A, A^dag) access.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 5.1–5.2, Eqs. (15)–(18) (pp. 7–9)",
+      "statement": "The 2-qubit Clifford conjugation CNOT (Z tensor Z) CNOT^dag equals I tensor Z; for kernel score s = sum_m (-1)^{y_m} w_m k(x_m, x_tilde) in [-1, 1], ancilla probabilities Pr(0) = (1+s)/2 and Pr(1) = (1-s)/2 satisfy <sigma_z^a> = Pr(0) - Pr(1) = s and exact threshold equivalence Pr(1) < 1/2 <-> s > 0 (with Pr(1) = 1/2 <-> s = 0 mapped to class 1).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4 Eq. (13) & Section 5.2 (pp. 5, 8–9)",
+      "statement": "Brassard's QAE error bound 2 pi sqrt(a(1-a))/N_q + pi^2/N_q^2 is uniformly bounded by pi/N_q + pi^2/N_q^2 for all a in [0, 1] and N_q > 0; whenever classification margin Delta = |a - 1/2| > 0, choosing N_q > 2 pi / Delta and N_q >= 2 pi forces the QAE error strictly below Delta, preserving exact binary classification on both sides of 1/2.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 5.2 Table 1 (pp. 9–10)",
+      "statement": "For t-qubit QPE-based QAE, the total Grover iterations sum_{x<t} 2^x = 2^t - 1 yield exactly 2^{t+1} - 2 oracle (A, A^dag) calls in Grover powers and 2^{t+1} - 1 calls including initial state preparation A (both strictly below Table 1's 2^{t+1} upper bound), delivering O(1/Delta) coherent-oracle calls versus O(1/(delta Delta^2)) Monte Carlo forward-sampling calls via Chebyshev's variance bound a(1-a)/N_c <= 1/(4 N_c).",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "circuit",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact 2-qubit Clifford identity CNOT(Z x Z)CNOT^dag = I x Z, ancilla probabilities, <sigma_z^a> = s, and threshold/tie-breaking equivalence Eqs. (15)–(18)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification",
+      "claims": [
+        "c002"
+      ],
+      "note": "Worst-case Brassard QAE error bound pi/N_q + pi^2/N_q^2 and exact classification preservation for N_q > 2 pi / Delta, N_q >= 2 pi."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact geometric sum 2^t - 1, exact 2^{t+1} - 2 / 2^{t+1} - 1 vs Table 1 2^{t+1} oracle counts, and quadratic margin separation against Chebyshev Monte Carlo."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Clifford readout reduction, simplified QKC probabilities & threshold, QAE error-to-margin composition, and Table 1 geometric oracle-call & Chebyshev comparison (Eqs. 13, 15–18, Table 1).",
+      "boundary": "Proves all algebraic, probability, error-margin, and oracle-accounting theorems; Brassard's QPE spectral-tail probability 8/pi^2 is imported as the Eq. (13) interface premise, and numerical IQAE/MLAE simulations are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold",
+          "coverage": "full",
+          "note": "Exact Clifford identity, ancilla distribution, and threshold equivalence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification",
+          "coverage": "full",
+          "note": "Exact worst-case QAE bound and margin-preserving classification theorem."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
+          "coverage": "full",
+          "note": "Exact geometric oracle counts and Chebyshev variance separation."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Quadratic margin speedup O(1/Delta) coherent QAE queries vs O(1/Delta^2) Monte Carlo sampling (Sec. 4–5.2).",
+      "boundary": "Formalizes the exact non-asymptotic threshold inequalities establishing 1/Delta vs 1/(delta Delta^2) scaling; constant-factor IQAE/MLAE comparisons are empirical.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification",
+          "coverage": "full",
+          "note": "Exact N_q > 2 pi / Delta threshold."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
+          "coverage": "full",
+          "note": "Exact 1/Delta vs 1/(4 delta Delta^2) query comparison."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "2-qubit Clifford CNOT readout simplification (Sec. 5.1) and controlled-Q^2^x QPE oracle structure (Sec. 5.2 Table 1).",
+      "boundary": "Formalizes the exact 4x4 Clifford conjugation matrix identity and controlled-Grover call structure; full data-loading state-preparation circuit A and QFT gate compilation are abstracted.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold",
+          "coverage": "full",
+          "note": "Exact 4x4 matrix proof of CNOT(Z x Z)CNOT^dag = I x Z."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
+          "coverage": "restricted",
+          "note": "Exact controlled-Grover iteration schedule; QFT/state-prep circuit synthesis external."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Exact (A, A^dag) oracle query counts 2^{t+1} - 2 / 2^{t+1} - 1 vs Table 1's 2^{t+1}, and QAE vs Monte Carlo sample budgets (Sec. 5.2 Table 1).",
+      "boundary": "Proves exact query-count formulas and coherent-vs-sampling budget thresholds; hardware circuit depth and noisy simulation shot counts outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification",
+          "coverage": "full",
+          "note": "Exact N_q budget threshold in terms of margin Delta."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
+          "coverage": "full",
+          "note": "Exact Table 1 oracle counts and Chebyshev sample budget."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "59b19b5fb891d766a160f64406b6b16562d71f46"
+  }
+}

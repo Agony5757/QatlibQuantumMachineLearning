@@ -19463,6 +19463,54 @@
     "statement": "theorem trace_mul_submatrix_supported : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (j : I ↪ J) (E A : Matrix J J ℂ),\n  (∀ (x y : J), x ∉ Set.range ⇑j ∨ y ∉ Set.range ⇑j → A x y = 0) →\n    (E * A).trace = (E.submatrix ⇑j ⇑j * A.submatrix ⇑j ⇑j).trace",
     "statement_sha256": "b5786efc01f65b29be532134e0b83b56a4dabec2209b752c1e7f6674e1d506a8"
   },
+  "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold": {
+    "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/SimplifiedQAEClassifier.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
+    "note": "**Theorem 1 (Clifford `Z⊗Z → I⊗Z` Reduction, Eq. 17–18 Ancilla Probabilities & Threshold Rule)**:\n(i) `cnot01` is unitary (`cnot01 * cnot01ᴴ = 1`) and satisfies the exact Clifford conjugation\n    `cnot01 * zzOp * cnot01ᴴ = izOp` (reducing two-qubit `Z ⊗ Z` measurement to single-qubit `Z`);\n(ii) For normalized weights (`w_m ≥ 0`, `∑ w_m = 1`) and bounded kernels `|k_m| ≤ 1`:\n     - `|sqkcScore w y k| ≤ 1`;\n     - `sqkcProbZero s ∈ [0, 1]`, `sqkcProbOne s ∈ [0, 1]`, `sqkcProbZero s + sqkcProbOne s = 1`,\n       and `sqkcProbZero s - sqkcProbOne s = s` (Eq. 17);\n     - `sqkcProbOne s < 1 / 2 ↔ 0 < s`, `sqkcProbOne s = 1 / 2 ↔ s = 0`, and\n       `predictFromProbOne (sqkcProbOne s) = false ↔ 0 < s` (with `s = 0` assigned to class `1`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QAEKernel24"
+      }
+    ],
+    "statement": "theorem clifford_reduction_and_sqkc_threshold : (QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01 *\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01.conjTranspose =\n      1 ∧\n    QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01 * QatlibQuantumMachineLearning.Papers.QAEKernel24.zzOp *\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01.conjTranspose =\n      QatlibQuantumMachineLearning.Papers.QAEKernel24.izOp) ∧\n  ∀ {M : ℕ} (w k : Fin M → ℝ) (y : Fin M → Bool),\n    (∀ (m : Fin M), 0 ≤ w m) →\n      ∑ m, w m = 1 →\n        (∀ (m : Fin M), |k m| ≤ 1) →\n          have s := QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcScore w y k;\n          |s| ≤ 1 ∧\n            0 ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s ∧\n              QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s ≤ 1 ∧\n                0 ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s ∧\n                  QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s ≤ 1 ∧\n                    QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s +\n                          QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s =\n                        1 ∧\n                      QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s -\n                            QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s =\n                          s ∧\n                        (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s < 1 / 2 ↔ 0 < s) ∧\n                          (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s = 1 / 2 ↔ s = 0) ∧\n                            (QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne\n                                    (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s) =\n                                  false ↔\n                                0 < s) ∧\n                              QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne\n                                  (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne 0) =\n                                true",
+    "statement_sha256": "07a2372d37ab24761a48a3c493770a83d85ad26ebe71d4965efff077cf9aa7f3"
+  },
+  "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification": {
+    "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/SimplifiedQAEClassifier.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
+    "note": "**Theorem 2 (Worst-Case QAE Error Bound & Margin-Preserving Classification Guarantee)**:\n(i) For all `a ∈ [0, 1]` and `N_q > 0`, `√(a(1-a)) ≤ 1/2`, so\n    `qaeErrorBound a N_q ≤ Real.pi / N_q + Real.pi ^ 2 / N_q ^ 2`.\n(ii) **Margin Composition**: For any `a ∈ [0, 1]` with nonzero margin `Δ = |a - 1/2| > 0`,\n     whenever `N_q > 2 * Real.pi / Δ` and `N_q ≥ 2 * Real.pi`, we have `qaeErrorBound a N_q < Δ`;\n     consequently, every estimate `ã` satisfying `|ã - a| ≤ qaeErrorBound a N_q` predicts the exact\n     true class (`predictFromProbOne ã = predictFromProbOne a`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QAEKernel24"
+      }
+    ],
+    "statement": "theorem qae_error_bound_and_margin_classification : (∀ (a Nq : ℝ),\n    0 ≤ a →\n      a ≤ 1 →\n        0 < Nq →\n          √(a * (1 - a)) ≤ 1 / 2 ∧\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeErrorBound a Nq ≤ Real.pi / Nq + Real.pi ^ 2 / Nq ^ 2) ∧\n  ∀ (a a_hat Nq : ℝ),\n    0 ≤ a →\n      a ≤ 1 →\n        have Δ := |a - 1 / 2|;\n        0 < Δ →\n          2 * Real.pi / Δ < Nq →\n            2 * Real.pi ≤ Nq →\n              |a_hat - a| ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeErrorBound a Nq →\n                QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeErrorBound a Nq < Δ ∧\n                  QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne a_hat =\n                    QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne a",
+    "statement_sha256": "9792db51f97dbe04f095bb244fcb53a621b123905a44b22bbd4ef3a7bb4ee822"
+  },
+  "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling": {
+    "file": "QatlibQuantumMachineLearning/Papers/QAEKernel24/SimplifiedQAEClassifier.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
+    "note": "**Theorem 3 (Table 1 Oracle-Call Formulas & Quadratic Chebyshev vs. QAE Scaling)**:\n(i) For all `t : ℕ`, `qaeGroverCalls t = 2^t - 1`; for all `t ≥ 1`,\n    - `qaeGroverOracleCalls t = 2^(t + 1) - 2` (matching p. 9 literally);\n    - `qaeTotalOracleCalls t = 2^(t + 1) - 1` (accounting for the initial state-prep `A`);\n    - `qaeGroverOracleCalls t < qaeTotalOracleCalls t` and `qaeTotalOracleCalls t < 2^(t + 1)`\n      (confirming Table 1's `2^(t+1)` is a tight upper bound on both conventions).\n(ii) **Monte Carlo Chebyshev Baseline**: For a Bernoulli(`a`) empirical mean over `N_c ≥ 1` shots,\n     variance `a(1 - a) / N_c ≤ 1 / (4 N_c)`, so Chebyshev failure probability `≤ δ` at margin `Δ > 0`\n     holds once `N_c ≥ 1 / (4 δ Δ^2)`, scaling quadratically in `1 / Δ` compared to QAE's\n     `O(1 / Δ)` coherent `(A, A†)` queries (Theorem 2).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QAEKernel24"
+      }
+    ],
+    "statement": "theorem table1_oracle_counts_and_quadratic_scaling : (∀ (t : ℕ), QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeGroverCalls t = 2 ^ t - 1) ∧\n  (∀ (t : ℕ),\n      1 ≤ t →\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeGroverOracleCalls t = 2 ^ (t + 1) - 2 ∧\n          QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeTotalOracleCalls t = 2 ^ (t + 1) - 1 ∧\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeGroverOracleCalls t <\n                QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeTotalOracleCalls t ∧\n              QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeTotalOracleCalls t < 2 ^ (t + 1)) ∧\n    ∀ (a Δ δ Nc : ℝ), 0 ≤ a → a ≤ 1 → 0 < Δ → 0 < δ → 1 / (4 * δ * Δ ^ 2) ≤ Nc → a * (1 - a) / Nc / Δ ^ 2 ≤ δ",
+    "statement_sha256": "854e437a8570d62cbf30474f48bf083623f06ec20303f457f14db06c15261929"
+  },
   "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ancilla_reuse_channel_nonequivalence": {
     "file": "QatlibQuantumMachineLearning/Papers/QCNNArbDim24/ArbitraryDimQCNNResources.lean",
     "module": "QatlibQuantumMachineLearning.Papers.QCNNArbDim24.ArbitraryDimQCNNResources",

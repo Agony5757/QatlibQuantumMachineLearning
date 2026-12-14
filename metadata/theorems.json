@@ -12042,6 +12042,54 @@
     "statement": "theorem trace_pauliWord_mul : ∀ {n : ℕ} (u w : Fin n → Fin 4),\n  (Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord u * Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord w).trace =\n    if u = w then 2 ^ n else 0",
     "statement_sha256": "946589e7475d78a21eb4839c20bb038c1cd5ea2ad845de5d86ff5d618a1add3e"
   },
+  "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolarized_kernel_resolvent_and_domain_audit": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisyQKernel24/NoisyKernelPower.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower",
+    "note": "**Theorem 1 (Depolarized Kernel Deviation, Resolvent Identity & Eq. (20)/(22) Domain Audit `e001`)**:\n(i) For `p ∈ [0, 1]`, `D > 0`, and `k ∈ [0, 1]`, `depolKernel p D k - worstKernel D = (1 - p) * (k - 1 / D)`\n    and `|depolKernel p D k - worstKernel D| ≤ (1 - p) * (1 + 1 / D)`;\n(ii) Exact matrix resolvent identity: whenever `A * A_inv = 1` and `B * B_inv = 1`,\n     `A_inv - B_inv = A_inv * (B - A) * B_inv`;\n(iii) On the Neumann convergence domain `0 ≤ z < 1` (`λ > 0`):\n      - `0 ≤ z / λ ≤ (z / λ) / (1 - z)` (the direct PSD resolvent bound `z / λ` is unconditionally\n        valid and strictly tighter than Eq. 22's Neumann bound `(z / λ) / (1 - z)`);\n      - `0 ≤ eq20Wrapper λ z`, `eq20Wrapper λ 0 = 0`, and `z₁ ≤ z₂ → eq20Wrapper λ z₁ ≤ eq20Wrapper λ z₂`;\n(iv) **Confirmed Boundary Erratum `e001`**: at `z = 2, λ = 1` (violating the unstated `z < 1`\n     condition), `eq20Wrapper 1 2 < 0`, refuting validity of Eq. (20)/(22) without `z < 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "NoisyQKernel24"
+      }
+    ],
+    "statement": "theorem depolarized_kernel_resolvent_and_domain_audit : (∀ (p D k : ℝ),\n    0 ≤ p →\n      p ≤ 1 →\n        0 < D →\n          0 ≤ k →\n            k ≤ 1 →\n              QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolKernel p D k -\n                    QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstKernel D =\n                  (1 - p) * (k - 1 / D) ∧\n                |QatlibQuantumMachineLearning.Papers.NoisyQKernel24.depolKernel p D k -\n                      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstKernel D| ≤\n                  (1 - p) * (1 + 1 / D)) ∧\n  (∀ {n : ℕ} (A B A_inv B_inv : Matrix (Fin n) (Fin n) ℝ),\n      A_inv * A = 1 → B * B_inv = 1 → A_inv - B_inv = A_inv * (B - A) * B_inv) ∧\n    (∀ (lam z₁ z₂ : ℝ),\n        0 < lam →\n          0 ≤ z₁ →\n            z₁ ≤ z₂ →\n              z₂ < 1 →\n                z₁ / lam ≤ z₁ / lam / (1 - z₁) ∧\n                  0 ≤ QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam z₁ ∧\n                    QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam 0 = 0 ∧\n                      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam z₁ ≤\n                        QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper lam z₂) ∧\n      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.eq20Wrapper 1 2 < 0",
+    "statement_sha256": "d4390059da98ee50caa5fd85a6541df0f8ee86b4aaf838de2d74c5aaf0badaaa"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.lemmaE1_diagonal_audit_and_shot_budgets": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisyQKernel24/NoisyKernelPower.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower",
+    "note": "**Theorem 2 (Lemma E.1 Eq. E4 Diagonal Factor-2 Audit `e002` & Thm III.5 Shot Thresholds)**:\n(i) **Off-diagonal vs. Diagonal Square of `E^{(ij)}` (Confirmed Erratum `e002`)**:\n    - For `i ≠ j`, `(symElemE i j) * (symElemE i j) = (1 / 2 : ℝ) • (symElemE i i + symElemE j j)`\n      (matching Eq. E4);\n    - For `i = j`, `(symElemE i i) * (symElemE i i) = symElemE i i + symElemE i i`, whose `(i, i)`\n      entry is `4`, whereas Eq. (E4)'s `(1 / 2) • (symElemE i i + symElemE i i)` has `(i, i)` entry `2 ≠ 4`!\n(ii) **Bernoulli Entry Variance**: `k * (1 - k) / m ≤ 1 / (4 * m)` for `k ∈ [0, 1]` and `m > 0`.\n(iii) **Invertibility & Estimation Shot Budgets (Thm III.5 & Lemma E.1)**:\n      - Whenever `m ≥ (4 * n / λ^2) * log (n / δ₀)` (`n ≥ 1, λ > 0, 0 < δ₀ ≤ n`),\n        `(n : ℝ) * exp (-(λ^2 * m / (4 * n))) ≤ δ₀`;\n      - Whenever `m ≥ (n^2 / (2 * λ^2 * ε^2)) * log (4 * n^2 / δ)` (`n ≥ 1, λ > 0, ε > 0, 0 < δ ≤ 4 n^2`),\n        `(n / λ) * √(log (4 * n^2 / δ) / (2 * m)) ≤ ε`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "NoisyQKernel24"
+      }
+    ],
+    "statement": "theorem lemmaE1_diagonal_audit_and_shot_budgets : (∀ {n : ℕ} (i j : Fin n),\n    i ≠ j →\n      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i j *\n          QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i j =\n        (1 / 2) •\n          (QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i +\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE j j)) ∧\n  (∀ {n : ℕ} (i : Fin n),\n      QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i *\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i =\n          QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i +\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i ∧\n        (QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i *\n                QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i)\n              i i =\n            4 ∧\n          ((1 / 2) •\n                (QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i +\n                  QatlibQuantumMachineLearning.Papers.NoisyQKernel24.symElemE i i))\n              i i =\n            2) ∧\n    (∀ (k m : ℝ), 0 ≤ k → k ≤ 1 → 0 < m → k * (1 - k) / m ≤ 1 / (4 * m)) ∧\n      (∀ (n : ℕ) (lam δ₀ m : ℝ),\n          1 ≤ n →\n            0 < lam →\n              0 < δ₀ →\n                δ₀ ≤ ↑n → 4 * ↑n / lam ^ 2 * Real.log (↑n / δ₀) ≤ m → ↑n * Real.exp (-(lam ^ 2 * m / (4 * ↑n))) ≤ δ₀) ∧\n        ∀ (n : ℕ) (lam ε δ m : ℝ),\n          1 ≤ n →\n            0 < lam →\n              0 < ε →\n                0 < δ →\n                  δ ≤ 4 * ↑n ^ 2 →\n                    0 < m →\n                      ↑n ^ 2 / (2 * lam ^ 2 * ε ^ 2) * Real.log (4 * ↑n ^ 2 / δ) ≤ m →\n                        ↑n / lam * √(Real.log (4 * ↑n ^ 2 / δ) / (2 * m)) ≤ ε",
+    "statement_sha256": "9eb92e24e4881d9faae045d08250a6230a9c2fe8503240b87b840abcb084fe65"
+  },
+  "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.sherman_morrison_worst_hypothesis_and_balanced_labels": {
+    "file": "QatlibQuantumMachineLearning/Papers/NoisyQKernel24/NoisyKernelPower.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.NoisyQKernel24.NoisyKernelPower",
+    "note": "**Theorem 3 (Sherman-Morrison Inverse, Constant Worst Hypothesis `h̄`, Bound & Balanced Labels)**:\nFor `D > 0, λ > 0` and any training labels `y : Fin n → ℝ`:\n(i) `worstRegMat n D lam * worstRegInv n D lam = 1` (exact closed-form inverse of `K̄ + λ I`);\n(ii) `worstHypothesis D lam y = (∑ j : Fin n, y j) / (D * lam + (n : ℝ))` (strictly constant in `x`);\n(iii) If `∀ j, |y j| ≤ 1`, then `|worstHypothesis D lam y| ≤ (n : ℝ) / (D * lam + (n : ℝ))`;\n(iv) For balanced labels `∑ j, y j = 0` (Def. III.3 / Cor. III.4), `worstHypothesis D lam y = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "NoisyQKernel24"
+      }
+    ],
+    "statement": "theorem sherman_morrison_worst_hypothesis_and_balanced_labels : (∀ (n : ℕ) (D lam : ℝ),\n    0 < D →\n      0 < lam →\n        QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstRegMat n D lam *\n            QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstRegInv n D lam =\n          1) ∧\n  (∀ {n : ℕ} (D lam : ℝ) (y : Fin n → ℝ),\n      0 < D →\n        0 < lam →\n          QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstHypothesis D lam y = (∑ j, y j) / (D * lam + ↑n)) ∧\n    (∀ {n : ℕ} (D lam : ℝ) (y : Fin n → ℝ),\n        0 < D →\n          0 < lam →\n            (∀ (j : Fin n), |y j| ≤ 1) →\n              |QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstHypothesis D lam y| ≤ ↑n / (D * lam + ↑n)) ∧\n      ∀ {n : ℕ} (D lam : ℝ) (y : Fin n → ℝ),\n        0 < D → 0 < lam → ∑ j, y j = 0 → QatlibQuantumMachineLearning.Papers.NoisyQKernel24.worstHypothesis D lam y = 0",
+    "statement_sha256": "a97103811e53008c2db9d6e1b14a07fc133f3eaa75794c61ed99033643ecb60a"
+  },
   "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerExample.all_locations_suppressed": {
     "file": "QatlibQuantumMachineLearning/Papers/NonUnitalBP24/LateLayerCounterexample.lean",
     "module": "QatlibQuantumMachineLearning.Papers.NonUnitalBP24.LateLayerCounterexample",

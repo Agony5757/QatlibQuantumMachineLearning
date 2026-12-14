@@ -1,0 +1,166 @@
+{
+  "id": "TailorKernel20",
+  "title": "Quantum classifier with tailored quantum kernel",
+  "authors": [
+    "Carsten Blank",
+    "Daniel K. Park",
+    "June-Koo Kevin Rhee",
+    "Francesco Petruccione"
+  ],
+  "year": "2020",
+  "venue": "arXiv:1909.02611v2",
+  "arxiv_id": "1909.02611",
+  "doi": "10.48550/arXiv.1909.02611",
+  "cite_key": "TailorKernel20",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/1909.02611v2",
+    "version": "v2",
+    "sha256": "3c7316b412e89d2f9b05bd6bb2439f14b3697b37b160349f94a5f18032b311a2"
+  },
+  "summary": "Introduces a distance-based quantum classifier computing arbitrary-power weighted fidelity sums via an n-copy swap-test circuit and single-qubit measurements. Formalizes post-selected swap-test probabilities, exact expectation <sigma_z^(a) sigma_z^(l)> = sum_m w_m (-1)^{y_m} |<x_tilde|x_m>|^{2n} (Eqs. 5–7), sign preservation under Pauli noise (1 - 2p) for p < 1/2 (Eqs. 8–9), exact Helstrom-operator trace equivalence at n = 1 (Eq. 10), an audit of Eqs. (11)–(13) uncovering confirmed erratum e001 (the literal printed Eq. 11 states yield purely real overlaps and non-zero Hadamard expectation 1/sqrt(2) at theta = 0, whereas shifting |x_tilde> by global phase i restores zero Hadamard expectation while leaving swap-test fidelities invariant), and exact p. 5 quantum-forking qubit, Toffoli, and CNOT resource formulas.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section II, Eqs. (2)–(10) (pp. 2–4)",
+      "statement": "For normalized weights sum_m w_m = 1, the n-copy swap-test classifier yields ancilla-0/1 probabilities summing to 1 and exact joint expectation <sigma_z^(a) sigma_z^(l)> = sum_m w_m (-1)^{y_m} |<x_tilde|x_m>|^{2n} (Eqs. 5–7); single-qubit Pauli noise with rate p < 1/2 rescales the expectation by 1 - 2p > 0 preserving its sign (Eqs. 8–9); and at n = 1 the classifier equals the Helstrom-operator trace Re Tr(H_op |x_tilde><x_tilde|) (Eq. 10).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II, Eqs. (11)–(13) (p. 4)",
+      "statement": "Under the literal printed Eq. (11) states |x_1>, |x_2>, |x_tilde(theta)>, inner products are purely real (cos(theta/2 + pi/4), sin(theta/2 + pi/4)) giving non-zero Hadamard expectation 1/sqrt(2) at theta = 0 (confirmed erratum e001 against Eq. 13); shifting |x_tilde(theta)> by global phase i leaves swap-test fidelities invariant while making both overlaps purely imaginary so Hadamard expectation vanishes identically for all theta and weights w.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section II, p. 5 (quantum-forking resource accounting)",
+      "statement": "The quantum-forking n-copy swap-test circuit requires n(M+2) logN + 2 logM + M + 1 qubits, n(M+1) logN + M(2 logM - 1) Toffoli gates, and 2(n(M+1) logN + M) CNOT gates, reproducing all three printed n = 1 examples ((M=16,N=8)->(79,163,134), (M=16,N=16)->(97,180,168), (M=32,N=8)->(145,387,262)) and yielding 8n(M+1)logN + 12M logM - 4M total CNOTs after standard 6-CNOT Toffoli decomposition.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.eq11_eq13_phase_audit_and_separation",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact inner-product audit of literal Eq. (11) witnessing erratum e001 against Eq. (13), plus global-phase-shifted proof of the intended Hadamard-vs-swap-test separation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.quantum_forking_resource_counts",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact verification of all three p. 5 resource examples and general CNOT-after-Toffoli-expansion resource identity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.swap_post_selection_pauli_robustness_and_helstrom",
+      "claims": [
+        "c001"
+      ],
+      "note": "Exact n-copy swap-test probabilities, joint expectation Eqs. (5)–(7), Pauli-noise sign preservation Eqs. (8)–(9), and n = 1 Helstrom trace equivalence Eq. (10)."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Eq. (13) claims the Hadamard classifier expectation vanishes identically for the printed Eq. (11) states |x_1>=(|0>+i|1>)/sqrt(2), |x_2>=(|0>-i|1>)/sqrt(2), |x_tilde>=cos(theta/2)|0>-i sin(theta/2)|1>, whereas their actual overlaps <x_tilde|x_1>=cos(theta/2+pi/4) and <x_tilde|x_2>=sin(theta/2+pi/4) are purely real (giving Hadamard expectation 1/sqrt(2) != 0 at theta=0, w=(1,0)); an additional global phase i on |x_tilde> is required to make the overlaps purely imaginary.",
+      "source": {
+        "locator": "Section II, Eqs. (11)–(13) (p. 4)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/1909.02611v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Machine-checked by eq11_eq13_phase_audit_and_separation: literal Eq. (11) gives hadamardExpect ![1,0] ![false,true] ![exX1,exX2] (exTest 0) = 1/sqrt(2) != 0, while exTestPhased = i * exTest restores identically zero Hadamard expectation and preserves exact swap-test fidelities."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/TailorKernel20/TailoredSwapKernel.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.eq11_eq13_phase_audit_and_separation"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Tailored n-copy swap-test classifier expectation, Pauli-noise sign preservation, Helstrom equivalence, Eq. (11)–(13) phase audit, and quantum-forking resource identities.",
+      "boundary": "Proves all analytical equations (2)–(13) and p. 5 resource identities; IBM Q hardware benchmark runs in Section III remain empirical and external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.eq11_eq13_phase_audit_and_separation",
+          "coverage": "full",
+          "note": "Machine-checked erratum e001 witness and corrected global-phase separation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.quantum_forking_resource_counts",
+          "coverage": "full",
+          "note": "Exact verification of p. 5 formulas and all three concrete examples."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.swap_post_selection_pauli_robustness_and_helstrom",
+          "coverage": "full",
+          "note": "Exact algebraic proofs of Eqs. (5)–(10)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper presents exact finite-(n, M, N) gate/qubit counts and notes constant measurement repetitions in M without proving formal asymptotic complexity theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "n-copy controlled-SWAP test architecture, two-qubit joint Pauli-Z readout, and Hadamard vs. swap-test phase sensitivity.",
+      "boundary": "Formalizes exact swap-test measurement expectations, Helstrom operator trace equivalence, and single-qubit phase-sensitivity circuits; full multi-register QRAM/state-preparation compilation of the input superposition is outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.eq11_eq13_phase_audit_and_separation",
+          "coverage": "full",
+          "note": "Exact single-qubit phase-sensitivity audit and repaired witness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.swap_post_selection_pauli_robustness_and_helstrom",
+          "coverage": "restricted",
+          "note": "Exact readout expectation and Helstrom trace; input-state preparation circuit external."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Exact qubit, Toffoli, and CNOT counts for quantum-forking n-copy swap-test classification (p. 5).",
+      "boundary": "Exact closed-form resource counts and all three printed p. 5 instances verified; finite-shot estimation variance for noisy hardware runs is outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TailorKernel20.quantum_forking_resource_counts",
+          "coverage": "full",
+          "note": "Exact formulas, all three p. 5 tables/examples, and expanded CNOT count."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "c9625ed52e38b6ae60f0f55727265eb98a230e4e"
+  }
+}

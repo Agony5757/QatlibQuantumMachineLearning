@@ -1,7 +1,7 @@
 module
 
-public import Qatlib.Foundations.FiniteStats.BornEstimator.IndependentShots
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.Statistics.FiniteStats.BornEstimator.IndependentShots
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith

@@ -2,7 +2,7 @@ module
 
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotConfidence
 public import QatlibQuantumMachineLearning.Papers.KernelAccuracy.PilotFraction
-public import Qatlib.Concepts.PauliClifford.PauliBasis
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliBasis
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.FieldSimp

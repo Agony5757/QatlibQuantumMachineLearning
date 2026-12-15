@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 
 /-!
 # A finite boundary case for the coupon formula

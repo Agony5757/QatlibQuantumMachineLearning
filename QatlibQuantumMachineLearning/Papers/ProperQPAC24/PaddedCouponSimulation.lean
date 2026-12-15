@@ -3,8 +3,8 @@ module
 public import QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponCounting
 public import QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponCompare
 public import QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedFourierEnsemble
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.PhyslibBridge
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.FinitePOVMTraceDistance
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.PhyslibBridge
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 

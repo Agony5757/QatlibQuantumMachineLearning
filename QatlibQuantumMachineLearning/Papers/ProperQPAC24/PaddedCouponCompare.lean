@@ -1,8 +1,8 @@
 module
 
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.MixedFidelity
-public import Qatlib.Concepts.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
-public import Qatlib.Foundations.PureStateMath.Reflection.Basic
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.MixedFidelity
+public import Qatlib.Concepts.Information.States.MixedFidelity.FidelityMetric.ChannelHelpers.RankOneTraceNormEquality
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring

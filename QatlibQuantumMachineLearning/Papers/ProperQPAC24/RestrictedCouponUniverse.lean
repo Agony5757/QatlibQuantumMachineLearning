@@ -1,7 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Papers.ProperQPAC24.PaddedCouponLearner
-public import Qatlib.Foundations.PPTMatrix.OperatorCones.ForMathlib.PseudoInverse
+public import Qatlib.Foundations.Information.Entropy.PPTMatrix.OperatorCones.ForMathlib.PseudoInverse
 
 /-!
 # Restricting the coupon universe in Theorem 1.4

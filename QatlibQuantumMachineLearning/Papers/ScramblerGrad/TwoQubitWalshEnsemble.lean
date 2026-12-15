@@ -2,7 +2,7 @@ module
 
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.FlatUnitaryGradient
 public import QatlibQuantumMachineLearning.Papers.ScramblerGrad.DensityTwirl
-import Qatlib.Foundations.MatrixAlgebra.PhaseUnitary
+import Qatlib.Foundations.Operator.Matrices.MatrixAlgebra.PhaseUnitary
 
 /-! The finite two-qubit Walsh ensemble used in the Appendix F counterexample. -/
 

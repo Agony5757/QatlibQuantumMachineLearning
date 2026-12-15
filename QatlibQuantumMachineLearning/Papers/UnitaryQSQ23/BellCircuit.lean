@@ -1,7 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.LocalTest
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring

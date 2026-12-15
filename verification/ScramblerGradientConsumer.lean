@@ -2,7 +2,7 @@ module
 
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
-import Qatlib.Concepts.ChannelTheory.TwirlChannel
+import Qatlib.Concepts.Information.Channels.ChannelTheory.TwirlChannel
 import QatlibQuantumMachineLearning.Papers.ScramblerGrad.MeanGradient
 
 open Qatlib.Concepts.ChannelTheory.Stinespring

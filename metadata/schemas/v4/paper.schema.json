@@ -193,6 +193,11 @@
           "pattern": "^[^\\s]+$",
           "type": "string"
         },
+        "next_file": {
+          "description": "Relocated evidence file. The current review still refers to file.",
+          "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)/(Concepts|Foundations)(/[A-Z][A-Za-z0-9_]*){3,}\\.lean$",
+          "type": "string"
+        },
         "note": {
           "minLength": 1,
           "type": "string"
@@ -205,7 +210,7 @@
     },
     "erratum": {
       "additionalProperties": false,
-      "description": "A confirmed defect, boundary or counterexample in the fixed source, together with its verified propagation and repair state. Errata are active paper-level data; Zoo crosswalks and historical calibration snapshots are read-only research archives and never enter this structure.",
+      "description": "A finding about a defect, boundary or counterexample in the fixed source, with its assessment, affected claims and any verified propagation or repair.",
       "properties": {
         "assessment": {
           "additionalProperties": false,
@@ -266,6 +271,11 @@
               "fqn": {
                 "description": "Lean declaration realizing the counterexample, boundary or correction.",
                 "pattern": "^[^\\s]+$",
+                "type": "string"
+              },
+              "next_file": {
+                "description": "Relocated evidence file. The current review still refers to file.",
+                "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)/(Concepts|Foundations)(/[A-Z][A-Za-z0-9_]*){3,}\\.lean$",
                 "type": "string"
               }
             },
@@ -571,7 +581,7 @@
           }
         }
       ],
-      "description": "Per-paper declaration → original claim set. A nonempty set references c-keys. A confirmed empty set requires an s-key. Unresolved mappings are migration work items, not v4 records.",
+      "description": "A declaration bound to this paper's original claims by c-key. If the declaration has no corresponding source claim, use an empty claims array and identify the supplemental result by s-key.",
       "properties": {
         "claims": {
           "items": {

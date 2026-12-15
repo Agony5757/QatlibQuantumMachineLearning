@@ -27811,6 +27811,54 @@
     "statement": "theorem stationary_readout_decisions_and_3input_nonconvexity : (∀ (γ_1 γ_2 : ℝ),\n    0 ≤ γ_1 →\n      γ_1 ≤ Real.pi / 2 →\n        0 ≤ γ_2 →\n          γ_2 ≤ Real.pi / 2 →\n            0 < Real.sin γ_1 ^ 2 + Real.sin γ_2 ^ 2 →\n              have z_ss := (Real.sin γ_1 ^ 2 - Real.sin γ_2 ^ 2) / (Real.sin γ_1 ^ 2 + Real.sin γ_2 ^ 2);\n              0 ≤ z_ss ↔ γ_2 ≤ γ_1) ∧\n  (∀ (θ_1 θ_2 : ℝ),\n      0 ≤ θ_1 →\n        θ_1 ≤ Real.pi →\n          0 ≤ θ_2 →\n            θ_2 ≤ Real.pi →\n              (Real.cos θ_1 + Real.cos θ_2) / 2 = Real.cos ((θ_1 + θ_2) / 2) * Real.cos ((θ_1 - θ_2) / 2) ∧\n                (0 ≤ (Real.cos θ_1 + Real.cos θ_2) / 2 ↔ θ_1 + θ_2 ≤ Real.pi)) ∧\n    ((Real.cos 0 + Real.cos (3 * Real.pi / 4) + Real.cos (3 * Real.pi / 4)) / 3 < 0 ∧\n        (Real.cos (3 * Real.pi / 4) + Real.cos 0 + Real.cos (3 * Real.pi / 4)) / 3 < 0 ∧\n          0 < (Real.cos (3 * Real.pi / 8) + Real.cos (3 * Real.pi / 8) + Real.cos (3 * Real.pi / 4)) / 3) ∧\n      ∀ {N : ℕ} (q γ z_R : Fin N → ℝ),\n        ∀ ε < 1,\n          (QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ fun i => (1 - ε) * z_R i) =\n              (1 - ε) * QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R ∧\n            ((0 ≤ QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ fun i => (1 - ε) * z_R i) ↔\n              0 ≤ QatlibQuantumMachineLearning.Papers.SteadyQClass19.steadyMag q γ z_R)",
     "statement_sha256": "4b22164efef1347582f5b29b76c0b513a7cb3f02208c7b12927eda6eb79c548c"
   },
+  "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.query_conventions_and_speedup_audit": {
+    "file": "QatlibQuantumMachineLearning/Papers/SubsampleQKA24/SubsamplingQKA.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.SubsamplingQKA",
+    "note": "**Theorem 2 (Entry-Convention Identities, Speed-Up Thresholds & Final-Kernel Boundary Audit `e001`)**:\n(i) Exact ordering across conventions for every `n : ℕ`:\n    `matrixQueries .symOffDiag n ≤ matrixQueries .symDiag n ≤ matrixQueries .full n`, and\n    `2 * matrixQueries .symOffDiag n = n * (n - 1)`, `2 * matrixQueries .symDiag n = n * (n + 1)`.\n(ii) **Training-loop-only speed-up (paper p. 4)**: for any `conv` with `matrixQueries conv k > 0`, `s > 0`,\n     `subLoopQueries conv k s T' < fullTrainQueries conv m T ↔\n      (T' : ℝ) < ((matrixQueries conv m : ℝ) / ((s : ℝ) * (matrixQueries conv k : ℝ))) * (T : ℝ)`\n     (specializing under `.full` to `T' < (m^2 / (s k^2)) T`).\n(iii) **End-to-end speed-up charging final `K_f(θ_opt)` consistently (Fig. 1B, erratum `e001`)**:\n      For `T ≥ 1`, `s > 0`, `matrixQueries conv k > 0`:\n      `subEndToEndQueries conv m k s T' < fullTrainQueries conv m T ↔\n       (T' : ℝ) < ((matrixQueries conv m : ℝ) / ((s : ℝ) * (matrixQueries conv k : ℝ))) * ((T - 1 : ℕ) : ℝ)`.\n      In particular, at `T = 1` (e.g. `m = 10, k = 2, s = 1, T' = 1`), the paper's uncharged bound\n      `subLoopQueries .full 2 1 1 = 4 < 100 = fullTrainQueries .full 10 1` holds, yet end-to-end\n      `subEndToEndQueries .full 10 2 1 1 = 104 > 100` is strictly MORE expensive (confirmed\n      boundary erratum `e001`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "SubsampleQKA24"
+      }
+    ],
+    "statement": "theorem query_conventions_and_speedup_audit : (∀ (n : ℕ),\n    QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symOffDiag n ≤\n        QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symDiag n ∧\n      QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symDiag n ≤\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full n ∧\n        2 *\n              QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n                QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symOffDiag n =\n            n * (n - 1) ∧\n          2 *\n              QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n                QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symDiag n =\n            n * (n + 1)) ∧\n  (∀ (conv : QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention) (m k s T T' : ℕ),\n      0 < s →\n        0 < QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k →\n          (QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subLoopQueries conv k s T' <\n              QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries conv m T ↔\n            ↑T' <\n              ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv m) /\n                  (↑s * ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k)) *\n                ↑T)) ∧\n    (∀ (conv : QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention) (m k s T T' : ℕ),\n        1 ≤ T →\n          0 < s →\n            0 < QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k →\n              (QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subEndToEndQueries conv m k s T' <\n                  QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries conv m T ↔\n                ↑T' <\n                  ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv m) /\n                      (↑s * ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k)) *\n                    ↑(T - 1))) ∧\n      QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subLoopQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 2 1 1 <\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 10 1 ∧\n        QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 10 1 <\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subEndToEndQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 10 2 1 1",
+    "statement_sha256": "ef5b35add405b4d14ebc37ee60c03beefe190f38a309b32446fa6d923f6fd4a5"
+  },
+  "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subsample_averaging_variance_and_l1_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/SubsampleQKA24/SubsamplingQKA.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.SubsamplingQKA",
+    "note": "**Theorem 3 (Sub-Sample Averaging `σ_k / √s` Error Bound & Full-Sample Zero-Variance Limit, p. 3)**:\n(i) For any finite weighted expectation `E[X] = ∑_ω p(ω) X(ω)` (`p ≥ 0, ∑ p = 1`) and any\n    centered error variable `ε_s` with second moment `E[ε_s^2] ≤ σ_k^2 / s` (`s ≥ 1, σ_k ≥ 0`),\n    Cauchy-Schwarz yields `E[|ε_s|] ≤ σ_k / √s`;\n(ii) For `s ≥ 1` uncorrelated zero-mean samples `X_1, ..., X_s` each of variance `σ_k^2`\n     (zero cross-covariances `∑_{r ≠ r'} Cov(X_r, X_{r'}) = 0`), the sample mean `(1/s) ∑_r X_r`\n     has exact variance `σ_k^2 / s`;\n(iii) Full-sample limit (`k = m`, deterministic single realization): when `X(ω) = μ` is constant,\n      the variance is identically `0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "SubsampleQKA24"
+      }
+    ],
+    "statement": "theorem subsample_averaging_variance_and_l1_bound : (∀ {Ω : Type} [inst : Fintype Ω] (p e : Ω → ℝ) (σk : ℝ) (s : ℕ),\n    (∀ (ω : Ω), 0 ≤ p ω) →\n      ∑ ω, p ω = 1 → 0 ≤ σk → 0 < s → ∑ ω, p ω * e ω ^ 2 ≤ σk ^ 2 / ↑s → ∑ ω, p ω * |e ω| ≤ σk / √↑s) ∧\n  (∀ {Ω : Type} [inst : Fintype Ω] (p : Ω → ℝ) (s : ℕ) (X : Fin s → Ω → ℝ) (σk : ℝ),\n      0 < s →\n        (∀ (r : Fin s), ∑ ω, p ω * X r ω ^ 2 = σk ^ 2) →\n          (∀ (r₁ r₂ : Fin s), r₁ ≠ r₂ → ∑ ω, p ω * (X r₁ ω * X r₂ ω) = 0) →\n            ∑ ω, p ω * ((∑ r, X r ω) / ↑s) ^ 2 = σk ^ 2 / ↑s) ∧\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Ω → ℝ) (μ : ℝ), ∑ ω, p ω * (μ - μ) ^ 2 = 0",
+    "statement_sha256": "bb0a7345005a66f4e85a29a0f5267f9097216d6ad2f4528a709e4fd7c369cc5b"
+  },
+  "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subset_kta_bound_and_ratio_distinction": {
+    "file": "QatlibQuantumMachineLearning/Papers/SubsampleQKA24/SubsamplingQKA.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.SubsamplingQKA",
+    "note": "**Theorem 1 (Safe Subset KTA Bound `|TA| ≤ 1` & Mean-of-Ratios vs. Ratio-of-Means Witness)**:\n(i) For any subset size `k : ℕ`, any real kernel matrix `K : Fin k → Fin k → ℝ`, and binary labels\n    `y : Fin k → ℝ` satisfying `∀ i, (y i)^2 = 1`, `|subsetKTA K y| ≤ 1`;\n(ii) Mean of subset alignment ratios differs from the ratio of pooled means: for two subsets with\n     `(N₁, D₁) = (2, 2)` and `(N₂, D₂) = (1, 4)`, `(1/2)(N₁/D₁ + N₂/D₂) = 5/8 ≠ 1/2 = (N₁+N₂)/(D₁+D₂)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "SubsampleQKA24"
+      }
+    ],
+    "statement": "theorem subset_kta_bound_and_ratio_distinction : (∀ {k : ℕ} (K : Fin k → Fin k → ℝ) (y : Fin k → ℝ),\n    (∀ (i : Fin k), y i ^ 2 = 1) → |QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subsetKTA K y| ≤ 1) ∧\n  1 / 2 * (2 / 2 + 1 / 4) = 5 / 8 ∧ (2 + 1) / (2 + 4) = 1 / 2 ∧ 5 / 8 ≠ 1 / 2",
+    "statement_sha256": "07b098c9c4d12f037a62e7925edb0d68a3e08b9dd87b5b8f144bce9b0d2e76fa"
+  },
   "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.alg2_hamiltonian_energy_parameter_shift": {
     "file": "QatlibQuantumMachineLearning/Papers/SupercondDQNN22/BackpropAndLossGradients.lean",
     "module": "QatlibQuantumMachineLearning.Papers.SupercondDQNN22.BackpropAndLossGradients",

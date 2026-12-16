@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Papers.NoisyLearn26.MainResults.LearningTree
+public import QatlibQuantumMachineLearning.Papers.NoisyLearn26.MainResults.LearningTree
 public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 import QatlibQuantumMachineLearning.Concepts.Probability.PositiveDeficit
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset

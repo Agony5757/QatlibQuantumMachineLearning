@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Papers.RiemCircuit26.ShiftRules.GradientCoefficient
+public import QatlibQuantumMachineLearning.Papers.RiemCircuit26.ShiftRules.GradientCoefficient
 
 set_option autoImplicit false
 

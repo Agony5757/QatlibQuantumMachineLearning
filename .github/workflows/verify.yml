@@ -5,6 +5,8 @@ on:
     paths:
       - 'metadata/**'
       - 'workflow/baseline.json'
+      - 'workflow/qatlib-transfer/**'
+      - 'scripts/verify_transfer.py'
       - 'scripts/check_metadata.py'
       - 'scripts/export_metadata.py'
       - 'scripts/metadata.py'
@@ -28,10 +30,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        timeout-minutes: 5
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1'
+          GIT_HTTP_LOW_SPEED_TIME: '45'
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Read the pinned Metadata schema and validator
         uses: actions/checkout@v7
+        timeout-minutes: 5
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1'
+          GIT_HTTP_LOW_SPEED_TIME: '45'
         with:
           repository: quantum-atlas-ai/qatlib-metadata
           ref: 4709aa5d37669c7c8e576c5c52600793329d10d6

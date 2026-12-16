@@ -11,7 +11,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        timeout-minutes: 5
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1'
+          GIT_HTTP_LOW_SPEED_TIME: '45'
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Retrieve every frozen PDF in an empty directory
         run: |

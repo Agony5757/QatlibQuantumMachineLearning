@@ -7,7 +7,7 @@ import re
 import subprocess
 import tomllib
 
-PIN = "45bde4085356ecb88785aa20a26862a49f091875"
+PIN = "4a3384dd3613871b84221339a872183e20db77c6"
 URL = "https://github.com/quantum-atlas-ai/qatlib.git"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 # Canonical Qatlib upstream packages, excluding only the local inherited flag.
@@ -31,6 +31,17 @@ def check_lock(root, folder=Path(".")):
     require((folder / "lean-toolchain").read_text().strip() == TOOLCHAIN, "toolchain mismatch")
     config = tomllib.loads((folder / "lakefile.toml").read_text())
     require(config["name"] == root, "wrong package name")
+    baseline = json.loads((folder / "workflow/baseline.json").read_text())
+    require(baseline["qatlib"] == PIN and baseline.get("lean", TOOLCHAIN) == TOOLCHAIN,
+            "metadata baseline drift")
+    require(config["leanOptions"].get("warningAsError") is True
+            and config["leanOptions"].get("autoImplicit") is False
+            and config["defaultTargets"] == [root]
+            and config["lean_lib"] == [{"name": root, "requiresModuleSystem": True}],
+            "expected strict module-based Lean library")
+    if "lake_manifest_sha256" in baseline:
+        actual = hashlib.sha256((folder / "lake-manifest.json").read_bytes()).hexdigest()
+        require(actual == baseline["lake_manifest_sha256"], "Lake manifest digest differs from baseline")
     require(config.get("require") == [dict(name="Qatlib", git=URL, rev=PIN)],
             "only the pinned Qatlib repository may be required")
     lock = json.loads((folder / "lake-manifest.json").read_text())
@@ -147,6 +158,20 @@ def upstream_mathlib(roots, packages=Path(".lake/packages")):
     return math
 
 
+def cache_batches(roots, packages=Path(".lake/packages"), *, limit=22000):
+    """Keep each get_cache call below the 24 kB upstream Mathlib fallback."""
+    for group in chunks(roots, limit=20000):
+        math = upstream_mathlib(group, packages)
+        if len(" ".join(sorted(math)).encode()) <= limit:
+            yield group, math
+        elif len(group) == 1:
+            raise ValueError(f"Mathlib closure exceeds the targeted cache limit for {group[0]}")
+        else:
+            half = len(group) // 2
+            yield from cache_batches(group[:half], packages, limit=limit)
+            yield from cache_batches(group[half:], packages, limit=limit)
+
+
 def ready(roots):
     """A cache hit requires Lake's dependency check, not just file presence."""
     return subprocess.run(["lake", "--no-cache", "--no-build", "build",
@@ -170,11 +195,13 @@ def restore(selection, packages):
     if all(ready(group) for group in chunks([*qat, *phys, *math])):
         print("Exact imports already available")
         return
-    extra = upstream_mathlib([*qat, *phys])
-    # The pinned Qatlib cache helper falls back to all Mathlib when the
-    # computed argument list exceeds 24,000 bytes. Refuse that path.
-    if len(" ".join(sorted(extra)).encode()) > 24000:
-        raise ValueError("Mathlib import closure too broad; select smaller --target groups")
+    # Resolve each Qatlib batch separately. The union across the library
+    # may be too large for the focused upstream helper even when each
+    # individual request is well below its whole-Mathlib fallback.
+    batches = list(cache_batches(qat, directory))
+    extra = upstream_mathlib(phys, directory)
+    for _, roots in batches:
+        extra.update(roots)
     for group in chunks(sorted(set(math) | (extra - {"Archive.Sensitivity"}))):
         run("exe", "mathlib/cache", "get", *group)
     if phys:
@@ -186,5 +213,5 @@ def restore(selection, packages):
         for group in chunks(phys):
             subprocess.run(["lake", "--no-build", "build", *("+" + name for name in group)],
                            env=env, check=True)
-    for group in chunks(qat):
+    for group, _ in batches:
         run("exe", "Qatlib/get_cache", "--only", *group)

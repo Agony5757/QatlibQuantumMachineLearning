@@ -9,8 +9,14 @@ on:
       - 'lake-manifest.json'
       - 'scripts/check.py'
       - 'scripts/independent.py'
+      - 'scripts/export_transfer.py'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
+    inputs:
+      export_transfer:
+        description: Export the transferred declaration inventory after verification
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,14 +29,19 @@ jobs:
   lean:
     name: Build and audit the theorem library
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 120
     env:
       LEAN_NUM_THREADS: "1"
       LAKE_JOBS: "2"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
       - uses: actions/checkout@v7
+        timeout-minutes: 5
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1'
+          GIT_HTTP_LOW_SPEED_TIME: '45'
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
       - name: Check module inventory and dependency pins
         run: python3 -B scripts/check.py lint
@@ -44,7 +55,62 @@ jobs:
           use-mathlib-cache: false
       - name: Restore only required imports
         run: python3 -B scripts/check.py cache
+      # Restore only this repository's last successful main build, never its
+      # dependencies. Lake still checks every trace and rebuilds stale modules.
+      - name: Reuse local library artifacts with the same toolchain and lock
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: library
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: library-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            library-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
       - name: Compile Lean modules
         run: lake build
       - name: Audit transitive axioms using the same compiled modules
         run: python3 -B scripts/check.py audit
+      - name: Keep the audited build for incremental runs and export retries
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.library.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: ${{ steps.library.outputs.cache-primary-key }}
+      # The one push from the last pre-transfer tag gets an evidence bundle.
+      # Subsequent changes use normal verification unless explicitly requested.
+      - name: Read the Metadata pin for the transfer
+        id: transfer
+        if: github.event.before == 'b7a379385040a4378521b113622cd60190dca6e5' || (github.event_name == 'workflow_dispatch' && inputs.export_transfer)
+        run: python3 -B scripts/export_transfer.py --pin >> "$GITHUB_OUTPUT"
+      - name: Load the declaration exporter
+        if: steps.transfer.outputs.metadata != ''
+        uses: actions/checkout@v7
+        timeout-minutes: 5
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: '1'
+          GIT_HTTP_LOW_SPEED_TIME: '45'
+        with:
+          repository: quantum-atlas-ai/qatlib-metadata
+          ref: ${{ steps.transfer.outputs.metadata }}
+          path: .lake/reference-metadata
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /python/
+      - name: Export declarations from the audited modules
+        env:
+          LIBRARY_CACHE_KEY: ${{ steps.library.outputs.cache-primary-key }}
+        if: steps.transfer.outputs.metadata != ''
+        run: |
+          python3 -m venv "$RUNNER_TEMP/transfer"
+          "$RUNNER_TEMP/transfer/bin/python" -m pip -q install 'jsonschema>=4.18,<5'
+          "$RUNNER_TEMP/transfer/bin/python" -B scripts/export_transfer.py --reference .lake/reference-metadata
+      - name: Save the compiled transfer registry
+        if: always() && !cancelled() && steps.transfer.outputs.metadata != '' && hashFiles('.lake/transfer-evidence/declarations.manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: domain-registry-${{ github.event.repository.name }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: .lake/transfer-evidence/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error

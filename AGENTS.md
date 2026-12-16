@@ -3,9 +3,11 @@
 <!-- qatlib-domain-batch:begin -->
 ## Qatlib 领域仓
 
-按用户指定的范围工作，结合现有实现自行选择方法和验证步骤。论文批次与建仓使用 [qatlib-domain-batch](https://github.com/quantum-atlas-ai/qatlib-dev/tree/main/.agents/skills/qatlib-domain-batch)。沿用 GitHub Issues 中的规划与台账，保留历史和未完工作。
+**本地测通，直接进 `main`。** 在独立工作树中按定理或单篇论文迭代。复用缓存，只编译改动模块，按需测试直接调用方。局部通过就快进推送，继续下一项。不开 PR，不等 CI、整仓编译或四维评分。输入没变就复用已有结果。
 
-- 复用锁定的 Lean 和 Qatlib。领域仓独立构建，唯一直接 Lake 依赖是 Qatlib。精确导入，按模块取缓存，通用接口上提主库。
-- 新增论文以原始研究为准。核对版次、原文与证明边界，保留取件清单、来源和勘误。按编译声明更新 Metadata v4 与四维评审，用工具生成索引。
-- 日常改动直接快进推送到 `main`，CI 后台运行，失败可继续修复。需要集中验收时可手动触发检查。数学成果提供完整证明和实际调用，通过零警告构建、lint 和公理审计，公理限 `propext`、`Classical.choice`、`Quot.sound`。按实际通过的提交记录成果与缺口。
+- 主线 CI 在后台运行。发现报错就直接在 `main` 修复，未完成项留在现有记录中，其他工作继续。
+- 精确导入，唯一直接 Lake 依赖是 Qatlib。以原始研究为准，保留证明前提、原文版次和勘误。
+- 集中验收时按实际提交补齐调用示例、零警告构建、lint、公理审计、Metadata v4 和四维评审。公理限 `propext`、`Classical.choice`、`Quot.sound`。已进主线与已验收分开记。
+
+沿用现有规划与台账，具体方法自行判断。建仓与批量工作参考 [qatlib-domain-batch](https://github.com/quantum-atlas-ai/qatlib-dev/tree/main/.agents/skills/qatlib-domain-batch)。
 <!-- qatlib-domain-batch:end -->

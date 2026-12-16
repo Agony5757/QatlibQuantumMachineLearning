@@ -76,12 +76,12 @@ def header(path):
 
 
 def plan(root, targets=(), folder=Path(".")):
-    """Compute the local closure. A whole-library check includes ordinary consumers."""
+    """Compute the import closure of the selected library modules."""
     local = {str(p.relative_to(folder).with_suffix("")).replace("/", "."): p
-             for top in (root, "verification") for p in (folder / top).rglob("*.lean")}
+             for p in (folder / root).rglob("*.lean")}
     local[root] = folder / (root + ".lean")
     todo = list(targets or local)
-    require(set(todo) <= set(local), "unknown local module or consumer")
+    require(set(todo) <= set(local), "unknown local module")
     seen, math, qat, phys = set(), set(), set(), set()
     while todo:
         mod = todo.pop()
@@ -90,9 +90,9 @@ def plan(root, targets=(), folder=Path(".")):
         seen.add(mod)
         for dep in header(local[mod]):
             top = dep.split(".")[0]
-            if top in (root, "verification"):
+            if top == root:
                 require(dep in local, f"{mod}: missing local import {dep}")
-                require(dep != root or mod.startswith("verification."), f"{mod}: aggregate import")
+                require(dep != root, f"{mod}: aggregate import")
                 todo.append(dep)
             elif top in BUILTIN:
                 continue

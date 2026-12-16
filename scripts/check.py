@@ -74,7 +74,7 @@ def main():
 
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("check", choices=("lint", "plan", "cache", "audit"))
-    args.add_argument("--target", action="append", default=[], help="local module or verification module")
+    args.add_argument("--target", action="append", default=[], help="local library module")
     options = args.parse_args()
     if options.target and options.check not in ("plan", "cache"):
         args.error("only plan and cache accept --target")

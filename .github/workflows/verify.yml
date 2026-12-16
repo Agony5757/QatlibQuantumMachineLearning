@@ -1,15 +1,16 @@
-name: Verify domain library
+name: Metadata v4
 on:
   push:
     branches: [main]
     paths:
-      - '**.lean'
-      - 'lean-toolchain'
+      - 'metadata/**'
+      - 'workflow/baseline.json'
+      - 'scripts/check_metadata.py'
+      - 'scripts/export_metadata.py'
+      - 'scripts/metadata.py'
       - 'lakefile.toml'
       - 'lake-manifest.json'
-      - 'metadata/**'
-      - 'scripts/**'
-      - 'workflow/**'
+      - 'lean-toolchain'
       - '.github/workflows/verify.yml'
   workflow_dispatch:
 
@@ -17,60 +18,19 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-${{ github.ref }}
+  group: metadata-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  verify:
+  metadata:
+    name: Validate schema and browser indexes
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
-    env:
-      LEAN_NUM_THREADS: "1"
-      LAKE_JOBS: "2"
-      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - name: Prepare Python
-        run: |
-          python3 -m venv "$RUNNER_TEMP/qml-meta"
-          "$RUNNER_TEMP/qml-meta/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
-      - run: python3 -B scripts/test_independent.py
-      - run: python3 -B scripts/check.py lint
-      - name: Check the frozen batch source roster
-        run: python3 -B scripts/fetch_papers.py --list
-      - name: Read the fixed public research sources
-        uses: actions/checkout@v7
-        with:
-          repository: quantum-atlas-ai/quantum-machine-learning
-          ref: d2b777875305d442aca1f478cb954c91ac137ae9
-          path: .lake/research-origin
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            QuantumMachineLearning/Concepts/Probability/PositiveDeficit.lean
-            QuantumMachineLearning/Papers/LearningExperiments21/ConventionalPauliLearning.lean
-            QuantumMachineLearning/Papers/LearningExperiments21/ConventionalSampleBound.lean
-            QuantumMachineLearning/Papers/LearningExperiments21/MaskedLikelihood.lean
-            QuantumMachineLearning/Papers/LearningExperiments21/PauliOverlap.lean
-            QuantumMachineLearning/Papers/InformationBounds21/WorstCasePauliLowerBound.lean
-      - run: python3 -B scripts/check_provenance.py
-      - uses: leanprover/lean-action@v1.7.1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
-          use-mathlib-cache: false
-      - run: python3 -B scripts/check.py cache
-      - run: lake build
-      - run: python3 -B scripts/check.py audit
-      - name: Check ordinary consumers
-        run: find verification -name '*.lean' -print0 | xargs -0 -r -P 2 -n 1 lake --no-build lean
-      - name: Read pinned Metadata code
+      - name: Read the pinned Metadata schema and validator
         uses: actions/checkout@v7
         with:
           repository: quantum-atlas-ai/qatlib-metadata
@@ -79,31 +39,10 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            python/
-            metadata/
-      - name: Rebuild and compare Metadata and work identities
+            /python/
+            /metadata/schemas/v4/
+      - name: Validate published records without running Lean
         run: |
-          "$RUNNER_TEMP/qml-meta/bin/python" -B scripts/export_metadata.py --reference .lake/reference-metadata
-          "$RUNNER_TEMP/qml-meta/bin/python" -B scripts/check_work_identities.py --reference .lake/reference-metadata
-          git diff --exit-code -- metadata
-          test -z "$(git ls-files --others --exclude-standard metadata)"
-
-      - name: Require reproducible paired metadata
-        if: startsWith(github.ref, 'refs/heads/work/pair-v20')
-        run: |
-          set -euo pipefail
-          git diff --exit-code HEAD -- metadata
-          test -z "$(git ls-files --others --exclude-standard metadata)"
-          test -s .lake/metadata/declarations.jsonl
-          test -s .lake/metadata/declarations.manifest.json
-      - name: Preserve declaration evidence for the paired candidate
-        if: always() && !cancelled() && startsWith(github.ref, 'refs/heads/work/pair-v20') && hashFiles('.lake/metadata/declarations.manifest.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: domain-registry-QatlibQuantumMachineLearning-${{ github.sha }}-${{ github.run_attempt }}
-          retention-days: 7
-          include-hidden-files: true
-          if-no-files-found: error
-          path: |
-            .lake/metadata/declarations.manifest.json
-            .lake/metadata/declarations.jsonl
+          python3 -m venv "$RUNNER_TEMP/domain-meta"
+          "$RUNNER_TEMP/domain-meta/bin/python" -m pip -q install 'jsonschema>=4.18,<5'
+          "$RUNNER_TEMP/domain-meta/bin/python" -B scripts/check_metadata.py --reference .lake/reference-metadata

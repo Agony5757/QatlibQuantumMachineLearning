@@ -1,56 +1,51 @@
-# Qatlib Quantum Machine Learning
+# Quantum machine learning
 
-Lean 4 formalizations of results on quantum learning, with paper-level Metadata and reusable concepts. The pilot covers classical sample lower bounds for Pauli prediction, process shadow learning, kernel accuracy under feature sampling, and Haar gradient moments.
+[简体中文](README.zh.md) · [Plan #4](../../issues/4) · [Ledger #17](../../issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
-The original Pauli prediction modules come from the public [QuantumMachineLearning research repository](https://github.com/quantum-atlas-ai/quantum-machine-learning/tree/d2b777875305d442aca1f478cb954c91ac137ae9). The domain edition gives the selected modules their own namespace and pins the public Qatlib dependency. See [NOTICE](NOTICE) for attribution and [source provenance](workflow/source-provenance.json) for exact module mappings.
+This library covers sample lower bounds, Pauli prediction, kernel methods and trainability. The [paper index](metadata/papers.json) contains 89 records. Some cover selected results only. Each record describes its scope and open obligations.
 
-## Build
+Build this domain library independently. Qatlib provides common definitions, algorithm interfaces and Zoo papers. Domain-specific results and their evidence live here. Consult Metadata for references without installing other domain repositories. [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates) are available separately.
 
-```bash
+## Using a result
+
+Install [elan](https://github.com/leanprover/elan) and work in the repository root. Use the pinned [Lean toolchain](lean-toolchain) and [Lake manifest](lake-manifest.json). The only direct package dependency is [Qatlib](https://github.com/quantum-atlas-ai/qatlib).
+
+```sh
+python3 -B scripts/check.py plan --target QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+python3 -B scripts/check.py cache --target QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+lake build +QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+```
+
+```lean
+import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+```
+
+[Consumer example](verification/SignedPauliConsumer.lean) · The consumer checks a squared Pauli overlap identity for Hermitian matrices and a sample lower bound under a stated error guarantee for a conventional Pauli policy.
+
+## Pinned papers
+
+The [source roster](workflow/batch-sources.json) records the selected editions. From the repository root, use Python 3.11 or later to list and download the same selection. The downloader verifies SHA-256 digests.
+
+```sh
+python3 -m venv ../QatlibQuantumMachineLearning-paper-tools
+. ../QatlibQuantumMachineLearning-paper-tools/bin/activate
+python -m pip install 'qatlas-cli==0.34.0'
+python -B scripts/fetch_papers.py --list
+python -B scripts/fetch_papers.py --download ../QatlibQuantumMachineLearning-papers
+```
+
+## Full verification
+
+The first build also prepares locked upstream dependencies. For library-wide verification, use the commands below. The full set of checks is in [GitHub Actions](.github/workflows/verify.yml).
+
+```sh
+python3 -B scripts/check.py lint
 python3 -B scripts/check.py cache
 lake build
-python3 -B scripts/check.py lint
 python3 -B scripts/check.py audit
 lake --no-build lean verification/SignedPauliConsumer.lean
-lake --no-build lean verification/LocalObservableBudgetConsumer.lean
 ```
 
-## Metadata
+Some Pauli prediction modules derive from [QuantumMachineLearning](https://github.com/quantum-atlas-ai/quantum-machine-learning/tree/d2b777875305d442aca1f478cb954c91ac137ae9) · [Provenance](workflow/source-provenance.json)
 
-Each paper has an independent record under `metadata/papers/`. The domain inventory is generated from compiled declarations. The arXiv identities in `workflow/work-identities.json` record each implementation and link the central Qatlib entries where applicable. Each implementation keeps its own coverage assessment.
-
-The Metadata export also generates `metadata/reader/`. The catalog and per-Paper or per-Unit files let a browser fetch the relevant theorem statements and Notes from a single pinned GitHub revision.
-
-## Frozen paper sources
-
-The [batch source roster](workflow/batch-sources.json) records the selected papers and supporting references, including their fixed editions, QAtlas identities, reading targets and PDF digests. The [311-work inventory](workflow/intake-311.json) tracks individual decisions and proof obligations. The [roadmap](https://github.com/Agony5757/QatlibQuantumMachineLearning/issues/4) links to the active plan and acceptance ledger.
-
-With Python 3.11 or newer, create a fresh environment and download the roster's original PDFs to a directory outside the checkout.
-
-```sh
-python3 -m venv ../qml-paper-tools
-. ../qml-paper-tools/bin/activate
-python -m pip install 'qatlas-cli==0.34.0'
-python scripts/fetch_papers.py --list
-python scripts/fetch_papers.py --download ../qml-papers
-```
-
-The downloader uses `qatlas parser <versioned-arxiv-id> -o <directory>` and verifies the PDF header and SHA-256 before keeping a file. It also verifies existing files on subsequent runs. The [source workflow](.github/workflows/paper-sources.yml) repeats the download in an empty directory when source inputs change.
-
-To verify work identities separately on a new machine, log in to the QAtlas registry.
-
-```sh
-qatlas config set server_url https://qatlas.chenzhaoyun.com
-qatlas auth login
-python scripts/fetch_papers.py --check-registry
-```
-
-## 中文
-
-本库使用 Lean 4 形式化量子学习论文中的数学结果，并维护论文 Metadata 与可复用的 Concepts。试点覆盖 Pauli 预测的经典采样下界、信道影子学习、核方法的特征采样准确率，以及 Haar 随机变分电路的梯度矩。
-
-初始的 Pauli 预测模块来自已公开的研究仓固定提交。领域版保留许可和原作者归属，为选定模块建立独立命名空间，并固定公开 Qatlib 依赖。命令见上方。来源文件与改写后的文件均记录校验值。
-
-Metadata 导出同时生成 `metadata/reader/`。网页可从同一固定 GitHub 版本读取目录，并按论文或 Unit 加载相关定理声明和 Note。
-
-每篇论文有独立 JSON 和四维覆盖评审。跨库作品表按 arXiv 与 DOI 关联中央记录及本仓实现。
+[Upstream pins](workflow/baseline.json) · [Metadata v4](metadata/manifest.json) · [Qatlib](https://github.com/quantum-atlas-ai/qatlib)

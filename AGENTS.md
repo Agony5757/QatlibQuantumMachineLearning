@@ -1,7 +1,7 @@
 # AGENTS.md
 
 <!-- qatlib-domain-batch:begin -->
-## 万篇计划领域仓开发规范
+## Qatlib 领域仓开发规范
 
 本仓开发请统一使用 `quantum-atlas-ai/qatlib-dev` 仓内 [`.agents/skills/qatlib-domain-batch`](https://github.com/quantum-atlas-ai/qatlib-dev/tree/main/.agents/skills/qatlib-domain-batch)（`main` 分支权威源）技能。先读根 `AGENTS.md`。已有仓使用 `qatlib-domain-batch` 时先只读盘点并确定本轮选择，再用技能的 `scripts/align_repository.py` 对齐本节。新仓在 Git 初始化后对齐。保留本仓的构建、许可与协作约定。每次只操作选定仓库和本批自己的分支。
 

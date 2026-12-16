@@ -52,6 +52,8 @@ def main():
         raise SystemExit("Metadata toolchain differs from lean-toolchain")
     if "Qatlib" in libraries and libraries["Qatlib"]["commit"] != baseline["qatlib"]:
         raise SystemExit("Metadata Qatlib revision differs from the baseline")
+    from verify_transfer import check_transfer
+    check_transfer()
     reader = generate(root, check=True)
     print(f"METADATA_V4_OK papers={len(read('metadata/papers.json'))} reader_files={reader['files']}")
 

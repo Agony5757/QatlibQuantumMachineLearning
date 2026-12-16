@@ -4,6 +4,8 @@
 
 This library covers sample lower bounds, Pauli prediction, kernel methods and trainability. The [paper index](metadata/papers.json) contains 91 records. Some cover selected results only. Each record describes its scope and open obligations.
 
+We formalize original research papers. Reviews, surveys, tutorials, lecture notes and textbooks help locate primary sources. They remain available for citation and do not count as new formalization targets.
+
 Build this domain library independently. Qatlib provides common definitions, algorithm interfaces and Zoo papers. Domain-specific results and their evidence live here. Consult Metadata for references without installing other domain repositories. [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates) are available separately.
 
 The [version lock](workflow/baseline.json) pairs Qatlib v2026.12.10 with Metadata v2026.12.10 (schema v4).

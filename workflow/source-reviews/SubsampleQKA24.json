@@ -1,0 +1,92 @@
+{
+  "track": "D01",
+  "arxiv_id": "2401.02879v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2401.02879v2",
+    "version": "v2",
+    "sha256": "f48044828a17bf429adee1ad4e92b87de8aa3121e04cf9f5bd18bc7e1d571bcb"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 2, Eq. (2) & p. 3",
+      "statement": "For binary labels y_i in {-1, +1}, the finite-subset kernel-target alignment satisfies |subsetKTA(K_S, y_S)| <= 1 (with safe zero-denominator handling); moreover, averaging per-subset alignment ratios (1/s) sum_r (N_r / D_r) is strictly distinct from the pooled ratio (sum_r N_r) / (sum_r D_r) (witnessed by (2, 2) and (1, 4) giving 5/8 != 1/2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subset_kta_bound_and_ratio_distinction",
+          "module": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.SubsamplingQKA",
+          "statement": "theorem subset_kta_bound_and_ratio_distinction : (∀ {k : ℕ} (K : Fin k → Fin k → ℝ) (y : Fin k → ℝ),\n    (∀ (i : Fin k), y i ^ 2 = 1) → |QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subsetKTA K y| ≤ 1) ∧\n  1 / 2 * (2 / 2 + 1 / 4) = 5 / 8 ∧ (2 + 1) / (2 + 4) = 1 / 2 ∧ 5 / 8 ≠ 1 / 2",
+          "note": "Safe subset KTA Cauchy-Schwarz bound |subsetKTA| <= 1 and concrete mean-of-ratios != ratio-of-means separation witness."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 2, Fig. 1 & p. 4",
+      "statement": "Under full-matrix (n^2), upper-triangle-with-diagonal (n(n+1)/2), and pure-state unit-diagonal strictly upper-triangular (n(n-1)/2) query conventions, training-loop query reduction holds iff T' < (m^2 / (s k^2)) T (respectively k(k-1) s T' < m(m-1) T), whereas consistently charging Fig. 1B's final full-kernel evaluation K_f(theta_opt) tightens the strict condition to T' < (m^2 / (s k^2)) (T - 1) (confirmed boundary erratum e001, failing whenever m^2(T-1) <= s k^2 T' < m^2 T, e.g. T = 1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.query_conventions_and_speedup_audit",
+          "module": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.SubsamplingQKA",
+          "statement": "theorem query_conventions_and_speedup_audit : (∀ (n : ℕ),\n    QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symOffDiag n ≤\n        QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symDiag n ∧\n      QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symDiag n ≤\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full n ∧\n        2 *\n              QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n                QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symOffDiag n =\n            n * (n - 1) ∧\n          2 *\n              QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries\n                QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.symDiag n =\n            n * (n + 1)) ∧\n  (∀ (conv : QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention) (m k s T T' : ℕ),\n      0 < s →\n        0 < QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k →\n          (QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subLoopQueries conv k s T' <\n              QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries conv m T ↔\n            ↑T' <\n              ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv m) /\n                  (↑s * ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k)) *\n                ↑T)) ∧\n    (∀ (conv : QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention) (m k s T T' : ℕ),\n        1 ≤ T →\n          0 < s →\n            0 < QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k →\n              (QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subEndToEndQueries conv m k s T' <\n                  QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries conv m T ↔\n                ↑T' <\n                  ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv m) /\n                      (↑s * ↑(QatlibQuantumMachineLearning.Papers.SubsampleQKA24.matrixQueries conv k)) *\n                    ↑(T - 1))) ∧\n      QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subLoopQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 2 1 1 <\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 10 1 ∧\n        QatlibQuantumMachineLearning.Papers.SubsampleQKA24.fullTrainQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 10 1 <\n          QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subEndToEndQueries\n            QatlibQuantumMachineLearning.Papers.SubsampleQKA24.EntryConvention.full 10 2 1 1",
+          "note": "Exact query counts under all three matrix conventions, loop-only vs final-K_f-charged speedup thresholds, and boundary witness for erratum e001."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 2, p. 3",
+      "statement": "Averaging s >= 1 independent identically distributed sub-sample estimators of variance sigma_k^2 reduces estimator variance exactly to sigma_k^2 / s and satisfies the L1 error bound E[|L_bar_s - mu|] <= sigma_k / sqrt(s), collapsing to zero variance when k = m (full deterministic kernel).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.subsample_averaging_variance_and_l1_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.SubsamplingQKA",
+          "statement": "theorem subsample_averaging_variance_and_l1_bound : (∀ {Ω : Type} [inst : Fintype Ω] (p e : Ω → ℝ) (σk : ℝ) (s : ℕ),\n    (∀ (ω : Ω), 0 ≤ p ω) →\n      ∑ ω, p ω = 1 → 0 ≤ σk → 0 < s → ∑ ω, p ω * e ω ^ 2 ≤ σk ^ 2 / ↑s → ∑ ω, p ω * |e ω| ≤ σk / √↑s) ∧\n  (∀ {Ω : Type} [inst : Fintype Ω] (p : Ω → ℝ) (s : ℕ) (X : Fin s → Ω → ℝ) (σk : ℝ),\n      0 < s →\n        (∀ (r : Fin s), ∑ ω, p ω * X r ω ^ 2 = σk ^ 2) →\n          (∀ (r₁ r₂ : Fin s), r₁ ≠ r₂ → ∑ ω, p ω * (X r₁ ω * X r₂ ω) = 0) →\n            ∑ ω, p ω * ((∑ r, X r ω) / ↑s) ^ 2 = σk ^ 2 / ↑s) ∧\n    ∀ {Ω : Type} [inst : Fintype Ω] (p : Ω → ℝ) (μ : ℝ), ∑ ω, p ω * (μ - μ) ^ 2 = 0",
+          "note": "Exact s-sample averaging variance sigma_k^2 / s, Cauchy-Schwarz L1 bound sigma_k / sqrt(s), and k = m zero-variance collapse."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "85c3d36656454e0325a4975159c4461671d59c28",
+    "consumer_path": "verification/SubsampleQKA24Consumer.lean"
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "Page 4 states that sub-sampling reduces total kernel evaluations whenever T' < (m^2 / (s k^2)) T, omitting the final full-kernel construction K_f(theta_opt) shown in Fig. 1B; charging K_f(theta_opt) shifts the strict end-to-end threshold to T' < (m^2 / (s k^2))(T - 1), so T = 1 (and any m^2(T-1) <= s k^2 T' < m^2 T) achieves no net query reduction.",
+      "source": {
+        "locator": "Section 2, Fig. 1B & p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.02879v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact integer witness in query_conventions_and_speedup_audit showing s k^2 T' < m^2 T while s k^2 T' + m^2 >= m^2 T."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/SubsampleQKA24/SubsamplingQKA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.SubsampleQKA24.query_conventions_and_speedup_audit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

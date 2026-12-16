@@ -2,7 +2,7 @@
 
 [简体中文](README.zh.md) · [Plan #4](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/4) · [Ledger #17](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
-This library covers sample lower bounds, Pauli prediction, kernel methods and trainability. The [paper index](metadata/papers.json) contains 89 records. Some cover selected results only. Each record describes its scope and open obligations.
+This library covers sample lower bounds, Pauli prediction, kernel methods and trainability. The [paper index](metadata/papers.json) contains 91 records. Some cover selected results only. Each record describes its scope and open obligations.
 
 Build this domain library independently. Qatlib provides common definitions, algorithm interfaces and Zoo papers. Domain-specific results and their evidence live here. Consult Metadata for references without installing other domain repositories. [Optional certificates](https://github.com/quantum-atlas-ai/qatlib-certificates) are available separately.
 

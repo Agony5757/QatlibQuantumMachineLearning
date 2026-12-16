@@ -1,0 +1,64 @@
+{
+  "track": "D01",
+  "arxiv_id": "2403.17453v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2403.17453v1",
+    "version": "v1",
+    "sha256": "ffddf10c576242ac31ad12e08903585405ccae125daab6cacd2293575d092b85"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 5.1–5.2, Eqs. (15)–(18) (pp. 7–9)",
+      "statement": "The 2-qubit Clifford conjugation CNOT (Z tensor Z) CNOT^dag equals I tensor Z; for kernel score s = sum_m (-1)^{y_m} w_m k(x_m, x_tilde) in [-1, 1], ancilla probabilities Pr(0) = (1+s)/2 and Pr(1) = (1-s)/2 satisfy <sigma_z^a> = Pr(0) - Pr(1) = s and exact threshold equivalence Pr(1) < 1/2 <-> s > 0 (with Pr(1) = 1/2 <-> s = 0 mapped to class 1).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.clifford_reduction_and_sqkc_threshold",
+          "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
+          "statement": "theorem clifford_reduction_and_sqkc_threshold : (QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01 *\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01.conjTranspose =\n      1 ∧\n    QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01 * QatlibQuantumMachineLearning.Papers.QAEKernel24.zzOp *\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.cnot01.conjTranspose =\n      QatlibQuantumMachineLearning.Papers.QAEKernel24.izOp) ∧\n  ∀ {M : ℕ} (w k : Fin M → ℝ) (y : Fin M → Bool),\n    (∀ (m : Fin M), 0 ≤ w m) →\n      ∑ m, w m = 1 →\n        (∀ (m : Fin M), |k m| ≤ 1) →\n          have s := QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcScore w y k;\n          |s| ≤ 1 ∧\n            0 ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s ∧\n              QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s ≤ 1 ∧\n                0 ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s ∧\n                  QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s ≤ 1 ∧\n                    QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s +\n                          QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s =\n                        1 ∧\n                      QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbZero s -\n                            QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s =\n                          s ∧\n                        (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s < 1 / 2 ↔ 0 < s) ∧\n                          (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s = 1 / 2 ↔ s = 0) ∧\n                            (QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne\n                                    (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne s) =\n                                  false ↔\n                                0 < s) ∧\n                              QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne\n                                  (QatlibQuantumMachineLearning.Papers.QAEKernel24.sqkcProbOne 0) =\n                                true",
+          "note": "Exact 2-qubit Clifford identity CNOT(Z x Z)CNOT^dag = I x Z, ancilla probabilities, <sigma_z^a> = s, and threshold/tie-breaking equivalence Eqs. (15)–(18)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4 Eq. (13) & Section 5.2 (pp. 5, 8–9)",
+      "statement": "Brassard's QAE error bound 2 pi sqrt(a(1-a))/N_q + pi^2/N_q^2 is uniformly bounded by pi/N_q + pi^2/N_q^2 for all a in [0, 1] and N_q > 0; whenever classification margin Delta = |a - 1/2| > 0, choosing N_q > 2 pi / Delta and N_q >= 2 pi forces the QAE error strictly below Delta, preserving exact binary classification on both sides of 1/2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.qae_error_bound_and_margin_classification",
+          "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
+          "statement": "theorem qae_error_bound_and_margin_classification : (∀ (a Nq : ℝ),\n    0 ≤ a →\n      a ≤ 1 →\n        0 < Nq →\n          √(a * (1 - a)) ≤ 1 / 2 ∧\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeErrorBound a Nq ≤ Real.pi / Nq + Real.pi ^ 2 / Nq ^ 2) ∧\n  ∀ (a a_hat Nq : ℝ),\n    0 ≤ a →\n      a ≤ 1 →\n        have Δ := |a - 1 / 2|;\n        0 < Δ →\n          2 * Real.pi / Δ < Nq →\n            2 * Real.pi ≤ Nq →\n              |a_hat - a| ≤ QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeErrorBound a Nq →\n                QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeErrorBound a Nq < Δ ∧\n                  QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne a_hat =\n                    QatlibQuantumMachineLearning.Papers.QAEKernel24.predictFromProbOne a",
+          "note": "Worst-case Brassard QAE error bound pi/N_q + pi^2/N_q^2 and exact classification preservation for N_q > 2 pi / Delta, N_q >= 2 pi."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 5.2 Table 1 (pp. 9–10)",
+      "statement": "For t-qubit QPE-based QAE, the total Grover iterations sum_{x<t} 2^x = 2^t - 1 yield exactly 2^{t+1} - 2 oracle (A, A^dag) calls in Grover powers and 2^{t+1} - 1 calls including initial state preparation A (both strictly below Table 1's 2^{t+1} upper bound), delivering O(1/Delta) coherent-oracle calls versus O(1/(delta Delta^2)) Monte Carlo forward-sampling calls via Chebyshev's variance bound a(1-a)/N_c <= 1/(4 N_c).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QAEKernel24.table1_oracle_counts_and_quadratic_scaling",
+          "module": "QatlibQuantumMachineLearning.Papers.QAEKernel24.SimplifiedQAEClassifier",
+          "statement": "theorem table1_oracle_counts_and_quadratic_scaling : (∀ (t : ℕ), QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeGroverCalls t = 2 ^ t - 1) ∧\n  (∀ (t : ℕ),\n      1 ≤ t →\n        QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeGroverOracleCalls t = 2 ^ (t + 1) - 2 ∧\n          QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeTotalOracleCalls t = 2 ^ (t + 1) - 1 ∧\n            QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeGroverOracleCalls t <\n                QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeTotalOracleCalls t ∧\n              QatlibQuantumMachineLearning.Papers.QAEKernel24.qaeTotalOracleCalls t < 2 ^ (t + 1)) ∧\n    ∀ (a Δ δ Nc : ℝ), 0 ≤ a → a ≤ 1 → 0 < Δ → 0 < δ → 1 / (4 * δ * Δ ^ 2) ≤ Nc → a * (1 - a) / Nc / Δ ^ 2 ≤ δ",
+          "note": "Exact geometric sum 2^t - 1, exact 2^{t+1} - 2 / 2^{t+1} - 1 vs Table 1 2^{t+1} oracle counts, and quadratic margin separation against Chebyshev Monte Carlo."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "59b19b5fb891d766a160f64406b6b16562d71f46",
+    "consumer_path": "verification/QAEKernel24Consumer.lean"
+  },
+  "errata": [],
+  "supplemental_results": []
+}

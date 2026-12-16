@@ -1,6 +1,6 @@
 # Quantum machine learning
 
-[简体中文](README.zh.md) · [Plan #4](../../issues/4) · [Ledger #17](../../issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+[简体中文](README.zh.md) · [Plan #4](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/4) · [Ledger #17](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
 This library covers sample lower bounds, Pauli prediction, kernel methods and trainability. The [paper index](metadata/papers.json) contains 89 records. Some cover selected results only. Each record describes its scope and open obligations.
 

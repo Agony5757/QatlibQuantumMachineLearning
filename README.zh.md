@@ -1,6 +1,6 @@
 # 量子机器学习
 
-[English](README.md) · [规划 #4](../../issues/4) · [台账 #17](../../issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+[English](README.md) · [规划 #4](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/4) · [台账 #17](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
 本仓研究量子学习中的样本下界、Pauli 预测、核方法和可训练性。 [论文索引](metadata/papers.json)有 89 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
 

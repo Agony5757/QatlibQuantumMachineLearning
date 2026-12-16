@@ -15,7 +15,14 @@
 
 ## 使用本库
 
-安装 [elan](https://github.com/leanprover/elan) 后，在仓库根目录执行命令。[工具链](lean-toolchain)固定为 Lean 4.35.0，唯一直接的 [Lake 依赖](lakefile.toml)是 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10)。无需下载其他领域仓。
+安装 [elan](https://github.com/leanprover/elan) 后，获取本仓并进入仓库根目录。
+
+```sh
+git clone https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning.git
+cd QatlibQuantumMachineLearning
+```
+
+[工具链](lean-toolchain)固定为 Lean 4.35.0，唯一直接的 [Lake 依赖](lakefile.toml)是 [Qatlib v2026.12.11](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.11)。无需下载其他领域仓。
 
 给定精度要求后，传统 Pauli 测量策略所需的样本数存在下界。示例还验证了 Pauli 重叠平方和恒等式。
 
@@ -63,11 +70,15 @@ python -B scripts/fetch_papers.py --download ../QatlibQuantumMachineLearning-pap
 
 论文专属定理位于 `QatlibQuantumMachineLearning/Papers/<PaperId>/`。跨论文共享的数学接口按需放入 `Concepts/` 或 `Foundations/`。每篇论文的 [Metadata v4 记录](metadata/papers)关联原始主张、Lean 声明和勘误。维护流程见[本仓技能](.agents/skills/qatlib-paper-library/SKILL.md)。
 
+迁入的论文模块尽量保留原有声明名。导入时使用本仓模块路径，查询时以论文页给出的完整定理名为准，部分名称仍以 `Qatlib.Papers.` 开头。
+
 ## 验证
 
-[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。
+[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.11](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.11) 与 [Metadata v2026.12.11](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.11) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。
 
 `main` 按变更路径运行两条独立流程，也可手动触发。[Metadata 校验](.github/workflows/verify.yml)按固定版 schema 检查记录、索引和网页数据。只改 Metadata 无需编译。[Lean 验证](.github/workflows/lean.yml)编译定理库，再复用构建产物审计传递公理。允许的公理为 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+在工具链和依赖锁不变时，主线可复用上次成功构建的本库产物。Lake 检查依赖并重建过期模块。如需独立复验，可手动触发 Lean 工作流，从固定的上游缓存重新构建本库。
 
 在含 `jsonschema>=4.18,<5` 的 Python 3.11 或更高版本环境中，将 `METADATA_CHECKOUT` 指向上述固定版 Metadata 仓的本地检出，按需运行对应的检查。
 

@@ -57,7 +57,7 @@ open intervalIntegral Qatlib.Papers.IQPBornShen26.MainResults
 namespace Qatlib.Papers.IQPBornShen26.MainResults.UniformVariance
 
 /-- Two is prime, giving the binary field structure used by the generator map. -/
-instance : Fact ((2:ℕ).Prime) := ⟨Nat.prime_two⟩
+instance instFactPrimeOfNatNat_qatlib : Fact ((2:ℕ).Prime) := ⟨Nat.prime_two⟩
 
 variable {D n : ℕ} (s : Fin D → (Fin n → ZMod 2)) (a : Fin n → ZMod 2)
 

@@ -76,11 +76,11 @@ jobs:
         with:
           path: .lake/build
           key: ${{ steps.library.outputs.cache-primary-key }}
-      # The one push from the last pre-transfer tag gets an evidence bundle.
+      # The instance-name repair also needs the transfer evidence bundle.
       # Subsequent changes use normal verification unless explicitly requested.
       - name: Read the Metadata pin for the transfer
         id: transfer
-        if: github.event.before == 'b7a379385040a4378521b113622cd60190dca6e5' || (github.event_name == 'workflow_dispatch' && inputs.export_transfer)
+        if: github.event.before == '0f9fe6f7414035fc6f96603c1ec986c72feb3f64' || (github.event_name == 'workflow_dispatch' && inputs.export_transfer)
         run: python3 -B scripts/export_transfer.py --pin >> "$GITHUB_OUTPUT"
       - name: Load the declaration exporter
         if: steps.transfer.outputs.metadata != ''

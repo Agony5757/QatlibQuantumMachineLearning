@@ -74,7 +74,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: quantum-atlas-ai/qatlib-metadata
-          ref: d8d189276c3e11fe328f5908eab90ef652e12d97
+          ref: 4709aa5d37669c7c8e576c5c52600793329d10d6
           path: .lake/reference-metadata
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -87,3 +87,23 @@ jobs:
           "$RUNNER_TEMP/qml-meta/bin/python" -B scripts/check_work_identities.py --reference .lake/reference-metadata
           git diff --exit-code -- metadata
           test -z "$(git ls-files --others --exclude-standard metadata)"
+
+      - name: Require reproducible paired metadata
+        if: startsWith(github.ref, 'refs/heads/work/pair-v20')
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD -- metadata
+          test -z "$(git ls-files --others --exclude-standard metadata)"
+          test -s .lake/metadata/declarations.jsonl
+          test -s .lake/metadata/declarations.manifest.json
+      - name: Preserve declaration evidence for the paired candidate
+        if: always() && !cancelled() && startsWith(github.ref, 'refs/heads/work/pair-v20') && hashFiles('.lake/metadata/declarations.manifest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: domain-registry-QatlibQuantumMachineLearning-${{ github.sha }}-${{ github.run_attempt }}
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: error
+          path: |
+            .lake/metadata/declarations.manifest.json
+            .lake/metadata/declarations.jsonl

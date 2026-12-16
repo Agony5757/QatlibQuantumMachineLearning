@@ -1,18 +1,30 @@
-# 量子机器学习
+<div align="center">
 
-[English](README.md) · [规划 #4](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/4) · [台账 #17](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/17) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+# Qatlib · 量子机器学习
 
-本仓研究量子学习中的样本下界、Pauli 预测、核方法和可训练性。 [论文索引](metadata/papers.json)有 91 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
+[English](README.md) · [论文库](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=QatlibQuantumMachineLearning) · [论文勘误](https://quantum-atlas-ai.github.io/qatlib/papers.html?repo=QatlibQuantumMachineLearning&tab=errata) · [依赖与编译](https://quantum-atlas-ai.github.io/qatlib/papers.html?tab=build) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
-新增形式化只面向原始研究论文。综述、调查文章、教程、讲义和教科书用于查找原始出处，保留引用和历史记录，不作为新的形式化目标。
+</div>
 
-各领域仓独立构建。Qatlib 提供通用定义、算法接口与 Zoo 论文。这里保留领域论文的原文主张和证明。跨论文引用可在 Metadata 查询，其他领域仓无需安装。[可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)按需领取。
+完成一个学习任务需要多少次测量？本库研究样本复杂度、Pauli 可观测量预测、量子核方法和参数化电路的可训练性。
 
-[版本锁](workflow/baseline.json)固定 Qatlib v2026.12.10 和 Metadata v2026.12.10，数据格式为 v4。
+[论文索引](metadata/papers.json)将原文版次、Lean 声明和证明范围关联起来。复用结论前，请核对定理的前提与尚未覆盖的情形。
 
-## 实际调用
+## 使用本库
 
-安装 [elan](https://github.com/leanprover/elan)，在仓库根目录按 [lean-toolchain](lean-toolchain) 和 [Lake 锁文件](lake-manifest.json) 构建指定模块。当前直接依赖只有 [Qatlib](https://github.com/quantum-atlas-ai/qatlib)。
+安装 [elan](https://github.com/leanprover/elan) 后，在仓库根目录执行命令。[工具链](lean-toolchain)固定为 Lean 4.35.0，唯一直接的 [Lake 依赖](lakefile.toml)是 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10)。无需下载其他领域仓。
+
+给定精度要求后，传统 Pauli 测量策略所需的样本数存在下界。示例还验证了 Pauli 重叠平方和恒等式。
+
+```lean
+import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
+
+#check QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.conventional_signed_pauli_sample_bound
+```
+
+[定理源码](QatlibQuantumMachineLearning/Papers/InfoLearnHKP21/WorstCasePauliLowerBound.lean) · [调用示例](verification/SignedPauliConsumer.lean)
+
+只构建此模块时，先查看依赖，再获取所需缓存，最后运行 Lake。
 
 ```sh
 python3 -B scripts/check.py plan --target QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
@@ -20,15 +32,15 @@ python3 -B scripts/check.py cache --target QatlibQuantumMachineLearning.Papers.I
 lake build +QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
 ```
 
-```lean
-import QatlibQuantumMachineLearning.Papers.InfoLearnHKP21.WorstCasePauliLowerBound
-```
+## 论文与勘误
 
-[消费者示例](verification/SignedPauliConsumer.lean) · 对 Hermitian 矩阵验证 Pauli 重叠平方和公式，再给出传统 Pauli 测量策略满足指定误差界时的样本数下界。
+本库只对原始研究论文中的结果开展形式化。综述、调查文章、教程、讲义和教材用于了解背景、追溯原始出处。
 
-## 固定版论文
+每篇[论文记录](metadata/papers)的 `errata` 字段保留核查结论，区分已确认、仅记录和核查无误。发现疑点时，请[提交问题](https://github.com/quantum-atlas-ai/QatlibQuantumMachineLearning/issues/new)，注明原文版次、页码或公式编号，并附上依据。
 
-[原文清单](workflow/batch-sources.json)记录本例所选范围。需要 Python 3.11 以上版本。先从仓库根目录列单，再按相同选择批量下载并核对 SHA-256。
+### 获取原文
+
+使用 Python 3.11 或更高版本，先列出[原文清单](workflow/batch-sources.json)中默认选取的条目，再下载对应版次。下载程序会核对每个文件的 SHA-256 摘要。
 
 ```sh
 python3 -m venv ../QatlibQuantumMachineLearning-paper-tools
@@ -38,9 +50,11 @@ python -B scripts/fetch_papers.py --list
 python -B scripts/fetch_papers.py --download ../QatlibQuantumMachineLearning-papers
 ```
 
-## 完整验收
+## 验证
 
-首次构建还需准备锁定的上游。以下命令用于整仓验证，完整门禁见 [GitHub Actions](.github/workflows/verify.yml)。
+[版本记录](workflow/baseline.json)将 [Qatlib v2026.12.10](https://github.com/quantum-atlas-ai/qatlib/releases/tag/v2026.12.10) 与 [Metadata v2026.12.10](https://github.com/quantum-atlas-ai/qatlib-metadata/releases/tag/v2026.12.10) 配对。[Lake 清单](lake-manifest.json)锁定间接依赖。全部检查见[验证工作流](.github/workflows/verify.yml)。
+
+如需验证整个库，依次运行静态检查、构建、公理审计和上面的调用示例。
 
 ```sh
 python3 -B scripts/check.py lint
@@ -50,6 +64,6 @@ python3 -B scripts/check.py audit
 lake --no-build lean verification/SignedPauliConsumer.lean
 ```
 
-部分 Pauli 预测模块源自 [QuantumMachineLearning](https://github.com/quantum-atlas-ai/quantum-machine-learning/tree/d2b777875305d442aca1f478cb954c91ac137ae9) · [来源映射](workflow/source-provenance.json)
+部分 Pauli 预测模块源自 [QuantumMachineLearning](https://github.com/quantum-atlas-ai/quantum-machine-learning/tree/d2b777875305d442aca1f478cb954c91ac137ae9)，详见[来源与署名](workflow/source-provenance.json)。
 
-[工具与上游版本](workflow/baseline.json) · [Metadata v4](metadata/manifest.json) · [Qatlib](https://github.com/quantum-atlas-ai/qatlib)
+[Qatlib](https://github.com/quantum-atlas-ai/qatlib) · [Metadata v4](metadata/manifest.json) · [可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)

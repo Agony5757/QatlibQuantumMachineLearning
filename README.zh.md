@@ -4,6 +4,8 @@
 
 本仓研究量子学习中的样本下界、Pauli 预测、核方法和可训练性。 [论文索引](metadata/papers.json)有 91 条登记。部分论文只覆盖选定结论，范围与缺口见各篇记录。
 
+新增形式化只面向原始研究论文。综述、调查文章、教程、讲义和教科书用于查找原始出处，保留引用和历史记录，不作为新的形式化目标。
+
 各领域仓独立构建。Qatlib 提供通用定义、算法接口与 Zoo 论文。这里保留领域论文的原文主张和证明。跨论文引用可在 Metadata 查询，其他领域仓无需安装。[可选计算证书](https://github.com/quantum-atlas-ai/qatlib-certificates)按需领取。
 
 [版本锁](workflow/baseline.json)固定 Qatlib v2026.12.10 和 Metadata v2026.12.10，数据格式为 v4。

@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Concepts.SpinorSampling.Adaptive.PartialAddressBoxPoincare
+public import Qatlib.Concepts.ManyBody.Fields.SpinorSampling.Adaptive.PartialAddressBoxPoincare
 
 set_option autoImplicit false
 

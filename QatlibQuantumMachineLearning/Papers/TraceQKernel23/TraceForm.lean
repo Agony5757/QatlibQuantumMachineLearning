@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Concepts.PauliClifford.PauliBasis
+public import Qatlib.Concepts.Coding.Stabilizers.PauliClifford.PauliBasis
 public import QuantumInfo.States.Mixed.MState
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef

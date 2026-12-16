@@ -40,7 +40,7 @@
   "$id": "https://qatlas.example/schemas/v4/unit.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Unscored public semantic knowledge module: identity, reader-facing introduction, domain membership and mapping to real Lean modules. Only Concepts and Foundations are handled by this schema. No goal-rank, block scores, task state or forced claim bindings exist here; related papers, imports and used_by are derived from the real Lean graph.",
+  "description": "A Concepts or Foundations unit records its identity, introduction, domains, Lean modules and semantic relations. The Lean dependency graph determines imports and used_by.",
   "properties": {
     "domains": {
       "description": "Domain IDs resolvable in domains.json; a unit may belong to several domains, and no membership is an empty array.",
@@ -68,6 +68,24 @@
       "items": {
         "additionalProperties": false,
         "properties": {
+          "capabilities": {
+            "additionalProperties": {
+              "items": {
+                "description": "Area, topic, object and operation or property.",
+                "pattern": "^[A-Z][A-Za-z0-9_]*(\\.[A-Z][A-Za-z0-9_]*){3}$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "description": "Explicit mathematical cross-links keyed by the declaration FQN in this module.",
+            "minProperties": 1,
+            "propertyNames": {
+              "pattern": "^\\S+$"
+            },
+            "type": "object"
+          },
           "file": {
             "description": "File of the module.",
             "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)/[^\\s]+\\.lean$",
@@ -76,6 +94,11 @@
           "module": {
             "description": "Real Lean module name of the unit.",
             "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)\\.[A-Za-z0-9_.]+$",
+            "type": "string"
+          },
+          "next_module": {
+            "description": "Proposed import after relocation. Use module for the pinned release.",
+            "pattern": "^(Qatlib|QatlibDev|QatlibQuantumMachineLearning)\\.(Concepts|Foundations)(\\.[A-Z][A-Za-z0-9_]*){3,}$",
             "type": "string"
           },
           "summary": {
@@ -107,6 +130,11 @@
     "title": {
       "description": "Human-readable unit title.",
       "minLength": 1,
+      "type": "string"
+    },
+    "topic": {
+      "description": "Area and topic in the mathematical vocabulary, independent of research domains.",
+      "pattern": "^[A-Z][A-Za-z0-9_]*\\.[A-Z][A-Za-z0-9_]*$",
       "type": "string"
     }
   },

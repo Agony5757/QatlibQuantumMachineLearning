@@ -2,7 +2,7 @@ module
 
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.UnitaryDesignLowerBounds
 public import Qatlib.Papers.AmpInvReqTang26.Reductions.GKKTHaarGaussian
-public import Qatlib.Concepts.CompressedQuery.CyclicRecord.Action
+public import Qatlib.Concepts.Query.Oracles.CompressedQuery.CyclicRecord.Action
 public import Mathlib.Analysis.Calculus.Monotone
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv

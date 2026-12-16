@@ -2,7 +2,7 @@ module
 
 public import QatlibQuantumMachineLearning.Papers.UnitaryQSQ23.ChoiMass
 public import QatlibQuantumMachineLearning.Papers.ExpLearnHuang21.PauliOverlap
-public import Qatlib.Foundations.ChannelTheory.ChoiKraus
+public import Qatlib.Foundations.Information.Channels.ChannelTheory.ChoiKraus
 public import QuantumInfo.ForMathlib.MatrixNorm.TraceNorm
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum

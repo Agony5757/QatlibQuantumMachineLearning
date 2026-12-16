@@ -27,6 +27,7 @@ jobs:
     env:
       LEAN_NUM_THREADS: "1"
       LAKE_JOBS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,6 +37,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/qml-meta"
           "$RUNNER_TEMP/qml-meta/bin/python" -m pip -q install --no-cache-dir 'jsonschema>=4.18,<5'
+      - run: python3 -B scripts/test_independent.py
       - run: python3 -B scripts/check.py lint
       - name: Check the frozen batch source roster
         run: python3 -B scripts/fetch_papers.py --list
@@ -72,7 +74,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: quantum-atlas-ai/qatlib-metadata
-          ref: 0072e04454e57e14cbed7e3cdf62c8eeb9e83b5f
+          ref: d8d189276c3e11fe328f5908eab90ef652e12d97
           path: .lake/reference-metadata
           persist-credentials: false
           sparse-checkout-cone-mode: false

@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDistTV
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FinDistTV
 public import QatlibQuantumMachineLearning.Concepts.Probability.PositiveDeficit
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv

@@ -1,7 +1,7 @@
 module
 
-public import Qatlib.Foundations.PureStateMath.Reflection.Basic
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.Estimator
+public import Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 

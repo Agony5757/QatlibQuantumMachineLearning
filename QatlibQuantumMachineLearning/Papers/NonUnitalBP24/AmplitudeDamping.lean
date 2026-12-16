@@ -1,7 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Papers.NonUnitalBP24.KrausCoherence
-public import Qatlib.Concepts.ChannelTheory.Stinespring.ShadowEstimator
+public import Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.ShadowEstimator
 public import Mathlib.Tactic.FinCases
 
 /-! Eq. (92) of Singkanipa and Lidar gives a physical single-qubit amplitude-damping

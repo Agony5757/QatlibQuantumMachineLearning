@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Concepts.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteOutputDistinguishability
+public import Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.FiniteLaws.FiniteOutputDistinguishability
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Positivity

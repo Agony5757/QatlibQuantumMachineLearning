@@ -1,6 +1,6 @@
 module
 
-public import Qatlib.Foundations.PureStateMath.Qubit
+public import Qatlib.Foundations.Information.States.PureStateMath.Qubit
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

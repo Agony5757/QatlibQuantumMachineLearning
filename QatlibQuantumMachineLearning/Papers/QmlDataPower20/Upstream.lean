@@ -1,8 +1,8 @@
 module
 
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliRecords
-public import Qatlib.Concepts.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
-public import Qatlib.Foundations.PureStateMath.MixedState
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliRecords
+public import Qatlib.Concepts.Information.Statistics.ShadowModels.ShadowChannel.TensorPauliShadowStatistics
+public import Qatlib.Foundations.Information.States.PureStateMath.MixedState
 
 set_option autoImplicit false
 

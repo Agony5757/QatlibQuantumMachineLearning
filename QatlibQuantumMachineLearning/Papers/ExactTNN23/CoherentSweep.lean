@@ -1,8 +1,8 @@
 module
 
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.GraphReadout
-public import Qatlib.Concepts.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
-public import Qatlib.Foundations.PureStateMath.Tensor
+public import Qatlib.Concepts.Dynamics.Evolution.LchsSimulation.StaticLchs.PreparedAmplitudeAmplification
+public import Qatlib.Foundations.Information.States.PureStateMath.Tensor
 
 /-!
 # The TNN iterate under coherent preparation access

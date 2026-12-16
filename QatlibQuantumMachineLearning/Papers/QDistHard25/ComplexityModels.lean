@@ -1,7 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Concepts.Probability.FiniteDistDivergence
-public import Qatlib.Concepts.SketchArith.SketchBuild.FiniteBoundedDifferences
+public import Qatlib.Concepts.Linear.Sketches.SketchArith.SketchBuild.FiniteBoundedDifferences
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!

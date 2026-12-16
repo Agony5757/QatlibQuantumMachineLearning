@@ -11,12 +11,6 @@ IMPORT = re.compile(r"^(?:public )?import (?:all )?([\w.]+)\s*$", re.MULTILINE)
 DECLARATION = re.compile(r"^\s*(?:(?:private|public|noncomputable)\s+)*(?:axiom|unsafe)\b", re.MULTILINE)
 PROOF_PLACEHOLDER = re.compile(r"\b(?:sorry|admit)\b")
 LEVELS = {"Foundations": 0, "Concepts": 1, "Papers": 2}
-UPSTREAM_ROOTS = {"Qatlib": "Qatlib", "QuantumInfo": "Physlib", "Physlib": "Physlib"}
-MATHLIB_CACHE_ROOTS = {
-    "Mathlib", "Batteries", "BatteriesRecycling", "Aesop", "Cli", "ImportGraph",
-    "LeanSearchClient", "Plausible", "Qq", "ProofWidgets", "Archive", "Counterexamples",
-}
-
 AUDIT = """
 open Lean in
 #eval show CoreM Unit from do
@@ -74,45 +68,27 @@ def audit(modules):
         subprocess.run(["lake", "-q", "--no-build", "lean", str(probe)], check=True)
 
 
-def cache_sources(paths, packages):
-    pending = list(paths)
-    visited = set()
-    mathlib = set()
-    needs_upstream = False
-    while pending:
-        path = pending.pop()
-        if path in visited:
-            continue
-        visited.add(path)
-        for dependency in IMPORT.findall(path.read_text()):
-            root, *_ = dependency.split(".")
-            if root in MATHLIB_CACHE_ROOTS:
-                mathlib.add(dependency)
-            elif root in UPSTREAM_ROOTS:
-                needs_upstream = True
-                relative = Path(*dependency.split(".")).with_suffix(".lean")
-                pending.append(packages / UPSTREAM_ROOTS[root] / relative)
-    return sorted(mathlib), needs_upstream
-
-
-def fetch_cache(modules):
-    paths = [Path(*module.split(".")).with_suffix(".lean") for module in modules]
-    paths.extend(Path("verification").glob("*.lean"))
-    # Build the small cache executable first so Lake checks out the pinned source trees.
-    subprocess.run(["lake", "build", "cache"], check=True)
-    mathlib, needs_upstream = cache_sources(paths, Path(".lake/packages"))
-    print(f"Restoring Mathlib cache for {len(mathlib)} import roots", flush=True)
-    if mathlib:
-        subprocess.run(["lake", "exe", "cache", "get", *mathlib], check=True)
-    if needs_upstream:
-        subprocess.run(["lake", "exe", "get_cache", "--no-mathlib"], check=True)
-
-
 def main():
+    import json
+    from independent import check_lock, plan, restore
+
     args = argparse.ArgumentParser(description=__doc__)
-    checks = {"lint": lint, "audit": audit, "cache": fetch_cache}
-    args.add_argument("check", choices=checks)
-    checks[args.parse_args().check](inventory())
+    args.add_argument("check", choices=("lint", "plan", "cache", "audit"))
+    args.add_argument("--target", action="append", default=[], help="local module or verification module")
+    options = args.parse_args()
+    if options.target and options.check not in ("plan", "cache"):
+        args.error("only plan and cache accept --target")
+    packages = check_lock(ROOT)
+    selection = plan(ROOT, options.target)
+    if options.check == "plan":
+        print(json.dumps(selection, indent=2))
+    elif options.check == "cache":
+        print("Cache roots", {k: len(v) for k, v in selection.items()}, flush=True)
+        restore(selection, packages)
+    elif options.check == "lint":
+        lint(inventory())
+    else:
+        audit(inventory())
 
 
 if __name__ == "__main__":

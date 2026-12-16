@@ -2,8 +2,8 @@ module
 
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.CoherentSweep
 public import QatlibQuantumMachineLearning.Papers.ExactTNN23.HalfWindow
-public import Qatlib.Foundations.MatrixGeometry.BranchUnitary.Defs
-public import Qatlib.Concepts.QueryComplexity.PrepQueries.NativeOracle
+public import Qatlib.Foundations.Operator.Matrices.MatrixGeometry.BranchUnitary.Defs
+public import Qatlib.Concepts.Query.LowerBounds.QueryComplexity.PrepQueries.NativeOracle
 
 /-!
 # A counterexample to the refined amplification bound

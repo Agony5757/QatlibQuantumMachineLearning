@@ -1,7 +1,7 @@
 module
 
 public import QatlibQuantumMachineLearning.Papers.ProcessShadow23.LocalPauliSymmetry
-public import Qatlib.Concepts.GateVocabulary.LocalReflectionGates
+public import Qatlib.Concepts.Circuit.Gates.GateVocabulary.LocalReflectionGates
 
 /-! A local Clifford cycle on the three nonidentity Pauli labels. -/
 

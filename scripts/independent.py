@@ -7,7 +7,7 @@ import re
 import subprocess
 import tomllib
 
-PIN = "4a3384dd3613871b84221339a872183e20db77c6"
+PIN = "dc8bf6278624882c16509346f20c2dc76ffb0e6e"
 URL = "https://github.com/quantum-atlas-ai/qatlib.git"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 # Canonical Qatlib upstream packages, excluding only the local inherited flag.

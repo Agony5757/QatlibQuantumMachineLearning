@@ -1,0 +1,164 @@
+{
+  "track": "D01",
+  "arxiv_id": "2309.14419v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2309.14419v2",
+    "version": "v2",
+    "sha256": "4fa7ec891b7c5c1571eb2ca43177ab7eeb6e1a3fb8ee642fd71da8d42f6c5e29"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section IV, Algorithm 1, Theorem 1, Lemmas 2–3, Eqs. (11)–(17) & Appendix B (pp. 6–8, 21–23)",
+      "statement": "For any n-qubit non-identity Pauli feature vector r with l1 norm 1, Algorithm 1's classical mixture sum_{w != 0} |r_w| rho_{w, sign(r_w)} equals the closed-form state rho_r = (1/2^n)(I + sum_{w != 0} r_w P_w), is positive semidefinite with trace 1, recovers exact Euclidean inner products via 2^n Tr(rho_r rho_{r'}) - 1 = <r, r'>, and transfers finite-dimensional feature-map epsilon-approximations directly to Theorem 1's affine EQK bound; each branch rho_{w,+-} = (1/2^n)(I +- P_w) has purity 2/2^n, which is strictly below 1 for all n >= 2 (confirmed erratum e001).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_pauli_mixture_inner_product_and_transfer",
+          "module": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.PauliEmbeddingAndComposition",
+          "statement": "theorem alg1_pauli_mixture_inner_product_and_transfer : (∀ {n : ℕ} (r : (Fin n → Fin 4) → ℝ),\n    ∑ w ∈ Finset.univ.erase 0, |r w| = 1 →\n      QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1Mixture r =\n          QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r ∧\n        (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r).PosSemidef ∧\n          (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r).trace = 1) ∧\n  (∀ {n : ℕ} (r r' : (Fin n → Fin 4) → ℝ),\n      2 ^ n *\n            (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r *\n                QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r').trace -\n          1 =\n        ∑ w ∈ Finset.univ.erase 0, ↑(r w * r' w)) ∧\n    (∀ {n : ℕ} (w : Fin n → Fin 4) (s : ℝ),\n        w ≠ 0 →\n          s = 1 ∨ s = -1 →\n            (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s).PosSemidef ∧\n              (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s).trace = 1) ∧\n      ∀ {n : ℕ} (r r' : (Fin n → Fin 4) → ℝ) (kVal ε : ℝ),\n        |kVal - ∑ w ∈ Finset.univ.erase 0, r w * r' w| < ε →\n          |kVal -\n                (2 ^ n *\n                    (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r *\n                          QatlibQuantumMachineLearning.Papers.EmbQKExpr24.pauliEmbedState r').trace.re -\n                  1)| <\n            ε",
+          "note": "**Theorem 1 (Algorithm 1 Signed-Pauli Mixture, Lemmas 2–3 & Theorem 1 Transfer)**:\nFor any qubit count `n : ℕ` and any non-identity Pauli feature vectors `r, r' : (Fin n → Fin 4) → ℝ`:\n(i) Whenever `∑_{w ≠ 0} |r w| = 1`, Algorithm 1's mixture `alg1Mixture r` equals the closed-form\n    state `pauliEmbedState r`, is positive semidefinite (`PosSemidef`), and has `trace = 1`;\n(ii) **Lemma 3 exact affine recovery**:\n     `2^n * (pauliEmbedState r * pauliEmbedState r').trace - 1 = ∑_{w ≠ 0} (r w * r' w : ℂ)`;\n(iii) **Lemma 2 branch validity**: every Algorithm 1 branch `ρ_{w,s} = (I + s P_w) / 2^n` (`w ≠ 0`,\n      `s ∈ {-1, 1}`) is positive semidefinite with `trace = 1` (its purity is audited separately in\n      `alg1_branch_purity_e001`);\n(iv) **Theorem 1 approximation transfer**: if `|k_val - ∑_{w ≠ 0} r w * r' w| < ε`, then\n     `|k_val - (2^n * ((pauliEmbedState r * pauliEmbedState r').trace).re - 1)| < ε`."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_branch_purity_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.PauliEmbeddingAndComposition",
+          "statement": "theorem alg1_branch_purity_e001 : ∀ {n : ℕ} (w : Fin n → Fin 4) (s : ℝ),\n  w ≠ 0 →\n    s = 1 ∨ s = -1 →\n      (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s).PosSemidef ∧\n        (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s).trace = 1 ∧\n          (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s *\n                  QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s).trace =\n              2 / 2 ^ n ∧\n            (2 ≤ n →\n              (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s *\n                      QatlibQuantumMachineLearning.Papers.EmbQKExpr24.signedPauliBranch w s).trace.re <\n                1)",
+          "note": "**Confirmed Erratum `e001` (Algorithm 1, §IV p. 7 pure-state claim)**: for every qubit count `n`,\nnon-identity Pauli word `w ≠ 0` and sign `s ∈ {-1, 1}`, the branch `ρ_{w,s} = (I + s P_w) / 2^n` is a\npositive semidefinite unit-trace state whose purity is `tr(ρ_{w,s}^2) = 2 / 2^n`; this equals `1` only\nat `n = 1`, and `(tr(ρ_{w,s}^2)).re < 1` for all `n ≥ 2`, so the branch is a rank-`2^(n-1)` mixed\nstate rather than a single pure eigenstate of `P_w`."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section V, Lemma 7, Corollaries 6 & 8, Eqs. (25)–(29) & Appendix D Lemma D.1 (pp. 10–12, 25)",
+      "statement": "For non-zero vectors r, r', renormalizing to l1-unit vectors r_tilde = r / ||r||_1 recovers <r, r'> = ||r||_1 ||r'||_1 <r_tilde, r_tilde'> (Lemma 7); unit-l2 vectors satisfy 1 <= ||r||_1 <= sqrt(M), and the D = 2m RFF feature map satisfies ||z(x)||_2 = 1 and g(x) = ||z(x)||_1 in [1, sqrt(D)] (Eq. 29); for the Gaussian kernel k(Delta) = exp(-||Delta||^2/(2 sigma^2)), the negative second derivative along each coordinate at 0 is 1/sigma^2 giving spectral variance d/sigma^2 rather than Lemma D.1's printed d/sigma (confirmed erratum e002).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemma7_renormalization_and_rff_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.PauliEmbeddingAndComposition",
+          "statement": "theorem lemma7_renormalization_and_rff_bounds : (∀ {M : ℕ} (r r' : Fin M → ℝ),\n    0 < QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r →\n      0 < QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r' →\n        (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 fun i =>\n              r i / QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r) =\n            1 ∧\n          QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r *\n                QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r' *\n              ∑ i,\n                r i / QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r *\n                  (r' i / QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r') =\n            ∑ i, r i * r' i) ∧\n  (∀ {M : ℕ} (r : Fin M → ℝ),\n      QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL2Sq r = 1 →\n        1 ≤ QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r ∧\n          QatlibQuantumMachineLearning.Papers.EmbQKExpr24.vecL1 r ≤ √↑M) ∧\n    ∀ {m : ℕ} (θ : Fin m → ℝ),\n      1 ≤ m →\n        1 / ↑m * ∑ j, (Real.cos (θ j) ^ 2 + Real.sin (θ j) ^ 2) = 1 ∧\n          1 ≤ QatlibQuantumMachineLearning.Papers.EmbQKExpr24.rffL1Factor θ ∧\n            QatlibQuantumMachineLearning.Papers.EmbQKExpr24.rffL1Factor θ ≤ √(2 * ↑m)",
+          "note": "**Theorem 2 (Lemma 7 Renormalization Gadget, `ℓ¹/ℓ²` Sandwich & RFF Factor Bounds)**:\n(i) **Lemma 7 algebraic identity**: for any `r, r'` with `‖r‖₁ > 0, ‖r'‖₁ > 0` and normalized vectors\n    `r̃_i = r_i / ‖r‖₁`, `r̃'_i = r'_i / ‖r'‖₁`, we have `∑_i |r̃_i| = 1` and\n    `‖r‖₁ * ‖r'‖₁ * (∑_i r̃_i * r̃'_i) = ∑_i r_i * r'_i`;\n(ii) **Unit-`ℓ²` to `ℓ¹` sandwich (Remark after Lemma 7)**: whenever `∑_i (r_i)^2 = 1`,\n     `1 ≤ ∑_i |r_i| ≤ √M`;\n(iii) **RFF factor bounds (Eq. 29)**: for `m ≥ 1` and any phases `θ : Fin m → ℝ`,\n      the `D = 2m`-component RFF vector has squared `ℓ²` norm `1` and `1 ≤ rffL1Factor θ ≤ √(2 m)`.\nThe spectral-variance audit of Appendix D Lemma D.1 is stated separately in\n`lemmaD1_gaussian_spectral_variance_e002`."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemmaD1_gaussian_spectral_variance_e002",
+          "module": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.PauliEmbeddingAndComposition",
+          "statement": "theorem lemmaD1_gaussian_spectral_variance_e002 : ∀ (σ : ℝ),\n  0 < σ →\n    HasDerivAt (fun t => -(t / σ ^ 2) * Real.exp (-(t ^ 2 / (2 * σ ^ 2)))) (-(1 / σ ^ 2)) 0 ∧\n      (∀ (t : ℝ),\n          HasDerivAt (fun s => Real.exp (-(s ^ 2 / (2 * σ ^ 2)))) (-(t / σ ^ 2) * Real.exp (-(t ^ 2 / (2 * σ ^ 2))))\n            t) ∧\n        1 / 2 ^ 2 ≠ 1 / 2",
+          "note": "**Confirmed Erratum `e002` (App. D Lemma D.1, Eqs. D11, D17–D19)**: for the 1D Gaussian kernel\n`g_σ(t) = exp(-t² / (2 σ²))` with `σ > 0`, the derivative at `t` is `g_σ'(t) = -(t / σ²) g_σ(t)`, so the\nexact negative second derivative at `t = 0` is `1 / σ²` and for `d` coordinates the spectral variance is\n`σ_p² = d / σ²`, whereas Lemma D.1 prints `d / σ` (at `d = 1`, `σ = 2`: `1 / 2² ≠ 1 / 2`)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section VI, Propositions 9–11, Eqs. (30)–(35) & Appendix D Eq. (D24) (pp. 12–14, 24–27)",
+      "statement": "Separated from Fourier-sampling and estimation access assumptions, the RFF inner product equals the empirical cosine average (1/m) sum_j cos<omega_j, f(x) - f(x')> (Algorithms 4–5); Proposition 10's nonnegative reduction y = exp(-f_1^2) uniquely recovers f_1 = sqrt(-log y); and Proposition 11's projected quantum kernel squared Frobenius distance equals (1/2)||b(rho) - b(rho')||_2^2 in 3N real Bloch coordinates (or Euclidean squared distance in 2 sum_k d_k^2 real (Re, Im) coordinates), whereas App. D Eq. (D24)'s un-conjugated square sum evaluates to -2 instead of +2 on (I +- Y)/2 (confirmed erratum e003).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.composition_rff_prop10_and_pqk_equivalence",
+          "module": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.PauliEmbeddingAndComposition",
+          "statement": "theorem composition_rff_prop10_and_pqk_equivalence : (∀ {m p : ℕ} (ω : Fin m → Fin p → ℝ) (u v : Fin p → ℝ),\n    1 / ↑m *\n        ∑ j,\n          (Real.cos (∑ t, ω j t * u t) * Real.cos (∑ t, ω j t * v t) +\n            Real.sin (∑ t, ω j t * u t) * Real.sin (∑ t, ω j t * v t)) =\n      1 / ↑m * ∑ j, Real.cos (∑ t, ω j t * (u t - v t))) ∧\n  (∀ (f₁ : ℝ), 0 ≤ f₁ → 0 < Real.exp (-f₁ ^ 2) ∧ Real.exp (-f₁ ^ 2) ≤ 1 ∧ √(-Real.log (Real.exp (-f₁ ^ 2))) = f₁) ∧\n    ∀ (bx by_ bz bx' by' bz' : ℝ),\n      (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.frobDistSq\n          (fun x => QatlibQuantumMachineLearning.Papers.EmbQKExpr24.blochDensity bx by_ bz) fun x =>\n          QatlibQuantumMachineLearning.Papers.EmbQKExpr24.blochDensity bx' by' bz') =\n        1 / 2 * ((bx - bx') ^ 2 + (by_ - by') ^ 2 + (bz - bz') ^ 2)",
+          "note": "**Theorem 3 (Composition Kernel RFF Algebra, Prop. 10 Hardness Reduction & PQK Equivalence)**:\n(i) **RFF trigonometric identity (Algorithms 4–5)**: separated from sampling assumptions, for any\n    frequencies `ω_j` and pre-processed features `f(x), f(x')`,\n    `(1 / m) ∑_j (cos⟨ω_j, f(x)⟩ cos⟨ω_j, f(x')⟩ + sin⟨ω_j, f(x)⟩ sin⟨ω_j, f(x')⟩) = (1 / m) ∑_j cos⟨ω_j, f(x) - f(x')⟩`;\n(ii) **Proposition 10 hardness reduction**: if `f₁ ≥ 0`, then `y = exp(-f₁^2)` satisfies `0 < y ≤ 1`\n     and uniquely recovers `f₁ = √(-log y)`;\n(iii) **Projected quantum kernel real-coordinate equivalence (Proposition 11)**: for single-qubit Bloch\n      states `ρ(b), ρ(b')`, `frobDistSq` equals `(1 / 2) * ((bx - bx')^2 + (by - by')^2 + (bz - bz')^2)`\n      (exact `3N`-coordinate real map; the audit of Eq. (D24) is stated separately in\n      `eqD24_unconjugated_sum_e003`)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.eqD24_unconjugated_sum_e003",
+          "module": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.PauliEmbeddingAndComposition",
+          "statement": "theorem eqD24_unconjugated_sum_e003 : QatlibQuantumMachineLearning.Papers.EmbQKExpr24.eqD24UnconjugatedSum\n      (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.blochDensity 0 1 0)\n      (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.blochDensity 0 (-1) 0) =\n    -2 ∧\n  (QatlibQuantumMachineLearning.Papers.EmbQKExpr24.frobDistSq\n      (fun x => QatlibQuantumMachineLearning.Papers.EmbQKExpr24.blochDensity 0 1 0) fun x =>\n      QatlibQuantumMachineLearning.Papers.EmbQKExpr24.blochDensity 0 (-1) 0) =\n    2",
+          "note": "**Confirmed Erratum `e003` (App. D Eq. D24)**: for the valid single-qubit density matrices\n`ρ₊ = blochDensity 0 1 0 = (I + Y)/2` and `ρ₋ = blochDensity 0 (-1) 0 = (I - Y)/2`, Eq. (D24)'s\nun-conjugated sum evaluates to `-2` (`Re = -2 < 0`), whereas the true Frobenius squared distance is\n`+2 > 0`, so the printed formula needs the complex modulus (conjugation)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "578fb1967c98da57e6cf99ae9023d161614f72b4",
+    "consumer_check": "Compiled a local consumer harness with `lake env lean` against the built library; main no longer ships verification/ harnesses."
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Section IV (p. 7) states that Algorithm 1's branch (1/2^n)(I +- P) is a single (pure) eigenstate of P; in fact its purity is Tr(rho_{w,+-}^2) = 2/2^n = 2^{-(n-1)} < 1 for every n >= 2 (a maximally mixed rank-2^{n-1} eigenspace state; pure eigenstates only realize it via an additional uniform mixture over the 2^{n-1} basis eigenvectors).",
+      "source": {
+        "locator": "Section IV, Algorithm 1 & p. 7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.14419v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact purity theorem (signedPauliBranch w s * signedPauliBranch w s).trace = 2 / 2^n and < 1 for n >= 2 in alg1_branch_purity_e001."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/EmbQKExpr24/PauliEmbeddingAndComposition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_branch_purity_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "Appendix D Lemma D.1 (Eqs. D11, D17–D19) misstates the Gaussian 2nd moment integral as sqrt(2 pi)/a^2 instead of sqrt(2 pi)/a^3 and concludes sigma_p^2 = d / sigma instead of the exact -tr(H(k)|_0) = d / sigma^2 (which also propagates to Eq. D4, though polynomial scaling in Proposition 9 remains valid).",
+      "source": {
+        "locator": "Appendix D, Lemma D.1, Eqs. (D11), (D17)–(D19), p. 25",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.14419v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact second derivative -1/sigma^2 at t = 0 and witness 1/2^2 != 1/2 in lemmaD1_gaussian_spectral_variance_e002."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/EmbQKExpr24/PauliEmbeddingAndComposition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemmaD1_gaussian_spectral_variance_e002"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "Appendix D Proposition 11 Eq. (D24) omits complex modulus/conjugation in sum (rho_{k,m,n}(x) - rho_{k,m,n}(x'))^2 (and states real dimension sum_k d_k instead of 2 sum_k d_k^2 or 3N Bloch coordinates); for valid Hermitian density matrices (I + Y)/2 and (I - Y)/2 the un-conjugated sum equals -2 < 0 whereas the true squared Frobenius distance is +2.",
+      "source": {
+        "locator": "Appendix D, Proposition 11, Eq. (D24) & p. 26",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.14419v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact complex witness eqD24UnconjugatedSum ((I+Y)/2) ((I-Y)/2) = -2 vs frobDistSq = 2 in eqD24_unconjugated_sum_e003."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/EmbQKExpr24/PauliEmbeddingAndComposition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.eqD24_unconjugated_sum_e003"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

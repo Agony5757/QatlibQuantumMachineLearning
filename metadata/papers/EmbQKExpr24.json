@@ -1,0 +1,249 @@
+{
+  "id": "EmbQKExpr24",
+  "title": "On the expressivity of embedding quantum kernels",
+  "authors": [
+    "Elies Gil-Fuster",
+    "Jens Eisert",
+    "Vedran Dunjko"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2309.14419v2",
+  "arxiv_id": "2309.14419",
+  "doi": "10.48550/arXiv.2309.14419",
+  "cite_key": "EmbQKExpr24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2309.14419v2",
+    "version": "v2",
+    "sha256": "4fa7ec891b7c5c1571eb2ca43177ab7eeb6e1a3fb8ee642fd71da8d42f6c5e29"
+  },
+  "summary": "Investigates the expressivity and efficiency of embedding quantum kernels (EQKs) via signed-Pauli mixtures, random Fourier features (RFF), and composition kernels covering projected quantum kernels. Formalizes explicit n-qubit Pauli words and Algorithm 1's signed-Pauli mixture as a valid PosSemidef trace-1 density matrix recovering exact Euclidean inner products 2^n Tr(rho_r rho_{r'}) - 1 = <r, r'> (Lemmas 2–3, Theorem 1 transfer) while confirming erratum e001 (the branch (1/2^n)(I +- P) has purity 2/2^n < 1 for all n >= 2, i.e., a rank-2^{n-1} maximally mixed eigenspace state rather than a single pure eigenstate); proves Lemma 7's l2-to-l1 renormalization identity and RFF pre-factor sandwich g(x) in [1, sqrt(D)] while confirming erratum e002 (App. D Lemma D.1 miscomputes the Gaussian spectral variance as d/sigma instead of the exact -tr(H(k)|_0) = d/sigma^2); and separates RFF trigonometric algebra, Proposition 10's hardness-reduction inversion, and Proposition 11's projected quantum kernel real-coordinate equivalence from sampling assumptions while confirming erratum e003 (App. D Eq. D24 omits complex conjugation/modulus in (rho_{k,m,n} - rho'_{k,m,n})^2, evaluating to -2 instead of +2 on (I +- Y)/2).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section IV, Algorithm 1, Theorem 1, Lemmas 2–3, Eqs. (11)–(17) & Appendix B (pp. 6–8, 21–23)",
+      "statement": "For any n-qubit non-identity Pauli feature vector r with l1 norm 1, Algorithm 1's classical mixture sum_{w != 0} |r_w| rho_{w, sign(r_w)} equals the closed-form state rho_r = (1/2^n)(I + sum_{w != 0} r_w P_w), is positive semidefinite with trace 1, recovers exact Euclidean inner products via 2^n Tr(rho_r rho_{r'}) - 1 = <r, r'>, and transfers finite-dimensional feature-map epsilon-approximations directly to Theorem 1's affine EQK bound; each branch rho_{w,+-} = (1/2^n)(I +- P_w) has purity 2/2^n, which is strictly below 1 for all n >= 2 (confirmed erratum e001).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section V, Lemma 7, Corollaries 6 & 8, Eqs. (25)–(29) & Appendix D Lemma D.1 (pp. 10–12, 25)",
+      "statement": "For non-zero vectors r, r', renormalizing to l1-unit vectors r_tilde = r / ||r||_1 recovers <r, r'> = ||r||_1 ||r'||_1 <r_tilde, r_tilde'> (Lemma 7); unit-l2 vectors satisfy 1 <= ||r||_1 <= sqrt(M), and the D = 2m RFF feature map satisfies ||z(x)||_2 = 1 and g(x) = ||z(x)||_1 in [1, sqrt(D)] (Eq. 29); for the Gaussian kernel k(Delta) = exp(-||Delta||^2/(2 sigma^2)), the negative second derivative along each coordinate at 0 is 1/sigma^2 giving spectral variance d/sigma^2 rather than Lemma D.1's printed d/sigma (confirmed erratum e002).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section VI, Propositions 9–11, Eqs. (30)–(35) & Appendix D Eq. (D24) (pp. 12–14, 24–27)",
+      "statement": "Separated from Fourier-sampling and estimation access assumptions, the RFF inner product equals the empirical cosine average (1/m) sum_j cos<omega_j, f(x) - f(x')> (Algorithms 4–5); Proposition 10's nonnegative reduction y = exp(-f_1^2) uniquely recovers f_1 = sqrt(-log y); and Proposition 11's projected quantum kernel squared Frobenius distance equals (1/2)||b(rho) - b(rho')||_2^2 in 3N real Bloch coordinates (or Euclidean squared distance in 2 sum_k d_k^2 real (Re, Im) coordinates), whereas App. D Eq. (D24)'s un-conjugated square sum evaluates to -2 instead of +2 on (I +- Y)/2 (confirmed erratum e003).",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_branch_purity_e001",
+      "claims": [
+        "c001"
+      ],
+      "note": "Erratum e001 witness: every Algorithm 1 branch (I +- P_w)/2^n has purity 2/2^n, below 1 for n >= 2 (rank-2^(n-1) mixed state), refuting the single-pure-eigenstate claim of Sec. IV p. 7."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_pauli_mixture_inner_product_and_transfer",
+      "claims": [
+        "c001"
+      ],
+      "note": "Algorithm 1 signed-Pauli mixture equality, PosSemidef/trace-1 validity of the mixture and of every branch (Lemma 2), Lemma 3 exact affine inner product, and Theorem 1 transfer."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.composition_rff_prop10_and_pqk_equivalence",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact RFF trigonometric identity, Prop. 10 inversion f_1 = sqrt(-log y), and exact Bloch/real Frobenius equivalence of Prop. 11."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.eqD24_unconjugated_sum_e003",
+      "claims": [
+        "c003"
+      ],
+      "note": "Erratum e003 witness: for (I +- Y)/2 the un-conjugated sum of Eq. (D24) is -2 while the Frobenius squared distance is +2, so the printed formula needs the conjugate modulus."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemma7_renormalization_and_rff_bounds",
+      "claims": [
+        "c002"
+      ],
+      "note": "Lemma 7 renormalization identity, l2-to-l1 sandwich and Eq. (29) RFF pre-factor bounds [1, sqrt(D)]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemmaD1_gaussian_spectral_variance_e002",
+      "claims": [
+        "c002"
+      ],
+      "note": "Erratum e002 witness: the Gaussian kernel derivative -(t/sigma^2) g_sigma(t) gives the spectral variance d/sigma^2, refuting Lemma D.1's d/sigma (1/4 != 1/2 at d = 1, sigma = 2)."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Section IV (p. 7) states that Algorithm 1's branch (1/2^n)(I +- P) is a single (pure) eigenstate of P; in fact its purity is Tr(rho_{w,+-}^2) = 2/2^n = 2^{-(n-1)} < 1 for every n >= 2 (a maximally mixed rank-2^{n-1} eigenspace state; pure eigenstates only realize it via an additional uniform mixture over the 2^{n-1} basis eigenvectors).",
+      "source": {
+        "locator": "Section IV, Algorithm 1 & p. 7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.14419v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact purity theorem (signedPauliBranch w s * signedPauliBranch w s).trace = 2 / 2^n and < 1 for n >= 2 in alg1_branch_purity_e001."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/EmbQKExpr24/PauliEmbeddingAndComposition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_branch_purity_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "Appendix D Lemma D.1 (Eqs. D11, D17–D19) misstates the Gaussian 2nd moment integral as sqrt(2 pi)/a^2 instead of sqrt(2 pi)/a^3 and concludes sigma_p^2 = d / sigma instead of the exact -tr(H(k)|_0) = d / sigma^2 (which also propagates to Eq. D4, though polynomial scaling in Proposition 9 remains valid).",
+      "source": {
+        "locator": "Appendix D, Lemma D.1, Eqs. (D11), (D17)–(D19), p. 25",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.14419v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact second derivative -1/sigma^2 at t = 0 and witness 1/2^2 != 1/2 in lemmaD1_gaussian_spectral_variance_e002."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/EmbQKExpr24/PauliEmbeddingAndComposition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemmaD1_gaussian_spectral_variance_e002"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "typo",
+      "summary": "Appendix D Proposition 11 Eq. (D24) omits complex modulus/conjugation in sum (rho_{k,m,n}(x) - rho_{k,m,n}(x'))^2 (and states real dimension sum_k d_k instead of 2 sum_k d_k^2 or 3N Bloch coordinates); for valid Hermitian density matrices (I + Y)/2 and (I - Y)/2 the un-conjugated sum equals -2 < 0 whereas the true squared Frobenius distance is +2.",
+      "source": {
+        "locator": "Appendix D, Proposition 11, Eq. (D24) & p. 26",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2309.14419v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact complex witness eqD24UnconjugatedSum ((I+Y)/2) ((I-Y)/2) = -2 vs frobDistSq = 2 in eqD24_unconjugated_sum_e003."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/EmbQKExpr24/PauliEmbeddingAndComposition.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.eqD24_unconjugated_sum_e003"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Algorithm 1 signed-Pauli density-matrix embedding & inner-product recovery, Lemma 7 renormalization, RFF pre-factor bounds, Prop. 10 reduction, Prop. 11 PQK equivalence, and errata e001–e003 (§§IV–VI, Apps. B & D).",
+      "boundary": "Proves all finite-dimensional Pauli, density-matrix, renormalization, derivative, trigonometric, and Frobenius-coordinate theorems plus e001–e003 witnesses; Mercer's infinite-dimensional spectral theorem, Bochner's theorem, and Rahimi-Recht uniform concentration (Thm 5) are external classical foundations.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_pauli_mixture_inner_product_and_transfer",
+          "coverage": "restricted",
+          "note": "Exact Lemmas 2–3 (mixture validity, branch density matrices, affine inner product) and Theorem 1 transfer; Mercer finite-rank existence external."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.composition_rff_prop10_and_pqk_equivalence",
+          "coverage": "restricted",
+          "note": "Exact RFF cosine identity, Prop. 10 inversion and Bloch/real PQK equivalence of Prop. 11; Rahimi-Recht covering bound external."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemma7_renormalization_and_rff_bounds",
+          "coverage": "full",
+          "note": "Exact Lemma 7 renormalization identity, unit-ℓ² to ℓ¹ sandwich and Eq. (29) RFF factor bounds."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Polynomial feature-dimension D and logarithmic qubit-count scaling for smooth shift-invariant and composition/projected quantum kernels (Cor. 6, 8; Prop. 9, 11).",
+      "boundary": "Formalizes the exact non-asymptotic pre-factor bounds g(x) in [1, sqrt(D)] and exact Gaussian spectral-variance correction d/sigma^2; full Rahimi-Recht covering-number concentration proof (Thm 5) and complexity-theoretic BQP !<= P/poly assumptions remain external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.composition_rff_prop10_and_pqk_equivalence",
+          "coverage": "restricted",
+          "note": "Exact real-coordinate embedding dimension & Prop. 10 inversion; uniform RFF concentration external."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.lemma7_renormalization_and_rff_bounds",
+          "coverage": "restricted",
+          "note": "Exact pre-factor sandwich [1, sqrt(D)] of Eq. (29); Rahimi-Recht uniform tail external."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Algorithm 1 n-qubit signed-Pauli branch preparation and SWAP-test Hilbert-Schmidt inner product readout (§IV).",
+      "boundary": "Formalizes exact n-qubit tensor-product Pauli words, Hermiticity/involution/trace-orthogonality, PosSemidef branch states, and e001 purity audit; explicit gate-level SWAP-test circuit synthesis is external.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.alg1_pauli_mixture_inner_product_and_transfer",
+          "coverage": "restricted",
+          "note": "Exact n-qubit Pauli operator construction and branch density matrices; SWAP-test gate circuit external."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Logarithmic qubit count n = ceil(log_4(D + 1)) and real-coordinate dimension for projected quantum kernels (Lemma 2, Prop. 11).",
+      "boundary": "Formalizes exact 4^n - 1 Pauli capacity, 1 <= g(x) <= sqrt(D) multiplicative overhead, and exact 3N Bloch / 2 sum d_k^2 real-coordinate counts (auditing p. 26's sum d_k); explicit SWAP-test shot-complexity budgets outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EmbQKExpr24.composition_rff_prop10_and_pqk_equivalence",
+          "coverage": "restricted",
+          "note": "Exact Bloch 3N and complex-entry coordinate accounting; SWAP-test shot complexity external."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "578fb1967c98da57e6cf99ae9023d161614f72b4"
+  }
+}

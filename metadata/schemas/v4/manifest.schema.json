@@ -13,6 +13,65 @@
       "type": "array",
       "uniqueItems": true
     },
+    "domain_transfers": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "pattern": "^[0-9a-f]{40}$",
+            "type": "string"
+          },
+          "paper": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+            "type": "string"
+          },
+          "repository": {
+            "pattern": "^quantum-atlas-ai/Qatlib[A-Za-z0-9]+$",
+            "type": "string"
+          },
+          "retained_modules": {
+            "additionalProperties": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "propertyNames": {
+              "pattern": "^Qatlib\\.Papers\\.[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+$",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "source_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "tag": {
+            "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$",
+            "type": "string"
+          },
+          "target_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "paper",
+          "tag",
+          "commit",
+          "source_sha256",
+          "target_sha256",
+          "retained_modules"
+        ],
+        "type": "object"
+      },
+      "description": "Paper archives and their verified domain destinations. Each retained module binds its complete statement digest inventory.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+        "type": "string"
+      },
+      "type": "object"
+    },
     "excluded_papers": {
       "additionalProperties": {
         "const": "source_unavailable"

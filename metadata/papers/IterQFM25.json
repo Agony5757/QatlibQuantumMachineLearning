@@ -1,0 +1,199 @@
+{
+  "id": "IterQFM25",
+  "title": "Iterative Quantum Feature Maps",
+  "authors": [
+    "Nasa Matsumoto",
+    "Quoc Hoan Tran",
+    "Koki Chinzei",
+    "Yasuhiro Endo",
+    "Hirotaka Oshima"
+  ],
+  "year": "2026",
+  "venue": "arXiv:2506.19461v4 (2026)",
+  "arxiv_id": "2506.19461",
+  "doi": "10.48550/arXiv.2506.19461",
+  "cite_key": "IterQFM25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2506.19461v4",
+    "version": "v4",
+    "sha256": "91e442dcd4b2e675d412f47777eedfb4e339ffd78afe6ed9fa2427a793db2713"
+  },
+  "summary": "Formalizes and audits the multi-basis POVM feature extraction, differentiable layerwise Jacobian chain, and quantum query resource accounting of Iterative Quantum Feature Maps (IQFMs, arXiv:2506.19461v4). Constructs the Born distribution of any finite POVM and its unitary basis rotation Omega^H M Omega, forms the concatenated feature vector of dimension d_g = (B + 1) F, proves exact conditional unbiasedness of shared-shot empirical coordinates under both single-basis and joint multi-basis product distributions, and accounts for settings, fresh input copies, and Appendix A-B shot factors (4 L S vs. S; 2000 training vs. 20 inference) in full (c001, Grade A); proves the exact right-to-left Frechet-derivative Jacobian chain in Eq. (4) with matrix non-commutativity verification, exact 2-point single-appearance and 6-point Appendix D Eq. (D3) parameter-shift identities, and exact shared-shot vs. unshared parameter-shift query counts in full (c002, Grade A); and compares cached frozen-prefix layerwise extraction (T L, or L static, independent of classical inner steps) against Appendix C Step 4's literal full prefix recomputation (T L (L + 1) / 2), certifying confirmed erratum e001 refuting linear O(T L) scaling and Appendix B's 2000 shot factor for uncached prefix recomputation (c003, Grade B).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section II.B, Fig. 2, Eq. (3) (p. 4) & Appendices A-B (pp. 13-14)",
+      "statement": "Any finite POVM {M_j} and its unitarily rotated basis adaptation Omega^H M_j Omega induce valid Born probability distributions on normalized pure states; concatenating F commuting observables across B + 1 measurement bases yields feature dimension d_g = (B + 1) F; for any N_k >= 1 shared i.i.d. shots in basis k, empirical frequencies sum to 1 and every empirical coordinate estimator g_hat_{k,i} = sum_j o_{k,i,j} n_{k,j}/N_k is conditionally unbiased under both the basis-k shot distribution and the full joint multi-basis product distribution (E[g_hat_{k,i}] = <O_i^(k)>); and fresh copies equal sum_k N_k = (B + 1) S per layer and L (B + 1) S across L layers (saving a factor of F over unshared estimation and reproducing Appendix A's 4 L S vs. S and Appendix B's 4 x 5 x 100 = 2000 vs. 20 shot factors).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II.C Eq. (4) (p. 5) & Appendix D Eq. (D3) (p. 16)",
+      "statement": "For L differentiable layers g_m = f_m(h_{m-1}), h_m = A_m(W_m, g_m) and differentiable multi-layer loss L(h_1, ..., h_L), the exact Frechet derivative D_{W_l} L equals sum_{k >= l} D_{h_k} L o (J_k o ... o J_{l+1}) o D_{W_l} A_l with J_m = D_{g_m} A_m o D_{h_{m-1}} f_m composed right-to-left (verified order-sensitive on non-commuting 2x2 matrices). Under explicit encoding conventions, single-appearance Pauli generators satisfy the exact 2-point parameter-shift identity (2 d_h shifts per setting) while Appendix D Eq. (D3)'s quadratic+linear Z_j / Z_j Z_{j+1} encoding satisfies a 6-point shift identity (6 d_h shifts per setting for n >= 3), yielding exact query totals 2 r T L d_h (B + 1) under shared-shot multi-basis measurement vs. 2 r T L d_h d_g = F times shared cost under unshared per-observable estimation (matching Section II.C's O(T L d_h d_g)).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section II.C (p. 5), Appendix B (p. 14) & Appendix C Step 4 (pp. 14-15)",
+      "statement": "Comparing quantum block evaluations per sample in layerwise contrastive training: caching frozen prefix representations h_{l-1} executes T L QFM blocks (linear in L and outer epochs T, zero dependence on classical inner steps E_inner, matching Appendix B's 4 x 5 x 100 = 2000 training vs. 20 inference shot factors); static dataset caching executes only L blocks (independent of both T and E_inner); whereas Appendix C Step 4's literal full prefix recomputation executes the triangular sum T * L(L + 1)/2 (2 * prefixRecompBlocks = (L + 1) * cachedLayerwiseBlocks). Auditing Section II.C/Appendix B against Appendix C Step 4 reveals confirmed erratum e001: uncached prefix recomputation triples the L = 5 shot factor to 6000 and refutes every linear O(T L) bound at L = 2 C + 1.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM.complete",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Structure projection: completeness axiom sum_j M_j = I of FinitePOVM."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM.psd",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Structure projection: nonnegative Born quadratic-form axiom of FinitePOVM."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.eq4_jacobian_chain_and_parameter_shift_queries",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section II.C Eq. (4) & Appendix D Eq. (D3): exact Frechet-derivative right-to-left Jacobian chain, 2x2 non-commutativity check, 2-point and 6-point parameter-shift identities, and exact shared-shot vs. unshared query counts."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.erratum_e001_appendix_c_step4_prefix_recomputation_quadratic",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e001 (Appendix C Step 4 p. 15 vs. Section II.C p. 5 & Appendix B p. 14): uncached prefix recomputation strictly exceeds cached extraction for L >= 2, gives 6000 vs. 2000 at (B+1=4, L=5, T=100), and refutes every C * T * L linear bound at L = 2C + 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.layerwise_cached_vs_prefix_recomputation_cost",
+      "claims": [
+        "c003"
+      ],
+      "note": "Section II.C & Appendices B-C: exact comparison of cached frozen-prefix extraction (T L), static dataset caching (L), and Appendix C Step 4 triangular prefix recomputation (T L(L+1)/2), separating outer epochs T from classical inner steps."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.multiBasis_povm_unbiased_and_fresh_copy_accounting",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section II.B Fig. 2 Eq. (3) & Appendices A-B: POVM & rotated-POVM Born distributions, concatenated feature dimension (B+1)F, exact conditional unbiasedness over shared shots and joint bases, and fresh-copy accounting (4 L S, 2000 vs. 20)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "FinitePOVM structure completeness and positivity projections supporting c001.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexample certifying confirmed erratum e001: Appendix C Step 4's literal full prefix recomputation scales quadratically as T L(L+1)/2, contradicting Section II.C's O(T L d_g) linear-in-L claim and Appendix B's 2000 shot factor at L = 5 unless frozen prefix outputs h_{l-1} are cached.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Section II.C (p. 5) states that layer-by-layer contrastive representation learning reduces quantum computational runtime to O(T L d_g) (linear in depth L), and Appendix B (p. 14) reports a training shot factor of 4 bases x 5 layers x 100 outer epochs = 2,000 (linear in L = 5). However, Appendix C Step 4 (p. 15) explicitly instructs computing h_l^+ and h_l^- at each layer l in {1, ..., L} by 'running the first l QFM blocks to extract features', without caching frozen prefix outputs h_{l-1}. Summing over l = 1, ..., L yields the triangular count T * L(L + 1)/2, which strictly exceeds T L for every L >= 2, triples Appendix B's L = 5 factor from 2,000 to 6,000, and exceeds C * T L for every constant C at L = 2 C + 1, refuting linear-in-L scaling unless frozen prefix representations are cached.",
+      "source": {
+        "locator": "Section II.C (p. 5), Appendix B (p. 14) & Appendix C Step 4 (p. 15)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.19461v4"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-05.png, p-14.png, and p-15.png. Formalized counterexample erratum_e001_appendix_c_step4_prefix_recomputation_quadratic proves strict excess for all L >= 2, 6000 vs. 2000 at (B + 1 = 4, L = 5, T = 100), and refutation of every C * T * L linear bound at L = 2 C + 1; the exact cached linear (T L and static L) vs. triangular (T L(L + 1)/2) comparison is proved separately in layerwise_cached_vs_prefix_recomputation_cost."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.erratum_e001_appendix_c_step4_prefix_recomputation_quadratic"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Multi-basis POVM Born distributions and conditional unbiasedness of shared-shot concatenated features (c001); exact right-to-left Eq. (4) Frechet Jacobian chain and 2-point/6-point parameter-shift identities (c002); and linear cached vs. triangular prefix-recomputation layerwise scaling (c003).",
+      "boundary": "c001 and c002 are proved in full (Grade A). c003 is capped at Grade B due to confirmed erratum e001 (Appendix C Step 4 literally reruns the first l QFM blocks, giving quadratic T L(L+1)/2 scaling and 6000 vs. 2000 at L = 5 rather than Section II.C's linear O(T L d_g) unless frozen prefix outputs are cached); both cached and uncached formulas are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.eq4_jacobian_chain_and_parameter_shift_queries",
+          "coverage": "full",
+          "note": "Exact Eq. (4) right-to-left Frechet Jacobian chain, 2x2 non-commutativity check, 2-point and 6-point parameter-shift identities, and exact query counts proved in full."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.layerwise_cached_vs_prefix_recomputation_cost",
+          "coverage": "restricted",
+          "note": "Exact cached (T L and static L) vs. Appendix C Step 4 triangular (T L(L+1)/2) comparison distinguishing prefix reuse (addressing e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.multiBasis_povm_unbiased_and_fresh_copy_accounting",
+          "coverage": "full",
+          "note": "POVM & rotated-POVM Born distributions, concatenated feature dimension (B+1)F, shared-shot conditional unbiasedness, and fresh-copy accounting proved in full."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2506.19461v4 derives exact finite-shot unbiasedness, finite-layer Jacobian chain identities, and exact finite-(L, T, d_h, B, F) query counts rather than an asymptotic limiting-regime theorem."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The formalized claims treat U_{Psi(h)}, P_l, and Omega_l(theta_l) via general unitary operators and Pauli-generator parameter shifts rather than proving a gate-level circuit synthesis theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Shared-shot fresh-copy accounting across settings and layers (c001), explicit parameter-shift query counts under encoding and measurement conventions (c002), and cached vs. uncached layerwise training query scaling (c003).",
+      "boundary": "c001 and c002 resource counts are proved in full (Grade A). c003 is capped at Grade B due to confirmed erratum e001 (Appendix C Step 4 literal prefix recomputation yields quadratic T L(L+1)/2 = 6000 at L = 5 instead of Section II.C/Appendix B's linear 2000 unless frozen prefix outputs h_{l-1} are cached).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.eq4_jacobian_chain_and_parameter_shift_queries",
+          "coverage": "full",
+          "note": "Exact shared-shot (2 r T L d_h (B + 1)) vs. unshared (2 r T L d_h d_g) parameter-shift query totals under r = 1 and Appendix D Eq. (D3) r = 3 encodings proved in full."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.layerwise_cached_vs_prefix_recomputation_cost",
+          "coverage": "restricted",
+          "note": "Exact cached per-epoch (T L), static cached (L), and Appendix C Step 4 triangular (T L(L+1)/2) QFM block counts separating outer epochs T from classical inner steps (addressing e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.IterQFM25.multiBasis_povm_unbiased_and_fresh_copy_accounting",
+          "coverage": "full",
+          "note": "Exact fresh-copy accounting (B + 1) S per layer, L (B + 1) S across L layers, 4 L S vs. S (App. A), and 2000 vs. 20 (App. B) proved in full."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "764ad4fa81e51b19be86b8772c6fc088ece8a79d",
+    "note": "Source arXiv:2506.19461v4 visually reviewed across rendered PDF pages p-01, p-03..p-05, and p-12..p-16 and all 3 claims (c001, c002 Grade A; c003 Grade B due to confirmed Lean-certified counterexample erratum e001 on Appendix C Step 4's quadratic prefix recomputation vs. Section II.C/Appendix B's linear O(T L d_g)/2000 claim; math Grade B, resource Grade B, circuit not_applicable, asymptotic not_applicable, paper_rank B)."
+  },
+  "relations": []
+}

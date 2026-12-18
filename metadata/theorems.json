@@ -50112,6 +50112,99 @@
     "statement": "theorem eq4_eq14_to_eq16_ry_group_and_born_normalization : ∀ {n : ℕ} (θ₁ θ₂ : ℝ) (θ : Fin n → ℝ) (σ : (Fin n → Bool) ≃ (Fin n → Bool)),\n  QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate θ₁ *\n        QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate θ₂ =\n      QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate (θ₁ + θ₂) ∧\n    (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp (Real.pi / 2) false = 1 / √2 ∧\n        QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp (Real.pi / 2) true = 1 / √2) ∧\n      (∀ (x : Fin n → Bool), 0 ≤ QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ x) ∧\n        ∑ x, QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ x = 1 ∧\n          (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ fun x => false) = ∏ i, Real.cos (θ i / 2) ^ 2 ∧\n            ∑ y, QatlibQuantumMachineLearning.Papers.InitDistQGAN23.relabeled θ σ y = 1",
     "statement_sha256": "a1190f4d85467a7058e845356aa19b558fa7f281df311319df6449049fdb6aac"
   },
+  "QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM.complete": {
+    "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IterQFM25.IterativeFeatureMapAndResources",
+    "note": "Completeness `∑_j M_j = I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IterQFM25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem complete : ∀ {d J : ℕ} (self : QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM d J), ∑ j, self.effect j = 1",
+    "statement_sha256": "48e2020d8b9ebfb166c22ff0b31817dc093b39b1459f7730bc9ef5f96651bf84"
+  },
+  "QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM.psd": {
+    "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IterQFM25.IterativeFeatureMapAndResources",
+    "note": "Positive semidefinite quadratic-form expectation `(⟨ψ| M_j |ψ⟩).re ≥ 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IterQFM25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem psd : ∀ {d J : ℕ} (self : QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM d J) (ψ : Fin d → ℂ) (j : Fin J),\n  0 ≤ (star ψ ⬝ᵥ (self.effect j).mulVec ψ).re",
+    "statement_sha256": "a11887783afbf7a26d25c73e81248346f646a15bb2987cb3be46ddec8692a3a8"
+  },
+  "QatlibQuantumMachineLearning.Papers.IterQFM25.eq4_jacobian_chain_and_parameter_shift_queries": {
+    "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IterQFM25.IterativeFeatureMapAndResources",
+    "note": "**Claim `c002` (§II.C Eq. (4), p. 5 & Appendix D Eq. (D3), p. 16)**:\n(1) **Exact Eq. (4) Jacobian Chain Rule**: For any `L` differentiable layers `g_m = f_m(h_{m-1})`,\n    `h_m = A_m(W_m, g_m)` and differentiable multi-layer loss `ℒ(h_1, ..., h_L)` with component\n    derivatives `Dℒ_k := Dℒ ∘L single k`, the exact Fréchet derivative of `ℒ` with respect to `W_l`\n    equals `∑_{k ≥ l} Dℒ_k ∘L (J_k ∘L ... ∘L J_{l+1}) ∘L (D_{W_l} A_l)` where\n    `J_m = (D_{g_m} A_m) ∘L (D_{h_{m-1}} f_m)`, composed right-to-left.\n(2) **Matrix Non-Commutativity Check**: Concrete `2 × 2` Jacobians `M₁, M₂` satisfy `M₂ * M₁ ≠ M₁ * M₂`,\n    confirming that Eq. (4)'s product `∏_{m=l+1}^k` is order-sensitive (right-to-left).\n(3) **Exact Parameter-Shift Identities**:\n    - Single-appearance Pauli generator `E(θ) = a + b cos θ + c sin θ`:\n      `deriv E θ = (E (θ + π/2) - E (θ - π/2)) / 2` (2 shifted circuits per coordinate).\n    - Appendix D Eq. (D3) quadratic+linear `Z_j / Z_j Z_{j+1}` encoding (`n ≥ 3`): for\n      `F(u) = Φ(u, h_prev * u, u * h_next)` where `Φ` is trigonometric-linear in each of the 3\n      commuting gate angles, `deriv F u` equals a linear combination of 3 shifted pairs (**6 shifted\n      circuits** per coordinate `h_j`).\n(4) **Explicit Parameter-Shift Query Counts**: Under `r`-appearance encoding (`r = 1` or `r = 3`),\n    shared-shot multi-basis estimation uses `2 r T L d_h (B + 1)` shifted evaluations whereas\n    unshared per-observable estimation uses `2 r T L d_h d_g = F · paramShiftTotalShared`\n    (matching §II.C's `O(T L d_h d_g)` and bounded above by it for all `1 ≤ F`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "IterQFM25"
+      }
+    ],
+    "statement": "theorem eq4_jacobian_chain_and_parameter_shift_queries : (∀ {V_h : Type u_1} {V_g : Type u_2} {V_w : Type u_3} [inst : NormedAddCommGroup V_h] [inst_1 : NormedSpace ℝ V_h]\n    [inst_2 : NormedAddCommGroup V_g] [inst_3 : NormedSpace ℝ V_g] [inst_4 : NormedAddCommGroup V_w]\n    [inst_5 : NormedSpace ℝ V_w] (L : ℕ) (f : ℕ → V_h → V_g) (A : ℕ → V_w → V_g → V_h) (h₀ : V_h) (W : ℕ → V_w)\n    (Df : ℕ → V_h →L[ℝ] V_g) (DAg : ℕ → V_g →L[ℝ] V_h) (DAw : ℕ → V_w →L[ℝ] V_h) (ℒ : (Fin L → V_h) → ℝ)\n    (Dℒ : (Fin L → V_h) →L[ℝ] ℝ),\n    (∀ (m : ℕ), HasFDerivAt (f m) (Df m) (QatlibQuantumMachineLearning.Papers.IterQFM25.iqfmLayerOut f A h₀ W m)) →\n      (∀ (m : ℕ),\n          HasFDerivAt (A m (W m)) (DAg m)\n            (f m (QatlibQuantumMachineLearning.Papers.IterQFM25.iqfmLayerOut f A h₀ W m))) →\n        (∀ (m : ℕ),\n            HasFDerivAt (fun w => A m w (f m (QatlibQuantumMachineLearning.Papers.IterQFM25.iqfmLayerOut f A h₀ W m)))\n              (DAw m) (W m)) →\n          (HasFDerivAt ℒ Dℒ fun k => QatlibQuantumMachineLearning.Papers.IterQFM25.iqfmLayerOut f A h₀ W (↑k + 1)) →\n            ∀ (l : Fin L),\n              HasFDerivAt\n                (fun w =>\n                  ℒ fun k =>\n                    QatlibQuantumMachineLearning.Papers.IterQFM25.iqfmLayerOut f A h₀\n                      (QatlibQuantumMachineLearning.Papers.IterQFM25.updateWeight W (↑l) w) (↑k + 1))\n                (∑ k with ↑l ≤ ↑k,\n                  (Dℒ ∘SL ContinuousLinearMap.single ℝ (fun x => V_h) k) ∘SL\n                    QatlibQuantumMachineLearning.Papers.IterQFM25.jacobianChain (fun m => DAg m ∘SL Df m) (↑l + 1)\n                        (↑k + 1) ∘SL\n                      DAw ↑l)\n                (W ↑l)) ∧\n  (have M₁ := ![![1, 1], ![0, 1]];\n    have M₂ := ![![1, 0], ![1, 1]];\n    M₂ * M₁ ≠ M₁ * M₂) ∧\n    (∀ (a b c θ : ℝ),\n        HasDerivAt (QatlibQuantumMachineLearning.Papers.IterQFM25.singlePauliExpect a b c)\n          ((QatlibQuantumMachineLearning.Papers.IterQFM25.singlePauliExpect a b c (θ + Real.pi / 2) -\n              QatlibQuantumMachineLearning.Papers.IterQFM25.singlePauliExpect a b c (θ - Real.pi / 2)) /\n            2)\n          θ) ∧\n      (∀ (a₁ b₁ c₁ a₂ b₂ c₂ a₃ b₃ c₃ h_prev h_next u : ℝ),\n          have Φ := fun θ₁ θ₂ θ₃ =>\n            QatlibQuantumMachineLearning.Papers.IterQFM25.singlePauliExpect a₁ b₁ c₁ θ₁ +\n                QatlibQuantumMachineLearning.Papers.IterQFM25.singlePauliExpect a₂ b₂ c₂ θ₂ +\n              QatlibQuantumMachineLearning.Papers.IterQFM25.singlePauliExpect a₃ b₃ c₃ θ₃;\n          HasDerivAt (fun x => Φ x (h_prev * x) (x * h_next))\n            ((Φ (u + Real.pi / 2) (h_prev * u) (u * h_next) - Φ (u - Real.pi / 2) (h_prev * u) (u * h_next)) / 2 +\n                h_prev *\n                  ((Φ u (h_prev * u + Real.pi / 2) (u * h_next) - Φ u (h_prev * u - Real.pi / 2) (u * h_next)) / 2) +\n              h_next *\n                ((Φ u (h_prev * u) (u * h_next + Real.pi / 2) - Φ u (h_prev * u) (u * h_next - Real.pi / 2)) / 2))\n            u) ∧\n        ∀ (T L r d_h B F : ℕ),\n          QatlibQuantumMachineLearning.Papers.IterQFM25.paramShiftLayerShared 1 d_h B = 2 * d_h * (B + 1) ∧\n            QatlibQuantumMachineLearning.Papers.IterQFM25.paramShiftLayerShared 3 d_h B = 6 * d_h * (B + 1) ∧\n              QatlibQuantumMachineLearning.Papers.IterQFM25.paramShiftTotalUnshared T L r d_h B F =\n                  F * QatlibQuantumMachineLearning.Papers.IterQFM25.paramShiftTotalShared T L r d_h B ∧\n                (1 ≤ F →\n                  QatlibQuantumMachineLearning.Papers.IterQFM25.paramShiftTotalShared T L r d_h B ≤\n                    QatlibQuantumMachineLearning.Papers.IterQFM25.paramShiftTotalUnshared T L r d_h B F)",
+    "statement_sha256": "5a21b60aa097e659c89e98947a12cfb0033de365a36eae59f8316f4cd0aa8f7d"
+  },
+  "QatlibQuantumMachineLearning.Papers.IterQFM25.erratum_e001_appendix_c_step4_prefix_recomputation_quadratic": {
+    "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IterQFM25.IterativeFeatureMapAndResources",
+    "note": "**Confirmed Erratum `e001` (§II.C p. 5 & Appendix B p. 14 vs. Appendix C Step 4 p. 15)**:\nAppendix C Step 4 (p. 15) explicitly instructs computing `h_l^+` and `h_l^-` at each layer `l` by\n*\"running the first `l` QFM blocks to extract features\"*, without caching the frozen prefix outputs\n`h_{l-1}`. Without prefix caching:\n(1) For every `L ≥ 2` and `T ≥ 1`, `cachedLayerwiseBlocks L T < prefixRecompBlocks L T` strictly.\n(2) At the paper's exact Appendix B setup (`B + 1 = 4`, `L = 5`, `T = 100`), literal prefix\n    recomputation requires `6000 = 3 * 2000` shot-units instead of the claimed `2000`.\n(3) For every constant `C : ℕ` and every `T ≥ 1`, choosing `L = 2 * C + 1` gives\n    `C * (T * L) < prefixRecompBlocks L T`, refuting §II.C's claimed linear-in-`L` scaling\n    `O(T L)` (at fixed `d_g`) unless frozen prefix representations `h_{l-1}` are cached across\n    layers.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "IterQFM25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e001_appendix_c_step4_prefix_recomputation_quadratic : (∀ {L T : ℕ},\n    2 ≤ L →\n      1 ≤ T →\n        QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks L T <\n          QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks L T) ∧\n  (4 * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks 5 100 = 2000 ∧\n      4 * QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks 5 100 = 6000 ∧\n        4 * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks 5 100 <\n          4 * QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks 5 100) ∧\n    ∀ (C T : ℕ),\n      1 ≤ T →\n        have L := 2 * C + 1;\n        C * (T * L) < QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks L T",
+    "statement_sha256": "bbd8ef2748d022bb24268291421e749d50f842215f85cc70c3d16ed6a20f55ff"
+  },
+  "QatlibQuantumMachineLearning.Papers.IterQFM25.layerwise_cached_vs_prefix_recomputation_cost": {
+    "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IterQFM25.IterativeFeatureMapAndResources",
+    "note": "**Claim `c003` (§II.C p. 5, Appendix B p. 14, Appendix C pp. 14–15)**:\nExact comparison of quantum QFM-block queries across layerwise protocols:\n(1) **Cached frozen-prefix per-epoch extraction** evaluates `T * L` QFM blocks per sample (linear\n    in `L` and linear in outer re-sampling epochs `T`, with zero dependence on classical inner\n    optimization steps `E_inner`), matching Appendix B's `4 * 5 * 100 = 2000` shot factor at\n    `B + 1 = 4, L = 5, T = 100` and `4 * 5 = 20` at inference.\n(2) **Static cached dataset extraction** (fixed unaugmented inputs with cached `g_l`) evaluates\n    only `L` QFM blocks per sample, eliminating dependence on BOTH `T` and `E_inner`.\n(3) **Appendix C Step 4 literal full prefix recomputation** evaluates the triangular sum\n    `T * (L * (L + 1) / 2)` QFM blocks (`2 * prefixRecompBlocks L T = T * L * (L + 1)` and\n    `2 * prefixRecompBlocks L T = (L + 1) * cachedLayerwiseBlocks L T`), scaling quadratically\n    in `L`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "IterQFM25"
+      }
+    ],
+    "statement": "theorem layerwise_cached_vs_prefix_recomputation_cost : (∀ (L T : ℕ), QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks L T = T * L) ∧\n  (∀ (L : ℕ), QatlibQuantumMachineLearning.Papers.IterQFM25.cachedStaticBlocks L = L) ∧\n    (∀ (L T : ℕ), 2 * QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks L T = T * (L * (L + 1))) ∧\n      (∀ (L T : ℕ),\n          2 * QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks L T =\n            (L + 1) * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks L T) ∧\n        (∀ (L T B S : ℕ),\n            (B + 1) * S * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks L T =\n                T * QatlibQuantumMachineLearning.Papers.IterQFM25.uniformFreshCopies L B S ∧\n              (B + 1) * S * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedStaticBlocks L =\n                QatlibQuantumMachineLearning.Papers.IterQFM25.uniformFreshCopies L B S) ∧\n          4 * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedLayerwiseBlocks 5 100 = 2000 ∧\n            4 * QatlibQuantumMachineLearning.Papers.IterQFM25.cachedStaticBlocks 5 = 20 ∧\n              4 * QatlibQuantumMachineLearning.Papers.IterQFM25.prefixRecompBlocks 5 100 = 6000",
+    "statement_sha256": "0bc839b0356186f93ea6075f76c9ce77f7b3493c7e881ad5ebc620d72fc5e59b"
+  },
+  "QatlibQuantumMachineLearning.Papers.IterQFM25.multiBasis_povm_unbiased_and_fresh_copy_accounting": {
+    "file": "QatlibQuantumMachineLearning/Papers/IterQFM25/IterativeFeatureMapAndResources.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.IterQFM25.IterativeFeatureMapAndResources",
+    "note": "**Claim `c001` (§II.B, Fig. 2, Eq. (3), p. 4; Appendices A–B, pp. 13–14)**:\n(1) **POVM & Basis Rotation**: Every finite POVM `M` and rotated POVM `Ω† M Ω` induce a valid\n    Born probability distribution on any normalized pure state `ψ`.\n(2) **Concatenated Feature Dimension**: `g = (g^{(0)}, ..., g^{(B)})` has exact coordinate count\n    `d_g = (B + 1) F`.\n(3) **Conditional Unbiasedness Under Shared Shots**: For every basis `k : Fin (B + 1)` with\n    `1 ≤ N k` shared shots and every observable `i : Fin F` in basis `k`, the empirical frequencies\n    sum to `1` and the empirical coordinate `ĝ_{k,i}` is exactly unbiased both under the basis-`k`\n    i.i.d. shot distribution and under the full multi-basis joint distribution:\n    `E[ĝ_{k,i}] = ⟨O_i^{(k)}⟩`.\n(4) **Shared Shots, Settings & Fresh-Copy Accounting**: Each layer uses `B + 1` measurement\n    settings and `∑_k N_k` fresh copies (`(B + 1) S` when `N_k = S`), so `L` layers consume\n    `L (B + 1) S` fresh copies per input — saving a factor of `F` relative to unshared estimation\n    `L ((B + 1) F) S`, reproducing Appendix A's `4 L S` (for `B = 3`) vs. `S` for exact QCNN, and\n    Appendix B's `4 × 5 × 100 = 2000` training vs. `4 × 5 = 20` inference shot factors.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "IterQFM25"
+      }
+    ],
+    "statement": "theorem multiBasis_povm_unbiased_and_fresh_copy_accounting : (∀ {d J : ℕ} (M : QatlibQuantumMachineLearning.Papers.IterQFM25.FinitePOVM d J) (Ω : Matrix (Fin d) (Fin d) ℂ)\n    (hΩ : Ω.conjTranspose * Ω = 1) (ψ : Fin d → ℂ) (hψ : ∑ a, Complex.normSq (ψ a) = 1),\n    ∑ j,\n          (QatlibQuantumMachineLearning.Papers.IterQFM25.bornFinDist\n                (QatlibQuantumMachineLearning.Papers.IterQFM25.rotatePOVM Ω hΩ M) ψ hψ).prob\n            j =\n        1 ∧\n      ∀ (j : Fin J),\n        (QatlibQuantumMachineLearning.Papers.IterQFM25.bornFinDist\n                (QatlibQuantumMachineLearning.Papers.IterQFM25.rotatePOVM Ω hΩ M) ψ hψ).prob\n            j =\n          (star (Ω.mulVec ψ) ⬝ᵥ (M.effect j).mulVec (Ω.mulVec ψ)).re) ∧\n  (∀ (B F : ℕ), Fintype.card (Fin (B + 1) × Fin F) = (B + 1) * F) ∧\n    (∀ {B F J : ℕ} (N : Fin (B + 1) → ℕ)\n        (p : Fin (B + 1) → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist (Fin J))\n        (o : Fin (B + 1) → Fin F → Fin J → ℝ) (k : Fin (B + 1)) (i : Fin F),\n        1 ≤ N k →\n          (∀ (ω : Fin (N k) → Fin J), ∑ j, QatlibQuantumMachineLearning.Papers.IterQFM25.empOutcomeFreq ω j = 1) ∧\n            (QatlibQuantumMachineLearning.Papers.IterQFM25.iidShotDist (N k) (p k)).expect\n                  (QatlibQuantumMachineLearning.Papers.IterQFM25.empFeature o k i) =\n                QatlibQuantumMachineLearning.Papers.IterQFM25.exactFeature p o k i ∧\n              ((QatlibQuantumMachineLearning.Papers.IterQFM25.jointMultiBasisDist N p).expect fun ω =>\n                  QatlibQuantumMachineLearning.Papers.IterQFM25.empFeature o k i (ω k)) =\n                QatlibQuantumMachineLearning.Papers.IterQFM25.exactFeature p o k i) ∧\n      ∀ (L B F S : ℕ),\n        (QatlibQuantumMachineLearning.Papers.IterQFM25.layerFreshCopies fun x => S) = (B + 1) * S ∧\n          QatlibQuantumMachineLearning.Papers.IterQFM25.unsharedFreshCopies L B F S =\n              F * QatlibQuantumMachineLearning.Papers.IterQFM25.uniformFreshCopies L B S ∧\n            QatlibQuantumMachineLearning.Papers.IterQFM25.uniformFreshCopies L 3 S = 4 * L * S ∧\n              QatlibQuantumMachineLearning.Papers.IterQFM25.uniformFreshCopies 5 3 1 = 20 ∧\n                100 * QatlibQuantumMachineLearning.Papers.IterQFM25.uniformFreshCopies 5 3 1 = 2000",
+    "statement_sha256": "08c9877c04f8dfc837cb335d2057f93364a0427fedc42fbddac5f6637e7c6a85"
+  },
   "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState_eq_feature_sum": {
     "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
     "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",

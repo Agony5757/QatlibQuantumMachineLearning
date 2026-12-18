@@ -1,0 +1,224 @@
+{
+  "track": "D01",
+  "arxiv_id": "2310.00361v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2310.00361v1",
+    "version": "v1",
+    "sha256": "2bd9447cdf2b5dc708f5806fcec1e7d5431fb7ea6f6d349cbbf79616adbe6264"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1, Proposition 1, Eqs. (9)-(10), p. 5; Appendix A, Lemmas 1-4, Eqs. (14)-(21), pp. 14-15; Appendix B.1, Eqs. (25)-(31), pp. 16-17",
+      "statement": "Under independent global n-qubit unitary 2-design ensembles U, U' with projected subsystem S_kappa (d_S = 2^{n_kappa}, total dimension d = 2^n), the unitary 1- and 2-design trace identities (Appendix A Lemmas 1-4, Eqs. (17)-(21)) yield exact expected projected kernel E[k_{PQ,rqc}^{(kappa)}] = 2^{-n_kappa} (Eq. (9)) and exact variance d^2 (d_S^2 - 1) / ((d^2 - 1)^2 d_S^2) * (Tr[rho_0^2] - 1/d) * (Tr[(rho_0')^2] - 1/d) for arbitrary unit-trace initial states, simplifying on pure initial states to (2^{2 n_kappa} - 1) / (2^{2 n_kappa} (2^n + 1)^2) (Proposition 1 Eq. (10), Appendix B.1 Eq. (31)), which vanishes exponentially at rate <= 4^{-n} -> 0 as n -> infty.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.lemma1_oneDesign_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem lemma1_oneDesign_trace : ∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] [inst_1 : Fintype α] [inst_2 : DecidableEq α] {p : ι → ℝ}\n  {W : ι → Matrix α α ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary1Design p W →\n    ∀ (A B : Matrix α α ℂ),\n      ∑ i, ↑(p i) * (W i * A * (W i).conjTranspose * B).trace = A.trace * B.trace / ↑(Fintype.card α)",
+          "note": "Appendix A Lemma 1 Eq. (17): 1-design trace average."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.lemma2_twoDesign_singleTrace",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem lemma2_twoDesign_singleTrace : ∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] [inst_1 : Fintype α] [inst_2 : DecidableEq α] {p : ι → ℝ}\n  {W : ι → Matrix α α ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ (A B C D : Matrix α α ℂ),\n      ∑ i, ↑(p i) * (W i * A * (W i).conjTranspose * B * W i * C * (W i).conjTranspose * D).trace =\n        (A.trace * C.trace * (B * D).trace + (A * C).trace * B.trace * D.trace) / (↑(Fintype.card α) ^ 2 - 1) -\n          (A.trace * B.trace * C.trace * D.trace + (A * C).trace * (B * D).trace) /\n            (↑(Fintype.card α) * (↑(Fintype.card α) ^ 2 - 1))",
+          "note": "Appendix A Lemma 2 Eq. (18): 2-design single-trace average."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.lemma3_twoDesign_prodTrace",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem lemma3_twoDesign_prodTrace : ∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] [inst_1 : Fintype α] [inst_2 : DecidableEq α] {p : ι → ℝ}\n  {W : ι → Matrix α α ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ (A B C D : Matrix α α ℂ),\n      ∑ i, ↑(p i) * (W i * A * (W i).conjTranspose * B).trace * (W i * C * (W i).conjTranspose * D).trace =\n        (A.trace * B.trace * C.trace * D.trace + (A * C).trace * (B * D).trace) / (↑(Fintype.card α) ^ 2 - 1) -\n          (A.trace * C.trace * (B * D).trace + (A * C).trace * B.trace * D.trace) /\n            (↑(Fintype.card α) * (↑(Fintype.card α) ^ 2 - 1))",
+          "note": "Appendix A Lemma 3 Eq. (19): 2-design product-of-traces average."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.lemma4_localOneDesign_partialTrace",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem lemma4_localOneDesign_partialTrace : ∀ {ι : Type u_1} {α : Type u_2} {β : Type u_3} [inst : Fintype ι] [inst_1 : Fintype α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq α] [inst_4 : DecidableEq β] {p : ι → ℝ} {W : ι → Matrix α α ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary1Design p W →\n    ∀ (A B : Matrix (α × β) (α × β) ℂ),\n      (∀ (p₁ p₂ : α × β),\n          ∑ i,\n              ↑(p i) *\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft β (W i) * A *\n                    (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft β (W i)).conjTranspose)\n                  p₁ p₂ =\n            (if p₁.1 = p₂.1 then QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceLeft A p₁.2 p₂.2\n              else 0) /\n              ↑(Fintype.card α)) ∧\n        ∑ i,\n            ↑(p i) *\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft β (W i) * A *\n                    (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft β (W i)).conjTranspose *\n                  B).trace =\n          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceLeft A *\n                QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceLeft B).trace /\n            ↑(Fintype.card α)",
+          "note": "Appendix A Lemma 4 Eqs. (20)-(21): local 1-design partial-trace twirl."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_projKernel_mean",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_projKernel_mean : ∀ {ι : Type u_1} {S : Type u_2} {H : Type u_3} {R : Type u_4} [inst : Fintype ι] [inst_1 : Fintype S]\n  [inst_2 : Fintype H] [inst_3 : Fintype R] [inst_4 : DecidableEq S] [inst_5 : DecidableEq H] [inst_6 : DecidableEq R]\n  {p : ι → ℝ} {W : ι → Matrix (S × H) (S × H) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary1Design p W →\n    ∀ (ρ : Matrix ((S × H) × R) ((S × H) × R) ℂ) (σS : Matrix S S ℂ),\n      ρ.trace = 1 →\n        σS.trace = 1 →\n          ↑(Fintype.card H) ≠ 0 →\n            ∑ i,\n                ↑(p i) *\n                  ((QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight fun x y =>\n                        (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i) * ρ *\n                            (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i)).conjTranspose)\n                          ((x.1, x.2.1), x.2.2) ((y.1, y.2.1), y.2.2)) *\n                      σS).trace =\n              1 / ↑(Fintype.card S)",
+          "note": "Proposition 1 Eq. (9) & Theorem 1 Eq. (11) (Eqs. (25), (32)): exact mean 1/|S|."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_twirl_projKernel_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_twirl_projKernel_sq : ∀ {ι : Type u_1} {S : Type u_2} {H : Type u_3} {R : Type u_4} [inst : Fintype ι] [inst_1 : Fintype S]\n  [inst_2 : Fintype H] [inst_3 : Fintype R] [inst_4 : DecidableEq S] [inst_5 : DecidableEq H] [inst_6 : DecidableEq R]\n  {p : ι → ℝ} {W : ι → Matrix (S × H) (S × H) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ (ρ : Matrix ((S × H) × R) ((S × H) × R) ℂ) (σS : Matrix S S ℂ),\n      have dW := ↑(Fintype.card (S × H));\n      have dH := ↑(Fintype.card H);\n      have γW :=\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight ρ);\n      have γσ := QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity σS;\n      ∑ i,\n          ↑(p i) *\n            ((QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight fun x y =>\n                    (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i) * ρ *\n                        (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i)).conjTranspose)\n                      ((x.1, x.2.1), x.2.2) ((y.1, y.2.1), y.2.2)) *\n                  σS).trace ^\n              2 =\n        (dH ^ 2 * ρ.trace ^ 2 * σS.trace ^ 2 + dH * γW * γσ) / (dW ^ 2 - 1) -\n          (dH * ρ.trace ^ 2 * γσ + dH ^ 2 * γW * σS.trace ^ 2) / (dW * (dW ^ 2 - 1))",
+          "note": "Appendix B Eqs. (26), (28), (36)-(37): local/global 2-design second-moment twirl."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.proposition1_global_exact_mean_var",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem proposition1_global_exact_mean_var : ∀ {ι : Type u_1} {ι' : Type u_2} {S : Type u_3} {H : Type u_4} [inst : Fintype ι] [inst_1 : Fintype ι']\n  [inst_2 : Fintype S] [inst_3 : Fintype H] [inst_4 : DecidableEq S] [inst_5 : DecidableEq H] {p : ι → ℝ}\n  {U : ι → Matrix (S × H) (S × H) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p U →\n    ∀ {p' : ι' → ℝ} {U' : ι' → Matrix (S × H) (S × H) ℂ},\n      QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p' U' →\n        ∀ (ρ₀ ρ₀' : Matrix (S × H) (S × H) ℂ),\n          ρ₀.trace = 1 →\n            ρ₀'.trace = 1 →\n              ↑(Fintype.card S) ≠ 0 →\n                ↑(Fintype.card H) ≠ 0 →\n                  have dS := ↑(Fintype.card S);\n                  have d := ↑(Fintype.card (S × H));\n                  have kVal := fun i j =>\n                    QatlibQuantumMachineLearning.Papers.AltLayProjK23.projKernel (U i * ρ₀ * (U i).conjTranspose)\n                      (U' j * ρ₀' * (U' j).conjTranspose);\n                  ∑ i, ∑ j, ↑(p i) * ↑(p' j) * kVal i j = 1 / dS ∧\n                    ∑ i, ∑ j, ↑(p i) * ↑(p' j) * kVal i j ^ 2 - (1 / dS) ^ 2 =\n                        d ^ 2 * (dS ^ 2 - 1) / ((d ^ 2 - 1) ^ 2 * dS ^ 2) *\n                            (QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity ρ₀ - 1 / d) *\n                          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity ρ₀' - 1 / d) ∧\n                      (QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity ρ₀ = 1 →\n                        QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity ρ₀' = 1 →\n                          ∑ i, ∑ j, ↑(p i) * ↑(p' j) * kVal i j ^ 2 - (1 / dS) ^ 2 =\n                            (dS ^ 2 - 1) / (dS ^ 2 * (d + 1) ^ 2))",
+          "note": "Proposition 1 Eqs. (9)-(10) & Eq. (31): exact global 2-design mean and variance (general & pure)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.global_vanishing_vs_shallow_ala_asymptotics",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem global_vanishing_vs_shallow_ala_asymptotics : ∀ {m nκ : ℕ},\n  1 ≤ m →\n    1 ≤ nκ →\n      (∀ (n : ℕ),\n          0 < QatlibQuantumMachineLearning.Papers.AltLayProjK23.globalProjVar n nκ ∧\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.globalProjVar n nκ ≤ (1 / 4) ^ n) ∧\n        Filter.Tendsto (fun n => QatlibQuantumMachineLearning.Papers.AltLayProjK23.globalProjVar n nκ) Filter.atTop\n            (nhds 0) ∧\n          ∀ (k c n : ℕ),\n            1 ≤ n →\n              2 ^ k ≤ ↑n ^ c →\n                ((2 ^ nκ) ^ 2 - 1) / ((2 ^ nκ) ^ 2 * (2 ^ m + 1) ^ 2) * (1 / ↑n ^ (2 * m * c)) ≤\n                  QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ\n                    (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity (2 ^ m) k fun x x_1 => 1)",
+          "note": "Exponential vanishing <= 4^{-n} -> 0 of global 2-design variance vs. polynomial Omega(n^{-2mc}) variance at logarithmic ALA depth."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.1, Theorem 1, Eq. (11), p. 6; Appendix B.2, Eqs. (32)-(44), pp. 18-21",
+      "statement": "For an alternating layered ansatz (ALA) whose independent last-layer m-qubit 2-design unitary block W_{p,L} (d_W = 2^m) contains the projected subsystem S_kappa (d_S = 2^{n_kappa}), the expected projected kernel equals 2^{-n_kappa} (Theorem 1 Eq. (11), Eqs. (32)-(33)) and the variance reduces exactly to 2^{2m} (2^{2 n_kappa} - 1) / ((2^{2m} - 1)^2 2^{2 n_kappa}) * (E[Tr((rho_{x,L-1}^{S_{(p,L)}})^2)] - 2^{-m}) * (E[Tr((rho_{x',L-1}^{S_{(p,L)}})^2)] - 2^{-m}) (Eqs. (43)-(44)). Local subsystem purity is invariant under unitaries wholly inside S or S-bar (Eqs. (38)-(39)) and transforms under a straddling 2-design block S_1 x S_2 by the exact (d_1, d_2) linear purity twirl, collapsing to splitting factor 2^{m/2}/(2^m + 1) for equal half-blocks (Eqs. (40)-(42)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_projKernel_mean",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_projKernel_mean : ∀ {ι : Type u_1} {S : Type u_2} {H : Type u_3} {R : Type u_4} [inst : Fintype ι] [inst_1 : Fintype S]\n  [inst_2 : Fintype H] [inst_3 : Fintype R] [inst_4 : DecidableEq S] [inst_5 : DecidableEq H] [inst_6 : DecidableEq R]\n  {p : ι → ℝ} {W : ι → Matrix (S × H) (S × H) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary1Design p W →\n    ∀ (ρ : Matrix ((S × H) × R) ((S × H) × R) ℂ) (σS : Matrix S S ℂ),\n      ρ.trace = 1 →\n        σS.trace = 1 →\n          ↑(Fintype.card H) ≠ 0 →\n            ∑ i,\n                ↑(p i) *\n                  ((QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight fun x y =>\n                        (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i) * ρ *\n                            (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i)).conjTranspose)\n                          ((x.1, x.2.1), x.2.2) ((y.1, y.2.1), y.2.2)) *\n                      σS).trace =\n              1 / ↑(Fintype.card S)",
+          "note": "Proposition 1 Eq. (9) & Theorem 1 Eq. (11) (Eqs. (25), (32)): exact mean 1/|S|."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_twirl_projKernel_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_twirl_projKernel_sq : ∀ {ι : Type u_1} {S : Type u_2} {H : Type u_3} {R : Type u_4} [inst : Fintype ι] [inst_1 : Fintype S]\n  [inst_2 : Fintype H] [inst_3 : Fintype R] [inst_4 : DecidableEq S] [inst_5 : DecidableEq H] [inst_6 : DecidableEq R]\n  {p : ι → ℝ} {W : ι → Matrix (S × H) (S × H) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ (ρ : Matrix ((S × H) × R) ((S × H) × R) ℂ) (σS : Matrix S S ℂ),\n      have dW := ↑(Fintype.card (S × H));\n      have dH := ↑(Fintype.card H);\n      have γW :=\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight ρ);\n      have γσ := QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity σS;\n      ∑ i,\n          ↑(p i) *\n            ((QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight fun x y =>\n                    (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i) * ρ *\n                        (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i)).conjTranspose)\n                      ((x.1, x.2.1), x.2.2) ((y.1, y.2.1), y.2.2)) *\n                  σS).trace ^\n              2 =\n        (dH ^ 2 * ρ.trace ^ 2 * σS.trace ^ 2 + dH * γW * γσ) / (dW ^ 2 - 1) -\n          (dH * ρ.trace ^ 2 * γσ + dH ^ 2 * γW * σS.trace ^ 2) / (dW * (dW ^ 2 - 1))",
+          "note": "Appendix B Eqs. (26), (28), (36)-(37): local/global 2-design second-moment twirl."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_twirl_purity_invariance",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_twirl_purity_invariance : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]\n  [inst_3 : DecidableEq β] {Wα : Matrix α α ℂ} {Wβ : Matrix β β ℂ},\n  Wα ∈ Matrix.unitaryGroup α ℂ →\n    Wβ ∈ Matrix.unitaryGroup β ℂ →\n      ∀ (A : Matrix (α × β) (α × β) ℂ),\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft β Wα * A *\n                  (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft β Wα).conjTranspose)) =\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight A) ∧\n          QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftRight α Wβ * A *\n                  (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftRight α Wβ).conjTranspose)) =\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight A)",
+          "note": "Appendix B.2.2 Eqs. (38)-(39): purity invariance under unitaries wholly in S or S-bar."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_twirl_purity_general",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_twirl_purity_general : ∀ {ι : Type u_1} {S₁ : Type u_2} {S₂ : Type u_3} {R₁ : Type u_4} {R₂ : Type u_5} [inst : Fintype ι]\n  [inst_1 : Fintype S₁] [inst_2 : Fintype S₂] [inst_3 : Fintype R₁] [inst_4 : Fintype R₂] [inst_5 : DecidableEq S₁]\n  [inst_6 : DecidableEq S₂] [inst_7 : DecidableEq R₁] [inst_8 : DecidableEq R₂] {p : ι → ℝ}\n  {W : ι → Matrix (S₁ × S₂) (S₁ × S₂) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ (A : Matrix ((S₁ × S₂) × R₁ × R₂) ((S₁ × S₂) × R₁ × R₂) ℂ),\n      have d₁ := ↑(Fintype.card S₁);\n      have d₂ := ↑(Fintype.card S₂);\n      have dW := d₁ * d₂;\n      have A' := fun p q => ∑ r₂, A (p.1, p.2, r₂) (q.1, q.2, r₂);\n      have redAfter := fun i p q =>\n        ∑ s₂,\n          ∑ r₂,\n            (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft (R₁ × R₂) (W i) * A *\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft (R₁ × R₂) (W i)).conjTranspose)\n              ((p.1, s₂), p.2, r₂) ((q.1, s₂), q.2, r₂);\n      ∑ i, ↑(p i) * QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity (redAfter i) =\n        d₁ * (d₂ ^ 2 - 1) / (dW ^ 2 - 1) *\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceLeft A') +\n          d₂ * (d₁ ^ 2 - 1) / (dW ^ 2 - 1) * QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity A'",
+          "note": "Unified (d_1, d_2) local 2-design purity twirl covering Eqs. (29), (40)-(42)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.local_twirl_purity_equal_split",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem local_twirl_purity_equal_split : ∀ {ι : Type u_1} {S₁ : Type u_2} {S₂ : Type u_3} {R₁ : Type u_4} {R₂ : Type u_5} [inst : Fintype ι]\n  [inst_1 : Fintype S₁] [inst_2 : Fintype S₂] [inst_3 : Fintype R₁] [inst_4 : Fintype R₂] [inst_5 : DecidableEq S₁]\n  [inst_6 : DecidableEq S₂] [inst_7 : DecidableEq R₁] [inst_8 : DecidableEq R₂] {p : ι → ℝ}\n  {W : ι → Matrix (S₁ × S₂) (S₁ × S₂) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    Fintype.card S₁ = Fintype.card S₂ →\n      ∀ (A : Matrix ((S₁ × S₂) × R₁ × R₂) ((S₁ × S₂) × R₁ × R₂) ℂ),\n        have q := ↑(Fintype.card S₁);\n        have A' := fun p q => ∑ r₂, A (p.1, p.2, r₂) (q.1, q.2, r₂);\n        have redAfter := fun i p q =>\n          ∑ s₂,\n            ∑ r₂,\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft (R₁ × R₂) (W i) * A *\n                  (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft (R₁ × R₂) (W i)).conjTranspose)\n                ((p.1, s₂), p.2, r₂) ((q.1, s₂), q.2, r₂);\n        ∑ i, ↑(p i) * QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity (redAfter i) =\n          q / (q ^ 2 + 1) *\n            (QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceLeft A') +\n              QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity A')",
+          "note": "Appendix B.2.2 Eqs. (40)-(41): equal half-block splitting factor q/(q^2 + 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.ala_lastLayer_mean_and_var_reduction",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem ala_lastLayer_mean_and_var_reduction : ∀ {ι : Type u_1} {ι' : Type u_2} {S : Type u_3} {H : Type u_4} {R : Type u_5} [inst : Fintype ι] [inst_1 : Fintype ι']\n  [inst_2 : Fintype S] [inst_3 : Fintype H] [inst_4 : Fintype R] [inst_5 : DecidableEq S] [inst_6 : DecidableEq H]\n  [inst_7 : DecidableEq R] {p : ι → ℝ} {W : ι → Matrix (S × H) (S × H) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ {p' : ι' → ℝ} {W' : ι' → Matrix (S × H) (S × H) ℂ},\n      QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p' W' →\n        ∀ (ρ σ : Matrix ((S × H) × R) ((S × H) × R) ℂ),\n          ρ.trace = 1 →\n            σ.trace = 1 →\n              ↑(Fintype.card S) ≠ 0 →\n                ↑(Fintype.card H) ≠ 0 →\n                  have dS := ↑(Fintype.card S);\n                  have dW := ↑(Fintype.card (S × H));\n                  have kVal := fun i j =>\n                    ((QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight fun x y =>\n                          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i) * ρ *\n                              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W i)).conjTranspose)\n                            ((x.1, x.2.1), x.2.2) ((y.1, y.2.1), y.2.2)) *\n                        QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight fun x y =>\n                          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W' j) * σ *\n                              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft R (W' j)).conjTranspose)\n                            ((x.1, x.2.1), x.2.2) ((y.1, y.2.1), y.2.2)).trace;\n                  ∑ i, ∑ j, ↑(p i) * ↑(p' j) * kVal i j = 1 / dS ∧\n                    ∑ i, ∑ j, ↑(p i) * ↑(p' j) * kVal i j ^ 2 - (1 / dS) ^ 2 =\n                      dW ^ 2 * (dS ^ 2 - 1) / ((dW ^ 2 - 1) ^ 2 * dS ^ 2) *\n                          (QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n                              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight ρ) -\n                            1 / dW) *\n                        (QatlibQuantumMachineLearning.Papers.AltLayProjK23.purity\n                            (QatlibQuantumMachineLearning.Papers.AltLayProjK23.partialTraceRight σ) -\n                          1 / dW)",
+          "note": "Theorem 1 Eq. (11) & Appendix B.2 Eqs. (32)-(33), (43)-(44): exact last-layer ALA variance reduction."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.1, Theorem 1, Eqs. (12)-(13), p. 6; Appendix B.2.2, Eqs. (45)-(51), pp. 22-23",
+      "statement": "Iterating the brickwork 2-design purity twirl through L - 1 layers yields an exact positive-integer-weight excess-purity expansion E[P_L] - 2^{-m} = (2^m / (2^m + 1)^2)^{L-1} sum_{0 <= i <= j <= L-1} t_{L-1}(i, j) (P_0(i, j) - 2^{-m(j-i+1)}) (recovering Eqs. (45)-(47) for L = 1, 2, 3 and Eq. (48) line 2 for L = 3 edge; total bulk weight >= 3^{L-1}). For pure product initial states, exact non-asymptotic lower bounds hold: Var_bulk >= ((2^{2 n_kappa} - 1)/(2^{2 n_kappa} (2^m + 1)^2)) 2^{-2m(L-1)} = Omega(2^{-2mL}) and Var_edge >= ((2^{2 n_kappa} - 1)/(2^{2 n_kappa} (2^m + 1)^2)) 2^{-m(L-1)} = Omega(2^{-mL}), retaining polynomial variance Omega(n^{-2mc}) at logarithmic depth L - 1 <= c log_2 n, while maximally mixed initial states give exact zero variance and GHZ initial states strictly suppress variance relative to product states.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaBulk_excess_purity_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem alaBulk_excess_purity_eq : ∀ {d : ℝ},\n  d ≠ 0 →\n    d + 1 ≠ 0 →\n      ∀ (k : ℕ) (P₀ : ℕ → ℕ → ℝ),\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d k P₀ - 1 / d =\n          (d / (d + 1) ^ 2) ^ k *\n            ∑ i ∈ Finset.range (k + 1),\n              ∑ j ∈ Finset.range (k + 1),\n                ↑(QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkWeight k i j) *\n                  (P₀ i j - QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkMixedPurity d i j)",
+          "note": "Theorem 1 Eqs. (12)-(13) & Eq. (49): exact bulk light-cone excess-purity expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkWeight_sum_ge_three_pow",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem bulkWeight_sum_ge_three_pow : ∀ (k : ℕ),\n  3 ^ k ≤\n    ∑ i ∈ Finset.range (k + 1),\n      ∑ j ∈ Finset.range (k + 1), ↑(QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkWeight k i j)",
+          "note": "Exact path-weight lower bound sum bulkWeight k i j >= 3^k for all k."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaBulk_exact_L1_L2_L3",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem alaBulk_exact_L1_L2_L3 : ∀ {d : ℝ},\n  d ≠ 0 →\n    d + 1 ≠ 0 →\n      ∀ (P₀ : ℕ → ℕ → ℝ),\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d 0 P₀ - 1 / d = P₀ 0 0 - 1 / d ∧\n          QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d 1 P₀ - 1 / d =\n              1 / (d + 1) ^ 2 * (d * (P₀ 0 0 + P₀ 1 1 + P₀ 0 1) - (2 + 1 / d)) ∧\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d 2 P₀ - 1 / d =\n              d / (d + 1) ^ 4 *\n                (d * (P₀ 0 0 + 3 * P₀ 1 1 + P₀ 2 2 + 2 * P₀ 0 1 + 2 * P₀ 1 2 + P₀ 0 2) - (5 + 4 / d + 1 / d ^ 2))",
+          "note": "Appendix B.2.2 Eqs. (45)-(47): exact L = 1, 2, 3 bulk formulas."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.theorem1_bulk_product_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem theorem1_bulk_product_lower_bound : ∀ {m nκ : ℕ},\n  1 ≤ m →\n    1 ≤ nκ →\n      ∀ (k : ℕ),\n        have d := 2 ^ m;\n        have EP := QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d k fun x x_1 => 1;\n        (1 - 1 / d) * (1 / d) ^ k ≤ EP - 1 / d ∧\n          ((2 ^ nκ) ^ 2 - 1) / ((2 ^ nκ) ^ 2 * (d + 1) ^ 2) * (1 / 2 ^ (2 * m * k)) ≤\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ EP",
+          "note": "Theorem 1 bulk product-state lower bound Omega(2^{-2mL}) for all m >= 1, L >= 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaEdge_exact_L2_L3",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem alaEdge_exact_L2_L3 : ∀ {q : ℝ},\n  q ≠ 0 →\n    q ^ 2 + 1 ≠ 0 →\n      ∀ (P₀ : ℕ → ℝ),\n        P₀ 0 = 1 →\n          QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q 1 P₀ - 1 / q ^ 2 =\n              q / (q ^ 2 + 1) * (P₀ 1 + P₀ 3) - 1 / q ^ 2 ∧\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q 2 P₀ - 1 / q ^ 2 =\n                1 / (q ^ 2 + 1) ^ 2 * (q ^ 2 * (2 * P₀ 2 + P₀ 4) - (2 + 1 / q ^ 2)) ∧\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q 2 fun x => 1) - 1 / q ^ 2 =\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity (q ^ 2) 1 fun x x_1 => 1) -\n                  1 / q ^ 2",
+          "note": "Appendix B.2.2 Eq. (48) (line 2): exact L = 2, 3 boundary-anchored edge formulas and L=3 edge / L=2 bulk duality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.theorem1_edge_product_lower_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem theorem1_edge_product_lower_bound : ∀ {h nκ : ℕ},\n  1 ≤ h →\n    1 ≤ nκ →\n      ∀ (k : ℕ),\n        have q := 2 ^ h;\n        have d := 2 ^ (2 * h);\n        have EP := QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q k fun x => 1;\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeExpectedPurity q k\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.edgeMixedPurity q) =\n            1 / d ∧\n          (1 - 1 / d) * (1 / q) ^ k ≤ EP - 1 / d ∧\n            ((2 ^ nκ) ^ 2 - 1) / ((2 ^ nκ) ^ 2 * (d + 1) ^ 2) * (1 / 2 ^ (2 * h * k)) ≤\n              QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity (2 * h) nκ EP",
+          "note": "Theorem 1 boundary-edge product-state lower bound Omega(2^{-mL}) and maximally mixed vanishing."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.ala_entangled_ghz_vs_product_and_mixed_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem ala_entangled_ghz_vs_product_and_mixed_zero : ∀ {m nκ : ℕ},\n  2 ≤ m →\n    1 ≤ nκ →\n      ∀ (k : ℕ),\n        have d := 2 ^ m;\n        QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ\n              (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d k\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkMixedPurity d)) =\n            0 ∧\n          0 <\n              QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d k fun x x_1 => 1 / 2) ∧\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d k fun x x_1 => 1 / 2) <\n              QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ\n                (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity d k fun x x_1 => 1)",
+          "note": "Theorem 1 p. 6 & App. B.2 p. 23: zero variance on maximally mixed state and strict GHZ < product suppression."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.global_vanishing_vs_shallow_ala_asymptotics",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.LightConeAndScaling",
+          "statement": "theorem global_vanishing_vs_shallow_ala_asymptotics : ∀ {m nκ : ℕ},\n  1 ≤ m →\n    1 ≤ nκ →\n      (∀ (n : ℕ),\n          0 < QatlibQuantumMachineLearning.Papers.AltLayProjK23.globalProjVar n nκ ∧\n            QatlibQuantumMachineLearning.Papers.AltLayProjK23.globalProjVar n nκ ≤ (1 / 4) ^ n) ∧\n        Filter.Tendsto (fun n => QatlibQuantumMachineLearning.Papers.AltLayProjK23.globalProjVar n nκ) Filter.atTop\n            (nhds 0) ∧\n          ∀ (k c n : ℕ),\n            1 ≤ n →\n              2 ^ k ≤ ↑n ^ c →\n                ((2 ^ nκ) ^ 2 - 1) / ((2 ^ nκ) ^ 2 * (2 ^ m + 1) ^ 2) * (1 / ↑n ^ (2 * m * c)) ≤\n                  QatlibQuantumMachineLearning.Papers.AltLayProjK23.alaVarFromPurity m nκ\n                    (QatlibQuantumMachineLearning.Papers.AltLayProjK23.bulkExpectedPurity (2 ^ m) k fun x x_1 => 1)",
+          "note": "Exponential vanishing <= 4^{-n} -> 0 of global 2-design variance vs. polynomial Omega(n^{-2mc}) variance at logarithmic ALA depth."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 2.2, p. 5; Appendix B.3, Eqs. (52)-(55), p. 24",
+      "statement": "For the linear projected quantum kernel k_{PQ}^L = sum_kappa k_{PQ}^{(kappa)} (Eqs. (5), (52)), subsystems lying in disjoint independent last-layer 1-design blocks have zero covariance (Eq. (55)). Moreover, contrary to Appendix B.3 Eq. (54) (p. 24), any two disjoint subsystems S_1, S_2 inside the same last-layer 2-design block S_W also have identically zero covariance Cov[k_{PQ}^{(1)}, k_{PQ}^{(2)}] = 0 for every input state (confirmed erratum e001), so Var[k_{PQ}^L] = sum_kappa Var[k_{PQ}^{(kappa)}] exactly over disjoint single-qubit subsystems.",
+      "status": "partial",
+      "gap": "Confirmed source erratum e001 refuting Appendix B.3 Eq. (54) proved via formal 2-qubit counterexample; exact zero covariance for both same-block disjoint and different-block subsystems proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.linearPQK_sameBlock_disjoint_cov_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem linearPQK_sameBlock_disjoint_cov_zero : ∀ {ι : Type u_1} {S₁ : Type u_2} {S₂ : Type u_3} {HR : Type u_4} [inst : Fintype ι] [inst_1 : Fintype S₁]\n  [inst_2 : Fintype S₂] [inst_3 : Fintype HR] [inst_4 : DecidableEq S₁] [inst_5 : DecidableEq S₂]\n  [inst_6 : DecidableEq HR] {p : ι → ℝ} {W : ι → Matrix ((S₁ × S₂) × HR) ((S₁ × S₂) × HR) ℂ},\n  QatlibQuantumMachineLearning.Papers.AltLayProjK23.IsUnitary2Design p W →\n    ∀ (ρ : Matrix ((S₁ × S₂) × HR) ((S₁ × S₂) × HR) ℂ) (σ₁ : Matrix S₁ S₁ ℂ) (σ₂ : Matrix S₂ S₂ ℂ),\n      ρ.trace = 1 →\n        σ₁.trace = 1 →\n          σ₂.trace = 1 →\n            ↑(Fintype.card S₁) ≠ 0 →\n              ↑(Fintype.card S₂) ≠ 0 →\n                ↑(Fintype.card HR) ≠ 0 →\n                  have lift1 :=\n                    QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft HR\n                      (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft S₂ σ₁);\n                  have lift2 :=\n                    QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftLeft HR\n                      (QatlibQuantumMachineLearning.Papers.AltLayProjK23.liftRight S₁ σ₂);\n                  ∑ i,\n                        ↑(p i) * (W i * ρ * (W i).conjTranspose * lift1).trace *\n                          (W i * ρ * (W i).conjTranspose * lift2).trace -\n                      1 / ↑(Fintype.card S₁) * (1 / ↑(Fintype.card S₂)) =\n                    0",
+          "note": "Repaired Appendix B.3: exact Cov = 0 for any two disjoint subsystems inside the same last-layer 2-design block."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.linearPQK_diffBlock_cov_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.TwoDesignMoments",
+          "statement": "theorem linearPQK_diffBlock_cov_zero : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] (p₁ : ι₁ → ℝ) (p₂ : ι₂ → ℝ) (f₁ : ι₁ → ℂ)\n  (f₂ : ι₂ → ℂ),\n  ∑ i, p₁ i = 1 →\n    ∑ j, p₂ j = 1 →\n      ∑ i, ∑ j, ↑(p₁ i) * ↑(p₂ j) * (f₁ i * f₂ j) -\n          (∑ i, ∑ j, ↑(p₁ i) * ↑(p₂ j) * f₁ i) * ∑ i, ∑ j, ↑(p₁ i) * ↑(p₂ j) * f₂ j =\n        0",
+          "note": "Appendix B.3 Eq. (55): exact Cov = 0 for subsystems in disjoint independent last-layer 1-design blocks."
+        }
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix B.3 Eq. (54) (p. 24) claims that for the linear projected quantum kernel k_{PQ}^L = sum_kappa k_{PQ}^{(kappa)}, whenever S_kappa and S_{kappa'} lie inside the same last-layer 2-design unitary block W, Cov[k_{PQ}^{(kappa)}, k_{PQ}^{(kappa')}] = Var[k_{PQ}^{(kappa)}]. In fact, for any two distinct (disjoint) qubit subsystems S_kappa cap S_{kappa'} = empty inside the same 2-design block W, exact 2-design integration gives Cov[k_{PQ}^{(kappa)}, k_{PQ}^{(kappa')}] = 0 identically for every input state.",
+      "source": {
+        "locator": "Appendix B.3, Eq. (54), p. 24; Section 2.2, p. 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2310.00361v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Let W be any 2-design unitary block acting on S_1 x S_2 x H_R (dim d_W = d_1 d_2 d_R) containing two disjoint subsystems S_1 and S_2. Writing k_{PQ}^{(1)} = Tr[W rho W^dagger (sigma_1 otimes I_{S_2 H_R})] and k_{PQ}^{(2)} = Tr[W rho W^dagger (I_{S_1} otimes sigma_2 otimes I_{H_R})], Lemma 3 (Eq. (19)) gives E_W[k_{PQ}^{(1)} k_{PQ}^{(2)}] = ((d_W d_R + Tr(rho^2) d_R) - (d_R + Tr(rho^2) d_W d_R)/d_W) / (d_W^2 - 1) = d_R / d_W = 1 / (d_1 d_2), where the purity Tr(rho^2) cancels identically. Subtracting E[k_{PQ}^{(1)}] E[k_{PQ}^{(2)}] = 1 / (d_1 d_2) yields Cov = 0 identically. On a 2-qubit block (m = 2, d_1 = d_2 = 2, d_R = 1) with pure initial state rho_0 = |00><00|, Cov[k_{PQ}^{(1)}, k_{PQ}^{(2)}] = 0 while Var[k_{PQ}^{(1)}] = 3/100 != 0 (proved in erratum_eq54_sameBlock_cov_ne_var)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/AltLayProjK23/TwoDesignMoments.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.AltLayProjK23.erratum_eq54_sameBlock_cov_ne_var"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "open_obligations": [],
+  "checked_metadata_sha256": "f64eb1d1d71c05bfeb12ac67c1076475d3f9835333914706e235da55dfe7d5e8",
+  "library_commit": "b085e8f3fee3f06e23703e25dafdba51f0927fdb"
+}

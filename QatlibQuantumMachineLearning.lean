@@ -322,6 +322,9 @@ public import QatlibQuantumMachineLearning.Papers.LatentPQCTran26.MainResults.Wa
 public import QatlibQuantumMachineLearning.Papers.LatentPQCTran26.MoELayer
 public import QatlibQuantumMachineLearning.Papers.LatentPQCTran26.UnivSteps.FiniteLatentTransport
 public import QatlibQuantumMachineLearning.Papers.LieBarren23.DLAVariance
+public import QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting
+public import QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction
+public import QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry
 public import QatlibQuantumMachineLearning.Papers.LocalScram22.CircuitProposition
 public import QatlibQuantumMachineLearning.Papers.LocalScram22.LinearXEB
 public import QatlibQuantumMachineLearning.Papers.LocalScram22.MPSBounds

@@ -1,0 +1,267 @@
+{
+  "id": "DNAInvQKern25",
+  "title": "Compare Similarities Between DNA Sequences Using Permutation-Invariant Quantum Kernel",
+  "authors": [
+    "Chenyu Shi",
+    "Gabriele Leoni",
+    "Mauro Petrillo",
+    "Antonio Puertas Gallardo",
+    "Hao Wang"
+  ],
+  "year": "2025",
+  "venue": "arXiv:2503.05465v3 (2025)",
+  "arxiv_id": "2503.05465",
+  "doi": "10.48550/arXiv.2503.05465",
+  "cite_key": "DNAInvQKern25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2503.05465v3",
+    "version": "v3",
+    "sha256": "0a56a581325b3ded74d5c3b5739146e8098f484c4a5352560cf6c99bf570e561"
+  },
+  "summary": "Proposes a permutation-invariant variational quantum kernel with SIC-POVM nucleotide encoding and data re-uploading to approximate Edit Distance with Move operations (EDM) on DNA sequences. This formalization establishes the exact abstract EDM metric, adjacent Eq. (2) bound (<= 2), and repaired universal transposition bound (<= 4) while certifying confirmed erratum e001 refuting both Section 2.3's one-move premise (D_E(ATG, GTA) = 2) and Eq. (2) itself on a 12-base DNA counterexample via a 3-new-bigrams-per-step invariant (c001, Grade B); proves repaired SIC-POVM encoding with alpha* = arccos(-1/3) and exact Table 1 equiangular overlaps (1/3) while certifying confirmed erratum e002 refuting Figure 4's printed angle alpha = arccos(-1/sqrt(3)) (c002, Grade B); proves exact S_n tensor covariance, permutation invariance of the Figure 5 parameterized layer, Frobenius-trace and Gram PSD properties, and exact permutation invariance for arbitrary L-layer data re-uploading in full (c003, Grade A); and proves exact H^{x n} R_{NZ} H^{x n} = R_{NX} compilation, elementary gate count <= 16 L n, and finite-shot Hoeffding sample complexity M >= log(2/delta)/(2 eps^2) in full (c004, Grade A).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Sections 2.2-2.3, Eq. (2), pp. 3-4",
+      "statement": "Under the exact abstract Edit Distance with Move operations (EDM) allowing single-symbol insertion, deletion, substitution, and contiguous substring moves (Sections 2.2-2.3, Eq. (2)), edmDist is a metric on finite lists over any alphabet; adjacent transpositions Pi_{i, i+1} require at most 1 move and satisfy Eq. (2) (|D_E(x, y) - D_E(Pi_{i,i+1}(x), Pi_{i,i+1}(y))| <= 2); and general transpositions Pi_{ij} require at most 2 moves, giving the repaired universal bound |D_E(x, y) - D_E(Pi_{ij}(x), Pi_{ij}(y))| <= 4. Auditing Section 2.3 p. 4 reveals confirmed erratum e001: both the one-move premise (refuted on [A,T,G] -> [G,T,A], where D_E = 2 > 1) and Equation (2) itself (refuted on the 12-base DNA pair x = GATCAGCTGCTG, y = GCTGCTATCAGG under Pi_{2,4}, where D_E(x, y) = 1 yet D_E(Pi_{2,4}(x), Pi_{2,4}(y)) >= 4 via the 3-new-bigrams-per-step invariant, yielding |D_E(x, y) - D_E(Pi_{2,4}(x), Pi_{2,4}(y))| >= 3 > 2) fail for distant transpositions.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.2, Table 1, Fig. 3 & Fig. 4, pp. 5-6",
+      "statement": "In the single-qubit nucleotide encoding layer (Section 3.2, Table 1, Fig. 4), the repaired polar angle alpha* = arccos(-1/3) (giving cos(alpha*/2) = 1/sqrt(3) and sin(alpha*/2) = sqrt(2/3)) makes every base gate encodeGate(b) unitary, prepares the exact unit-norm Table 1 SIC-POVM tetrahedron states (|A> = |0>, |T> = (1/sqrt(3))|0> + sqrt(2/3)|1>, |G> = (1/sqrt(3))|0> + sqrt(2/3) e^{i 2pi/3}|1>, |C> = (1/sqrt(3))|0> + sqrt(2/3) e^{i 4pi/3}|1>), and achieves exact pairwise equiangularity |<psi_a | psi_b>|^2 = 1 if a = b else 1/3. Auditing Figure 4 (p. 6) reveals confirmed erratum e002: the printed angle alpha = arccos(-1/sqrt(3)) produces |<A | T_fig4>|^2 = (1 - 1/sqrt(3))/2 < 1/3 and |<T_fig4 | G_fig4>|^2 = 1/2 != |<A | T_fig4>|^2, breaking both Table 1 fidelity and mutual equality.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.1, Sections 3.3-3.4, Eqs. (3)-(7), Figs. 2, 5 & 6, pp. 4, 6-7",
+      "statement": "For length-n DNA sequences encoded by tensor products V(x) = tensor_k encodeGate(x_k) (Section 3.1, Sections 3.3-3.4, Eqs. (3)-(7), Figs. 2, 5, 6), V satisfies exact tensor covariance V(Pi_sigma(x)) = U_sigma V(x) U_sigma^H for every permutation sigma in S_n (including swaps Pi_{ij}); the Figure 5 parameterized layer U(theta_1, theta_2, theta_3) = R_{NX}(theta_3) R_z(theta_2)^{x n} R_y(theta_1)^{x n} is unitary and permutation-invariant (U_sigma U U_sigma^H = U); and for any L-layer data re-uploading circuit alternating unitary permutation-invariant layers with V(x) (including single-layer Eq. (7) and L-layer Fig. 6 repetitions of paramLayer), the kernel K_theta(x, y) equals |<0|W(y)^H W(x)|0>|^2 = Tr(rho_theta(x) rho_theta(y)), lies in [0, 1], is symmetric, equals 1 on the diagonal, has a PSD Gram matrix on every finite sample set, and satisfies exact permutation invariance K_theta(Pi_sigma(x), Pi_sigma(y)) = K_theta(x, y).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Sections 3.4-3.5 & Section 4.1, pp. 7-8",
+      "statement": "For word length n and L data re-uploading layers (Sections 3.4-3.5 & Section 4.1), the entangling gate compiles via exact Hadamard conjugation H^{x n} R_{NZ}(theta) H^{x n} = R_{NX}(theta), bounding elementary gates per circuit execution by encodingGateCount(x) <= 2n, paramLayerTotalGates(n) <= 6n, and kernelCircuitGates(L, x, y) <= 16 L n with 3 L trainable parameters (72 at L = 24). Estimating K_theta(x, y) via M >= 1 independent |0>^{x n} measurement shots yields an unbiased empirical frequency satisfying the exact two-sided Hoeffding tail Pr(|K_hat - K_theta(x, y)| > eps) <= 2 exp(-2 M eps^2), achieving additive error <= eps with confidence >= 1 - delta whenever M >= log(2/delta) / (2 eps^2) using at most 16 M L n elementary gates in total.",
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.edmPath_bigrams_sdiff_card_le",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Auxiliary bigram invariant: every k-step EDM path adds at most 3k new directed bigrams."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.edmPath_exists",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Auxiliary reachability lemma: any two finite lists are connected by an EDM path of length <= |u| + |v|."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.edm_metric_and_repaired_swap_insensitivity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sections 2.2-2.3 & repaired Eq. (2): exact EDM metric axioms, adjacent transposition <= 1 move (Eq. (2) <= 2), and general transposition <= 2 moves (repaired universal bound <= 4)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.erratum_e001_edm_one_move_and_eq2_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e001 (Section 2.3 Eq. (2), p. 4): refutes both the one-move premise (D_E([A,T,G],[G,T,A]) = 2 > 1) and Eq. (2) itself on x = GATCAGCTGCTG, y = GCTGCTATCAGG, Pi_{2,4} (D_E(x,y) = 1 vs. D_E(sx,sy) >= 4)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.erratum_e002_fig4_bloch_angle_breaks_equiangularity",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e002 (Section 3.2 Fig. 4, p. 6): printed alpha = arccos(-1/sqrt(3)) gives |<A|T_fig4>|^2 = (1 - 1/sqrt(3))/2 < 1/3 and |<T_fig4|G_fig4>|^2 = 1/2 != |<A|T_fig4>|^2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.reuploading_gate_and_hoeffding_shot_complexity",
+      "claims": [
+        "c004"
+      ],
+      "note": "Sections 3.4-3.5 & 4.1: exact H^{x n} R_{NZ} H^{x n} = R_{NX} compilation, elementary gate bound <= 16 L n and 3 L parameters, unbiased Bernoulli shot estimator, exact two-sided Hoeffding tail 2 exp(-2 M eps^2), and shot/gate budget."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.sic_povm_equiangular_encoding_and_repaired_circuit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 3.2 Table 1 & repaired Fig. 4: unitarity of encodeGate with alpha* = arccos(-1/3), exact Table 1 SIC-POVM state preparation, unit norm, and exact pairwise equiangular overlaps 1/3."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.tensorOp_mul_conj_and_unitary",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Auxiliary n-qubit tensor product multiplication, conjugate-transpose, identity, and unitarity rules."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.tensor_covariance_and_reuploading_kernel_invariance",
+      "claims": [
+        "c003"
+      ],
+      "note": "Section 3.1 & Sections 3.3-3.4 (Eqs. (3)-(7), Figs. 2, 5, 6): exact S_n tensor covariance, unitary permutation-invariant paramLayer, Frobenius-trace & Gram PSD kernel properties, and exact permutation invariance for single-layer and arbitrary L-layer re-uploading."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary EDM reachability, 3-new-bigrams-per-step invariant, and n-qubit tensor operator algebra lemmas supporting c001-c004 and e001.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying both confirmed source errata: e001 (Section 2.3 one-move premise and Eq. (2) itself refuted on DNA sequences) and e002 (Figure 4 printed angle alpha = arccos(-1/sqrt(3)) breaking Table 1 fidelity and equiangularity).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 2.3 (p. 4) asserts Eq. (2), |D_E(x, y) - D_E(Pi_{ij}(x), Pi_{ij}(y))| <= 2, for arbitrary pairwise transpositions Pi_{ij} based on the premise that transforming x into Pi_{ij}(x) takes at most one move operation. Both the premise and Equation (2) itself fail for distant transpositions under standard EDM (single-symbol insert, delete, substitute, and contiguous substring move): (1) for u = [A, T, G], Pi_{0,2}(u) = [G, T, A] is not reachable in 1 EDM step (D_E([A,T,G], [G,T,A]) = 2 > 1); and (2) for the 12-base DNA sequences x = GATCAGCTGCTG and y = GCTGCTATCAGG under Pi_{2,4}, D_E(x, y) = 1 (one move of CTGCT), while Pi_{2,4}(y) = GCCGTTATCAGG contains 10 distinct directed bigrams absent from Pi_{2,4}(x) = GAACTGCTGCTG; since every EDM step adds at most 3 new directed bigrams, D_E(Pi_{2,4}(x), Pi_{2,4}(y)) >= 4 and therefore |D_E(x, y) - D_E(Pi_{2,4}(x), Pi_{2,4}(y))| >= 3 > 2.",
+      "source": {
+        "locator": "Section 2.3, Eq. (2) and proof, p. 4",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.05465v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-04.png. Formalized counterexample erratum_e001_edm_one_move_and_eq2_counterexample proves both D_E([A,T,G], [G,T,A]) = 2 > 1 (refuting the one-move premise) and |D_E(x,y) - D_E(Pi_{2,4}(x), Pi_{2,4}(y))| >= 3 > 2 on 12-base DNA sequences x = GATCAGCTGCTG, y = GCTGCTATCAGG (directly refuting Eq. (2)). The exact EDM metric, adjacent Eq. (2) bound (<= 2), and repaired universal transposition bound (<= 4) are proved separately in edm_metric_and_repaired_swap_insensitivity."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DNAInvQKern25/PermutationInvariantDNAKernel.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.erratum_e001_edm_one_move_and_eq2_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Figure 4 (Section 3.2, p. 6) specifies the single-qubit SIC-POVM preparation circuit using R_y(alpha) with printed angle alpha = arccos(-1/sqrt(3)) instead of alpha* = arccos(-1/3). Because R_y(alpha)|0> = cos(alpha/2)|0> + sin(alpha/2)|1> has cos^2(alpha/2) = (1 + cos(alpha))/2, the printed angle gives |<A | T_fig4>|^2 = (1 - 1/sqrt(3))/2 < 1/3 (violating Table 1's 1/3) and |<T_fig4 | G_fig4>|^2 = 1/2 != |<A | T_fig4>|^2, destroying pairwise mutual equality (equiangularity) among the four nucleotide states.",
+      "source": {
+        "locator": "Section 3.2, Figure 4, p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.05465v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-06.png (where the displayed equation prints alpha = arccos(-1/sqrt(3)); text extraction drops the radical). Formalized counterexample erratum_e002_fig4_bloch_angle_breaks_equiangularity proves |<A|T_fig4>|^2 = (1 - 1/sqrt(3))/2 < 1/3 and |<T_fig4|G_fig4>|^2 = 1/2 != |<A|T_fig4>|^2. The repaired encoding circuit with alpha* = arccos(-1/3) and exact Table 1 equiangularity are proved separately in sic_povm_equiangular_encoding_and_repaired_circuit."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DNAInvQKern25/PermutationInvariantDNAKernel.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.erratum_e002_fig4_bloch_angle_breaks_equiangularity"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Abstract EDM metric and swap insensitivity (c001); SIC-POVM equiangular nucleotide overlaps (c002); S_n tensor covariance, Gram PSDness, and multi-layer re-uploading kernel invariance (c003); and Hadamard compilation and Hoeffding shot complexity (c004).",
+      "boundary": "c003 and c004 are proved in full (Grade A). c001 and c002 are capped at Grade B due to two confirmed Lean-certified counterexample errata (e001 refuting Section 2.3's one-move premise and Eq. (2) on a 12-base DNA pair; e002 refuting Figure 4's printed angle alpha = arccos(-1/sqrt(3))); repaired universal swap insensitivity (<= 4) and repaired SIC-POVM encoding (alpha* = arccos(-1/3)) are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.edm_metric_and_repaired_swap_insensitivity",
+          "coverage": "restricted",
+          "note": "Exact EDM metric, adjacent Eq. (2) bound (<= 2), and repaired universal transposition bound (<= 4) (correcting e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.reuploading_gate_and_hoeffding_shot_complexity",
+          "coverage": "full",
+          "note": "Exact Hadamard conjugation, gate bounds, unbiased Bernoulli estimator, and two-sided Hoeffding sample complexity proved in full."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.sic_povm_equiangular_encoding_and_repaired_circuit",
+          "coverage": "restricted",
+          "note": "Exact Table 1 SIC-POVM equiangularity and repaired alpha* = arccos(-1/3) state preparation (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.tensor_covariance_and_reuploading_kernel_invariance",
+          "coverage": "full",
+          "note": "Exact S_n tensor covariance, unitary permutation-invariant paramLayer, Gram PSDness, and L-layer re-uploading kernel invariance proved in full."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2503.05465v3 proves finite-dimensional intertwining, gate-count, and non-asymptotic Hoeffding shot-complexity bounds rather than an asymptotic limiting-regime theorem."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "SIC-POVM nucleotide encoding circuit (c002); permutation-invariant parameterized and data re-uploading kernel circuits (c003); and Hadamard-conjugated R_{NX} compilation and elementary gate counts (c004).",
+      "boundary": "c003 and c004 circuit results are proved in full (Grade A). c002 is capped at Grade B due to confirmed erratum e002 (Figure 4 prints alpha = arccos(-1/sqrt(3)) instead of arccos(-1/3)); the repaired encoding circuit is proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.reuploading_gate_and_hoeffding_shot_complexity",
+          "coverage": "full",
+          "note": "Exact H^{x n} R_{NZ}(theta) H^{x n} = R_{NX}(theta) compilation and explicit elementary gate count <= 16 L n proved in full."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.sic_povm_equiangular_encoding_and_repaired_circuit",
+          "coverage": "restricted",
+          "note": "Repaired single-qubit R_y(arccos(-1/3)) / P(phi) circuit preparing Table 1 SIC-POVM states (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.tensor_covariance_and_reuploading_kernel_invariance",
+          "coverage": "full",
+          "note": "Exact S_n covariance of V(x), permutation invariance of Figure 5 paramLayer, and L-layer Fig. 6 re-uploading circuit invariance proved in full."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Elementary gate count, trainable parameter count, and Hoeffding shot-count sample complexity as explicit functions of word length n, re-upload count L, error eps, and confidence 1 - delta (c004).",
+      "boundary": "Proved in full (Grade A): kernelCircuitGates <= 16 L n, trainableParamCount = 3 L (72 at L = 24), shot count M >= log(2/delta) / (2 eps^2), and total gates <= 16 M L n.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DNAInvQKern25.reuploading_gate_and_hoeffding_shot_complexity",
+          "coverage": "full",
+          "note": "Exact per-shot gate bound <= 16 L n, trainable parameter count 3 L, Hoeffding shot complexity M >= log(2/delta)/(2 eps^2), and total gate budget <= 16 M L n proved in full."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "cde761abc4ce20180154c86151d62fb46809d3c2",
+    "note": "Source arXiv:2503.05465v3 reviewed across rendered PDF pages p-01..p-07 and all 4 claims (c003, c004 Grade A; c001, c002 Grade B due to two confirmed Lean-certified counterexample errata e001 refuting Section 2.3's one-move premise and Eq. (2) on a 12-base DNA pair and e002 refuting Figure 4's printed Bloch angle alpha = arccos(-1/sqrt(3)); repaired theorems proved separately; math Grade B, circuit Grade B, resource Grade A, asymptotic not_applicable, paper_rank B)."
+  },
+  "relations": []
+}

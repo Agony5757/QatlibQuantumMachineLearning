@@ -68683,6 +68683,130 @@
     "statement": "theorem erratum_e002_eq17_purity_upper_bound_witness : have ρR := !![3 / 4, 0; 0, 1 / 4];\nhave ρG := !![1, 0; 0, 0];\nρR.trace = 1 ∧ ρG.trace = 1 ∧ (ρR * ρG).trace = 3 / 4 ∧ (ρR * ρR).trace = 5 / 8 ∧ (ρR * ρR).trace < (ρR * ρG).trace",
     "statement_sha256": "ede1e38c53fc953dac4791ef2a13cff754143180de4251e68743c39116dac653"
   },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e001_p5_evolve_little_o_and_dropped_terms_false": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Confirmed Erratum `e001` (p. 5, Runtime Analysis)**:\n(1) Refutes the unconditional little-o claim `T_evolve = C_ss · (Θ D + 0.5 p_m G) = o(C_ss M n D)`:\nat `(C_ss, M, n, D, Θ, p_m, G) = (1, 1, 1, 1, 2, 1, 4)`, `T_evolve = 4 > 1 = C_ss M n D`; more\ngenerally, for any positive `C_ss, M, n, D` and any `k : ℕ`, setting `p_m = 1` and\n`G = 2 (k + 1) M n D` makes `T_evolve ≥ (k + 1) · (C_ss M n D)`, refuting every constant-factor\ndomination `T_evolve ≤ c · (C_ss M n D)`.\n(2) At `Θ = 0, p_f = 1, M = 1`, `p_f (1 + 2 Θ) = 1 > 0 = 2 p_f Θ`, so dropping the `+ 1` from\n`p_f (1 + 2 Θ)` is only valid via absorption into `M²` under `p_f ≤ 1 ≤ M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QuProFS25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e001_p5_evolve_little_o_and_dropped_terms_false : (QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime 1 1 2 1 4 = 4 ∧\n    1 * 1 * 1 * 1 < QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime 1 1 2 1 4) ∧\n  (∀ {C_ss M n D Θ : ℝ},\n      0 < C_ss →\n        0 < M →\n          0 < n →\n            0 < D →\n              0 ≤ Θ →\n                ∀ (k : ℕ),\n                  have G := 2 * (↑k + 1) * M * n * D;\n                  (↑k + 1) * (C_ss * M * n * D) ≤\n                      QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime C_ss D Θ 1 G ∧\n                    ↑k * (C_ss * M * n * D) < QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime C_ss D Θ 1 G) ∧\n    QatlibQuantumMachineLearning.Papers.QuProFS25.p5MetricsTime 1 1 1 1 0 1 = 2 ∧\n      QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder 1 1 1 1 0 1 = 1 ∧\n        QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder 1 1 1 1 0 1 <\n          QatlibQuantumMachineLearning.Papers.QuProFS25.p5MetricsTime 1 1 1 1 0 1",
+    "statement_sha256": "90dda611bdde652cfdf8570fb7221b9086c5bc57dc444ce40ce611e502349cb4"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e002_main_vs_appendix_mismatch_and_tevo_neglect_false": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Confirmed Erratum `e002` (p. 5 vs. Appendix pp. 12–13 Theorem 1)**:\n(1) Main-text p. 5 scales linearly in candidate pool size `C_ss` (`p5LeadingOrder (k+1) 1 1 1 1 1\n= 3(k+1)`), whereas Appendix Theorem 1's printed per-iteration formula omits `C_ss` and shot count\n`n` (`appTheorem1Bound 1 1 1 1 1 1 1 1 1 = 3` independently of `k`), violating any constant-factor\nagreement as `C_ss` grows.\n(2) Refutes Appendix p. 13's unconditional claim that `T_evo = C_gate · G` is negligible relative\nto proxy evaluation: for any positive proxy parameters and any `K ≥ 0`, choosing\n`G = (K + 1) · appProxyCost / C_gate` yields `appEvoCost C_gate G 1 > K · appProxyCost`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QuProFS25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_main_vs_appendix_mismatch_and_tevo_neglect_false : (∀ (k : ℕ),\n    QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder (↑k + 1) 1 1 1 1 1 = 3 * (↑k + 1) ∧\n      QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound 1 1 1 1 1 1 1 1 1 = 3 ∧\n        ↑k * QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound 1 1 1 1 1 1 1 1 1 <\n          QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder (↑k + 1) 1 1 1 1 1) ∧\n  ∀ {N M D W κ μ S ε₁ ε₂ C_gate K : ℝ},\n    0 < N →\n      0 < M →\n        0 < D →\n          0 < W →\n            0 ≤ κ →\n              0 ≤ μ →\n                0 ≤ S →\n                  0 < ε₁ →\n                    0 < ε₂ →\n                      0 < C_gate →\n                        0 ≤ K →\n                          have P := QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W κ μ S ε₁ ε₂;\n                          have G := (K + 1) * P / C_gate;\n                          0 < P ∧\n                            QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G 1 = (K + 1) * P ∧\n                              K * P < QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G 1",
+    "statement_sha256": "7be2e355ec7075441ede28bc1fcc39e653d55949d99343ba123219b56be71fc0"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e003_eq3_eq5_log_zero_and_eq6_index_truncation": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Confirmed Erratum `e003` (p. 4 Eq. (3), p. 11 Eq. (5), p. 12 Eq. (6))**:\n(1) At the top rank `r = Z` (`Z ≥ 1`), the printed Eq. (3) / Eq. (5) mid-rank argument\n`r(Z - r)/Z` equals `0` (hitting the `log 0` singularity).\n(2) For every even `Z = 2 m` with `m ≥ 3` (`Z ≥ 6`), the unnormalized midpoint argument\n`printedMidRankArg Z m = m / 2 > 1`, so `Real.log (printedMidRankArg Z m) > 0 ≥ bestRankScore Z r'`\nfor every `1 ≤ r' ≤ Z`, violating scale normalization between `M₁` and `M₂`.\n(3) Eq. (6) (p. 12) writes `arg max_{j ∈ {1..Z}, j ≤ K} s^{AZ}(j)`, restricting the search to the\nfirst `K` indices: on `Z = 3, K = 1` with scores `s = ![0, 0, 1]`, the unique maximizer over all\ncandidates is index `2` (score `1`), whereas every index `j < 1` has score `0 < 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QuProFS25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e003_eq3_eq5_log_zero_and_eq6_index_truncation : (∀ {Z : ℕ}, 1 ≤ Z → QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z Z = 0) ∧\n  (∀ {m : ℕ},\n      3 ≤ m →\n        have Z := 2 * m;\n        QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m = ↑m / 2 ∧\n          1 < QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m ∧\n            0 < Real.log (QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m) ∧\n              ∀ (r' : ℕ),\n                1 ≤ r' →\n                  r' ≤ Z →\n                    QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r' <\n                      Real.log (QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m)) ∧\n    have s := ![0, 0, 1];\n    (∀ (j : Fin 3), s j ≤ s 2) ∧ ∀ (j : Fin 3), ↑j < 1 → s j < s 2",
+    "statement_sha256": "f2ec70c85e7e8378ea6bcaa52124b21cea852114c405b8f7cd43f3f9d6f9153d"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e004_theorem1_near_optimality_false": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Confirmed Erratum `e004` (Appendix p. 13, Theorem 1 near-optimality claim)**:\nRefutes Theorem 1's unconditioned claim that QuProFS returns near-optimal architectures with high\nprobability solely from bounded `(D, W)` and low-rank Nyström structure, via three finite witnesses:\n(1) **Incomplete coverage**: on `𝒜 = Fin (C + 1)` (`C ≥ 1`) with unique optimum `0` (`Q 0 = 1`,\n    `Q a = 0` for `a ≠ 0`), any search restricted to a pool `S` omitting `0` incurs suboptimality\n    gap `1` with probability `1`.\n(2) **KTA 80% pre-filter drops the optimum**: on `𝒜 = Fin 5` with `Q 0 = 1, KTA 0 = 0` and\n    `Q a = 0, KTA a = 1` for `a ≠ 0`, exact KTA filtering keeping scores `≥ 1/2` removes `0` and\n    forces suboptimality gap `1` on every survivor even at zero proxy error.\n(3) **Mid-rank (`M₂`) aggregation rejects an extreme-rank optimum**: on `Z = 3` candidates with\n    ranks `![1, 2, 3]` and true quality `![0, 0, 1]`, `repairedMidRankScore 3` strictly selects\n    index `1` (`Q = 0`) over the unique optimum index `2` (`Q = 1`), incurring suboptimality gap `1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QuProFS25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e004_theorem1_near_optimality_false : (∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (d : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n    {C : ℕ},\n    1 ≤ C →\n      have Q := fun a => if a = 0 then 1 else 0;\n      ∀ (S : Finset (Fin (C + 1))) (a_hat : Ω → Fin (C + 1)),\n        0 ∉ S →\n          (∀ (ω : Ω), a_hat ω ∈ S) →\n            Q 0 = 1 ∧ QatlibQuantumMachineLearning.Concepts.Probability.eventProb d {ω | Q 0 - Q (a_hat ω) = 1} = 1) ∧\n  (have Q := fun a => if a = 0 then 1 else 0;\n    have kta := fun a => if a = 0 then 0 else 1;\n    have S_filt := {a | 1 / 2 ≤ kta a};\n    Q 0 = 1 ∧ 0 ∉ S_filt ∧ S_filt.card = 4 ∧ ∀ a ∈ S_filt, Q 0 - Q a = 1) ∧\n    have r := ![1, 2, 3];\n    have Q := ![0, 0, 1];\n    QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 0) <\n        QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 1) ∧\n      QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 2) <\n          QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 1) ∧\n        Q 2 - Q 1 = 1",
+    "statement_sha256": "eaf91b65add1e1cc7024e5c50032a7096d3e23207a677283ff4c142db7d1b7b5"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.exact_iteration_and_horizon_cost_accounting": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Claim `c001` (p. 5 & Appendix Algorithm 1, p. 10)**:\n(1) Exact discrete operation accounting per iteration and over `T` iterations for arbitrary\ntime-varying candidate/survivor/mutation schedules (reducing to `T · iterDiscreteCost s` when\nschedules are stationary), with exact relation `2 * ktaUnorderedPairs s + s.candCount * M =\nktaFullEntries s`.\n(2) Exact algebraic factorization of p. 5's `T_metrics = C_ss · n D · (M · p_f · (1 + 2Θ) + M²)`.\n(3) Sufficient dominance conditions (`1 ≤ M`, `0 ≤ p_f ≤ 1`, `Θ D + (1/2) p_m G ≤ c_evo M n D`)\nunder which `p5IterTime` is bounded by `(2 + c_evo) · p5LeadingOrder`, and exact `T`-iteration\nhorizon bound `T · p5IterTime ≤ T · (2 + c_evo) · p5LeadingOrder`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QuProFS25"
+      }
+    ],
+    "statement": "theorem exact_iteration_and_horizon_cost_accounting : (∀ (s : QatlibQuantumMachineLearning.Papers.QuProFS25.IterSchedule),\n    2 * QatlibQuantumMachineLearning.Papers.QuProFS25.ktaUnorderedPairs s + s.candCount * s.subsample =\n        QatlibQuantumMachineLearning.Papers.QuProFS25.ktaFullEntries s ∧\n      QatlibQuantumMachineLearning.Papers.QuProFS25.survivorForwardAndShiftEvals s =\n        s.survCount * s.subsample + QatlibQuantumMachineLearning.Papers.QuProFS25.shiftedGradEvals s) ∧\n  (∀ {T : ℕ} (sched : Fin T → QatlibQuantumMachineLearning.Papers.QuProFS25.IterSchedule),\n      ∑ t, QatlibQuantumMachineLearning.Papers.QuProFS25.iterDiscreteCost (sched t) =\n        ∑ t,\n              (QatlibQuantumMachineLearning.Papers.QuProFS25.ktaFullEntries (sched t) +\n                  QatlibQuantumMachineLearning.Papers.QuProFS25.survivorForwardAndShiftEvals (sched t)) *\n                ((sched t).shots * (sched t).depth) +\n            ∑ t, QatlibQuantumMachineLearning.Papers.QuProFS25.rankAggregationOps (sched t) +\n          ∑ t, QatlibQuantumMachineLearning.Papers.QuProFS25.mutationOps (sched t)) ∧\n    (∀ (T : ℕ) (s : QatlibQuantumMachineLearning.Papers.QuProFS25.IterSchedule),\n        ∑ _t, QatlibQuantumMachineLearning.Papers.QuProFS25.iterDiscreteCost s =\n          T * QatlibQuantumMachineLearning.Papers.QuProFS25.iterDiscreteCost s) ∧\n      (∀ (C_ss M n D Θ p_f : ℝ),\n          QatlibQuantumMachineLearning.Papers.QuProFS25.p5MetricsTime C_ss M n D Θ p_f =\n            C_ss * n * D * (M * p_f * (1 + 2 * Θ) + M ^ 2)) ∧\n        ∀ {T : ℕ} {C_ss M n D Θ p_f p_m G c_evo : ℝ},\n          0 ≤ C_ss →\n            1 ≤ M →\n              0 ≤ n →\n                0 ≤ D →\n                  0 ≤ Θ →\n                    0 ≤ p_f →\n                      p_f ≤ 1 →\n                        0 ≤ c_evo →\n                          Θ * D + 1 / 2 * p_m * G ≤ c_evo * (M * n * D) →\n                            QatlibQuantumMachineLearning.Papers.QuProFS25.p5IterTime C_ss M n D Θ p_f p_m G ≤\n                                (2 + c_evo) *\n                                  QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder C_ss M n D Θ p_f ∧\n                              ↑T * QatlibQuantumMachineLearning.Papers.QuProFS25.p5IterTime C_ss M n D Θ p_f p_m G ≤\n                                ↑T * (2 + c_evo) *\n                                  QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder C_ss M n D Θ p_f",
+    "statement_sha256": "a0df992aef48a9ef76b0273f18ad0c91f1a797e6cdba8f2497a89958379e9688"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.repaired_appendix_runtime_and_theorem1_conditions": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Claim `c002` (Appendix pp. 12–13, Runtime Analysis & Theorem 1 cost bound)**:\nUnder explicit tolerance lower bounds `c₁ δ_α ≤ ε₁`, `c₂ δ_β ≤ ε₂` (`c₁, c₂, δ_α, δ_β > 0`) and\nexplicit evolution-cost domination `C_gate · G · L ≤ c_evo · appProxyCost`, a single candidate's\nproxy + evolution cost satisfies the Theorem 1 leading-order bound up to the explicit constant\n`(1 + c_evo) · max (max (1 / c₁) (1 / c₂)) 1`, and over `T` iterations evaluating `C_eval`\ncircuits and mutating `C_mut` circuits the total runtime scales linearly with `T` and `C_eval`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QuProFS25"
+      }
+    ],
+    "statement": "theorem repaired_appendix_runtime_and_theorem1_conditions : ∀ {T : ℕ} {C_eval C_mut N M D W κ μ S ε₁ ε₂ δ_α δ_β c₁ c₂ C_gate G L c_evo : ℝ},\n  0 ≤ C_eval →\n    0 ≤ C_mut →\n      C_mut ≤ C_eval →\n        0 ≤ N →\n          0 ≤ M →\n            0 ≤ D →\n              0 ≤ W →\n                0 ≤ κ →\n                  0 ≤ μ →\n                    0 ≤ S →\n                      0 < δ_α →\n                        0 < δ_β →\n                          0 < c₁ →\n                            0 < c₂ →\n                              c₁ * δ_α ≤ ε₁ →\n                                c₂ * δ_β ≤ ε₂ →\n                                  0 ≤ c_evo →\n                                    0 ≤ QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L →\n                                      QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L ≤\n                                          c_evo *\n                                            QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W κ μ S ε₁\n                                              ε₂ →\n                                        have K := max (max (1 / c₁) (1 / c₂)) 1;\n                                        QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W κ μ S ε₁ ε₂ +\n                                              QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L ≤\n                                            (1 + c_evo) * K *\n                                              QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound N M D W κ μ\n                                                S δ_α δ_β ∧\n                                          ↑T *\n                                              (C_eval *\n                                                  QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W κ μ\n                                                    S ε₁ ε₂ +\n                                                C_mut *\n                                                  QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L) ≤\n                                            ↑T * C_eval * (1 + c_evo) * K *\n                                              QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound N M D W κ μ\n                                                S δ_α δ_β",
+    "statement_sha256": "8492a5282a5f6d118090b7b679de09e747d319246e9877af7874376e137be5ea"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.repaired_hybrid_rank_aggregation_well_defined_and_symmetric": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Claim `c003` (p. 4 Eq. (3), p. 11 Eq. (5) repaired)**:\nFor every candidate count `Z ≥ 1` and every rank `1 ≤ r ≤ Z`:\n(1) Both `r / Z` and `repairedMidRankArg Z r` lie strictly in `(0, 1]`, making both `bestRankScore`\nand `repairedMidRankScore` finite, nonpositive, and identically scale-normalized in `(-∞, 0]`.\n(2) `bestRankScore Z` is strictly increasing on `[1, Z]` and attains its unique maximum `0` at `r = Z`.\n(3) `repairedMidRankScore Z` is mirror-symmetric (`r ↔ Z + 1 - r`), strictly prefers interior ranks\nover the extremes `r = 1` and `r = Z` whenever `Z ≥ 3`, and attains its unique maximum `0` at the\ncenter rank `2 r = Z + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QuProFS25"
+      }
+    ],
+    "statement": "theorem repaired_hybrid_rank_aggregation_well_defined_and_symmetric : (∀ {Z r : ℕ},\n    1 ≤ r →\n      r ≤ Z →\n        0 < ↑r / ↑Z ∧\n          ↑r / ↑Z ≤ 1 ∧\n            QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r ≤ 0 ∧\n              0 < QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankArg Z r ∧\n                QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankArg Z r ≤ 1 ∧\n                  QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r ≤ 0) ∧\n  (∀ {Z r₁ r₂ : ℕ},\n      1 ≤ r₁ →\n        r₁ < r₂ →\n          r₂ ≤ Z →\n            QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r₁ <\n                QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r₂ ∧\n              QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z Z = 0) ∧\n    (∀ {Z r : ℕ},\n        1 ≤ r →\n          r ≤ Z →\n            QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z (Z + 1 - r) =\n              QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r) ∧\n      (∀ {Z r : ℕ},\n          1 ≤ r →\n            r ≤ Z →\n              2 * r = Z + 1 →\n                QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r = 0 ∧\n                  ∀ (r' : ℕ),\n                    1 ≤ r' →\n                      r' ≤ Z →\n                        QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r' ≤\n                          QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r) ∧\n        ∀ {Z r : ℕ},\n          3 ≤ Z →\n            2 ≤ r →\n              r ≤ Z - 1 →\n                QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z 1 <\n                    QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r ∧\n                  QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z Z <\n                    QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r",
+    "statement_sha256": "a3db9ac465b9207774af556dece1d4366496d666f6ce404a4d9e6f75645d19eb"
+  },
+  "QatlibQuantumMachineLearning.Papers.QuProFS25.repaired_near_optimality_with_coverage_proxy_and_ranking": {
+    "file": "QatlibQuantumMachineLearning/Papers/QuProFS25/SearchCostAndProxyAudit.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+    "note": "**Claim `c004` (Repaired Theorem 1 near-optimality guarantee, p. 13)**:\nOn a finite probability space `d : FinDist Ω` and finite architecture space `𝒜`, assume:\n(1) **Candidate Coverage**: the surviving pool `S_filt` contains an `ε_cov`-near-optimal\n    architecture `a_near` (`Q_opt - Q a_near ≤ ε_cov`);\n(2) **Uniform Proxy Faithfulness**: with probability at least `1 - δ_fail`, the proxy score\n    `s_hat ω` uniformly approximates true quality `Q` on `S_filt` within `ε_proxy`;\n(3) **Full-Pool Selection**: `a_hat ω` maximizes `s_hat ω` over all `a ∈ S_filt`.\nThen with probability at least `1 - δ_fail`, `Q_opt - Q (a_hat ω) ≤ ε_cov + 2 ε_proxy`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "QuProFS25"
+      }
+    ],
+    "statement": "theorem repaired_near_optimality_with_coverage_proxy_and_ranking : ∀ {Ω : Type u_1} {𝒜 : Type u_2} [inst : Fintype Ω] [DecidableEq Ω] [inst_2 : Fintype 𝒜] [inst_3 : DecidableEq 𝒜]\n  (d : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (S_filt : Finset 𝒜) (Q : 𝒜 → ℝ) (Q_opt : ℝ)\n  (s_hat : Ω → 𝒜 → ℝ) (a_hat : Ω → 𝒜) {ε_cov ε_proxy δ_fail : ℝ},\n  (∃ a_near ∈ S_filt, Q_opt - Q a_near ≤ ε_cov) →\n    1 - δ_fail ≤\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb d {ω | ∀ a ∈ S_filt, |s_hat ω a - Q a| ≤ ε_proxy} →\n      (∀ (ω : Ω), a_hat ω ∈ S_filt ∧ ∀ a ∈ S_filt, s_hat ω a ≤ s_hat ω (a_hat ω)) →\n        1 - δ_fail ≤\n          QatlibQuantumMachineLearning.Concepts.Probability.eventProb d {ω | Q_opt - Q (a_hat ω) ≤ ε_cov + 2 * ε_proxy}",
+    "statement_sha256": "5b63483c6464e1ebe9624ef9f777ba6b09f12b2b0319599ab6eba138f8fa0640"
+  },
   "QatlibQuantumMachineLearning.Papers.QuantumWiener26.lemma2_cor1_passive_oscillator_impulse_response": {
     "file": "QatlibQuantumMachineLearning/Papers/QuantumWiener26/QuantumWienerArchitecture.lean",
     "module": "QatlibQuantumMachineLearning.Papers.QuantumWiener26.QuantumWienerArchitecture",

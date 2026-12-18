@@ -1,0 +1,143 @@
+{
+  "track": "D01",
+  "arxiv_id": "2508.07104v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2508.07104v1",
+    "version": "v1",
+    "sha256": "aa9bdff4d4109f484ce5f1d63c11d59032a678a069158df1e72d805c7dff7581"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3 (Runtime Analysis, p. 5) & Appendix Algorithm 1 (p. 10)",
+      "statement": "Per-iteration and T-iteration discrete operation accounting for Algorithm 1 (KTA unordered kernel pairs C_cand * M(M-1)/2 satisfying 2 * ktaUnorderedPairs + C_cand * M = C_cand * M^2, forward + parameter-shift evaluations C_filt * M * (1 + 2 Theta), rank aggregation, and mutation) and exact algebraic factorization of p. 5's T_metrics = C_ss n D [M p_f (1 + 2 Theta) + M^2], yielding p5IterTime <= (2 + c_evo) p5LeadingOrder and linear T-iteration scaling ONLY under explicit dominance conditions (1 <= M, p_f <= 1, and Theta D + (1/2) p_m G <= c_evo M n D). Auditing p. 5 reveals confirmed erratum e001: T_evolve = o(C_ss M n D) fails unconditionally (counterexample 4 > 1 and unbounded divergence family G = 2(k+1) M n D), and dropping +1 from p_f(1 + 2 Theta) requires absorption into M^2.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.exact_iteration_and_horizon_cost_accounting",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem exact_iteration_and_horizon_cost_accounting : (\u2200 (s : QatlibQuantumMachineLearning.Papers.QuProFS25.IterSchedule),\n    2 * QatlibQuantumMachineLearning.Papers.QuProFS25.ktaUnorderedPairs s + s.candCount * s.subsample =\n        QatlibQuantumMachineLearning.Papers.QuProFS25.ktaFullEntries s \u2227\n      QatlibQuantumMachineLearning.Papers.QuProFS25.survivorForwardAndShiftEvals s =\n        s.survCount * s.subsample + QatlibQuantumMachineLearning.Papers.QuProFS25.shiftedGradEvals s) \u2227\n  (\u2200 {T : \u2115} (sched : Fin T \u2192 QatlibQuantumMachineLearning.Papers.QuProFS25.IterSchedule),\n      \u2211 t, QatlibQuantumMachineLearning.Papers.QuProFS25.iterDiscreteCost (sched t) =\n        \u2211 t,\n              (QatlibQuantumMachineLearning.Papers.QuProFS25.ktaFullEntries (sched t) +\n                  QatlibQuantumMachineLearning.Papers.QuProFS25.survivorForwardAndShiftEvals (sched t)) *\n                ((sched t).shots * (sched t).depth) +\n            \u2211 t, QatlibQuantumMachineLearning.Papers.QuProFS25.rankAggregationOps (sched t) +\n          \u2211 t, QatlibQuantumMachineLearning.Papers.QuProFS25.mutationOps (sched t)) \u2227\n    (\u2200 (T : \u2115) (s : QatlibQuantumMachineLearning.Papers.QuProFS25.IterSchedule),\n        \u2211 _t, QatlibQuantumMachineLearning.Papers.QuProFS25.iterDiscreteCost s =\n          T * QatlibQuantumMachineLearning.Papers.QuProFS25.iterDiscreteCost s) \u2227\n      (\u2200 (C_ss M n D \u0398 p_f : \u211d),\n          QatlibQuantumMachineLearning.Papers.QuProFS25.p5MetricsTime C_ss M n D \u0398 p_f =\n            C_ss * n * D * (M * p_f * (1 + 2 * \u0398) + M ^ 2)) \u2227\n        \u2200 {T : \u2115} {C_ss M n D \u0398 p_f p_m G c_evo : \u211d},\n          0 \u2264 C_ss \u2192\n            1 \u2264 M \u2192\n              0 \u2264 n \u2192\n                0 \u2264 D \u2192\n                  0 \u2264 \u0398 \u2192\n                    0 \u2264 p_f \u2192\n                      p_f \u2264 1 \u2192\n                        0 \u2264 c_evo \u2192\n                          \u0398 * D + 1 / 2 * p_m * G \u2264 c_evo * (M * n * D) \u2192\n                            QatlibQuantumMachineLearning.Papers.QuProFS25.p5IterTime C_ss M n D \u0398 p_f p_m G \u2264\n                                (2 + c_evo) *\n                                  QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder C_ss M n D \u0398 p_f \u2227\n                              \u2191T * QatlibQuantumMachineLearning.Papers.QuProFS25.p5IterTime C_ss M n D \u0398 p_f p_m G \u2264\n                                \u2191T * (2 + c_evo) *\n                                  QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder C_ss M n D \u0398 p_f",
+          "note": "Exact discrete KTA pair, shifted evaluation, ranking, and mutation accounting plus conditional p. 5 leading order (correcting e001)."
+        }
+      ],
+      "gap": "Confirmed erratum e001 refutes p. 5's unconditional T_evolve = o(C_ss M n D) and dropped +1 term; exact accounting and conditional leading order proved in full."
+    },
+    {
+      "id": "c002",
+      "locator": "Appendix Runtime Analysis & Theorem 1 (cost bound), pp. 12-13",
+      "statement": "In the Appendix pp. 12-13 Nystrom/LED/expressivity runtime model, under explicit tolerance lower bounds c_1 delta^alpha <= eps_1, c_2 delta^beta <= eps_2 and evolution-cost dominance C_gate G L <= c_evo * appProxyCost, the per-candidate cost matches Theorem 1's leading order O(N M^2 D W / delta^alpha + N D W kappa mu / delta^beta + S D W) up to an explicit constant, and over T iterations evaluating C_eval circuits and mutating C_mut <= C_eval circuits the total cost scales linearly in T and C_eval. Auditing p. 5 vs. Appendix pp. 12-13 reveals confirmed erratum e002: Theorem 1's printed bound omits candidate pool size C_ss and shot count n (contradicting p. 5's C_ss-linear scaling) and Appendix p. 13's unconditional neglect of T_evo = C_gate G fails for unbounded gate counts.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.repaired_appendix_runtime_and_theorem1_conditions",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem repaired_appendix_runtime_and_theorem1_conditions : \u2200 {T : \u2115} {C_eval C_mut N M D W \u03ba \u03bc S \u03b5\u2081 \u03b5\u2082 \u03b4_\u03b1 \u03b4_\u03b2 c\u2081 c\u2082 C_gate G L c_evo : \u211d},\n  0 \u2264 C_eval \u2192\n    0 \u2264 C_mut \u2192\n      C_mut \u2264 C_eval \u2192\n        0 \u2264 N \u2192\n          0 \u2264 M \u2192\n            0 \u2264 D \u2192\n              0 \u2264 W \u2192\n                0 \u2264 \u03ba \u2192\n                  0 \u2264 \u03bc \u2192\n                    0 \u2264 S \u2192\n                      0 < \u03b4_\u03b1 \u2192\n                        0 < \u03b4_\u03b2 \u2192\n                          0 < c\u2081 \u2192\n                            0 < c\u2082 \u2192\n                              c\u2081 * \u03b4_\u03b1 \u2264 \u03b5\u2081 \u2192\n                                c\u2082 * \u03b4_\u03b2 \u2264 \u03b5\u2082 \u2192\n                                  0 \u2264 c_evo \u2192\n                                    0 \u2264 QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L \u2192\n                                      QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L \u2264\n                                          c_evo *\n                                            QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W \u03ba \u03bc S \u03b5\u2081\n                                              \u03b5\u2082 \u2192\n                                        have K := max (max (1 / c\u2081) (1 / c\u2082)) 1;\n                                        QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W \u03ba \u03bc S \u03b5\u2081 \u03b5\u2082 +\n                                              QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L \u2264\n                                            (1 + c_evo) * K *\n                                              QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound N M D W \u03ba \u03bc\n                                                S \u03b4_\u03b1 \u03b4_\u03b2 \u2227\n                                          \u2191T *\n                                              (C_eval *\n                                                  QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W \u03ba \u03bc\n                                                    S \u03b5\u2081 \u03b5\u2082 +\n                                                C_mut *\n                                                  QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G L) \u2264\n                                            \u2191T * C_eval * (1 + c_evo) * K *\n                                              QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound N M D W \u03ba \u03bc\n                                                S \u03b4_\u03b1 \u03b4_\u03b2",
+          "note": "Repaired Appendix pp. 12-13 tolerance/dominance-conditioned runtime bound with explicit T and C_eval scaling (correcting e002)."
+        }
+      ],
+      "gap": "Confirmed erratum e002 certifies main-text vs. Appendix C_ss/shot contradiction and unconditional T_evo neglect failure; repaired conditioned bound proved in full."
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3 Eq. (3) (p. 4) & Appendix Eqs. (5)-(6) (pp. 11-12)",
+      "statement": "Replacing Eq. (3)/Eq. (5)'s singular unnormalized mid-rank factor r(Z-r)/Z with the repaired boundary-safe argument 4 r (Z + 1 - r) / (Z + 1)^2 yields finite nonpositive scores in (-infty, 0] matching the scale of log(r/Z), strict monotonicity on M_1 with unique maximum 0 at r = Z, exact mirror symmetry r <-> Z + 1 - r on M_2, strict preference for interior ranks over extremes r = 1, Z for Z >= 3, and unique maximum 0 at the center rank 2r = Z + 1. Auditing Eqs. (3), (5), and (6) reveals confirmed erratum e003: r(Z-r)/Z vanishes at top rank r = Z (log 0 singularity), exceeds 1 at r = Z/2 for even Z >= 6 (making log > 0 >= bestRankScore), and Eq. (6)'s j <= K index constraint truncates the candidate pool and misses global maximizers at j > K.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.repaired_hybrid_rank_aggregation_well_defined_and_symmetric",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem repaired_hybrid_rank_aggregation_well_defined_and_symmetric : (\u2200 {Z r : \u2115},\n    1 \u2264 r \u2192\n      r \u2264 Z \u2192\n        0 < \u2191r / \u2191Z \u2227\n          \u2191r / \u2191Z \u2264 1 \u2227\n            QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r \u2264 0 \u2227\n              0 < QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankArg Z r \u2227\n                QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankArg Z r \u2264 1 \u2227\n                  QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r \u2264 0) \u2227\n  (\u2200 {Z r\u2081 r\u2082 : \u2115},\n      1 \u2264 r\u2081 \u2192\n        r\u2081 < r\u2082 \u2192\n          r\u2082 \u2264 Z \u2192\n            QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r\u2081 <\n                QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r\u2082 \u2227\n              QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z Z = 0) \u2227\n    (\u2200 {Z r : \u2115},\n        1 \u2264 r \u2192\n          r \u2264 Z \u2192\n            QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z (Z + 1 - r) =\n              QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r) \u2227\n      (\u2200 {Z r : \u2115},\n          1 \u2264 r \u2192\n            r \u2264 Z \u2192\n              2 * r = Z + 1 \u2192\n                QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r = 0 \u2227\n                  \u2200 (r' : \u2115),\n                    1 \u2264 r' \u2192\n                      r' \u2264 Z \u2192\n                        QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r' \u2264\n                          QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r) \u2227\n        \u2200 {Z r : \u2115},\n          3 \u2264 Z \u2192\n            2 \u2264 r \u2192\n              r \u2264 Z - 1 \u2192\n                QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z 1 <\n                    QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r \u2227\n                  QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z Z <\n                    QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore Z r",
+          "note": "Repaired boundary-safe normalized hybrid rank aggregation score (correcting e003)."
+        }
+      ],
+      "gap": "Confirmed erratum e003 certifies Eq. (3)/Eq. (5)'s log(0) singularity & scale violation and Eq. (6)'s j <= K index truncation; repaired normalized score proved in full."
+    },
+    {
+      "id": "c004",
+      "locator": "Appendix Theorem 1 (near-optimality guarantee), p. 13",
+      "statement": "Corrected finite-sample high-probability near-optimality bound for evolutionary proxy-guided search: on a finite probability space and finite architecture space, if the surviving pool S_filt contains an eps_cov-near-optimal architecture (candidate coverage), the proxy score uniformly approximates true quality Q on S_filt within eps_proxy with probability >= 1 - delta_fail (uniform proxy faithfulness), and a_hat maximizes the proxy over all of S_filt (full-pool argmax selection), then Pr(Q* - Q(a_hat) <= eps_cov + 2 eps_proxy) >= 1 - delta_fail. Auditing Theorem 1 reveals confirmed erratum e004: without these three hypotheses, near-optimality fails in finite counterexamples via incomplete coverage, KTA 80% pre-filtering dropping the optimum at zero proxy error, or M_2 mid-rank aggregation rejecting an extreme-rank optimum.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.repaired_near_optimality_with_coverage_proxy_and_ranking",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem repaired_near_optimality_with_coverage_proxy_and_ranking : \u2200 {\u03a9 : Type u_1} {\ud835\udc9c : Type u_2} [inst : Fintype \u03a9] [DecidableEq \u03a9] [inst_2 : Fintype \ud835\udc9c] [inst_3 : DecidableEq \ud835\udc9c]\n  (d : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist \u03a9) (S_filt : Finset \ud835\udc9c) (Q : \ud835\udc9c \u2192 \u211d) (Q_opt : \u211d)\n  (s_hat : \u03a9 \u2192 \ud835\udc9c \u2192 \u211d) (a_hat : \u03a9 \u2192 \ud835\udc9c) {\u03b5_cov \u03b5_proxy \u03b4_fail : \u211d},\n  (\u2203 a_near \u2208 S_filt, Q_opt - Q a_near \u2264 \u03b5_cov) \u2192\n    1 - \u03b4_fail \u2264\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb d {\u03c9 | \u2200 a \u2208 S_filt, |s_hat \u03c9 a - Q a| \u2264 \u03b5_proxy} \u2192\n      (\u2200 (\u03c9 : \u03a9), a_hat \u03c9 \u2208 S_filt \u2227 \u2200 a \u2208 S_filt, s_hat \u03c9 a \u2264 s_hat \u03c9 (a_hat \u03c9)) \u2192\n        1 - \u03b4_fail \u2264\n          QatlibQuantumMachineLearning.Concepts.Probability.eventProb d {\u03c9 | Q_opt - Q (a_hat \u03c9) \u2264 \u03b5_cov + 2 * \u03b5_proxy}",
+          "note": "Repaired finite-sample high-probability near-optimality bound under explicit coverage, proxy faithfulness, and full-pool argmax selection (correcting e004)."
+        }
+      ],
+      "gap": "Confirmed erratum e004 exhibits three finite counterexamples to Theorem 1's unconditioned near-optimality claim; repaired conditioned bound proved in full."
+    }
+  ],
+  "errata_findings": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "locator": "Section 3 (Runtime Analysis), p. 5",
+      "summary": "Page 5 (Runtime Analysis, left column) states unconditionally that T_evolve = C_ss (Theta D + 0.5 p_m G) is o(C_ss M n D) and drops the +1 in p_f(1 + 2 Theta) when writing O(C_ss n D (M (2 p_f Theta + M))). Without bounding Theta D + 0.5 p_m G = O(M n D), T_evolve can exceed any constant multiple of C_ss M n D (concretely T_evolve = 4 > 1 at (C_ss, M, n, D, Theta, p_m, G) = (1, 1, 1, 1, 2, 1, 4), and in general G = 2(k+1) M n D forces T_evolve >= (k+1) C_ss M n D for every k); moreover at Theta = 0, p_f = 1, M = 1, p5MetricsTime = 2 > 1 = p5LeadingOrder, so dropping +1 requires absorption into M^2 under p_f <= 1 <= M.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e001_p5_evolve_little_o_and_dropped_terms_false",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem erratum_e001_p5_evolve_little_o_and_dropped_terms_false : (QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime 1 1 2 1 4 = 4 \u2227\n    1 * 1 * 1 * 1 < QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime 1 1 2 1 4) \u2227\n  (\u2200 {C_ss M n D \u0398 : \u211d},\n      0 < C_ss \u2192\n        0 < M \u2192\n          0 < n \u2192\n            0 < D \u2192\n              0 \u2264 \u0398 \u2192\n                \u2200 (k : \u2115),\n                  have G := 2 * (\u2191k + 1) * M * n * D;\n                  (\u2191k + 1) * (C_ss * M * n * D) \u2264\n                      QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime C_ss D \u0398 1 G \u2227\n                    \u2191k * (C_ss * M * n * D) < QatlibQuantumMachineLearning.Papers.QuProFS25.p5EvolveTime C_ss D \u0398 1 G) \u2227\n    QatlibQuantumMachineLearning.Papers.QuProFS25.p5MetricsTime 1 1 1 1 0 1 = 2 \u2227\n      QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder 1 1 1 1 0 1 = 1 \u2227\n        QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder 1 1 1 1 0 1 <\n          QatlibQuantumMachineLearning.Papers.QuProFS25.p5MetricsTime 1 1 1 1 0 1",
+          "note": "Visually verified on rendered PDF page p-05.png. Formalized counterexample erratum_e001_p5_evolve_little_o_and_dropped_terms_false proves both the concrete counterexample 4 > 1, the unbounded family G = 2(k+1) M n D, and the dropped +1 term at Theta = 0; exact accounting and conditional leading order under explicit dominance conditions are proved separately in exact_iteration_and_horizon_cost_accounting."
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "locator": "Section 3 (p. 5) vs. Appendix Runtime Analysis & Theorem 1 (pp. 12-13)",
+      "summary": "Main-text p. 5 scales linearly in candidate pool size C_ss and shot count n (p5LeadingOrder(k+1, 1, 1, 1, 1, 1) = 3(k+1)), whereas Appendix Theorem 1 (pp. 12-13) states a per-iteration bound O(N M^2 D W / delta^alpha + N D W kappa mu / delta^beta + S D W) that omits C_ss and n entirely (appTheorem1Bound = 3 independently of k), violating constant-factor equivalence as C_ss grows. Furthermore, Appendix p. 13 neglects T_evo = C_gate G unconditionally, which fails whenever G = (K+1) appProxyCost / C_gate makes T_evo > K * appProxyCost.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e002_main_vs_appendix_mismatch_and_tevo_neglect_false",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem erratum_e002_main_vs_appendix_mismatch_and_tevo_neglect_false : (\u2200 (k : \u2115),\n    QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder (\u2191k + 1) 1 1 1 1 1 = 3 * (\u2191k + 1) \u2227\n      QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound 1 1 1 1 1 1 1 1 1 = 3 \u2227\n        \u2191k * QatlibQuantumMachineLearning.Papers.QuProFS25.appTheorem1Bound 1 1 1 1 1 1 1 1 1 <\n          QatlibQuantumMachineLearning.Papers.QuProFS25.p5LeadingOrder (\u2191k + 1) 1 1 1 1 1) \u2227\n  \u2200 {N M D W \u03ba \u03bc S \u03b5\u2081 \u03b5\u2082 C_gate K : \u211d},\n    0 < N \u2192\n      0 < M \u2192\n        0 < D \u2192\n          0 < W \u2192\n            0 \u2264 \u03ba \u2192\n              0 \u2264 \u03bc \u2192\n                0 \u2264 S \u2192\n                  0 < \u03b5\u2081 \u2192\n                    0 < \u03b5\u2082 \u2192\n                      0 < C_gate \u2192\n                        0 \u2264 K \u2192\n                          have P := QatlibQuantumMachineLearning.Papers.QuProFS25.appProxyCost N M D W \u03ba \u03bc S \u03b5\u2081 \u03b5\u2082;\n                          have G := (K + 1) * P / C_gate;\n                          0 < P \u2227\n                            QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G 1 = (K + 1) * P \u2227\n                              K * P < QatlibQuantumMachineLearning.Papers.QuProFS25.appEvoCost C_gate G 1",
+          "note": "Visually verified on rendered PDF pages p-05.png, p-12.png, and p-13.png. Formalized counterexample erratum_e002_main_vs_appendix_mismatch_and_tevo_neglect_false certifies both the C_ss scaling mismatch and unbounded T_evo dominance failure; the repaired tolerance- and dominance-conditioned bound with explicit T and C_eval scaling is proved separately in repaired_appendix_runtime_and_theorem1_conditions."
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "locator": "Section 3 Eq. (3) (p. 4) & Appendix Eqs. (5)-(6) (pp. 11-12)",
+      "summary": "Section 3 Eq. (3) (p. 4) and Appendix Eq. (5) (p. 11) define the mid-ranked proxy score using log(r_i(Z - r_i) / Z). At the top rank r_i = Z this argument equals 0 (hitting a log 0 singularity), and for every even Z = 2m >= 6 at the midpoint r_i = m the argument equals m/2 > 1, producing a positive logarithm strictly greater than every best-ranked term log(r'/Z) <= 0. In addition, Appendix Eq. (6) (p. 12) writes arg max_{j in {1..Z}, j <= K} s^{AZ}(j), which restricts the candidate index to j <= K and misses global maximizers located at indices j > K (e.g., Z = 3, K = 1, s = ![0, 0, 1]).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e003_eq3_eq5_log_zero_and_eq6_index_truncation",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem erratum_e003_eq3_eq5_log_zero_and_eq6_index_truncation : (\u2200 {Z : \u2115}, 1 \u2264 Z \u2192 QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z Z = 0) \u2227\n  (\u2200 {m : \u2115},\n      3 \u2264 m \u2192\n        have Z := 2 * m;\n        QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m = \u2191m / 2 \u2227\n          1 < QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m \u2227\n            0 < Real.log (QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m) \u2227\n              \u2200 (r' : \u2115),\n                1 \u2264 r' \u2192\n                  r' \u2264 Z \u2192\n                    QatlibQuantumMachineLearning.Papers.QuProFS25.bestRankScore Z r' <\n                      Real.log (QatlibQuantumMachineLearning.Papers.QuProFS25.printedMidRankArg Z m)) \u2227\n    have s := ![0, 0, 1];\n    (\u2200 (j : Fin 3), s j \u2264 s 2) \u2227 \u2200 (j : Fin 3), \u2191j < 1 \u2192 s j < s 2",
+          "note": "Visually verified on rendered PDF pages p-04.png, p-11.png, and p-12.png. Formalized counterexample erratum_e003_eq3_eq5_log_zero_and_eq6_index_truncation proves all three defects; the boundary-safe normalized hybrid score 4 r (Z + 1 - r) / (Z + 1)^2 is proved separately in repaired_hybrid_rank_aggregation_well_defined_and_symmetric."
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "locator": "Appendix Theorem 1, p. 13",
+      "summary": "Appendix Theorem 1 (p. 13) asserts that QuProFS returns near-optimal architectures with high probability solely under bounded circuit depth D, width W, and low-rank Nystrom structure, without assuming candidate-pool coverage, proxy faithfulness to true task quality, or monotone ranking of the optimum. Three explicit finite counterexamples refute this unconditioned claim with suboptimality gap 1 and probability 1: (1) any finite search pool omitting the unique optimum 0; (2) exact 80% KTA pre-filtering dropping the unique optimum when KTA is anti-correlated with true quality even at zero proxy error; and (3) mid-rank (M_2) aggregation strictly rejecting an extreme-rank optimum (rank 3 of 3) in favor of an interior-rank suboptimal architecture.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QuProFS25.erratum_e004_theorem1_near_optimality_false",
+          "module": "QatlibQuantumMachineLearning.Papers.QuProFS25.SearchCostAndProxyAudit",
+          "statement": "theorem erratum_e004_theorem1_near_optimality_false : (\u2200 {\u03a9 : Type u_1} [inst : Fintype \u03a9] [DecidableEq \u03a9] (d : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist \u03a9)\n    {C : \u2115},\n    1 \u2264 C \u2192\n      have Q := fun a => if a = 0 then 1 else 0;\n      \u2200 (S : Finset (Fin (C + 1))) (a_hat : \u03a9 \u2192 Fin (C + 1)),\n        0 \u2209 S \u2192\n          (\u2200 (\u03c9 : \u03a9), a_hat \u03c9 \u2208 S) \u2192\n            Q 0 = 1 \u2227 QatlibQuantumMachineLearning.Concepts.Probability.eventProb d {\u03c9 | Q 0 - Q (a_hat \u03c9) = 1} = 1) \u2227\n  (have Q := fun a => if a = 0 then 1 else 0;\n    have kta := fun a => if a = 0 then 0 else 1;\n    have S_filt := {a | 1 / 2 \u2264 kta a};\n    Q 0 = 1 \u2227 0 \u2209 S_filt \u2227 S_filt.card = 4 \u2227 \u2200 a \u2208 S_filt, Q 0 - Q a = 1) \u2227\n    have r := ![1, 2, 3];\n    have Q := ![0, 0, 1];\n    QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 0) <\n        QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 1) \u2227\n      QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 2) <\n          QatlibQuantumMachineLearning.Papers.QuProFS25.repairedMidRankScore 3 (r 1) \u2227\n        Q 2 - Q 1 = 1",
+          "note": "Visually verified on rendered PDF page p-13.png. Formalized counterexample erratum_e004_theorem1_near_optimality_false proves all three finite counterexamples; the repaired high-probability near-optimality bound under explicit coverage, uniform proxy-error, and full-pool selection assumptions is proved separately in repaired_near_optimality_with_coverage_proxy_and_ranking."
+        }
+      ]
+    }
+  ],
+  "notes": "Key PDF pages p-01, p-04..p-06, p-10..p-15 visually verified. All 4 claims c001-c004 carry confirmed Lean-certified counterexample errata e001-e004 (Grade B), with exact accounting and repaired conditioned theorems proved separately."
+}

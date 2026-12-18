@@ -1,0 +1,443 @@
+{
+  "id": "RedResQFM25",
+  "title": "Quantum feature-map learning with reduced resource overhead",
+  "authors": [
+    "Jonas Jäger",
+    "Philipp Elsässer",
+    "Elham Torabian"
+  ],
+  "year": "2026",
+  "venue": "arXiv:2510.03389v2",
+  "arxiv_id": "2510.03389",
+  "doi": "10.48550/arXiv.2510.03389",
+  "cite_key": "RedResQFM25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2510.03389v2",
+    "version": "v2",
+    "sha256": "6da83dcb92610d6443a87d8cf75b41b1d813606cce01383f847a80c7922b5296"
+  },
+  "summary": "Introduces Q-FLAIR (Quantum Feature-Map Learning via Analytic Iterative Reconstructions) to reduce quantum query overhead during iterative quantum feature-map construction for QNNs and QSVMs by reconstructing single-angle sinusoidal expectations and shifting feature and weight optimization to classical resources. This development proves the involutory rotation group law, unitarity, ODE characterization, exact sinusoidal expectation Eq. (14), exact three-point arctan2 reconstruction Eqs. (15)-(17), and two-shift zero-angle reuse with weight-data substitution Eq. (18) (c001, Grade A, plus explicit composite-QNN scope boundary); proves QNN commuting-observable invariance, QNN and QSVM fidelity-kernel reductions Eqs. (24)-(28), QSVM gate erasure, and composite QSVM gate reduction with zero-angle cancellation Eq. (29) (c002, Grade A); proves exact sharp finite-shot reconstruction sensitivity (3 delta general, 2 delta for exact z0), dimension-free uniform Hoeffding concentration independent of d and T_max, exact Algorithm 1 QNN/QSVM circuit and shot savings, and asymptotic vanishing overhead ratio as d -> infty (c003, Grade B due to confirmed erratum e001 refuting Appendix A's O(d T_max) classical complexity claim); and proves Appendix B.3 Minkowski-sum frequency spectrum symmetry, |Omega| = 2|Omega_+| + 1, exponential 3^L vs. linear 2L + 1 scaling, and global convexity of the Eq. (B5) logistic surrogate loss (c004, Grade A).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section III, Eqs. (13)-(18), p. 4; Appendix A.1, p. 15",
+      "statement": "An involutory Hermitian rotation gate R(α) = exp(-i (α/2) A) (A^† = A, A^2 = I) is unitary, satisfies R(0) = I, R(α)^† = R(-α), R(α) R(β) = R(α + β), and d/dα R(α) = (-i/2) A R(α) (Eq. (13)). Its observable expectation ⟨φ|R^†(α) M R(α)|φ⟩ has exact sinusoidal form a sin(α - b) + c (Eq. (14)) and is recovered identically for all α ∈ ℝ from three evaluations at (α_0, α_0 + π/2, α_0 - π/2) via the arctan2 reconstruction formulas Eqs. (15)-(17). Centered at α_0 = 0, z_0 = ⟨φ|M|φ⟩ is independent of the pure rotation generator A, allowing two-shift reconstruction, classical substitution α = θ x_k (Eq. (18)), and zero-query inference of α = π fixed rotations.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III.A-B, Eqs. (24)-(29), pp. 5-6",
+      "statement": "For QNNs, any candidate generator commuting with the observable O leaves the output invariant, while any non-commuting involutory weight-data gate R(θ x_k) admits exact two-shift reconstruction (Eq. (24)). For QSVMs, appending R(α_i) and R(α_{i'}) reduces the fidelity kernel |⟨ψ_{i'}|R^†(α_{i'}) R(α_i)|ψ_i⟩|^2 identically to the single-angle expectation rotExpect A |ψ_{i'}⟩⟨ψ_{i'}| ψ_i (α_i - α_{i'}) (Eqs. (26)-(28)); data-independent trailing unitaries erase completely; and composite QSVM gates R(α) F with a preceding fixed unitary F (Eq. (29)) preserve both the exact sinusoidal form (generator F^† A F) and exact zero-angle cancellation F^† R(0) F = I.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix A, Algorithm 1, p. 15; Appendix B.2, p. 16",
+      "statement": "Under finite-shot estimation with entrywise error <= δ, the three-point analytic reconstruction satisfies the sharp uniform perturbation bound |f̃(α) - f(α)| <= 3 δ (sharpening to 2 δ when z_0 is exact, both attained at α = α_0 + π). Across M_var variational candidates and E evaluation points (N for QNN, N(N-1)/2 for symmetric QSVM), N_shots >= (9 (b-a)^2 / (2 ε^2)) log(2 E (2 M_var + 1) / δ) independent bounded shots uniformly guarantee |f̃_{m,e}(α) - f_{m,e}(α)| <= ε for all (m, e) and all continuous α ∈ ℝ with probability >= 1 - δ, strictly independent of feature dimension d and optimization budget T_max. Per iteration, Q-FLAIR uses strictly fewer quantum circuits and shots than naive search whenever 2 < d T_max (2 <= T_max), with the quantum-overhead ratio tending to 0 as d -> infty.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section IV.E, Fig. 9, pp. 11-12; Appendix B.3, Eqs. (B3)-(B5), pp. 17-18",
+      "statement": "For L involutory data-encoding gates with weights w_1,...,w_L, the 1D Minkowski-sum frequency spectrum Ω = ∑_{ℓ=1}^L {-w_ℓ, 0, +w_ℓ} (Eq. (B4)) is symmetric around 0, contains 0, satisfies exact Fourier parameter count |Ω| = 2|Ω_+| + 1 and |Ω| <= 3^L, attains exact exponential growth |Ω| = 3^L for ternary-independent (incommensurate) weights w_ℓ = 3^ℓ, and collapses linearly to |Ω| = 2L + 1 for unweighted unit encodings w_ℓ = 1. Moreover, the classical surrogate negative log-likelihood objective Eq. (B5) is globally convex in the Fourier coefficients.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_zero",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (13): R(0) = I for every involutory generator A."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_conjTranspose",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (13): R(α)^† = R(-α) for Hermitian A."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_mul",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (13) & Eq. (27): exact additive group law R(α) R(β) = R(α + β) when A^2 = I."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_unitary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (13): unitarity of invRot A α."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_entry_hasDerivAt",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (13): exact entrywise ODE characterization matching exp(-i (α/2) A)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect_eq_trig",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (14): exact first-harmonic Fourier expansion of ⟨φ|R^†(α) M R(α)|φ⟩."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect_eq_sinusoid",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (14): sinusoidal representation a sin(α - b) + c with a >= 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_eq_linear",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (15)-(17): exact linear trigonometric form of the arctan2 reconstruction (valid including a = 0)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.three_point_reconstruction_exact",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (15)-(17): exact three-point reconstruction for arbitrary center α_0 and all α ∈ ℝ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.two_shift_zero_angle_reuse",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A.1 & Eq. (18): generator-independent z_0 reuse at α_0 = 0, weight-data substitution α = θ x_k, and α = π inference."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_commuting_gate_invariance",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III.A p. 5: commuting generators [A, O] = 0 leave QNN output invariant."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_output_reconstruction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III.A Eq. (24): exact two-shift QNN weight-data model reconstruction."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_fidelity_kernel_reduction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III.B Eqs. (26)-(28): QSVM fidelity kernel reduction to single-angle expectation at α_i - α_{i'}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_gate_erasure",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III.B p. 6: complete erasure of data-independent trailing unitaries in QSVM fidelity kernels."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_composite_gate_reduction",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III.B Eq. (29): composite QSVM gate R(α) F preserves exact sinusoidal form (generator F^† A F) and zero-angle cancellation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_perturbation_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Sharp finite-shot reconstruction sensitivity (3 δ general, 2 δ for exact z_0, both attained at α = α_0 + π)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_hoeffding_uniform_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Dimension-free uniform Hoeffding bound over all candidates, points, and continuous α ∈ ℝ, strictly independent of d and T_max."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qflair_quantum_overhead_strict_savings",
+      "claims": [
+        "c003"
+      ],
+      "note": "Algorithm 1 & Appendix B.2: exact QNN/QSVM circuit and total-shot strict savings whenever 2 < d T_max."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qflair_overhead_ratio_tendsto_zero",
+      "claims": [
+        "c003"
+      ],
+      "note": "Asymptotic vanishing of Q-FLAIR to naive quantum circuit ratio as feature dimension d -> infty."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_symm_and_zero",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix B.3 Eq. (B4): symmetry ω ∈ Ω <-> -ω ∈ Ω and 0 ∈ Ω."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_card_eq_two_pos_add_one",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix B.3 p. 17: exact half-spectrum relation |Ω| = 2|Ω_+| + 1 and upper bound |Ω| <= 3^L."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_exp_vs_linear",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix B.3 & Fig. 9: exact exponential 3^L cardinality for ternary-independent weights vs. linear 2L + 1 collapse for unit weights."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.surrogate_logistic_loss_convex",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix B.3 Eq. (B5): global convexity of classical surrogate negative log-likelihood in Fourier coefficients."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj_isHermitian",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Hermiticity of rank-1 state projector |ϕ⟩⟨ϕ|."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj_expect_eq_fidelity",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Identity ⟨ψ|(|ϕ⟩⟨ϕ|)|ψ⟩ = |⟨ϕ|ψ⟩|^2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_composite_gate_no_zero_reuse",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Scope boundary for Appendix A.1: composite QNN gate R_z(0) H on O = |0⟩⟨0|, ψ = |0⟩ gives 1/2 != 1, showing z_0 reuse requires pure rotation gates in QNNs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.erratum_appA_classical_complexity_depends_on_M",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Refutation of confirmed erratum e001: Algorithm 1's classical cost is (M_w T_max + M_wd d T_max) N, strictly unbounded as a multiple of d T_max when M_wd grows."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Rank-1 projector fidelity identities and an explicit 1-qubit scope boundary showing that Appendix A.1 zero-angle reuse fails for fixed-prefixed composite gates in QNNs (unlike QSVMs where F^† F = I cancels).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal refutation certifying confirmed source erratum e001 against Appendix A (p. 15)'s O(d T_max) classical complexity claim for Algorithm 1.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix A (p. 15) claims per-iteration runtime complexity decouples into quantum O(M) and classical O(d T_max), omitting the multiplicative candidate-pool factor M (and sample size N) present in Algorithm 1's nested classical optimization loops.",
+      "source": {
+        "locator": "Appendix A, Algorithm 1 (lines 4-31) and complexity paragraph, p. 15",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2510.03389v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "In Algorithm 1 (p. 15), the classical feature loop (for k = 1..d, lines 18-21) and weight optimization (minimize_{θ,k} L_m(θ,k) with budget T_max, line 23) execute inside the outer loop over all M candidate gates V_m ∈ V and sum over all N training samples (or N(N-1)/2 pairs for QSVM). Hence exact Algorithm 1 classical loss evaluations equal (M_w T_max + M_wd d T_max) N. For any fixed d, T_max, N >= 1 and any constant C ∈ ℝ, choosing M_wd > C gives (M_wd d T_max N) > C (d T_max), refuting the O(d T_max) classical complexity claim when M varies. The true decoupling removes d T_max from quantum queries (O(M N)) while shifting O(M d T_max N) evaluations to classical compute."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.erratum_appA_classical_complexity_depends_on_M"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Involutory rotation algebra and exact 3-point / 2-shift sinusoidal reconstruction (c001), QNN/QSVM kernel reductions, gate erasure, and composite QSVM gate cancellation (c002), sharp finite-shot reconstruction stability and dimension-free Hoeffding concentration (c003), and Minkowski-sum frequency spectrum cardinalities & convex surrogate logistic loss (c004).",
+      "boundary": "c001, c002, and c004 are proved in full (Grade A). c003 is capped at substantial (Grade B) due to confirmed erratum e001 in Appendix A's classical complexity claim, while all finite-shot stability, Hoeffding concentration, and exact quantum/classical accounting theorems are proved in full.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_conjTranspose",
+          "coverage": "full",
+          "note": "Proves R(α)^† = R(-α)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_entry_hasDerivAt",
+          "coverage": "full",
+          "note": "Proves entrywise ODE d/dα R(α) = (-i/2) A R(α)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_mul",
+          "coverage": "full",
+          "note": "Proves additive group law R(α) R(β) = R(α + β)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_unitary",
+          "coverage": "full",
+          "note": "Proves unitarity of R(α)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_zero",
+          "coverage": "full",
+          "note": "Proves R(0) = I."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_commuting_gate_invariance",
+          "coverage": "full",
+          "note": "Proves commuting observables leave QNN output invariant."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_output_reconstruction",
+          "coverage": "full",
+          "note": "Proves Eq. (24) QNN weight-data two-shift reconstruction."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_composite_gate_reduction",
+          "coverage": "full",
+          "note": "Proves Eq. (29) composite QSVM gate sinusoidal reduction and exact zero-angle cancellation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_fidelity_kernel_reduction",
+          "coverage": "full",
+          "note": "Proves Eqs. (26)-(28) QSVM fidelity kernel reduction to angle difference α_i - α_{i'}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_gate_erasure",
+          "coverage": "full",
+          "note": "Proves complete erasure of data-independent trailing unitaries."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_eq_linear",
+          "coverage": "full",
+          "note": "Proves exact linear trigonometric identity for Eqs. (15)-(17)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_hoeffding_uniform_bound",
+          "coverage": "full",
+          "note": "Proves dimension-free uniform Hoeffding reconstruction bound across all continuous α ∈ ℝ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_perturbation_bound",
+          "coverage": "full",
+          "note": "Proves sharp finite-shot sensitivity factors 3 (general) and 2 (exact z_0)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect_eq_sinusoid",
+          "coverage": "full",
+          "note": "Proves Eq. (14) sinusoidal expectation form a sin(α - b) + c."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect_eq_trig",
+          "coverage": "full",
+          "note": "Proves exact first-harmonic trigonometric expansion."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.surrogate_logistic_loss_convex",
+          "coverage": "full",
+          "note": "Proves global convexity of the Eq. (B5) surrogate logistic loss."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.three_point_reconstruction_exact",
+          "coverage": "full",
+          "note": "Proves exact three-point reconstruction for arbitrary center α_0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.two_shift_zero_angle_reuse",
+          "coverage": "full",
+          "note": "Proves Appendix A.1 two-shift zero-angle reuse, Eq. (18) weight-data substitution, and α = π inference."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_card_eq_two_pos_add_one",
+          "coverage": "full",
+          "note": "Proves exact |Ω| = 2|Ω_+| + 1 and |Ω| <= 3^L."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_exp_vs_linear",
+          "coverage": "full",
+          "note": "Proves exact exponential 3^L vs. linear 2L + 1 frequency cardinalities."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_symm_and_zero",
+          "coverage": "full",
+          "note": "Proves frequency spectrum symmetry and zero membership."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Asymptotic vanishing of the Q-FLAIR to naive quantum circuit-evaluation ratio as feature dimension d -> infty (c003).",
+      "boundary": "The Filter.Tendsto limit as d -> infty is proved in full; c003 carries confirmed erratum e001 on Appendix A's classical O(d T_max) claim, capping c003 at Grade B overall.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qflair_overhead_ratio_tendsto_zero",
+          "coverage": "full",
+          "note": "Proves Q-FLAIR/naive quantum circuit ratio -> 0 as d -> infty."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2510.03389v2 analyzes general involutory single-angle rotation gates R(α) = exp(-i α A / 2) and abstract feature-map ansatz growth without proving a gate-synthesis circuit compilation theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Exact per-iteration quantum circuit and shot accounting for QNN and symmetric QSVM, dimension-free finite-shot sample budget N_shots, and strict quantum overhead reduction vs. naive search (c003).",
+      "boundary": "Exact quantum circuit/shot budgets and dimension-free Hoeffding shot complexity are proved in full; resource is capped at Grade B because Appendix A's stated O(d T_max) classical complexity omits the multiplicative pool factor M (confirmed erratum e001).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.qflair_quantum_overhead_strict_savings",
+          "coverage": "restricted",
+          "note": "Proves exact QNN/QSVM circuit and shot strict savings whenever 2 < d T_max (Appendix A classical O(d T_max) omission documented in e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_hoeffding_uniform_bound",
+          "coverage": "full",
+          "note": "Proves shot budget N_shots >= (9 (b-a)^2 / (2 ε^2)) log(2 E (2 M_var + 1) / δ) independent of d and T_max."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "8544cd21b77e7581dd1fa75110dbabd1c67b934b",
+    "note": "Source arXiv:2510.03389v2 reviewed and verified across all 4 claims (c001, c002, c004 Grade A; c003 Grade B due to confirmed erratum e001 refuting Appendix A's O(d T_max) classical complexity claim while proving exact quantum/shot savings, sharp finite-shot stability, and dimension-free Hoeffding decoupling)."
+  },
+  "relations": []
+}

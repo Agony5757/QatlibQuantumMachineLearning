@@ -65745,6 +65745,434 @@
     "statement": "theorem two_columns_check : ∀ {Ω : Type} [inst : Fintype Ω] [inst_1 : DecidableEq Ω] (i : Ω) {S : ℕ},\n  0 < S →\n    have p := Qatlib.Foundations.PureStateMath.BornProb (Qatlib.Foundations.PureStateMath.Ket i) i;\n    (∑ _t ∈ Finset.range 2,\n          ↑S *\n            QatlibQuantumMachineLearning.Papers.RFReservoir24.covariance\n              (Qatlib.Foundations.FiniteStats.BornEstimator.shotLaw\n                (Qatlib.Foundations.PureStateMath.BornProb (Qatlib.Foundations.PureStateMath.Ket i)) S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)\n              (QatlibQuantumMachineLearning.Papers.RFReservoir24.frequency i S)) /\n        2 ≠\n      (p + p) / 2 - (p * p + p * p)",
     "statement_sha256": "2d689c21eb7f3e40e7e4ebd6853d2bae704572f66a1a0413b6aa6bcccf0fe3b3"
   },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.erratum_appA_classical_complexity_depends_on_M": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Confirmed Erratum `e001` (Appendix A Classical Complexity Scaling `O(d T_max)` vs `Θ(M d T_max)`)**:\nAppendix A (p. 15) writes that the per-iteration runtime decouples into quantum complexity `O(M)`\nand classical complexity `O(d T_max)`. In Algorithm 1 (lines 4–31), however, the classical inner\nsearch over `k ∈ {1,...,d}` and `θ` (`T_max` evaluations) executes *inside* the `for m = 1..M`\ncandidate gate loop over all `N` samples (`alg1ClassicalEvals = (M_w T_max + M_wd d T_max) N`).\nConsequently, for every fixed `d, T_max, N ≥ 1`, NO constant `C` independent of `M_wd` bounds\n`alg1ClassicalEvals 0 M_wd d T_max N ≤ C * (d * T_max)` for all `M_wd`, refuting the `O(d T_max)`\nclassical scaling claim when `M` varies.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RedResQFM25",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_appA_classical_complexity_depends_on_M : (∀ (M_w M_wd d T_max N : ℕ),\n    QatlibQuantumMachineLearning.Papers.RedResQFM25.alg1ClassicalEvals M_w M_wd d T_max N =\n      (M_w * T_max + M_wd * d * T_max) * N) ∧\n  ∀ (d T_max N : ℕ),\n    1 ≤ d →\n      1 ≤ T_max →\n        1 ≤ N →\n          ∀ (C : ℝ),\n            ∃ M_wd,\n              C * ↑(d * T_max) < ↑(QatlibQuantumMachineLearning.Papers.RedResQFM25.alg1ClassicalEvals 0 M_wd d T_max N)",
+    "statement_sha256": "5787b7231f501055034873e07b9ffdc3d9fbd6591c2caffec523bfcc955c3600"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_conjTranspose": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "For Hermitian `A`, the conjugate transpose negates the rotation angle: `R(α)† = R(-α)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem invRot_conjTranspose : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ},\n  A.IsHermitian →\n    ∀ (α : ℝ),\n      (QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A α).conjTranspose =\n        QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A (-α)",
+    "statement_sha256": "e6ae9e51ddc96c736a8c247ee6be5adadbfb90707e5523c599ef18807ab2e864"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_entry_hasDerivAt": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "Entrywise ODE characterization matching the matrix exponential `exp(-i (α/2) A)`:\nfor every entry `(i, j)`, `d/dα (invRot A α)_{ij} = ((-i/2) (A * invRot A α))_{ij}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem invRot_entry_hasDerivAt : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ},\n  A * A = 1 →\n    ∀ (α : ℝ) (i j : ι),\n      HasDerivAt (fun t => QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A t i j)\n        (((-Complex.I / 2) • (A * QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A α)) i j) α",
+    "statement_sha256": "cad727b1a507ede5c7c26b04915c6532c80a2d1733dc9b3b62a8a7a0ddaa943f"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "Additive group law for involutory rotations (`A² = I`): `R(α) R(β) = R(α + β)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem invRot_mul : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ},\n  A * A = 1 →\n    ∀ (α β : ℝ),\n      QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A α *\n          QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A β =\n        QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A (α + β)",
+    "statement_sha256": "f1d3efe69f67d5c9cc708c391e1b4e267a77072be07ea380b05032fe051ace8b"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_unitary": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "Every involutory Hermitian rotation `invRot A α` is unitary (`R† R = I` and `R R† = I`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem invRot_unitary : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ},\n  A.IsHermitian →\n    A * A = 1 → ∀ (α : ℝ), QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A α ∈ Matrix.unitaryGroup ι ℂ",
+    "statement_sha256": "49ffeab49cae7c6f2e1d7deddd377a3a7d22d155f6fbcf9ab5342fb3e92e6c54"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "At `α = 0`, any involutory rotation reduces to the identity matrix: `R(0) = I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem invRot_zero : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℂ),\n  QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A 0 = 1",
+    "statement_sha256": "d35544633563eaf7ad8a75ef195cc988de5fd13d13abb1a3fbd5067559d43a28"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj_expect_eq_fidelity": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "theorem outerProj_expect_eq_fidelity : ∀ {ι : Type u_1} [inst : Fintype ι] (ψ ϕ : ι → ℂ),\n  (star ψ ⬝ᵥ (QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj ϕ).mulVec ψ).re =\n    QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel ψ ϕ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RedResQFM25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem outerProj_expect_eq_fidelity : ∀ {ι : Type u_1} [inst : Fintype ι] (ψ ϕ : ι → ℂ),\n  (star ψ ⬝ᵥ (QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj ϕ).mulVec ψ).re =\n    QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel ψ ϕ",
+    "statement_sha256": "aecabc7939a720a7b5668b74e6a8d4c80d133a73857d499b58ebf4cd434a7405"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj_isHermitian": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "theorem outerProj_isHermitian : ∀ {ι : Type u_1} (ϕ : ι → ℂ), (QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj ϕ).IsHermitian",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RedResQFM25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem outerProj_isHermitian : ∀ {ι : Type u_1} (ϕ : ι → ℂ), (QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj ϕ).IsHermitian",
+    "statement_sha256": "c66761f1604cec00a832071e50effc10d8999e8443e6ccd9e31fbb68be71ee2a"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qflair_overhead_ratio_tendsto_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Asymptotic Quantum Overhead Decoupling from Feature Dimension `d`**:\nFor fixed pool sizes (`M_wd ≥ 1`), `T_max ≥ 1`, and `N ≥ 1`, the ratio of Q-FLAIR quantum circuits\nto naive search quantum circuits tends to `0` as `d → ∞`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qflair_overhead_ratio_tendsto_zero : ∀ {M_fix M_w M_wd T_max N : ℕ},\n  1 ≤ M_wd →\n    1 ≤ T_max →\n      1 ≤ N →\n        Filter.Tendsto\n          (fun d =>\n            ↑(QatlibQuantumMachineLearning.Papers.RedResQFM25.qflairQnnCircuits M_fix (M_w + M_wd) N) /\n              ↑(QatlibQuantumMachineLearning.Papers.RedResQFM25.naiveQnnCircuits M_fix M_w M_wd d T_max N))\n          Filter.atTop (nhds 0)",
+    "statement_sha256": "e5589b27229cb9237f0f21f5b93bf63b111aaa6bf7c294681721d9b4393f8039"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qflair_quantum_overhead_strict_savings": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Exact Per-Iteration Quantum Resource Savings (Algorithm 1 & Appendix B.2)**:\nFor `M_var = M_w + M_wd` with `M_wd ≥ 1`, `2 ≤ T_max`, and `2 < d * T_max`:\n1. Q-FLAIR uses strictly fewer quantum circuits and strictly fewer shots than naive search for QNN\n   (when `N ≥ 1`) and QSVM (when `N ≥ 2`), with exact circuit savings\n   `(M_w * (T_max - 2) + M_wd * (d * T_max - 2)) * E`.\n2. `qflairQnnCircuits` and `qflairQsvmCircuits` are strictly invariant with respect to `d` and\n   `T_max`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qflair_quantum_overhead_strict_savings : ∀ {M_fix M_w M_wd d T_max N N_shots : ℕ},\n  1 ≤ M_wd →\n    2 ≤ T_max →\n      2 < d * T_max →\n        1 ≤ N →\n          1 ≤ N_shots →\n            QatlibQuantumMachineLearning.Papers.RedResQFM25.qflairQnnCircuits M_fix (M_w + M_wd) N <\n                QatlibQuantumMachineLearning.Papers.RedResQFM25.naiveQnnCircuits M_fix M_w M_wd d T_max N ∧\n              QatlibQuantumMachineLearning.Papers.RedResQFM25.totalShots\n                    (QatlibQuantumMachineLearning.Papers.RedResQFM25.qflairQnnCircuits M_fix (M_w + M_wd) N) N_shots <\n                  QatlibQuantumMachineLearning.Papers.RedResQFM25.totalShots\n                    (QatlibQuantumMachineLearning.Papers.RedResQFM25.naiveQnnCircuits M_fix M_w M_wd d T_max N)\n                    N_shots ∧\n                (2 ≤ N →\n                  QatlibQuantumMachineLearning.Papers.RedResQFM25.qflairQsvmCircuits M_fix (M_w + M_wd) N <\n                      QatlibQuantumMachineLearning.Papers.RedResQFM25.naiveQsvmCircuits M_fix M_w M_wd d T_max N ∧\n                    QatlibQuantumMachineLearning.Papers.RedResQFM25.totalShots\n                        (QatlibQuantumMachineLearning.Papers.RedResQFM25.qflairQsvmCircuits M_fix (M_w + M_wd) N)\n                        N_shots <\n                      QatlibQuantumMachineLearning.Papers.RedResQFM25.totalShots\n                        (QatlibQuantumMachineLearning.Papers.RedResQFM25.naiveQsvmCircuits M_fix M_w M_wd d T_max N)\n                        N_shots)",
+    "statement_sha256": "13c14a1146921c2bb9a13dc3cc81ff3283270aa79d5b888835105d7ca9d80bf4"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_commuting_gate_invariance": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III.A (Commuting-Observable Invariance, p. 5)**:\nIf a candidate rotation generator `A` commutes with the QNN observable `O` (`A * O = O * A`), then\nappending `R(α)` leaves the QNN model output completely invariant for all `α ∈ ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qnn_commuting_gate_invariance : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A O : Matrix ι ι ℂ},\n  A.IsHermitian →\n    A * A = 1 →\n      A * O = O * A →\n        ∀ (ψ : ι → ℂ) (α : ℝ),\n          QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A O ψ α = (star ψ ⬝ᵥ O.mulVec ψ).re",
+    "statement_sha256": "8ea91c7e2b89b25a21bea7acf171bce51a1e9ef2969872bd2a11af20021e505b"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_composite_gate_no_zero_reuse": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Scope Boundary for Appendix A.1 Zero-Angle Reuse (Composite QNN Gates)**:\nAppendix A.1's claim that `z₀ = f(0)` is candidate-independent because the gate becomes identity\nat `α = 0` fails for composite QNN candidates `V_comp(α) = R(α) F` preceded by a fixed unitary `F`\nthat does not commute with the observable `O`: on 1 qubit with `F = H` (Hadamard), `O = |0⟩⟨0|`,\nand `ψ = |0⟩`, `⟨ψ|V_comp†(0) O V_comp(0)|ψ⟩ = 1/2 ≠ 1 = ⟨ψ|O|ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "RedResQFM25",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem qnn_composite_gate_no_zero_reuse : have H := Matrix.of fun i j => if i = 1 ∧ j = 1 then -(↑√2)⁻¹ else (↑√2)⁻¹;\nhave O := Matrix.diagonal ![1, 0];\nhave ψ := ![1, 0];\nhave A := Matrix.diagonal ![1, -1];\nH ∈ Matrix.unitaryGroup (Fin 2) ℂ ∧\n  (star ψ ⬝ᵥ\n          ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A 0 * H).conjTranspose * O *\n                (QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A 0 * H)).mulVec\n            ψ).re =\n      1 / 2 ∧\n    (star ψ ⬝ᵥ O.mulVec ψ).re = 1 ∧\n      (star ψ ⬝ᵥ\n            ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A 0 * H).conjTranspose * O *\n                  (QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A 0 * H)).mulVec\n              ψ).re ≠\n        (star ψ ⬝ᵥ O.mulVec ψ).re",
+    "statement_sha256": "125635e50d54a72c9ea8d2e01ddb329d1a5a8e452c82a81a5421cf63c8204d17"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qnn_output_reconstruction": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III.A Eq. (24) (QNN Weight-Data Model Reduction)**:\nFor any QNN feature-map state `|ψ(x; θ)⟩ = U(x; θ) |ψ₀⟩` and observable `O`, appending an\ninvolutory weight-data gate `R(θ x_k)` produces a model output identically equal to substituting\n`α = θ x_k` into the two-shift analytic reconstruction built from `z₀ = ⟨ψ|O|ψ⟩` and `±π/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qnn_output_reconstruction : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A O : Matrix ι ι ℂ},\n  A.IsHermitian →\n    ∀ (ψ : ι → ℂ) (θ xk : ℝ),\n      (star ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A (θ * xk)).mulVec ψ) ⬝ᵥ\n            O.mulVec ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A (θ * xk)).mulVec ψ)).re =\n        QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid 0 (star ψ ⬝ᵥ O.mulVec ψ).re\n          (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A O ψ (Real.pi / 2))\n          (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A O ψ (-(Real.pi / 2))) (θ * xk)",
+    "statement_sha256": "1364d32394f76b05eff20c50a950fc0ebe88e144405f380aaafa00e128d7cc9a"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_composite_gate_reduction": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III.B Eq. (29) (Composite QSVM Candidate Gate Reduction & Zero-Angle Cancellation)**:\nFor any composite QSVM gate `V_comp(α) = R(α) * F` formed by a fixed unitary `F` (such as\n`H * CZ` in Eq. (29)) preceding an involutory rotation `R(α)`:\n1. The conjugated generator `A' = Fᴴ A F` is again Hermitian and involutory (`(A')² = I`).\n2. `V_comp(α_j)ᴴ * V_comp(α_i) = invRot (Fᴴ A F) (α_i - α_j)`, so the QSVM fidelity kernel obeys\n   the exact sinusoidal Eq. (14) form with generator `Fᴴ A F`.\n3. Crucially, unlike composite QNN gates, at `α_i = α_j` the fixed unitary `F` cancels out\n   (`Fᴴ F = I`), so `z₀ = fidelityKernel ψ_i ψ_j` IS preserved and 2-shift reconstruction holds!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qsvm_composite_gate_reduction : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A F : Matrix ι ι ℂ},\n  A.IsHermitian →\n    A * A = 1 →\n      F ∈ Matrix.unitaryGroup ι ℂ →\n        ∀ (ψi ψj : ι → ℂ) (αi αj : ℝ),\n          (F.conjTranspose * A * F).IsHermitian ∧\n            F.conjTranspose * A * F * (F.conjTranspose * A * F) = 1 ∧\n              QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel\n                    ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A αi * F).mulVec ψi)\n                    ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A αj * F).mulVec ψj) =\n                  QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect (F.conjTranspose * A * F)\n                    (QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj ψj) ψi (αi - αj) ∧\n                QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel\n                    ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A αi * F).mulVec ψi)\n                    ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A αi * F).mulVec ψj) =\n                  QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel ψi ψj",
+    "statement_sha256": "b82350738aba1034da8009585ac7b9c5f29cbfad9ae8452e76fea06b51431fcf"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_fidelity_kernel_reduction": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III.B Eqs. (26)–(28) (QSVM Fidelity Kernel Analytic Reduction)**:\nAppending an involutory gate `R(α_i)` to `ψ_i` and `R(α_{i'})` to `ψ_{i'}` reduces the updated\nfidelity kernel identically to a single-angle expectation value at the angle difference\n`α_i - α_{i'}` with observable `M = |ψ_{i'}⟩⟨ψ_{i'}|`:\n`κ(R(α_i) ψ_i, R(α_{i'}) ψ_{i'}) = rotExpect A (outerProj ψ_{i'}) ψ_i (α_i - α_{i'})`.\nIn particular, for weight-data substitution `α_i = θ x_{i,k}`, `α_{i'} = θ x_{i',k}`, the\nupdated kernel is recovered classically for all `(θ, k)` from the two-shift reconstruction at\n`α = θ (x_{i,k} - x_{i',k})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qsvm_fidelity_kernel_reduction : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Matrix ι ι ℂ},\n  A.IsHermitian →\n    A * A = 1 →\n      ∀ (ψi ψj : ι → ℂ) (αi αj : ℝ),\n        QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel\n            ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A αi).mulVec ψi)\n            ((QatlibQuantumMachineLearning.Papers.RedResQFM25.invRot A αj).mulVec ψj) =\n          QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A\n            (QatlibQuantumMachineLearning.Papers.RedResQFM25.outerProj ψj) ψi (αi - αj)",
+    "statement_sha256": "86cbd68520f4b73e6bec5fa5d853c9dbc467ee86318cdee3a1c68a6039ba03e4"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.qsvm_gate_erasure": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III.B (Gate Erasure in QSVM, p. 6)**:\nAppending any data-independent unitary gate `V` (`Vᴴ V = I`) to the end of a quantum feature map\nleaves the fidelity kernel completely unchanged: `κ(V ψ_i, V ψ_{i'}) = κ(ψ_i, ψ_{i'})`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem qsvm_gate_erasure : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {V : Matrix ι ι ℂ},\n  V ∈ Matrix.unitaryGroup ι ℂ →\n    ∀ (ψi ψj : ι → ℂ),\n      QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel (V.mulVec ψi) (V.mulVec ψj) =\n        QatlibQuantumMachineLearning.Papers.RedResQFM25.fidelityKernel ψi ψj",
+    "statement_sha256": "f2442113e85ee854a438781a44d1fc8dad0d60b87c10e8430ea9dcada867869f"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_eq_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "Exact linear trigonometric form of `reconstructSinusoid`, valid for all real inputs (including\nthe degenerate case `a = 0` where `Complex.arg 0 = 0`):\n`reconstructSinusoid α₀ z₀ z₊ z₋ α = z₀ cos(α - α₀) + z₊ (1 - cos(α - α₀) + sin(α - α₀))/2\n  + z₋ (1 - cos(α - α₀) - sin(α - α₀))/2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem reconstructSinusoid_eq_linear : ∀ (α0 z0 zp zm α : ℝ),\n  QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 zp zm α =\n    z0 * Real.cos (α - α0) + zp * ((1 - Real.cos (α - α0) + Real.sin (α - α0)) / 2) +\n      zm * ((1 - Real.cos (α - α0) - Real.sin (α - α0)) / 2)",
+    "statement_sha256": "f2fc647fbb124d14b45ccbb86c91965a1ec06349ba1b5df3a39c2c96ff9b916f"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_hoeffding_uniform_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Dimension-Free Finite-Shot Uniform Reconstruction Bound (App. A.1 + Finite-Shot Analysis)**:\nSuppose `E` data points (QNN: `E = N`) or pairs (QSVM: `E = N(N-1)/2`) and `M_var` variational gate\ncandidates are each evaluated with `N_shots ≥ 1` independent shots bounded in `[a, b]` (`a < b`)\nat the shared zero-angle circuit (`E` circuits) and the two shifted angles `±π/2` (`2 M_var E`\ncircuits), giving a total of `E (2 M_var + 1)` circuit evaluations.\nThen the probability that ANY candidate `m`, ANY point `e`, and ANY continuous angle `α ∈ ℝ`\n(hence simultaneously ALL `d` data features and ALL weights `θ ∈ [-1, 1]`) has reconstruction error\n`|f̃_{m,e}(α) - f_{m,e}(α)| ≥ ε` is at most\n`2 E (2 M_var + 1) exp(-2 N_shots ε² / (9 (b - a)²))`,\nand is `≤ δ` whenever `N_shots ≥ (9 (b - a)² / (2 ε²)) log(2 E (2 M_var + 1) / δ)` — completely\nindependent of the feature dimension `d` and classical optimization budget `T_max`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem reconstructSinusoid_hoeffding_uniform_bound : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  {M_var E N_shots : ℕ},\n  0 < N_shots →\n    ∀ {a b ε : ℝ},\n      a < b →\n        0 < ε →\n          ∀ (z0 : Fin E → ℝ) (zp zm : Fin M_var → Fin E → ℝ) (X0 : Fin E → Fin N_shots → Ω → ℝ)\n            (Xp Xm : Fin M_var → Fin E → Fin N_shots → Ω → ℝ),\n            (∀ (e : Fin E), ProbabilityTheory.iIndepFun (X0 e) μ) →\n              (∀ (m : Fin M_var) (e : Fin E), ProbabilityTheory.iIndepFun (Xp m e) μ) →\n                (∀ (m : Fin M_var) (e : Fin E), ProbabilityTheory.iIndepFun (Xm m e) μ) →\n                  (∀ (e : Fin E) (k : Fin N_shots), AEMeasurable (X0 e k) μ) →\n                    (∀ (m : Fin M_var) (e : Fin E) (k : Fin N_shots), AEMeasurable (Xp m e k) μ) →\n                      (∀ (m : Fin M_var) (e : Fin E) (k : Fin N_shots), AEMeasurable (Xm m e k) μ) →\n                        (∀ (e : Fin E) (k : Fin N_shots), ∀ᵐ (ω : Ω) ∂μ, X0 e k ω ∈ Set.Icc a b) →\n                          (∀ (m : Fin M_var) (e : Fin E) (k : Fin N_shots), ∀ᵐ (ω : Ω) ∂μ, Xp m e k ω ∈ Set.Icc a b) →\n                            (∀ (m : Fin M_var) (e : Fin E) (k : Fin N_shots), ∀ᵐ (ω : Ω) ∂μ, Xm m e k ω ∈ Set.Icc a b) →\n                              (∀ (e : Fin E) (k : Fin N_shots), ∫ (ω : Ω), X0 e k ω ∂μ = z0 e) →\n                                (∀ (m : Fin M_var) (e : Fin E) (k : Fin N_shots), ∫ (ω : Ω), Xp m e k ω ∂μ = zp m e) →\n                                  (∀ (m : Fin M_var) (e : Fin E) (k : Fin N_shots), ∫ (ω : Ω), Xm m e k ω ∂μ = zm m e) →\n                                    have Z0hat := fun e ω => 1 / ↑N_shots * ∑ k, X0 e k ω;\n                                    have Zphat := fun m e ω => 1 / ↑N_shots * ∑ k, Xp m e k ω;\n                                    have Zmhat := fun m e ω => 1 / ↑N_shots * ∑ k, Xm m e k ω;\n                                    μ.real\n                                          {ω |\n                                            ∃ m e α,\n                                              ε <\n                                                |QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid 0\n                                                      (Z0hat e ω) (Zphat m e ω) (Zmhat m e ω) α -\n                                                    QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid\n                                                      0 (z0 e) (zp m e) (zm m e) α|} ≤\n                                        2 * ↑(E * (2 * M_var + 1)) *\n                                          Real.exp (-2 * ↑N_shots * ε ^ 2 / (9 * (b - a) ^ 2)) ∧\n                                      ∀ {δ : ℝ},\n                                        0 < δ →\n                                          1 ≤ E →\n                                            9 * (b - a) ^ 2 / (2 * ε ^ 2) * Real.log (2 * ↑(E * (2 * M_var + 1)) / δ) ≤\n                                                ↑N_shots →\n                                              2 * ↑(E * (2 * M_var + 1)) *\n                                                  Real.exp (-2 * ↑N_shots * ε ^ 2 / (9 * (b - a) ^ 2)) ≤\n                                                δ",
+    "statement_sha256": "9e05c8bf57d8d9b9309f4da871773dc494d02c10361176e45b0a3282a7530ccc"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid_perturbation_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Finite-Shot Reconstruction Stability (Exact Sharp Constants `3` and `2`)**:\n1. For any center `α₀`, target angle `α`, and estimates `(z̃₀, z̃₊, z̃₋)` within `δ ≥ 0` of\n   `(z₀, z₊, z₋)`, the reconstructed curve satisfies `|f̃(α) - f(α)| ≤ 3 δ`.\n2. If `z₀` is exact (`z̃₀ = z₀`, e.g., at initialization `U = I`), the bound sharpens to `2 δ`.\n3. Both constants `3` and `2` are exact and attained at `α = α₀ + π` (for every `α₀` and `δ ≥ 0`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem reconstructSinusoid_perturbation_bound : (∀ (α0 α z0 zp zm z0' zp' zm' δ : ℝ),\n    0 ≤ δ →\n      |z0' - z0| ≤ δ →\n        |zp' - zp| ≤ δ →\n          |zm' - zm| ≤ δ →\n            |QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0' zp' zm' α -\n                  QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 zp zm α| ≤\n              3 * δ) ∧\n  (∀ (α0 α z0 zp zm zp' zm' δ : ℝ),\n      0 ≤ δ →\n        |zp' - zp| ≤ δ →\n          |zm' - zm| ≤ δ →\n            |QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 zp' zm' α -\n                  QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 zp zm α| ≤\n              2 * δ) ∧\n    ∀ (α0 z0 zp zm δ : ℝ),\n      0 ≤ δ →\n        |QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 (z0 - δ) (zp + δ) (zm + δ)\n                  (α0 + Real.pi) -\n                QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 zp zm (α0 + Real.pi)| =\n            3 * δ ∧\n          |QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 (zp + δ) (zm + δ) (α0 + Real.pi) -\n                QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0 z0 zp zm (α0 + Real.pi)| =\n            2 * δ",
+    "statement_sha256": "871a9aceb819d3d3d694d195363b5d5361e4afbb3fcd7b899c743f5cec0ce97a"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect_eq_sinusoid": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III Eq. (14)**: For any involutory Hermitian generator `A`, observable `M`, and\nstate `ψ`, there exist `a ≥ 0` and `b, c ∈ ℝ` such that `⟨φ|R†(α) M R(α)|φ⟩ = a sin(α - b) + c`\nfor all `α ∈ ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem rotExpect_eq_sinusoid : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A M : Matrix ι ι ℂ},\n  A.IsHermitian →\n    ∀ (ψ : ι → ℂ),\n      ∃ a b c,\n        0 ≤ a ∧ ∀ (α : ℝ), QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ α = a * Real.sin (α - b) + c",
+    "statement_sha256": "41a0c4f7a8a33d5c9e20c93a494558cf4762d818bbb637e92f7cda7bdc9b3bfe"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect_eq_trig": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "Exact first-harmonic Fourier expansion of `rotExpect A M ψ α` for involutory Hermitian `A`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem rotExpect_eq_trig : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A M : Matrix ι ι ℂ},\n  A.IsHermitian →\n    ∀ (ψ : ι → ℂ) (α : ℝ),\n      QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ α =\n        ((star ψ ⬝ᵥ M.mulVec ψ).re + (star ψ ⬝ᵥ (A * M * A).mulVec ψ).re) / 2 +\n            ((star ψ ⬝ᵥ M.mulVec ψ).re - (star ψ ⬝ᵥ (A * M * A).mulVec ψ).re) / 2 * Real.cos α +\n          (Complex.I * (star ψ ⬝ᵥ (A * M).mulVec ψ - star ψ ⬝ᵥ (M * A).mulVec ψ)).re / 2 * Real.sin α",
+    "statement_sha256": "b3adbc542a8536b952f7b007c31ecc4d9ccedb4c947de680c85ecd9fe975d25a"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.surrogate_logistic_loss_convex": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Appendix B.3 Eq. (B5) (Global Convexity of Classical Surrogate Logistic Regression)**:\nFor any finite training set with labels `y : Fin N → ℝ` and Fourier feature vectors\n`φ : Fin N → Fin P → ℝ`, the negative log-likelihood objective\n`L(θ) = ∑_{j=1}^N log(1 + exp(-y_j ⟨θ, φ_j⟩))` is globally convex on `ℝ^P`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem surrogate_logistic_loss_convex : ∀ {N P : ℕ} (y : Fin N → ℝ) (φ : Fin N → Fin P → ℝ),\n  ConvexOn ℝ Set.univ fun θ => ∑ j, Real.log (1 + Real.exp (-y j * θ ⬝ᵥ φ j))",
+    "statement_sha256": "ea71562abbdc7535b0f345789b6aa98129306fca364c19586d90cc90973a24d0"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.three_point_reconstruction_exact": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Section III Eqs. (15)–(17) (Exact Three-Point Analytic Reconstruction)**:\nFor any involutory Hermitian generator `A`, observable `M`, state `ψ`, and ANY shift center\n`α₀ ∈ ℝ`, sampling `f(α) = rotExpect A M ψ α` at `α₀`, `α₀ + π/2`, and `α₀ - π/2` recovers\n`f(α)` identically for all `α ∈ ℝ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem three_point_reconstruction_exact : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A M : Matrix ι ι ℂ},\n  A.IsHermitian →\n    ∀ (ψ : ι → ℂ) (α0 α : ℝ),\n      QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid α0\n          (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ α0)\n          (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (α0 + Real.pi / 2))\n          (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (α0 - Real.pi / 2)) α =\n        QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ α",
+    "statement_sha256": "52fd103843863d9e5daa3239507e1d026cf25639b1211b022a1d95c15c489cca"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.two_shift_zero_angle_reuse": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/AnalyticReconstruction.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.AnalyticReconstruction",
+    "note": "**Appendix A.1 & Eq. (18) (Two-Shift Zero-Angle Reuse & Weight-Data Substitution)**:\n1. At `α₀ = 0`, `rotExpect A M ψ 0 = (star ψ ⬝ᵥ M *ᵥ ψ).re` is independent of the candidate\n   generator `A` (can be reused across all pure rotation candidates and across iterations).\n2. Evaluating only the two shifted angles `±π/2` recovers `rotExpect A M ψ (θ * x_k)` for every\n   weight `θ` and data feature `x_k`, and recovers fixed `π`-rotations (`α = π`, e.g. `X = R_x(π)`)\n   via `z₊ + z₋ - z₀` with zero additional quantum queries.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem two_shift_zero_angle_reuse : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A M : Matrix ι ι ℂ},\n  A.IsHermitian →\n    ∀ (ψ : ι → ℂ),\n      QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ 0 = (star ψ ⬝ᵥ M.mulVec ψ).re ∧\n        (∀ (θ xk : ℝ),\n            QatlibQuantumMachineLearning.Papers.RedResQFM25.reconstructSinusoid 0 (star ψ ⬝ᵥ M.mulVec ψ).re\n                (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (Real.pi / 2))\n                (QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (-(Real.pi / 2))) (θ * xk) =\n              QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (θ * xk)) ∧\n          QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ Real.pi =\n            QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (Real.pi / 2) +\n                QatlibQuantumMachineLearning.Papers.RedResQFM25.rotExpect A M ψ (-(Real.pi / 2)) -\n              (star ψ ⬝ᵥ M.mulVec ψ).re",
+    "statement_sha256": "20a0c36e286a0ffe4c8ae008cec5377be841fd33cb40ca964fe7fd7e9d64d221"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_card_eq_two_pos_add_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Appendix B.3 Exact Half-Spectrum Cardinality (`|Ω| = 2 |Ω_+| + 1`, p. 17)**:\nPartitioning `Ω = Ω_+ ∪ (-Ω_+) ∪ {0}` gives exact Fourier coefficient count\n`|Ω| = 2 |Ω_+| + 1`, and universally `|Ω| ≤ 3^L`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem weightedSpectrum_card_eq_two_pos_add_one : ∀ {L : ℕ} (w : Fin L → ℝ),\n  (QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum w).card =\n      2 * {ω ∈ QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum w | 0 < ω}.card + 1 ∧\n    (QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum w).card ≤ 3 ^ L",
+    "statement_sha256": "9b70e263bb24d5c989a2a8425c96ad25499264e6e5a4b0656d116db433458f75"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_exp_vs_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "**Appendix B.3 Exponential vs. Linear Frequency-Spectrum Scaling (Eq. (B4) & Fig. 9)**:\n1. For ternary-independent weights `w ℓ = 3^ℓ` (modeling incommensurate Q-FLAIR weights without\n   frequency collisions), the spectrum attains the full exponential cardinality `|Ω| = 3^L`.\n2. For standard unweighted integer encodings `w ℓ = 1`, frequency collisions collapse the spectrum\n   to linear cardinality `|Ω| = 2 L + 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem weightedSpectrum_exp_vs_linear : ∀ (L : ℕ),\n  (QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum fun ℓ => 3 ^ ↑ℓ).card = 3 ^ L ∧\n    (QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum fun x => 1).card = 2 * L + 1",
+    "statement_sha256": "6e883dfe30cb15c6075e14cb4732b5d17cac028248e0cfbb849db512a031c8ae"
+  },
+  "QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum_symm_and_zero": {
+    "file": "QatlibQuantumMachineLearning/Papers/RedResQFM25/ResourceAndStability.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.RedResQFM25.ResourceAndStability",
+    "note": "Symmetry and zero membership of the Minkowski frequency spectrum: `0 ∈ Ω` and\n`ω ∈ Ω ↔ -ω ∈ Ω` (Appendix B.3, p. 17).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "RedResQFM25"
+      }
+    ],
+    "statement": "theorem weightedSpectrum_symm_and_zero : ∀ {L : ℕ} (w : Fin L → ℝ),\n  0 ∈ QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum w ∧\n    ∀ (ω : ℝ),\n      ω ∈ QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum w ↔\n        -ω ∈ QatlibQuantumMachineLearning.Papers.RedResQFM25.weightedSpectrum w",
+    "statement_sha256": "f4a34507be37774dabb56f82326fa24abc54b1fc8348b5c8412e672d6b573e86"
+  },
   "QatlibQuantumMachineLearning.Papers.SQCNN3D22.cross_entropy_and_joint_loss_lower_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/SQCNN3D22/Scalable3DQCNN.lean",
     "module": "QatlibQuantumMachineLearning.Papers.SQCNN3D22.Scalable3DQCNN",

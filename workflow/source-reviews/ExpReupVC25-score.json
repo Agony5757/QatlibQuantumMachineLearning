@@ -1,0 +1,135 @@
+{
+  "paper_id": "ExpReupVC25",
+  "source_sha256": "fdba7815bc517697318a902d92af12bfaed643588d0ac32b8efde27138c3dbe0",
+  "library_commit": "b4ec05cf6261aab984c33872760320a79ee6c8d9",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Main Text §III Eqs. (5)-(6), p. 5, Fig. 4a & Supplement I.A Eqs. (1)-(3), p. 11: compressed MZI readout and infinite VC dimension": [
+        "c001"
+      ],
+      "Main Text §III Eqs. (7)-(8), pp. 6-7 & Supplement I.B Eqs. (4)-(17), pp. 11-13: original-scheme one-layer VC dimension 3, l-layer 2l + 1 and harmonic envelope": [
+        "c002"
+      ],
+      "Supplement II Eqs. (18)-(19), p. 13 & Main Text §I p. 2, §III p. 7: universal approximation of continuous functions": [
+        "c003"
+      ],
+      "Main Text §III p. 5 (PAC learning, sample requirement proportional to the VC dimension) and p. 7 ('mathematically guaranteed to be an effective learner'), Fig. 4a": [
+        "c004"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Recomputed the compressed MZI output on |1> from Supp. Eq. (1): p_0 = cos^2(omega*x/2), p_1 = sin^2(omega*x/2), p_0 - p_1 = cos(omega*x), matching Supp. Eqs. (2)-(3) (the main text writes sin(omega*x), the same class up to the pi/2 shift). Tested Eq. (6) at X_N = 2^N: omega*2^N = 2*pi*Sum_i y_i 2^{N-i} is an integer multiple of 2*pi, so sin(omega*X_N) = 0 for every labelling (confirmed erratum e001; numeric check at N = 1, 2, 3 agrees). The repaired radix-4 witness x_i = 4^{-i}, omega = pi*Sum_j b_j 4^j gives cos(omega*x_i) = cos(pi*b_i + r_i) with r_i in [0, pi/3), so the sign is positive exactly when b_i = 0; verified numerically for all labellings up to N = 5. The conclusion (infinite VC dimension) holds; the paper's witness does not.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "Recomputed the one-layer readout from Supp. Eqs. (4)-(5) exactly: p_0 - p_1 = -cos(theta_2) cos x - cos(theta_1) sin(theta_2) sin x. Supp. Eqs. (10)-(11) evaluate to the same (max deviation 5e-16 over 2000 random angle pairs), while Eq. (14) prints c = +cos(theta_1) sin(theta_2): sign flipped (erratum e002). Checked the alpha/beta sentence: a + R cos(x - phi) > 0 on (beta, alpha + 2*pi), not (alpha, beta) (erratum e002). Confirmed VCdim 3 for the thresholded one-layer class (a linear threshold in (cos x, sin x) with bias) and exact VCdim 2l + 1 for unions of l periodic intervals. Tested the physical two-layer circuit with shared input: the cos x Fourier coefficient of p_0 - p_1 vanishes identically (max 5e-16 over 60 random angle tuples; the sin x coefficient survives), so VCdim <= 4 < 5 (erratum e003); with distinct inputs at theta^(1) = (pi, 0), theta^(2) = (0, 0) the readout is exactly -cos(x_1 - x_2), outside Eq. (17)'s ansatz (erratum e003). The degree-<= l bound and VCdim <= 2l + 1 hold; only the equality fails. Observation without erratum: Supp. Eq. (4) differs from main-text Eq. (3) by relocating e^{i phi} from the first row to the first column, which changes the one-layer sin x coefficient (-cos(theta_1) sin(theta_2) versus -sin(theta_2)) but not the hypothesis class of Eq. (7) or its VC dimension.",
+        "errata": [
+          "e002",
+          "e003"
+        ]
+      },
+      "c003": {
+        "test": "Verified that g_n = ((1 + cos x)/2)^n is continuous, 2*pi-periodic, equals 1 at x = 0 for all n and has Integral_{-pi}^{pi} g_n^2 -> 0, so L^2 best approximation does not yield uniform density (erratum e004). Verified |p_0 - p_1| <= 1 from normalization of every l-layer state, so f = 2 has uniform error >= 1 against every circuit (erratum e004). The uniform density of trigonometric polynomials in continuous 2*pi-periodic functions is nevertheless true and is proved (Mathlib span_fourier_closure_eq_top) together with a range-preserving version; whether the physical MZI circuit realizes or uniformly approximates every bounded trigonometric polynomial, as Eq. (19) assumes with free coefficients, is not proved and is kept as an explicit synthesis hypothesis - Supp. Eq. (16) itself notes 'additional constraints on the parameters', and erratum e003 exhibits an identically vanishing coefficient at l = 2.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c004": {
+        "test": "The paper infers PAC learnability (finite samples for any error and confidence) from finite VC dimension, citing Valiant and Mohri et al., and states no explicit sample bound. Only the combinatorial core is formalized: the Sauer-Shelah growth bound |dichotomies| <= Sum_{k <= 2l+1} C(m, k) for every thresholded l-layer readout class. The uniform-convergence and sample-complexity theorem converting it into the stated PAC guarantee, and the proportionality of samples to VC dimension, are not formalized.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Infinite VC dimension of the compressed MZI sign class (c001); one-layer VC dimension 3, l-layer 2l + 1 and the degree-<= l harmonic envelope for the original scheme (c002); uniform approximation of continuous periodic functions by the l-layer model (c003).",
+      "boundary": "Capped at Grade B: c001's conclusion is proved with a repaired witness because the paper's Eq. (6) construction is refuted (e001); c002's exact VCdim = 2l + 1 is refuted on the physical two-layer circuit (e003) and Supp. I.B Eq. (14) has a sign error (e002), while the one-layer value 3, the interval-class value 2l + 1 and the upper bound VCdim <= 2l + 1 are proved in full; c003 is proved only in repaired form (explicit periodicity, range and a coefficient-synthesis hypothesis) because L^2-to-uniform is invalid and the unrescaled readout is bounded by 1 (e004), and the physical realization of arbitrary bounded trigonometric polynomials remains open.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.compressed_mzi_readout_and_repaired_infinite_vc": {
+              "coverage": "equivalent",
+              "note": "Exact compressed MZI readout p_0 = cos^2(omega*x/2), p_1 = sin^2(omega*x/2), p_0 - p_1 = cos(omega*x) = sin(omega*x + pi/2) and infinite VC dimension of the compressed MZI sign class via the repaired radix-4 witness x_i = 4^{-i} (addressing e001)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.original_mzi_readout_circular_vc_and_harmonic_upper_bound": {
+              "coverage": "equivalent",
+              "note": "Exact one-layer readout -cos(theta_2) cos x - cos(theta_1) sin(theta_2) sin x, exact VCdim 3 with LDA bias, exact VCdim 2l + 1 for unions of l periodic intervals, degree-<= l trigonometric structure with VCdim <= 2l + 1 and the Sauer-Shelah bound (addressing e002, e003)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.repaired_periodic_uniform_approximation_with_range_and_synthesis": {
+              "coverage": "restricted",
+              "note": "Repaired uniform approximation of continuous 2*pi-periodic functions by trigonometric polynomials, range-preserving version with |p| <= 1, and conditional synthesis statement (addressing e004)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "arXiv:2507.05120v1 proves exact finite VC dimensions, finite-depth trigonometric structure and a density statement without rates; the only limits invoked (N -> infinity in Supp. Eq. (19), L^2 best approximation) carry no threshold, error or sample asymptotics, and the density content is graded under math (c003).",
+      "claims": {}
+    },
+    "circuit": {
+      "target": "Exact output probabilities of the compressed single-MZI layer (Supp. I.A Eqs. (1)-(2)) and of the original one- and l-layer MZI circuits with shared and distinct inputs (Supp. I.B Eqs. (4)-(7), (16)-(17)) (c001, c002).",
+      "boundary": "Capped at Grade B: the compressed readout and the exact one-layer original readout are proved, as is the degree-<= l trigonometric structure of every l-layer circuit; c001's paper witness is refuted (e001), and for two layers the physical circuit's cos x coefficient vanishes identically while the distinct-input readout -cos(x_1 - x_2) lies outside the Eq. (17) ansatz (e003).",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.compressed_mzi_readout_and_repaired_infinite_vc": {
+              "coverage": "full",
+              "note": "Supp. I.A Eqs. (1)-(3): exact action of the compressed MZI Jones matrix on |1>: p_0 = cos^2(omega*x/2), p_1 = sin^2(omega*x/2), p_0 + p_1 = 1, p_0 - p_1 = cos(omega*x) = sin(omega*x + pi/2)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.original_mzi_readout_circular_vc_and_harmonic_upper_bound": {
+              "coverage": "restricted",
+              "note": "Supp. I.B Eqs. (4)-(7): exact one-layer readout and Bloch-vector transition of every MZI gate; every l-layer state is normalized and every l-layer readout is a degree-<= l trigonometric polynomial (Eq. (16)); the multi-input description of Eq. (17) is not covered because it omits cos(x_1 - x_2) (e003)."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "PAC learnability of the original scheme: a finite number of samples reaches any test-error bound because the VC dimension is finite, with the sample requirement proportional to the VC dimension (Main Text §III pp. 5, 7) (c004).",
+      "boundary": "Grade C: only the combinatorial core is proved, namely the Sauer-Shelah growth bound |dichotomies| <= Sum_{k <= 2l+1} C(m, k) for every thresholded l-layer readout class. The uniform-convergence and sample-complexity theorem that turns finite VC dimension into the stated PAC guarantee, and the claimed proportionality of samples to VC dimension, are not formalized.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.original_mzi_readout_circular_vc_and_harmonic_upper_bound": {
+              "coverage": "partial_support",
+              "note": "Sauer-Shelah growth bound Sum_{k <= 2l+1} C(m, k) for every thresholded l-layer physical MZI class and VCdim <= 2l + 1 (the combinatorial input to PAC sample complexity)."
+            },
+            "QatlibQuantumMachineLearning.Papers.ExpReupVC25.card_sampleDichotomies_le_sauer_shelah": {
+              "coverage": "partial_support",
+              "note": "General Sauer-Shelah bound: VCdim <= d implies at most Sum_{k <= d} C(m, k) dichotomies on any m-point sample."
+            }
+          }
+        }
+      }
+    }
+  }
+}

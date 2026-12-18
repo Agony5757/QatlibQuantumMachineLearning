@@ -1,0 +1,129 @@
+{
+  "paper_id": "NoiseAnalogQK26",
+  "source_sha256": "9b39a9adcf13338cc6c26f9627eaa4abca5aeb28f6a638e22820902f7d77b668",
+  "library_commit": "682cf8417f3099fcbd6a6ce598c5770bdc72f01a",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section III.D Eqs. (11)-(15) & App. A Eqs. (A1)-(A4): Operational-Noise Ensemble, Depolarizing Affine Gram Matrix & Analog CNOT": [
+        "c001"
+      ],
+      "Section II Eqs. (2),(4), Section III.D p. 5 & App. A Eqs. (A5)-(A11): SVR Shift Cancellation & Depolarizing Hyperparameter Rescaling": [
+        "c002"
+      ],
+      "Section IV Eqs. (16)-(20): Pure-Dephasing Single-Qubit Trace Distance & BLP Equatorial Optimality": [
+        "c003"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Proved ensemble density validity and average-fidelity overlap (Eqs. (11), (13)), Hilbert-Schmidt Gram PSD, global depolarizing channel properties and exact two-state affine overlap (App. A Eqs. (A1)-(A4)), d-qubit Gram matrix affine identity K_tilde_Q^{dp} = (1-p)^2 K_Q + (p(2-p)/2^d) J verifying register dimension 2^d and PSD (Eqs. (14)-(15)), and exact CNOT exponential exp(-i theta (I-sigma_z) x (I-sigma_x)) = CNOT(1,2) at theta = pi/4 with entanglement fidelity 1 - (3/4) sin^2(2 theta - pi/2) (Eq. (12)); no errata found.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Proved exact constant-shift cancellation in SVR dual quadratic and decision function under sum_j (alpha_j - alpha_j*) = 0 and full hyperparameter-rescaling equivalence C_dp = C / (1-p)^2 for p != 1 (App. A Eqs. (A5)-(A11)); confirmed erratum e001 refuting unconditional p in [0, 1] equivalence at p = 1 via formal 2-point counterexample erratum_e001_depolarizing_p_eq_one_collapse.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Proved exact single-qubit identity (rho_1 - rho_2)^2 = D(rho_1, rho_2)^2 I, pure-dephasing trace-distance formula D(t) = sqrt((Delta p)^2 + |Delta c|^2 |phi(t)|^2), equatorial value |phi(t)| = exp(-Phi(t)), and BLP optimality D(t_2) - D(t_1) <= |phi(t_2)| - |phi(t_1)| over all valid qubit initial state pairs (Section IV Eqs. (16)-(20)); kept strictly separated from kernel identities and empirical noise-enhancement claims; no errata found.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Operational-noise ensemble density/Gram PSD, global depolarizing affine Gram identity (with 2^d register dimension), and analog CNOT exponential (c001); SVR constant-shift cancellation and depolarizing hyperparameter-rescaling equivalence with p = 1 degeneracy audit (c002); and pure-dephasing single-qubit BLP trace-distance formula and equatorial optimality (c003).",
+      "boundary": "c001 and c003 are proved in full (Grade A). c002 is capped at Grade B due to confirmed Lean-certified source erratum e001 (missing p != 1 hypothesis in §III.D p. 5 and App. A pp. 11-12); the repaired equivalence for p != 1 is proved in full separately from the p = 1 collapse counterexample, and empirical noise-enhancement / sparse-sampling numerical claims are kept strictly outside the formal mathematical claims.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity_isHermitian_posSemidef_trace": {
+              "coverage": "full",
+              "note": "Section III.D Eq. (11): operational-noise ensemble density matrix is Hermitian, PSD, and unit trace."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity_hsKernel_eq_avg_fidelity": {
+              "coverage": "full",
+              "note": "Section III.D Eq. (13): Hilbert-Schmidt kernel of ensemble density matrices equals the average pairwise pure-state fidelity."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernelMatrix_real_posSemidef": {
+              "coverage": "full",
+              "note": "Section III.D: Hilbert-Schmidt Gram matrix of Hermitian matrices is real symmetric PSD."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap_properties": {
+              "coverage": "full",
+              "note": "Section III.D & App. A Eq. (A1): global depolarizing channel preserves Hermiticity, PSD, and unit trace."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap_hsKernel_affine": {
+              "coverage": "full",
+              "note": "App. A Eqs. (A1)-(A4): exact affine transformation of two-state Hilbert-Schmidt overlap under global depolarization."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingGram_qubit_affine": {
+              "coverage": "full",
+              "note": "Section III.D Eqs. (14)-(15): exact d-qubit depolarized Gram matrix K_tilde_Q^{dp} = (1-p)^2 K_Q + (p(2-p)/2^d) J verifying register dimension 2^d."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingGram_posSemidef": {
+              "coverage": "full",
+              "note": "Section III.D Eq. (15): depolarized d-qubit Gram matrix preserves positive semidefiniteness for all p in [0, 1]."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary_eq_exp_and_pi_div_four": {
+              "coverage": "full",
+              "note": "Section III.D Eq. (12): exact matrix exponential exp(-i theta (I-sigma_z) x (I-sigma_x)), unitarity, CNOT at theta=pi/4, and entanglement fidelity."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualQuad_affine_shift_cancel": {
+              "coverage": "full",
+              "note": "App. A Eqs. (A5)-(A6): SVR dual balance constraint sum_j (alpha_j - alpha_j*) = 0 cancels constant kernel shift c_1 in the dual quadratic term."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict_affine_shift_cancel": {
+              "coverage": "full",
+              "note": "App. A Eqs. (A9)-(A11): SVR dual balance constraint cancels constant kernel shift c_1 in the SVR decision function."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDual_rescaling_equivalence": {
+              "coverage": "full",
+              "note": "App. A Eqs. (A5)-(A11): for any c_0 > 0, affine kernel transformation K_dp = c_0 K + c_1 J is equivalent to rescaling C_dp = C / c_0 across feasibility, objective, maximizers, and predictions."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizing_svr_equivalence_of_ne_one": {
+              "coverage": "restricted",
+              "note": "Repaired Section III.D p. 5 & App. A: global depolarizing SVR rescaling equivalence C_dp = C / (1-p)^2 under the required hypothesis p != 1 (source omits p != 1, see e001)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState_diff_sq_eq_traceDist_sq_smul_one": {
+              "coverage": "full",
+              "note": "Section IV Eqs. (16)-(20): exact single-qubit identity (rho_1 - rho_2)^2 = D(rho_1, rho_2)^2 I."
+            },
+            "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.pureDephasing_blp_traceDist_and_optimality": {
+              "coverage": "full",
+              "note": "Section IV Eqs. (16)-(20): pure-dephasing trace distance sqrt((Delta p)^2 + |Delta c|^2 |phi(t)|^2), equatorial value |phi(t)| = exp(-Phi(t)), and optimality of (|+><+|, |-><-|) for BLP revivals."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "arXiv:2604.12476v2 proves exact finite-sample algebraic kernel/SVR identities and single-qubit pure-dephasing BLP formulas without an asymptotic scaling theorem.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "arXiv:2604.12476v2 analyzes a single parameterized 2-qubit Rydberg CNOT exponential (Eq. (12)) and global depolarizing noise without proving a general gate-compilation or circuit synthesis theorem.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "arXiv:2604.12476v2 evaluates SVR performance numerically on sparse temporal training grids without proving a formal measurement-shot or sample-complexity bound.",
+      "claims": {}
+    }
+  }
+}

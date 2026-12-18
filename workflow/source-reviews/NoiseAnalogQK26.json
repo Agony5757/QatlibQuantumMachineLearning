@@ -1,0 +1,152 @@
+{
+  "track": "D01",
+  "arxiv_id": "2604.12476v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2604.12476v2",
+    "version": "v2",
+    "sha256": "9b39a9adcf13338cc6c26f9627eaa4abca5aeb28f6a638e22820902f7d77b668"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III.D, Eqs. (11)-(15), p. 5; Appendix A, Eqs. (A1)-(A4), p. 11",
+      "statement": "Under operational noise (Section III.D Eqs. (11)-(15), App. A Eqs. (A1)-(A4)), averaging pure encoded states over M shots produces a valid Hermitian PSD unit-trace ensemble density matrix whose Hilbert-Schmidt kernel equals the average pairwise fidelity; for any family of Hermitian matrices the Hilbert-Schmidt Gram matrix is real symmetric PSD; a global depolarizing channel with probability p in [0, 1] maps density matrices to density matrices and transforms two-state overlaps affinely as Tr[Lambda_p(rho_1) Lambda_p(rho_2)] = (1-p)^2 Tr[rho_1 rho_2] + p(2-p)/D, yielding the exact d-qubit Gram identity K_tilde_Q^{dp} = (1-p)^2 K_Q + (p(2-p)/2^d) J (register dimension 2^d) which remains PSD; and the analog CNOT exponential exp(-i theta (I - sigma_z) x (I - sigma_x)) is unitary for all real theta, equals CNOT(1,2) at theta = pi/4, and has entanglement fidelity 1 - (3/4) sin^2(2 theta - pi/2).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity_isHermitian_posSemidef_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem ensembleDensity_isHermitian_posSemidef_trace : ∀ {α : Type u_1} [inst : Fintype α] {M : ℕ},\n  0 < M →\n    ∀ (ψ : Fin M → α → ℂ),\n      (∀ (m : Fin M), ∑ i, ‖ψ m i‖ ^ 2 = 1) →\n        (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity ψ).IsHermitian ∧\n          (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity ψ).PosSemidef ∧\n            (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity ψ).trace = 1",
+          "note": "Section III.D Eq. (11): operational-noise ensemble density matrix is Hermitian, PSD, and unit trace."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity_hsKernel_eq_avg_fidelity",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem ensembleDensity_hsKernel_eq_avg_fidelity : ∀ {α : Type u_1} [inst : Fintype α] {M : ℕ} (ψ ϕ : Fin M → α → ℂ),\n  QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel\n      (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity ψ)\n      (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.ensembleDensity ϕ) =\n    ↑(1 / ↑M ^ 2 * ∑ m, ∑ m', ‖∑ i, (starRingEnd ℂ) (ψ m i) * ϕ m' i‖ ^ 2)",
+          "note": "Section III.D Eq. (13): Hilbert-Schmidt kernel of ensemble density matrices equals the average pairwise pure-state fidelity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernelMatrix_real_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem hsKernelMatrix_real_posSemidef : ∀ {α : Type u_1} [inst : Fintype α] {N : ℕ} (ρ : Fin N → Matrix α α ℂ),\n  (∀ (k : Fin N), (ρ k).IsHermitian) →\n    (∀ (k j : Fin N), (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel (ρ k) (ρ j)).im = 0) ∧\n      (Matrix.of fun k j => (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel (ρ k) (ρ j)).re).PosSemidef",
+          "note": "Section III.D: Hilbert-Schmidt Gram matrix of Hermitian matrices is real symmetric PSD."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap_properties",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem depolarizingMap_properties : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] [Nonempty α] {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {ρ : Matrix α α ℂ},\n        ρ.PosSemidef →\n          ρ.trace = 1 →\n            (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p ρ).IsHermitian ∧\n              (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p ρ).PosSemidef ∧\n                (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p ρ).trace = 1",
+          "note": "Section III.D & App. A Eq. (A1): global depolarizing channel preserves Hermiticity, PSD, and unit trace."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap_hsKernel_affine",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem depolarizingMap_hsKernel_affine : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] [Nonempty α] (p : ℝ) {ρ₁ ρ₂ : Matrix α α ℂ},\n  ρ₁.trace = 1 →\n    ρ₂.trace = 1 →\n      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel\n          (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p ρ₁)\n          (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p ρ₂) =\n        ↑((1 - p) ^ 2) * QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel ρ₁ ρ₂ +\n          ↑(p * (2 - p) / ↑(Fintype.card α))",
+          "note": "App. A Eqs. (A1)-(A4): exact affine transformation of two-state Hilbert-Schmidt overlap under global depolarization."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingGram_qubit_affine",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem depolarizingGram_qubit_affine : ∀ (d N : ℕ) (p : ℝ) (ρ : Fin N → Matrix (Fin d → Bool) (Fin d → Bool) ℂ),\n  (∀ (k : Fin N), (ρ k).trace = 1) →\n    (Matrix.of fun k j =>\n        (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel\n            (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p (ρ k))\n            (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingMap p (ρ j))).re) =\n      ((1 - p) ^ 2 •\n          Matrix.of fun k j => (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.hsKernel (ρ k) (ρ j)).re) +\n        (p * (2 - p) / 2 ^ d) • QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.allOnesMatrix N",
+          "note": "Section III.D Eqs. (14)-(15): exact d-qubit depolarized Gram matrix K_tilde_Q^{dp} = (1-p)^2 K_Q + (p(2-p)/2^d) J verifying register dimension 2^d."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizingGram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem depolarizingGram_posSemidef : ∀ (d N : ℕ) {p : ℝ},\n  0 ≤ p →\n    p ≤ 1 →\n      ∀ {K : Matrix (Fin N) (Fin N) ℝ},\n        K.PosSemidef →\n          ((1 - p) ^ 2 • K +\n              (p * (2 - p) / 2 ^ d) • QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.allOnesMatrix N).PosSemidef",
+          "note": "Section III.D Eq. (15): depolarized d-qubit Gram matrix preserves positive semidefiniteness for all p in [0, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary_eq_exp_and_pi_div_four",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem cnotParamUnitary_eq_exp_and_pi_div_four : ∀ (θ : ℝ),\n  NormedSpace.exp ((-Complex.I * ↑θ) • QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotGen) =\n      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary θ ∧\n    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary θ *\n          (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary θ).conjTranspose =\n        1 ∧\n      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary (Real.pi / 4) =\n          QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotGate ∧\n        ‖(QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotGate.conjTranspose *\n                    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.cnotParamUnitary θ).trace /\n                4‖ ^\n            2 =\n          1 - 3 / 4 * Real.sin (2 * θ - Real.pi / 2) ^ 2",
+          "note": "Section III.D Eq. (12): exact matrix exponential exp(-i theta (I-sigma_z) x (I-sigma_x)), unitarity, CNOT at theta=pi/4, and entanglement fidelity."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II, Eqs. (2), (4), p. 2; Section III.D, p. 5; Appendix A, Eqs. (A5)-(A11), pp. 11-12",
+      "statement": "For epsilon-insensitive support vector regression with an affinely transformed kernel K_dp = c_0 K + c_1 J (Section II Eqs. (2), (4), Section III.D p. 5, App. A Eqs. (A5)-(A11)), the dual balance constraint sum_j (alpha_j - alpha_j*) = 0 identically cancels the constant shift c_1 in both the dual quadratic term and the prediction function. Whenever c_0 > 0 (equivalently p != 1 under global depolarization with c_0 = (1-p)^2), rescaling C_dp = C / (1-p)^2 gives an exact bijection of dual feasible sets, dual objectives scaled by 1/c_0, dual maximizers, and SVR predictions. However, Section III.D p. 5 and App. A pp. 11-12 state this equivalence for p in [0, 1] without excluding p = 1, where c_0 = 0 collapses K_dp to (1/2^d) J and forces every feasible SVR predictor to be constant (confirmed erratum e001).",
+      "status": "partial",
+      "gap": "Confirmed source erratum e001 refuting unconditional p in [0, 1] SVR equivalence at p = 1 proved via formal counterexample; constant-shift cancellation and repaired C_dp = C / (1-p)^2 equivalence for p != 1 proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualQuad_affine_shift_cancel",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem svrDualQuad_affine_shift_cancel : ∀ {N : ℕ} (K : Matrix (Fin N) (Fin N) ℝ) (c₀ c₁ : ℝ) (α αs : Fin N → ℝ),\n  ∑ j, (α j - αs j) = 0 →\n    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualQuad\n        (c₀ • K + c₁ • QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.allOnesMatrix N) α αs =\n      c₀ * QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualQuad K α αs",
+          "note": "App. A Eqs. (A5)-(A6): SVR dual balance constraint sum_j (alpha_j - alpha_j*) = 0 cancels constant kernel shift c_1 in the dual quadratic term."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict_affine_shift_cancel",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem svrPredict_affine_shift_cancel : ∀ {X : Type u_1} {N : ℕ} (κ : X → X → ℝ) (xs : Fin N → X) (c₀ c₁ : ℝ) (α αs : Fin N → ℝ) (b : ℝ),\n  ∑ j, (α j - αs j) = 0 →\n    ∀ (x : X),\n      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict (fun u v => c₀ * κ u v + c₁) xs α αs b x =\n        c₀ * ∑ j, (α j - αs j) * κ x (xs j) + b",
+          "note": "App. A Eqs. (A9)-(A11): SVR dual balance constraint cancels constant kernel shift c_1 in the SVR decision function."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDual_rescaling_equivalence",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem svrDual_rescaling_equivalence : ∀ {X : Type u_1} {N : ℕ} (κ : X → X → ℝ) (xs : Fin N → X) (y : Fin N → ℝ) (ε C c₀ c₁ : ℝ),\n  0 < c₀ →\n    have K := Matrix.of fun j k => κ (xs j) (xs k);\n    have K_dp := c₀ • K + c₁ • QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.allOnesMatrix N;\n    have κ_dp := fun u v => c₀ * κ u v + c₁;\n    (∀ (α αs : Fin N → ℝ),\n        QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible (C / c₀) α αs ↔\n          QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible C (c₀ • α) (c₀ • αs)) ∧\n      (∀ (α αs : Fin N → ℝ),\n          ∑ j, (α j - αs j) = 0 →\n            QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K_dp y ε α αs =\n              1 / c₀ * QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K y ε (c₀ • α) (c₀ • αs)) ∧\n        (∀ (α αs : Fin N → ℝ),\n            (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible (C / c₀) α αs ∧\n                ∀ (β βs : Fin N → ℝ),\n                  QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible (C / c₀) β βs →\n                    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K_dp y ε β βs ≤\n                      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K_dp y ε α αs) ↔\n              QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible C (c₀ • α) (c₀ • αs) ∧\n                ∀ (γ γs : Fin N → ℝ),\n                  QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible C γ γs →\n                    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K y ε γ γs ≤\n                      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K y ε (c₀ • α) (c₀ • αs)) ∧\n          ∀ (α αs : Fin N → ℝ),\n            ∑ j, (α j - αs j) = 0 →\n              ∀ (b : ℝ) (x : X),\n                QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict κ_dp xs α αs b x =\n                  QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict κ xs (c₀ • α) (c₀ • αs) b x",
+          "note": "App. A Eqs. (A5)-(A11): for any c_0 > 0, affine kernel transformation K_dp = c_0 K + c_1 J is equivalent to rescaling C_dp = C / c_0 across feasibility, objective, maximizers, and predictions."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.depolarizing_svr_equivalence_of_ne_one",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem depolarizing_svr_equivalence_of_ne_one : ∀ {X : Type u_1} {N : ℕ} (d : ℕ) (κ : X → X → ℝ) (xs : Fin N → X) (y : Fin N → ℝ) (ε C p : ℝ),\n  p ≠ 1 →\n    have c₀ := (1 - p) ^ 2;\n    have c₁ := p * (2 - p) / 2 ^ d;\n    have K := Matrix.of fun j k => κ (xs j) (xs k);\n    have K_dp := c₀ • K + c₁ • QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.allOnesMatrix N;\n    have κ_dp := fun u v => c₀ * κ u v + c₁;\n    (∀ (α αs : Fin N → ℝ),\n        (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible (C / c₀) α αs ∧\n            ∀ (β βs : Fin N → ℝ),\n              QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible (C / c₀) β βs →\n                QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K_dp y ε β βs ≤\n                  QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K_dp y ε α αs) ↔\n          QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible C (c₀ • α) (c₀ • αs) ∧\n            ∀ (γ γs : Fin N → ℝ),\n              QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualFeasible C γ γs →\n                QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K y ε γ γs ≤\n                  QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrDualObj K y ε (c₀ • α) (c₀ • αs)) ∧\n      ∀ (α αs : Fin N → ℝ),\n        ∑ j, (α j - αs j) = 0 →\n          ∀ (b : ℝ) (x : X),\n            QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict κ_dp xs α αs b x =\n              QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.svrPredict κ xs (c₀ • α) (c₀ • αs) b x",
+          "note": "Repaired Section III.D p. 5 & App. A: global depolarizing SVR rescaling equivalence C_dp = C / (1-p)^2 under the required hypothesis p != 1 (source omits p != 1, see e001)."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV, Eqs. (16)-(20), p. 6",
+      "statement": "Separately from the kernel and SVR identities (Section IV Eqs. (16)-(20)), any two single-qubit density matrices satisfy (rho_1 - rho_2)^2 = D(rho_1, rho_2)^2 I, giving the exact pure-dephasing trace-distance evolution D(rho_1(t), rho_2(t)) = sqrt((Delta p)^2 + |Delta c|^2 |phi(t)|^2). On the equatorial pair (|+><+|, |-><-|) this evaluates to D(t) = |phi(t)| = exp(-Phi(t)), and for every pair of valid initial qubit states and any revival window with |phi(t_2)| >= |phi(t_1)|, D(t_2) - D(t_1) <= |phi(t_2)| - |phi(t_1)|, rigorously establishing that (|+><+|, |-><-|) maximizes the BLP non-Markovianity functional.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState_diff_sq_eq_traceDist_sq_smul_one",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem qubitState_diff_sq_eq_traceDist_sq_smul_one : ∀ (p₁ p₂ : ℝ) (c₁ c₂ : ℂ),\n  (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState p₁ c₁ -\n        QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState p₂ c₂) *\n      (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState p₁ c₁ -\n        QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState p₂ c₂) =\n    ↑(QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitTraceDist p₁ p₂ c₁ c₂ ^ 2) • 1",
+          "note": "Section IV Eqs. (16)-(20): exact single-qubit identity (rho_1 - rho_2)^2 = D(rho_1, rho_2)^2 I."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.pureDephasing_blp_traceDist_and_optimality",
+          "module": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.DepolarizingSVRAndBLP",
+          "statement": "theorem pureDephasing_blp_traceDist_and_optimality : (∀ (φ : ℂ) (p₁ p₂ : ℝ) (c₁ c₂ : ℂ),\n    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitTraceDist p₁ p₂ (c₁ * φ) (c₂ * φ) =\n      √((p₁ - p₂) ^ 2 + ‖c₁ - c₂‖ ^ 2 * ‖φ‖ ^ 2)) ∧\n  (∀ (φ : ℂ),\n      QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitTraceDist (1 / 2) (1 / 2) (1 / 2 * φ) (-1 / 2 * φ) =\n        ‖φ‖) ∧\n    (∀ (ϑ Φ : ℝ),\n        QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitTraceDist (1 / 2) (1 / 2)\n            (1 / 2 * Complex.exp (-Complex.I * ↑ϑ - ↑Φ)) (-1 / 2 * Complex.exp (-Complex.I * ↑ϑ - ↑Φ)) =\n          Real.exp (-Φ)) ∧\n      ∀ (p₁ p₂ : ℝ) (c₁ c₂ : ℂ),\n        (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState p₁ c₁).PosSemidef →\n          (QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitState p₂ c₂).PosSemidef →\n            ∀ (φ₁ φ₂ : ℂ),\n              ‖φ₁‖ ≤ ‖φ₂‖ →\n                QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitTraceDist p₁ p₂ (c₁ * φ₂) (c₂ * φ₂) -\n                    QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.qubitTraceDist p₁ p₂ (c₁ * φ₁) (c₂ * φ₁) ≤\n                  ‖φ₂‖ - ‖φ₁‖",
+          "note": "Section IV Eqs. (16)-(20): pure-dephasing trace distance sqrt((Delta p)^2 + |Delta c|^2 |phi(t)|^2), equatorial value |phi(t)| = exp(-Phi(t)), and optimality of (|+><+|, |-><-|) for BLP revivals."
+        }
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "boundary",
+      "summary": "Section III.D (p. 5) and Appendix A (pp. 11-12, Eqs. (A5)-(A11)) state unconditionally for global depolarizing probability p in [0, 1] that the depolarized SVR model is equivalent to the noiseless SVR model up to rescaling the regularization hyperparameter C_dp = C / (1-p)^2 (equivalently scaling dual variables by c_0 = (1-p)^2). This omits the hypothesis p != 1 (c_0 > 0): at p = 1, c_0 = 0 collapses the depolarized kernel to the constant 1/2^d, makes L_1^{dp} = 0 identically, leaves C / (1-p)^2 undefined, and forces every feasible depolarized SVR predictor to be constant b, which cannot reproduce any non-constant noiseless SVR predictor for any C_dp.",
+      "source": {
+        "locator": "Section III.D, p. 5; Appendix A, Eqs. (A5)-(A11), pp. 11-12",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2604.12476v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At p = 1, c_0 = (1-p)^2 = 0 and c_1 = 1/2^d, so the depolarized kernel is constant 1/2^d and the SVR dual balance constraint sum_j (alpha_j - alpha_j*) = 0 annihilates the feature sum in f^{dp}(x), forcing f^{dp}(x) = b for all x. On the explicit 2-point dataset (x_0 = 0, x_1 = 1) with ideal kernel kappa(0,0)=kappa(1,1)=1, kappa(0,1)=kappa(1,0)=0, labels y=(0,1), epsilon=0, C=2, the noiseless SVR dual has a feasible non-constant predictor f(0)=0 != 1=f(1), whereas no choice of C_dp, feasible dual variables, and bias b can match both f(0) and f(1) under p = 1 (certified in erratum_e001_depolarizing_p_eq_one_collapse). Adding p != 1 restores full equivalence (depolarizing_svr_equivalence_of_ne_one)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoiseAnalogQK26/DepolarizingSVRAndBLP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoiseAnalogQK26.erratum_e001_depolarizing_p_eq_one_collapse"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
+}

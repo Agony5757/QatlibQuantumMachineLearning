@@ -1,0 +1,144 @@
+{
+  "track": "D01",
+  "arxiv_id": "2310.04300v3",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2310.04300v3",
+    "version": "v3",
+    "sha256": "8dbf272ca59a99086815b1325cb1866c3b17be0bbe0cb940f7a714b37b85ae25"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 4, Eqs. (3) and (5), pp. 7–8",
+      "statement": "For pure ground or dynamical states, I^Q_mm' = |<Psi_m|Psi_m'>|^2 gives the linear quantum kernel; every finite Gram matrix is positive semidefinite and the pure-state diagonal is one. For general mixed states the same trace-overlap definition has diagonal equal to the state purity.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalLinearKernel_gram_posSemidef : ∀ {n m : ℕ} (ρ : Fin m → MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  Matrix.PosSemidef fun i j => QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel ↑(ρ i) ↑(ρ j)",
+          "note": "Finite multiqubit linear-overlap Gram matrices are positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_pure",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalLinearKernel_pure : ∀ {n : ℕ} (ψ φ : Ket (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel ↑(MState.pure ψ) ↑(MState.pure φ) =\n    ‖Braket.dot (↑ψ) φ‖ ^ 2",
+          "note": "Pure-state trace overlap equals the squared Hilbert-space overlap."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_diagonal",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalLinearKernel_diagonal : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (ρ : MState d),\n  QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel ↑ρ ↑ρ = ↑ρ.purity",
+          "note": "The general mixed-state linear diagonal is exactly the purity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_pure_diagonal",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalLinearKernel_pure_diagonal : ∀ {n : ℕ} (ψ : Ket (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel ↑(MState.pure ψ) ↑(MState.pure ψ) = 1",
+          "note": "The pure-state linear kernel diagonal is one."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4, Eq. (4) and the normalization paragraph, pp. 6–7",
+      "statement": "The quantum RBF kernel is K_qrbf_mm' = exp(-gamma (1 - sqrt(I^Q_mm'))). Its diagonal equals exp(-gamma (1 - sqrt(purity))) and is one for pure states, but the paper's blanket K_mm = 1 and unit-normalization statement for closed and open systems fails for non-pure mixed states (confirmed erratum e001).",
+      "status": "partial",
+      "gap": "The exact purity-dependent RBF diagonal, the pure-state unit diagonal, and mixed-state counterexample e001 are proved; the full RBF Gram positive-semidefinite closure for mixed multiqubit states remains open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.uniform_bool_purity",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem uniform_bool_purity : ↑MState.uniform.purity = 1 / 2",
+          "note": "The two-dimensional maximally mixed state has purity 1/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_mixed_not_unit",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalLinearKernel_mixed_not_unit : QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel ↑MState.uniform ↑MState.uniform ≠ 1",
+          "note": "Erratum e001 witness: mixed-state linear diagonal need not be one."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel_diagonal",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalRbfKernel_diagonal : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (γ : ℝ) (ρ : MState d),\n  QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel γ ↑ρ ↑ρ = Real.exp (-γ * (1 - √↑ρ.purity))",
+          "note": "The RBF diagonal is exp(-gamma(1-sqrt(purity)))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel_pure_diagonal",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalRbfKernel_pure_diagonal : ∀ {n : ℕ} (γ : ℝ) (ψ : Ket (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel γ ↑(MState.pure ψ) ↑(MState.pure ψ) = 1",
+          "note": "Pure-state RBF diagonals equal one."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel_mixed_not_unit",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem dynamicalRbfKernel_mixed_not_unit : QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel 1 ↑MState.uniform ↑MState.uniform ≠ 1",
+          "note": "Erratum e001 witness: the two-dimensional maximally mixed RBF diagonal is strictly below one."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 2, Eq. (2), pp. 4–5",
+      "statement": "For two degenerate ground-state populations P_+, P_-, the rate function is min_eta -(1/N) log(P_eta) = -(1/N) log(max_eta P_eta); at equal populations the two rates and their minimum coincide.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.degenerateRate_eq_max_log",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem degenerateRate_eq_max_log : ∀ {scale a b : ℝ},\n  0 ≤ scale →\n    0 < a →\n      0 < b → QatlibQuantumMachineLearning.Papers.DynSingQKern26.degenerateRate scale a b = -scale * Real.log (max a b)",
+          "note": "The degenerate rate minimum is the negative scaled log of the larger population."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.degenerateRate_equal",
+          "module": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.DynamicalSingularityKernel",
+          "statement": "theorem degenerateRate_equal : ∀ {scale a : ℝ}, QatlibQuantumMachineLearning.Papers.DynSingQKern26.degenerateRate scale a a = -scale * Real.log a",
+          "note": "At equal populations, the two rates and their minimum coincide."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "715cdcec745cc3e87114122825137ae99e4f6e7e",
+    "consumer_check": "Compiled /home/agony/.qatlas-lean-lib/tmp/b33-dynamics/Consumer.lean with lake env lean; all 11 public theorems were applied and their axiom closures contained only propext, Classical.choice, and Quot.sound."
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 4 states K_mm = 1 and 0 <= K_mm' <= 1 for the quantum kernels in both closed and open systems. For a mixed state, however, the linear diagonal is Tr(rho^2) = purity, and the RBF diagonal is exp(-gamma(1-sqrt(purity))). On the two-dimensional maximally mixed state these are 1/2 and exp(-(1-sqrt(1/2))) < 1, respectively. Unit diagonal holds for pure states, not unconditionally for mixed states.",
+      "source": {
+        "locator": "Section 4, normalization paragraph before Eqs. (3)–(4), pp. 6–7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2310.04300v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "The exact two-dimensional maximally mixed state has purity 1/2. Its linear diagonal is not one, and its gamma = 1 RBF diagonal is strictly below one by Real.exp_lt_one_iff."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DynSingQKern26/DynamicalSingularityKernel.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_mixed_not_unit"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DynSingQKern26/DynamicalSingularityKernel.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel_mixed_not_unit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

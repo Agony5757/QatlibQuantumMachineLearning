@@ -1,0 +1,101 @@
+{
+  "paper_id": "DynSingQKern26",
+  "source_sha256": "8dbf272ca59a99086815b1325cb1866c3b17be0bbe0cb940f7a714b37b85ae25",
+  "library_commit": "715cdcec745cc3e87114122825137ae99e4f6e7e",
+  "dimensions": {
+    "math": {
+      "target": "Linear and RBF quantum-kernel validity, pure/mixed normalization, and the degenerate-ground-state rate identity.",
+      "boundary": "Proves linear Gram positivity, pure-state squared overlap, purity and RBF diagonals, mixed-normalization counterexample e001, and the complete Eq. (2) rate minimum. A complete RBF PSD closure proof and derivative nonanalyticity remain open.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_gram_posSemidef": {
+              "coverage": "full",
+              "note": "Proves every finite multiqubit linear-overlap Gram matrix positive semidefinite."
+            },
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_pure": {
+              "coverage": "full",
+              "note": "Proves the exact pure-state squared-overlap identity used for ground and dynamical states."
+            },
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_pure_diagonal": {
+              "coverage": "full",
+              "note": "Proves unit diagonal in the pure-state case."
+            },
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalLinearKernel_diagonal": {
+              "coverage": "generalization",
+              "note": "Identifies the general mixed-state diagonal as purity, including the pure unit-diagonal case."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel_diagonal": {
+              "coverage": "restricted",
+              "note": "Proves the exact purity-dependent RBF diagonal but not the full Gram PSD closure."
+            },
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.dynamicalRbfKernel_pure_diagonal": {
+              "coverage": "restricted",
+              "note": "Proves unit RBF diagonal only for pure states."
+            },
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.uniform_bool_purity": {
+              "coverage": "restricted",
+              "note": "Supplies the exact mixed-state witness used in the normalization audit."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.degenerateRate_eq_max_log": {
+              "coverage": "full",
+              "note": "Proves the complete Eq. (2) minimum-as-maximum-log identity for nonnegative scale and positive populations."
+            },
+            "QatlibQuantumMachineLearning.Papers.DynSingQKern26.degenerateRate_equal": {
+              "coverage": "full",
+              "note": "Proves the equal-population crossing identity."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The selected original results are exact finite-dimensional kernel and rate identities; thermodynamic-limit singularities and numerical classifier scaling are outside the proved theorem scope.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The scoped results concern density-operator overlaps and rate functions rather than a new gate-level circuit construction or resource theorem.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The paper's QSVM and hardware simulations do not provide an independent formal resource bound in the selected claims; numerical accuracy and runtime are empirical.",
+      "claims": {}
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section 4, Eqs. (3) and (5): ground-state and dynamical-state linear overlap kernels": ["c001"],
+      "Section 4, Eq. (4) and normalization: quantum RBF transform and its diagonal": ["c002"],
+      "Section 2, Eq. (2): degenerate-ground-state rate function": ["c003"]
+    },
+    "checks": {
+      "c001": {
+        "test": "The Pauli expansion of the real trace pairing gives a nonnegative weighted sum of squared features, proving every finite linear Gram PSD. For pure states, Tr(|psi><psi| |phi><phi|) = |<psi|phi>|^2 and purity is one. For mixed states the diagonal is instead Tr(rho^2); this claim does not assert unit mixed-state normalization.",
+        "errata": []
+      },
+      "c002": {
+        "test": "The RBF exponent uses sqrt(I), hence the diagonal is exp(-gamma(1-sqrt(purity))). Pure states give one. The two-dimensional maximally mixed state has purity 1/2 and its gamma = 1 RBF diagonal is strictly below one, refuting unconditional unit normalization (e001). A full RBF Gram PSD closure is not claimed.",
+        "errata": ["e001"]
+      },
+      "c003": {
+        "test": "Since log is monotone, the minimum of -scale*log(P_+) and -scale*log(P_-) is -scale*log(max(P_+,P_-)) for nonnegative scale and positive populations. At P_+ = P_-, both branches and the minimum coincide, matching Eq. (2).",
+        "errata": []
+      }
+    }
+  }
+}

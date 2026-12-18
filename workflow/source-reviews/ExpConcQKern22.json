@@ -1,0 +1,323 @@
+{
+  "track": "D01",
+  "arxiv_id": "2208.11060v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2208.11060v2",
+    "version": "v2",
+    "sha256": "c8b0003d9b69bd0b1af433bdb3557b0fd3089645a165b189f510f8315f95bbaa"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II.C.3, Proposition 3, Eq. (26), pp. 10-11; Appendix F, Eqs. (F1)-(F10), pp. 53-54",
+      "statement": "For the n-qubit global product R_y feature map with independent uniform angles in [-pi, pi], the single-qubit overlap equals cos^2((x_i - x'_i)/2) with exact mean 1/2 and second moment 3/8, yielding exact n-qubit fidelity kernel mean E[kappa^FQ] = 2^{-n}, second moment E[(kappa^FQ)^2] = (3/8)^n, variance Var[kappa^FQ] = (3/8)^n - (1/4)^n <= (3/8)^n, and Chebyshev concentration Pr[|kappa^FQ - 2^{-n}| >= delta] <= (3/8)^n / delta^2 -> 0 exponentially in n.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel_exact_mean",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem prodRyFidelityKernel_exact_mean : ∀ (n : ℕ),\n  ∫ (q : (Fin n → ℝ) × (Fin n → ℝ)),\n      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel n q.1\n        q.2 ∂(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n).prod\n        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n) =\n    (1 / 2) ^ n",
+          "note": "App. F Eq. (F7): exact n-qubit product R_y fidelity kernel mean 2^{-n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel_exact_second_moment_and_var",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem prodRyFidelityKernel_exact_second_moment_and_var : ∀ (n : ℕ),\n  ∫ (q : (Fin n → ℝ) × (Fin n → ℝ)),\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel n q.1 q.2 ^\n          2 ∂(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n).prod\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n) =\n      (3 / 8) ^ n ∧\n    ∫ (q : (Fin n → ℝ) × (Fin n → ℝ)),\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel n q.1 q.2 - (1 / 2) ^ n) ^\n            2 ∂(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n).prod\n            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n) =\n        (3 / 8) ^ n - (1 / 4) ^ n ∧\n      ∫ (q : (Fin n → ℝ) × (Fin n → ℝ)),\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel n q.1 q.2 - (1 / 2) ^ n) ^\n            2 ∂(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n).prod\n            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n) ≤\n        (3 / 8) ^ n",
+          "note": "App. F Eqs. (F8)-(F9): exact n-qubit second moment (3/8)^n and variance (3/8)^n - (1/4)^n <= (3/8)^n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition3_global_measurement_concentration",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem proposition3_global_measurement_concentration : ∀ (n : ℕ) {δ : ℝ},\n  0 < δ →\n    ((QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n).prod\n              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleVecMeas n)).real\n          {q | δ ≤ |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel n q.1 q.2 - (1 / 2) ^ n|} ≤\n        (3 / 8) ^ n / δ ^ 2 ∧\n      Filter.Tendsto (fun k => (3 / 8) ^ k / δ ^ 2) Filter.atTop (nhds 0)",
+          "note": "Section II.C.3 Prop. 3 Eq. (26) & App. F Eqs. (F1)-(F10): Chebyshev tail <= (3/8)^n / delta^2 -> 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ryHalfAngle_mean_and_second_moment",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem ryHalfAngle_mean_and_second_moment : ∫ (p : ℝ × ℝ),\n      Real.cos ((p.1 - p.2) / 2) ^\n        2 ∂QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleMeas.prod\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleMeas =\n    1 / 2 ∧\n  ∫ (p : ℝ × ℝ),\n      (Real.cos ((p.1 - p.2) / 2) ^ 2) ^\n        2 ∂QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleMeas.prod\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifAngleMeas =\n    3 / 8",
+          "note": "App. F Eqs. (F3)-(F6): exact single-qubit uniform-angle mean 1/2 and second moment 3/8."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.rySingleOverlap_eq_cos_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem rySingleOverlap_eq_cos_sq : ∀ (x x' : ℝ),\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ryGate x *\n        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ryGate x).conjTranspose =\n      1 ∧\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.rySingleOverlap x x' = Real.cos (x - x') ^ 2",
+          "note": "App. F Eq. (F2): single-qubit R_y overlap equals cos^2((x_i - x'_i)/2)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II.B, Propositions 1-2, Eqs. (13)-(14), pp. 5-6; Appendices B-C, Supp. Lemmas 1-2, Supp. Prop. 1, Eqs. (B1)-(B14), (C5)-(C22), (C32)-(C39), pp. 21-26, 28-30",
+      "statement": "Under binary hypothesis testing over N independent measurement shots (Supp. Lemmas 1-2, Supp. Prop. 1, data processing), exponential concentration of a quantum kernel renders finite-shot estimates indistinguishable from the concentrated trivial kernel: for the Loschmidt Echo test with N shots per off-diagonal entry across N_s training points (Prop. 1), the estimated Gram matrix collapses to the identity with probability >= 1 - N_s(N_s - 1)(N sqrt(beta/delta) + delta/2) -> 1 whenever N, N_s = poly(n) and beta = O(b^{-n}) (proved rigorously via union bound, avoiding App. C Eq. (C19)'s unjustified pairwise independence assumption); for the SWAP test (Prop. 2), distinguishing the true kernel from the concentrated constant succeeds with probability <= 1/2 + (N/2) sqrt(beta/delta) + delta/2.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess_postprocess_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem hypTestSuccess_postprocess_le : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq X]\n  [inst_3 : DecidableEq Y] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (Φ : X → Y) (B : Finset Y),\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pushforwardDist p Φ)\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pushforwardDist q Φ) B =\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess p q {x | Φ x ∈ B}",
+          "note": "App. C data-processing inequality: classical post-processing cannot increase binary hypothesis testing success."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition1_loschmidt_echo_gram",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem proposition1_loschmidt_echo_gram : (∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n    (κ : Ω → ℝ),\n    Measurable κ →\n      (∀ (ω : Ω), 0 ≤ κ ω) →\n        (∀ (ω : Ω), κ ω ≤ 1) →\n          ∀ (μval β : ℝ),\n            0 ≤ μval →\n              0 < β →\n                μval + β ^ (1 / 4) ≤ 1 →\n                  (∀ δc > 0, P.real {ω | δc ≤ |κ ω - μval|} ≤ β / δc ^ 2) →\n                    ∀ (N : ℕ),\n                      have δ := ↑N * (μval + β ^ (1 / 4)) + √β - ↑N * (μval + β ^ (1 / 4)) * √β;\n                      1 - √β ≤ P.real {ω | |κ ω - μval| ≤ β ^ (1 / 4)} ∧\n                        (1 - (μval + β ^ (1 / 4))) ^ N * (1 - √β) ≤ ∫ (ω : Ω), (1 - κ ω) ^ N ∂P ∧\n                          1 - δ ≤ (1 - (μval + β ^ (1 / 4))) ^ N * (1 - √β)) ∧\n  (∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n      (Ns : ℕ) (E : { p // p.1 < p.2 } → Set Ω),\n      (∀ (p : { p // p.1 < p.2 }), MeasurableSet (E p)) →\n        ∀ (δ : ℝ),\n          (∀ (p : { p // p.1 < p.2 }), 1 - δ ≤ P.real (E p)) → 1 - ↑(Ns * (Ns - 1) / 2) * δ ≤ P.real (⋂ p, E p)) ∧\n    ∀ (A₁ A₂ C₁ C₂ b₁ b₂ : ℝ) (d₁ d₂ : ℕ),\n      0 ≤ A₁ →\n        0 ≤ A₂ →\n          0 ≤ C₁ →\n            0 ≤ C₂ →\n              1 < b₁ →\n                1 < b₂ →\n                  Filter.Tendsto\n                    (fun n =>\n                      have Nn := A₁ * (↑n + 1) ^ d₁;\n                      have Nsn := A₂ * (↑n + 1) ^ d₂;\n                      have μn := C₁ * b₁⁻¹ ^ n;\n                      have βn := C₂ * b₂⁻¹ ^ n;\n                      Nsn * Nsn / 2 * (Nn * (μn + βn ^ (1 / 4)) + √βn))\n                    Filter.atTop (nhds 0)",
+          "note": "Section II.B Prop. 1 Eq. (13) & App. C Eqs. (C5)-(C22): Loschmidt Echo finite-shot Gram concentration via union bound (avoiding Eq. (C19) independence slip) and poly-shot/exp-concentration asymptotics."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem proposition2_swap_test_indistinguishability : (∀ {s : ℝ} (hs0 : -1 ≤ s) (hs1 : s ≤ 1) (N : ℕ) {Y : Type u_1} [inst : Fintype Y] [inst_1 : DecidableEq Y]\n    (Φ : (Fin N → Bool) → Y) (B : Finset Y),\n    have Ps := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.swapOutcomeDist hs0 hs1;\n    have P0 :=\n      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.swapOutcomeDist\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability._proof_1\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability._proof_2;\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist Ps P0 = |s| ∧\n      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pushforwardDist\n            (QatlibQuantumMachineLearning.Concepts.Probability.iidDist Ps N) Φ)\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pushforwardDist\n            (QatlibQuantumMachineLearning.Concepts.Probability.iidDist P0 N) Φ)\n          B ≤\n        1 / 2 + ↑N * |s| / 4) ∧\n  ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n    (κ : Ω → ℝ),\n    Measurable κ →\n      ∀ (hκ0 : ∀ (ω : Ω), -1 ≤ κ ω) (hκ1 : ∀ (ω : Ω), κ ω ≤ 1) (μval β : ℝ),\n        0 < β →\n          (∀ δc > 0, P.real {ω | δc ≤ |κ ω - μval|} ≤ β / δc ^ 2) →\n            ∀ (N : ℕ),\n              have G := {ω | |κ ω - μval| ≤ β ^ (1 / 4)};\n              1 - √β ≤ P.real G ∧\n                ∀ ω ∈ G,\n                  ∀ {Y : Type u_3} [inst : Fintype Y] [inst_2 : DecidableEq Y] (Φ : (Fin N → Bool) → Y) (B : Finset Y),\n                    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess\n                        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pushforwardDist\n                          (QatlibQuantumMachineLearning.Concepts.Probability.iidDist\n                            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.swapOutcomeDist ⋯ ⋯) N)\n                          Φ)\n                        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pushforwardDist\n                          (QatlibQuantumMachineLearning.Concepts.Probability.iidDist\n                            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.swapOutcomeDist\n                              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability._proof_1\n                              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability._proof_2)\n                            N)\n                          Φ)\n                        B ≤\n                      1 / 2 + ↑N * (|μval| + β ^ (1 / 4)) / 4",
+          "note": "Section II.B Prop. 2 Eq. (14) & App. C Eqs. (C32)-(C39): SWAP-test N-shot hypothesis-testing indistinguishability bound 1/2 + (N/2) sqrt(beta/delta) + delta/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma1_binary_hypothesis_test",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem suppLemma1_binary_hypothesis_test : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I]\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist I),\n  (∀ (A : Finset I),\n      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess p q A ≤\n        1 / 2 + QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist p q / 4) ∧\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess p q\n        (QatlibQuantumMachineLearning.Concepts.Probability.scheffeSet p q) =\n      1 / 2 + QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist p q / 4",
+          "note": "App. B Supp. Lemma 1 Eqs. (B1)-(B5): optimal single-shot binary hypothesis testing success probability (1 + 1/2 ||p - q||_1)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma2_product_l1_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem suppLemma2_product_l1_bound : ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist I)\n  (N : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist\n      (QatlibQuantumMachineLearning.Concepts.Probability.iidDist p N)\n      (QatlibQuantumMachineLearning.Concepts.Probability.iidDist q N) ≤\n    ↑N * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist p q",
+          "note": "App. B Supp. Lemma 2 Eqs. (B6)-(B10): N-sample product L1 distance bound <= N ||p - q||_1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp1_binary_N_samples",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem suppProp1_binary_N_samples : ∀ {p₀ ε : ℝ} (h0 : 0 ≤ p₀) (h1 : p₀ ≤ 1) (he0 : 0 ≤ p₀ + ε) (he1 : p₀ + ε ≤ 1) (N : ℕ) (A : Finset (Fin N → Bool)),\n  have P₀ := QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist p₀ h0 h1;\n  have Pε := QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist (p₀ + ε) he0 he1;\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist P₀ Pε = 2 * |ε| ∧\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess\n        (QatlibQuantumMachineLearning.Concepts.Probability.iidDist P₀ N)\n        (QatlibQuantumMachineLearning.Concepts.Probability.iidDist Pε N) A ≤\n      1 / 2 + ↑N * |ε| / 2",
+          "note": "App. B Supp. Prop. 1 Eqs. (B11)-(B14): N-sample binary hypothesis testing success <= 1/2 + (N/4) ||p - q||_1."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section II.A, Eq. (7), p. 4; Section II.B, Corollary 1, Eqs. (15)-(16), p. 6; Appendix C, Supp. Corollaries 1-3, Eqs. (C24)-(C25), (C41), (C113), pp. 26-27, 30, 44",
+      "statement": "For Kernel Ridge Regression with squared loss (1/2)||K a - y||_2^2 + (lambda/2)||a||_2^2 (lambda > 0), when the finite-shot Gram matrix collapses to the identity and unseen test kernel overlaps vanish, the optimal dual parameter vector becomes input-independent and unseen predictions vanish. However, §II.A Eq. (7), Cor. 1 Eqs. (15)-(16), and App. C Supp. Cor. 1-3 print the wrong regularization sign (K - lambda 1)^{-1} y and a_0 = y / (1 - lambda) (singular at lambda = 1 and non-minimizing for all lambda > 0; confirmed erratum e001); the exact repaired minimizer satisfies (K + lambda 1) a = y and collapses to a_0 = y / (1 + lambda).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.corollary1_krr_repaired_and_test_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem corollary1_krr_repaired_and_test_zero : (∀ {Ns : ℕ} (K : Matrix (Fin Ns) (Fin Ns) ℝ),\n    K.transpose = K →\n      (∀ (v : Fin Ns → ℝ), 0 ≤ v ⬝ᵥ K.mulVec v) →\n        ∀ (y a b : Fin Ns → ℝ) {lam : ℝ},\n          0 < lam →\n            (K + lam • 1).mulVec a = y →\n              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss K y lam a ≤\n                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss K y lam b) ∧\n  (∀ {Ns : ℕ} (y b : Fin Ns → ℝ) {lam : ℝ},\n      0 < lam →\n        have a₀ := fun i => y i / (1 + lam);\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 y lam a₀ ≤\n            QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 y lam b ∧\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 y lam b =\n              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 y lam a₀ →\n            b = a₀)) ∧\n    ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure P]\n      {Ns : ℕ} (a₀ : Fin Ns → ℝ) (khat : Fin Ns → Ω → ℝ),\n      (∀ (i : Fin Ns), Measurable (khat i)) →\n        ∀ (δ : ℝ),\n          (∀ (i : Fin Ns), 1 - δ ≤ P.real {ω | khat i ω = 0}) → 1 - ↑Ns * δ ≤ P.real {ω | ∑ i, a₀ i * khat i ω = 0}",
+          "note": "Repaired Section II.A Eq. (7), Section II.B Cor. 1 Eqs. (15)-(16) & App. C Supp. Cor. 1-3: exact KRR minimizer (K + lambda 1) a = y, collapsed a_0 = y / (1 + lambda), and vanishing unseen test prediction (correcting -lambda sign error, see e001)."
+        }
+      ],
+      "gap": "Confirmed source erratum e001 refuting printed KRR regularization sign -lambda in §II.A Eq. (7), Cor. 1 Eqs. (15)-(16), and App. C Supp. Cor. 1-3 proved via formal counterexample; repaired (K + lambda 1) a = y, collapsed a_0 = y/(1+lambda), and test prediction vanishing proved in full."
+    },
+    {
+      "id": "c004",
+      "locator": "Section II.C.1, Theorem 1, Eqs. (20)-(22), pp. 8-9; Appendix D, Supp. Lemmas 3-6, Eqs. (D1)-(D46), pp. 45-52",
+      "statement": "Expressivity of the data-embedding unitary ensemble U_X (measured by the 2-copy Hilbert-Schmidt distance eps_U = ||A_U||_2 from the Haar 2-copy moment) forces exponential concentration of both fidelity and projected quantum kernels: for fidelity kernels (Theorem 1 Part 1, Eq. (21), App. D.1), Var[kappa^FQ] <= (beta_Haar + eps_x^2)(beta_Haar + eps_{x'}^2) with exact beta_Haar = 1/(2^{n-1}(2^n + 1)); for projected kernels (Theorem 1 Part 2, Eq. (22)), E[||rho_k(x) - rho_k(x')||_2^2] <= 2(betaTilde_Haar + eps^2) with betaTilde_Haar = 3/(2^{n+1} + 2) (proved via exact partial-trace SWAP identity for arbitrary trace-1 ensembles without assuming a 1-design), giving Chebyshev concentration of kappa^PQ around 1.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar_eq_printed",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem betaHaar_eq_printed : ∀ {n : ℕ}, 1 ≤ n → QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar n = 1 / (2 ^ (n - 1) * (2 ^ n + 1))",
+          "note": "Section II.C.1 Eq. (20) & App. D Eq. (D16): exact identity beta_Haar = 1/(2^{n-1}(2^n + 1))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expect_reducedState_dist_sq_le_betaTilde_add_eps",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem expect_reducedState_dist_sq_le_betaTilde_add_eps : ∀ {X : Type u_1} [inst : Fintype X] {n : ℕ},\n  1 ≤ n →\n    ∀ (k : Fin n) (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n      (ρ : X → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n      (hρ : ∀ (x : X), (ρ x).IsHermitian),\n      (∀ (x : X), (ρ x).trace = 1) →\n        (p.expect fun x =>\n            QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq\n              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k (ρ x) - (1 / 2) • 1)) ≤\n          QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaTildeHaar n +\n            QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure p ρ hρ",
+          "note": "App. D Eqs. (D27)-(D43): exact reduced-state Hilbert-Schmidt distance bound <= betaTilde_Haar + eps^2 without requiring a 1-design."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_haarSecondMoment",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem hsNormSq_haarSecondMoment : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.haarSecondMoment (Qatlib.Foundations.PureStateMath.Reg n)) =\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar n",
+          "note": "App. D Eqs. (D13)-(D16): exact Hilbert-Schmidt norm squared of Haar 2-copy moment operator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part1_expressivity_fidelity",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem theorem1_part1_expressivity_fidelity : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [DecidableEq X] [DecidableEq Y] {n : ℕ}\n  (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y)\n  (ρ : X → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (ρ' : Y → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hρ : ∀ (x : X), (ρ x).IsHermitian) (hρ' : ∀ (y : Y), (ρ' y).IsHermitian),\n  have εp := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure p ρ hρ;\n  have εq := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure q ρ' hρ';\n  have Gn :=\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar n + εp * εq +\n      √(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar n) * (εp + εq);\n  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar\n        (QatlibQuantumMachineLearning.Concepts.Probability.prodDist p q) fun xy =>\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel (ρ xy.1) (ρ' xy.2)) ≤\n      Gn ∧\n    ∀ {δ : ℝ},\n      0 < δ →\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n            (QatlibQuantumMachineLearning.Concepts.Probability.prodDist p q)\n            {xy |\n              δ ≤\n                |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel (ρ xy.1) (ρ' xy.2) -\n                    (QatlibQuantumMachineLearning.Concepts.Probability.prodDist p q).expect fun zw =>\n                      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel (ρ zw.1) (ρ' zw.2)|} ≤\n          Gn / δ ^ 2",
+          "note": "Section II.C.1 Theorem 1 Part 1 Eq. (21) & App. D Eqs. (D1)-(D24), App. D.1: expressivity-induced variance and Chebyshev bounds for fidelity quantum kernels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part2_and_suppThm2_projected_expressivity",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem theorem1_part2_and_suppThm2_projected_expressivity : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] {n : ℕ},\n  1 ≤ n →\n    ∀ {γ : ℝ},\n      0 ≤ γ →\n        ∀ (P : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n          (ρ ρ' : Ω → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (hρ : ∀ (ω : Ω), (ρ ω).IsHermitian) (hρ' : ∀ (ω : Ω), (ρ' ω).IsHermitian),\n          (∀ (ω : Ω), (ρ ω).trace = 1) →\n            (∀ (ω : Ω), (ρ' ω).trace = 1) →\n              have ε1 := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure P ρ hρ;\n              have ε2 := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure P ρ' hρ';\n              have Gn :=\n                2 * γ * ↑n * (2 * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaTildeHaar n + ε1 + ε2);\n              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar P fun ω =>\n                    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ (ρ ω) (ρ' ω)) ≤\n                  Gn ∧\n                ∀ {δ : ℝ},\n                  0 < δ →\n                    QatlibQuantumMachineLearning.Concepts.Probability.eventProb P\n                        {ω |\n                          δ ≤\n                            |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ (ρ ω) (ρ' ω) -\n                                P.expect fun ω' =>\n                                  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ (ρ ω')\n                                    (ρ' ω')|} ≤\n                      Gn / δ ^ 2",
+          "note": "Section II.C.1 Theorem 1 Part 2 Eq. (22), App. D Eqs. (D44)-(D46) & App. J Supp. Thm. 2 Part 2 Eq. (J4): expressivity-induced concentration for projected quantum kernels (including shared variational parameter theta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.trace_haarSecondMoment_partialSwap",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem trace_haarSecondMoment_partialSwap : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ {β : Type u_1} [inst : Fintype β] [inst_1 : DecidableEq β],\n      Fintype.card β = 2 ^ (n - 1) →\n        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.haarSecondMoment (Bool × β) *\n                  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.partialSwapOp Bool β).trace.re -\n            1 / 2 =\n          QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaTildeHaar n",
+          "note": "App. D Eqs. (D27)-(D38): exact partial-trace SWAP evaluation on the Haar 2-copy moment yielding betaTilde_Haar = 3/(2^{n+1} + 2)."
+        }
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section II.C.2, Theorem 2 & Corollary 2, Eqs. (23)-(25), pp. 9-10; Appendix E, Eqs. (E1)-(E10), pp. 52-53; Appendix J, Supp. Theorem 3, Eqs. (J5)-(J6), p. 67",
+      "statement": "By the general finite-dimensional quantum Pinsker inequality ||rho - I/d||_1^2 <= (2 ln 2) S(rho || I/d) applied to k-qubit reduced states (Theorem 2, Eq. (23), App. E), high bipartite entanglement concentrates the projected quantum kernel around 1 with |1 - kappa^PQ(x, x')| <= (2 ln 2) gamma Gamma_s, where Gamma_s = sum_k (S(rho_k(x) || I/2^k)^{1/2} + S(rho_k(x') || I/2^k)^{1/2})^2. Under volume-law entanglement S(rho_k || I/2^k) <= c 2^{-alpha n}, Corollary 2 Eq. (25) yields exponential concentration |1 - kappa^PQ| <= 8 c (ln 2) gamma n 2^{-alpha n}.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.quantum_pinsker_maxMixed",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem quantum_pinsker_maxMixed : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] (ρ : Matrix ι ι ℂ)\n  (hρ : ρ.PosSemidef) (htr : ρ.trace = 1),\n  let d := ↑(Fintype.card ι);\n  let diff := ρ - (1 / d) • 1;\n  have hdiff := ⋯;\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hermTraceNorm diff hdiff ^ 2 ≤\n    2 * Real.log 2 * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed ρ hρ htr",
+          "note": "App. E Eq. (E5): general finite-dimensional quantum Pinsker inequality ||rho - I/d||_1^2 <= (2 ln 2) S(rho || I/d)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState_posSemidef_and_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem reducedState_posSemidef_and_trace : ∀ {n : ℕ} (k : Fin n) (ρ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ρ.PosSemidef →\n    ρ.trace = 1 →\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k ρ).PosSemidef ∧\n        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k ρ).trace = 1",
+          "note": "App. E: positivity and unit trace of partial-trace reduced density states."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem2_and_corollary2_entanglement_concentration",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem theorem2_and_corollary2_entanglement_concentration : ∀ {n : ℕ} {γ : ℝ},\n  0 ≤ γ →\n    ∀ (ρ ρ' : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n      (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (hρ' : ρ'.PosSemidef) (htr' : ρ'.trace = 1),\n      have Γs :=\n        ∑ k,\n          (√(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed\n                  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k ρ) ⋯ ⋯) +\n              √(QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed\n                  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k ρ') ⋯ ⋯)) ^\n            2;\n      |1 - QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ ρ ρ'| ≤ 2 * Real.log 2 * γ * Γs ∧\n        ∀ {C c : ℝ},\n          0 ≤ C →\n            (∀ (k : Fin n),\n                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed\n                      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k ρ) ⋯ ⋯ ≤\n                    C * 2 ^ (-c * ↑n) ∧\n                  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed\n                      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState n k ρ') ⋯ ⋯ ≤\n                    C * 2 ^ (-c * ↑n)) →\n              |1 - QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ ρ ρ'| ≤\n                8 * Real.log 2 * γ * C * ↑n * 2 ^ (-c * ↑n)",
+          "note": "Section II.C.2 Theorem 2 Eq. (23), Cor. 2 Eq. (25), App. E Eqs. (E1)-(E10) & App. J Supp. Thm. 3 Eqs. (J5)-(J6): entanglement-induced projected kernel concentration and volume-law scaling."
+        }
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section II.C.4, Theorem 3, Eqs. (32)-(34), pp. 11-12; Appendix G, Supp. Lemmas 7-9, Eqs. (G1)-(G45), pp. 55-60",
+      "statement": "Under L layers of unital local n-qubit Pauli noise with maximal non-identity Pauli eigenvalue q < 1 (Supp. Lemmas 7-9, App. G), each noise layer contracts ||N(rho) - I/2^n||_2 <= q ||rho - I/2^n||_2, forcing exponential state concentration ||rho_noisy - I/2^n||_2 <= q^{L+1} ||rho_0 - I/2^n||_2 and fidelity kernel concentration |kappa^FQ - 2^{-n}| <= q^{2L+2} ||rho_0 - I/2^n||_2^2 <= q^{2L+1} ||rho_0 - I/2^n||_2 (Theorem 3 Part 1, Eq. (32)). Combining the unconditional bound S(rho || I/d) <= S_2(rho || I/d) with the layer-wise Renyi-2 contraction yields Theorem 3 Part 2 Eq. (33) for projected kernels, alongside an unconditional Hilbert-Schmidt contraction bound.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed_le_renyi2MaxMixed",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem relEntropyMaxMixed_le_renyi2MaxMixed : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Nonempty ι] (ρ : Matrix ι ι ℂ)\n  (hρ : ρ.PosSemidef) (htr : ρ.trace = 1),\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed ρ hρ htr ≤\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.renyi2MaxMixed ρ",
+          "note": "App. G Eq. (G41): unconditional quantum relative entropy to Renyi-2 sandwich bound S(rho || I/d) <= S_2(rho || I/d)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma7_and_suppLemma8_pauli_contraction",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem suppLemma7_and_suppLemma8_pauli_contraction : ∀ {n : ℕ} (qParam : Fin n → Fin 4 → ℝ) {q : ℝ},\n  0 ≤ q →\n    q ≤ 1 →\n      (∀ (k : Fin n), qParam k 0 = 1) →\n        (∀ (k : Fin n) (a : Fin 4), a ≠ 0 → |qParam k a| ≤ q) →\n          ∀ (ρ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n            ρ.IsHermitian →\n              ρ.trace = 1 →\n                have I2n := (1 / 2 ^ n) • 1;\n                (∀ (U : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (↑U * ρ * (↑U).conjTranspose - I2n) =\n                      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (ρ - I2n)) ∧\n                  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm\n                      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pauliNoiseChannel qParam ρ - I2n) ≤\n                    q * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (ρ - I2n)",
+          "note": "App. G Supp. Lemmas 7-8 Eqs. (G6)-(G14): local n-qubit Pauli noise contraction ||N(rho) - I/2^n||_2 <= q ||rho - I/2^n||_2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma9_pauli_transfer_norm",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem suppLemma9_pauli_transfer_norm : ∀ (qx qy qz : ℝ),\n  0 < max |qx| (max |qy| |qz|) →\n    ∀ (a bx by_ bz : ℂ),\n      have d := max |qx| (max |qy| |qz|);\n      2 * (‖a‖ ^ 2 + (|qx| / d) ^ 2 * ‖bx‖ ^ 2 + (|qy| / d) ^ 2 * ‖by_‖ ^ 2 + (|qz| / d) ^ 2 * ‖bz‖ ^ 2) ≤\n        2 * (‖a‖ ^ 2 + ‖bx‖ ^ 2 + ‖by_‖ ^ 2 + ‖bz‖ ^ 2)",
+          "note": "App. G Supp. Lemma 9 Eqs. (G15)-(G18): Pauli transfer matrix norm bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem3_part1_state_and_fidelity_noise",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem theorem3_part1_state_and_fidelity_noise : ∀ {n : ℕ} (L : ℕ) (qParam : Fin n → Fin 4 → ℝ) {q : ℝ},\n  0 ≤ q →\n    q ≤ 1 →\n      (∀ (k : Fin n), qParam k 0 = 1) →\n        (∀ (k : Fin n) (a : Fin 4), a ≠ 0 → |qParam k a| ≤ q) →\n          ∀ (U U' : Fin L → ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n])\n            (ρ₀ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n            ρ₀.PosSemidef →\n              ρ₀.trace = 1 →\n                have I2n := (1 / 2 ^ n) • 1;\n                have ρx := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.noisyState L qParam U ρ₀;\n                have ρx' := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.noisyState L qParam U' ρ₀;\n                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (ρx - I2n) ≤\n                    q ^ (L + 1) * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (ρ₀ - I2n) ∧\n                  |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel ρx ρx' - 1 / 2 ^ n| ≤\n                      q ^ (2 * L + 2) * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (ρ₀ - I2n) ^ 2 ∧\n                    |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel ρx ρx' - 1 / 2 ^ n| ≤\n                      q ^ (2 * L + 1) * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm (ρ₀ - I2n)",
+          "note": "Section II.C.4 Theorem 3 Part 1 Eq. (32) & App. G Eqs. (G20)-(G31): layer-wise state contraction q^{L+1} ||rho_0 - I/2^n||_2 and fidelity kernel concentration (both sharper q^{2L+2} ||rho_0 - I/2^n||_2^2 and printed q^{2L+1} ||rho_0 - I/2^n||_2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem3_part2_projected_noise",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem theorem3_part2_projected_noise : ∀ {n : ℕ},\n  1 ≤ n →\n    ∀ (L : ℕ) {γ q : ℝ},\n      0 ≤ γ →\n        0 < q →\n          q ≤ 1 →\n            ∀ (ρ₀ : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n              ρ₀.PosSemidef →\n                ρ₀.trace = 1 →\n                  have b := 1 / (2 * Real.log 2);\n                  (∀\n                      (ρT ρT' :\n                        Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n                      ρT.PosSemidef →\n                        ρT.trace = 1 →\n                          ρT'.PosSemidef →\n                            ρT'.trace = 1 →\n                              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.renyi2MaxMixed ρT ≤\n                                  q ^ (b * ↑(L + 1)) *\n                                    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.renyi2MaxMixed ρ₀ →\n                                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.renyi2MaxMixed ρT' ≤\n                                    q ^ (b * ↑(L + 1)) *\n                                      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.renyi2MaxMixed ρ₀ →\n                                  1 - QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ ρT ρT' ≤\n                                    8 * Real.log 2 * γ * ↑n * q ^ (b * ↑(L + 1)) *\n                                      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.renyi2MaxMixed ρ₀) ∧\n                    ∀ (qParam : Fin n → Fin 4 → ℝ),\n                      (∀ (k : Fin n), qParam k 0 = 1) →\n                        (∀ (k : Fin n) (a : Fin 4), a ≠ 0 → |qParam k a| ≤ q) →\n                          ∀ (U U' : Fin L → ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n]),\n                            1 -\n                                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ\n                                  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.noisyState L qParam U ρ₀)\n                                  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.noisyState L qParam U' ρ₀) ≤\n                              4 * γ * ↑n * 2 ^ (n - 1) * q ^ (2 * (L + 1)) *\n                                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq (ρ₀ - (1 / 2 ^ n) • 1)",
+          "note": "Section II.C.4 Theorem 3 Part 2 Eqs. (33)-(34) & App. G Eqs. (G32)-(G45): noisy projected kernel contraction via Renyi-2 relative entropy (conditioned on Ref. [95] Cor. 5.6) and unconditionally via Hilbert-Schmidt norm."
+        }
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Section II.D, Proposition 4, Eqs. (36)-(37), p. 14; Appendix H, Eqs. (H2)-(H6), p. 60; Appendix I, Supp. Lemmas 10-12, Eqs. (I1)-(I42), pp. 61-65; Appendix J, Supp. Theorem 2 & Supp. Proposition 7, Eqs. (J1)-(J16), pp. 66-67",
+      "statement": "Linear-combination error mitigation and zero-noise extrapolation preserve exponential concentration (App. H Eqs. (H2)-(H6)), and kernel target alignment (TA) over parameterized embeddings concentrates whenever kernel variances concentrate (Prop. 4, App. I, App. J). Auditing the source reveals three confirmed errata: (e002) Prop. 4 Eq. (37) and App. I Eq. (I28) omit kernel normalization (violated by rescaling kappa -> c kappa) and mismatch App. I Eq. (I42)'s N_s^2 vs N_s^3 prefactor; (e003) App. J Supp. Prop. 7 Eq. (J7) prints false constant 4 contradicting its own proof Eq. (J16) (16); and (e004) App. J Supp. Thm. 2 Part 1 Eqs. (J2)-(J3) erroneously assumes independence across shared variational parameter theta for fidelity kernels (refuted on an explicit 2-qubit 5-MUB exact 2-design). Separately, we prove an exact non-approximate MVT variance bound replacing Supp. Lemma 12, repaired Prop. 4 under explicit normalization (kappa(x_i,x_i) = 1, |kappa(x_i,x_j)| <= 1), sharp repaired Supp. Prop. 7 with constant 8, and valid App. J Supp. Thm. 2 Part 2 for projected kernels.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.appendixH_error_mitigation_and_reduced_overlap",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem appendixH_error_mitigation_and_reduced_overlap : (∀ {ι : Type u_1} [inst : Fintype ι] (a E F : ι → ℝ) {amax Bmax : ℝ},\n    (∀ (j : ι), |a j| ≤ amax) →\n      (∀ (j : ι), |E j - F j| ≤ Bmax) → |∑ j, a j * E j - ∑ j, a j * F j| ≤ ↑(Fintype.card ι) * amax * Bmax) ∧\n  (∀ {a C₁ C₂ F₀ B : ℝ},\n      1 < a → |C₁ - F₀| ≤ B → |C₂ - F₀| ≤ B → |(a * C₁ - C₂) / (a - 1) - F₀| ≤ (a + 1) / (a - 1) * B) ∧\n    ∀ (R₁ R₂ : Matrix Bool Bool ℂ),\n      R₁.IsHermitian →\n        R₂.IsHermitian →\n          QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq (R₁ - R₂) =\n            (R₁ * R₁).trace.re + (R₂ * R₂).trace.re - 2 * (R₁ * R₂).trace.re",
+          "note": "App. H Eqs. (H2)-(H6): linear-combination error mitigation concentration, zero-noise extrapolation, and reduced-state 2-norm identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition4_target_alignment_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem proposition4_target_alignment_repaired : ∀ {Θ : Type u_1} [inst : Fintype Θ] [DecidableEq Θ] {Ns : ℕ},\n  1 ≤ Ns →\n    ∀ (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Θ) (y : Fin Ns → ℝ),\n      (∀ (i : Fin Ns), y i ^ 2 = 1) →\n        ∀ (K : Θ → Fin Ns → Fin Ns → ℝ),\n          (∀ (θ : Θ) (i : Fin Ns), K θ i i = 1) →\n            (∀ (θ : Θ) (i j : Fin Ns), |K θ i j| ≤ 1) →\n              have S := ∑ i, ∑ j, QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun θ => K θ i j;\n              have M_exact := (2 + 2 * ↑Ns ^ 2) / ↑Ns;\n              have M_I42 := (8 + ↑Ns ^ 2 * (9 * (↑Ns - 1) ^ 2 + 16)) / (4 * ↑Ns);\n              have M_I28 := (8 + ↑Ns ^ 3 * (9 * (↑Ns - 1) ^ 2 + 16)) / (4 * ↑Ns);\n              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun θ =>\n                    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.kernelTargetAlignment y (K θ)) ≤\n                  M_exact * S ∧\n                M_exact ≤ M_I42 ∧\n                  M_I42 ≤ M_I28 ∧\n                    ∀ {δ : ℝ},\n                      0 < δ →\n                        QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n                            {θ |\n                              δ ≤\n                                |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.kernelTargetAlignment y (K θ) -\n                                    p.expect fun θ' =>\n                                      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.kernelTargetAlignment y\n                                        (K θ')|} ≤\n                          M_exact * S / δ ^ 2",
+          "note": "Repaired Section II.D Prop. 4 Eqs. (36)-(37) & App. I Eqs. (I28), (I42): exact non-approximate Var_theta[TA] <= ((2 + 2 N_s^2)/N_s) sum Var_theta[kappa_theta] under explicit kernel normalization kappa(x_i,x_i) = 1 and |kappa(x_i,x_j)| <= 1 (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemmas_10_11_and_exact_inv_sqrt_var",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem suppLemmas_10_11_and_exact_inv_sqrt_var : ∀ {Θ : Type u_1} [inst : Fintype Θ] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Θ),\n  (∀ {ι : Type u_2} (s : Finset ι) (X : ι → Θ → ℝ),\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun θ => ∑ i ∈ s, X i θ) ≤\n        ↑s.card * ∑ i ∈ s, QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p (X i)) ∧\n    (∀ (X Y : Θ → ℝ) {CX CY : ℝ},\n        (∀ (θ : Θ), |X θ| ≤ CX) →\n          (∀ (θ : Θ), |Y θ| ≤ CY) →\n            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun θ => X θ * Y θ) ≤\n              2 * CX ^ 2 * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p Y +\n                2 * CY ^ 2 * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p X) ∧\n      ∀ (X : Θ → ℝ) {m : ℝ},\n        0 < m →\n          (∀ (θ : Θ), m ≤ X θ) →\n            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun θ => 1 / √(X θ)) ≤\n              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p X / (4 * m ^ 3)",
+          "note": "App. I Supp. Lemmas 10-11 Eqs. (I1)-(I16) & exact MVT improvement Var[1/sqrt(X)] <= Var[X]/(4 m^3) replacing approximate Supp. Lemma 12."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp7_repaired_constant_eight",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem suppProp7_repaired_constant_eight : ∀ {Θ : Type u_1} [inst : Fintype Θ] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Θ) (aR aI : Θ → ℝ),\n  (∀ (θ : Θ), aR θ ^ 2 + aI θ ^ 2 ≤ 1) →\n    (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun θ => aR θ ^ 2 + aI θ ^ 2) ≤\n      8 *\n        max (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p aR)\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p aI)",
+          "note": "Repaired App. J Supp. Prop. 7: sharp constant 8 bound Var[kappa^FQ] <= 8 max(Var[a_R], Var[a_I]) correcting printed false constant 4 in Eq. (J7) (e003) and tightening Eq. (J16)'s 16."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part2_and_suppThm2_projected_expressivity",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ExpressivityAndEntanglement",
+          "statement": "theorem theorem1_part2_and_suppThm2_projected_expressivity : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] {n : ℕ},\n  1 ≤ n →\n    ∀ {γ : ℝ},\n      0 ≤ γ →\n        ∀ (P : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n          (ρ ρ' : Ω → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n          (hρ : ∀ (ω : Ω), (ρ ω).IsHermitian) (hρ' : ∀ (ω : Ω), (ρ' ω).IsHermitian),\n          (∀ (ω : Ω), (ρ ω).trace = 1) →\n            (∀ (ω : Ω), (ρ' ω).trace = 1) →\n              have ε1 := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure P ρ hρ;\n              have ε2 := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityMeasure P ρ' hρ';\n              have Gn :=\n                2 * γ * ↑n * (2 * QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaTildeHaar n + ε1 + ε2);\n              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar P fun ω =>\n                    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ (ρ ω) (ρ' ω)) ≤\n                  Gn ∧\n                ∀ {δ : ℝ},\n                  0 < δ →\n                    QatlibQuantumMachineLearning.Concepts.Probability.eventProb P\n                        {ω |\n                          δ ≤\n                            |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ (ρ ω) (ρ' ω) -\n                                P.expect fun ω' =>\n                                  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.projectedKernel n γ (ρ ω')\n                                    (ρ' ω')|} ≤\n                      Gn / δ ^ 2",
+          "note": "Section II.C.1 Theorem 1 Part 2 Eq. (22), App. D Eqs. (D44)-(D46) & App. J Supp. Thm. 2 Part 2 Eq. (J4): expressivity-induced concentration for projected quantum kernels (including shared variational parameter theta)."
+        }
+      ],
+      "gap": "Confirmed three Lean-certified counterexample errata: e002 (Prop. 4 Eq. (37) / Eq. (I28) missing normalization and N_s^3 vs N_s^2 mismatch with Eq. (I42)), e003 (App. J Supp. Prop. 7 Eq. (J7) false constant 4 vs Eq. (J16) 16), and e004 (App. J Supp. Thm. 2 Part 1 Eqs. (J2)-(J3) shared-theta fidelity factorization failure on a 2-qubit 5-MUB exact 2-design); App. H error mitigation, exact MVT variance bound, repaired Prop. 4 under explicit normalization, sharp Supp. Prop. 7 constant 8, and App. J Supp. Thm. 2 Part 2 projected kernel bound proved in full."
+    }
+  ],
+  "errata_findings": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "locator": "Section II.A Eq. (7), p. 4; Section II.B Corollary 1 Eqs. (15)-(16), p. 6; Appendix C Supp. Cor. 1 (p. 26), Eqs. (C24)-(C25) (p. 27), Supp. Cor. 2 Eq. (C41) (p. 30), Supp. Cor. 3 Eq. (C113) (p. 44)",
+      "summary": "Section II.A Eq. (7) (p. 4), Section II.B Corollary 1 Eqs. (15)-(16) (p. 6), and Appendix C Supp. Corollary 1 (p. 26), Eqs. (C24)-(C25) (p. 27), Supp. Corollary 2 Eq. (C41) (p. 30), and Supp. Corollary 3 Eq. (C113) (p. 44) write the Kernel Ridge Regression optimal parameter vector as alpha_opt = (K - lambda 1)^{-1} y and its concentrated limit as alpha_0 = y / (1 - lambda) with a minus sign before the regularization parameter lambda > 0. For squared-loss ridge regression L(a) = (1/2)||K a - y||_2^2 + (lambda/2)||a||_2^2 (or (1/2) a^T K a - y^T a + (lambda/2)||a||_2^2), the positive-definite normal equation is (K + lambda 1) a = y, giving a_0 = y / (1 + lambda). The printed formula (K - lambda 1) is singular at K = 1, lambda = 1 and strictly fails to minimize the KRR objective (e.g., at K = 1, y = 1, lambda = 1/2, the printed a = 2 gives loss 3/2 > 1/6 achieved by a = 2/3).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e001_krr_regularization_sign",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ProductRyAndFiniteShots",
+          "statement": "theorem erratum_e001_krr_regularization_sign : (1 - 1 • 1 = 0 ∧ QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 ![1] 1 ![1 / 2] = 1 / 4) ∧\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 ![1] (1 / 2) ![1 / (1 + 1 / 2)] = 1 / 6 ∧\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 ![1] (1 / 2) ![1 / (1 - 1 / 2)] = 3 / 2 ∧\n      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 ![1] (1 / 2) ![1 / (1 + 1 / 2)] <\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.krrLoss 1 ![1] (1 / 2) ![1 / (1 - 1 / 2)]"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "locator": "Section II.D Proposition 4 Eq. (37), p. 14; Appendix I Eq. (I28), p. 63; Appendix I Eq. (I42), p. 65",
+      "summary": "Section II.D Proposition 4 Eq. (37) (p. 14) and Appendix I Eq. (I28) (p. 63) bound Var_theta[TA] and Pr_theta[|TA - E[TA]| >= delta] in terms of M * sum_{i,j} Var_theta[kappa_theta(x_i, x_j)] without imposing kernel normalization (such as kappa_theta(x_i, x_i) = 1 and |kappa_theta(x_i, x_j)| <= 1), AND print M = 2 N_s^3 + 3 N_s^2 + 3 N_s + 2 (N_s^3 leading term) in Eq. (37)/(I28) vs. App. I Eq. (I42) (p. 65)'s (2 N_s^2 + 3 N_s + 3 + 2/N_s) / 2 (N_s^2 leading term). Without normalization, rescaling any parameterized kernel by c > 0 leaves TA invariant while scaling M * sum Var by c^2 -> 0, directly refuting Eqs. (37), (I28), and (I42) for arbitrary parameterized kernels.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem erratum_e002_prop4_unnormalized_and_M_mismatch : have p :=\n  QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist (1 / 2)\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch._proof_1\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch._proof_2;\nhave y := ![1, 1];\nhave c := 1 / 100;\nhave K := fun b i j => if b = true then if i = j then c else 0 else c;\nhave M_I28 := (8 + 2 ^ 3 * (9 * (2 - 1) ^ 2 + 16)) / (4 * 2);\nhave M_I42 := (8 + 2 ^ 2 * (9 * (2 - 1) ^ 2 + 16)) / (4 * 2);\nhave S := ∑ i, ∑ j, QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun b => K b i j;\nhave δ := (1 - 1 / √2) / 2;\n0 < δ ∧\n  M_I42 ≠ M_I28 ∧\n    (M_I28 * S <\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun b =>\n          QatlibQuantumMachineLearning.Papers.ExpConcQKern22.kernelTargetAlignment y (K b)) ∧\n      M_I28 * S / δ ^ 2 <\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n          {b |\n            δ ≤\n              |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.kernelTargetAlignment y (K b) -\n                  p.expect fun b' => QatlibQuantumMachineLearning.Papers.ExpConcQKern22.kernelTargetAlignment y (K b')|}"
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "locator": "Appendix J, Supplementary Proposition 7, Eq. (J7) vs. Eq. (J16), p. 67",
+      "summary": "Appendix J Supplementary Proposition 7 Eq. (J7) (p. 67) states that for a parameterized fidelity kernel kappa_theta^FQ(x, x') = |a_R(theta) + i a_I(theta)|^2 = a_R(theta)^2 + a_I(theta)^2, Var_theta[kappa_theta^FQ] <= 4 max(Var_theta[a_R], Var_theta[a_I]). This contradicts the paper's own proof in Eq. (J16) (which derives the factor 16) and is mathematically false: even on a 1-qubit circuit with U_d^dagger(x) U_d(x') = e^{i pi/4} Z and <Z> uniform on {1, 9/10}, a_R = a_I = <Z>/sqrt(2) satisfy Var[a_R] = Var[a_I] = 1/800, while Var[kappa^FQ] = Var[<Z>^2] = 361/40000 > 200/40000 = 4 max(Var[a_R], Var[a_I]).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e003_suppProp7_constant_four_false",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem erratum_e003_suppProp7_constant_four_false : have p :=\n  QatlibQuantumMachineLearning.Concepts.Probability.bernoulliDist (1 / 2)\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch._proof_1\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch._proof_2;\nhave aR := fun b => (if b = true then 1 else 9 / 10) / √2;\nhave aI := aR;\n(∀ (b : Bool), aR b ^ 2 + aI b ^ 2 ≤ 1) ∧\n  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p aR = 1 / 800 ∧\n    (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun b => aR b ^ 2 + aI b ^ 2) = 361 / 40000 ∧\n      4 *\n          max (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p aR)\n            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p aI) <\n        QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun b => aR b ^ 2 + aI b ^ 2"
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "locator": "Appendix J, Supplementary Theorem 2, Eqs. (J2)-(J3), p. 66",
+      "summary": "Appendix J Supplementary Theorem 2 Part 1 Eqs. (J2)-(J3) (p. 66) claims that for a parameterized fidelity kernel kappa_theta^FQ(x, x') = |<0|U_theta(x)^dagger U_theta(x')|0>|^2 evaluated at a SHARED variational parameter theta, Var_theta[kappa_theta^FQ] <= G_tilde_2(eps_x, eps_{x'}) = (beta_Haar + eps_x^2)(beta_Haar + eps_{x'}^2) and Pr_theta[|kappa_theta^FQ - mu| >= delta] <= G_tilde_2(eps_x, eps_{x'}) / delta^2, citing the independent-pair proof of App. D.1. Because the same theta appears in both U_theta(x) and U_theta(x'), the joint expectation E_theta[rho_theta(x) kron rho_theta(x')] does NOT factorize as E_theta[rho_theta(x)] kron E_theta[rho_theta(x')]. On an explicit 2-qubit 20-state 5-MUB exact 2-design with U_d(x) = I and U_d(x') = Z_1, both ensembles are exact 2-designs (eps_x = eps_{x'} = 0, G_tilde_2(0, 0) = beta_Haar(2) = 1/10), yet kappa_theta^FQ takes value 1 on 4 states and 0 on 16 states, giving mu = 1/5, Var_theta[kappa_theta^FQ] = 4/25 > 1/10, and at delta = 4/5, Pr_theta[|kappa_theta^FQ - 1/5| >= 4/5] = 1/5 > 5/32 = G_tilde_2(0, 0) / delta^2.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e004_suppThm2_shared_theta_fidelity_false",
+          "module": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.NoiseMitigationAndTA",
+          "statement": "theorem erratum_e004_suppThm2_shared_theta_fidelity_false : have p := QatlibQuantumMachineLearning.Papers.ExpConcQKern22.unifFinDist (Fin 20);\n(∀ (idx : Fin 20),\n    (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx).IsHermitian ∧\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx).trace = 1) ∧\n  (∀ (idx : Fin 20),\n      (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx).IsHermitian ∧\n        (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx).trace = 1) ∧\n    QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityOp p\n          QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState =\n        0 ∧\n      QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityOp p\n            QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 =\n          0 ∧\n        (p.expect fun idx =>\n              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel\n                (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx)\n                (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx)) =\n            1 / 5 ∧\n          (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun idx =>\n                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel\n                  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx)\n                  (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx)) =\n              4 / 25 ∧\n            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar 2 <\n                QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar p fun idx =>\n                  QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel\n                    (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx)\n                    (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx)) ∧\n              QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar 2 / (4 / 5) ^ 2 <\n                QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n                  {idx |\n                    4 / 5 ≤\n                      |QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel\n                            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx)\n                            (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx) -\n                          p.expect fun idx' =>\n                            QatlibQuantumMachineLearning.Papers.ExpConcQKern22.fidelityKernel\n                              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubState idx')\n                              (QatlibQuantumMachineLearning.Papers.ExpConcQKern22.mubStateZ1 idx')|}"
+        }
+      ]
+    }
+  ],
+  "notes": "All 21 key PDF pages visually verified (including p-04, p-06, p-14, p-26, p-27, p-30, p-63, p-65, p-66, p-67). Minor proof-step slips (App. C Eq. (C19) unjustified pairwise independence, App. D Eq. (D27) unstated 1-design reliance, App. G Eq. (G29) missing middle noise channel N, App. I Supp. Lemma 12 first-order approximation) were all bypassed or strengthened with rigorous exact proofs in Lean."
+}

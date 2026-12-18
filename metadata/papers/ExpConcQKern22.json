@@ -1,0 +1,870 @@
+{
+  "id": "ExpConcQKern22",
+  "title": "Exponential concentration in quantum kernel methods",
+  "authors": [
+    "Supanut Thanasilp",
+    "Samson Wang",
+    "M. Cerezo",
+    "Zoë Holmes"
+  ],
+  "year": "2022",
+  "venue": "arXiv:2208.11060v2",
+  "arxiv_id": "2208.11060",
+  "doi": "10.48550/arXiv.2208.11060",
+  "cite_key": "ExpConcQKern22",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2208.11060v2",
+    "version": "v2",
+    "sha256": "c8b0003d9b69bd0b1af433bdb3557b0fd3089645a165b189f510f8315f95bbaa"
+  },
+  "summary": "Identifies and proves four mechanisms of exponential concentration in fidelity and projected quantum kernels—expressivity, global measurements, bipartite entanglement, and local Pauli noise—and connects concentration to finite-shot indistinguishability, kernel ridge regression collapse, error mitigation, and kernel target alignment landscapes. This development proves the exact product R_y mean 2^{-n}, second moment (3/8)^n, variance, and Chebyshev tail -> 0 (c001, Grade A); proves N-shot binary hypothesis testing, Loschmidt Echo Gram collapse (rigorously via union bound, avoiding App. C Eq. (C19)'s independence slip), poly-shot asymptotics, and SWAP-test indistinguishability (c002, Grade A); proves repaired KRR (K + lambda 1) a = y, collapsed a_0 = y/(1+lambda), and test prediction vanishing while certifying confirmed erratum e001 refuting the printed -lambda sign in §II.A Eq. (7), Cor. 1, and App. C Supp. Cor. 1-3 (c003, Grade B); proves expressivity-induced concentration for both fidelity and projected kernels including exact beta_Haar, betaTilde_Haar, and partial-trace SWAP without assuming a 1-design (c004, Grade A); proves general finite-dimensional quantum Pinsker, Theorem 2, and Corollary 2 volume-law entanglement concentration (c005, Grade A); proves local Pauli noise contraction, unconditional S <= S_2, and Theorem 3 Parts 1 & 2 (c006, Grade A); and proves App. H error mitigation, an exact MVT replacement for approximate Supp. Lemma 12, repaired Prop. 4 under explicit normalization, sharp Supp. Prop. 7 constant 8, and valid App. J Supp. Thm. 2 Part 2 while certifying three confirmed counterexample errata e002 (Prop. 4 missing normalization & M prefactor mismatch), e003 (Supp. Prop. 7 false constant 4), and e004 (Supp. Thm. 2 Part 1 shared-theta fidelity factorization failure on a 2-qubit 5-MUB exact 2-design) (c007, Grade B).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section II.C.3, Proposition 3, Eq. (26), pp. 10-11; Appendix F, Eqs. (F1)-(F10), pp. 53-54",
+      "statement": "For the n-qubit global product R_y feature map with independent uniform angles in [-pi, pi], the single-qubit overlap equals cos^2((x_i - x'_i)/2) with exact mean 1/2 and second moment 3/8, yielding exact n-qubit fidelity kernel mean E[kappa^FQ] = 2^{-n}, second moment E[(kappa^FQ)^2] = (3/8)^n, variance Var[kappa^FQ] = (3/8)^n - (1/4)^n <= (3/8)^n, and Chebyshev concentration Pr[|kappa^FQ - 2^{-n}| >= delta] <= (3/8)^n / delta^2 -> 0 exponentially in n.",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section II.B, Propositions 1-2, Eqs. (13)-(14), pp. 5-6; Appendices B-C, Supp. Lemmas 1-2, Supp. Prop. 1, Eqs. (B1)-(B14), (C5)-(C22), (C32)-(C39), pp. 21-26, 28-30",
+      "statement": "Under binary hypothesis testing over N independent measurement shots (Supp. Lemmas 1-2, Supp. Prop. 1, data processing), exponential concentration of a quantum kernel renders finite-shot estimates indistinguishable from the concentrated trivial kernel: for the Loschmidt Echo test with N shots per off-diagonal entry across N_s training points (Prop. 1), the estimated Gram matrix collapses to the identity with probability >= 1 - N_s(N_s - 1)(N sqrt(beta/delta) + delta/2) -> 1 whenever N, N_s = poly(n) and beta = O(b^{-n}) (proved rigorously via union bound, avoiding App. C Eq. (C19)'s unjustified pairwise independence assumption); for the SWAP test (Prop. 2), distinguishing the true kernel from the concentrated constant succeeds with probability <= 1/2 + (N/2) sqrt(beta/delta) + delta/2.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section II.A, Eq. (7), p. 4; Section II.B, Corollary 1, Eqs. (15)-(16), p. 6; Appendix C, Supp. Corollaries 1-3, Eqs. (C24)-(C25), (C41), (C113), pp. 26-27, 30, 44",
+      "statement": "For Kernel Ridge Regression with squared loss (1/2)||K a - y||_2^2 + (lambda/2)||a||_2^2 (lambda > 0), when the finite-shot Gram matrix collapses to the identity and unseen test kernel overlaps vanish, the optimal dual parameter vector becomes input-independent and unseen predictions vanish. However, §II.A Eq. (7), Cor. 1 Eqs. (15)-(16), and App. C Supp. Cor. 1-3 print the wrong regularization sign (K - lambda 1)^{-1} y and a_0 = y / (1 - lambda) (singular at lambda = 1 and non-minimizing for all lambda > 0; confirmed erratum e001); the exact repaired minimizer satisfies (K + lambda 1) a = y and collapses to a_0 = y / (1 + lambda).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section II.C.1, Theorem 1, Eqs. (20)-(22), pp. 8-9; Appendix D, Supp. Lemmas 3-6, Eqs. (D1)-(D46), pp. 45-52",
+      "statement": "Expressivity of the data-embedding unitary ensemble U_X (measured by the 2-copy Hilbert-Schmidt distance eps_U = ||A_U||_2 from the Haar 2-copy moment) forces exponential concentration of both fidelity and projected quantum kernels: for fidelity kernels (Theorem 1 Part 1, Eq. (21), App. D.1), Var[kappa^FQ] <= (beta_Haar + eps_x^2)(beta_Haar + eps_{x'}^2) with exact beta_Haar = 1/(2^{n-1}(2^n + 1)); for projected kernels (Theorem 1 Part 2, Eq. (22)), E[||rho_k(x) - rho_k(x')||_2^2] <= 2(betaTilde_Haar + eps^2) with betaTilde_Haar = 3/(2^{n+1} + 2) (proved via exact partial-trace SWAP identity for arbitrary trace-1 ensembles without assuming a 1-design), giving Chebyshev concentration of kappa^PQ around 1.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section II.C.2, Theorem 2 & Corollary 2, Eqs. (23)-(25), pp. 9-10; Appendix E, Eqs. (E1)-(E10), pp. 52-53; Appendix J, Supp. Theorem 3, Eqs. (J5)-(J6), p. 67",
+      "statement": "By the general finite-dimensional quantum Pinsker inequality ||rho - I/d||_1^2 <= (2 ln 2) S(rho || I/d) applied to k-qubit reduced states (Theorem 2, Eq. (23), App. E), high bipartite entanglement concentrates the projected quantum kernel around 1 with |1 - kappa^PQ(x, x')| <= (2 ln 2) gamma Gamma_s, where Gamma_s = sum_k (S(rho_k(x) || I/2^k)^{1/2} + S(rho_k(x') || I/2^k)^{1/2})^2. Under volume-law entanglement S(rho_k || I/2^k) <= c 2^{-alpha n}, Corollary 2 Eq. (25) yields exponential concentration |1 - kappa^PQ| <= 8 c (ln 2) gamma n 2^{-alpha n}.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "Section II.C.4, Theorem 3, Eqs. (32)-(34), pp. 11-12; Appendix G, Supp. Lemmas 7-9, Eqs. (G1)-(G45), pp. 55-60",
+      "statement": "Under L layers of unital local n-qubit Pauli noise with maximal non-identity Pauli eigenvalue q < 1 (Supp. Lemmas 7-9, App. G), each noise layer contracts ||N(rho) - I/2^n||_2 <= q ||rho - I/2^n||_2, forcing exponential state concentration ||rho_noisy - I/2^n||_2 <= q^{L+1} ||rho_0 - I/2^n||_2 and fidelity kernel concentration |kappa^FQ - 2^{-n}| <= q^{2L+2} ||rho_0 - I/2^n||_2^2 <= q^{2L+1} ||rho_0 - I/2^n||_2 (Theorem 3 Part 1, Eq. (32)). Combining the unconditional bound S(rho || I/d) <= S_2(rho || I/d) with the layer-wise Renyi-2 contraction yields Theorem 3 Part 2 Eq. (33) for projected kernels, alongside an unconditional Hilbert-Schmidt contraction bound.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c007",
+      "locator": "Section II.D, Proposition 4, Eqs. (36)-(37), p. 14; Appendix H, Eqs. (H2)-(H6), p. 60; Appendix I, Supp. Lemmas 10-12, Eqs. (I1)-(I42), pp. 61-65; Appendix J, Supp. Theorem 2 & Supp. Proposition 7, Eqs. (J1)-(J16), pp. 66-67",
+      "statement": "Linear-combination error mitigation and zero-noise extrapolation preserve exponential concentration (App. H Eqs. (H2)-(H6)), and kernel target alignment (TA) over parameterized embeddings concentrates whenever kernel variances concentrate (Prop. 4, App. I, App. J). Auditing the source reveals three confirmed errata: (e002) Prop. 4 Eq. (37) and App. I Eq. (I28) omit kernel normalization (violated by rescaling kappa -> c kappa) and mismatch App. I Eq. (I42)'s N_s^2 vs N_s^3 prefactor; (e003) App. J Supp. Prop. 7 Eq. (J7) prints false constant 4 contradicting its own proof Eq. (J16) (16); and (e004) App. J Supp. Thm. 2 Part 1 Eqs. (J2)-(J3) erroneously assumes independence across shared variational parameter theta for fidelity kernels (refuted on an explicit 2-qubit 5-MUB exact 2-design). Separately, we prove an exact non-approximate MVT variance bound replacing Supp. Lemma 12, repaired Prop. 4 under explicit normalization (kappa(x_i,x_i) = 1, |kappa(x_i,x_j)| <= 1), sharp repaired Supp. Prop. 7 with constant 8, and valid App. J Supp. Thm. 2 Part 2 for projected kernels.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.abs_trace_conjTranspose_mul_le_hsNorm",
+      "claims": [],
+      "note": "Hilbert-Schmidt Cauchy-Schwarz bound |Tr(A^dagger B)| <= ||A||_2 ||B||_2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.abs_trace_kron_self_mul_unitary_le_hermTraceNorm_sq",
+      "claims": [],
+      "note": "2-copy trace bound |Tr((A kron A) W)| <= ||A||_1^2 for unitary W.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.abs_trace_mul_unitary_le_hermTraceNorm",
+      "claims": [],
+      "note": "Trace-norm duality |Tr(A W)| <= ||A||_1 for Hermitian A and unitary W.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.appendixH_error_mitigation_and_reduced_overlap",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. H Eqs. (H2)-(H6): linear-combination error mitigation concentration, zero-noise extrapolation, and reduced-state 2-norm identity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar_eq_printed",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section II.C.1 Eq. (20) & App. D Eq. (D16): exact identity beta_Haar = 1/(2^{n-1}(2^n + 1))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.chebyshev_finDist",
+      "claims": [],
+      "note": "Finite-distribution Chebyshev tail inequality.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.corollary1_krr_repaired_and_test_zero",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Section II.A Eq. (7), Section II.B Cor. 1 Eqs. (15)-(16) & App. C Supp. Cor. 1-3: exact KRR minimizer (K + lambda 1) a = y, collapsed a_0 = y / (1 + lambda), and vanishing unseen test prediction (correcting -lambda sign error, see e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e001_krr_regularization_sign",
+      "claims": [],
+      "note": "Formal Lean counterexample for e001 (§II.A Eq. (7), Cor. 1 Eqs. (15)-(16), App. C Supp. Cor. 1-3): KRR matrix (K - lambda 1) is singular at K = 1, lambda = 1 and yields strictly worse loss 3/2 > 1/6 at lambda = 1/2.",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch",
+      "claims": [],
+      "note": "Formal Lean counterexample for e002 (Prop. 4 Eq. (37), App. I Eqs. (I28), (I42)): without normalization, scaling kappa -> c kappa keeps TA invariant while shrinking M * sum Var by c^2, violating Eqs. (37)/(I28); also certifies M_I42 = 27/2 != 26 = M_I28 at N_s = 2.",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e003_suppProp7_constant_four_false",
+      "claims": [],
+      "note": "Formal Lean counterexample for e003 (App. J Supp. Prop. 7 Eq. (J7)): explicit 1-qubit circuit U_d^dagger(x) U_d(x') = e^{i pi/4} Z with <Z> in {1, 9/10} gives Var[kappa^FQ] = 361/40000 > 200/40000 = 4 max(Var[a_R], Var[a_I]).",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e004_suppThm2_shared_theta_fidelity_false",
+      "claims": [],
+      "note": "Formal Lean counterexample for e004 (App. J Supp. Thm. 2 Part 1 Eqs. (J2)-(J3)): explicit 2-qubit 20-state 5-MUB exact 2-design with U_d(x) = I, U_d(x') = Z_1 has eps_x = eps_{x'} = 0 (G_tilde_2(0,0) = 1/10) yet Var_theta[kappa_theta^FQ] = 4/25 > 1/10 and Pr[|kappa - 1/5| >= 4/5] = 1/5 > 5/32 = G_tilde_2(0,0)/(4/5)^2.",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expect_reducedState_dist_sq_le_betaTilde_add_eps",
+      "claims": [
+        "c004"
+      ],
+      "note": "App. D Eqs. (D27)-(D43): exact reduced-state Hilbert-Schmidt distance bound <= betaTilde_Haar + eps^2 without requiring a 1-design."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expressivityOp_isHermitian",
+      "claims": [],
+      "note": "Hermiticity of the 2-copy expressivity deviation operator A_U.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar_eq_expect_sq_sub_sq_expect",
+      "claims": [],
+      "note": "Variance identity Var[f] = E[f^2] - (E[f])^2 on finite distributions.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar_eq_half_pair_sq",
+      "claims": [],
+      "note": "Pairwise difference representation Var[f] = (1/2) E[(f(X) - f(X'))^2].",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar_le_expect_sq",
+      "claims": [],
+      "note": "Second-moment upper bound Var[f] <= E[f^2].",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar_lipschitz",
+      "claims": [],
+      "note": "Lipschitz variance contraction Var[g(f)] <= L^2 Var[f].",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.finVar_nonneg",
+      "claims": [],
+      "note": "Nonnegativity of finite-distribution variance.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.haarSecondMoment_isHermitian",
+      "claims": [],
+      "note": "Hermiticity of the 2-copy Haar pure-state moment operator.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_eq_sum_eigenvalues_sq",
+      "claims": [],
+      "note": "Spectral identity ||A||_2^2 = sum lambda_i^2 for Hermitian matrices.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_eq_trace_conjTranspose_mul",
+      "claims": [],
+      "note": "Trace identity ||A||_2^2 = Re Tr(A^dagger A).",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_haarSecondMoment",
+      "claims": [
+        "c004"
+      ],
+      "note": "App. D Eqs. (D13)-(D16): exact Hilbert-Schmidt norm squared of Haar 2-copy moment operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_hermitian",
+      "claims": [],
+      "note": "Real trace formula ||A||_2^2 = Re Tr(A^2) for Hermitian A.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_nonneg",
+      "claims": [],
+      "note": "Nonnegativity of squared Hilbert-Schmidt norm.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_partialTraceRight_eq_trace_partialSwap",
+      "claims": [],
+      "note": "Partial-trace SWAP identity ||Tr_B(rho - sigma)||_2^2 = Tr((rho - sigma)^{kron 2} (SWAP_A kron I_B)).",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_sub_eq_add_sub",
+      "claims": [],
+      "note": "Hilbert-Schmidt polarization identity ||A - B||_2^2 = ||A||_2^2 + ||B||_2^2 - 2 Re Tr(A^dagger B).",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_unitary_conj",
+      "claims": [],
+      "note": "Unitary invariance ||U A U^dagger||_2^2 = ||A||_2^2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm_add_le",
+      "claims": [],
+      "note": "Triangle inequality for Hilbert-Schmidt norm.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm_le_hermTraceNorm",
+      "claims": [],
+      "note": "Schatten norm inequality ||A||_2 <= ||A||_1 for Hermitian A.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm_neg",
+      "claims": [],
+      "note": "Sign invariance ||-A||_2 = ||A||_2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm_nonneg",
+      "claims": [],
+      "note": "Nonnegativity of Hilbert-Schmidt norm.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm_sq",
+      "claims": [],
+      "note": "Identity (||A||_2)^2 = hsNormSq A.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNorm_sub_le",
+      "claims": [],
+      "note": "Triangle inequality ||A - B||_2 <= ||A||_2 + ||B||_2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess_postprocess_le",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. C data-processing inequality: classical post-processing cannot increase binary hypothesis testing success."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.l1Dist_eq_two_mul_tvDist",
+      "claims": [],
+      "note": "Identity ||p - q||_1 = 2 TV(p, q) on finite distributions.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.noisyState_herm_and_trace",
+      "claims": [],
+      "note": "Hermiticity and unit trace of L-layer noisy quantum states.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.partialSwapOp_unitary",
+      "claims": [],
+      "note": "Unitarity of the bipartite partial-SWAP operator SWAP_A kron I_B.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pauliNoiseChannel_isHermitian",
+      "claims": [],
+      "note": "Hermiticity preservation of the local n-qubit Pauli noise channel.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pauliNoiseChannel_maxMixed",
+      "claims": [],
+      "note": "Unitality N(I/2^n) = I/2^n of the local n-qubit Pauli noise channel.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pauliNoiseChannel_trace",
+      "claims": [],
+      "note": "Trace preservation of the local n-qubit Pauli noise channel.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.pauliWord_idPauliLabel",
+      "claims": [],
+      "note": "Identity Pauli string equals the identity matrix.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prob_iInter_ge_one_sub_sum",
+      "claims": [],
+      "note": "Finite union bound P(cap E_i) >= 1 - sum P(E_i^c).",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel_exact_mean",
+      "claims": [
+        "c001"
+      ],
+      "note": "App. F Eq. (F7): exact n-qubit product R_y fidelity kernel mean 2^{-n}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel_exact_second_moment_and_var",
+      "claims": [
+        "c001"
+      ],
+      "note": "App. F Eqs. (F8)-(F9): exact n-qubit second moment (3/8)^n and variance (3/8)^n - (1/4)^n <= (3/8)^n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition1_loschmidt_echo_gram",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section II.B Prop. 1 Eq. (13) & App. C Eqs. (C5)-(C22): Loschmidt Echo finite-shot Gram concentration via union bound (avoiding Eq. (C19) independence slip) and poly-shot/exp-concentration asymptotics."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section II.B Prop. 2 Eq. (14) & App. C Eqs. (C32)-(C39): SWAP-test N-shot hypothesis-testing indistinguishability bound 1/2 + (N/2) sqrt(beta/delta) + delta/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition3_global_measurement_concentration",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section II.C.3 Prop. 3 Eq. (26) & App. F Eqs. (F1)-(F10): Chebyshev tail <= (3/8)^n / delta^2 -> 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition4_target_alignment_repaired",
+      "claims": [
+        "c007"
+      ],
+      "note": "Repaired Section II.D Prop. 4 Eqs. (36)-(37) & App. I Eqs. (I28), (I42): exact non-approximate Var_theta[TA] <= ((2 + 2 N_s^2)/N_s) sum Var_theta[kappa_theta] under explicit kernel normalization kappa(x_i,x_i) = 1 and |kappa(x_i,x_j)| <= 1 (correcting e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.quantum_pinsker_maxMixed",
+      "claims": [
+        "c005"
+      ],
+      "note": "App. E Eq. (E5): general finite-dimensional quantum Pinsker inequality ||rho - I/d||_1^2 <= (2 ln 2) S(rho || I/d)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState_posSemidef_and_trace",
+      "claims": [
+        "c005"
+      ],
+      "note": "App. E: positivity and unit trace of partial-trace reduced density states."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed_le_renyi2MaxMixed",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. G Eq. (G41): unconditional quantum relative entropy to Renyi-2 sandwich bound S(rho || I/d) <= S_2(rho || I/d)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed_nonneg",
+      "claims": [],
+      "note": "Nonnegativity of quantum relative entropy S(rho || I/d) >= 0.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ryHalfAngle_mean_and_second_moment",
+      "claims": [
+        "c001"
+      ],
+      "note": "App. F Eqs. (F3)-(F6): exact single-qubit uniform-angle mean 1/2 and second moment 3/8."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.rySingleOverlap_eq_cos_sq",
+      "claims": [
+        "c001"
+      ],
+      "note": "App. F Eq. (F2): single-qubit R_y overlap equals cos^2((x_i - x'_i)/2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.sum_eigenvalues_eq_of_unitary_diag",
+      "claims": [],
+      "note": "Basis-invariance of spectral sums under unitary diagonalization.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma1_binary_hypothesis_test",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. B Supp. Lemma 1 Eqs. (B1)-(B5): optimal single-shot binary hypothesis testing success probability (1 + 1/2 ||p - q||_1)/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma2_product_l1_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. B Supp. Lemma 2 Eqs. (B6)-(B10): N-sample product L1 distance bound <= N ||p - q||_1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma7_and_suppLemma8_pauli_contraction",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. G Supp. Lemmas 7-8 Eqs. (G6)-(G14): local n-qubit Pauli noise contraction ||N(rho) - I/2^n||_2 <= q ||rho - I/2^n||_2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma9_pauli_transfer_norm",
+      "claims": [
+        "c006"
+      ],
+      "note": "App. G Supp. Lemma 9 Eqs. (G15)-(G18): Pauli transfer matrix norm bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemmas_10_11_and_exact_inv_sqrt_var",
+      "claims": [
+        "c007"
+      ],
+      "note": "App. I Supp. Lemmas 10-11 Eqs. (I1)-(I16) & exact MVT improvement Var[1/sqrt(X)] <= Var[X]/(4 m^3) replacing approximate Supp. Lemma 12."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp1_binary_N_samples",
+      "claims": [
+        "c002"
+      ],
+      "note": "App. B Supp. Prop. 1 Eqs. (B11)-(B14): N-sample binary hypothesis testing success <= 1/2 + (N/4) ||p - q||_1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp7_repaired_constant_eight",
+      "claims": [
+        "c007"
+      ],
+      "note": "Repaired App. J Supp. Prop. 7: sharp constant 8 bound Var[kappa^FQ] <= 8 max(Var[a_R], Var[a_I]) correcting printed false constant 4 in Eq. (J7) (e003) and tightening Eq. (J16)'s 16."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part1_expressivity_fidelity",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section II.C.1 Theorem 1 Part 1 Eq. (21) & App. D Eqs. (D1)-(D24), App. D.1: expressivity-induced variance and Chebyshev bounds for fidelity quantum kernels."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part2_and_suppThm2_projected_expressivity",
+      "claims": [
+        "c004",
+        "c007"
+      ],
+      "note": "Section II.C.1 Theorem 1 Part 2 Eq. (22), App. D Eqs. (D44)-(D46) & App. J Supp. Thm. 2 Part 2 Eq. (J4): expressivity-induced concentration for projected quantum kernels (including shared variational parameter theta)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem2_and_corollary2_entanglement_concentration",
+      "claims": [
+        "c005"
+      ],
+      "note": "Section II.C.2 Theorem 2 Eq. (23), Cor. 2 Eq. (25), App. E Eqs. (E1)-(E10) & App. J Supp. Thm. 3 Eqs. (J5)-(J6): entanglement-induced projected kernel concentration and volume-law scaling."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem3_part1_state_and_fidelity_noise",
+      "claims": [
+        "c006"
+      ],
+      "note": "Section II.C.4 Theorem 3 Part 1 Eq. (32) & App. G Eqs. (G20)-(G31): layer-wise state contraction q^{L+1} ||rho_0 - I/2^n||_2 and fidelity kernel concentration (both sharper q^{2L+2} ||rho_0 - I/2^n||_2^2 and printed q^{2L+1} ||rho_0 - I/2^n||_2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem3_part2_projected_noise",
+      "claims": [
+        "c006"
+      ],
+      "note": "Section II.C.4 Theorem 3 Part 2 Eqs. (33)-(34) & App. G Eqs. (G32)-(G45): noisy projected kernel contraction via Renyi-2 relative entropy (conditioned on Ref. [95] Cor. 5.6) and unconditionally via Hilbert-Schmidt norm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.trace_haarSecondMoment_partialSwap",
+      "claims": [
+        "c004"
+      ],
+      "note": "App. D Eqs. (D27)-(D38): exact partial-trace SWAP evaluation on the Haar 2-copy moment yielding betaTilde_Haar = 3/(2^{n+1} + 2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.trace_pauliWord_mul",
+      "claims": [],
+      "note": "Orthogonality Tr(P_w P_{w'}) = 2^n delta_{w,w'} of n-qubit Pauli strings.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.trace_pauliWord_pauliNoiseChannel",
+      "claims": [],
+      "note": "Pauli transfer eigenvalue action Tr(P_w N(rho)) = lambda_w Tr(P_w rho).",
+      "supplemental": "s001"
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary Hilbert-Schmidt, trace-norm duality, spectral, partial-SWAP, Pauli transfer, finite-distribution variance/Chebyshev, and union-bound lemmas supporting c001-c007.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying confirmed source errata e001 (KRR regularization sign -lambda vs +lambda), e002 (Prop. 4 unnormalized kernel & M prefactor mismatch), e003 (App. J Supp. Prop. 7 false constant 4), and e004 (App. J Supp. Thm. 2 Part 1 shared-theta fidelity kernel factorization failure on a 2-qubit 5-MUB exact 2-design).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Section II.A Eq. (7) (p. 4), Section II.B Corollary 1 Eqs. (15)-(16) (p. 6), and Appendix C Supp. Corollary 1 (p. 26), Eqs. (C24)-(C25) (p. 27), Supp. Corollary 2 Eq. (C41) (p. 30), and Supp. Corollary 3 Eq. (C113) (p. 44) write the Kernel Ridge Regression optimal parameter vector as alpha_opt = (K - lambda 1)^{-1} y and its concentrated limit as alpha_0 = y / (1 - lambda) with a minus sign before the regularization parameter lambda > 0. For squared-loss ridge regression L(a) = (1/2)||K a - y||_2^2 + (lambda/2)||a||_2^2 (or (1/2) a^T K a - y^T a + (lambda/2)||a||_2^2), the positive-definite normal equation is (K + lambda 1) a = y, giving a_0 = y / (1 + lambda). The printed formula (K - lambda 1) is singular at K = 1, lambda = 1 and strictly fails to minimize the KRR objective (e.g., at K = 1, y = 1, lambda = 1/2, the printed a = 2 gives loss 3/2 > 1/6 achieved by a = 2/3).",
+      "source": {
+        "locator": "Section II.A Eq. (7), p. 4; Section II.B Corollary 1 Eqs. (15)-(16), p. 6; Appendix C Supp. Cor. 1 (p. 26), Eqs. (C24)-(C25) (p. 27), Supp. Cor. 2 Eq. (C41) (p. 30), Supp. Cor. 3 Eq. (C113) (p. 44)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2208.11060v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-04.png, p-06.png, p-26.png, p-27.png, p-30.png. Formalized counterexample erratum_e001_krr_regularization_sign proves (1) at N_s = 1, K = 1, lambda = 1, K - lambda 1 = 0 is singular while a = 1/2 gives finite KRR loss 1/4, and (2) at K = 1, y = 1, lambda = 1/2, the printed a = 2 gives loss 3/2 whereas the true minimizer a = 2/3 achieves loss 1/6. The repaired KRR solution (K + lambda 1) a = y and collapsed a_0 = y / (1 + lambda) are proved separately in corollary1_krr_repaired_and_test_zero."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExpConcQKern22/ProductRyAndFiniteShots.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e001_krr_regularization_sign"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "Section II.D Proposition 4 Eq. (37) (p. 14) and Appendix I Eq. (I28) (p. 63) bound Var_theta[TA] and Pr_theta[|TA - E[TA]| >= delta] in terms of M * sum_{i,j} Var_theta[kappa_theta(x_i, x_j)] without imposing kernel normalization (such as kappa_theta(x_i, x_i) = 1 and |kappa_theta(x_i, x_j)| <= 1), AND print M = 2 N_s^3 + 3 N_s^2 + 3 N_s + 2 (N_s^3 leading term) in Eq. (37)/(I28) vs. App. I Eq. (I42) (p. 65)'s (2 N_s^2 + 3 N_s + 3 + 2/N_s) / 2 (N_s^2 leading term). Without normalization, rescaling any parameterized kernel by c > 0 leaves TA invariant while scaling M * sum Var by c^2 -> 0, directly refuting Eqs. (37), (I28), and (I42) for arbitrary parameterized kernels.",
+      "source": {
+        "locator": "Section II.D Proposition 4 Eq. (37), p. 14; Appendix I Eq. (I28), p. 63; Appendix I Eq. (I42), p. 65",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2208.11060v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-14.png, p-63.png, p-65.png. Formalized counterexample erratum_e002_prop4_unnormalized_and_M_mismatch proves on N_s = 2 with scale c = 1/100 that (1) M_I42(2) = 27/2 != 26 = M_I28(2), (2) the printed variance bound M_I28 * S is strictly smaller than Var_theta[TA], and (3) for delta = 1/2, M_I28 * S / delta^2 < 1 = Pr_theta[|TA - E[TA]| >= delta]. The exact non-approximate repaired bound under explicit normalization kappa_theta(x_i, x_i) = 1 and |kappa_theta(x_i, x_j)| <= 1 is proved separately in proposition4_target_alignment_repaired."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExpConcQKern22/NoiseMitigationAndTA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e002_prop4_unnormalized_and_M_mismatch"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix J Supplementary Proposition 7 Eq. (J7) (p. 67) states that for a parameterized fidelity kernel kappa_theta^FQ(x, x') = |a_R(theta) + i a_I(theta)|^2 = a_R(theta)^2 + a_I(theta)^2, Var_theta[kappa_theta^FQ] <= 4 max(Var_theta[a_R], Var_theta[a_I]). This contradicts the paper's own proof in Eq. (J16) (which derives the factor 16) and is mathematically false: even on a 1-qubit circuit with U_d^dagger(x) U_d(x') = e^{i pi/4} Z and <Z> uniform on {1, 9/10}, a_R = a_I = <Z>/sqrt(2) satisfy Var[a_R] = Var[a_I] = 1/800, while Var[kappa^FQ] = Var[<Z>^2] = 361/40000 > 200/40000 = 4 max(Var[a_R], Var[a_I]).",
+      "source": {
+        "locator": "Appendix J, Supplementary Proposition 7, Eq. (J7) vs. Eq. (J16), p. 67",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2208.11060v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-67.png. Formalized counterexample erratum_e003_suppProp7_constant_four_false proves on the explicit 1-qubit unitary U_d^dagger(x) U_d(x') = e^{i pi/4} Z with two states having <Z> in {1, 9/10} that Var[kappa^FQ] = 361/40000 > 200/40000 = 4 max(Var[a_R], Var[a_I]). The sharp repaired constant 8 (improving Eq. (J16)'s 16) is proved separately in suppProp7_repaired_constant_eight."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExpConcQKern22/NoiseMitigationAndTA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e003_suppProp7_constant_four_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix J Supplementary Theorem 2 Part 1 Eqs. (J2)-(J3) (p. 66) claims that for a parameterized fidelity kernel kappa_theta^FQ(x, x') = |<0|U_theta(x)^dagger U_theta(x')|0>|^2 evaluated at a SHARED variational parameter theta, Var_theta[kappa_theta^FQ] <= G_tilde_2(eps_x, eps_{x'}) = (beta_Haar + eps_x^2)(beta_Haar + eps_{x'}^2) and Pr_theta[|kappa_theta^FQ - mu| >= delta] <= G_tilde_2(eps_x, eps_{x'}) / delta^2, citing the independent-pair proof of App. D.1. Because the same theta appears in both U_theta(x) and U_theta(x'), the joint expectation E_theta[rho_theta(x) kron rho_theta(x')] does NOT factorize as E_theta[rho_theta(x)] kron E_theta[rho_theta(x')]. On an explicit 2-qubit 20-state 5-MUB exact 2-design with U_d(x) = I and U_d(x') = Z_1, both ensembles are exact 2-designs (eps_x = eps_{x'} = 0, G_tilde_2(0, 0) = beta_Haar(2) = 1/10), yet kappa_theta^FQ takes value 1 on 4 states and 0 on 16 states, giving mu = 1/5, Var_theta[kappa_theta^FQ] = 4/25 > 1/10, and at delta = 4/5, Pr_theta[|kappa_theta^FQ - 1/5| >= 4/5] = 1/5 > 5/32 = G_tilde_2(0, 0) / delta^2.",
+      "source": {
+        "locator": "Appendix J, Supplementary Theorem 2, Eqs. (J2)-(J3), p. 66",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2208.11060v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-66.png. Formalized counterexample erratum_e004_suppThm2_shared_theta_fidelity_false constructs the explicit 2-qubit 20-state 5-MUB exact 2-design in Gaussian-integer arithmetic, verifies exact 2-design expressivity expressivityOp = 0 for both U_d(x) = I and U_d(x') = Z_1 (hence G_tilde_2(0,0) = beta_Haar(2) = 1/10), and certifies both Var_theta[kappa_theta^FQ] = 4/25 > 1/10 and Pr_theta[|kappa_theta^FQ - mu| >= 4/5] = 1/5 > 5/32 = G_tilde_2(0,0) / (4/5)^2. Note that App. J Supp. Thm. 2 Part 2 (projected kernel Eq. (J4)) remains valid without independence and is proved in theorem1_part2_and_suppThm2_projected_expressivity."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ExpConcQKern22/NoiseMitigationAndTA.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.erratum_e004_suppThm2_shared_theta_fidelity_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Product R_y exact moments & Chebyshev concentration (c001); binary hypothesis testing, Loschmidt Echo & SWAP-test finite-shot indistinguishability (c002); KRR minimizer & prediction collapse (c003); expressivity-induced fidelity & projected concentration (c004); entanglement-induced quantum Pinsker & volume-law bounds (c005); local Pauli noise layer-wise contraction for state, fidelity & projected kernels (c006); and error mitigation, kernel target alignment & parameterized kernel landscapes (c007).",
+      "boundary": "c001, c002, c004, c005, and c006 are proved in full (Grade A). c003 and c007 are capped at Grade B due to four confirmed Lean-certified counterexample errata: e001 (KRR -lambda sign error in Eq. (7), Cor. 1, App. C Supp. Cor. 1-3), e002 (Prop. 4 Eq. (37) / Eq. (I28) missing kernel normalization and M prefactor mismatch with Eq. (I42)), e003 (App. J Supp. Prop. 7 Eq. (J7) false constant 4), and e004 (App. J Supp. Thm. 2 Part 1 Eqs. (J2)-(J3) shared-theta fidelity factorization failure); all repaired theorems and valid parts (App. H, exact MVT variance bound, repaired Prop. 4, sharp Supp. Prop. 7 constant 8, App. J Supp. Thm. 2 Part 2) are proved in full separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.appendixH_error_mitigation_and_reduced_overlap",
+          "coverage": "full",
+          "note": "App. H Eqs. (H2)-(H6): linear-combination error mitigation concentration, zero-noise extrapolation, and reduced-state 2-norm identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.betaHaar_eq_printed",
+          "coverage": "full",
+          "note": "Section II.C.1 Eq. (20) & App. D Eq. (D16): exact identity beta_Haar = 1/(2^{n-1}(2^n + 1))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.corollary1_krr_repaired_and_test_zero",
+          "coverage": "restricted",
+          "note": "Repaired Section II.A Eq. (7), Section II.B Cor. 1 Eqs. (15)-(16) & App. C Supp. Cor. 1-3: exact KRR minimizer (K + lambda 1) a = y, collapsed a_0 = y / (1 + lambda), and vanishing unseen test prediction (correcting -lambda sign error, see e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.expect_reducedState_dist_sq_le_betaTilde_add_eps",
+          "coverage": "full",
+          "note": "App. D Eqs. (D27)-(D43): exact reduced-state Hilbert-Schmidt distance bound <= betaTilde_Haar + eps^2 without requiring a 1-design."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hsNormSq_haarSecondMoment",
+          "coverage": "full",
+          "note": "App. D Eqs. (D13)-(D16): exact Hilbert-Schmidt norm squared of Haar 2-copy moment operator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.hypTestSuccess_postprocess_le",
+          "coverage": "full",
+          "note": "App. C data-processing inequality: classical post-processing cannot increase binary hypothesis testing success."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel_exact_mean",
+          "coverage": "full",
+          "note": "App. F Eq. (F7): exact n-qubit product R_y fidelity kernel mean 2^{-n}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.prodRyFidelityKernel_exact_second_moment_and_var",
+          "coverage": "full",
+          "note": "App. F Eqs. (F8)-(F9): exact n-qubit second moment (3/8)^n and variance (3/8)^n - (1/4)^n <= (3/8)^n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition1_loschmidt_echo_gram",
+          "coverage": "full",
+          "note": "Section II.B Prop. 1 Eq. (13) & App. C Eqs. (C5)-(C22): Loschmidt Echo finite-shot Gram concentration via union bound (avoiding Eq. (C19) independence slip) and poly-shot/exp-concentration asymptotics."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability",
+          "coverage": "full",
+          "note": "Section II.B Prop. 2 Eq. (14) & App. C Eqs. (C32)-(C39): SWAP-test N-shot hypothesis-testing indistinguishability bound 1/2 + (N/2) sqrt(beta/delta) + delta/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition3_global_measurement_concentration",
+          "coverage": "full",
+          "note": "Section II.C.3 Prop. 3 Eq. (26) & App. F Eqs. (F1)-(F10): Chebyshev tail <= (3/8)^n / delta^2 -> 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition4_target_alignment_repaired",
+          "coverage": "restricted",
+          "note": "Repaired Section II.D Prop. 4 Eqs. (36)-(37) & App. I Eqs. (I28), (I42): exact non-approximate Var_theta[TA] <= ((2 + 2 N_s^2)/N_s) sum Var_theta[kappa_theta] under explicit kernel normalization kappa(x_i,x_i) = 1 and |kappa(x_i,x_j)| <= 1 (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.quantum_pinsker_maxMixed",
+          "coverage": "full",
+          "note": "App. E Eq. (E5): general finite-dimensional quantum Pinsker inequality ||rho - I/d||_1^2 <= (2 ln 2) S(rho || I/d)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.reducedState_posSemidef_and_trace",
+          "coverage": "full",
+          "note": "App. E: positivity and unit trace of partial-trace reduced density states."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.relEntropyMaxMixed_le_renyi2MaxMixed",
+          "coverage": "full",
+          "note": "App. G Eq. (G41): unconditional quantum relative entropy to Renyi-2 sandwich bound S(rho || I/d) <= S_2(rho || I/d)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.ryHalfAngle_mean_and_second_moment",
+          "coverage": "full",
+          "note": "App. F Eqs. (F3)-(F6): exact single-qubit uniform-angle mean 1/2 and second moment 3/8."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.rySingleOverlap_eq_cos_sq",
+          "coverage": "full",
+          "note": "App. F Eq. (F2): single-qubit R_y overlap equals cos^2((x_i - x'_i)/2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma1_binary_hypothesis_test",
+          "coverage": "full",
+          "note": "App. B Supp. Lemma 1 Eqs. (B1)-(B5): optimal single-shot binary hypothesis testing success probability (1 + 1/2 ||p - q||_1)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma2_product_l1_bound",
+          "coverage": "full",
+          "note": "App. B Supp. Lemma 2 Eqs. (B6)-(B10): N-sample product L1 distance bound <= N ||p - q||_1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma7_and_suppLemma8_pauli_contraction",
+          "coverage": "full",
+          "note": "App. G Supp. Lemmas 7-8 Eqs. (G6)-(G14): local n-qubit Pauli noise contraction ||N(rho) - I/2^n||_2 <= q ||rho - I/2^n||_2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemma9_pauli_transfer_norm",
+          "coverage": "full",
+          "note": "App. G Supp. Lemma 9 Eqs. (G15)-(G18): Pauli transfer matrix norm bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppLemmas_10_11_and_exact_inv_sqrt_var",
+          "coverage": "full",
+          "note": "App. I Supp. Lemmas 10-11 Eqs. (I1)-(I16) & exact MVT improvement Var[1/sqrt(X)] <= Var[X]/(4 m^3) replacing approximate Supp. Lemma 12."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp1_binary_N_samples",
+          "coverage": "full",
+          "note": "App. B Supp. Prop. 1 Eqs. (B11)-(B14): N-sample binary hypothesis testing success <= 1/2 + (N/4) ||p - q||_1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp7_repaired_constant_eight",
+          "coverage": "restricted",
+          "note": "Repaired App. J Supp. Prop. 7: sharp constant 8 bound Var[kappa^FQ] <= 8 max(Var[a_R], Var[a_I]) correcting printed false constant 4 in Eq. (J7) (e003) and tightening Eq. (J16)'s 16."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part1_expressivity_fidelity",
+          "coverage": "full",
+          "note": "Section II.C.1 Theorem 1 Part 1 Eq. (21) & App. D Eqs. (D1)-(D24), App. D.1: expressivity-induced variance and Chebyshev bounds for fidelity quantum kernels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem1_part2_and_suppThm2_projected_expressivity",
+          "coverage": "full",
+          "note": "Section II.C.1 Theorem 1 Part 2 Eq. (22), App. D Eqs. (D44)-(D46) & App. J Supp. Thm. 2 Part 2 Eq. (J4): expressivity-induced concentration for projected quantum kernels (including shared variational parameter theta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem2_and_corollary2_entanglement_concentration",
+          "coverage": "full",
+          "note": "Section II.C.2 Theorem 2 Eq. (23), Cor. 2 Eq. (25), App. E Eqs. (E1)-(E10) & App. J Supp. Thm. 3 Eqs. (J5)-(J6): entanglement-induced projected kernel concentration and volume-law scaling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem3_part1_state_and_fidelity_noise",
+          "coverage": "full",
+          "note": "Section II.C.4 Theorem 3 Part 1 Eq. (32) & App. G Eqs. (G20)-(G31): layer-wise state contraction q^{L+1} ||rho_0 - I/2^n||_2 and fidelity kernel concentration (both sharper q^{2L+2} ||rho_0 - I/2^n||_2^2 and printed q^{2L+1} ||rho_0 - I/2^n||_2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.theorem3_part2_projected_noise",
+          "coverage": "full",
+          "note": "Section II.C.4 Theorem 3 Part 2 Eqs. (33)-(34) & App. G Eqs. (G32)-(G45): noisy projected kernel contraction via Renyi-2 relative entropy (conditioned on Ref. [95] Cor. 5.6) and unconditionally via Hilbert-Schmidt norm."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.trace_haarSecondMoment_partialSwap",
+          "coverage": "full",
+          "note": "App. D Eqs. (D27)-(D38): exact partial-trace SWAP evaluation on the Haar 2-copy moment yielding betaTilde_Haar = 3/(2^{n+1} + 2)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Exponential decay in qubit number n of product R_y kernel variance and tail probability <= (3/8)^n / delta^2 -> 0 (c001, Prop. 3), and asymptotic collapse to the trivial identity Gram matrix with probability -> 1 for polynomial shots N = poly(n), polynomial dataset size N_s = poly(n), and exponential concentration beta = O(b^{-n}) (c002, Prop. 1).",
+      "boundary": "Both c001 and c002 asymptotic scaling theorems are proved in full (Grade A) using Mathlib Filter.Tendsto along Filter.atTop.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition1_loschmidt_echo_gram",
+          "coverage": "full",
+          "note": "Section II.B Prop. 1 Eq. (13) & App. C Eqs. (C5)-(C22): Loschmidt Echo finite-shot Gram concentration via union bound (avoiding Eq. (C19) independence slip) and poly-shot/exp-concentration asymptotics."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition3_global_measurement_concentration",
+          "coverage": "full",
+          "note": "Section II.C.3 Prop. 3 Eq. (26) & App. F Eqs. (F1)-(F10): Chebyshev tail <= (3/8)^n / delta^2 -> 0."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2208.11060v2 analyzes statistical concentration of quantum kernels across abstract unitary ensembles, product R_y embeddings, and Pauli noise layers without proving a gate-compilation or circuit-synthesis theorem."
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Finite-shot sample complexity and measurement-shot overhead bounds for Loschmidt Echo Gram matrix estimation (Prop. 1) and SWAP-test kernel distinguishability (Prop. 2) under N independent shots per entry (c002).",
+      "boundary": "Both N-shot hypothesis-testing and Gram-collapse sample-complexity bounds in c002 are proved in full (Grade A).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition1_loschmidt_echo_gram",
+          "coverage": "full",
+          "note": "Section II.B Prop. 1 Eq. (13) & App. C Eqs. (C5)-(C22): Loschmidt Echo finite-shot Gram concentration via union bound (avoiding Eq. (C19) independence slip) and poly-shot/exp-concentration asymptotics."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.proposition2_swap_test_indistinguishability",
+          "coverage": "full",
+          "note": "Section II.B Prop. 2 Eq. (14) & App. C Eqs. (C32)-(C39): SWAP-test N-shot hypothesis-testing indistinguishability bound 1/2 + (N/2) sqrt(beta/delta) + delta/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ExpConcQKern22.suppProp1_binary_N_samples",
+          "coverage": "full",
+          "note": "App. B Supp. Prop. 1 Eqs. (B11)-(B14): N-sample binary hypothesis testing success <= 1/2 + (N/4) ||p - q||_1."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "8cf2a8fc130441b2eb6187a44beee08264ba551c",
+    "note": "Source arXiv:2208.11060v2 reviewed and verified across all 7 claims (c001, c002, c004, c005, c006 Grade A; c003 and c007 Grade B due to four confirmed Lean-verified counterexample errata e001-e004; asymptotic Grade A, resource Grade A, math Grade B, paper_rank B)."
+  },
+  "relations": []
+}

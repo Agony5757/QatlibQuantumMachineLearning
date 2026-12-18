@@ -602,6 +602,7 @@ public import QatlibQuantumMachineLearning.Papers.SepGyurik23.LearningModels.Ang
 public import QatlibQuantumMachineLearning.Papers.SepGyurik23.LearningModels.CubeCorners
 public import QatlibQuantumMachineLearning.Papers.SepGyurik23.LearningModels.GateReadout
 public import QatlibQuantumMachineLearning.Papers.SepGyurik23.LearningModels.HistoryWeights
+public import QatlibQuantumMachineLearning.Papers.ShotEstQKern24.ShotBoundsAndAudit
 public import QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient
 public import QatlibQuantumMachineLearning.Papers.SoftQNN18.ControlledKrausOrder
 public import QatlibQuantumMachineLearning.Papers.SpinQRC25.SpinReservoirDynamics

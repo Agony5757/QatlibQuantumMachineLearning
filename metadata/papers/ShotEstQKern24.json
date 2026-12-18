@@ -1,0 +1,575 @@
+{
+  "id": "ShotEstQKern24",
+  "title": "In Search of Quantum Advantage: Estimating the Number of Shots in Quantum Kernel Methods",
+  "authors": [
+    "Artur Miroszewski",
+    "Marco Fellous Asiani",
+    "Jakub Mielczarek",
+    "Bertrand Le Saux",
+    "Jakub Nalepa"
+  ],
+  "year": "2024",
+  "venue": "arXiv:2407.15776v1",
+  "arxiv_id": "2407.15776",
+  "doi": "10.48550/arXiv.2407.15776",
+  "cite_key": "ShotEstQKern24",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2407.15776v1",
+    "version": "v1",
+    "sha256": "50da5ff8b3a7b6310f5b3a3301fd6d36f7d8840a1326b198cf712f648f8d5d33"
+  },
+  "summary": "Develops a shot-estimation and noisy error-budget framework for fidelity and projected quantum kernels based on spread comparison and concentration avoidance. This development proves the exact fidelity Bernoulli proportion variance, Chebyshev spread bound with zero-variance endpoints, N -> infinity consistency, per-entry vs matrix-wide union-bound separation, total matrix circuit runs, and Haar standard deviation (c001, Grade A); proves exact fidelity concentration avoidance Pr[k_hat > 0] = 1 - (1 - M)^N >= P_CA <-> N >= log_{1-M}(1 - P_CA) with endpoints and small-kernel asymptotic scaling (c002, Grade A); proves exact 1-qubit tomography affine maps, dataset-level projected scale identities with explicit per-coordinate centering, and repaired exact Binomial correct-side events with ceiling rounding ceil(N mu_M) - 1 while certifying confirmed errata e002 (App. C.2 Eqs. (70),(73) non-integer CDF rounding) and e003 (Section 3.2 p. 8 inline N_tilde_CA^PQ inversion) (c003, Grade B); proves 1-qubit Schatten 2-norm, correlated-sum variance, repaired tomography variances (1/4 - Z_i^2)/N, repaired first-order variance bound, exact upward bias of X_hat, and exact non-approximate Lipschitz MSE bound while certifying confirmed erratum e001 refuting App. C.1.2 Eq. (48) off-diagonal variance Z_i(1-Z_i)/N (c004, Grade B); and proves noisy fidelity bias/Chebyshev budgets, exact depolarizing projected kernel kappa_f = kappa^{(1-p)^2} with exact closed-form error budget, and App. D.4 Poisson-binomial expected tail reduction while certifying confirmed erratum e004 refuting p. 9 missing |.| in Delta_f^FQ and linearized depolarizing budget Eq. (109) (c005, Grade B).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 2.4, Eq. (8), pp. 5-6; Section 3.1, Eqs. (9)-(13), p. 7; Section 3.4, p. 9; Appendix C.1.1, Eqs. (42)-(46), p. 21",
+      "statement": "Measuring a fidelity quantum kernel with N independent shots yields a Binomial proportion estimator with exact mean kappa and variance kappa(1 - kappa)/N, giving asymptotic consistency Pr[|kappa_hat_N - kappa| >= delta] -> 0 as N -> infinity and the Chebyshev spread bound N >= kappa(1 - kappa)/((1 - P_spread)(epsilon Delta_ensemble)^2) for positive spread epsilon Delta_ensemble > 0 (including zero-variance endpoints kappa in {0, 1}). Separating per-entry from matrix-wide confidence over M = m(m-1)/2 pairs via the union bound requires 1 - P_entry <= (1 - P_matrix)/M, with total circuit runs N_total^FQ = N m(m-1)/2 and N_total^PQ = 3 m N, and exact Haar fidelity standard deviation 2^{-n} sqrt((1 - 2^{-n})/(1 + 2^{-n})) ~ 2^{-n}.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.2, Eqs. (15)-(16), p. 8; Appendix C.2.1, Eqs. (74)-(76), p. 24",
+      "statement": "For fidelity quantum kernels concentrating around mu_M = 0, the concentration-avoidance event of observing at least one measurement success has exact probability Pr[kappa_hat^FQ > 0] = 1 - (1 - M)^N; for M in (0, 1) and P_CA in [0, 1), this exceeds P_CA iff N >= log_{1-M}(1 - P_CA) (with explicit endpoint behavior at M = 0, M = 1, and P_CA = 1) and satisfies the exact small-kernel asymptotic law M * log_{1-M}(1 - P_CA) -> ln(1/(1 - P_CA)) as M -> 0^+.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 2.2.3, Eq. (5), p. 5; Section 3.2, Eqs. (14), (17), p. 8; Section 3.4, Eqs. (26)-(32), pp. 9-10; Appendix C.2, Eqs. (68)-(73), (77)-(78), pp. 23-24",
+      "statement": "One-qubit Pauli tomography maps density-matrix coordinates to Born probabilities M^D = rho_00, M^R = Re(rho_01) + 1/2, M^I = 1/2 - Im(rho_01) (Eq. (5), Eq. (77)), and the dataset-level projected-kernel log average satisfies Eqs. (29)-(31) iff every coordinate is centered across the dataset. For general concentration avoidance Eq. (14), the strict left event {k < N mu_M} equals {k <= ceil(N mu_M) - 1} (excluding strict ties and endpoints). Two confirmed errata affect this claim: (e002) App. C.2 Eqs. (70) and (73) print CDF(N mu_M - 1) = Pr[K <= floor(N mu_M - 1)], dropping k = floor(N mu_M) whenever N mu_M is non-integer (every odd N at mu_M = 1/2); and (e003) Section 3.2 p. 8 inline below Eq. (17) multiplies instead of dividing by (E[M_hat] - mu_M)^2.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 3.1, Eq. (12) (G^PQ), p. 7; Appendix C.1.2, Eqs. (47)-(67), pp. 21-23",
+      "statement": "For projected quantum kernels, the 1-qubit Schatten 2-norm squared equals 2[(rho_00(x)-rho_00(y))^2 + (Re rho_01(x)-Re rho_01(y))^2 + (Im rho_01(x)-Im rho_01(y))^2] (Eqs. (50)-(51)) and correlated qubit sums obey Var[sum_k X_k] <= n sum_k Var[X_k] (Eq. (54)). However, App. C.1.2 Eq. (48) (propagating to Eqs. (57), (60), (65)-(67) and §3.1 Eq. (12) G^PQ) erroneously assigns Bernoulli variance Z_i(1 - Z_i)/N to the shifted off-diagonal coordinates Re(rho_01), Im(rho_01) in [-1/2, 1/2] (confirmed erratum e001, yielding negative variance on |-><-| and zero variance on I/2). Separately, we prove the exact repaired variances (1/4 - Z_i^2)/N, the repaired first-order variance bound, the exact nonnegative upward bias of X_hat, and an exact non-approximate global Lipschitz MSE bound for kappa_hat = exp(-gamma X_hat).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Section 3.3, Eqs. (18)-(24), pp. 8-9; Appendix D, Eqs. (79)-(118), pp. 24-28",
+      "statement": "Under noisy final state rho_f = (1 - p) rho + p rho_tilde, splitting |kappa_hat_f - kappa| <= |kappa_hat_f - kappa_f| + |kappa_f - kappa| gives the exact fidelity bias condition p <= Delta/(2 |Tr[|0><0| rho_tilde] - kappa|) and Chebyshev shot bound N >= 4/((1 - P_target) Delta^2) (Popoviciu improves Var <= 1/N by 4x), while App. D.4 Eqs. (110)-(118) & Eq. (24) exactly reduce the expected Poisson-binomial tail over independent noisy trials to the Binomial tail at parameter E[M_hat_f]. Auditing the error budget reveals confirmed erratum e004: Section 3.3 p. 9 drops absolute value bars in Delta_f^FQ = 2^{-n} - kappa^FQ (negative whenever kappa^FQ > 2^{-n}), and the linearized depolarizing projected-kernel budget p <= -Delta/(4 kappa ln kappa) (Eq. (22) & Eq. (109)) fails to guarantee |kappa_f - kappa| <= Delta/2 for kappa < e^{-1/2}; we prove the exact closed-form depolarizing budget p <= 1 - sqrt(1 + ln(1 + Delta/(2 kappa))/ln kappa) separately.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.abs_finCov_le_sqrt_mul",
+      "claims": [],
+      "note": "Cauchy-Schwarz inequality |Cov[f, g]| <= sqrt(Var[f] Var[g]) on finite distributions.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binomDist_expect_falling_sq",
+      "claims": [],
+      "note": "Exact Binomial falling second moment E[k(k - 1)] = N(N - 1) p^2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binomDist_expect_val",
+      "claims": [],
+      "note": "Exact Binomial mean E[k] = N p.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binomPMF_nonneg",
+      "claims": [],
+      "note": "Nonnegativity of Binomial probability mass for p in [0, 1].",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binomPMF_sum_eq_one",
+      "claims": [],
+      "note": "Normalization sum_k C(N, k) p^k (1 - p)^{N - k} = 1.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binomProp_mean_and_var",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2.4 Eq. (8) & App. C.1.1 Eq. (45): exact Binomial proportion mean p and variance p(1-p)/N."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binom_correct_side_exact_events",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Section 3.2 Eq. (14) & App. C.2 Eqs. (68)-(73): exact Binomial correct-side events with exact ceiling cutoff ceil(N mu_M) - 1 (correcting non-integer rounding error e002), strict-tie exclusion, and endpoints."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.chebyshev_finDist",
+      "claims": [],
+      "note": "Finite-distribution Chebyshev inequality Pr[|f - E[f]| >= t] <= Var[f]/t^2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e001_pqk_offdiag_variance_formula",
+      "claims": [],
+      "note": "Formal Lean counterexample for e001 (App. C.1.2 Eq. (48), propagating to Eqs. (57),(60),(65)-(67) and §3.1 Eq. (12)): printed Z_i(1 - Z_i)/N yields negative variance -3/(4N) on |-><-|, zero variance on maximally mixed I/2 (true 1/(4N)), and negative radicand -15/256 on valid states.",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e002_cdf_noninteger_rounding",
+      "claims": [],
+      "note": "Formal Lean counterexample for e002 (App. C.2 Eqs. (70),(73)): printed CDF(N mu_M - 1) = Pr[K <= floor(N mu_M - 1)] drops k = floor(N mu_M) whenever N mu_M is non-integer (at mu_M = 1/2, M = 1/4: N = 3 gives 27/64 != 27/32; N = 1 gives 0 != 3/4).",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e003_normal_approx_pqk_inversion",
+      "claims": [],
+      "note": "Formal Lean counterexample for e003 (Section 3.2 p. 8 inline below Eq. (17)): printed N_tilde_CA^PQ multiplies instead of dividing by (E[M_hat] - mu_M)^2, strictly violating Eq. (17) whenever 0 < |M - mu_M| < 1 (at z = 2, M = 3/4, mu_M = 1/2: 3/64 < 12).",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e004_noisy_budget_sign_and_linearization",
+      "claims": [],
+      "note": "Formal Lean counterexample for e004 (Section 3.3 Eq. (22) p. 9 & App. D.3 Eq. (109) p. 27): (1) printed Delta_f^FQ = 2^{-n} - kappa^FQ drops absolute value and is negative at n = 2, kappa = 1/2; (2) linearized depolarizing budget p = -Delta/(4 kappa ln kappa) = 1/8 at kappa = Delta = e^{-2} strictly violates |kappa^{(1-p)^2} - kappa| <= Delta/2.",
+      "supplemental": "s002"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.finVar_affine",
+      "claims": [],
+      "note": "Affine variance transformation Var[a f + b] = a^2 Var[f].",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.finVar_eq_expect_sq_sub_sq_expect",
+      "claims": [],
+      "note": "Variance identity Var[f] = E[f^2] - (E[f])^2.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.finVar_le_quarter_of_mem_Icc",
+      "claims": [],
+      "note": "Popoviciu inequality Var[f] <= E[f](1 - E[f]) <= 1/4 for [0, 1]-valued variables.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.finVar_nonneg",
+      "claims": [],
+      "note": "Nonnegativity of finite-distribution variance.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.finVar_sum_le_card_mul_sum",
+      "claims": [
+        "c004"
+      ],
+      "note": "App. C.1.2 Eq. (54): correlated-sum variance inequality Var[sum_{k=1}^n X_k] <= n sum_k Var[X_k]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_concentration_avoidance_log_iff_and_asymptotic",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 3.2 Eqs. (15)-(16) & App. C.2.1 Eqs. (74)-(76): exact fidelity concentration avoidance Pr[k_hat > 0] = 1 - (1 - M)^N >= P_CA <-> N >= log_{1-M}(1 - P_CA), endpoints, and exact small-kappa asymptotic M * log_{1-M}(1 - P_CA) -> ln(1/(1 - P_CA))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_estimator_consistent_tendsto",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2.4: asymptotic consistency Pr[|kappa_hat_N - kappa| >= delta] -> 0 as N -> infinity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_spread_chebyshev_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 3.1 Eq. (12) & App. C.1.1 Eqs. (44)-(46): fidelity kernel Chebyshev spread bound including zero-variance endpoints kappa in {0, 1}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.haar_fidelity_std_and_limit",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2.4 p. 5: exact Haar fidelity kernel variance, standard deviation 2^{-n} sqrt((1 - 2^{-n})/(1 + 2^{-n})), and 2^n sigma -> 1 limit."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.markov_finDist",
+      "claims": [],
+      "note": "Finite-distribution Markov inequality for nonnegative functions.",
+      "supplemental": "s001"
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.matrix_wide_confidence_vs_per_entry_and_total_runs",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sections 2.4 & 3.4: union-bound separation between per-entry and matrix-wide confidence, plus total circuit runs N_total^FQ = N m(m-1)/2 and N_total^PQ = 3 m N."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_fqk_bias_and_chebyshev_budget",
+      "claims": [
+        "c005"
+      ],
+      "note": "Repaired Section 3.3 Eqs. (18)-(23) & App. D.2 Eqs. (79)-(100): noisy fidelity bias |kappa_f - kappa| = p |kappa_e - kappa| <= Delta/2 <-> p <= Delta/(2 |kappa_e - kappa|) (with absolute value, correcting e004) and Chebyshev shot sufficiency."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_poisson_binomial_expected_tail_eq_binomial",
+      "claims": [
+        "c005"
+      ],
+      "note": "Section 3.3 Eq. (24) & App. D.4 Eqs. (110)-(118): exact multilinear expectation reduction of independent random-probability Poisson-binomial tail to the exact Binomial tail with parameter E[M_hat_f]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_pqk_depolarizing_exact_budget_and_first_order",
+      "claims": [
+        "c005"
+      ],
+      "note": "Repaired Section 3.3 Eq. (22) & App. D.3 Eqs. (103)-(109): general Frobenius O(p) expansion, exact depolarizing projected kernel kappa_f = kappa^{(1-p)^2}, exact derivative -2 kappa ln kappa at p = 0, and exact non-approximate depolarizing error budget p <= 1 - sqrt(1 + ln(1 + Delta/(2 kappa))/ln kappa) (correcting e004)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.oneQubit_tomography_affine_maps",
+      "claims": [
+        "c003"
+      ],
+      "note": "Section 2.2.3 Eq. (5) & App. C.2.2 Eq. (77): exact 1-qubit Pauli tomography affine maps Tr[|0><0| rho] = rho_00, Tr[|+><+| rho] = Re(rho_01) + 1/2, Tr[|+i><+i| rho] = 1/2 - Im(rho_01) and PSD coordinate bounds."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_dataset_scale_identities",
+      "claims": [
+        "c003"
+      ],
+      "note": "Section 3.4 Eqs. (29)-(31): exact pairwise projected-kernel log identity and dataset double-average decomposition proving Eq. (31) holds iff every coordinate is centered."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_repaired_delta_and_exact_mse_bounds",
+      "claims": [
+        "c004"
+      ],
+      "note": "Repaired App. C.1.2 Eqs. (55)-(67) & exact non-approximate PQK bound: repaired first-order variance bound using repaired tomography variances, exact nonnegative upward bias of X_hat, and global Lipschitz MSE tail bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_repaired_tomography_variance",
+      "claims": [
+        "c004"
+      ],
+      "note": "Repaired App. C.1.2 Eq. (48): exact Bernoulli tomography variances rho^D(1 - rho^D)/N for diagonal and (1/4 - (rho^{R,I})^2)/N for off-diagonal entries (correcting e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.schatten2_sq_oneQubit_diff",
+      "claims": [
+        "c004"
+      ],
+      "note": "App. C.1.2 Eqs. (50)-(51): exact Schatten 2-norm squared of the difference of two 1-qubit density matrices."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary finite-distribution variance, covariance Cauchy-Schwarz, Markov, Chebyshev, Popoviciu, and Binomial normalization/moment lemmas supporting c001-c005.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying confirmed source errata e001 (App. C.1.2 Eq. (48) off-diagonal variance Z_i(1-Z_i)/N), e002 (App. C.2 Eqs. (70),(73) non-integer CDF rounding), e003 (Section 3.2 p. 8 inline N_tilde_CA^PQ inversion), and e004 (Section 3.3 p. 9 missing |.| in Delta_f^FQ and linearized depolarizing PQK budget Eq. (109)).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix C.1.2 Eq. (48) (p. 22), propagating directly into Eqs. (57), (60), (65)-(67) and Section 3.1 Eq. (12) (G^PQ), writes Var[Z_hat_i^(k)] = (1/N) Z_i^(k) (1 - Z_i^(k)) for all six reduced-density coordinates i in {1,...,6}, where Z_2, Z_3, Z_5, Z_6 are Re(rho_{01,k}) and Im(rho_{01,k}) in [-1/2, 1/2]. By Eq. (5) and Eq. (77), these off-diagonal coordinates are shifted by 1/2 from the Bernoulli probabilities (M^R = Z^R + 1/2, M^I = 1/2 - Z^I), so their true variance is (1/N)(1/4 - (Z_i^(k))^2). Printed Eq. (48) gives negative variance -3/(4N) < 0 on |-><-| (true variance 0), zero variance at the maximally mixed concentration point I/2 (true maximal variance 1/(4N)), and negative radicands inside sqrt(...) in Eqs. (57), (60), (65)-(67) (e.g., -15/256 on rho(x) = [[1/2, -1/4],[-1/4, 1/2]], rho(y) = [[1/2, 1/4],[1/4, 1/2]]).",
+      "source": {
+        "locator": "Appendix C.1.2, Eq. (48), Eqs. (57), (60), (65)-(67), pp. 22-23; Section 3.1 Eq. (12) (G^PQ), p. 7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.15776v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-05.png, p-07.png, p-21.png, p-22.png, p-23.png, p-24.png. Formalized counterexample erratum_e001_pqk_offdiag_variance_formula constructs valid PSD unit-trace 1-qubit density matrices |-><-|, I/2, [[1/2,-1/4],[-1/4,1/2]], and [[1/2,1/4],[1/4,1/2]] certifying negative variance, zero-at-maximum discrepancy, and negative square-root radicand -15/256. The repaired tomography variance (1/4 - Z_i^2)/N and repaired delta-method + exact non-approximate MSE bounds are proved separately in pqk_repaired_tomography_variance and pqk_repaired_delta_and_exact_mse_bounds."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotEstQKern24/ShotBoundsAndAudit.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e001_pqk_offdiag_variance_formula"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix C.2 Eqs. (70) and (73) (p. 23) rewrite the Binomial concentration-avoidance condition Pr[k < N mu_M, N, M] >= P_CA (Eq. (69)) as CDF(k = (N mu_M - 1)) >= P_CA with CDF(k) = I_{1-M}(N - floor(k), 1 + floor(k)) = Pr[K <= floor(k)]. Whenever N mu_M is not an integer—in particular for every odd N at the projected quantum kernel concentration value mu_M = 1/2—floor(N mu_M - 1) = floor(N mu_M) - 1 omits the largest outcome k = floor(N mu_M). For N = 3, mu_M = 1/2, M = 1/4, true Pr[k < 3/2] = 27/32 whereas CDF(3/2 - 1) = CDF(1/2) = 27/64; for N = 1, mu_M = 1/2, M = 1/4, true Pr[k < 1/2] = 3/4 whereas floor(-1/2) = -1 yields 0.",
+      "source": {
+        "locator": "Appendix C.2, Eqs. (70) and (73), p. 23",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.15776v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-23.png. Formalized counterexample erratum_e002_cdf_noninteger_rounding certifies both N = 3 (27/32 != 27/64) and N = 1 (3/4 != 0) at mu_M = 1/2, M = 1/4. The exact repaired integer/non-integer characterization {k < N mu_M} = {k <= ceil(N mu_M) - 1} is proved separately in binom_correct_side_exact_events."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotEstQKern24/ShotBoundsAndAudit.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e002_cdf_noninteger_rounding"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 3.2 p. 8 (inline text immediately below Eq. (17)) defines the sufficient normal-approximation shot count for projected quantum kernels as N_tilde_CA^PQ = z^2 E[M_hat](1 - E[M_hat]) (E[M_hat] - mu_M)^2, multiplying instead of dividing by (E[M_hat] - mu_M)^2 in direct contradiction to Eq. (17) (N >= z^2 E[M_hat](1 - E[M_hat]) / (E[M_hat] - mu_M)^2). Because E[M_hat], mu_M in [0, 1] and mu_M = 1/2 implies |E[M_hat] - mu_M| <= 1/2 < 1, the printed N_tilde_CA^PQ strictly violates Eq. (17) on every non-concentrated input (shrinking toward 0 as E[M_hat] -> mu_M instead of diverging).",
+      "source": {
+        "locator": "Section 3.2, inline formula two lines below Eq. (17), p. 8",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.15776v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-08.png. Formalized counterexample erratum_e003_normal_approx_pqk_inversion proves the printed product is strictly smaller than Eq. (17) for all z > 0, M in (0, 1), 0 < |M - mu| < 1, with concrete witness z = 2, M = 3/4, mu = 1/2 giving 3/64 < 12."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotEstQKern24/ShotBoundsAndAudit.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e003_normal_approx_pqk_inversion"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Two errors affect the depolarizing noisy error budget in Section 3.3 Eq. (22) (p. 9) and Appendix D.3 Eq. (109) (p. 27): (1) Section 3.3 p. 9 (line below Eq. (22)) drops the absolute value bars and prints Delta_f^FQ = 2^{-n} - kappa^FQ, which is strictly negative whenever kappa^FQ > 2^{-n}, making the upper bound p <= epsilon Delta_ensemble / (2 Delta_f^FQ) negative; and (2) for depolarizing projected kernels (exact kappa_f = kappa^{(1-p)^2}), the linearized budget p <= -Delta/(4 kappa ln kappa) (Eq. (22) & Eq. (109)) fails to guarantee the stated error condition |kappa_f - kappa| <= Delta/2 (Eq. (21) & Eq. (107)) whenever kappa < e^{-1/2}, because p -> kappa^{(1-p)^2} is strictly convex near p = 0.",
+      "source": {
+        "locator": "Section 3.3, Eq. (22) and depolarizing text immediately below, p. 9; Appendix D.3, Eq. (109), p. 27",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2407.15776v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-09.png and p-27.png. Formalized counterexample erratum_e004_noisy_budget_sign_and_linearization proves (1) at n = 2, kappa^FQ = 1/2, printed Delta_f^FQ = -1/4 < 0 yields negative bound Delta/(2 Delta_f^FQ) < 0, and (2) at kappa = Delta = e^{-2}, p = -Delta/(4 kappa ln kappa) = 1/8 saturates Eq. (109) with equality yet |kappa^{(1-p)^2} - kappa| = e^{-49/32} - e^{-2} > (1/2) e^{-2} = Delta/2. Repaired exact fidelity and depolarizing projected budgets are proved separately in noisy_fqk_bias_and_chebyshev_budget and noisy_pqk_depolarizing_exact_budget_and_first_order."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotEstQKern24/ShotBoundsAndAudit.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.erratum_e004_noisy_budget_sign_and_linearization"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Binomial spread bound, matrix-wide union bound & Haar std (c001); fidelity concentration avoidance & endpoints (c002); 1-qubit tomography, Binomial correct-side rounding & dataset scales (c003); PQK Schatten norm, correlated variance & repaired variance/bias/MSE bounds (c004); and noisy fidelity/depolarizing PQK error budgets & Poisson-binomial expectation reduction (c005).",
+      "boundary": "c001 and c002 are proved in full (Grade A). c003, c004, and c005 are capped at Grade B due to four confirmed Lean-certified counterexample errata (e001 off-diagonal variance Eq. (48), e002 non-integer CDF rounding Eqs. (70)/(73), e003 inline N_tilde_CA^PQ inversion p. 8, e004 missing |.| in Delta_f^FQ and linearized depolarizing budget Eq. (109)); all repaired theorems and exact non-approximate bounds are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binomProp_mean_and_var",
+          "coverage": "full",
+          "note": "Section 2.4 Eq. (8) & App. C.1.1 Eq. (45): exact Binomial proportion mean p and variance p(1-p)/N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binom_correct_side_exact_events",
+          "coverage": "restricted",
+          "note": "Repaired Section 3.2 Eq. (14) & App. C.2 Eqs. (68)-(73): exact Binomial correct-side events with exact ceiling cutoff ceil(N mu_M) - 1 (correcting non-integer rounding error e002), strict-tie exclusion, and endpoints."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.finVar_sum_le_card_mul_sum",
+          "coverage": "full",
+          "note": "App. C.1.2 Eq. (54): correlated-sum variance inequality Var[sum_{k=1}^n X_k] <= n sum_k Var[X_k]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_concentration_avoidance_log_iff_and_asymptotic",
+          "coverage": "full",
+          "note": "Section 3.2 Eqs. (15)-(16) & App. C.2.1 Eqs. (74)-(76): exact fidelity concentration avoidance Pr[k_hat > 0] = 1 - (1 - M)^N >= P_CA <-> N >= log_{1-M}(1 - P_CA), endpoints, and exact small-kappa asymptotic M * log_{1-M}(1 - P_CA) -> ln(1/(1 - P_CA))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_estimator_consistent_tendsto",
+          "coverage": "full",
+          "note": "Section 2.4: asymptotic consistency Pr[|kappa_hat_N - kappa| >= delta] -> 0 as N -> infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_spread_chebyshev_bound",
+          "coverage": "full",
+          "note": "Section 3.1 Eq. (12) & App. C.1.1 Eqs. (44)-(46): fidelity kernel Chebyshev spread bound including zero-variance endpoints kappa in {0, 1}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.haar_fidelity_std_and_limit",
+          "coverage": "full",
+          "note": "Section 2.4 p. 5: exact Haar fidelity kernel variance, standard deviation 2^{-n} sqrt((1 - 2^{-n})/(1 + 2^{-n})), and 2^n sigma -> 1 limit."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.matrix_wide_confidence_vs_per_entry_and_total_runs",
+          "coverage": "full",
+          "note": "Sections 2.4 & 3.4: union-bound separation between per-entry and matrix-wide confidence, plus total circuit runs N_total^FQ = N m(m-1)/2 and N_total^PQ = 3 m N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_fqk_bias_and_chebyshev_budget",
+          "coverage": "restricted",
+          "note": "Repaired Section 3.3 Eqs. (18)-(23) & App. D.2 Eqs. (79)-(100): noisy fidelity bias |kappa_f - kappa| = p |kappa_e - kappa| <= Delta/2 <-> p <= Delta/(2 |kappa_e - kappa|) (with absolute value, correcting e004) and Chebyshev shot sufficiency."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_poisson_binomial_expected_tail_eq_binomial",
+          "coverage": "full",
+          "note": "Section 3.3 Eq. (24) & App. D.4 Eqs. (110)-(118): exact multilinear expectation reduction of independent random-probability Poisson-binomial tail to the exact Binomial tail with parameter E[M_hat_f]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_pqk_depolarizing_exact_budget_and_first_order",
+          "coverage": "restricted",
+          "note": "Repaired Section 3.3 Eq. (22) & App. D.3 Eqs. (103)-(109): general Frobenius O(p) expansion, exact depolarizing projected kernel kappa_f = kappa^{(1-p)^2}, exact derivative -2 kappa ln kappa at p = 0, and exact non-approximate depolarizing error budget p <= 1 - sqrt(1 + ln(1 + Delta/(2 kappa))/ln kappa) (correcting e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.oneQubit_tomography_affine_maps",
+          "coverage": "full",
+          "note": "Section 2.2.3 Eq. (5) & App. C.2.2 Eq. (77): exact 1-qubit Pauli tomography affine maps Tr[|0><0| rho] = rho_00, Tr[|+><+| rho] = Re(rho_01) + 1/2, Tr[|+i><+i| rho] = 1/2 - Im(rho_01) and PSD coordinate bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_dataset_scale_identities",
+          "coverage": "full",
+          "note": "Section 3.4 Eqs. (29)-(31): exact pairwise projected-kernel log identity and dataset double-average decomposition proving Eq. (31) holds iff every coordinate is centered."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_repaired_delta_and_exact_mse_bounds",
+          "coverage": "restricted",
+          "note": "Repaired App. C.1.2 Eqs. (55)-(67) & exact non-approximate PQK bound: repaired first-order variance bound using repaired tomography variances, exact nonnegative upward bias of X_hat, and global Lipschitz MSE tail bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_repaired_tomography_variance",
+          "coverage": "restricted",
+          "note": "Repaired App. C.1.2 Eq. (48): exact Bernoulli tomography variances rho^D(1 - rho^D)/N for diagonal and (1/4 - (rho^{R,I})^2)/N for off-diagonal entries (correcting e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.schatten2_sq_oneQubit_diff",
+          "coverage": "full",
+          "note": "App. C.1.2 Eqs. (50)-(51): exact Schatten 2-norm squared of the difference of two 1-qubit density matrices."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "Asymptotic consistency Pr[|kappa_hat_N - kappa| >= delta] -> 0 as N -> infinity and Haar standard deviation 2^n sigma(kappa_Haar) -> 1 (c001), plus exact small-kernel concentration-avoidance scaling M log_{1-M}(1 - P_CA) -> ln(1/(1 - P_CA)) as M -> 0^+ (c002).",
+      "boundary": "All asymptotic limits in c001 and c002 are proved in full (Grade A) via Mathlib Filter.Tendsto.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_concentration_avoidance_log_iff_and_asymptotic",
+          "coverage": "full",
+          "note": "Section 3.2 Eqs. (15)-(16) & App. C.2.1 Eqs. (74)-(76): exact fidelity concentration avoidance Pr[k_hat > 0] = 1 - (1 - M)^N >= P_CA <-> N >= log_{1-M}(1 - P_CA), endpoints, and exact small-kappa asymptotic M * log_{1-M}(1 - P_CA) -> ln(1/(1 - P_CA))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_estimator_consistent_tendsto",
+          "coverage": "full",
+          "note": "Section 2.4: asymptotic consistency Pr[|kappa_hat_N - kappa| >= delta] -> 0 as N -> infinity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.haar_fidelity_std_and_limit",
+          "coverage": "full",
+          "note": "Section 2.4 p. 5: exact Haar fidelity kernel variance, standard deviation 2^{-n} sqrt((1 - 2^{-n})/(1 + 2^{-n})), and 2^n sigma -> 1 limit."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2407.15776v1 treats feature-map circuits as black-box state-preparation and Pauli-basis measurement procedures and relies on external Microsoft Azure Quantum surface-code estimates in Appendix E without proving a native gate-compilation theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Measurement-shot sufficiency bounds for fidelity and projected kernels under spread comparison (c001, c004), concentration avoidance (c002, c003), total matrix circuit runs N_total^FQ and N_total^PQ (c001), and noisy shot/error budgets (c005).",
+      "boundary": "c001 and c002 shot-complexity bounds are proved in full (Grade A). c003, c004, and c005 are capped at Grade B due to confirmed errata e001-e004 affecting projected-kernel variance, non-integer CDF rounding, normal-approximation shot count, and depolarizing error budgets; repaired resource bounds are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.binom_correct_side_exact_events",
+          "coverage": "restricted",
+          "note": "Repaired Section 3.2 Eq. (14) & App. C.2 Eqs. (68)-(73): exact Binomial correct-side events with exact ceiling cutoff ceil(N mu_M) - 1 (correcting non-integer rounding error e002), strict-tie exclusion, and endpoints."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_concentration_avoidance_log_iff_and_asymptotic",
+          "coverage": "full",
+          "note": "Section 3.2 Eqs. (15)-(16) & App. C.2.1 Eqs. (74)-(76): exact fidelity concentration avoidance Pr[k_hat > 0] = 1 - (1 - M)^N >= P_CA <-> N >= log_{1-M}(1 - P_CA), endpoints, and exact small-kappa asymptotic M * log_{1-M}(1 - P_CA) -> ln(1/(1 - P_CA))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.fqk_spread_chebyshev_bound",
+          "coverage": "full",
+          "note": "Section 3.1 Eq. (12) & App. C.1.1 Eqs. (44)-(46): fidelity kernel Chebyshev spread bound including zero-variance endpoints kappa in {0, 1}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.matrix_wide_confidence_vs_per_entry_and_total_runs",
+          "coverage": "full",
+          "note": "Sections 2.4 & 3.4: union-bound separation between per-entry and matrix-wide confidence, plus total circuit runs N_total^FQ = N m(m-1)/2 and N_total^PQ = 3 m N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_fqk_bias_and_chebyshev_budget",
+          "coverage": "restricted",
+          "note": "Repaired Section 3.3 Eqs. (18)-(23) & App. D.2 Eqs. (79)-(100): noisy fidelity bias |kappa_f - kappa| = p |kappa_e - kappa| <= Delta/2 <-> p <= Delta/(2 |kappa_e - kappa|) (with absolute value, correcting e004) and Chebyshev shot sufficiency."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_poisson_binomial_expected_tail_eq_binomial",
+          "coverage": "full",
+          "note": "Section 3.3 Eq. (24) & App. D.4 Eqs. (110)-(118): exact multilinear expectation reduction of independent random-probability Poisson-binomial tail to the exact Binomial tail with parameter E[M_hat_f]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.noisy_pqk_depolarizing_exact_budget_and_first_order",
+          "coverage": "restricted",
+          "note": "Repaired Section 3.3 Eq. (22) & App. D.3 Eqs. (103)-(109): general Frobenius O(p) expansion, exact depolarizing projected kernel kappa_f = kappa^{(1-p)^2}, exact derivative -2 kappa ln kappa at p = 0, and exact non-approximate depolarizing error budget p <= 1 - sqrt(1 + ln(1 + Delta/(2 kappa))/ln kappa) (correcting e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_repaired_delta_and_exact_mse_bounds",
+          "coverage": "restricted",
+          "note": "Repaired App. C.1.2 Eqs. (55)-(67) & exact non-approximate PQK bound: repaired first-order variance bound using repaired tomography variances, exact nonnegative upward bias of X_hat, and global Lipschitz MSE tail bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotEstQKern24.pqk_repaired_tomography_variance",
+          "coverage": "restricted",
+          "note": "Repaired App. C.1.2 Eq. (48): exact Bernoulli tomography variances rho^D(1 - rho^D)/N for diagonal and (1/4 - (rho^{R,I})^2)/N for off-diagonal entries (correcting e001)."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "949ec1e79607b71832f81f8c2315cc473482e6ad",
+    "note": "Source arXiv:2407.15776v1 reviewed and verified across all 5 claims (c001, c002 Grade A; c003, c004, c005 Grade B due to four confirmed Lean-verified counterexample errata e001-e004; asymptotic Grade A, math Grade B, resource Grade B, paper_rank B)."
+  },
+  "relations": []
+}

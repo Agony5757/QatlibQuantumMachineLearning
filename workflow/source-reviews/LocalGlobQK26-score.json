@@ -1,0 +1,275 @@
+{
+  "paper_id": "LocalGlobQK26",
+  "source_sha256": "afe5a4de54459e7a1fd78f4b708ffa8a99d3b46dda78caf5c923809db73d2766",
+  "library_commit": "d63cfe31d99a0cc216111cc95eb7251bfd4f619c",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section 3.1–3.3, Definition 3.1, Eqs. (4)–(10); Appendix G, Eqs. (37)–(44)": [
+        "c001"
+      ],
+      "Section 3.4, Eq. (11); Appendix A.1–A.2; Appendix C, Lemmas C.1–C.5; Appendix E, Lemma E.1": [
+        "c002"
+      ],
+      "Section 3.4, Theorem 3.2, Eq. (12); Appendix D, Theorem D.1, Eqs. (19)–(32); Appendix E": [
+        "c003"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Eqs. (4)–(10) partial-trace identity, pure-state fidelity formula, separable tensor-power scaling, PSD Gram matrix, fully quantum observable O_LG vs hybrid s-qubit circuit reduction, and Appendix G (t+1)-qubit enlarged unitary embedding directly on Qatlib MState/HermitianMat.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked Appendix A.1–A.2, Appendix C Lemmas C.1–C.5, and Appendix E Lemma E.1. Found two confirmed counterexamples: (e001) on 1 qubit with d = 2 and H_0 = H_1 = (1/2) σ_X, (F1)–(F3) hold with minimal period 2π yet k((1,-1), 0) = 1 outside (2π ℤ)^2; (e002) on bounded open X = (0, 2π), restricting Z to X² yields m(1) = 1 > exp(-2/π²). Proved repaired Lemma E.1 on ambient lattice neighborhoods S_amb(δ) and all of Lemmas C.1–C.5.",
+        "errata": [
+          "e001",
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "Checked Theorem D.1, Eqs. (19)–(32), and Theorem 3.2. Found two confirmed counterexamples: (e003) Theorem 3.2 omits c ≠ 0, where c = 0 gives a singular rank-1 Gram matrix for all n ≥ 2; (e004) Eq. (29) misapplies Bach (2024) Prop. 7.6 with λ = ρ_n instead of λ = ρ_n / n for (K + ρ_n I)⁻¹ Y_n, refuted by a concrete 3-state 1-qubit counterexample at n = 10000, ρ = 1/2000; also refuted the dependent-event probability product on Fin 4 and logged Eq. (32)'s extraneous n² denominator. Proved repaired union-bound Theorem D.1 (conditioned on the base ridge bound B_{0,n}) and repaired Theorem 3.2 for all c ≠ 0.",
+        "errata": [
+          "e003",
+          "e004"
+        ]
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Local-Global kernel construction, partial-trace and enlarged-embedding identities, periodic cosine/Hamiltonian spike geometry (Lemmas C.1–C.5, Lemma E.1), spiky-smooth matrix perturbation, exact interpolation, error decomposition, and benign-overfitting consistency.",
+      "boundary": "c001 is proved in full. c002 and c003 have confirmed source counterexamples (e001–e004) documented in Paper.errata and refuted in Lean, so literal original statements cannot be graded full; every valid mathematical component (angle cosine (H1), commuting-Hamiltonian (F3) sufficiency, measure-theoretic Lemmas C.1–C.5, repaired ambient Lemma E.1, Weyl/resolvent perturbation, exact interpolation, Eqs. (12)/(21)–(28), Theorem D.1 limits and repaired union-bound consistency conditioned on the base ridge event E_0, and repaired Theorem 3.2 for c ≠ 0) is proved in Lean.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace": {
+              "coverage": "full",
+              "note": "Proves Eq. (6) partial-trace form for arbitrary finite registers."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace_reg": {
+              "coverage": "full",
+              "note": "Proves Eq. (6) on qubit registers with 2^{-(t-s)} factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_pure_eq_fidelity": {
+              "coverage": "full",
+              "note": "Proves Eq. (7) pure-state squared fidelity overlap."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_bounds_and_pure_diag": {
+              "coverage": "partial_support",
+              "note": "Proves [0, 1] bounds and unit diagonal on pure inputs."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localKernel_eq": {
+              "coverage": "full",
+              "note": "Proves Eq. (8) local tensor-power scaling."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_globalKernel_eq": {
+              "coverage": "full",
+              "note": "Proves Eq. (8) global q-th power scaling."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localGlobalKernel_eq": {
+              "coverage": "full",
+              "note": "Proves Eq. (8) Local-Global kernel formula on qubit registers."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel_gram_posSemidef": {
+              "coverage": "full",
+              "note": "Proves PSD Gram matrix for every finite sample."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.fullyQuantum_observable_eq": {
+              "coverage": "full",
+              "note": "Proves Eq. (10) fully quantum observable expectation identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_state_eq": {
+              "coverage": "full",
+              "note": "Proves Appendix G Eq. (41) enlarged (t+1)-qubit feature state."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_kernel_eq": {
+              "coverage": "full",
+              "note": "Proves Appendix G Eqs. (42)–(44) single-embedding realization of k_LG."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.angleKernel_eq_prod_cos_sq": {
+              "coverage": "full",
+              "note": "Proves Appendix A.1 and Eq. (11) cosine product fidelity kernel."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel_H1_iff": {
+              "coverage": "full",
+              "note": "Proves exact (H1) lattice equivalence for the cosine kernel for c ≠ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_translation_invariant": {
+              "coverage": "full",
+              "note": "Proves Appendix A.2 translation invariance for commuting Hamiltonians."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_F3_sufficient": {
+              "coverage": "restricted",
+              "note": "Proves the valid lattice sufficiency direction of Appendix A.2 (converse refuted by e001)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C1_finite_shifts": {
+              "coverage": "full",
+              "note": "Proves Lemma C.1 finite lattice shift decomposition."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C2_quadratic_min_and_cover": {
+              "coverage": "full",
+              "note": "Proves Lemma C.2 quadratic minimization and √2 δ ball cover."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C3_slice_measure_bound": {
+              "coverage": "full",
+              "note": "Proves Lemma C.3 Lebesgue/Hölder L^p slice measure bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C4_product_measure_bound": {
+              "coverage": "full",
+              "note": "Proves Lemma C.4 product-measure bound via Tonelli/Fubini."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_iid_union_bound": {
+              "coverage": "full",
+              "note": "Proves Lemma C.5 i.i.d. Measure.pi union bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_E1_ambient_repaired": {
+              "coverage": "equivalent",
+              "note": "Proves repaired Lemma E.1 on ambient neighborhoods S_amb(δ) for all c ≠ 0 (original X² restriction refuted by e002)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow_quadratic_and_op_bound": {
+              "coverage": "full",
+              "note": "Proves Appendix D operator-norm and quadratic-form bounds for E(q)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikySmoothGram_posDef_and_interpolation": {
+              "coverage": "full",
+              "note": "Proves Weyl lower bound, strict PD, exact interpolation, inverse and resolvent perturbation bounds."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.error_decomposition_and_good_event_bounds": {
+              "coverage": "full",
+              "note": "Proves Eqs. (12), (21)–(28) pointwise and L²(μ) error decomposition on the good event."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.pow_le_rpow_of_log_rate": {
+              "coverage": "full",
+              "note": "Proves logarithmic-to-power decay conversion m^q ≤ n^{-c_α}."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_bounds_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves n m_n^{q_n}, B_{0,n}, B_{1,n}, B_{2,n} → 0 under Theorem D.1 rate hypotheses."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_consistency_union_bound": {
+              "coverage": "restricted",
+              "note": "Proves repaired union-bound consistency in probability parameterized by the base ridge event E_0 (Eq. (29) and multiplicative bound refuted by e004)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_3_2_cosine_rate_repaired": {
+              "coverage": "restricted",
+              "note": "Proves repaired Theorem 3.2 cosine rate instantiation for all c ≠ 0 (c = 0 degeneracy refuted by e003)."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Asymptotic separation probability P(Δ(X_n) > δ_n) → 1 (Lemma C.5), exponential off-spike kernel bound (Lemma E.1), convergence B_{0,n}, B_{1,n}, B_{2,n} → 0, consistency in probability (Theorem D.1), and cosine bandwidth scaling q_n ≥ C n^ξ ln n (Theorem 3.2).",
+      "boundary": "All asymptotic rate theorems are proved via Mathlib Filter.Tendsto (Lemmas C.3–C.5, repaired Lemma E.1, Theorem D.1 limits, repaired union-bound consistency, and repaired Theorem 3.2 for c ≠ 0). Capped at Grade B because c002 and c003 contain confirmed source counterexamples (e002, e003, e004) in the paper's boundary/base-ridge steps.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C3_slice_measure_bound": {
+              "coverage": "full",
+              "note": "Proves O(δ^{d/p'}) slice measure scaling via Hölder inequality."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C4_product_measure_bound": {
+              "coverage": "full",
+              "note": "Transfers O(δ^{d/p'}) scaling to product measure μ × μ."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_iid_union_bound": {
+              "coverage": "full",
+              "note": "Proves n(n-1)/2 pair union bound on Measure.pi."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_rate_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves collision probability → 0 and separation probability → 1 for δ_n = O(n^{-(2+α)/β})."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_E1_ambient_repaired": {
+              "coverage": "equivalent",
+              "note": "Proves exp(-2 c² δ² / π²) off-spike decay on ambient neighborhood S_amb(δ)."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.pow_le_rpow_of_log_rate": {
+              "coverage": "full",
+              "note": "Proves m^q ≤ n^{-c_α} from logarithmic bandwidth threshold."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_bounds_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves n m_n^{q_n}, B_{0,n}, B_{1,n}, B_{2,n} → 0 as n → ∞."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_consistency_union_bound": {
+              "coverage": "restricted",
+              "note": "Proves high-probability interpolation and L² risk convergence to 0 in probability under repaired union bound and base ridge event E_0."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_3_2_cosine_rate_repaired": {
+              "coverage": "restricted",
+              "note": "Proves cosine bandwidth threshold q_n ≥ C n^ξ ln n yields n^{2+α} δ_n^β → 0 and m̃_n^{q_n} ≤ n^{-C/2} for every c ≠ 0."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Fully quantum t = q s qubit circuit realization (Eq. (10)), hybrid s-qubit circuit with classical postprocessing (Section 3.3), and (t + 1)-qubit enlarged ancilla-controlled unitary embedding W(x) = I_2 ⊗ U(x) (Appendix G).",
+      "boundary": "All three circuit realizations in c001 are formalized directly over Qatlib unitary matrices, tensor-power registers, and MState density operators with exact value equivalence.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.fullyQuantum_observable_eq": {
+              "coverage": "full",
+              "note": "Realizes k_LG as expectation of O_LG on the t = q s qubit tensor-power inversion circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hybrid_vs_quantum_qubit_reduction": {
+              "coverage": "full",
+              "note": "Proves exact equivalence between the t = q s qubit circuit and the s-qubit hybrid evaluation circuit."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_state_eq": {
+              "coverage": "full",
+              "note": "Constructs the (t + 1)-qubit ancilla embedding state under W(x) = I_2 ⊗ U(x)."
+            },
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_kernel_eq": {
+              "coverage": "full",
+              "note": "Proves the (t + 1)-qubit single-embedding circuit recovers k_LG exactly."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Qubit-count comparison between the fully quantum t = q s qubit evaluation of k_LG and the hybrid s-qubit evaluation with classical postprocessing (Section 3.3).",
+      "boundary": "Exact qubit-count comparison (t = q s vs s, saving q' s = (q - 1) s qubits with strict reduction s < t whenever s ≥ 1 and q ≥ 2) is proved alongside exact value equivalence.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hybrid_vs_quantum_qubit_reduction": {
+              "coverage": "full",
+              "note": "Proves exact value equality between q s qubits and s qubits, s ≤ t, t - s = (q - 1) s, and strict qubit reduction s < t for s ≥ 1, q ≥ 2."
+            }
+          }
+        }
+      }
+    }
+  }
+}

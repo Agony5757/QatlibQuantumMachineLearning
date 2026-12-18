@@ -1,0 +1,334 @@
+{
+  "track": "D01",
+  "arxiv_id": "2503.17020v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2503.17020v2",
+    "version": "v2",
+    "sha256": "afe5a4de54459e7a1fd78f4b708ffa8a99d3b46dda78caf5c923809db73d2766"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1–3.3, Definition 3.1, Eqs. (4)–(10), pp. 3–5; Appendix G, Eqs. (37)–(44), pp. 17–18",
+      "statement": "For a t-qubit encoding unitary U(x) with local initial state ρ_init^L = L_s ⊗ (2^{-(t-s)} I_{t-s}) and global pure initial state ρ_init^G = G_t, the Local-Global kernel k_LG(x, z) = λ_L k_L(x, z) + λ_G k_G(x, z) satisfies k_L(x, z) = 2^{-(t-s)} Tr(σ̃_{x,z} L_s). Under separable global encoding U(x) = V_s(x)^{⊗ q} (t = q s) and L_s = |0^s⟩⟨0^s|, k_L(x, z) = 2^{-(t-s)} k_B(x, z), k_G(x, z) = k_B(x, z)^q, and k_LG(x, z) = λ̃_L k_B(x, z) + λ_G k_B(x, z)^q = Tr(σ̃_{x,z}^{⊗ q} O_LG) on t = q s qubits, while hybrid classical postprocessing evaluates k_B on s qubits and classically forms k_LG, reducing qubit count from t = q s to s. On t + 1 qubits with W(x) = I_2 ⊗ U(x) and √λ_L + √λ_G = 1, ρ_init^{LG} = √λ_L |0⟩⟨0| ⊗ ρ_init^L + √λ_G |1⟩⟨1| ⊗ ρ_init^G realizes k_LG as a single unitary embedding kernel Tr(ρ_x^{LG} ρ_z^{LG}).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem localKernel_eq_partialTrace : ∀ {ι : Type u_1} {dL : Type u_2} {dR : Type u_3} [inst : Fintype dL] [inst_1 : Fintype dR] [inst_2 : DecidableEq dL]\n  [inst_3 : DecidableEq dR] [inst_4 : Nonempty dR] (U : ι → Matrix (dL × dR) (dL × dR) ℂ)\n  (hU : ∀ (x : ι), U x ∈ 𝐔[dL × dR]) (L : MState dL) (x z : ι),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel U hU L x z =\n    (↑(Fintype.card dR))⁻¹ *\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n        ↑(QatlibQuantumMachineLearning.Papers.LocalGlobQK26.inversionLocalState U hU L x z).traceRight ↑L",
+          "note": "Eq. (6) general finite-register form: local kernel equals |dR|^{-1} Tr(Tr_R(U(z)† U(x) (L ⊗ I/dR) U(x)† U(z)) L)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace_reg",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem localKernel_eq_partialTrace_reg : ∀ {ι : Type u_1} {s r : ℕ}\n  (U :\n    ι →\n      Matrix (Qatlib.Foundations.PureStateMath.Reg s × Qatlib.Foundations.PureStateMath.Reg r)\n        (Qatlib.Foundations.PureStateMath.Reg s × Qatlib.Foundations.PureStateMath.Reg r) ℂ)\n  (hU : ∀ (x : ι), U x ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg s × Qatlib.Foundations.PureStateMath.Reg r])\n  (L : MState (Qatlib.Foundations.PureStateMath.Reg s)) (x z : ι),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel U hU L x z =\n    (2 ^ r)⁻¹ *\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n        ↑(QatlibQuantumMachineLearning.Papers.LocalGlobQK26.inversionLocalState U hU L x z).traceRight ↑L",
+          "note": "Eq. (6) qubit-register instantiation on Reg s × Reg r with 2^{-r} scaling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_pure_eq_fidelity",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem baseKernel_pure_eq_fidelity : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] (V : ι → Matrix d d ℂ)\n  (hV : ∀ (x : ι), V x ∈ 𝐔[d]) (ψ : Ket d) (x z : ι),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV (MState.pure ψ) x z =\n    ‖star ((V z).mulVec ⇑ψ) ⬝ᵥ (V x).mulVec ⇑ψ‖ ^ 2",
+          "note": "Eq. (7): for pure initial state |ψ⟩⟨ψ|, baseKernel equals |⟨ψ|V(z)†V(x)|ψ⟩|²."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_bounds_and_pure_diag",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem baseKernel_bounds_and_pure_diag : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] (V : ι → Matrix d d ℂ)\n  (hV : ∀ (x : ι), V x ∈ 𝐔[d]) (L : MState d),\n  (∀ (x z : ι),\n      0 ≤ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z ∧\n        QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z ≤ 1) ∧\n    ∀ (ψ : Ket d) (x : ι), QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV (MState.pure ψ) x x = 1",
+          "note": "Base quantum kernel lies in [0, 1] and equals 1 on the diagonal for pure initial states."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localKernel_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem separable_localKernel_eq : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] [inst_2 : Nonempty d] (q' : ℕ)\n  (V : ι → Matrix d d ℂ) (hV : ∀ (x : ι), V x ∈ 𝐔[d]) (L : MState d) (x z : ι),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separableUnitary q' V) ⋯ L x z =\n    (↑(Fintype.card d) ^ q')⁻¹ * QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z",
+          "note": "Eq. (8) local part: under V(x)^{⊗(q'+1)}, k_L(x, z) = |d|^{-q'} k_B(x, z)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_globalKernel_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem separable_globalKernel_eq : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] (q' : ℕ) (V : ι → Matrix d d ℂ)\n  (hV : ∀ (x : ι), V x ∈ 𝐔[d]) (L : MState d) (x z : ι),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.globalKernel\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separableUnitary q' V) ⋯\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separableGlobalInit q' L) x z =\n    QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z ^ (q' + 1)",
+          "note": "Eq. (8) global part: under V(x)^{⊗(q'+1)}, k_G(x, z) = k_B(x, z)^{q'+1}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localGlobalKernel_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem separable_localGlobalKernel_eq : ∀ {ι : Type u_1} {s : ℕ} (q' : ℕ) (wL wG : ℝ)\n  (V : ι → Matrix (Qatlib.Foundations.PureStateMath.Reg s) (Qatlib.Foundations.PureStateMath.Reg s) ℂ)\n  (hV : ∀ (x : ι), V x ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg s])\n  (L : MState (Qatlib.Foundations.PureStateMath.Reg s)) (x z : ι),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel wL wG\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separableUnitary q' V) ⋯ L\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separableGlobalInit q' L) x z =\n    wL / 2 ^ (q' * s) * QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z +\n      wG * QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z ^ (q' + 1)",
+          "note": "Eq. (8) qubit-register Local-Global kernel: k_LG = (λ_L / 2^{q' s}) k_B + λ_G k_B^{q'+1}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem localGlobalKernel_gram_posSemidef : ∀ {ι : Type u_1} {dL : Type u_2} {dR : Type u_3} {n : Type u_4} [inst : Fintype dL] [inst_1 : Fintype dR]\n  [inst_2 : DecidableEq dL] [inst_3 : DecidableEq dR] [inst_4 : Nonempty dR] [Finite n] {wL wG : ℝ},\n  0 ≤ wL →\n    0 ≤ wG →\n      ∀ (U : ι → Matrix (dL × dR) (dL × dR) ℂ) (hU : ∀ (x : ι), U x ∈ 𝐔[dL × dR]) (L : MState dL) (G : MState (dL × dR))\n        (X : n → ι),\n        (Matrix.of fun i j =>\n            QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel wL wG U hU L G (X i) (X j)).PosSemidef",
+          "note": "Positive semidefiniteness of every finite Gram matrix of the Local-Global kernel for nonnegative weights."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.fullyQuantum_observable_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem fullyQuantum_observable_eq : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] (q' : ℕ) (wtildeL wG : ℝ)\n  (V : ι → Matrix d d ℂ) (hV : ∀ (x : ι), V x ∈ 𝐔[d]) (L : MState d) (x z : ι),\n  have σ := QatlibQuantumMachineLearning.Papers.LocalGlobQK26.reducedBlockInversionState V hV L x z;\n  (σ ⊗ᴹ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.tensorPowState q' σ).exp_val\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalObservable q' wtildeL wG L) =\n    wtildeL * QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z +\n      wG * QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel V hV L x z ^ (q' + 1)",
+          "note": "Eq. (10): fully quantum t = q s qubit expectation Tr(σ̃_{x,z}^{⊗ q} O_LG) equals λ̃_L k_B + λ_G k_B^q."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hybrid_vs_quantum_qubit_reduction",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem hybrid_vs_quantum_qubit_reduction : ∀ {ι : Type u_1} {s : ℕ} (q' : ℕ) (wtildeL wG : ℝ)\n  (V : ι → Matrix (Qatlib.Foundations.PureStateMath.Reg s) (Qatlib.Foundations.PureStateMath.Reg s) ℂ)\n  (hV : ∀ (x : ι), V x ∈ 𝐔[Qatlib.Foundations.PureStateMath.Reg s])\n  (L : MState (Qatlib.Foundations.PureStateMath.Reg s)) (x z : ι),\n  have q := q' + 1;\n  have t := q * s;\n  have σ := QatlibQuantumMachineLearning.Papers.LocalGlobQK26.reducedBlockInversionState V hV L x z;\n  have hybridVal := wtildeL * σ.exp_val ↑L + wG * σ.exp_val ↑L ^ q;\n  (σ ⊗ᴹ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.tensorPowState q' σ).exp_val\n        (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalObservable q' wtildeL wG L) =\n      hybridVal ∧\n    s ≤ t ∧ t - s = q' * s ∧ (1 ≤ s → 1 ≤ q' → s < t)",
+          "note": "Section 3.3: exact value equivalence between fully quantum t = q s qubit circuit and hybrid s-qubit circuit with classical postprocessing, proving qubit reduction t - s = q' s."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_state_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem enlarged_embedding_state_eq : ∀ {ι : Type u_1} {d : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d] (wL wG : ℝ) (hwL : 0 ≤ wL) (hwG : 0 ≤ wG)\n  (hsum : √wL + √wG = 1) (U : ι → Matrix d d ℂ) (hU : ∀ (x : ι), U x ∈ 𝐔[d]) (ρL ρG : MState d) (x : ι),\n  (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlargedFeatureState wL wG hwL hwG hsum U hU ρL ρG x).m =\n    ↑√wL •\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMachineLearning.Papers.LocalGlobQK26.ket0Proj\n          (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.unitaryEncode (U x) ⋯ ρL).m +\n      ↑√wG •\n        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QatlibQuantumMachineLearning.Papers.LocalGlobQK26.ket1Proj\n          (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.unitaryEncode (U x) ⋯ ρG).m",
+          "note": "Appendix G Eq. (41): block-diagonal feature state on t + 1 qubits under W(x) = I_2 ⊗ U(x)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_kernel_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.KernelConstruction",
+          "statement": "theorem enlarged_embedding_kernel_eq : ∀ {ι : Type u_1} {dL : Type u_2} {dR : Type u_3} [inst : Fintype dL] [inst_1 : Fintype dR] [inst_2 : DecidableEq dL]\n  [inst_3 : DecidableEq dR] [inst_4 : Nonempty dR] (wL wG : ℝ) (hwL : 0 ≤ wL) (hwG : 0 ≤ wG) (hsum : √wL + √wG = 1)\n  (U : ι → Matrix (dL × dR) (dL × dR) ℂ) (hU : ∀ (x : ι), U x ∈ 𝐔[dL × dR]) (L : MState dL) (G : MState (dL × dR))\n  (x z : ι),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n      ↑(QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlargedFeatureState wL wG hwL hwG hsum U hU\n          (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localInitState L) G x)\n      ↑(QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlargedFeatureState wL wG hwL hwG hsum U hU\n          (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localInitState L) G z) =\n    QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel wL wG U hU L G x z",
+          "note": "Appendix G Eqs. (42)–(44): trace overlap of enlarged (t + 1)-qubit feature states equals k_LG(x, z)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.4, Eq. (11), p. 5; Appendix A.1–A.2, pp. 10–11; Appendix C, Lemmas C.1–C.5, pp. 12–14; Appendix E, Lemma E.1, p. 16",
+      "statement": "Single-qubit R_X angle encoding yields the periodic translation-invariant cosine fidelity kernel k_B(x, z) = ∏_{j=1}^d cos²(c(x_j - z_j)/2), and commuting-Hamiltonian encodings U(x) = exp(-i ∑_j x_j H_j) under (F1)–(F3) are claimed to yield translation-invariant periodic kernels satisfying (H1): k(x, z) = 1 ⟺ x - z ∈ τ ⊙ ℤ^d. For bounded X ⊂ ℝ^d with L¹ ∩ Lᵖ (p > 1) density g, the spike set Z decomposes into finitely many lattice shifts (Lemma C.1), S(δ) is covered by balls of radius √2 δ around those shifts (Lemma C.2), yielding μ{x : (x, z) ∈ S(δ)} = O(δ^{d/p'}) (Lemma C.3), (μ×μ)(S(δ)) = O(δ^{d/p'}) (Lemma C.4), and P(Δ(X_n) > δ_n) → 1 for δ_n = O(n^{-(2+α)p'/d}) (Lemma C.5). For the cosine kernel (c = 1), Lemma E.1 states m(δ) = sup_{(x,z) ∈ S(δ)^c} k(x, z) ≤ exp(-2 δ² / π²).",
+      "status": "partial",
+      "gap": "Confirmed source counterexamples e001 (Appendix A.2) and e002 (Lemma E.1 on X = (0, 2π)) prevent literal full claim; all valid results and repaired ambient Lemma E.1 are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.angleKernel_eq_prod_cos_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem angleKernel_eq_prod_cos_sq : ∀ {d : ℕ} (c : ℝ) (x z : EuclideanSpace ℝ (Fin d)),\n  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.angleUnitary c) ⋯\n      (MState.pure (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.ketZero d)) x z =\n    QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel c x z",
+          "note": "Appendix A.1 & Eq. (11): R_X angle encoding on |0^d⟩ yields cosineKernel c x z = ∏_j cos²(c(x_j - z_j)/2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel_H1_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem cosineKernel_H1_iff : ∀ {d : ℕ} {c : ℝ},\n  c ≠ 0 →\n    ∀ (x z : EuclideanSpace ℝ (Fin d)),\n      (0 ≤ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel c x z ∧\n          QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel c x z ≤ 1) ∧\n        (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel c x z = 1 ↔\n          ∃ a, x - z = QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hadamardMul (fun x => 2 * Real.pi / |c|) a)",
+          "note": "Exact characterization of (H1) for the cosine kernel: k_B(x, z) = 1 iff x - z ∈ (2π/|c|) ⊙ ℤ^d for c ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_translation_invariant",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem commutingHamiltonian_translation_invariant : ∀ {d : ℕ} {m : Type u_1} [inst : Fintype m] [inst_1 : DecidableEq m] (H : Fin d → Matrix m m ℂ)\n  (hHerm : ∀ (j : Fin d), (H j).conjTranspose = H j),\n  (∀ (j k : Fin d), Commute (H j) (H k)) →\n    ∀ (ψ : Ket m) (x z : EuclideanSpace ℝ (Fin d)),\n      (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary H z).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary H x =\n          QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary H (x - z) ∧\n        QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel\n            (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary H) ⋯ (MState.pure ψ) x z =\n          ‖star ⇑ψ ⬝ᵥ (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary H (x - z)).mulVec ⇑ψ‖ ^ 2",
+          "note": "Appendix A.2: commuting Hermitian Hamiltonians yield translation-invariant fidelity kernels k(x, z) = |⟨ψ|U(x - z)|ψ⟩|²."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_F3_sufficient",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem commutingHamiltonian_F3_sufficient : ∀ {d : ℕ} {m : Type u_1} [inst : Fintype m] [inst_1 : DecidableEq m] (H : Fin d → Matrix m m ℂ)\n  (hHerm : ∀ (j : Fin d), (H j).conjTranspose = H j),\n  (∀ (j k : Fin d), Commute (H j) (H k)) →\n    ∀ (ψ : Ket m) (τ : Fin d → ℝ),\n      (∀ (j : Fin d),\n          ∃ θ, (NormedSpace.exp ((-Complex.I * ↑(τ j)) • H j)).mulVec ⇑ψ = Complex.exp (-Complex.I * ↑θ) • ⇑ψ) →\n        ∀ (x z : EuclideanSpace ℝ (Fin d)) (a : Fin d → ℤ),\n          x - z = QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hadamardMul τ a →\n            QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel\n                (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary H) ⋯ (MState.pure ψ) x z =\n              1",
+          "note": "Appendix A.2: (F1)–(F3) suffice for the lattice sufficiency direction x - z ∈ τ ⊙ ℤ^d ⇒ k(x, z) = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C1_finite_shifts",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_C1_finite_shifts : ∀ {d : ℕ} (X : Set (EuclideanSpace ℝ (Fin d))) (τ : Fin d → ℝ),\n  (∀ (j : Fin d), 0 < τ j) →\n    ∀ (R : ℝ),\n      (∀ x ∈ X, ‖x‖ ≤ R) →\n        (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.activeShifts X τ).Finite ∧\n          (X.Nonempty → 0 ∈ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.activeShifts X τ) ∧\n            QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikeSet X τ =\n              ⋃ a ∈ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.activeShifts X τ,\n                {p | p.1 ∈ X ∧ p.2 ∈ X ∧ p.1 - p.2 = QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hadamardMul τ a}",
+          "note": "Appendix C Lemma C.1: boundedness of X implies activeShifts X τ is finite, contains 0, and partitions spikeSet X τ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C2_quadratic_min_and_cover",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_C2_quadratic_min_and_cover : ∀ {d : ℕ} (X : Set (EuclideanSpace ℝ (Fin d))) (τ : Fin d → ℝ),\n  (∀ (j : Fin d), 0 < τ j) →\n    ∀ (R : ℝ),\n      (∀ x ∈ X, ‖x‖ ≤ R) →\n        ∀ (δ : ℝ),\n          (∀ (x z v w : EuclideanSpace ℝ (Fin d)), 1 / 2 * ‖x - z - v‖ ^ 2 ≤ ‖x - w‖ ^ 2 + ‖z - (w - v)‖ ^ 2) ∧\n            (∀ (x z v : EuclideanSpace ℝ (Fin d)),\n                have wStar := (1 / 2) • (x + z + v);\n                ‖x - wStar‖ ^ 2 + ‖z - (wStar - v)‖ ^ 2 = 1 / 2 * ‖x - z - v‖ ^ 2) ∧\n              QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikeNeighborhood X τ δ ⊆\n                  ⋃ a ∈ QatlibQuantumMachineLearning.Papers.LocalGlobQK26.activeShifts X τ,\n                    {p |\n                      p.1 ∈ X ∧\n                        p.2 ∈ X ∧\n                          ‖p.1 - p.2 - QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hadamardMul τ a‖ ≤ √2 * δ} ∧\n                (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.ambientShifts X τ δ).Finite",
+          "note": "Appendix C Lemma C.2: exact quadratic minimization (1/2)‖x - z - v‖² and √2 δ ball cover of spikeNeighborhood."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C3_slice_measure_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_C3_slice_measure_bound : ∀ {d : ℕ},\n  1 ≤ d →\n    ∀ (g : EuclideanSpace ℝ (Fin d) → ℝ),\n      Measurable g →\n        ∀ (p q : ℝ),\n          p.HolderConjugate q →\n            ∀ (τ : Fin d → ℝ) (A : Finset (Fin d → ℤ)) (z : EuclideanSpace ℝ (Fin d)) {δ : ℝ},\n              0 ≤ δ →\n                have μ := MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (g x);\n                have LpNorm := (∫⁻ (x : EuclideanSpace ℝ (Fin d)), ENNReal.ofReal (g x) ^ p) ^ (1 / p);\n                μ\n                    (⋃ a ∈ A,\n                      Metric.closedBall (z + QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hadamardMul τ a)\n                        (√2 * δ)) ≤\n                  ↑A.card * LpNorm *\n                      ENNReal.ofReal (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.unitBallVol d * √2 ^ d) ^\n                        (1 / q) *\n                    ENNReal.ofReal δ ^ (↑d / q)",
+          "note": "Appendix C Lemma C.3: Hölder-inequality L^p slice measure bound |A| ‖g‖_{L^p} (v_d (√2)^d)^{1/q} δ^{d/q}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C4_product_measure_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_C4_product_measure_bound : ∀ {E : Type u_1} [inst : MeasurableSpace E] (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ]\n  (S : Set (E × E)), MeasurableSet S → ∀ (B : ENNReal), (∀ (z : E), μ {x | (x, z) ∈ S} ≤ B) → (μ.prod μ) S ≤ B",
+          "note": "Appendix C Lemma C.4: Tonelli/Fubini transfer of uniform slice bound to product probability measure (μ × μ)(S)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_iid_union_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_C5_iid_union_bound : ∀ {E : Type u_1} [inst : MeasurableSpace E] (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ] (n : ℕ)\n  (S : Set (E × E)),\n  MeasurableSet S →\n    (MeasureTheory.Measure.pi fun x => μ) {X | ∃ i j, i < j ∧ (X i, X j) ∈ S} ≤ ↑(n * (n - 1) / 2) * (μ.prod μ) S",
+          "note": "Appendix C Lemma C.5: i.i.d. Measure.pi union bound over n(n - 1)/2 unordered sample pairs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_rate_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_C5_rate_tendsto_zero : ∀ {Cμ C' β α : ℝ},\n  0 ≤ Cμ →\n    0 ≤ C' →\n      0 < β →\n        0 < α →\n          ∀ (δ P : ℕ → ℝ),\n            (∀ (n : ℕ), 0 ≤ P n) →\n              (∀ (n : ℕ), P n ≤ ↑(n * (n - 1) / 2) * Cμ * δ n ^ β) →\n                (∀ (n : ℕ), 0 ≤ δ n) →\n                  (∀ n ≥ 1, δ n ≤ C' * ↑n ^ (-(2 + α) / β)) →\n                    Filter.Tendsto P Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun n => 1 - P n) Filter.atTop (nhds 1)",
+          "note": "Appendix C Lemma C.5 asymptotics: for δ_n ≤ C' n^{-(2+α)/β}, collision probability → 0 and separation probability → 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_E1_ambient_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.SpikeGeometry",
+          "statement": "theorem lemma_E1_ambient_repaired : ∀ {d : ℕ} {c : ℝ},\n  c ≠ 0 →\n    ∀ {δ : ℝ},\n      0 ≤ δ →\n        ∀ (x z : EuclideanSpace ℝ (Fin d)),\n          (∀ (a : Fin d → ℤ),\n              √2 * δ ≤\n                ‖x - z -\n                    QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hadamardMul (fun x => 2 * Real.pi / |c|) a‖) →\n            QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel c x z ≤\n              Real.exp (-2 * c ^ 2 * δ ^ 2 / Real.pi ^ 2)",
+          "note": "Repaired Appendix E Lemma E.1: outside ambient lattice neighborhood S_amb(δ), cosineKernel c x z ≤ exp(-2 c² δ² / π²) for all c ≠ 0."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.4, Theorem 3.2, Eq. (12), pp. 5–6; Appendix D, Theorem D.1, Eqs. (19)–(32), pp. 14–16; Appendix E, p. 16",
+      "statement": "For periodic quantum fidelity kernels satisfying (H1) and the Lᵖ density and rate hypotheses (δ_n = o(n^{-(2+α)/β}), ρ_n n^{α_0} → 0, ρ_n n → ∞, q_n ≥ c_α log n / (-log m(δ_n)) with c_α > (6+α)/2), the Local-Global ridgeless estimator f̂_{ρ_n,q_n,n} trained on k + ρ_n k^{q_n} has strictly positive-definite Gram matrix K_{ρ_n,q_n} and interpolates the training data with high probability, satisfies the error decomposition E_x[(f̂_{ρ_n,q_n,n}(x) - f^*(x))²] ≤ A_{0,n} + A_{1,n} + A_{2,n} ≤ B_{0,n} + B_{1,n} + B_{2,n} with B_{i,n} → 0 (Theorem D.1), and is consistent in probability; for the cosine kernel (Eq. (11)), Theorem 3.2 instantiates this with q_n ≥ C n^ξ ln n (C > 6+α, ξ > 2(2+α)p/(d(p-1))).",
+      "status": "partial",
+      "gap": "Confirmed source counterexamples e003 (Theorem 3.2 at c = 0) and e004 (Eq. (29) 1-qubit counterexample, dependent-event product failure, Eq. (32) extraneous n²) prevent literal full claim; matrix perturbation, error decomposition, asymptotics, repaired union-bound Theorem D.1, and repaired Theorem 3.2 for c ≠ 0 are proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow_quadratic_and_op_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem offDiagPow_quadratic_and_op_bound : ∀ {n : ℕ} (K : Matrix (Fin n) (Fin n) ℝ) (q : ℕ) {m : ℝ},\n  0 ≤ m →\n    (∀ (i j : Fin n), i ≠ j → |K i j| ≤ m) →\n      ∀ (v : Fin n → ℝ),\n        (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow K q).mulVec v ⬝ᵥ\n              (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow K q).mulVec v ≤\n            (↑n * m ^ q) ^ 2 * v ⬝ᵥ v ∧\n          |v ⬝ᵥ (QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow K q).mulVec v| ≤ ↑n * m ^ q * v ⬝ᵥ v",
+          "note": "Appendix D: operator-norm and quadratic-form bounds ‖E(q)‖_op ≤ n m^q for the off-diagonal Hadamard-power perturbation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikySmoothGram_posDef_and_interpolation",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem spikySmoothGram_posDef_and_interpolation : ∀ {n : ℕ} (K : Matrix (Fin n) (Fin n) ℝ),\n  K.PosSemidef →\n    (∀ (i : Fin n), K i i = 1) →\n      (∀ (i j : Fin n), 0 ≤ K i j) →\n        ∀ {ρ m : ℝ},\n          0 < ρ →\n            0 ≤ m →\n              ∀ (q : ℕ),\n                (∀ (i j : Fin n), i ≠ j → K i j ≤ m) →\n                  ↑n * m ^ q < 1 →\n                    have B := QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikySmoothGram K ρ q;\n                    have A := K + ρ • 1;\n                    B = A + ρ • QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow K q ∧\n                      (∀ (v : Fin n → ℝ), ρ * (1 - ↑n * m ^ q) * v ⬝ᵥ v ≤ v ⬝ᵥ B.mulVec v) ∧\n                        B.PosDef ∧\n                          A.PosDef ∧\n                            (∀ (Y : Fin n → ℝ), B.mulVec (B⁻¹.mulVec Y) = Y) ∧\n                              (∀ (v : Fin n → ℝ),\n                                  B⁻¹.mulVec v ⬝ᵥ B⁻¹.mulVec v ≤ (1 / (ρ * (1 - ↑n * m ^ q))) ^ 2 * v ⬝ᵥ v) ∧\n                                (∀ (v : Fin n → ℝ), A⁻¹.mulVec v ⬝ᵥ A⁻¹.mulVec v ≤ (1 / ρ) ^ 2 * v ⬝ᵥ v) ∧\n                                  ∀ (v : Fin n → ℝ),\n                                    (B⁻¹ - A⁻¹).mulVec v ⬝ᵥ (B⁻¹ - A⁻¹).mulVec v ≤\n                                      (↑n * m ^ q / (ρ * (1 - ↑n * m ^ q))) ^ 2 * v ⬝ᵥ v",
+          "note": "Appendix D: Weyl/Rayleigh lower bound, strict positive definiteness of K_{ρ,q} and K + ρ I, exact training interpolation, inverse operator-norm bounds, and exact resolvent difference bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.error_decomposition_and_good_event_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem error_decomposition_and_good_event_bounds : ∀ {E : Type u_1} [inst : MeasurableSpace E] (μ : MeasureTheory.Measure E) [MeasureTheory.IsProbabilityMeasure μ] {n : ℕ}\n  (k : E → E → ℝ) (X : Fin n → E) (Y : Fin n → ℝ) (fStar : E → ℝ) (ρ m δ Cy Cμ α β : ℝ) (q : ℕ),\n  (Matrix.of fun i j => k (X i) (X j)).PosSemidef →\n    (∀ (i : Fin n), k (X i) (X i) = 1) →\n      (∀ (i j : Fin n), 0 ≤ k (X i) (X j)) →\n        (∀ (i j : Fin n), i ≠ j → k (X i) (X j) ≤ m) →\n          0 < ρ →\n            0 ≤ m →\n              ↑n * m ^ q < 1 →\n                0 ≤ Cy →\n                  0 ≤ Cμ →\n                    0 ≤ δ →\n                      Y ⬝ᵥ Y ≤ Cy * ↑n ^ (1 + α) →\n                        1 ≤ n →\n                          have K := Matrix.of fun i j => k (X i) (X j);\n                          have A := K + ρ • 1;\n                          have B := QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikySmoothGram K ρ q;\n                          have kVec := fun x i => k x (X i);\n                          have kPowVec := fun x i => k x (X i) ^ q;\n                          have fRidge := fun x => kVec x ⬝ᵥ A⁻¹.mulVec Y;\n                          have fLG := fun x => (kVec x + ρ • kPowVec x) ⬝ᵥ B⁻¹.mulVec Y;\n                          (∀ (x : E),\n                              (fLG x - fStar x) ^ 2 ≤\n                                2 * (fRidge x - fStar x) ^ 2 +\n                                    4 * kVec x ⬝ᵥ kVec x * (B⁻¹ - A⁻¹).mulVec Y ⬝ᵥ (B⁻¹ - A⁻¹).mulVec Y +\n                                  4 * ρ ^ 2 * kPowVec x ⬝ᵥ kPowVec x * B⁻¹.mulVec Y ⬝ᵥ B⁻¹.mulVec Y) ∧\n                            ∀ (A0 : ℝ),\n                              MeasureTheory.Integrable (fun x => (fLG x - fStar x) ^ 2) μ →\n                                MeasureTheory.Integrable (fun x => (fRidge x - fStar x) ^ 2) μ →\n                                  MeasureTheory.Integrable (fun x => kVec x ⬝ᵥ kVec x) μ →\n                                    MeasureTheory.Integrable (fun x => kPowVec x ⬝ᵥ kPowVec x) μ →\n                                      2 * ∫ (x : E), (fRidge x - fStar x) ^ 2 ∂μ ≤ A0 →\n                                        ∫ (x : E), kVec x ⬝ᵥ kVec x ∂μ ≤ ↑n →\n                                          ∫ (x : E), kPowVec x ⬝ᵥ kPowVec x ∂μ ≤ ↑n * (Cμ * δ ^ β + m ^ (2 * q)) →\n                                            ∫ (x : E), (fLG x - fStar x) ^ 2 ∂μ ≤\n                                              A0 +\n                                                  QatlibQuantumMachineLearning.Papers.LocalGlobQK26.B1_bound Cy α n ρ m\n                                                    q +\n                                                QatlibQuantumMachineLearning.Papers.LocalGlobQK26.B2_bound Cy Cμ α β n δ\n                                                  m q",
+          "note": "Eqs. (12), (21)–(28): pointwise and L²(μ) error decomposition into A_{0,n}, B_{1,n}, B_{2,n} on the good event."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.pow_le_rpow_of_log_rate",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem pow_le_rpow_of_log_rate : ∀ {m cα : ℝ} {n q : ℕ}, 0 < m → m < 1 → 2 ≤ n → cα * Real.log ↑n / -Real.log m ≤ ↑q → m ^ q ≤ ↑n ^ (-cα)",
+          "note": "Theorem D.1 rate conversion: q ≥ c_α log n / (-log m) implies m^q ≤ n^{-c_α}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_bounds_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem theorem_D1_bounds_tendsto_zero : ∀ {σSq dimH fNormSq Cy Cμ α α₀ β cα : ℝ},\n  0 ≤ Cy →\n    0 ≤ Cμ →\n      0 < α →\n        0 < α₀ →\n          α₀ < 1 →\n            (6 + α) / 2 < cα →\n              ∀ (ρ δ m : ℕ → ℝ) (q : ℕ → ℕ),\n                (∀ (n : ℕ), 0 < ρ n) →\n                  (∀ (n : ℕ), 0 ≤ δ n) →\n                    (∀ (n : ℕ), 0 ≤ m n) →\n                      Filter.Tendsto (fun n => ρ n * ↑n ^ α₀) Filter.atTop (nhds 0) →\n                        Filter.Tendsto (fun n => ρ n * ↑n) Filter.atTop Filter.atTop →\n                          Filter.Tendsto (fun n => ↑n ^ (2 + α) * δ n ^ β) Filter.atTop (nhds 0) →\n                            (∀ n ≥ 2, m n ^ q n ≤ ↑n ^ (-cα)) →\n                              Filter.Tendsto (fun n => ↑n * m n ^ q n) Filter.atTop (nhds 0) ∧\n                                Filter.Tendsto\n                                    (fun n =>\n                                      QatlibQuantumMachineLearning.Papers.LocalGlobQK26.B0_bound σSq dimH fNormSq α₀ n\n                                        (ρ n))\n                                    Filter.atTop (nhds 0) ∧\n                                  Filter.Tendsto\n                                      (fun n =>\n                                        QatlibQuantumMachineLearning.Papers.LocalGlobQK26.B1_bound Cy α n (ρ n) (m n)\n                                          (q n))\n                                      Filter.atTop (nhds 0) ∧\n                                    Filter.Tendsto\n                                      (fun n =>\n                                        QatlibQuantumMachineLearning.Papers.LocalGlobQK26.B2_bound Cy Cμ α β n (δ n)\n                                          (m n) (q n))\n                                      Filter.atTop (nhds 0)",
+          "note": "Theorem D.1 asymptotics: n m_n^{q_n} → 0 and B_{0,n}, B_{1,n}, B_{2,n} → 0 under c_α > (6 + α)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_consistency_union_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem theorem_D1_consistency_union_bound : ∀ {Ω : ℕ → Type u_1} [inst : (n : ℕ) → MeasurableSpace (Ω n)] (P : (n : ℕ) → MeasureTheory.Measure (Ω n))\n  [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (P n)] {α α₀ : ℝ},\n  0 < α →\n    0 < α₀ →\n      ∀ (E0 E1 E2 Interp : (n : ℕ) → Set (Ω n)) (Err : (n : ℕ) → Ω n → ℝ) (B Psep : ℕ → ℝ),\n        Filter.Tendsto B Filter.atTop (nhds 0) →\n          Filter.Tendsto Psep Filter.atTop (nhds 0) →\n            (∀ n ≥ 1, ((P n) (E0 n)ᶜ).toReal ≤ ↑n ^ (-α₀)) →\n              (∀ n ≥ 1, ((P n) (E1 n)ᶜ).toReal ≤ ↑n ^ (-α)) →\n                (∀ (n : ℕ), ((P n) (E2 n)ᶜ).toReal ≤ Psep n) →\n                  (∀ (n : ℕ), E0 n ∩ E1 n ∩ E2 n ⊆ Interp n) →\n                    (∀ (n : ℕ), ∀ ω ∈ E0 n ∩ E1 n ∩ E2 n, Err n ω ≤ B n) →\n                      (∀ n ≥ 1, 1 - ↑n ^ (-α₀) - ↑n ^ (-α) - Psep n ≤ ((P n) (E0 n ∩ E1 n ∩ E2 n)ᶜᶜ).toReal) ∧\n                        Filter.Tendsto (fun n => ((P n) (E0 n ∩ E1 n ∩ E2 n)ᶜ).toReal) Filter.atTop (nhds 0) ∧\n                          ∀ ε > 0, Filter.Tendsto (fun n => ((P n) {ω | ε < Err n ω}).toReal) Filter.atTop (nhds 0)",
+          "note": "Repaired Theorem D.1: union-bound high-probability event 1 - n^{-α_0} - n^{-α} - P_n and consistency in probability."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_3_2_cosine_rate_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.BenignOverfitting",
+          "statement": "theorem theorem_3_2_cosine_rate_repaired : ∀ {c α p C ξ : ℝ} {d : ℕ},\n  c ≠ 0 →\n    0 < α →\n      1 ≤ d →\n        1 < p →\n          6 + α < C →\n            2 * (2 + α) * p / (↑d * (p - 1)) < ξ →\n              ∀ (q : ℕ → ℕ),\n                (∀ n ≥ 2, C * ↑n ^ ξ * Real.log ↑n ≤ ↑(q n)) →\n                  have β := ↑d * (p - 1) / p;\n                  have δ := fun n => Real.pi / (2 * |c|) * ↑n ^ (-ξ / 2);\n                  have mTilde := fun n => Real.exp (-2 * c ^ 2 * δ n ^ 2 / Real.pi ^ 2);\n                  (6 + α) / 2 < C / 2 ∧\n                    Filter.Tendsto (fun n => ↑n ^ (2 + α) * δ n ^ β) Filter.atTop (nhds 0) ∧\n                      (∀ n ≥ 1, 0 < mTilde n ∧ mTilde n < 1) ∧ ∀ n ≥ 2, mTilde n ^ q n ≤ ↑n ^ (-(C / 2))",
+          "note": "Repaired Theorem 3.2: for every c ≠ 0, choosing δ_n = (π/(2|c|)) n^{-ξ/2} cancels c² and yields m̃_n^{q_n} ≤ n^{-C/2} under q_n ≥ C n^ξ ln n."
+        }
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix A.2 claims commuting-Hamiltonian conditions (F1)–(F3) imply the exact lattice equivalence (H1), but for d ≥ 2 off-lattice cancellation yields k(x, z) = 1 outside τ ⊙ ℤ^d.",
+      "source": {
+        "locator": "Appendix A.2, conditions (F1)–(F3) and (H1), pp. 10–11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take m = 1 qubit, d = 2, H_0 = H_1 = (1/2) σ_X, and |ψ⟩ = |0⟩. Then (F1) holds (Hermitian commuting), (F2) holds (|0⟩ is not an eigenstate of (1/2) σ_X), and (F3) holds with minimal period τ_0 = τ_1 = 2π (exp(-i 2π H_j)|0⟩ = -|0⟩, and no 0 < t < 2π fixes |0⟩ up to phase). Yet for x = (1, -1) and z = (0, 0), x - z ∉ (2π ℤ)^2 while U(x - z) = exp(0) = I and k(x, z) = 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/SpikeGeometry.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e001_F1_F2_F3_not_implies_H1"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Restricting Z = {(x, z) ∈ X² : k(x, z) = 1} to X² causes Lemma E.1's off-spike supremum m(δ) = sup_{(x,z) ∈ S(δ)^c} k(x, z) to equal 1 on bounded open domains such as X = (0, 2π), refuting m(δ) ≤ exp(-2 δ² / π²) < 1.",
+      "source": {
+        "locator": "Appendix C definition of Z, S(δ) (p. 12) and Appendix E Lemma E.1 (p. 16)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For d = 1, c = 1, X = (0, 2π) (with uniform L¹ ∩ L^∞ density), the only lattice shift in X - X = (-2π, 2π) is a = 0, so Z = {(x, x) : x ∈ X}. Points x = ε and z = 2π - ε lie in X² \\ S(1) for small ε > 0 yet satisfy k(x, z) = cos²(π - ε) → 1, giving m(1) = 1 > exp(-2/π²). Replacing S(δ) by the ambient-lattice neighborhood S_amb(δ) repairs Lemma E.1 to m_amb(δ) ≤ exp(-2 c² δ² / π²) for all c ≠ 0 while preserving Lemmas C.3–C.5."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/SpikeGeometry.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e002_lemma_E1_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem 3.2 instantiates Eq. (11) without requiring c ≠ 0: at c = 0 the cosine kernel is identically 1, making K_{ρ,q} rank-1 and singular for all n ≥ 2 and preventing interpolation.",
+      "source": {
+        "locator": "Section 3.4, Eq. (11) and Theorem 3.2, pp. 5–6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At c = 0, cosineKernel 0 x z = 1 for all x, z, so K_{ρ,q} is the all-(1 + ρ) matrix annihilating e_0 - e_1 ≠ 0 for every n ≥ 2, and every kernel combination is constant and cannot interpolate any Y_0 ≠ Y_1. Once c ≠ 0 and ambient S_amb(δ) is used, choosing δ_n = (π/(2|c|)) n^{-ξ/2} cancels c² in m̃_n = exp(-2 c² δ_n² / π²) and recovers the printed rate q_n ≥ C n^ξ ln n."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/BenignOverfitting.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e003_theorem_3_2_c_zero_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix D Eq. (29) misapplies Bach (2024) Prop. 7.6 with λ = ρ_n instead of λ = ρ_n / n for the unscaled ridge estimator (K + ρ_n I)⁻¹ Y_n (and drops squaring on the 1 + R²/(λ n) factors); additionally Theorem D.1 multiplies dependent-event probabilities instead of using a union bound, and Eq. (32) adds an extraneous n² factor in the denominator.",
+      "source": {
+        "locator": "Appendix D, Theorem D.1 and Eqs. (20), (29)–(32), pp. 14–16",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On three 1-qubit pure states ψ₁ = (1,0), ψ₂ = (2499/2501, 100/2501), ψ₃ = (3/5, 4/5) (m = 1, p ≤ 4) with n = 10000, ρ = 1/2000 (n ρ = 5), σ = 1, f* = 0, and μ = (1 - 2/n)δ_{ψ₁} + (1/n)δ_{ψ₂} + (1/n)δ_{ψ₃}, the exact single-event variance lower bound (1 - 2/n)^{n-1} (1/n) ‖(K + ρ I)⁻¹ k(ψ₃, X)‖₂² > 6.25e-4 strictly exceeds Eq. (29)'s RHS (4/n)(1 + 1/(ρ n)) = 4.8e-4. Furthermore, Fin 4 events with P(E_0^c) = P(E_1^c) = 1/2, P(E_2^c) = 0 give P(E_0 ∩ E_1 ∩ E_2) = 0 < 1/4, refuting the multiplicative probability bound (repaired via union bound); and Eq. (32) differs from Eq. (21) by an extraneous n² denominator factor."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/BenignOverfitting.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e004_eq29_1qubit_counterexample"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/BenignOverfitting.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e004_product_vs_union_and_eq32_audit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "reviewed_commit": "d63cfe31d99a0cc216111cc95eb7251bfd4f619c"
+}

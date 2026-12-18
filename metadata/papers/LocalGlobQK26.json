@@ -1,0 +1,696 @@
+{
+  "id": "LocalGlobQK26",
+  "title": "Benign Overfitting with Quantum Kernels",
+  "authors": [
+    "Joachim Tomasi",
+    "Sandrine Anthoine",
+    "Hachem Kadri"
+  ],
+  "year": "2026",
+  "venue": "arXiv:2503.17020v2",
+  "arxiv_id": "2503.17020",
+  "doi": "10.48550/arXiv.2503.17020",
+  "cite_key": "LocalGlobQK26",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2503.17020v2",
+    "version": "v2",
+    "sha256": "afe5a4de54459e7a1fd78f4b708ffa8a99d3b46dda78caf5c923809db73d2766"
+  },
+  "summary": "Proposes Local–Global quantum kernels k_LG = λ_L k_L + λ_G k_G combining a smooth local kernel with a spiky global tensor-power kernel to achieve benign overfitting. This development proves the complete Local–Global kernel construction, separable tensor-power formula, PSD Gram property, fully quantum vs. hybrid qubit-count reduction (q s vs. s qubits), and (t + 1)-qubit enlarged embedding (c001, Grade A across math/circuit/resource); proves the R_X cosine kernel and (H1) equivalence, commuting-Hamiltonian translation invariance and (F3) sufficiency, measure-theoretic Lemmas C.1–C.5 via Lebesgue/Hölder/Measure.pi, and repaired Lemma E.1 on ambient lattice neighborhoods (c002, Grade B due to confirmed source counterexamples e001–e002); and proves spiky–smooth matrix perturbation, strict positive definiteness, exact interpolation, Eqs. (12)/(21)–(28) error decomposition, Theorem D.1 asymptotic bounds and repaired union-bound consistency, and repaired Theorem 3.2 cosine rates for all c ≠ 0 (c003, Grade B due to confirmed source counterexamples e003–e004 including an exact 1-qubit counterexample refuting Eq. (29)).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1–3.3, Definition 3.1, Eqs. (4)–(10), pp. 3–5; Appendix G, Eqs. (37)–(44), pp. 17–18",
+      "statement": "For a t-qubit encoding unitary U(x) with local initial state ρ_init^L = L_s ⊗ (2^{-(t-s)} I_{t-s}) and global pure initial state ρ_init^G = G_t, the Local-Global kernel k_LG(x, z) = λ_L k_L(x, z) + λ_G k_G(x, z) satisfies k_L(x, z) = 2^{-(t-s)} Tr(σ̃_{x,z} L_s). Under separable global encoding U(x) = V_s(x)^{⊗ q} (t = q s) and L_s = |0^s⟩⟨0^s|, k_L(x, z) = 2^{-(t-s)} k_B(x, z), k_G(x, z) = k_B(x, z)^q, and k_LG(x, z) = λ̃_L k_B(x, z) + λ_G k_B(x, z)^q = Tr(σ̃_{x,z}^{⊗ q} O_LG) on t = q s qubits, while hybrid classical postprocessing evaluates k_B on s qubits and classically forms k_LG, reducing qubit count from t = q s to s. On t + 1 qubits with W(x) = I_2 ⊗ U(x) and √λ_L + √λ_G = 1, ρ_init^{LG} = √λ_L |0⟩⟨0| ⊗ ρ_init^L + √λ_G |1⟩⟨1| ⊗ ρ_init^G realizes k_LG as a single unitary embedding kernel Tr(ρ_x^{LG} ρ_z^{LG}).",
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.4, Eq. (11), p. 5; Appendix A.1–A.2, pp. 10–11; Appendix C, Lemmas C.1–C.5, pp. 12–14; Appendix E, Lemma E.1, p. 16",
+      "statement": "Single-qubit R_X angle encoding yields the periodic translation-invariant cosine fidelity kernel k_B(x, z) = ∏_{j=1}^d cos²(c(x_j - z_j)/2), and commuting-Hamiltonian encodings U(x) = exp(-i ∑_j x_j H_j) under (F1)–(F3) are claimed to yield translation-invariant periodic kernels satisfying (H1): k(x, z) = 1 ⟺ x - z ∈ τ ⊙ ℤ^d. For bounded X ⊂ ℝ^d with L¹ ∩ Lᵖ (p > 1) density g, the spike set Z decomposes into finitely many lattice shifts (Lemma C.1), S(δ) is covered by balls of radius √2 δ around those shifts (Lemma C.2), yielding μ{x : (x, z) ∈ S(δ)} = O(δ^{d/p'}) (Lemma C.3), (μ×μ)(S(δ)) = O(δ^{d/p'}) (Lemma C.4), and P(Δ(X_n) > δ_n) → 1 for δ_n = O(n^{-(2+α)p'/d}) (Lemma C.5). For the cosine kernel (c = 1), Lemma E.1 states m(δ) = sup_{(x,z) ∈ S(δ)^c} k(x, z) ≤ exp(-2 δ² / π²).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 3.4, Theorem 3.2, Eq. (12), pp. 5–6; Appendix D, Theorem D.1, Eqs. (19)–(32), pp. 14–16; Appendix E, p. 16",
+      "statement": "For periodic quantum fidelity kernels satisfying (H1) and the Lᵖ density and rate hypotheses (δ_n = o(n^{-(2+α)/β}), ρ_n n^{α_0} → 0, ρ_n n → ∞, q_n ≥ c_α log n / (-log m(δ_n)) with c_α > (6+α)/2), the Local-Global ridgeless estimator f̂_{ρ_n,q_n,n} trained on k + ρ_n k^{q_n} has strictly positive-definite Gram matrix K_{ρ_n,q_n} and interpolates the training data with high probability, satisfies the error decomposition E_x[(f̂_{ρ_n,q_n,n}(x) - f^*(x))²] ≤ A_{0,n} + A_{1,n} + A_{2,n} ≤ B_{0,n} + B_{1,n} + B_{2,n} with B_{i,n} → 0 (Theorem D.1), and is consistent in probability; for the cosine kernel (Eq. (11)), Theorem 3.2 instantiates this with q_n ≥ C n^ξ ln n (C > 6+α, ξ > 2(2+α)p/(d(p-1))).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (6) general finite-register form: local kernel equals |dR|^{-1} Tr(Tr_R(U(z)† U(x) (L ⊗ I/dR) U(x)† U(z)) L)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace_reg",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (6) qubit-register instantiation on Reg s × Reg r with 2^{-r} scaling."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_pure_eq_fidelity",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (7): for pure initial state |ψ⟩⟨ψ|, baseKernel equals |⟨ψ|V(z)†V(x)|ψ⟩|²."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_bounds_and_pure_diag",
+      "claims": [
+        "c001"
+      ],
+      "note": "Base quantum kernel lies in [0, 1] and equals 1 on the diagonal for pure initial states."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localKernel_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8) local part: under V(x)^{⊗(q'+1)}, k_L(x, z) = |d|^{-q'} k_B(x, z)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_globalKernel_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8) global part: under V(x)^{⊗(q'+1)}, k_G(x, z) = k_B(x, z)^{q'+1}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localGlobalKernel_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8) qubit-register Local-Global kernel: k_LG = (λ_L / 2^{q' s}) k_B + λ_G k_B^{q'+1}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel_gram_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Positive semidefiniteness of every finite Gram matrix of the Local-Global kernel for nonnegative weights."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.fullyQuantum_observable_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (10): fully quantum t = q s qubit expectation Tr(σ̃_{x,z}^{⊗ q} O_LG) equals λ̃_L k_B + λ_G k_B^q."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hybrid_vs_quantum_qubit_reduction",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 3.3: exact value equivalence between fully quantum t = q s qubit circuit and hybrid s-qubit circuit with classical postprocessing, proving qubit reduction t - s = q' s."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_state_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix G Eq. (41): block-diagonal feature state on t + 1 qubits under W(x) = I_2 ⊗ U(x)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_kernel_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix G Eqs. (42)–(44): trace overlap of enlarged (t + 1)-qubit feature states equals k_LG(x, z)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.angleKernel_eq_prod_cos_sq",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A.1 & Eq. (11): R_X angle encoding on |0^d⟩ yields cosineKernel c x z = ∏_j cos²(c(x_j - z_j)/2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel_H1_iff",
+      "claims": [
+        "c002"
+      ],
+      "note": "Exact characterization of (H1) for the cosine kernel: k_B(x, z) = 1 iff x - z ∈ (2π/|c|) ⊙ ℤ^d for c ≠ 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_translation_invariant",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A.2: commuting Hermitian Hamiltonians yield translation-invariant fidelity kernels k(x, z) = |⟨ψ|U(x - z)|ψ⟩|²."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_F3_sufficient",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A.2: (F1)–(F3) suffice for the lattice sufficiency direction x - z ∈ τ ⊙ ℤ^d ⇒ k(x, z) = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C1_finite_shifts",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix C Lemma C.1: boundedness of X implies activeShifts X τ is finite, contains 0, and partitions spikeSet X τ."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C2_quadratic_min_and_cover",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix C Lemma C.2: exact quadratic minimization (1/2)‖x - z - v‖² and √2 δ ball cover of spikeNeighborhood."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C3_slice_measure_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix C Lemma C.3: Hölder-inequality L^p slice measure bound |A| ‖g‖_{L^p} (v_d (√2)^d)^{1/q} δ^{d/q}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C4_product_measure_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix C Lemma C.4: Tonelli/Fubini transfer of uniform slice bound to product probability measure (μ × μ)(S)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_iid_union_bound",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix C Lemma C.5: i.i.d. Measure.pi union bound over n(n - 1)/2 unordered sample pairs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_rate_tendsto_zero",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix C Lemma C.5 asymptotics: for δ_n ≤ C' n^{-(2+α)/β}, collision probability → 0 and separation probability → 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_E1_ambient_repaired",
+      "claims": [
+        "c002"
+      ],
+      "note": "Repaired Appendix E Lemma E.1: outside ambient lattice neighborhood S_amb(δ), cosineKernel c x z ≤ exp(-2 c² δ² / π²) for all c ≠ 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow_quadratic_and_op_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D: operator-norm and quadratic-form bounds ‖E(q)‖_op ≤ n m^q for the off-diagonal Hadamard-power perturbation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikySmoothGram_posDef_and_interpolation",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D: Weyl/Rayleigh lower bound, strict positive definiteness of K_{ρ,q} and K + ρ I, exact training interpolation, inverse operator-norm bounds, and exact resolvent difference bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.error_decomposition_and_good_event_bounds",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (12), (21)–(28): pointwise and L²(μ) error decomposition into A_{0,n}, B_{1,n}, B_{2,n} on the good event."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.pow_le_rpow_of_log_rate",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem D.1 rate conversion: q ≥ c_α log n / (-log m) implies m^q ≤ n^{-c_α}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_bounds_tendsto_zero",
+      "claims": [
+        "c003"
+      ],
+      "note": "Theorem D.1 asymptotics: n m_n^{q_n} → 0 and B_{0,n}, B_{1,n}, B_{2,n} → 0 under c_α > (6 + α)/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_consistency_union_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Theorem D.1: union-bound high-probability event 1 - n^{-α_0} - n^{-α} - P_n and consistency in probability."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_3_2_cosine_rate_repaired",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Theorem 3.2: for every c ≠ 0, choosing δ_n = (π/(2|c|)) n^{-ξ/2} cancels c² and yields m̃_n^{q_n} ≤ n^{-C/2} under q_n ≥ C n^ξ ln n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separableUnitary_mem",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Unitarity of tensor-power separable encoding circuits V(x)^{⊗(q'+1)}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.angleUnitary_mem",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Unitarity of tensor-product R_X angle-encoding circuits."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hamiltonianUnitary_mem",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Unitarity of commuting-Hamiltonian encoding circuits exp(-i ∑_j x_j H_j)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e001_F1_F2_F3_not_implies_H1",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample proving erratum e001: (F1)–(F3) do not imply (H1) for d = 2 with H_0 = H_1 = (1/2) σ_X."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e002_lemma_E1_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample proving erratum e002: on X = (0, 2π), restricting Z to X² yields m(1) = 1 > exp(-2/π²)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e003_theorem_3_2_c_zero_counterexample",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Counterexample proving erratum e003: at c = 0, K_{ρ,q} is rank-1 and singular for all n ≥ 2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e004_eq29_1qubit_counterexample",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "1-qubit 3-state counterexample proving erratum e004: Eq. (29) fails for the paper's unscaled ridge estimator (K + ρ I)⁻¹ Y."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e004_product_vs_union_and_eq32_audit",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Erratum e004 audit: dependent-event counterexample on Fin 4 refuting the multiplicative probability bound, plus Eq. (32) extraneous n² denominator check."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Unitarity membership certificates for separable tensor-power, R_X angle-encoding, and commuting-Hamiltonian encoding circuits.",
+      "aspects": [
+        "circuit",
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying source errata e001 (Appendix A.2 (F1)–(F3) vs (H1)) and e002 (Appendix E Lemma E.1 boundary leak on X = (0, 2π)).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Formal Lean counterexamples certifying source errata e003 (Theorem 3.2 c = 0 degeneracy) and e004 (Appendix D Eq. (29) 1-qubit counterexample, dependent-event probability product failure, and Eq. (32) extraneous n² factor).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix A.2 claims commuting-Hamiltonian conditions (F1)–(F3) imply the exact lattice equivalence (H1), but for d ≥ 2 off-lattice cancellation yields k(x, z) = 1 outside τ ⊙ ℤ^d.",
+      "source": {
+        "locator": "Appendix A.2, conditions (F1)–(F3) and (H1), pp. 10–11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take m = 1 qubit, d = 2, H_0 = H_1 = (1/2) σ_X, and |ψ⟩ = |0⟩. Then (F1) holds (Hermitian commuting), (F2) holds (|0⟩ is not an eigenstate of (1/2) σ_X), and (F3) holds with minimal period τ_0 = τ_1 = 2π (exp(-i 2π H_j)|0⟩ = -|0⟩, and no 0 < t < 2π fixes |0⟩ up to phase). Yet for x = (1, -1) and z = (0, 0), x - z ∉ (2π ℤ)^2 while U(x - z) = exp(0) = I and k(x, z) = 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/SpikeGeometry.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e001_F1_F2_F3_not_implies_H1"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Restricting Z = {(x, z) ∈ X² : k(x, z) = 1} to X² causes Lemma E.1's off-spike supremum m(δ) = sup_{(x,z) ∈ S(δ)^c} k(x, z) to equal 1 on bounded open domains such as X = (0, 2π), refuting m(δ) ≤ exp(-2 δ² / π²) < 1.",
+      "source": {
+        "locator": "Appendix C definition of Z, S(δ) (p. 12) and Appendix E Lemma E.1 (p. 16)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For d = 1, c = 1, X = (0, 2π) (with uniform L¹ ∩ L^∞ density), the only lattice shift in X - X = (-2π, 2π) is a = 0, so Z = {(x, x) : x ∈ X}. Points x = ε and z = 2π - ε lie in X² \\ S(1) for small ε > 0 yet satisfy k(x, z) = cos²(π - ε) → 1, giving m(1) = 1 > exp(-2/π²). Replacing S(δ) by the ambient-lattice neighborhood S_amb(δ) repairs Lemma E.1 to m_amb(δ) ≤ exp(-2 c² δ² / π²) for all c ≠ 0 while preserving Lemmas C.3–C.5."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/SpikeGeometry.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e002_lemma_E1_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem 3.2 instantiates Eq. (11) without requiring c ≠ 0: at c = 0 the cosine kernel is identically 1, making K_{ρ,q} rank-1 and singular for all n ≥ 2 and preventing interpolation.",
+      "source": {
+        "locator": "Section 3.4, Eq. (11) and Theorem 3.2, pp. 5–6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "At c = 0, cosineKernel 0 x z = 1 for all x, z, so K_{ρ,q} is the all-(1 + ρ) matrix annihilating e_0 - e_1 ≠ 0 for every n ≥ 2, and every kernel combination is constant and cannot interpolate any Y_0 ≠ Y_1. Once c ≠ 0 and ambient S_amb(δ) is used, choosing δ_n = (π/(2|c|)) n^{-ξ/2} cancels c² in m̃_n = exp(-2 c² δ_n² / π²) and recovers the printed rate q_n ≥ C n^ξ ln n."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/BenignOverfitting.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e003_theorem_3_2_c_zero_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix D Eq. (29) misapplies Bach (2024) Prop. 7.6 with λ = ρ_n instead of λ = ρ_n / n for the unscaled ridge estimator (K + ρ_n I)⁻¹ Y_n (and drops squaring on the 1 + R²/(λ n) factors); additionally Theorem D.1 multiplies dependent-event probabilities instead of using a union bound, and Eq. (32) adds an extraneous n² factor in the denominator.",
+      "source": {
+        "locator": "Appendix D, Theorem D.1 and Eqs. (20), (29)–(32), pp. 14–16",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2503.17020v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "On three 1-qubit pure states ψ₁ = (1,0), ψ₂ = (2499/2501, 100/2501), ψ₃ = (3/5, 4/5) (m = 1, p ≤ 4) with n = 10000, ρ = 1/2000 (n ρ = 5), σ = 1, f* = 0, and μ = (1 - 2/n)δ_{ψ₁} + (1/n)δ_{ψ₂} + (1/n)δ_{ψ₃}, the exact single-event variance lower bound (1 - 2/n)^{n-1} (1/n) ‖(K + ρ I)⁻¹ k(ψ₃, X)‖₂² > 6.25e-4 strictly exceeds Eq. (29)'s RHS (4/n)(1 + 1/(ρ n)) = 4.8e-4. Furthermore, Fin 4 events with P(E_0^c) = P(E_1^c) = 1/2, P(E_2^c) = 0 give P(E_0 ∩ E_1 ∩ E_2) = 0 < 1/4, refuting the multiplicative probability bound (repaired via union bound); and Eq. (32) differs from Eq. (21) by an extraneous n² denominator factor."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/BenignOverfitting.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e004_eq29_1qubit_counterexample"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/LocalGlobQK26/BenignOverfitting.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.erratum_e004_product_vs_union_and_eq32_audit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Local-Global kernel construction, partial-trace and enlarged-embedding identities, periodic cosine/Hamiltonian spike geometry (Lemmas C.1–C.5, Lemma E.1), spiky-smooth matrix perturbation, exact interpolation, error decomposition, and benign-overfitting consistency.",
+      "boundary": "c001 is proved in full. c002 and c003 have confirmed source counterexamples (e001–e004) documented in Paper.errata and refuted in Lean, so literal original statements cannot be graded full; every valid mathematical component (angle cosine (H1), commuting-Hamiltonian (F3) sufficiency, measure-theoretic Lemmas C.1–C.5, repaired ambient Lemma E.1, Weyl/resolvent perturbation, exact interpolation, Eqs. (12)/(21)–(28), Theorem D.1 limits and repaired union-bound consistency conditioned on the base ridge event E_0, and repaired Theorem 3.2 for c ≠ 0) is proved in Lean.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.angleKernel_eq_prod_cos_sq",
+          "coverage": "full",
+          "note": "Proves Appendix A.1 and Eq. (11) cosine product fidelity kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_bounds_and_pure_diag",
+          "coverage": "partial_support",
+          "note": "Proves [0, 1] bounds and unit diagonal on pure inputs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.baseKernel_pure_eq_fidelity",
+          "coverage": "full",
+          "note": "Proves Eq. (7) pure-state squared fidelity overlap."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_F3_sufficient",
+          "coverage": "restricted",
+          "note": "Proves the valid lattice sufficiency direction of Appendix A.2 (converse refuted by e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.commutingHamiltonian_translation_invariant",
+          "coverage": "full",
+          "note": "Proves Appendix A.2 translation invariance for commuting Hamiltonians."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.cosineKernel_H1_iff",
+          "coverage": "full",
+          "note": "Proves exact (H1) lattice equivalence for the cosine kernel for c ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_kernel_eq",
+          "coverage": "full",
+          "note": "Proves Appendix G Eqs. (42)–(44) single-embedding realization of k_LG."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_state_eq",
+          "coverage": "full",
+          "note": "Proves Appendix G Eq. (41) enlarged (t+1)-qubit feature state."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.error_decomposition_and_good_event_bounds",
+          "coverage": "full",
+          "note": "Proves Eqs. (12), (21)–(28) pointwise and L²(μ) error decomposition on the good event."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.fullyQuantum_observable_eq",
+          "coverage": "full",
+          "note": "Proves Eq. (10) fully quantum observable expectation identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C1_finite_shifts",
+          "coverage": "full",
+          "note": "Proves Lemma C.1 finite lattice shift decomposition."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C2_quadratic_min_and_cover",
+          "coverage": "full",
+          "note": "Proves Lemma C.2 quadratic minimization and √2 δ ball cover."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C3_slice_measure_bound",
+          "coverage": "full",
+          "note": "Proves Lemma C.3 Lebesgue/Hölder L^p slice measure bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C4_product_measure_bound",
+          "coverage": "full",
+          "note": "Proves Lemma C.4 product-measure bound via Tonelli/Fubini."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_iid_union_bound",
+          "coverage": "full",
+          "note": "Proves Lemma C.5 i.i.d. Measure.pi union bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_E1_ambient_repaired",
+          "coverage": "equivalent",
+          "note": "Proves repaired Lemma E.1 on ambient neighborhoods S_amb(δ) for all c ≠ 0 (original X² restriction refuted by e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localGlobalKernel_gram_posSemidef",
+          "coverage": "full",
+          "note": "Proves PSD Gram matrix for every finite sample."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace",
+          "coverage": "full",
+          "note": "Proves Eq. (6) partial-trace form for arbitrary finite registers."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.localKernel_eq_partialTrace_reg",
+          "coverage": "full",
+          "note": "Proves Eq. (6) on qubit registers with 2^{-(t-s)} factor."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.offDiagPow_quadratic_and_op_bound",
+          "coverage": "full",
+          "note": "Proves Appendix D operator-norm and quadratic-form bounds for E(q)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.pow_le_rpow_of_log_rate",
+          "coverage": "full",
+          "note": "Proves logarithmic-to-power decay conversion m^q ≤ n^{-c_α}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_globalKernel_eq",
+          "coverage": "full",
+          "note": "Proves Eq. (8) global q-th power scaling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localGlobalKernel_eq",
+          "coverage": "full",
+          "note": "Proves Eq. (8) Local-Global kernel formula on qubit registers."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.separable_localKernel_eq",
+          "coverage": "full",
+          "note": "Proves Eq. (8) local tensor-power scaling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.spikySmoothGram_posDef_and_interpolation",
+          "coverage": "full",
+          "note": "Proves Weyl lower bound, strict PD, exact interpolation, inverse and resolvent perturbation bounds."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_3_2_cosine_rate_repaired",
+          "coverage": "restricted",
+          "note": "Proves repaired Theorem 3.2 cosine rate instantiation for all c ≠ 0 (c = 0 degeneracy refuted by e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_bounds_tendsto_zero",
+          "coverage": "full",
+          "note": "Proves n m_n^{q_n}, B_{0,n}, B_{1,n}, B_{2,n} → 0 under Theorem D.1 rate hypotheses."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_consistency_union_bound",
+          "coverage": "restricted",
+          "note": "Proves repaired union-bound consistency in probability parameterized by the base ridge event E_0 (Eq. (29) and multiplicative bound refuted by e004)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Asymptotic separation probability P(Δ(X_n) > δ_n) → 1 (Lemma C.5), exponential off-spike kernel bound (Lemma E.1), convergence B_{0,n}, B_{1,n}, B_{2,n} → 0, consistency in probability (Theorem D.1), and cosine bandwidth scaling q_n ≥ C n^ξ ln n (Theorem 3.2).",
+      "boundary": "All asymptotic rate theorems are proved via Mathlib Filter.Tendsto (Lemmas C.3–C.5, repaired Lemma E.1, Theorem D.1 limits, repaired union-bound consistency, and repaired Theorem 3.2 for c ≠ 0). Capped at Grade B because c002 and c003 contain confirmed source counterexamples (e002, e003, e004) in the paper's boundary/base-ridge steps.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C3_slice_measure_bound",
+          "coverage": "full",
+          "note": "Proves O(δ^{d/p'}) slice measure scaling via Hölder inequality."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C4_product_measure_bound",
+          "coverage": "full",
+          "note": "Transfers O(δ^{d/p'}) scaling to product measure μ × μ."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_iid_union_bound",
+          "coverage": "full",
+          "note": "Proves n(n-1)/2 pair union bound on Measure.pi."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_C5_rate_tendsto_zero",
+          "coverage": "full",
+          "note": "Proves collision probability → 0 and separation probability → 1 for δ_n = O(n^{-(2+α)/β})."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.lemma_E1_ambient_repaired",
+          "coverage": "equivalent",
+          "note": "Proves exp(-2 c² δ² / π²) off-spike decay on ambient neighborhood S_amb(δ)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.pow_le_rpow_of_log_rate",
+          "coverage": "full",
+          "note": "Proves m^q ≤ n^{-c_α} from logarithmic bandwidth threshold."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_3_2_cosine_rate_repaired",
+          "coverage": "restricted",
+          "note": "Proves cosine bandwidth threshold q_n ≥ C n^ξ ln n yields n^{2+α} δ_n^β → 0 and m̃_n^{q_n} ≤ n^{-C/2} for every c ≠ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_bounds_tendsto_zero",
+          "coverage": "full",
+          "note": "Proves n m_n^{q_n}, B_{0,n}, B_{1,n}, B_{2,n} → 0 as n → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.theorem_D1_consistency_union_bound",
+          "coverage": "restricted",
+          "note": "Proves high-probability interpolation and L² risk convergence to 0 in probability under repaired union bound and base ridge event E_0."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "Fully quantum t = q s qubit circuit realization (Eq. (10)), hybrid s-qubit circuit with classical postprocessing (Section 3.3), and (t + 1)-qubit enlarged ancilla-controlled unitary embedding W(x) = I_2 ⊗ U(x) (Appendix G).",
+      "boundary": "All three circuit realizations in c001 are formalized directly over Qatlib unitary matrices, tensor-power registers, and MState density operators with exact value equivalence.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_kernel_eq",
+          "coverage": "full",
+          "note": "Proves the (t + 1)-qubit single-embedding circuit recovers k_LG exactly."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.enlarged_embedding_state_eq",
+          "coverage": "full",
+          "note": "Constructs the (t + 1)-qubit ancilla embedding state under W(x) = I_2 ⊗ U(x)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.fullyQuantum_observable_eq",
+          "coverage": "full",
+          "note": "Realizes k_LG as expectation of O_LG on the t = q s qubit tensor-power inversion circuit."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hybrid_vs_quantum_qubit_reduction",
+          "coverage": "full",
+          "note": "Proves exact equivalence between the t = q s qubit circuit and the s-qubit hybrid evaluation circuit."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Qubit-count comparison between the fully quantum t = q s qubit evaluation of k_LG and the hybrid s-qubit evaluation with classical postprocessing (Section 3.3).",
+      "boundary": "Exact qubit-count comparison (t = q s vs s, saving q' s = (q - 1) s qubits with strict reduction s < t whenever s ≥ 1 and q ≥ 2) is proved alongside exact value equivalence.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.LocalGlobQK26.hybrid_vs_quantum_qubit_reduction",
+          "coverage": "full",
+          "note": "Proves exact value equality between q s qubits and s qubits, s ≤ t, t - s = (q - 1) s, and strict qubit reduction s < t for s ≥ 1, q ≥ 2."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "d63cfe31d99a0cc216111cc95eb7251bfd4f619c",
+    "note": "Source arXiv:2503.17020v2 reviewed and verified across all 3 claims (c001 Grade A across math/circuit/resource; c002 and c003 Grade B due to confirmed Lean-verified source counterexamples e001–e004 with repaired theorems)."
+  }
+}

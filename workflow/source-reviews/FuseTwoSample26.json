@@ -1,0 +1,128 @@
+{
+  "track": "D01",
+  "arxiv_id": "2511.20941v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2511.20941v2",
+    "version": "v2",
+    "sha256": "922aeed083e87bc16528b62c428ea4e65dcd21dc4337cf00170d3fb9db128194"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 4.1.2, Eq. (2), pp. 9–10",
+      "statement": "For independent i.i.d. samples X of size n and Y of size m with n,m >= 2, the estimator given by the within-sample ordered-pair U-statistics minus twice the all-pairs cross-sample average is unbiased for MMD_k^2 = E[k(X,X')] + E[k(Y,Y')] - 2E[k(X,Y)].",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossMean_unbiased",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem crossMean_unbiased : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq X]\n  [inst_3 : DecidableEq Y] {n m : ℕ} (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X)\n  (q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Y) (k : X → Y → ℝ),\n  0 < n →\n    0 < m →\n      ∑ z, p.probOf z.1 * q.probOf z.2 * QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossMean k z.1 z.2 =\n        QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossKernelMean p q k",
+          "note": "The all-pairs cross-sample average is unbiased for the independent two-draw kernel mean."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.mmdStatistic_unbiased",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem mmdStatistic_unbiased : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {n m : ℕ}\n  (p q : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist X) (k : X → X → ℝ),\n  2 ≤ n →\n    2 ≤ m →\n      ∑ z, p.probOf z.1 * q.probOf z.2 * QatlibQuantumMachineLearning.Papers.FuseTwoSample26.mmdStatistic k z.1 z.2 =\n        ((QatlibQuantumMachineLearning.Papers.FuseTwoSample26.kernelMean p fun x x' => k x x') +\n            QatlibQuantumMachineLearning.Papers.FuseTwoSample26.kernelMean q fun y y' => k y y') -\n          2 * QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossKernelMean p q k",
+          "note": "Complete Eq. (2) unbiasedness for independent finite records with n,m >= 2."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections 4.1.3–4.1.6, Theorem 1, Definition 1, and Eqs. (4), (5), (9), pp. 10–12",
+      "statement": "The FUSE-1 finite-prior log-sum-exp statistic can be used with permutation labels to control Type-I error. The paper asserts the weak rejection rule tau(Z) >= quantile_(1-alpha) has probability at most alpha under the null; a constant statistic refutes that unconditional weak rule (confirmed erratum e001), so a strict-rank or conservative tie-aware rule is required.",
+      "status": "partial",
+      "gap": "Complete finite-group permutation-distribution invariance and conservative constant-tie behavior are proved, and weak-rule counterexample e001 is confirmed; the general Type-I bound for randomized permutation subsets and arbitrary ties remains open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.empiricalCDF_const",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem empiricalCDF_const : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] (c r : ℝ),\n  QatlibQuantumMachineLearning.Papers.FuseTwoSample26.empiricalCDF (fun x => c) r = if c ≤ r then 1 else 0",
+          "note": "Supporting constant-family empirical-CDF evaluation used by the quantile counterexample."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationMean_mul_left",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem permutationMean_mul_left : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Group ι] (τ : ι → ℝ) (σ : ι),\n  (QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationMean fun π => τ (σ * π)) =\n    QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationMean τ",
+          "note": "Every finite-group permutation-statistic mean is invariant under left relabelling, including FUSE-1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationCDF_mul_left",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem permutationCDF_mul_left : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Group ι] (τ : ι → ℝ) (σ : ι) (r : ℝ),\n  QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationCDF (fun π => τ (σ * π)) r =\n    QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationCDF τ r",
+          "note": "The complete empirical permutation distribution is invariant under left relabelling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.conservativePValue_const",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem conservativePValue_const : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : Group ι] [Nonempty ι] (c : ℝ),\n  (QatlibQuantumMachineLearning.Papers.FuseTwoSample26.conservativePValue fun x => c) = 1",
+          "note": "The conservative p-value counting all ties is one for a constant statistic, so it does not reject below level one."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.constant_quantile_rejection_e001",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem constant_quantile_rejection_e001 : ∀ {ι : Type u_1} [inst : Fintype ι] [Nonempty ι] {q : ℝ},\n  0 < q →\n    q ≤ 1 →\n      ∀ (c : ℝ),\n        (QatlibQuantumMachineLearning.Papers.FuseTwoSample26.empiricalQuantile q fun x => c) = c ∧\n          (∑ _a,\n                  if c ≥ QatlibQuantumMachineLearning.Papers.FuseTwoSample26.empiricalQuantile q fun x => c then 1\n                  else 0) /\n                ↑(Fintype.card ι) =\n              1 ∧\n            (∑ _a,\n                  if c > QatlibQuantumMachineLearning.Papers.FuseTwoSample26.empiricalQuantile q fun x => c then 1\n                  else 0) /\n                ↑(Fintype.card ι) =\n              0",
+          "note": "Erratum e001 witness: a constant family has constant quantile, weak rejection probability one, and strict rejection probability zero."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.1.5, Eqs. (6)–(8), p. 11",
+      "statement": "For the single-qubit encoding |psi(x)> = R_y(x)|+>, the overlap is <psi(x)|psi(x')> = cos((x-x')/2), and the fidelity-based quantum kernel is |<psi(x)|psi(x')>|^2 = cos((x-x')/2)^2.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_inner",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem encodedState_inner : ∀ (x x' : ℝ),\n  star (QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState x) ⬝ᵥ\n      QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState x' =\n    ↑(Real.cos ((x - x') / 2))",
+          "note": "The R_y(x)|+> overlap equals cos((x-x')/2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_fidelity",
+          "module": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.MMDFuse",
+          "statement": "theorem encodedState_fidelity : ∀ (x x' : ℝ),\n  QatlibQuantumMachineLearning.Papers.DataReupload19.pureFidelity\n      (QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState x)\n      (QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState x') =\n    Real.cos ((x - x') / 2) ^ 2",
+          "note": "The single-qubit fidelity-based kernel equals cos((x-x')/2)^2."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "872a425a4a4387e36c67d629919e5faabd6c5445",
+    "consumer_check": "Compiled /home/agony/.qatlas-lean-lib/tmp/b33-fuse/Consumer.lean with lake env lean; all 9 public theorems were exercised: 8 directly and empiricalCDF_const through the constant-quantile witness. Their axiom closures contained only propext, Classical.choice, and Quot.sound."
+  },
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem 1's Eq. (4) and the subsequent Eq. (9) use rejection tau(Z) >= tau_alpha. For a constant test statistic, every permutation has the same value and every empirical quantile is that constant, so the weak inequality rejects with probability one for every 0 < alpha < 1. The unconditional exact Type-I assertion is therefore false; the statistic itself is unaffected, but the decision rule needs strict ranking, randomized ties, or conservative tie counting.",
+      "source": {
+        "locator": "Section 4.1.3, Theorem 1, Eq. (4), and Section 4.1.6, Eq. (9), pp. 10–12",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2511.20941v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For every finite nonempty family and 0 < q <= 1, the constant-family quantile equals the constant. The weak rejection indicator sums to full mass one, whereas the strict indicator has mass zero; the conservative tie-aware p-value is one."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FuseTwoSample26/MMDFuse.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.constant_quantile_rejection_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "supplemental_results": []
+}

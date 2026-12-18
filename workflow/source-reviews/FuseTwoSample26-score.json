@@ -1,0 +1,109 @@
+{
+  "paper_id": "FuseTwoSample26",
+  "source_sha256": "922aeed083e87bc16528b62c428ea4e65dcd21dc4337cf00170d3fb9db128194",
+  "library_commit": "872a425a4a4387e36c67d629919e5faabd6c5445",
+  "dimensions": {
+    "math": {
+      "target": "Exact finite-sample MMD unbiasedness, permutation-based FUSE Type-I control with correct ties, and the single-qubit fidelity identity.",
+      "boundary": "Proves Eq. (2) in full, left-permutation invariance of complete finite-group distributions, and conservative constant-tie behavior. Confirms the weak-rule counterexample e001. A general Type-I bound for randomized permutation subsets and arbitrary tie configurations remains open; empirical power is outside scope.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossMean_unbiased": {
+              "coverage": "partial_support",
+              "note": "Proves the cross-sample factorization used by the complete estimator."
+            },
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.mmdStatistic_unbiased": {
+              "coverage": "full",
+              "note": "Proves the exact Eq. (2) expectation for independent finite samples with n,m >= 2."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationMean_mul_left": {
+              "coverage": "restricted",
+              "note": "Proves exchangeability of every complete finite-group permutation-statistic mean, including FUSE-1."
+            },
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationCDF_mul_left": {
+              "coverage": "restricted",
+              "note": "Proves invariance of the complete permutation distribution; the final randomized-subset Type-I estimate remains open."
+            },
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.conservativePValue_const": {
+              "coverage": "restricted",
+              "note": "Checks the conservative tie rule on the counterexample family without claiming the general tail bound."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_inner": {
+              "coverage": "partial_support",
+              "note": "Computes the exact complex overlap used by the fidelity identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_fidelity": {
+              "coverage": "full",
+              "note": "Proves the exact Eq. (8) squared-overlap identity for every real x and x'."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The paper's new contributions are finite-sample algorithms and empirical power studies; no independent new asymptotic theorem is claimed in the scoped results.",
+      "claims": {}
+    },
+    "circuit": {
+      "target": "The single-qubit R_y(x)|+> encoding and its fidelity-based quantum kernel in Eqs. (7)–(8).",
+      "boundary": "Uses the explicit two-by-two Y-rotation and |+> state to prove the exact overlap and fidelity identities. Larger quantum circuits and hardware experiments are outside scope.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_inner": {
+              "coverage": "partial_support",
+              "note": "Evaluates the explicit single-qubit circuit overlap."
+            },
+            "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_fidelity": {
+              "coverage": "full",
+              "note": "Proves the exact fidelity formula of the specified single-qubit circuit."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "reason": "The scoped theoretical contributions do not state a new independent resource or circuit-complexity bound; experimental runtimes and hardware costs are empirical.",
+      "claims": {}
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section 4.1.2, Eq. (2): ordered-pair and cross-sample unbiased squared-MMD estimator": ["c001"],
+      "Sections 4.1.3–4.1.6, Eqs. (4), (5), and (9): FUSE statistic and permutation decision rule": ["c002"],
+      "Section 4.1.5, Eqs. (6)–(8): fidelity-based single-qubit quantum kernel": ["c003"]
+    },
+    "checks": {
+      "c001": {
+        "test": "Each within-sample ordered-pair term has the two-draw expectation by the existing U-statistic theorem. For the cross term, independence factors each coordinate into p and q expectations and n*m identical terms cancel the denominator. The three terms therefore have exactly the MMD^2 expectation for all n,m >= 2; no diagonal terms are included.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Left group multiplication bijectively reindexes every finite permutation family, so all statistic means and CDFs are invariant. However, for a constant statistic the quantile is the same constant and tau >= tau_alpha holds on every permutation, giving rejection probability one for every 0 < alpha < 1. Strict comparison rejects with probability zero and the conservative tie-aware p-value is one; the general corrected tail bound remains open.",
+        "errata": ["e001"]
+      },
+      "c003": {
+        "test": "Direct two-by-two matrix multiplication gives R_y(x)|+> with components proportional to cos(x/2) - sin(x/2) and sin(x/2) + cos(x/2). The overlap simplifies to cos(x/2)cos(x'/2) + sin(x/2)sin(x'/2) = cos((x-x')/2); its norm squared is cos((x-x')/2)^2, matching Eq. (8) with no missing phase.",
+        "errata": []
+      }
+    }
+  }
+}

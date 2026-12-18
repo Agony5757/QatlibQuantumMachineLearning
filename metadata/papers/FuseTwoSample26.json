@@ -1,0 +1,217 @@
+{
+  "id": "FuseTwoSample26",
+  "title": "Classical and quantum kernel fusion for two-sample testing",
+  "authors": [
+    "Yu Terada",
+    "Yugo Ogio",
+    "Ken Arai",
+    "Hiroyuki Tezuka",
+    "Yu Tanaka"
+  ],
+  "year": "2026",
+  "venue": "arXiv:2511.20941v2",
+  "arxiv_id": "2511.20941",
+  "doi": "10.48550/arXiv.2511.20941",
+  "cite_key": "FuseTwoSample26",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2511.20941v2",
+    "version": "v2",
+    "sha256": "922aeed083e87bc16528b62c428ea4e65dcd21dc4337cf00170d3fb9db128194"
+  },
+  "summary": "Combines MMD-FUSE with quantum and hybrid kernel pools for finite-sample two-sample tests. This development proves the exact unbiasedness of Eq. (2) for independent finite samples with n,m >= 2, defines the FUSE log-sum-exp statistic, proves left-permutation invariance of arbitrary finite permutation-statistic distributions, and supplies a conservative tie-counting rule. It confirms erratum e001: the printed weak threshold tau(Z) >= tau_alpha rejects a constant statistic with probability one for every 0 < alpha < 1, so the universal Type-I statement requires a strict-rank or tie-aware correction. It also proves the single-qubit R_y(x)|+> overlap cos((x-x')/2) and fidelity cos((x-x')/2)^2 identities.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 4.1.2, Eq. (2), pp. 9–10",
+      "statement": "For independent i.i.d. samples X of size n and Y of size m with n,m >= 2, the estimator given by the within-sample ordered-pair U-statistics minus twice the all-pairs cross-sample average is unbiased for MMD_k^2 = E[k(X,X')] + E[k(Y,Y')] - 2E[k(X,Y)].",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Sections 4.1.3–4.1.6, Theorem 1, Definition 1, and Eqs. (4), (5), (9), pp. 10–12",
+      "statement": "The FUSE-1 finite-prior log-sum-exp statistic can be used with permutation labels to control Type-I error. The paper asserts the weak rejection rule tau(Z) >= quantile_(1-alpha) has probability at most alpha under the null; a constant statistic refutes that unconditional weak rule (confirmed erratum e001), so a strict-rank or conservative tie-aware rule is required.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 4.1.5, Eqs. (6)–(8), p. 11",
+      "statement": "For the single-qubit encoding |psi(x)> = R_y(x)|+>, the overlap is <psi(x)|psi(x')> = cos((x-x')/2), and the fidelity-based quantum kernel is |<psi(x)|psi(x')>|^2 = cos((x-x')/2)^2.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.empiricalCDF_const",
+      "claims": ["c002"],
+      "note": "Supporting constant-family empirical-CDF evaluation used by the quantile counterexample."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossMean_unbiased",
+      "claims": [
+        "c001"
+      ],
+      "note": "The all-pairs cross-sample average is unbiased for the independent two-draw kernel mean."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.mmdStatistic_unbiased",
+      "claims": [
+        "c001"
+      ],
+      "note": "Complete Eq. (2) unbiasedness for independent finite records with n,m >= 2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationMean_mul_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "Every finite-group permutation-statistic mean is invariant under left relabelling, including FUSE-1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationCDF_mul_left",
+      "claims": [
+        "c002"
+      ],
+      "note": "The complete empirical permutation distribution is invariant under left relabelling."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.conservativePValue_const",
+      "claims": [
+        "c002"
+      ],
+      "note": "The conservative p-value counting all ties is one for a constant statistic, so it does not reject below level one."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.constant_quantile_rejection_e001",
+      "claims": [
+        "c002"
+      ],
+      "note": "Erratum e001 witness: a constant family has constant quantile, weak rejection probability one, and strict rejection probability zero."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_inner",
+      "claims": [
+        "c003"
+      ],
+      "note": "The R_y(x)|+> overlap equals cos((x-x')/2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_fidelity",
+      "claims": [
+        "c003"
+      ],
+      "note": "The single-qubit fidelity-based kernel equals cos((x-x')/2)^2."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Theorem 1's Eq. (4) and the subsequent Eq. (9) use rejection tau(Z) >= tau_alpha. For a constant test statistic, every permutation has the same value and every empirical quantile is that constant, so the weak inequality rejects with probability one for every 0 < alpha < 1. The unconditional exact Type-I assertion is therefore false; the statistic itself is unaffected, but the decision rule needs strict ranking, randomized ties, or conservative tie counting.",
+      "source": {
+        "locator": "Section 4.1.3, Theorem 1, Eq. (4), and Section 4.1.6, Eq. (9), pp. 10–12",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2511.20941v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For every finite nonempty family and 0 < q <= 1, the constant-family quantile equals the constant. The weak rejection indicator sums to full mass one, whereas the strict indicator has mass zero; the conservative tie-aware p-value is one."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/FuseTwoSample26/MMDFuse.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.constant_quantile_rejection_e001"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Exact finite-sample MMD unbiasedness, permutation-based FUSE Type-I control with correct ties, and the single-qubit fidelity identity.",
+      "boundary": "Proves Eq. (2) in full, left-permutation invariance of complete finite-group distributions, and conservative constant-tie behavior. Confirms the weak-rule counterexample e001. A general Type-I bound for randomized permutation subsets and arbitrary tie configurations remains open; empirical power is outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.conservativePValue_const",
+          "coverage": "restricted",
+          "note": "Checks the conservative tie rule on the counterexample family without claiming the general tail bound."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.crossMean_unbiased",
+          "coverage": "partial_support",
+          "note": "Proves the cross-sample factorization used by the complete estimator."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_fidelity",
+          "coverage": "full",
+          "note": "Proves the exact Eq. (8) squared-overlap identity for every real x and x'."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_inner",
+          "coverage": "partial_support",
+          "note": "Computes the exact complex overlap used by the fidelity identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.mmdStatistic_unbiased",
+          "coverage": "full",
+          "note": "Proves the exact Eq. (2) expectation for independent finite samples with n,m >= 2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationCDF_mul_left",
+          "coverage": "restricted",
+          "note": "Proves invariance of the complete permutation distribution; the final randomized-subset Type-I estimate remains open."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.permutationMean_mul_left",
+          "coverage": "restricted",
+          "note": "Proves exchangeability of every complete finite-group permutation-statistic mean, including FUSE-1."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper's new contributions are finite-sample algorithms and empirical power studies; no independent new asymptotic theorem is claimed in the scoped results."
+    },
+    "circuit": {
+      "rank": "A",
+      "target": "The single-qubit R_y(x)|+> encoding and its fidelity-based quantum kernel in Eqs. (7)–(8).",
+      "boundary": "Uses the explicit two-by-two Y-rotation and |+> state to prove the exact overlap and fidelity identities. Larger quantum circuits and hardware experiments are outside scope.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_fidelity",
+          "coverage": "full",
+          "note": "Proves the exact fidelity formula of the specified single-qubit circuit."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.FuseTwoSample26.encodedState_inner",
+          "coverage": "partial_support",
+          "note": "Evaluates the explicit single-qubit circuit overlap."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The scoped theoretical contributions do not state a new independent resource or circuit-complexity bound; experimental runtimes and hardware costs are empirical."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "872a425a4a4387e36c67d629919e5faabd6c5445"
+  }
+}

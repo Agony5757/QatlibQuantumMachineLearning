@@ -1,0 +1,349 @@
+{
+  "track": "D01",
+  "arxiv_id": "2401.05647v6",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2401.05647v6",
+    "version": "v6",
+    "sha256": "9749f25227aa7f7d4de104c41366c08c8256377ec8753791dfe720092ac0dc8d"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1-3.2, Eqs. (15)-(22), pp. 7-10; Section 6, Eqs. (46)-(50), pp. 18-19; Appendices A, B, G.1, pp. 24-26, 46",
+      "statement": "In the Segal-Bargmann (stellar) representation of single-mode CV quantum states (Eqs. (15)-(18), App. B), Fock stellar monomials z^n / sqrt(n!) are orthonormal (Eq. (17)), the reproducing kernel e^{a* z} satisfies <e^{a* z} | z^n>_SB = a^n and <e^{a* z} | e^{b* z}>_SB = e^{a b*}, yielding the coherent-state Gaussian RBF kernel | <alpha | beta>_SB |^2 = exp(-||alpha - beta||^2). For any Hilbert-space feature map, both the Gram matrix G_{i,j} = <v_i | v_j> and fidelity kernel matrix K_{i,j} = |<v_i | v_j>|^2 are Hermitian PSD (Eq. (22), App. A). Qudit polynomial embeddings with n_{d,j} = 1/sqrt(j!) preserve exact Euclidean inner products (§6 Eqs. (46)-(50), App. G.1). Contrary to §3.1 p. 8 (Re(a) > -1) and §4 p. 10 (Re(A_{j,j}) > -1), exact normalizability of exp(-a z^2 / 2) in Segal-Bargmann space requires ||a|| < 1 (and ||A||_op < 1 in m modes; confirmed erratum e001).",
+      "status": "partial",
+      "gap": "Confirmed source erratum e001 refuting §3.1 p. 8 Re(a) > -1 and §4 p. 10 Re(A_{j,j}) > -1 proved via 3 formal counterexamples; repaired normalizability ||a|| < 1 and all RKHS/PSD/qudit identities proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1_fockStellar_orthonormal",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbInner1_fockStellar_orthonormal : ∀ (i j : ℕ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.fockStellar i)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.fockStellar j) =\n    if i = j then 1 else 0",
+          "note": "Section 3.1 Eq. (17) & App. B: Fock stellar basis orthonormality in Segal-Bargmann space."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1_reproducing_monomial",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbInner1_reproducing_monomial : ∀ (a : ℂ) (n : ℕ),\n  (QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbReproducingKernel a) fun z => z ^ n) =\n    a ^ n",
+          "note": "App. B reproducing kernel evaluation <e^{a* z} | z^n>_SB = a^n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1_reproducing_kernel_pair",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbInner1_reproducing_kernel_pair : ∀ (a b : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbReproducingKernel a)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbReproducingKernel b) =\n    Complex.exp (a * (starRingEnd ℂ) b)",
+          "note": "App. B reproducing kernel inner product <e^{a* z} | e^{b* z}>_SB = exp(a b*)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.coherentStellar_sbKernel1_eq_gaussian",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem coherentStellar_sbKernel1_eq_gaussian : ∀ (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.coherentStellar α)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.coherentStellar β) =\n    Real.exp (-‖α - β‖ ^ 2)",
+          "note": "Section 3.1 & App. B: coherent-state Segal-Bargmann fidelity kernel equals Gaussian RBF exp(-||alpha - beta||^2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.quditStellar_sbInner1_eq_dot",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem quditStellar_sbInner1_eq_dot : ∀ {d : ℕ} (α₁ α₂ : Fin d → ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.quditStellar α₁)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.quditStellar α₂) =\n    ∑ j, (starRingEnd ℂ) (α₁ j) * α₂ j",
+          "note": "Section 6 Eqs. (46)-(50) & App. G.1: qudit stellar polynomial embedding preserves Euclidean inner products with n_{d,j} = 1/sqrt(j!)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.gram_and_fidelity_kernel_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem gram_and_fidelity_kernel_posSemidef : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {N : ℕ} (v : Fin N → H),\n  (Matrix.of fun i j => inner ℂ (v i) (v j)).PosSemidef ∧ (Matrix.of fun i j => ↑(‖inner ℂ (v i) (v j)‖ ^ 2)).PosSemidef",
+          "note": "Section 3.2 Eq. (22) & App. A Remarks 1-2: Gram matrix and fidelity kernel matrix are Hermitian PSD."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbGaussianNormSq1_integrable_of_norm_lt_one",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbGaussianNormSq1_integrable_of_norm_lt_one : ∀ {a : ℂ},\n  ‖a‖ < 1 →\n    MeasureTheory.Integrable (QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbGaussianNormSq1 a)\n      MeasureTheory.volume",
+          "note": "Repaired normalizability condition ||a|| < 1 for 1-mode Segal-Bargmann Gaussian exp(-a z^2 / 2) (refuting p. 8 Re(a) > -1, see e001)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4, Eqs. (23)-(32), pp. 10-12; Appendices C-D, Eqs. (67)-(97), pp. 26-34",
+      "statement": "Complex Gaussian moments I_r(a, b) = int exp(-a x^2 + b x) x^r dx (Re(a) > 0) satisfy the two-term recurrence and exact polynomial closed form sqrt(pi) a^{-(r+1)/2} exp(b^2/(4a)) gammaPoly_r(b/sqrt(a)) (App. C Eqs. (67)-(77)), together with the confluent hypergeometric shift identity (Eq. (78)). For finite stellar-rank CV feature maps (§4 Eqs. (23)-(32), App. D Eqs. (79)-(97)), single-mode Gaussian overlaps admit exact closed-form evaluation under ||a_1|| < 1 and ||a_2|| < 1, product-mode states factorize across modes (Eq. (26)), and general m-mode quadratic exponents decompose into real variables with single-variable Schur elimination (Eqs. (89)-(90)). However, App. D Eq. (82) line 6 and Eq. (83) (feeding §4 Eq. (29)) carry a sign error d_{0,j,j+1} = -i(A_1* - A_2) instead of +i(A_1* - A_2) (confirmed erratum e002).",
+      "status": "partial",
+      "gap": "Confirmed source erratum e002 refuting App. D Eq. (82) line 6 & Eq. (83) cross-term sign error (feeding §4 Eq. (29)) proved via formal counterexample; Gaussian moments, 1F1 shift, product-mode factorization, Schur elimination, and repaired 1-mode/m-mode quadratic decompositions proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.integrable_cexp_quadratic_mul_pow",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem integrable_cexp_quadratic_mul_pow : ∀ {a : ℂ},\n  0 < a.re →\n    ∀ (b : ℂ) (r : ℕ),\n      MeasureTheory.Integrable (fun x => Complex.exp (-a * ↑x ^ 2 + b * ↑x) * ↑x ^ r) MeasureTheory.volume",
+          "note": "App. C: integrability of complex Gaussian moments x^r exp(-a x^2 + b x) for Re(a) > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianMoment_add_two",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem gaussianMoment_add_two : ∀ {a : ℂ},\n  0 < a.re →\n    ∀ (b : ℂ) (r : ℕ),\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianMoment (r + 2) a b =\n        b / (2 * a) * QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianMoment (r + 1) a b +\n          (↑r + 1) / (2 * a) * QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianMoment r a b",
+          "note": "App. C: two-term integration-by-parts recurrence for complex Gaussian moments I_{r+2}(a, b)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianMoment_eq_closed_form",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem gaussianMoment_eq_closed_form : ∀ {a : ℂ},\n  0 < a.re →\n    ∀ (b : ℂ) (r : ℕ),\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianMoment r a b =\n        ↑√Real.pi / (a ^ (1 / 2)) ^ (r + 1) * Complex.exp (b ^ 2 / (4 * a)) *\n          QatlibQuantumMachineLearning.Papers.CVQKernelML24.gammaPoly r (b / a ^ (1 / 2))",
+          "note": "App. C Eqs. (67)-(77): exact closed form for complex Gaussian moments I_r(a, b) via gammaPoly."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.confluent_hypergeom_shift_identity",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem confluent_hypergeom_shift_identity : ∀ (F : ℂ → ℂ → ℂ → ℂ),\n  (∀ (b ζ : ℂ), F b b ζ = Complex.exp ζ) →\n    (∀ (a b ζ : ℂ), b ≠ 0 → F a b ζ = F (a - 1) b ζ + ζ / b * F a (b + 1) ζ) →\n      ∀ (n : ℕ) (b ζ : ℂ),\n        (∀ k < n, b + ↑k ≠ 0) →\n          F (b + ↑n) b ζ =\n            Complex.exp ζ *\n              ∑ j ∈ Finset.range (n + 1),\n                ↑(n.choose j) * ζ ^ j / QatlibQuantumMachineLearning.Papers.CVQKernelML24.ascPoch b j",
+          "note": "App. C Eq. (78): confluent hypergeometric 1F1 shift identity from contiguous relation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner_productMode_eq_prod",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbInner_productMode_eq_prod : ∀ (m : ℕ) (F₁ F₂ : Fin m → ℂ → ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner m\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.productModeStellar m F₁)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.productModeStellar m F₂) =\n    ∏ k, QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1 (F₁ k) (F₂ k)",
+          "note": "Section 4 Eq. (26): m-mode Segal-Bargmann inner product factorizes over product-mode states."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel_productMode_eq_prod",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbKernel_productMode_eq_prod : ∀ (m : ℕ) (F₁ F₂ : Fin m → ℂ → ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel m\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.productModeStellar m F₁)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.productModeStellar m F₂) =\n    ∏ k, QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel1 (F₁ k) (F₂ k)",
+          "note": "Section 4 Eq. (26): m-mode fidelity kernel factorizes over product-mode states."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1_gaussianStellar1_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem sbInner1_gaussianStellar1_repaired : ∀ {a₁ a₂ : ℂ},\n  ‖a₁‖ < 1 →\n    ‖a₂‖ < 1 →\n      ∀ (b₁ b₂ c₁ c₂ : ℂ),\n        have a01 := 1 + (starRingEnd ℂ) a₁ / 2 + a₂ / 2;\n        have a02 := 1 - (starRingEnd ℂ) a₁ / 2 - a₂ / 2;\n        have b01 := (starRingEnd ℂ) b₁ + b₂;\n        have b02 := -Complex.I * ((starRingEnd ℂ) b₁ - b₂);\n        have d012 := Complex.I * ((starRingEnd ℂ) a₁ - a₂);\n        have a12 := a02 - d012 ^ 2 / (4 * a01);\n        have b12 := b02 + b01 * d012 / (2 * a01);\n        0 < a01.re ∧\n          0 < a12.re ∧\n            a01 * a12 = 1 - (starRingEnd ℂ) a₁ * a₂ ∧\n              QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n                  (QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianStellar1 a₁ b₁ c₁)\n                  (QatlibQuantumMachineLearning.Papers.CVQKernelML24.gaussianStellar1 a₂ b₂ c₂) =\n                Complex.exp ((starRingEnd ℂ) c₁ + c₂ + b01 ^ 2 / (4 * a01) + b12 ^ 2 / (4 * a12)) /\n                  (a01 ^ (1 / 2) * a12 ^ (1 / 2))",
+          "note": "Repaired 1-mode Gaussian Segal-Bargmann overlap under ||a_1|| < 1, ||a_2|| < 1 (correcting App. D Eq. (83) sign error, see e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.multimodeQExact_eq_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem multimodeQExact_eq_repaired : ∀ {m : ℕ} (A₁ A₂ : Matrix (Fin m) (Fin m) ℂ) (B₁ B₂ : Fin m → ℂ) (C₁ C₂ : ℂ) (p : Fin m → ℝ × ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.multimodeQExact A₁ A₂ B₁ B₂ C₁ C₂ p =\n    QatlibQuantumMachineLearning.Papers.CVQKernelML24.multimodeQRealRepaired A₁ A₂ B₁ B₂ C₁ C₂ p",
+          "note": "Repaired App. D Eqs. (82)-(83): exact m-mode quadratic exponent decomposition in real coordinates with +i(A_1* - A_2) cross-term."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.schur_elimination_quadratic_step",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.SegalBargmannAndIntegrals",
+          "statement": "theorem schur_elimination_quadratic_step : ∀ {k : ℕ} (a01 b01 : ℂ),\n  a01 ≠ 0 →\n    ∀ (a0 b0 d01 : Fin k → ℂ) (d0 : Fin k → Fin k → ℂ) (x : Fin k → ℂ),\n      (b01 + ∑ j, d01 j * x j) ^ 2 / (4 * a01) +\n          ∑ j, (-a0 j * x j ^ 2 + x j * (b0 j + ∑ l with ↑j < ↑l, d0 j l * x l)) =\n        b01 ^ 2 / (4 * a01) +\n          ∑ j,\n            (-(a0 j - d01 j ^ 2 / (4 * a01)) * x j ^ 2 +\n              x j * (b0 j + b01 * d01 j / (2 * a01) + ∑ l with ↑j < ↑l, (d0 j l + d01 j * d01 l / (2 * a01)) * x l))",
+          "note": "Section 4 Eq. (31) & App. D Eqs. (89)-(90): exact single-variable Schur-complement quadratic exponent elimination."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 5.1-5.2, Eqs. (38)-(45), pp. 13-15; Appendix F, Eqs. (123)-(153), pp. 37-45",
+      "statement": "For the single-mode displaced Fock state feature map (§5.1 Eqs. (38)-(42), App. F Eqs. (123)-(153)), the 2D Segal-Bargmann fidelity kernel k_D(alpha, beta) equals both the 6-fold trinomial-gamma closed form (Eq. (42)) and the Laguerre squared form exp(-||alpha - beta||^2) (L_n(||alpha - beta||^2))^2 (Eq. (147)), is translation-invariant, rotation-invariant, radial, bandwidth-scalable, bounded in [0, 1] with unit diagonal, matches the explicit n = 0..3 table (App. F.2), factorizes across tensor-product modes, and integrates over R^2 to pi identically for every n (Eq. (153)). Contrary to App. F.6 Eqs. (142)-(143) (missing a factor of 2 pi from the angular Bessel integral, confirmed erratum e003), the exact 2D Fourier transform is (1/2) exp(-|omega|^2/4) for n = 0 and equals 1/2 at omega = 0 for all n.",
+      "status": "partial",
+      "gap": "Confirmed source erratum e003 refuting App. F.6 Eqs. (142)-(143) missing 2 pi factor proved via formal counterexample; displaced Fock 6-fold trinomial = Laguerre equivalence, invariances, bounds, n=0..3 table, multi-mode product, Eq. (153) integral = pi, and exact Fourier transforms proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFock_sbInner1_eq_laguerre",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFock_sbInner1_eq_laguerre : ∀ (n : ℕ) (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockStellar n α)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockStellar n β) =\n    Complex.exp (-↑(‖β - α‖ ^ 2) / 2 + Complex.I * ↑((starRingEnd ℂ) α * β).im) *\n      ↑(QatlibQuantumMachineLearning.Papers.CVQKernelML24.laguerreEval n (‖β - α‖ ^ 2))",
+          "note": "App. F.7: exact displaced Fock Segal-Bargmann inner product in terms of Laguerre polynomial L_n(||beta - alpha||^2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_eq_laguerre_sq",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_eq_laguerre_sq : ∀ (n : ℕ) (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α β =\n    Real.exp (-‖α - β‖ ^ 2) * QatlibQuantumMachineLearning.Papers.CVQKernelML24.laguerreEval n (‖α - β‖ ^ 2) ^ 2",
+          "note": "App. F.7 Eq. (147): displaced Fock kernel closed form exp(-||alpha - beta||^2) (L_n(||alpha - beta||^2))^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFock_sbInner1_eq_trinomial",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFock_sbInner1_eq_trinomial : ∀ (n : ℕ) (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockStellar n α)\n      (QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockStellar n β) =\n    ↑n.factorial * Complex.exp (-↑((‖α‖ ^ 2 + ‖β‖ ^ 2) / 2) + (starRingEnd ℂ) α * β) *\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockTrinomialSum n α β",
+          "note": "App. F.1 Eq. (124): direct derivation of the 6-fold trinomial-gamma inner product formula from the 2D SB integral."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_eq_trinomial_and_laguerre",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_eq_trinomial_and_laguerre : ∀ (n : ℕ) (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α β =\n      ↑n.factorial ^ 2 * Real.exp (-‖α - β‖ ^ 2) *\n        ‖QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockTrinomialSum n α β‖ ^ 2 ∧\n    ↑n.factorial ^ 2 * Real.exp (-‖α - β‖ ^ 2) *\n        ‖QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockTrinomialSum n α β‖ ^ 2 =\n      Real.exp (-‖α - β‖ ^ 2) * QatlibQuantumMachineLearning.Papers.CVQKernelML24.laguerreEval n (‖α - β‖ ^ 2) ^ 2",
+          "note": "Section 5.1 Eq. (42) = App. F.7 Eq. (147): exact equality between displaced Fock kernel, 6-fold trinomial-gamma sum, and Laguerre squared form."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_translation_invariant",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_translation_invariant : ∀ (n : ℕ) (α β h : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n (α + h) (β + h) =\n    QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α β",
+          "note": "Section 5.1 Eq. (43) & App. F.3: translation invariance k_D(alpha + h, beta + h) = k_D(alpha, beta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_rotation_invariant",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_rotation_invariant : ∀ (n : ℕ) (α β : ℂ) (θ : ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n (Complex.exp (Complex.I * ↑θ) * α)\n      (Complex.exp (Complex.I * ↑θ) * β) =\n    QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α β",
+          "note": "Section 5.1 & App. F.4: global phase-rotation invariance k_D(e^{i theta} alpha, e^{i theta} beta) = k_D(alpha, beta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_radial",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_radial : ∀ (n : ℕ) {α₁ β₁ α₂ β₂ : ℂ},\n  ‖α₁ - β₁‖ = ‖α₂ - β₂‖ →\n    QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α₁ β₁ =\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α₂ β₂",
+          "note": "Section 5.1 & App. F.3-F.4: radial invariance (depends only on ||alpha - beta||)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_bandwidth",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_bandwidth : ∀ (n : ℕ) (c : ℝ) (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n (↑c * α) (↑c * β) =\n    Real.exp (-(c ^ 2 * ‖α - β‖ ^ 2)) *\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.laguerreEval n (c ^ 2 * ‖α - β‖ ^ 2) ^ 2",
+          "note": "Section 5.2 Eq. (45): exact bandwidth rescaling k_D(c alpha, c beta) = exp(-c^2 ||alpha - beta||^2) L_n(c^2 ||alpha - beta||^2)^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_bounds : ∀ (n : ℕ) (α β : ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α α = 1 ∧\n    0 ≤ QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α β ∧\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n α β ≤ 1",
+          "note": "Section 5.1 & App. F: unit diagonal k_D(alpha, alpha) = 1 and bounds 0 <= k_D(alpha, beta) <= 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_explicit_0_1_2_3",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_explicit_0_1_2_3 : ∀ (α β : ℂ),\n  have u := ‖α - β‖ ^ 2;\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel 0 α β = Real.exp (-u) ∧\n    QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel 1 α β = Real.exp (-u) * (u - 1) ^ 2 ∧\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel 2 α β =\n          Real.exp (-u) / 4 * (2 - 4 * u + u ^ 2) ^ 2 ∧\n        QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel 3 α β =\n          Real.exp (-u) / 36 * (-6 + 18 * u - 9 * u ^ 2 + u ^ 3) ^ 2",
+          "note": "App. F.2 explicit table: exact displaced Fock kernel formulas for n = 0, 1, 2, 3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernelMulti_eq_prod",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernelMulti_eq_prod : ∀ (m : ℕ) (n : Fin m → ℕ) (α β : Fin m → ℂ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernelMulti m n α β =\n    ∏ k,\n      Real.exp (-‖α k - β k‖ ^ 2) *\n        QatlibQuantumMachineLearning.Papers.CVQKernelML24.laguerreEval (n k) (‖α k - β k‖ ^ 2) ^ 2",
+          "note": "Section 5.1 multi-mode product displaced Fock kernel factorization across modes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_integral_eq_pi",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_integral_eq_pi : ∀ (n : ℕ),\n  ∫ (p : ℝ × ℝ), QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n (↑p.1 + ↑p.2 * Complex.I) 0 =\n    Real.pi",
+          "note": "App. F.7 Eq. (153): exact 2D integral int_{R^2} k_D(n)(x + i y, 0) dx dy = pi for every n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_n0_fourier2d",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_n0_fourier2d : ∀ (ω₁ ω₂ : ℝ),\n  1 / (2 * ↑Real.pi) *\n      ∫ (s : ℝ × ℝ),\n        Complex.exp (Complex.I * (↑s.1 * ↑ω₁ + ↑s.2 * ↑ω₂)) *\n          ↑(QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel 0 (↑s.1 + ↑s.2 * Complex.I) 0) =\n    ↑(1 / 2 * Real.exp (-(ω₁ ^ 2 + ω₂ ^ 2) / 4))",
+          "note": "Repaired App. F.6 (n = 0): exact 2D Fourier transform equals (1/2) exp(-(omega_1^2 + omega_2^2)/4) (refuting Eq. (143), see e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel_fourier2d_at_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem displacedFockKernel_fourier2d_at_zero : ∀ (n : ℕ),\n  1 / (2 * Real.pi) *\n      ∫ (s : ℝ × ℝ),\n        QatlibQuantumMachineLearning.Papers.CVQKernelML24.displacedFockKernel n (↑s.1 + ↑s.2 * Complex.I) 0 =\n    1 / 2",
+          "note": "Repaired App. F.6 (all n, omega = 0): exact 2D Fourier transform at zero frequency equals 1/2 by Eq. (153) (see e003)."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4, Eqs. (34)-(37), pp. 12-13; Appendix E, Eqs. (98)-(122), pp. 34-37",
+      "statement": "For infinite stellar-rank CV encodings approximated by finite-stellar-rank states in pure-state trace distance T(|psi_i><psi_i|, |F_i><F_i|) <= epsilon_i (§4 Eqs. (34)-(37), App. E Eqs. (98)-(122)), optimal phase alignment yields ||psi_i - u_i F_i|| <= sqrt(2) epsilon_i (Eq. (104)), | |<psi_1|psi_2>| - |<F_1|F_2>| | <= sqrt(2)(epsilon_1 + epsilon_2) (Eq. (117)), and fidelity kernel error transfer | |<psi_1|psi_2>|^2 - |<F_1|F_2>|^2 | <= 2 sqrt(2) (epsilon_1 + epsilon_2) <= 4 sqrt(2) max(epsilon_1, epsilon_2) (Eqs. (36), (122)). Consequently, uniform trace-distance convergence sup_{x in X} T(psi(x), F_N(x)) <= epsilon(N) -> 0 implies uniform kernel convergence on X x X with explicit rate 4 sqrt(2) epsilon(N) -> 0 (Eq. (37)).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.phaseAligned_inner_eq_norm",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem phaseAligned_inner_eq_norm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (ψ F : H),\n  ∃ u, ‖u‖ = 1 ∧ inner ℂ ψ (u • F) = ↑‖inner ℂ ψ F‖",
+          "note": "App. E Eqs. (100)-(102): existence of unit phase u aligning <psi | u F> = |<psi | F>|."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.norm_sub_phaseAligned_le",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem norm_sub_phaseAligned_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {ψ F : H} {u : ℂ} {ε : ℝ},\n  ‖ψ‖ = 1 →\n    ‖F‖ = 1 →\n      ‖u‖ = 1 →\n        inner ℂ ψ (u • F) = ↑‖inner ℂ ψ F‖ →\n          0 ≤ ε → QatlibQuantumMachineLearning.Papers.CVQKernelML24.pureTraceDist ψ F ≤ ε → ‖ψ - u • F‖ ≤ √2 * ε",
+          "note": "App. E Eq. (104): pure-state trace distance <= epsilon implies phase-aligned Hilbert-norm error <= sqrt(2) epsilon."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.abs_norm_inner_sub_le",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem abs_norm_inner_sub_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {ψ₁ ψ₂ F₁ F₂ : H} {ε₁ ε₂ : ℝ},\n  ‖ψ₁‖ = 1 →\n    ‖ψ₂‖ = 1 →\n      ‖F₁‖ = 1 →\n        ‖F₂‖ = 1 →\n          0 ≤ ε₁ →\n            0 ≤ ε₂ →\n              QatlibQuantumMachineLearning.Papers.CVQKernelML24.pureTraceDist ψ₁ F₁ ≤ ε₁ →\n                QatlibQuantumMachineLearning.Papers.CVQKernelML24.pureTraceDist ψ₂ F₂ ≤ ε₂ →\n                  |‖inner ℂ ψ₁ ψ₂‖ - ‖inner ℂ F₁ F₂‖| ≤ √2 * (ε₁ + ε₂)",
+          "note": "App. E Eq. (117): two-sided inner-product magnitude error transfer <= sqrt(2)(epsilon_1 + epsilon_2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.infinite_stellar_rank_kernel_approx_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem infinite_stellar_rank_kernel_approx_bound : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] {ψ₁ ψ₂ F₁ F₂ : H} {ε₁ ε₂ : ℝ},\n  ‖ψ₁‖ = 1 →\n    ‖ψ₂‖ = 1 →\n      ‖F₁‖ = 1 →\n        ‖F₂‖ = 1 →\n          0 ≤ ε₁ →\n            0 ≤ ε₂ →\n              QatlibQuantumMachineLearning.Papers.CVQKernelML24.pureTraceDist ψ₁ F₁ ≤ ε₁ →\n                QatlibQuantumMachineLearning.Papers.CVQKernelML24.pureTraceDist ψ₂ F₂ ≤ ε₂ →\n                  |‖inner ℂ ψ₁ ψ₂‖ ^ 2 - ‖inner ℂ F₁ F₂‖ ^ 2| ≤ 2 * √2 * (ε₁ + ε₂) ∧\n                    |‖inner ℂ ψ₁ ψ₂‖ ^ 2 - ‖inner ℂ F₁ F₂‖ ^ 2| ≤ 4 * √2 * max ε₁ ε₂",
+          "note": "Section 4 Eq. (36) & App. E Eq. (122): fidelity kernel error transfer <= 2 sqrt(2)(epsilon_1 + epsilon_2) <= 4 sqrt(2) max(epsilon_1, epsilon_2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.uniform_traceDist_approx_implies_uniform_kernel_approx",
+          "module": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.DisplacedFockAndApprox",
+          "statement": "theorem uniform_traceDist_approx_implies_uniform_kernel_approx : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] (ψ : X → H)\n  (F : ℕ → X → H) (ε : ℕ → ℝ),\n  (∀ (x : X), ‖ψ x‖ = 1) →\n    (∀ (N : ℕ) (x : X), ‖F N x‖ = 1) →\n      (∀ (N : ℕ), 0 ≤ ε N) →\n        (∀ (N : ℕ) (x : X), QatlibQuantumMachineLearning.Papers.CVQKernelML24.pureTraceDist (ψ x) (F N x) ≤ ε N) →\n          Filter.Tendsto ε Filter.atTop (nhds 0) →\n            (∀ (N : ℕ) (x₁ x₂ : X), |‖inner ℂ (ψ x₁) (ψ x₂)‖ ^ 2 - ‖inner ℂ (F N x₁) (F N x₂)‖ ^ 2| ≤ 4 * √2 * ε N) ∧\n              ∀ δ > 0,\n                ∃ N₀, ∀ N ≥ N₀, ∀ (x₁ x₂ : X), |‖inner ℂ (ψ x₁) (ψ x₂)‖ ^ 2 - ‖inner ℂ (F N x₁) (F N x₂)‖ ^ 2| < δ",
+          "note": "Section 4 Eq. (37): uniform pure-state trace-distance convergence implies uniform fidelity-kernel convergence on X x X."
+        }
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 3.1 (p. 8, after Eq. (16)) claims that Re(a) > -1 ensures normalizability ||F*||_SB^2 < +infty for the 1-mode finite-stellar-rank state exp(-a z^2/2 + b z + c) P(z), and Section 4 (p. 10, after Eq. (24)) claims that Re(A_{j,j}) > -1 ensures normalizability in m modes. In fact, e^{-|z|^2} |e^{-a z^2/2}|^2 = exp(-((1 + Re a) x^2 + (1 - Re a) y^2 - 2 (Im a) x y)), which is integrable on R^2 iff ||a|| < 1 (and in m modes iff I - A^dagger A > 0, i.e., ||A||_op < 1). Both a = 1 (integrand e^{-2x^2}) and a = I (integrand e^{-(x-y)^2}) satisfy Re(a) > -1 yet have infinite Segal-Bargmann norm, and in 2 modes A = [[0, 1], [1, 0]] has Re(A_{j,j}) = 0 > -1 yet yields non-integrable e^{-(x_1+x_2)^2 - (y_1-y_2)^2}.",
+      "source": {
+        "locator": "Section 3.1, p. 8 (after Eq. (16)); Section 4, p. 10 (after Eq. (24))",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.05647v6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Exact expansion of the 1-mode Segal-Bargmann norm-squared integrand yields exp(-((1 + Re a) x^2 + (1 - Re a) y^2 - 2 (Im a) x y)), whose Hessian matrix has trace 2 and determinant 1 - |a|^2, positive definite iff |a| < 1. Formalized in three independent Lean counterexamples: a = 1 (erratum_e001_sb_normalizability_real_one), a = I (erratum_e001_sb_normalizability_imag_I), and 2-mode off-diagonal A = [[0,1],[1,0]] (erratum_e001_sb_normalizability_multimode_offdiag), alongside the repaired sufficiency theorem sbGaussianNormSq1_integrable_of_norm_lt_one (||a|| < 1)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQKernelML24/SegalBargmannAndIntegrals.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.erratum_e001_sb_normalizability_real_one"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQKernelML24/SegalBargmannAndIntegrals.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.erratum_e001_sb_normalizability_imag_I"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQKernelML24/SegalBargmannAndIntegrals.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.erratum_e001_sb_normalizability_multimode_offdiag"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix D Eq. (82) line 6 and Eq. (83) (p. 30, feeding the main closed-form kernel formula Section 4 Eq. (29)) define the same-mode real-imaginary cross-term coefficient for odd j as d_{0,j,j+1} := -i (A_{(j+1)/2,(j+1)/2}(x_1)* - A_{(j+1)/2,(j+1)/2}(x_2)). Exact algebraic expansion of -(A_1*/2)(x_1 - i x_2)^2 - (A_2/2)(x_1 + i x_2)^2 produces +i (A_1* - A_2) x_1 x_2, with the opposite sign. Consequently, evaluating Section 4 Eq. (29) with printed Eq. (83) yields the wrong kernel value whenever Re(b_{0,1} b_{0,2} d_{0,1,2}) != 0.",
+      "source": {
+        "locator": "Appendix D, Eq. (82) line 6 and Eq. (83), p. 30; Section 4, Eq. (29), p. 11",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.05647v6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Expanding -(A_1*/2)(x - i y)^2 - (A_2/2)(x + i y)^2 gives -(A_1*/2 + A_2/2) x^2 + (A_1*/2 + A_2/2) y^2 + i (A_1* - A_2) x y (proved for general m modes in multimodeQExact_eq_repaired). On the normalizable 1-mode instance A_1 = 1/2, A_2 = 0, B_1 = 1, B_2 = I, C_1 = C_2 = 0 (with ||A_1|| = 1/2 < 1, ||A_2|| = 0 < 1), the exact Segal-Bargmann kernel equals exp(1/2) (via sbInner1_gaussianStellar1_repaired), whereas substituting printed Eq. (83)'s d_{0,1,2} = -i/2 into Eq. (29) gives exp(-1/2) != exp(1/2) (certified in erratum_e002_eq83_d0_sign_error)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQKernelML24/SegalBargmannAndIntegrals.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.erratum_e002_eq83_d0_sign_error"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix F.6 Eqs. (142)-(143) (p. 44) drop a factor of 2 pi when evaluating the angular integral int_0^{2 pi} exp(i s omega cos theta) d theta = 2 pi J_0(omega s) between lines 1 and 2 of Eq. (142). As a result, printed Eq. (143) evaluates to 1/(2 pi) times the true 2D Fourier transform of the displaced Fock kernel (for n = 0 with a_0 = 1, printed Eq. (143) gives (1/(4 pi)) exp(-|omega|^2/4), whereas the exact 2D Fourier transform is (1/2) exp(-|omega|^2/4), and at omega = 0 equals 1/2 for every n by Eq. (153)).",
+      "source": {
+        "locator": "Appendix F.6, Eqs. (142)-(143), p. 44",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2401.05647v6"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "By exact Cartesian factorization (displacedFockKernel_n0_fourier2d) and by the paper's own Eq. (153) int_{R^2} k_D(n) = pi (displacedFockKernel_integral_eq_pi, displacedFockKernel_fourier2d_at_zero), the 2D unitary Fourier transform (1/(2 pi)) int_{R^2} e^{i s . omega} k_D(0)(s, 0) ds equals (1/2) exp(-|omega|^2/4) and takes value 1/2 at omega = 0 for all n. Evaluating printed Eq. (143) at n = 0, a_0 = 1, omega = 0 yields 1/(4 pi) != 1/2 (certified in erratum_e003_fourier_missing_2pi); multiplying printed Eq. (143) by 2 pi restores the exact transform and preserves the qualitative characteristic-kernel conclusion."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/CVQKernelML24/DisplacedFockAndApprox.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.CVQKernelML24.erratum_e003_fourier_missing_2pi"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
+}

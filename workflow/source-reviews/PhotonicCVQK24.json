@@ -1,0 +1,103 @@
+{
+  "track": "D01",
+  "arxiv_id": "2405.01086v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2405.01086v2",
+    "version": "v2",
+    "sha256": "2ba4892528428f5db10a4a3420ffbe362a4e37965d9fcb2f2171415b2eee4f62"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section II, Eq. (3), p. 2; Section III, Eqs. (4)-(6), p. 3; Appendix A, Eqs. (A1)-(A5), p. 7",
+      "statement": "For the continuous-variable squeezing-phase feature map |r_g, x_k> = S_hat(r_g, x_k)|0> (Section II Eq. (3), Section III Eqs. (4)-(6), Appendix A Eqs. (A1)-(A5)), phase covariance S_hat(r, theta) = R_hat(-theta/2) S_hat(r, 0) R_hat(theta/2) and vacuum invariance R_hat(phi)|0> = |0> reduce the single-mode overlap to S_hat(-r_g, 0) R_hat(Delta) S_hat(r_g, 0) with Delta = (x_{i,k} - x_{j,k})/2. Its symplectic quadrature matrix M = [[cos Delta, e^{2 r_g} sin Delta], [-e^{-2 r_g} sin Delta, cos Delta]] has det M = 1, M J M^T = J, eigenvalues lambda_+- of M M^T and M^T M matching Eq. (4)/(A4), and explicit Bloch-Messiah decomposition M = R(phi_1) diag(1/sqrt(lambda_+), sqrt(lambda_+)) R(phi_2) = R(phi_1) S(r_total) R(phi_2) with r_total = (ln lambda_+)/2 >= 0. In Segal-Bargmann space, the squared vacuum overlap equals both the ideal reduced-squeezing readout |<0|S_hat(r_total, 0)|0>|^2 = 1 / cosh(r_total) and the closed form 1 / sqrt(1 + sinh^2(2 r_g) sin^2((x_1 - x_2)/2)), is symmetric, translation-invariant, even in |x_1 - x_2|, 2 pi-periodic, bounded in [1 / cosh(2 r_g), 1] with unit diagonal, factorizes across tensor-product modes (including the 2-mode kernel Eq. (3)), and defines a positive semidefinite Gram matrix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat_eq_and_symplectic",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem composedQuadMat_eq_and_symplectic : ∀ (rg Δ : ℝ),\n  QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ =\n      !![Real.cos Δ, Real.exp (2 * rg) * Real.sin Δ; -Real.exp (-2 * rg) * Real.sin Δ, Real.cos Δ] ∧\n    (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ).det = 1 ∧\n      QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ *\n            QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.sympJ *\n          (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ).transpose =\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.sympJ",
+          "note": "Appendix A Eq. (A3): exact composed quadrature matrix M, det M = 1, and symplectic invariance M J M^T = J."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochLambda_charpoly_and_identities",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem blochLambda_charpoly_and_identities : ∀ (rg Δ : ℝ),\n  have M := QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ;\n  have τ := QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochHalfTrace rg Δ;\n  have D := QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochDisc rg Δ;\n  have lamP := QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochLambdaPlus rg Δ;\n  have lamM := QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochLambdaMinus rg Δ;\n  have r := Real.log lamP / 2;\n  0 ≤ D ∧\n    τ ^ 2 - 1 = D ∧\n      1 ≤ lamP ∧\n        0 < lamM ∧\n          lamP * lamM = 1 ∧\n            lamP + lamM = 2 * τ ∧\n              (M * M.transpose).trace = lamP + lamM ∧\n                (M * M.transpose).det = lamP * lamM ∧\n                  (M.transpose * M).trace = lamP + lamM ∧\n                    (M.transpose * M).det = lamP * lamM ∧\n                      (M * M.transpose - lamP • 1) * (M * M.transpose - lamM • 1) = 0 ∧\n                        (M.transpose * M - lamP • 1) * (M.transpose * M - lamM • 1) = 0 ∧\n                          0 ≤ r ∧\n                            Real.exp (2 * r) = lamP ∧\n                              Real.cosh (2 * r) = 1 + 2 * Real.sinh (2 * rg) ^ 2 * Real.sin Δ ^ 2 ∧\n                                Real.cosh r = √(1 + Real.sinh (2 * rg) ^ 2 * Real.sin Δ ^ 2)",
+          "note": "Section III Eq. (4) & Appendix A Eq. (A4): exact eigenvalues lambda_+- of M M^T and M^T M, r_total = (ln lambda_+)/2 >= 0, and cosh(r_total) = sqrt(1 + sinh^2(2 r_g) sin^2 Delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochMessiah_svd_decomposition",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem blochMessiah_svd_decomposition : ∀ (rg Δ : ℝ),\n  ∃ ϕ₁ ϕ₂,\n    QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ =\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rotMat ϕ₁ *\n            !![1 / √(QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochLambdaPlus rg Δ), 0;\n              0, √(QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochLambdaPlus rg Δ)] *\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rotMat ϕ₂ ∧\n      QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.composedQuadMat rg Δ =\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rotMat ϕ₁ *\n            QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezeMat\n              (Real.log (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.blochLambdaPlus rg Δ) / 2) *\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rotMat ϕ₂",
+          "note": "Appendix A Eq. (A5): explicit Bloch-Messiah decomposition M = R(phi_1) diag(1/sqrt(lambda_+), sqrt(lambda_+)) R(phi_2) = R(phi_1) S(r_total) R(phi_2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar_sbKernel1",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem squeezedVacuumStellar_sbKernel1 : ∀ (r₁ θ₁ r₂ θ₂ : ℝ),\n  QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel1\n      (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar r₁ θ₁)\n      (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar r₂ θ₂) =\n    1 / (Real.cosh r₁ * Real.cosh r₂ * ‖1 - Complex.exp (Complex.I * ↑(θ₂ - θ₁)) * ↑(Real.tanh r₁ * Real.tanh r₂)‖)",
+          "note": "Segal-Bargmann squared overlap formula between arbitrary single-mode squeezed vacuum states |r_1, theta_1> and |r_2, theta_2>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar_phase_covariant_and_normalized",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem squeezedVacuumStellar_phase_covariant_and_normalized : ∀ (r θ ϕ : ℝ),\n  QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar 0 θ =\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.fockStellar 0 ∧\n    (∀ (z : ℂ),\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar r 0\n            (Complex.exp (Complex.I * ↑(θ / 2)) * z) =\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar r θ z) ∧\n      QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel1\n            (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar r θ)\n            (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar r θ) =\n          1 ∧\n        ∀ (F₁ F₂ : ℂ → ℂ),\n          (QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1 (fun z => F₁ (Complex.exp (Complex.I * ↑ϕ) * z))\n              fun z => F₂ (Complex.exp (Complex.I * ↑ϕ) * z)) =\n            QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbInner1 F₁ F₂",
+          "note": "Section III & Appendix A Eq. (A1): normalization of |r, theta>, vacuum identification at r = 0, phase covariance, and Segal-Bargmann rotation unitarity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1_closed_form_and_vacuum_readout",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem squeezingPhaseKernel1_closed_form_and_vacuum_readout : ∀ (rg x₁ x₂ : ℝ),\n  QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ =\n      1 / √(1 + Real.sinh (2 * rg) ^ 2 * Real.sin ((x₁ - x₂) / 2) ^ 2) ∧\n    QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ =\n        QatlibQuantumMachineLearning.Papers.CVQKernelML24.sbKernel1\n          (QatlibQuantumMachineLearning.Papers.CVQKernelML24.fockStellar 0)\n          (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezedVacuumStellar\n            (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rTotal rg x₁ x₂) 0) ∧\n      QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ =\n        1 / Real.cosh (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rTotal rg x₁ x₂)",
+          "note": "Section III Eqs. (4)-(6) & Appendix A Eq. (A1): exact single-mode squeezing-phase kernel closed form and ideal vacuum-readout equality |<0|S_hat(r_total, 0)|0>|^2 = 1 / cosh(r_total)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1_properties",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem squeezingPhaseKernel1_properties : ∀ (rg x₁ x₂ h : ℝ),\n  QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ =\n      QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₂ x₁ ∧\n    QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg (x₁ + h) (x₂ + h) =\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ ∧\n      QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ =\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg |x₁ - x₂| 0 ∧\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg (x₁ + 2 * Real.pi) x₂ =\n            QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ ∧\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₁ = 1 ∧\n            1 / Real.cosh (2 * rg) ≤ QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ ∧\n              QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ ≤ 1 ∧\n                QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg Real.pi 0 =\n                  1 / Real.cosh (2 * rg)",
+          "note": "Section II p. 2, Section III p. 3 & Section V p. 5: symmetry, translation invariance, evenness in |x_1 - x_2|, 2 pi-periodicity, unit diagonal, and sharp bounds [1 / cosh(2 r_g), 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernelMulti_product_and_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem squeezingPhaseKernelMulti_product_and_posSemidef : ∀ (m : ℕ) (rg : ℝ) (x y : Fin m → ℝ),\n  QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernelMulti m rg x y =\n      ∏ k, QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg (x k) (y k) ∧\n    (∀ (u v : Fin 2 → ℝ),\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernelMulti 2 rg u v =\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg (u 0) (v 0) *\n            QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg (u 1) (v 1)) ∧\n      ∀ {N : ℕ} (xs : Fin N → Fin m → ℝ),\n        (Matrix.of fun i j =>\n            ↑(QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernelMulti m rg (xs i)\n                (xs j))).PosSemidef",
+          "note": "Section II Eq. (3) & Section VI: m-mode and 2-mode tensor-product factorization and Gram matrix positive semidefiniteness."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III, Eq. (7), p. 3; Appendix B, Eqs. (B1)-(B9), pp. 7-8",
+      "statement": "For the ideal measurement-induced squeezing gate realizing S_hat(r_total, 0) (Section III Eq. (7), Appendix B Eqs. (B1)-(B9)), the variable beam splitter B(T) is symmetric orthogonal for T in [0, 1], and choosing feedforward gain g = sqrt((1 - T)/T) for T in (0, 1] identically cancels the antisqueezed ancilla quadrature p_a, giving q_out = sqrt(T) q_in - sqrt(1 - T) q_a and p_out = (1/sqrt(T)) p_in. Setting T = exp(-2 r_total) (r_total >= 0) yields the exact rotated output quadrature q_{out,phi} = e^{-r_total} q_in cos phi + e^{r_total} p_in sin phi - sqrt(1 - e^{-2 r_total}) q_a cos phi (Eq. (7)/(B8)), which equals the numerical post-processing combination q_{2,phi} + g sin phi * p_1 (Eq. (B9)). As the ancilla-squeezing level r_a -> +infty, the ancilla noise variance (1 - e^{-2 r_total}) e^{-2 r_a} cos^2 phi tends to 0 and the Gaussian output vacuum fidelity converges to the ideal squeezing-phase kernel 1 / cosh(r_total) = kappa_{r_g}(x_1, x_2), while remaining strictly below the ideal kernel for any finite r_a whenever r_total > 0 (cleanly separating finite-squeezing/experimental imperfections and empirical classification accuracy from the exact ideal model).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.beamSplitter_orthogonal_and_symplectic",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem beamSplitter_orthogonal_and_symplectic : ∀ {T : ℝ},\n  0 ≤ T →\n    T ≤ 1 →\n      (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.beamSplitterMat T).transpose =\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.beamSplitterMat T ∧\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.beamSplitterMat T *\n            (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.beamSplitterMat T).transpose =\n          1",
+          "note": "Appendix B Eqs. (B1)-(B4): symmetry and orthogonality of the variable beam-splitter matrix B(T) for T in [0, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.feedforward_cancels_antisqueezed_ancilla",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem feedforward_cancels_antisqueezed_ancilla : ∀ {T : ℝ},\n  0 < T →\n    T ≤ 1 →\n      ∀ (qin pin qa pa : ℝ),\n        QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.outQ T qin qa = √T * qin - √(1 - T) * qa ∧\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.outP T pin pa = 1 / √T * pin",
+          "note": "Appendix B Eqs. (B6)-(B7): exact cancellation of antisqueezed ancilla quadrature p_a for feedforward gain g = sqrt((1 - T)/T)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.measurementInducedSqueezing_eq7_and_postprocessing",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem measurementInducedSqueezing_eq7_and_postprocessing : ∀ {rTot : ℝ},\n  0 ≤ rTot →\n    ∀ (ϕ qin pin qa pa : ℝ),\n      have T := Real.exp (-2 * rTot);\n      0 < T ∧\n        T ≤ 1 ∧\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.outQuadPhi T ϕ qin pin qa pa =\n              Real.exp (-rTot) * qin * Real.cos ϕ + Real.exp rTot * pin * Real.sin ϕ -\n                √(1 - Real.exp (-2 * rTot)) * qa * Real.cos ϕ ∧\n            QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.outQuadPhi T ϕ qin pin qa pa =\n              QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rotQuadQ ϕ\n                  (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.bsQ2 T qin qa)\n                  (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.bsP2 T pin pa) +\n                QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.ffGain T * Real.sin ϕ *\n                  QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.bsP1 T pin pa",
+          "note": "Section III Eq. (7) & Appendix B Eqs. (B8)-(B9): exact rotated output quadrature for T = exp(-2 r_total) and numerical post-processing equivalence."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.ancillaNoiseVariance_tendsto_zero_and_vacuumFidelity",
+          "module": "QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.SqueezingPhaseKernel",
+          "statement": "theorem ancillaNoiseVariance_tendsto_zero_and_vacuumFidelity : ∀ (rg x₁ x₂ ϕ : ℝ),\n  have rTot := QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.rTotal rg x₁ x₂;\n  (∀ (ra : ℝ), 0 ≤ QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.ancillaNoiseVar rTot ra ϕ) ∧\n    Filter.Tendsto (fun ra => QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.ancillaNoiseVar rTot ra ϕ) Filter.atTop\n        (nhds 0) ∧\n      QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.gaussianDiagVacuumFidelity (Real.exp (-2 * rTot))\n            (Real.exp (2 * rTot)) =\n          QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂ ∧\n        Filter.Tendsto\n            (fun ra =>\n              QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.gaussianDiagVacuumFidelity\n                (Real.exp (-2 * rTot) + (1 - Real.exp (-2 * rTot)) * Real.exp (-2 * ra)) (Real.exp (2 * rTot)))\n            Filter.atTop (nhds (QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂)) ∧\n          (0 < rTot →\n            ∀ (ra : ℝ),\n              QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.gaussianDiagVacuumFidelity\n                  (Real.exp (-2 * rTot) + (1 - Real.exp (-2 * rTot)) * Real.exp (-2 * ra)) (Real.exp (2 * rTot)) <\n                QatlibQuantumMachineLearning.Papers.PhotonicCVQK24.squeezingPhaseKernel1 rg x₁ x₂)",
+          "note": "Section III p. 3 & Appendix B Eq. (B7): ancilla noise variance -> 0, Gaussian output vacuum fidelity -> ideal squeezing-phase kernel as r_a -> +infty, and strict finite-r_a deficit for r_total > 0."
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

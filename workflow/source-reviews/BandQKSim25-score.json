@@ -1,0 +1,251 @@
+{
+  "paper_id": "BandQKSim25",
+  "source_sha256": "678390d96a5165f341bf45d77f8ea6edf4334b490df478478f965f2cfe1478aa",
+  "library_commit": "47eae516235b723a11f7233e8b02725a8f02f699",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Main Text §III B Eq. (10), p. 6 & Appendix B.1 Eqs. (B1)-(B6), p. 14; Eq. (B16), p. 15: separable R_x kernel, product moments and population variance": [
+        "c001"
+      ],
+      "Main Text §III B Eqs. (12)-(13), p. 7 & Appendix B.1 Eq. (B4), p. 14: small- and large-bandwidth limits of the variance": [
+        "c002"
+      ],
+      "Main Text §III B Eq. (15), p. 7 & Appendix B.2 Eqs. (B9)-(B11), p. 15: expressivity of the encoding as M₂ⁿ - hₙ and its limits": [
+        "c003"
+      ],
+      "Appendix B.3 Eqs. (B13)-(B16), p. 15 (one-qubit spectrum quoted from Ref. [44]) and the claim that λ₁ is the largest eigenvalue: kernel integral operator spectrum": [
+        "c004"
+      ],
+      "Main Text §III B Eq. (14), p. 7 & Appendix B.3 Eqs. (B17)-(B19), p. 15: largest eigenvalue ηmax = λ₁^{n_q} of the n-qubit kernel and its limits": [
+        "c005"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Integrated cos²(aδ/2) and cos⁴(aδ/2) for δ = x - x' with x, x' independent and uniform on [-π, π]: E[cos(aδ)] = sinc²(πa), E[cos(2aδ)] = sinc²(2πa), giving M₁ = 1/2 + sinc²(πa)/2 and M₂ = 3/8 + sinc²(πa)/2 + sinc²(2πa)/8, and by independence E[k] = M₁ⁿ, E[k²] = M₂ⁿ (checked numerically for a ∈ {0.3, 1, 2.5} and n ∈ {1, 2, 4}). The closed forms M₁ = 1/2 + (1 - cos 2πa)/(4π²a²) and M₂ = 3/8 + (17 - 16 cos 2πa - cos 4πa)/(64π²a²) match Eq. (B3) and the first bracket of Eq. (11). The mean term of Eq. (11) prints cos(2πc) instead of cos(2πLc) (misprint e001; at L = 2, c = 1/2 the printed term gives 1/2 + 1/(2π²) against the exact 1/2). Eq. (10) was re-derived from the circuit: R_x(θ)R_x(φ) = R_x(θ + φ) and ⟨ψ(θ)|ψ(φ)⟩ = cos((θ - φ)/2).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c002": {
+        "test": "Expanded the closed forms to fourth order: M₁ = 1 - (πa)²/6 + (πa)⁴/45, M₁² = 1 - (πa)²/3 + 13(πa)⁴/180, M₂ = 1 - (πa)²/3 + (πa)⁴/9, so M₂ - M₁² = 7(πa)⁴/180 and M₂ⁿ - M₁²ⁿ ∼ 7nπ⁴a⁴/180, confirming α(n) = 7π⁴n/180 in Eq. (12) (numerically Var/a⁴ = 3.7866 at a = 0.01 and 3.7489 at a = 0.05 for n = 1, against 7π⁴/180 ≈ 3.7881). For a → ∞ all sinc terms vanish and Var → (3/8)ⁿ - (1/4)ⁿ, which is Eq. (13) with a = 48, b = 32, d = 128. Eq. (B4) prints (3/8)² - (1/2)^{2n} instead: 9/64 - (1/4)ⁿ, negative at n = 1 and equal to the true limit only at n = 2 (misprint e002).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c003": {
+        "test": "With t = 2, Eq. (B10) reads ε²_X = E[k²] - 2(2ⁿ - 1)!/(2ⁿ + 1)!, and E[k²] = M₂ⁿ from c001, so the limits are 1 - hₙ and (3/8)ⁿ - hₙ with hₙ = 2(2ⁿ - 1)!/(2ⁿ + 1)! = 2/((2ⁿ + 1)2ⁿ) (h₁ = 1/3, h₂ = 1/10, h₃ = 1/36). Eq. (15) prints 1 + h and (3/8)ⁿ + h, which at n = 1 gives 17/24 against the correct 1/24 and 2hₙ for a 2-design instead of 0 (misprint e003). The frame-potential identity (B8) is cited from Ref. [57] and enters as the definition of hₙ; the paper's own step (B9)-(B11) is the substitution E|⟨ψ_x|ψ_x'⟩|⁴ = E[k²].",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c004": {
+        "test": "Diagonalized T directly: T 1, T cos(ax) and T sin(ax) lie in span{1, cos(ax), sin(ax)}, the (1, cos) block has trace 3/4 + s₂/4 and determinant (1 + s₂)/8 - s₁²/4, whose roots are 3/8 + s₂/8 ± (1/8)√((1 - s₂)² + 16s₁²), and the sin(ax) direction has eigenvalue (1 - s₂)/4; these reproduce Eqs. (B13)-(B15); Simpson integration confirms T sin(ax) = λ₂ sin(ax) and T φ_λ± = λ± φ_λ± to 1e-12 at a ∈ {0.7, 1.3, 2.9}. λ₁ ≥ 1/2 ≥ λ₂ and λ₁ ≥ λ₋; for any integrable f ≢ 0 with T f = λf, the moment equations give (λ - 1/2)A = (s₁/2)B, (s₁/2)A + ((1 + s₂)/4)B = λB and ((1 - s₂)/4)C = λC, which force λ ∈ {λ₊, λ₋, λ₂}; hence λ ≤ λ₊. The paper quotes the spectrum from Ref. [44] without proof.",
+        "errata": []
+      },
+      "c005": {
+        "test": "λ₊(0) = 1 and λ₊ is continuous, so λ₊ⁿ → 1 as a → 0; for a → ∞, s₁, s₂ → 0, so λ₊ → 3/8 + 1/8 = 1/2 and λ₊ⁿ → (1/2)ⁿ (numerically λ₊ = 0.50063 at a = 10.3 and 0.50109 at a = 7.7). The step from the one-qubit spectrum to the n-qubit operator, Eq. (B17) (eigenvalues λ₁^{n₁}λ₂^{n₂}λ₃^{n₃}λ₄^{n₄} of the product operator, attributed to Ref. [44]), is not formalized, so ηmax = λ₁^{n_q} is established only for the n-th power of the one-qubit largest eigenvalue.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Population moments and variance of the separable R_x kernel with closed forms (Eqs. (B1)-(B6), (B16)) (c001); the exact variance limits of Eqs. (12)-(13) (c002); the expressivity ε² = M₂ⁿ - hₙ and its limits (Eqs. (B8)-(B11)) (c003); the one-qubit kernel integral operator spectrum and its largest eigenvalue (Eqs. (B13)-(B15), (B18)-(B19)) (c004); the n-qubit largest eigenvalue ηmax = λ₁ⁿ (c005).",
+      "boundary": "Capped at Grade B by c005: the limits of λ₁ⁿ are proved, but the identification of the n-qubit product operator's spectrum with the products λ₁^{n₁}λ₂^{n₂}λ₃^{n₃}λ₄^{n₄} of Eq. (B17) is not formalized, so ηmax = λ₁ⁿ is proved only for the one-qubit operator raised to the n-th power. c001-c004 are proved in full; three misprints (e001-e003) are recorded separately from the theory.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rx_moments_and_variance_formula": {
+              "coverage": "full",
+              "note": "Eqs. (10), (B1)-(B3): per-coordinate kernel cos²(aδ/2), population variance M₂ⁿ - M₁²ⁿ and the closed forms of M₁ and M₂ for a ≠ 0 (the correct form of Eq. (11), see e001)."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.prod_variance": {
+              "coverage": "full",
+              "note": "Eqs. (B5)-(B6): the product-measure variance equals rxVar a n = M₂ⁿ - M₁²ⁿ."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxMean_eq": {
+              "coverage": "full",
+              "note": "Closed form of the mean term of Eq. (B3) for a ≠ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxMean2_eq": {
+              "coverage": "full",
+              "note": "Closed form of the second-moment term of Eq. (B3) for a ≠ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.joint_mean": {
+              "coverage": "partial_support",
+              "note": "E[cos²(aδ/2)] = rxMean a for the triangular difference density."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.joint_mean2": {
+              "coverage": "partial_support",
+              "note": "E[cos⁴(aδ/2)] = rxMean2 a."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.prod_mean": {
+              "coverage": "partial_support",
+              "note": "E[k] = M₁ⁿ."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.prod_mean2": {
+              "coverage": "partial_support",
+              "note": "E[k²] = M₂ⁿ."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.uni_cos": {
+              "coverage": "partial_support",
+              "note": "∫ cos(ax) ∂uni = sinc(πa)."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.uni_cos_sq": {
+              "coverage": "partial_support",
+              "note": "∫ cos²(ax) ∂uni = (1 + sinc(2πa))/2."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxVar_tendsto_small_bandwidth": {
+              "coverage": "full",
+              "note": "Eq. (12): Var/a⁴ → 7π⁴n/180 as a → 0 (six-fold L'Hôpital expansion of the closed forms)."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxVar_tendsto_large_bandwidth": {
+              "coverage": "full",
+              "note": "Eq. (13): Var → (3/8)ⁿ - (1/4)ⁿ as a → ∞."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.tendsto_rxMean_var_small": {
+              "coverage": "partial_support",
+              "note": "(M₂ - M₁²)/a⁴ → 7π⁴/180."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.pow_sub_pow": {
+              "coverage": "partial_support",
+              "note": "M₂ⁿ - (M₁²)ⁿ = (M₂ - M₁²) Σ_j M₂^(n-1-j) (M₁²)^j."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.eps2_tendsto_small": {
+              "coverage": "full",
+              "note": "Eq. (B10) with t = 2: ε² = M₂ⁿ - hₙ → 1 - hₙ as a → 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.eps2_tendsto_large": {
+              "coverage": "full",
+              "note": "Eq. (B10): ε² → (3/8)ⁿ - hₙ as a → ∞."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.haarConst_eq": {
+              "coverage": "full",
+              "note": "hₙ = 2(2ⁿ - 1)!/(2ⁿ + 1)! = 2/((2ⁿ + 1)2ⁿ)."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_spectrum": {
+              "coverage": "full",
+              "note": "Eqs. (B13)-(B16): the three nonzero eigenvalues with eigenfunctions sin(ax) and φ_λ."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_eigenvalue_le_lambdaMax": {
+              "coverage": "full",
+              "note": "λ₁ is the largest eigenvalue: every eigenvalue with nonzero integrable eigenfunction is ≤ λ₊."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxOp_apply": {
+              "coverage": "partial_support",
+              "note": "T f(x) = A/2 + (cos(ax) B + sin(ax) C)/2, so the range lies in span{1, cos(ax), sin(ax)} (λ₄ = 0)."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambda2_le_lambdaMax": {
+              "coverage": "partial_support",
+              "note": "λ₂ ≤ λ₊."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax_pow_tendsto": {
+              "coverage": "restricted",
+              "note": "Eq. (14) for the n-th power of the one-qubit largest eigenvalue λ₊ⁿ: → 1 as a → 0 and → (1/2)ⁿ as a → ∞; the n-qubit identification through Eq. (B17) is not formalized."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Small-bandwidth scaling Var ∼ (7π⁴n/180)(Lc)⁴ and large-bandwidth plateau (3/8)ⁿ - (1/4)ⁿ (Eqs. (12)-(13)) (c002); expressivity limits 1 - hₙ and (3/8)ⁿ - hₙ (Eq. (B10)) (c003); ηmax → 1 as c → 0 and ηmax → (1/2)ⁿ as c → ∞ (Eq. (14)) (c005).",
+      "boundary": "Capped at Grade B by c005: the limits of λ₁ⁿ are proved exactly, but the statement that the n-qubit kernel's largest eigenvalue equals λ₁ⁿ rests on the unformalized product spectrum of Eq. (B17).",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxVar_tendsto_small_bandwidth": {
+              "coverage": "full",
+              "note": "Var/a⁴ → 7π⁴n/180 as a → 0 along 𝓝[≠] 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxVar_tendsto_large_bandwidth": {
+              "coverage": "full",
+              "note": "Var → (3/8)ⁿ - (1/4)ⁿ as a → ∞."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.eps2_tendsto_small": {
+              "coverage": "full",
+              "note": "ε² → 1 - hₙ as a → 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.eps2_tendsto_large": {
+              "coverage": "full",
+              "note": "ε² → (3/8)ⁿ - hₙ as a → ∞."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.lambdaMax_pow_tendsto": {
+              "coverage": "restricted",
+              "note": "λ₊ⁿ → 1 as a → 0 and λ₊ⁿ → (1/2)ⁿ as a → ∞; ηmax of the n-qubit operator itself is not identified with λ₊ⁿ."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "Eq. (10): the separable L-layer R_x encoding yields the fidelity kernel Prod_i cos²(L(x_i - x'_i)/2) (c001).",
+      "boundary": "Fully proved: L layers of R_x(x) compose to R_x(Lx), the state overlap is cos((θ - φ)/2) and its square is the per-coordinate kernel. The classical RBF and polynomial kernel comparisons of the paper are numerical and carry no circuit target.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxState_fidelity_eq_rxKernel": {
+              "coverage": "full",
+              "note": "Eq. (10): the squared overlap of the L-layer R_x states equals cos²(Lc(x - x')/2) = rxKernel (Lc) (x - x')."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxMat_pow": {
+              "coverage": "full",
+              "note": "R_x(x)^L = R_x(L x)."
+            },
+            "QatlibQuantumMachineLearning.Papers.BandQKSim25.rxState_inner": {
+              "coverage": "partial_support",
+              "note": "⟨ψ(θ)|ψ(φ)⟩ = cos((θ - φ)/2)."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "reason": "arXiv:2503.05602v3 derives population statistics of the kernel (variance, largest eigenvalue, expressivity) as generalization diagnostics and compares tuned quantum kernels with RBF and polynomial kernels numerically; it states no query, sample, gate or time bound, and the finite-sample study of Appendix D is purely numerical.",
+      "claims": {}
+    }
+  }
+}

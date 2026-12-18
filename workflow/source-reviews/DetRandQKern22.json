@@ -1,0 +1,333 @@
+{
+  "track": "D01",
+  "arxiv_id": "2209.01958v1",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2209.01958v1",
+    "version": "v1",
+    "sha256": "85fabe8a6e0a02d3f5b19b1598f83a4dead8c3fb105b792280dd155b209489e0"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III.A, Definition 1, Eq. (11), pp. 4-5; Section IV.A, Theorem 1, Eqs. (24)-(30), pp. 6-7",
+      "statement": "For a q-qubit subsystem of dimension N_q = 2^|q|, the reduced-density-matrix (RDM) inner-product kernel satisfies Tr(ρ^(q)(x) ρ^(q)(x')) = (1/N_q) ∑_a Tr(ρ(x) P_a) Tr(ρ(x') P_a) = ⟨c_DQF(x), c_DQF(x')⟩ where c_DQF(x)_a = Tr(ρ(x) P_a)/√N_q (Theorem 1, Eqs. (28)-(30)), with 1/N_q ≤ ‖c_DQF(x)‖₂² ≤ 1. More generally, any nonnegative-weighted multi-subsystem RDM inner-product kernel ∑_r w_r Tr(ρ^(q_r)(x) ρ^(q_r)(x')) (Definition 1, Eq. (11), Eqs. (24)-(26)) is an explicit finite-dimensional Euclidean inner product and yields a positive semidefinite Gram matrix.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct_eq_pauli",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem rdmInnerProduct_eq_pauli : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct q Φ ρ σ =\n    1 / ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) *\n      ∑ a,\n        QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ ρ a *\n          QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ σ a",
+          "note": "Theorem 1 Eq. (28): exact Pauli-expectation expansion of the subsystem RDM inner product Tr(ρ^(q)(x) ρ^(q)(x'))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct_eq_dqf_inner",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem rdmInnerProduct_eq_dqf_inner : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct q Φ ρ σ =\n    ∑ a,\n      QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfFeature q Φ ρ a *\n        QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfFeature q Φ σ a",
+          "note": "Eqs. (29)-(30): exact equality between RDM inner product and Euclidean inner product of DQF vectors c_DQF."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfFeature_norm_sq_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem dqfFeature_norm_sq_bounds : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  1 / ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ≤\n      ∑ a, QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfFeature q Φ ρ a ^ 2 ∧\n    ∑ a, QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfFeature q Φ ρ a ^ 2 ≤ 1",
+          "note": "Exact DQF squared-norm bounds 1/N_q ≤ ‖c_DQF(x)‖₂² ≤ 1 and kernel bounds 0 ≤ K_q(x, x') ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiRdmInnerProduct_eq_inner",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem multiRdmInnerProduct_eq_inner : ∀ {n : ℕ} {κ : Type u_1} [inst : Fintype κ] (qs : κ → Finset (Fin n)) (α : κ → ℝ),\n  (∀ (k : κ), 0 ≤ α k) →\n    ∀ (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n      QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiRdmInnerProduct qs α Φ ρ σ =\n        ∑ idx,\n          QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiDqfFeature qs α Φ ρ idx *\n            QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiDqfFeature qs α Φ σ idx",
+          "note": "Definition 1 Eq. (11) & Eqs. (24)-(26): multi-subsystem weighted RDM kernel as a finite-dimensional Euclidean inner product."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiRdmInnerProduct_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem multiRdmInnerProduct_gram_posSemidef : ∀ {n : ℕ} {κ : Type u_1} {ι : Type u_2} [inst : Fintype κ] [Finite ι] (qs : κ → Finset (Fin n)) (α : κ → ℝ),\n  (∀ (k : κ), 0 ≤ α k) →\n    ∀ (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (ρ : ι → MState (Qatlib.Foundations.PureStateMath.Reg n)),\n      (Matrix.of fun i j =>\n          QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiRdmInnerProduct qs α Φ (ρ i) (ρ j)).PosSemidef",
+          "note": "Definition 1 Eq. (11): positive semidefiniteness of every finite Gram matrix of the multi-subsystem RDM kernel."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III.A, Definition 2, Eq. (13), p. 4; Section IV.B, Theorem 2, Eqs. (31)-(36), pp. 7-8; Appendix A & F.1, Eqs. (A2), (F1)-(F4), pp. 13, 16",
+      "statement": "For the Hilbert-Schmidt RDM distance kernel k(x, x') = f(Tr(((ρ^(q)(x) - ρ^(q)(x'))/2)²)), the squared distance equals (N_q/4) ‖c(x) - c(x')‖₂² with c(x)_a = Tr(ρ(x) P_a)/N_q ∈ unit ball (Eq. (F1)), so that shift-invariant positive-definite distance kernels admit a Bochner Fourier expectation representation f(d_HS²(ρ^(q)(x), ρ^(q)(x'))) = E_{ω ~ p}[cos(ωᵀ(c(x) - c(x')))] = E[⟨z_RQF(x), z_RQF(x')⟩] (Theorem 2, Eqs. (32)-(35)), whose finite-sample RQF approximation K_RQF(x, x') = (1/K) ∑_r cos(ω_rᵀ(c(x) - c(x'))) has unit diagonal, |K_RQF| ≤ 1, and PSD Gram matrices; in particular the Gaussian RDM kernel exp(-γ d_HS²) corresponds to i.i.d. centered normal frequencies N(0, γ N_q / 2)^{⊗ N_q²}.",
+      "status": "partial",
+      "gap": "Confirmed source errata e002 refuted with formal counterexamples; repaired theorem proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq_eq_pauliCoord",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem rdmDistanceSq_eq_pauliCoord : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ ρ σ =\n    ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) / 4 *\n      ∑ a,\n        (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ a -\n            QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ σ a) ^\n          2",
+          "note": "Appendix F Eq. (F1): exact Hilbert-Schmidt squared-distance formula (1/4)Tr((ρ^(q) - σ^(q))²) = (N_q/4)‖c(x) - c(x')‖₂²."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem rdmDistanceSq_bounds : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  0 ≤ QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ ρ σ ∧\n    QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ ρ σ ≤ 1 / 2",
+          "note": "Exact bounds 0 ≤ d_HS² ≤ 1/2 and vanishing diagonal d_HS²(x, x) = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord_norm_sq_le",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem pauliCoord_norm_sq_le : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  ∑ a, QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ a ^ 2 ≤\n      1 / ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ∧\n    ∑ a, QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ a ^ 2 ≤ 1",
+          "note": "Exact coordinate norm bound ‖c(x)‖₂² ≤ 1/N_q ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.estPauliCoord_norm_sq_le_one",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem estPauliCoord_norm_sq_le_one : ∀ {k : ℕ} (Ptilde : (Fin k → Fin 4) → ℝ), (∀ (a : Fin k → Fin 4), |Ptilde a| ≤ 1) → ∑ a, (Ptilde a / 2 ^ k) ^ 2 ≤ 1",
+          "note": "Appendix F: empirical Pauli coordinate vectors c̃(x) lie in the Euclidean unit ball ‖c̃(x)‖₂² ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.unitBall_dist_sq_le_four",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem unitBall_dist_sq_le_four : ∀ {ι : Type u_1} [inst : Fintype ι] (u v : ι → ℝ), ∑ a, u a ^ 2 ≤ 1 → ∑ a, v a ^ 2 ≤ 1 → ∑ a, (u a - v a) ^ 2 ≤ 4",
+          "note": "Appendix F.2: unit-ball diameter bound ‖u - v‖₂² ≤ 4 (diam(X_c) ≤ 2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_eq_avg_cos_diff",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem rqfKernel_eq_avg_cos_diff : ∀ {k K : ℕ} (ωs : Fin K → (Fin k → Fin 4) → ℝ) (c c' : (Fin k → Fin 4) → ℝ),\n  QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel ωs c c' =\n    1 / ↑K * ∑ r, Real.cos (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot (ωs r) fun a => c a - c' a)",
+          "note": "Eqs. (33)-(35): exact RQF inner-product identity ⟨z_RQF(x), z_RQF(x')⟩ = (1/K) ∑_r cos(ω_r · (c(x) - c(x')))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_self",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem rqfKernel_self : ∀ {k K : ℕ},\n  0 < K →\n    ∀ (ωs : Fin K → (Fin k → Fin 4) → ℝ) (c : (Fin k → Fin 4) → ℝ),\n      QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel ωs c c = 1",
+          "note": "Eqs. (33)-(35): RQF kernel diagonal equals 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_abs_le_one",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem rqfKernel_abs_le_one : ∀ {k K : ℕ} (ωs : Fin K → (Fin k → Fin 4) → ℝ) (c c' : (Fin k → Fin 4) → ℝ),\n  |QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel ωs c c'| ≤ 1",
+          "note": "RQF kernel entries satisfy |K_RQF(x, x')| ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem rqfKernel_gram_posSemidef : ∀ {k K : ℕ} {S : Type u_1} [Finite S] (ωs : Fin K → (Fin k → Fin 4) → ℝ) (cs : S → (Fin k → Fin 4) → ℝ),\n  (Matrix.of fun i j => QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel ωs (cs i) (cs j)).PosSemidef",
+          "note": "Eqs. (33)-(35): positive semidefiniteness of every finite RQF Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.bochner_distance_kernel_eq_expectation",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem bochner_distance_kernel_eq_expectation : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n)) (f : ℝ → ℝ)\n  (P : MeasureTheory.Measure ((Fin q.card → Fin 4) → ℝ)),\n  (∀ (b : (Fin q.card → Fin 4) → ℝ),\n      f (↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) / 4 * ∑ a, b a ^ 2) =\n        ∫ (ω : (Fin q.card → Fin 4) → ℝ),\n          Real.cos (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω b) ∂P) →\n    ∀ (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n      f (QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ ρ σ) =\n        ∫ (ω : (Fin q.card → Fin 4) → ℝ),\n          Real.cos\n                (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n                  (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ)) *\n              Real.cos\n                (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n                  (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ σ)) +\n            Real.sin\n                (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n                  (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ)) *\n              Real.sin\n                (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n                  (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ σ)) ∂P",
+          "note": "Repaired Theorem 2 Eq. (32): Bochner cosine-expectation representation of squared-distance RDM kernels under explicit Fourier probability density."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.gaussian_rdm_kernel_eq_rqf_expectation",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.RandomFeatures",
+          "statement": "theorem gaussian_rdm_kernel_eq_rqf_expectation : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n)) (γ : NNReal)\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  Real.exp (-↑γ * QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ ρ σ) =\n    ∫ (ω : (Fin q.card → Fin 4) → ℝ),\n      Real.cos\n            (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n              (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ)) *\n          Real.cos\n            (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n              (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ σ)) +\n        Real.sin\n            (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n              (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ)) *\n          Real.sin\n            (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot ω\n              (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ\n                σ)) ∂QatlibQuantumMachineLearning.Papers.DetRandQKern22.gaussianSpectralMeasure γ",
+          "note": "Explicit Theorem 2 instantiation for Gaussian RDM kernel exp(-γ d_HS²) with product normal spectral measure N(0, γ N_q / 2)^{⊗ N_q²}."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV.B, Theorem 3, Eq. (37), pp. 7-8; Appendix E, Eqs. (E7)-(E10), p. 16; Appendix F.1-F.2, Eqs. (F6)-(F19), pp. 16-18",
+      "statement": "Under finite-shot Pauli estimation (N_shot shots per observable for M inputs) and D = 2K random features, the DQF estimator satisfies |K̃_q(x, x') - K_q(x, x')| ≤ 3 N_q η when coordinate errors are ≤ η ≤ 1 (Eqs. (E7)-(E8)) and concentrates uniformly over all M² pairs with high probability for N_shot = O((N_q²/ε²) log(M N_q²/δ)); similarly, Theorem 3 bounds the combined shot-noise and random-frequency approximation error max_{i,j} |z_RQF(x_i)ᵀ z_RQF(x_j) - f(d_HS²(ρ^(q)(x_i), ρ^(q)(x_j)))| ≤ ε with probability ≥ 1 - δ (and vanishing failure probability as N_shot, D → ∞), alongside the uniform covering-net dimension scaling D = Ω((N_q²/ε²) log(σ_p/ε) + (1/ε²) log(1/δ)).",
+      "status": "partial",
+      "gap": "Confirmed source errata e001, e003 refuted with formal counterexamples; repaired theorem proved.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_error_le_of_coord_error",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem dqf_error_le_of_coord_error : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)) (Ptildeρ Ptildeσ : (Fin q.card → Fin 4) → ℝ) {ε : ℝ},\n  0 < ε →\n    ε < 1 →\n      (∀ (a : Fin q.card → Fin 4),\n          |Ptildeρ a - QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ ρ a| ≤\n            ε / (3 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q))) →\n        (∀ (a : Fin q.card → Fin 4),\n            |Ptildeσ a - QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ σ a| ≤\n              ε / (3 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q))) →\n          |∑ a,\n                  Ptildeρ a / √↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) *\n                    (Ptildeσ a / √↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q)) -\n                QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct q Φ ρ σ| <\n            ε",
+          "note": "Appendix E Eqs. (E7)-(E8): deterministic DQF kernel perturbation bound |K̃_q - K_q| ≤ 3 N_q η from per-Pauli coordinate error ≤ η ≤ 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_shot_bound_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem dqf_shot_bound_repaired : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  {n M Nshot : ℕ},\n  0 < Nshot →\n    ∀ (q : Finset (Fin n))\n      (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (ρ : Fin M → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (X : Fin M → (Fin q.card → Fin 4) → Fin Nshot → Ω → ℝ),\n      (∀ (i : Fin M) (a : Fin q.card → Fin 4), ProbabilityTheory.iIndepFun (X i a) μ) →\n        (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot), AEMeasurable (X i a r) μ) →\n          (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot), ∀ᵐ (ω : Ω) ∂μ, X i a r ω ∈ Set.Icc (-1) 1) →\n            (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot),\n                ∫ (ω : Ω), X i a r ω ∂μ =\n                  QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ (ρ i) a) →\n              ∀ {ε δ : ℝ},\n                0 < ε →\n                  ε < 1 →\n                    0 < δ →\n                      have Ptilde := fun i a ω => 1 / ↑Nshot * ∑ r, X i a r ω;\n                      have ztilde := fun i a ω =>\n                        Ptilde i a ω / √↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q);\n                      μ.real\n                            {ω |\n                              ∃ i j,\n                                ε ≤\n                                  |∑ a, ztilde i a ω * ztilde j a ω -\n                                      QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct q Φ (ρ i)\n                                        (ρ j)|} ≤\n                          2 * ↑M * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^ 2 *\n                            Real.exp\n                              (-↑Nshot * ε ^ 2 /\n                                (18 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^ 2)) ∧\n                        (18 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^ 2 / ε ^ 2 *\n                              Real.log\n                                (2 * ↑M * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^ 2 /\n                                  δ) ≤\n                            ↑Nshot →\n                          μ.real\n                              {ω |\n                                ∃ i j,\n                                  ε ≤\n                                    |∑ a, ztilde i a ω * ztilde j a ω -\n                                        QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct q Φ (ρ i)\n                                          (ρ j)|} ≤\n                            δ)",
+          "note": "Repaired Appendix E DQF shot complexity bound restoring the missing N_q² union-bound factor: N_shot ≥ (18 N_q²/ε²) log(2 M N_q²/δ)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_shot_bound_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem dqf_shot_bound_tendsto_zero : ∀ (M Nq : ℕ),\n  0 < Nq →\n    ∀ {ε : ℝ},\n      0 < ε →\n        Filter.Tendsto (fun Nshot => 2 * ↑M * ↑Nq ^ 2 * Real.exp (-↑Nshot * ε ^ 2 / (18 * ↑Nq ^ 2))) Filter.atTop\n          (nhds 0)",
+          "note": "Asymptotic convergence of the repaired DQF uniform failure probability bound to 0 as N_shot → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq_perturbation_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem rdmDistanceSq_perturbation_bound : ∀ {n : ℕ} (q : Finset (Fin n))\n  (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n  (ρ σ : MState (Qatlib.Foundations.PureStateMath.Reg n)) (ctildeρ ctildeσ : (Fin q.card → Fin 4) → ℝ) {η : ℝ},\n  0 ≤ η →\n    ∑ a, (ctildeρ a - QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ ρ a) ^ 2 ≤ η ^ 2 →\n      ∑ a, (ctildeσ a - QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord q Φ σ a) ^ 2 ≤ η ^ 2 →\n        |↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) / 4 * ∑ a, (ctildeρ a - ctildeσ a) ^ 2 -\n              QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ ρ σ| ≤\n          √(2 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q)) * η +\n            ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) * η ^ 2",
+          "note": "Repaired Appendix F.2 squared-distance perturbation bound preserving cross terms: |d̃_HS² - d_HS²| ≤ 3 N_q η."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_shot_error_bound_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem rqf_shot_error_bound_repaired : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]\n  {n M Nshot : ℕ},\n  0 < Nshot →\n    ∀ (q : Finset (Fin n))\n      (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n      (ρ : Fin M → MState (Qatlib.Foundations.PureStateMath.Reg n)) (f : ℝ → ℝ) {Lf : ℝ},\n      0 < Lf →\n        (∀ (u v : ℝ), |f u - f v| ≤ Lf * |u - v|) →\n          ∀ (X : Fin M → (Fin q.card → Fin 4) → Fin Nshot → Ω → ℝ),\n            (∀ (i : Fin M) (a : Fin q.card → Fin 4), ProbabilityTheory.iIndepFun (X i a) μ) →\n              (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot), AEMeasurable (X i a r) μ) →\n                (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot), ∀ᵐ (ω : Ω) ∂μ, X i a r ω ∈ Set.Icc (-1) 1) →\n                  (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot),\n                      ∫ (ω : Ω), X i a r ω ∂μ =\n                        QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ (ρ i) a) →\n                    ∀ {ε δ : ℝ},\n                      0 < ε →\n                        ε ≤ Lf →\n                          0 < δ →\n                            have ctilde := fun i ω a =>\n                              (1 / ↑Nshot * ∑ r, X i a r ω) /\n                                ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q);\n                            have Qtilde := fun i j ω =>\n                              f\n                                (↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) / 4 *\n                                  ∑ a, (ctilde i ω a - ctilde j ω a) ^ 2);\n                            μ.real\n                                  {ω |\n                                    ∃ i j,\n                                      ε / 2 ≤\n                                        |Qtilde i j ω -\n                                            f\n                                              (QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ\n                                                (ρ i) (ρ j))|} ≤\n                                2 * ↑M * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^ 2 *\n                                  Real.exp\n                                    (-↑Nshot * ε ^ 2 /\n                                      (72 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) *\n                                        Lf ^ 2)) ∧\n                              (72 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) * Lf ^ 2 /\n                                      ε ^ 2 *\n                                    Real.log\n                                      (4 * ↑M *\n                                          ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^ 2 /\n                                        δ) ≤\n                                  ↑Nshot →\n                                μ.real\n                                    {ω |\n                                      ∃ i j,\n                                        ε / 2 ≤\n                                          |Qtilde i j ω -\n                                              f\n                                                (QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq q Φ\n                                                  (ρ i) (ρ j))|} ≤\n                                  δ / 2)",
+          "note": "Repaired Appendix F.2 RQF shot-noise bound for L_f-Lipschitz f: N_shot ≥ (72 N_q L_f²/ε²) log(4 M N_q²/δ)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_freq_error_bound_finite",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem rqf_freq_error_bound_finite : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {ν : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure ν]\n  {k M K : ℕ},\n  0 < K →\n    ∀ (F : ((Fin k → Fin 4) → ℝ) → ℝ) (ωs : Fin K → Ω → (Fin k → Fin 4) → ℝ),\n      ProbabilityTheory.iIndepFun ωs ν →\n        (∀ (r : Fin K), AEMeasurable (ωs r) ν) →\n          (∀ (r : Fin K) (b : (Fin k → Fin 4) → ℝ),\n              ∫ (ω : Ω), Real.cos (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot (ωs r ω) b) ∂ν = F b) →\n            ∀ (cs : Fin M → (Fin k → Fin 4) → ℝ) {ε δ : ℝ},\n              0 < ε →\n                0 < δ →\n                  ν.real\n                        {ω |\n                          ∃ i j,\n                            ε / 2 ≤\n                              |QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel (fun r => ωs r ω) (cs i)\n                                    (cs j) -\n                                  F fun a => cs i a - cs j a|} ≤\n                      2 * ↑M ^ 2 * Real.exp (-↑(2 * K) * ε ^ 2 / 16) ∧\n                    (16 / ε ^ 2 * Real.log (4 * ↑M ^ 2 / δ) ≤ ↑(2 * K) →\n                      ν.real\n                          {ω |\n                            ∃ i j,\n                              ε / 2 ≤\n                                |QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel (fun r => ωs r ω) (cs i)\n                                      (cs j) -\n                                    F fun a => cs i a - cs j a|} ≤\n                        δ / 2)",
+          "note": "Theorem 3 finite-dataset RQF sampling concentration: D = 2K ≥ (16/ε²) log(4 M²/δ) guarantees uniform frequency approximation error ≤ ε/2 with probability ≥ 1 - δ/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_uniform_dim_algebra",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem rqf_uniform_dim_algebra : ∀ (Nq : ℕ) {σpSq ε δ D : ℝ},\n  0 < σpSq →\n    0 < ε →\n      0 < δ →\n        32 * (↑Nq ^ 2 + 2) / ε ^ 2 * Real.log (2112 * σpSq / (ε ^ 2 * δ)) ≤ D →\n          1056 * (σpSq / ε ^ 2) * Real.exp (-D * ε ^ 2 / (32 * (↑Nq ^ 2 + 2))) ≤ δ / 2",
+          "note": "Appendix F.1 Eqs. (F15)-(F19) uniform covering-net dimension algebra."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.thm3_two_experiment_repaired",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem thm3_two_experiment_repaired : ∀ {Ω₁ : Type u_1} {Ω₂ : Type u_2} [inst : MeasurableSpace Ω₁] [inst_1 : MeasurableSpace Ω₂]\n  {μ₁ : MeasureTheory.Measure Ω₁} {μ₂ : MeasureTheory.Measure Ω₂} [MeasureTheory.IsProbabilityMeasure μ₁]\n  [MeasureTheory.IsProbabilityMeasure μ₂] {n M Nshot K : ℕ},\n  0 < Nshot →\n    0 < K →\n      ∀ (q : Finset (Fin n))\n        (Φ : MState (Qatlib.Foundations.PureStateMath.Reg n) → MState (Qatlib.Foundations.PureStateMath.Reg n))\n        (ρ : Fin M → MState (Qatlib.Foundations.PureStateMath.Reg n)) (f : ℝ → ℝ) {Lf : ℝ},\n        0 < Lf →\n          (∀ (u v : ℝ), |f u - f v| ≤ Lf * |u - v|) →\n            ∀ (X : Fin M → (Fin q.card → Fin 4) → Fin Nshot → Ω₁ → ℝ),\n              (∀ (i : Fin M) (a : Fin q.card → Fin 4), ProbabilityTheory.iIndepFun (X i a) μ₁) →\n                (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot), Measurable (X i a r)) →\n                  (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot),\n                      ∀ᵐ (ω₁ : Ω₁) ∂μ₁, X i a r ω₁ ∈ Set.Icc (-1) 1) →\n                    (∀ (i : Fin M) (a : Fin q.card → Fin 4) (r : Fin Nshot),\n                        ∫ (ω₁ : Ω₁), X i a r ω₁ ∂μ₁ =\n                          QatlibQuantumMachineLearning.Papers.DetRandQKern22.liftedPauliExpectation q Φ (ρ i) a) →\n                      ∀ (ωs : Fin K → Ω₂ → (Fin q.card → Fin 4) → ℝ),\n                        ProbabilityTheory.iIndepFun ωs μ₂ →\n                          (∀ (r : Fin K), Measurable (ωs r)) →\n                            (∀ (r : Fin K) (b : (Fin q.card → Fin 4) → ℝ),\n                                ∫ (ω₂ : Ω₂),\n                                    Real.cos\n                                      (QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliDot (ωs r ω₂) b) ∂μ₂ =\n                                  f\n                                    (↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) / 4 *\n                                      ∑ a, b a ^ 2)) →\n                              ∀ {ε δ : ℝ},\n                                0 < ε →\n                                  ε ≤ Lf →\n                                    0 < δ →\n                                      72 * ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) *\n                                                Lf ^ 2 /\n                                              ε ^ 2 *\n                                            Real.log\n                                              (4 * ↑M *\n                                                  ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q) ^\n                                                    2 /\n                                                δ) ≤\n                                          ↑Nshot →\n                                        16 / ε ^ 2 * Real.log (4 * ↑M ^ 2 / δ) ≤ ↑(2 * K) →\n                                          have ctilde := fun i ω₁ a =>\n                                            (1 / ↑Nshot * ∑ r, X i a r ω₁) /\n                                              ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.subsystemDim q);\n                                          (μ₁.prod μ₂).real\n                                              {p |\n                                                ∃ i j,\n                                                  ε ≤\n                                                    |QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel\n                                                          (fun r => ωs r p.2) (ctilde i p.1) (ctilde j p.1) -\n                                                        f\n                                                          (QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq\n                                                            q Φ (ρ i) (ρ j))|} ≤\n                                            δ",
+          "note": "Repaired Theorem 3 full product-measure bound combining shot-noise estimation (μ₁) and RQF frequency sampling (μ₂)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.thm3_combined_bound_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.ApproximationBounds",
+          "statement": "theorem thm3_combined_bound_tendsto_zero : ∀ (M Nq : ℕ),\n  0 < Nq →\n    ∀ {Lf ε : ℝ},\n      0 < Lf →\n        0 < ε →\n          Filter.Tendsto\n            (fun k =>\n              2 * ↑M * ↑Nq ^ 2 * Real.exp (-↑k * ε ^ 2 / (72 * ↑Nq * Lf ^ 2)) +\n                2 * ↑M ^ 2 * Real.exp (-↑k * ε ^ 2 / 16))\n            Filter.atTop (nhds 0)",
+          "note": "Asymptotic convergence of the repaired Theorem 3 combined shot + frequency failure bound to 0."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section III.B, Eqs. (14)-(21), pp. 5-6; Section IV.C, Fig. 1, pp. 8-9",
+      "statement": "The Random-Observable (RO) quantum kernel K_RO(x, x') = E_O[⟨ψ(x)|O|ψ(x)⟩ ⟨ψ(x')|O|ψ(x')⟩] equals Tr(E[O ⊗ O](|ψ(x)⟩⟨ψ(x)| ⊗ |ψ(x')⟩⟨ψ(x')|)) (Eqs. (14)-(17)), and in the diagonal-basis Pauli model reduces after unitary conjugation to a nonnegative-weighted multi-subsystem RDM inner-product kernel with PSD Gram matrices (Eqs. (18)-(21)). For classical Gram/feature evaluation and quantum shot count, DQF achieves strict classical complexity advantage M N_q^4 < M^3 (and memory advantage M N_q^2 < M^2) if and only if N_q^2 < M, with both the classical cost ratio (M N_q^4)/M^3 and the linear-vs-quadratic shot ratio M(N_q^2 - 1) N_shot / (M(M-1)/2) tending to 0 as M → ∞.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.roPureKernel_eq_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem roPureKernel_eq_trace : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (ψ : Ket d) (A B : HermitianMat d ℂ),\n  ‖star ⇑ψ ⬝ᵥ (↑A * ↑B).mulVec ⇑ψ‖ ^ 2 = (↑A * ↑↑(MState.pure ψ) * ↑A * (↑B * ↑↑(MState.pure ψ) * ↑B)).trace.re",
+          "note": "Section III.B Eqs. (14)-(17): exact pure-state Random-Observable kernel trace identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.roDiagKernel_eq_weighted_rdm",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem roDiagKernel_eq_weighted_rdm : ∀ {n : ℕ} {κ : Type u_1} {ι : Type u_2} [inst : Fintype κ] [inst_1 : Fintype ι] (qs : κ → Finset (Fin n)) (α : κ → ℝ)\n  (γ : ι → ℝ) (P : ι → Fin n → Fin 4) (U V : ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n])\n  (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n  QatlibQuantumMachineLearning.Papers.DetRandQKern22.roDiagKernel qs α γ P U V ρ =\n    ∑ k,\n      α k *\n        ∑ j,\n          ∑ l,\n            γ j ^ 2 * γ l ^ 2 *\n              QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n                ↑(QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState (qs k)\n                    (QatlibQuantumMachineLearning.Papers.DetRandQKern22.roConjugatedState U (P j) ρ))\n                ↑(QatlibQuantumMachineLearning.Papers.TraceQKernel23.subsystemReducedState (qs k)\n                    (QatlibQuantumMachineLearning.Papers.DetRandQKern22.roConjugatedState V (P l) ρ))",
+          "note": "Section III.B Eqs. (18)-(21): diagonal-basis RO kernel reduction to weighted multi-subsystem RDM inner product."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.roDiagKernel_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem roDiagKernel_gram_posSemidef : ∀ {n : ℕ} {κ : Type u_1} {ι : Type u_2} {S : Type u_3} [inst : Fintype κ] [inst_1 : Fintype ι] [Finite S]\n  (qs : κ → Finset (Fin n)) (α : κ → ℝ),\n  (∀ (k : κ), 0 ≤ α k) →\n    ∀ (γ : ι → ℝ) (P : ι → Fin n → Fin 4) (U : S → ↥𝐔[Qatlib.Foundations.PureStateMath.Reg n])\n      (ρ : MState (Qatlib.Foundations.PureStateMath.Reg n)),\n      (Matrix.of fun s t =>\n          QatlibQuantumMachineLearning.Papers.DetRandQKern22.roDiagKernel qs α γ P (U s) (U t) ρ).PosSemidef",
+          "note": "Section III.B Eqs. (18)-(21): positive semidefiniteness of every finite Gram matrix of the diagonal RO kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_complexity_advantage_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem dqf_complexity_advantage_iff : ∀ (M Nq : ℕ), 0 < M → (M * (Nq ^ 2) ^ 2 < M ^ 3 ↔ Nq ^ 2 < M) ∧ (M * Nq ^ 2 < M ^ 2 ↔ Nq ^ 2 < M)",
+          "note": "Section IV.C & Fig. 1: exact equivalence M N_q^4 < M^3 ↔ N_q^2 < M and M N_q^2 < M^2 ↔ N_q^2 < M."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_cost_ratio_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem dqf_cost_ratio_tendsto_zero : ∀ (Nq : ℕ),\n  Filter.Tendsto (fun M => ↑M * ↑Nq ^ 4 / ↑M ^ 3) Filter.atTop (nhds 0) ∧\n    Filter.Tendsto (fun M => ↑M * ↑Nq ^ 2 / ↑M ^ 2) Filter.atTop (nhds 0)",
+          "note": "Section IV.C: asymptotic vanishing of the DQF-to-QKM classical cost ratio (M N_q^4)/M^3 → 0 as M → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfTotalShots_over_pairs_tendsto_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.DeterministicFeatures",
+          "statement": "theorem dqfTotalShots_over_pairs_tendsto_zero : ∀ {n : ℕ} (q : Finset (Fin n)) (Nshot : ℕ),\n  Filter.Tendsto (fun M => ↑(QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfTotalShots q M Nshot) / ↑M ^ 2)\n    Filter.atTop (nhds 0)",
+          "note": "Section IV.C: linear quantum shot count M(N_q^2 - 1) N_shot divided by quadratic pairwise kernel evaluations M(M-1)/2 tends to 0 as M → ∞."
+        }
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix E Eq. (E10) omits the union-bound factor N_q² (or N_q² - 1) over all Pauli observables when bounding the uniform failure probability of DQF estimation by 2 M exp(-N_shot ε² / (18 N_q²)).",
+      "source": {
+        "locator": "Appendix E, Eqs. (E9)-(E10), p. 16",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.01958v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take M = 1 input in the n_q = 6 qubit maximally mixed state ρ = I/64 (N_q = 64), K = N_q² - 1 = 4095 independent non-identity Pauli observables with ±1 Rademacher outcomes, ε = 1/2, and N_shot = 54 · 64² = 221184. Using exact Rademacher 4th and 8th moments E[S⁴] = 3N² - 2N and E[S⁸] ≤ 105 N⁴ with Paley-Zygmund gives per-observable tail probability p ≥ 1/720, hence true failure probability 1 - (1 - p)^4095 > 64/65 > 2 exp(-3/4) = 2 M exp(-N_shot ε² / (18 N_q²)). Restoring the N_q² union-bound factor repairs the shot requirement to N_shot ≥ (18 N_q²/ε²) log(2 M N_q²/δ)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/ApproximationBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_eqE10_union_bound_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Definition 2 Eq. (13) prints the unsquared Hilbert-Schmidt norm ‖(ρ^(q) - ρ'^(q))/2‖_HS contradicting Eq. (F1)'s squared (1/4)Tr((ρ^(q) - ρ'^(q))²); Theorem 2 omits Bochner positive definiteness of f; and Eqs. (A2)/(F4) omit the Fourier phase factor e^{-i ωᵀ Δ} from the inverse Fourier transform defining p(ω).",
+      "source": {
+        "locator": "Section III.A Definition 2 Eq. (13), p. 4; Section IV.B Theorem 2 Eq. (32), p. 7; Appendix A Eq. (A2), p. 13; Appendix F.1 Eqs. (F1)-(F4), p. 16",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.01958v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "(1) On 1-qubit pure states |0⟩⟨0| and |1⟩⟨1|, ‖(|0⟩⟨0| - |1⟩⟨1|)/2‖_HS = 1/√2 ≠ 1/2 = (1/4)Tr((|0⟩⟨0| - |1⟩⟨1|)²). (2) f(u) = 1 + u satisfies Definition 2's f(0) = 1 yet takes value 3/2 > 1 on |0⟩⟨0|, |1⟩⟨1|, whereas any cosine expectation under a probability measure p(ω) satisfies |E[cos(ωᵀΔ)]| ≤ 1. (3) Omitting e^{-i ωᵀ Δ} in Eqs. (A2)/(F4) makes p(ω) = c constant in ω, whose Lebesgue integral over ℝ^d is 0 (if c = 0) or ∞ (if c > 0), never a probability density integrating to 1."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/RandomFeatures.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_eq13_vs_eqF1_disagreement"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/RandomFeatures.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_thm2_missing_bochner_positivity"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/RandomFeatures.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_eqF4_missing_fourier_phase"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix F.2's proof of Theorem 3 contains three fatal errors: Eq. (F8) drops cross terms in |‖c̃-c̃'‖₂² - ‖c-c'‖₂²|; Eq. (F9) fails to imply Eq. (F10) even for linear and Gaussian f; and Eq. (F11) applies zero-mean Hoeffding to the strictly positive-mean sum of squares ‖c̃ - c‖₂².",
+      "source": {
+        "locator": "Appendix F.2, Eqs. (F8)-(F11), pp. 17-18",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2209.01958v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "(1) On 1-qubit states |0⟩⟨0|, |1⟩⟨1| with c(x) = (1/2,0,0,1/2), c(x') = (1/2,0,0,-1/2), c̃(x) = (1/2,0,0,3/4), c̃(x') = c(x'), |‖c̃-c̃'‖₂² - ‖c-c'‖₂²| = 9/16 > 1/16 = ‖c̃-c‖₂² + ‖c̃'-c'‖₂², refuting Eq. (F8). (2) With u = 1/2, ũ = 7/8, |ũ - u| = 3/8 > 1/4 while |f(ũ) - f(u)| < 3/8 for f(u) = 1 - u (at threshold 1/2 vs 3/8) and for Gaussian f(u) = exp(-u) (where |exp(-7/8) - exp(-1/2)| < 1/4 < 3/8), refuting the event inclusion Eq. (F9)⇒(F10). (3) For the maximally mixed n_q-qubit state (n_q ≥ 1) and N_shot ≥ 1, E[‖c̃ - c‖₂²] = (N_q² - 1)/(N_q² N_shot) > 0, so ‖c̃ - c‖₂² is not zero-mean and cannot satisfy zero-mean Hoeffding Eq. (F11). Theorem 3 is repaired via cross-term-preserving perturbation and per-Pauli Hoeffding on the product measure μ₁ × μ₂."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/ApproximationBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_eqF8_drops_cross_terms"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/ApproximationBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_eqF9_not_implies_eqF10"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/DetRandQKern22/ApproximationBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.DetRandQKern22.erratum_eqF11_nonzero_mean_sq"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ]
+}

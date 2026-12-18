@@ -1,0 +1,260 @@
+{
+  "paper_id": "DetRandQKern22",
+  "source_sha256": "85fabe8a6e0a02d3f5b19b1598f83a4dead8c3fb105b792280dd155b209489e0",
+  "library_commit": "caf3a1cef917eb8ecdbc5a8b7226d92eb8ec72f5",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section III.A Def. 1 Eq. (11) & Section IV.A Thm. 1 Eqs. (24)-(30)": ["c001"],
+      "Section III.A Def. 2 Eq. (13), Section IV.B Thm. 2 Eqs. (31)-(36), App. A & F.1": ["c002"],
+      "Section IV.B Thm. 3 Eq. (37), App. E Eqs. (E7)-(E10), App. F.1-F.2 Eqs. (F6)-(F19)": ["c003"],
+      "Section III.B Eqs. (14)-(21) & Section IV.C Fig. 1": ["c004"]
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified Pauli basis orthogonality Tr(P_a P_b) = N_q δ_{ab} and partial trace lifting directly over Qatlib MState and subsystemReducedState; confirmed Eqs. (28)-(30), norm bounds, and multi-subsystem Gram PSD hold without errata.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Checked Definition 2 Eq. (13) against Eq. (F1) on 1-qubit states |0⟩⟨0|, |1⟩⟨1|, tested Bochner hypothesis with f(u) = 1 + u, and checked Lebesgue integrability of Eqs. (A2)/(F4) without e^{-i ωᵀ Δ}; confirmed erratum e002 and proved repaired Theorem 2 + Gaussian spectral measure.",
+        "errata": ["e002"]
+      },
+      "c003": {
+        "test": "Audited Appendix E Eq. (E10) on M = 1, n_q = 6, K = 4095 Rademacher observables (confirming e001 via exact 4th/8th moments + Paley-Zygmund) and audited Appendix F.2 Eqs. (F8)-(F11) step-by-step (confirming e003 via 3 explicit counterexamples); proved repaired DQF and two-experiment product-measure Theorem 3 bounds.",
+        "errata": ["e001", "e003"]
+      },
+      "c004": {
+        "test": "Verified RO pure-state trace identity Eqs. (14)-(17), diagonal-basis reduction Eqs. (18)-(21) to weighted RDM inner products, and algebraic/asymptotic DQF vs QKM cost and shot scalings; no errata found.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "Pauli/DQF representation and PSD Gram property for RDM and multi-subsystem kernels (c001), Hilbert-Schmidt coordinate scaling, Bochner RQF expectation and Gaussian spectral instantiation (c002), finite-shot DQF and two-experiment RQF concentration bounds (c003), and Random-Observable kernel reductions (c004).",
+      "boundary": "c001 and c004 are proved in full directly over Qatlib MState and unitary matrices. c002 and c003 are capped at substantial (Grade B) due to confirmed Lean-verified source counterexamples e001-e003, with repaired Bochner, Gaussian RDM, DQF shot, and product-measure Theorem 3 bounds proved in full.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct_eq_pauli": {
+              "coverage": "full",
+              "note": "Proves Theorem 1 Eq. (28) Pauli expansion of subsystem RDM inner products."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmInnerProduct_eq_dqf_inner": {
+              "coverage": "full",
+              "note": "Proves Eqs. (29)-(30) DQF inner-product representation."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfFeature_norm_sq_bounds": {
+              "coverage": "full",
+              "note": "Proves 1/N_q ≤ ‖c_DQF(x)‖₂² ≤ 1 and 0 ≤ K_q(x, x') ≤ 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiRdmInnerProduct_eq_inner": {
+              "coverage": "full",
+              "note": "Proves Definition 1 Eq. (11) & Eqs. (24)-(26) multi-subsystem inner-product factorization."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.multiRdmInnerProduct_gram_posSemidef": {
+              "coverage": "full",
+              "note": "Proves Gram PSD for arbitrary finite datasets and nonnegative subsystem weights."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq_eq_pauliCoord": {
+              "coverage": "full",
+              "note": "Proves Appendix F Eq. (F1) squared Hilbert-Schmidt Pauli-coordinate identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq_bounds": {
+              "coverage": "full",
+              "note": "Proves 0 ≤ d_HS² ≤ 1/2 and vanishing diagonal."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.pauliCoord_norm_sq_le": {
+              "coverage": "full",
+              "note": "Proves ‖c(x)‖₂² ≤ 1/N_q ≤ 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.estPauliCoord_norm_sq_le_one": {
+              "coverage": "full",
+              "note": "Proves unit-ball containment of empirical Pauli coordinate vectors."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.unitBall_dist_sq_le_four": {
+              "coverage": "full",
+              "note": "Proves diam(X_c) ≤ 2 (squared distance ≤ 4)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_eq_avg_cos_diff": {
+              "coverage": "full",
+              "note": "Proves Eqs. (33)-(35) RQF cosine-average inner-product identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_self": {
+              "coverage": "full",
+              "note": "Proves RQF diagonal normalization K_RQF(x, x) = 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_abs_le_one": {
+              "coverage": "full",
+              "note": "Proves |K_RQF(x, x')| ≤ 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqfKernel_gram_posSemidef": {
+              "coverage": "full",
+              "note": "Proves Gram PSD for every finite RQF kernel matrix."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.bochner_distance_kernel_eq_expectation": {
+              "coverage": "restricted",
+              "note": "Proves repaired Theorem 2 Eq. (32) with squared HS distance and explicit Bochner Fourier probability measure (source omissions documented in e002)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.gaussian_rdm_kernel_eq_rqf_expectation": {
+              "coverage": "full",
+              "note": "Proves explicit Gaussian RDM kernel Bochner representation with N(0, γ N_q / 2)^{⊗ N_q²} spectral law."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_error_le_of_coord_error": {
+              "coverage": "full",
+              "note": "Proves Appendix E Eqs. (E7)-(E8) deterministic perturbation bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_shot_bound_repaired": {
+              "coverage": "restricted",
+              "note": "Proves repaired DQF uniform shot bound restoring the missing N_q² union-bound factor (refuted in e001)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rdmDistanceSq_perturbation_bound": {
+              "coverage": "restricted",
+              "note": "Proves repaired cross-term-preserving squared-distance perturbation bound (Eq. (F8) refuted in e003)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_shot_error_bound_repaired": {
+              "coverage": "restricted",
+              "note": "Proves repaired RQF shot-noise concentration for L_f-Lipschitz f via per-Pauli Hoeffding (Eqs. (F8)-(F11) refuted in e003)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_freq_error_bound_finite": {
+              "coverage": "full",
+              "note": "Proves finite-dataset RQF frequency sampling concentration."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_uniform_dim_algebra": {
+              "coverage": "full",
+              "note": "Proves Appendix F.1 Eqs. (F15)-(F19) uniform covering-net dimension algebra."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.thm3_two_experiment_repaired": {
+              "coverage": "restricted",
+              "note": "Proves repaired Theorem 3 combined shot-and-frequency bound on the product measure μ₁ × μ₂."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.roPureKernel_eq_trace": {
+              "coverage": "full",
+              "note": "Proves Section III.B Eqs. (14)-(17) pure-state RO kernel trace identity."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.roDiagKernel_eq_weighted_rdm": {
+              "coverage": "full",
+              "note": "Proves Section III.B Eqs. (18)-(21) diagonal-basis RO kernel reduction to weighted multi-subsystem RDM inner product."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.roDiagKernel_gram_posSemidef": {
+              "coverage": "full",
+              "note": "Proves Gram PSD for the diagonal-basis RO kernel."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_complexity_advantage_iff": {
+              "coverage": "full",
+              "note": "Proves exact algebraic condition N_q^2 < M for DQF classical time and memory advantage."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Asymptotic convergence of DQF and Theorem 3 RQF uniform failure probabilities to 0 as N_shot, D → ∞ (c003), and vanishing DQF-to-QKM classical cost ratio (M N_q^4)/M^3 → 0 and linear-to-quadratic shot ratio M(N_q^2 - 1) N_shot / (M(M-1)/2) → 0 as M → ∞ (c004).",
+      "boundary": "All asymptotic limits are proved via Mathlib Filter.Tendsto; capped at Grade B because c003's finite-sample exponents reflect the repaired union-bound and cross-term rates documented in errata e001 and e003.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_shot_bound_tendsto_zero": {
+              "coverage": "restricted",
+              "note": "Proves repaired DQF failure bound 2 M N_q² exp(-N_shot ε² / (18 N_q²)) → 0 as N_shot → ∞."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.thm3_combined_bound_tendsto_zero": {
+              "coverage": "restricted",
+              "note": "Proves repaired Theorem 3 combined shot and frequency failure bound → 0 as N_shot, K → ∞."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_cost_ratio_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves (M N_q^4)/M^3 → 0 as M → ∞ for fixed subsystem dimension N_q."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfTotalShots_over_pairs_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves linear-vs-quadratic shot ratio M(N_q^2 - 1) N_shot / (M(M-1)/2) → 0 as M → ∞."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "reason": "arXiv:2209.01958v1 treats quantum state preparation ρ(x) and local Pauli measurements abstractly without proposing or proving a concrete quantum gate-synthesis circuit theorem.",
+      "claims": {}
+    },
+    "resource": {
+      "target": "Finite-shot Pauli measurement budgets and random-feature dimension scaling D = 2K for DQF and RQF (c003), and classical complexity / linear quantum shot scaling vs quadratic pairwise QKM evaluation (c004).",
+      "boundary": "Exact classical complexity threshold N_q^2 < M and linear shot scaling in c004 are proved in full; c003 shot and dimension budgets are proved under repaired union-bound and cross-term constants (errata e001, e003), capping resource at Grade B.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_shot_bound_repaired": {
+              "coverage": "restricted",
+              "note": "Proves repaired DQF shot complexity N_shot ≥ (18 N_q²/ε²) log(2 M N_q²/δ)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_shot_error_bound_repaired": {
+              "coverage": "restricted",
+              "note": "Proves repaired RQF shot complexity N_shot ≥ (72 N_q L_f²/ε²) log(4 M N_q²/δ)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_freq_error_bound_finite": {
+              "coverage": "full",
+              "note": "Proves finite-dataset feature dimension bound D = 2K ≥ (16/ε²) log(4 M²/δ)."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.rqf_uniform_dim_algebra": {
+              "coverage": "full",
+              "note": "Proves uniform covering-net dimension budget D ≥ (256/ε²)((N_q²+2) log(2 σ_p/ε) + log(128/δ))."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.thm3_two_experiment_repaired": {
+              "coverage": "restricted",
+              "note": "Combines the repaired N_shot and D = 2K resource budgets on μ₁ × μ₂."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_complexity_advantage_iff": {
+              "coverage": "full",
+              "note": "Proves M N_q^4 < M^3 ↔ N_q^2 < M and M N_q^2 < M^2 ↔ N_q^2 < M."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqf_cost_ratio_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves classical complexity ratio vanishes as M → ∞."
+            },
+            "QatlibQuantumMachineLearning.Papers.DetRandQKern22.dqfTotalShots_over_pairs_tendsto_zero": {
+              "coverage": "full",
+              "note": "Proves linear total shots vs quadratic pairwise kernel evaluations ratio vanishes as M → ∞."
+            }
+          }
+        }
+      }
+    }
+  }
+}

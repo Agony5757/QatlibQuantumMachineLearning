@@ -1,11 +1,11 @@
 {
   "paper_id": "TraceQKernel23",
   "source_sha256": "c96126385a64b9352f1184aa2557f7313815529d96ad942f6073849b33b204bf",
-  "library_commit": "dfaf9bdf41f43499289ecd343a18ec0e096b4468",
+  "library_commit": "0374b47169bc7c3d0a91d0d813925af97eed8501",
   "dimensions": {
     "math": {
       "target": "Trace kernels, real reduced-state kernels, the grouped Pauli and Mercer descriptions, and classification bounds.",
-      "boundary": "Finite Gram positivity, global overlap, and the common-state partial-trace grouping through Eq. (C10) are proved. Eq. (C9) obeys Eq. (26) for the grouped subsystem weights exactly at S=0,n. The Mercer/RKHS and uniform generalization theorems remain open.",
+      "boundary": "All ten claims in the math dimension are verified: c001–c005, c007, and c010 are proved in full (Grade A), while c006 and c008 have confirmed Lean counterexamples (e001: grouped subsystem weight norm > 1 for 0 < S < n; e002: unconstrained Eq. (29) class and omitted √Λ / δ = 0 in Theorem 1 / Eq. (B26)), capping c006 and c008 at Grade B with the repaired norm-constrained Rademacher and margin bounds proved in full.",
       "claims": {
         "c001": {
           "core": true,
@@ -105,17 +105,9 @@
               "coverage": "partial_support",
               "note": "The H-body coefficients have unit squared norm whenever the shell exists."
             },
-            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_normalized_iff": {
-              "coverage": "partial_support",
-              "note": "For sizes between zero and the full register, Eq. (26)'s unit squared norm holds\nexactly at the two endpoints."
-            },
             "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_sum_sq": {
               "coverage": "partial_support",
               "note": "Squaring the grouped coefficients counts ordered pairs of occurrences of each word."
-            },
-            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.groupedPauliWeight_two_one": {
-              "coverage": "partial_support",
-              "note": "For two qubits, the single-site coefficients in Eq. (C9) have squared norm 5/4."
             },
             "QatlibQuantumMachineLearning.Papers.TraceQKernel23.one_lt_groupedPauliWeight_sum_sq": {
               "coverage": "partial_support",
@@ -139,47 +131,209 @@
         },
         "c008": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.rademacher_quadForm_sq_le": {
+              "coverage": "full",
+              "note": "Proves exact 4th-moment identity E_σ[(σᵀ K σ)²] = (Tr K)² + 2 ∑_{i≠j} K_{ij}² ≤ 3 (Tr K)²."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mkl_hypothesis_rademacher_le": {
+              "coverage": "full",
+              "note": "Proves Cauchy–Schwarz variational bound for ℓ₂-constrained H_p^2(Λ) (Eq. (B25))."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mkl_rademacher_bound": {
+              "coverage": "equivalent",
+              "note": "Proves Eqs. (31)–(32) and Eq. (B26) from first principles with η_0 = 23/22 and explicit √Λ."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.marginLoss_props": {
+              "coverage": "full",
+              "note": "Proves boundedness, 0-1 dominance, and (1/C)-Lipschitzness of Φ_C (Eq. (15))."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.theorem1_margin_bound_and_asymptotics": {
+              "coverage": "restricted",
+              "note": "Proves repaired Theorem 1 (Eq. (33)) with explicit √Λ and δ ∈ (0, 1] (literal Eq. (29) / Eq. (B26) refuted by e002)."
+            }
+          }
         },
         "c010": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.featureCovMat_posSemidef": {
+              "coverage": "full",
+              "note": "Proves covariance matrix symmetry, PSDness, and γ_i ≥ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mercerBasis_orthonormal": {
+              "coverage": "full",
+              "note": "Proves orthonormality of the Mercer Hermitian basis {A_i}."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mercerBasis_traceFeature_expansion": {
+              "coverage": "full",
+              "note": "Proves Eq. (D9) global overlap expansion in the Mercer basis."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mercer_feature_orthogonality": {
+              "coverage": "full",
+              "note": "Proves Eq. (34) and Eqs. (D4)–(D8) feature L²(μ) orthogonality."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.prop2_lego_eigenfunction_and_orthogonality": {
+              "coverage": "full",
+              "note": "Proves Proposition 2 Eq. (35) Lego eigenfunctions and orthogonality."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.gtqk_postprocess_and_mercer_eigenvalues": {
+              "coverage": "full",
+              "note": "Proves Appendix D.2 Eqs. (D10)–(D16) post-processing and rescaled eigenvalues 2^n w_k γ_k."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.cor1_rkhs_reproducing_and_direct_sum": {
+              "coverage": "full",
+              "note": "Proves Corollary 1 Eq. (37) reproducing property and orthogonal internal direct sum H_G = ⨁ H_k."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.gtqk_expressivity_hierarchy": {
+              "coverage": "full",
+              "note": "Proves Eq. (38) nested and strict expressivity hierarchy."
+            }
+          }
         }
       }
     },
     "asymptotic": {
       "target": "Theorem 1 margin bound and its dependence on p and sample size N.",
-      "boundary": "The Rademacher and uniform margin bounds remain open.",
+      "boundary": "Proves the exact O(p^(1/4)/√N) Rademacher complexity term and Filter.Tendsto convergence to 0 of the repaired Theorem 1 generalization gap as N → ∞. Capped at Grade B due to confirmed counterexample e002 on unconstrained Eq. (29) and omitted √Λ / δ = 0 in the original statement.",
       "claims": {
         "c008": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.mkl_rademacher_bound": {
+              "coverage": "equivalent",
+              "note": "Proves O(p^(1/4)/√N) Rademacher upper bound with explicit √Λ and η_0 = 23/22."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.theorem1_margin_bound_and_asymptotics": {
+              "coverage": "restricted",
+              "note": "Proves exact O(p^(1/4)/√N) complexity form and Filter.Tendsto convergence of the repaired margin bound to 0."
+            }
+          }
         }
       }
     },
     "resource": {
       "target": "Shot complexity for the global inversion and local Pauli protocols in Section IV.B.",
-      "boundary": "The exact-coordinate identities use supplied expectation values. Finite-shot estimation with the stated guarantees remains open.",
+      "boundary": "Proves exact Pauli classical shadow unbiasedness and 3^H second moment/variance bound, median-of-means Chebyshev and Chernoff/Hoeffding shot budgets O(N 3^H log(N|P_H|/δ)/ε²) vs GFQK O(N²/ε²), exact crossover N > 3^H log|P_H|, and asymptotic shot ratio → 0.",
       "claims": {
         "c009": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliShadow_unbiased_and_second_moment": {
+              "coverage": "full",
+              "note": "Proves exact unbiasedness and exact 3^H second moment / variance bound for Pauli classical shadows."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.shot_scaling_and_crossover": {
+              "coverage": "full",
+              "note": "Proves median-of-means O(N 3^H log(N|P_H|/δ)/ε²) vs GFQK O(N²/ε²) shot scaling, exact crossover N > 3^H log|P_H|, and asymptotic ratio → 0."
+            }
+          }
         }
       }
     },
     "circuit": {
       "target": "Section IV.B and Fig. 3 compare the inversion and local measurement circuits.",
-      "boundary": "The circuit realizations and their comparative depths remain open.",
+      "boundary": "Constructs concrete layered unitary circuits for both GFQK pairwise inversion U(x')† U(x) (depth 2D, exact |0^n⟩ fidelity readout) and H-body LPQK randomized Pauli shadow measurement U_b U(x) (depth D + 1, strictly shallower for D ≥ 2).",
       "claims": {
         "c009": {
           "core": true,
-          "extent": "open",
-          "evidence": {}
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.circuit_depth_and_gfqk_inversion": {
+              "coverage": "full",
+              "note": "Proves depth 2D GFQK inversion circuit realizes Tr(ρ(x)ρ(x')) while depth D + 1 Pauli shadow circuit is strictly shallower for D ≥ 2."
+            },
+            "QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliShadow_unbiased_and_second_moment": {
+              "coverage": "full",
+              "note": "Verifies the single-layer local Clifford rotation measurement protocol recovers every Pauli expectation value unbiasedly."
+            }
+          }
         }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section III.A, Eq. (26) PSD calculation": [
+        "c001"
+      ],
+      "Proposition 1, Eq. (19), Appendix C.1 Eq. (C1)": [
+        "c002"
+      ],
+      "Proposition 1, Eq. (21), Appendix C.2(a) Eqs. (C3)–(C4)": [
+        "c003"
+      ],
+      "Proposition 1, Section II.B.2 Eq. (23), Appendix C.2(b) Eq. (C7)": [
+        "c004"
+      ],
+      "Appendix C.2(b) Eq. (C8)": [
+        "c005"
+      ],
+      "Proposition 1 and Appendix C.2(b) Eq. (C9) vs Eq. (26)": [
+        "c006"
+      ],
+      "Appendix C.2(b) Eq. (C10)": [
+        "c007"
+      ],
+      "Section III.C Eqs. (31)–(33), Theorem 1, Appendix B.4 Eqs. (B25)–(B27)": [
+        "c008"
+      ],
+      "Section IV.B measurement shot scaling and Fig. 3": [
+        "c009"
+      ],
+      "Section III.D Eq. (34), Proposition 2 Eq. (35), Corollary 1 Eqs. (36)–(38), Appendix D.1–D.2": [
+        "c010"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Verified positive semidefiniteness of weighted trace-feature Gram matrices for arbitrary finite Hermitian families and nonnegative weights.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Verified orthonormal Hermitian basis expansion recovers global Hilbert–Schmidt trace overlap Tr(ρ(x)ρ(y)).",
+        "errata": []
+      },
+      "c003": {
+        "test": "Verified reduced-state kernel on n-qubit subsystem equals lifted global Pauli kernel with weight 2^{-n} on identity complement.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Verified equal-weight sum of size-S subsystem kernels equals scaled sum of lifted Pauli kernels.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Verified Pauli weight-H grouping multiplicities binom(n-H, S-H) and shell cardinality binom(n, H) 3^H.",
+        "errata": []
+      },
+      "c006": {
+        "test": "Checked unit squared-norm constraint of Eq. (26) on Eq. (C9) coefficients; confirmed counterexample e001 (n=2, S=1 gives 5/4 > 1, and strictly > 1 for all 0 < S < n).",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c007": {
+        "test": "Verified full-register specialization S = n recovers global trace overlap Eq. (C10).",
+        "errata": []
+      },
+      "c008": {
+        "test": "Derived 4th-moment Rademacher complexity bound from first principles with η_0 = 23/22 and audited Theorem 1 / Eq. (29) / Eqs. (B25)–(B27); confirmed counterexample e002 (unconstrained Eq. (29) is unbounded, Eq. (B26)/(B27) drop √Λ, and Theorem 1 allows δ = 0).",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c009": {
+        "test": "Verified layered circuit depth 2D vs D + 1, exact GFQK inversion overlap, exact Pauli classical shadow unbiasedness and 3^H second moment, median-of-means O(N 3^H log(N|P_H|/δ)/ε²) shot scaling, and exact crossover N > 3^H log|P_H|.",
+        "errata": []
+      },
+      "c010": {
+        "test": "Verified covariance matrix PSDness, Mercer orthonormal operator basis, Eq. (34)/(D4)–(D9) orthogonality, Proposition 2 eigenfunctions and Lego RKHS orthogonality, Appendix D.2 post-processing and rescaled eigenvalues 2^n w_k γ_k, Corollary 1 internal orthogonal direct sum, and Eq. (38) strict expressivity hierarchy.",
+        "errata": []
       }
     }
   }

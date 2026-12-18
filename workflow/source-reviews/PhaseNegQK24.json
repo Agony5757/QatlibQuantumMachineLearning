@@ -1,0 +1,135 @@
+{
+  "track": "D01",
+  "arxiv_id": "2405.12378v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2405.12378v2",
+    "version": "v2",
+    "sha256": "1704372f87c4159ea1979769fff07536164310c5dcc9420d557c7575b3a791eb"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3, Lemma 1, Eqs. (7)-(15), pp. 4-5; Section 4.1, Eqs. (16)-(21), pp. 5-6; Algorithm 1-2, pp. 9-11",
+      "statement": "Dual s-ordered characteristic functions cancel pointwise (chi_rho^(s)(xi) * chi_A^(-s)(-xi) = chi_rho(xi) * chi_A(-xi)), giving dual phase-space overlap identities and Fubini partial-trace / partial-overlap decompositions (Lemma 1 Eqs. (7)-(15)). Normalizing P(x) = |W_rho^(s)(x)| / N(W_rho^(s)) yields an unbiased Monte Carlo estimator E(x) = pi^n N(W_rho^(s)) sgn(W_rho^(s)(x)) W_A^(-s)(x) whose finite-sample empirical mean satisfies Hoeffding concentration Pr[|E_bar - E[E]| >= eps] <= 2 exp(-2 N eps^2 / R(E)^2) with sample complexity (R(E)^2 / (2 eps^2)) ln(2/delta) (Eqs. (16)-(20)). Auditing Section 4.1 Eq. (21) reveals confirmed erratum e001: both R(E) <= 2 N(W_rho^(t)) R(W_A^(-t)) and p. 6 pi^n max |W_A^(-t)| <= R(W_A^(-t)) fail whenever W_A^(-t) does not straddle zero (counterexamples A = I and A = (2/3) I + (1/3) |0><0|); separately, we prove the universal bound R(E) <= 2 N(W_rho) * pi^n sup |W_A|, exact R(E) = R(W_A) when W_rho >= 0, and Eq. (21) under explicit sign-straddling inf W_A <= 0 <= sup W_A.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.dualOrdered_overlap_identity_and_partial_decomposition",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem dualOrdered_overlap_identity_and_partial_decomposition : (∀ {m : ℕ} (s : Fin m → ℝ) (χρ χA : (Fin m → ℂ) → ℂ) (ξ : Fin m → ℂ),\n    QatlibQuantumMachineLearning.Papers.PhaseNegQK24.sOrderedChar s χρ ξ *\n        QatlibQuantumMachineLearning.Papers.PhaseNegQK24.sOrderedChar (fun j => -s j) χA (-ξ) =\n      χρ ξ * χA (-ξ)) ∧\n  (∀ {A : Type u_1} {G : Type u_2} [inst : MeasurableSpace A] [inst_1 : MeasurableSpace G]\n      (μA : MeasureTheory.Measure A) (μG : MeasureTheory.Measure G) (k : ℕ) (WPi : A → ℝ) (Wσ : A × G → ℝ),\n      have Wred := fun a => ∫ (g : G), Wσ (a, g) ∂μG;\n      Real.pi ^ k * ∫ (a : A), WPi a * ∫ (g : G), Wσ (a, g) ∂μG ∂μA = Real.pi ^ k * ∫ (a : A), WPi a * Wred a ∂μA) ∧\n    ∀ {A : Type u_3} {B : Type u_4} {G : Type u_5} [inst : MeasurableSpace A] [inst_1 : MeasurableSpace B]\n      [inst_2 : MeasurableSpace G] (μA : MeasureTheory.Measure A) (μB : MeasureTheory.Measure B)\n      (μG : MeasureTheory.Measure G) [MeasureTheory.SFinite μA] [MeasureTheory.SFinite μB] (k m : ℕ) (WPi1 : A → ℝ)\n      (WPi2 : B → ℝ) (W1 : A × G → ℝ) (W2 : B × G → ℝ),\n      have Wov := fun ab => Real.pi ^ m * ∫ (g : G), W1 (ab.1, g) * W2 (ab.2, g) ∂μG;\n      MeasureTheory.Integrable (fun ab => WPi1 ab.1 * WPi2 ab.2 * Wov ab) (μA.prod μB) →\n        Real.pi ^ (m + 2 * k) * ∫ (a : A), ∫ (b : B), WPi1 a * WPi2 b * ∫ (g : G), W1 (a, g) * W2 (b, g) ∂μG ∂μB ∂μA =\n          Real.pi ^ (2 * k) * ∫ (ab : A × B), WPi1 ab.1 * WPi2 ab.2 * Wov ab ∂μA.prod μB",
+          "note": "Lemma 1 Eqs. (7)-(15) & Algorithm 2 Steps (i)-(iii): characteristic-space s-ordering cancellation and Fubini partial-trace / partial-overlap decompositions."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.signedDensity_unbiased_and_hoeffding_cost",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem signedDensity_unbiased_and_hoeffding_cost : (∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) (n : ℕ) (Wρ WA : X → ℝ),\n    have Nvol := ∫ (x : X), |Wρ x| ∂μ;\n    0 < Nvol →\n      have P := fun x => |Wρ x| / Nvol;\n      have sgn := fun r => if 0 ≤ r then 1 else -1;\n      have E := fun x => Real.pi ^ n * Nvol * sgn (Wρ x) * WA x;\n      ∫ (x : X), P x ∂μ = 1 ∧ ∫ (x : X), P x * E x ∂μ = Real.pi ^ n * ∫ (x : X), Wρ x * WA x ∂μ) ∧\n  (∀ {Ω : Type u_2} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (E : Ω → ℝ) {a b ε δ : ℝ},\n      (∀ (ω : Ω), a ≤ E ω) →\n        (∀ (ω : Ω), E ω ≤ b) →\n          a < b →\n            0 < ε →\n              0 < δ →\n                ∀ {N : ℕ},\n                  1 ≤ N →\n                    have R := b - a;\n                    have empMean := fun ω => (∑ j, E (ω j)) / ↑N;\n                    QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n                          (QatlibQuantumMachineLearning.Papers.PhaseNegQK24.iidProdDist p N)\n                          {ω | ε ≤ |empMean ω - p.expect E|} ≤\n                        2 * Real.exp (-2 * ↑N * ε ^ 2 / R ^ 2) ∧\n                      (↑N ≥ R ^ 2 / (2 * ε ^ 2) * Real.log (2 / δ) →\n                        QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n                            (QatlibQuantumMachineLearning.Papers.PhaseNegQK24.iidProdDist p N)\n                            {ω | ε ≤ |empMean ω - p.expect E|} ≤\n                          δ)) ∧\n    ∀ (n : ℕ) {Nvol mA MA : ℝ},\n      0 ≤ Nvol →\n        ∀ (Wρ WA : ℝ → ℝ),\n          (∀ (x : ℝ), mA ≤ WA x ∧ WA x ≤ MA) →\n            have B_A := max |mA| |MA|;\n            have sgn := fun r => if 0 ≤ r then 1 else -1;\n            have E := fun x => Real.pi ^ n * Nvol * sgn (Wρ x) * WA x;\n            (∀ (x₁ x₂ : ℝ), E x₁ - E x₂ ≤ 2 * Nvol * (Real.pi ^ n * B_A)) ∧\n              ((∀ (x : ℝ), 0 ≤ Wρ x) → Nvol = 1 → ∀ (x₁ x₂ : ℝ), E x₁ - E x₂ ≤ Real.pi ^ n * (MA - mA)) ∧\n                (mA ≤ 0 →\n                  0 ≤ MA →\n                    Real.pi ^ n * B_A ≤ Real.pi ^ n * (MA - mA) ∧\n                      Real.pi ^ n * (MA - mA) ≤ 2 * (Real.pi ^ n * B_A) ∧\n                        ∀ (x₁ x₂ : ℝ), E x₁ - E x₂ ≤ 2 * Nvol * (Real.pi ^ n * (MA - mA)))",
+          "note": "Section 4.1 Eqs. (16)-(20) & repaired Eq. (21): exact probability normalization, unbiasedness, finite-sample Hoeffding concentration & sample complexity, and repaired range bounds (correcting e001)."
+        }
+      ],
+      "gap": "Confirmed source erratum e001 (Section 4.1 Eq. (21) and p. 6 pi^n max |W_A| <= R(W_A) fail for non-straddling positive POVMs A = I and A = (2/3) I + (1/3) |0><0|) proved via formal counterexample; dual overlap, unbiasedness, Hoeffding bound, and repaired range bounds proved in full."
+    },
+    {
+      "id": "c002",
+      "locator": "Section 4.2, Eqs. (22)-(24), p. 7",
+      "statement": "The single-mode (-t)-ordered phase-space operator Delta^(-t)(mu) has Fock eigenvalues lambda_n(t) = (2 / (pi (1 + t))) ((t - 1) / (t + 1))^n (Eq. (22)). Auditing Section 4.2 Eqs. (23)-(24) reveals confirmed erratum e002: the printed bounds -2(1 - t)/(pi (1 + t)^2) <= W_{A_1}^(-t)(mu) <= 2/(pi (1 + t)) fail under the stated hypotheses ||A_1|| <= 1 (violated for every t in [0, 1) by the rank-2 POVM |0, mu><0, mu| + |2, mu><2, mu|) and t >= 0 (violated for every t > 1 since the printed lower bound is strictly positive, violated by A_1 = 0 and at t = 3 even by rank-1 |2, mu><2, mu|). Separately, we prove the repaired Eqs. (23)-(24) for 0 <= t_j <= 1 under the trace-norm condition 0 <= A, Tr[A] <= 1 (giving range at most (2/(t_min + 1))^{m+1}), plus the exact t = 1 Husimi bound 0 <= W_A^(-1) <= 1/pi valid for all 0 <= A <= I.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.repaired_pqd_spectral_range_bounds",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem repaired_pqd_spectral_range_bounds : (∀ {t : ℝ},\n    0 ≤ t →\n      t ≤ 1 →\n        ∀ (n : ℕ),\n          -(2 * (1 - t) / (Real.pi * (1 + t) ^ 2)) ≤ QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig t n ∧\n            QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig t n ≤ 2 / (Real.pi * (1 + t))) ∧\n  (∀ {t : ℝ} {K : ℕ} (p : Fin K → ℝ),\n      0 ≤ t →\n        t ≤ 1 →\n          (∀ (n : Fin K), 0 ≤ p n) →\n            ∑ n, p n ≤ 1 →\n              -(2 * (1 - t) / (Real.pi * (1 + t) ^ 2)) ≤\n                  ∑ n, p n * QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig t ↑n ∧\n                ∑ n, p n * QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig t ↑n ≤ 2 / (Real.pi * (1 + t))) ∧\n    (∀ {m : ℕ} (t : Fin m → ℝ) {tmin : ℝ},\n        0 ≤ tmin →\n          tmin ≤ 1 →\n            (∀ (j : Fin m), tmin ≤ t j ∧ t j ≤ 1) →\n              have upper := ∏ j, 2 / (Real.pi * (1 + t j));\n              have lower := (tmin - 1) / (tmin + 1) * upper;\n              Real.pi ^ m * (upper - lower) = 2 / (tmin + 1) * ∏ j, 2 / (t j + 1) ∧\n                2 / (tmin + 1) * ∏ j, 2 / (t j + 1) ≤ (2 / (tmin + 1)) ^ (m + 1)) ∧\n      ∀ {K : ℕ} (p : Fin (K + 1) → ℝ),\n        0 ≤ p 0 →\n          p 0 ≤ 1 →\n            ∑ n, p n * QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 1 ↑n = p 0 / Real.pi ∧\n              0 ≤ ∑ n, p n * QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 1 ↑n ∧\n                ∑ n, p n * QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 1 ↑n ≤ 1 / Real.pi",
+          "note": "Repaired Section 4.2 Eqs. (22)-(24): exact eigenvalue bounds for t in [0, 1], trace-bounded Tr[A] <= 1 single- and multimode range bounds, and universal t = 1 Husimi bound for 0 <= A <= I (correcting e002)."
+        }
+      ],
+      "gap": "Confirmed source erratum e002 (Section 4.2 Eqs. (23)-(24) fail under ||A_1|| <= 1 via rank-2 POVM for all t in [0, 1) and fail for all t > 1 via strictly positive printed lower bound) proved via formal counterexample; repaired Eqs. (23)-(24) under 0 <= t_j <= 1 & Tr[A] <= 1 and universal t = 1 Husimi bound proved in full."
+    },
+    {
+      "id": "c003",
+      "locator": "Section 5.1, Algorithm 2, pp. 9-11; Appendix B, Lemma 2, Eqs. (43)-(52), p. 18",
+      "statement": "For a, b, c in [0, 1] with positive postselection lower bounds b > eps', c > eps' (0 < eps < eps' < 1), simultaneous additive accuracy |a - a_tilde|, |b - b_tilde|, |c - c_tilde| <= eps ensures nonzero denominators b_tilde, c_tilde >= eps' - eps > 0 and ratio error |a/(bc) - a_tilde/(b_tilde c_tilde)| <= (3 + eps) eps / (eps'^2 (eps' - eps)^2) (Eqs. (46), (50)-(52)). On any finite probability space where each of the three estimation errors exceeds eps with probability at most delta, the simultaneous good event and ratio bound hold with probability at least 1 - 3 delta; substituting eps = (eps'/2)^4 eps'' and delta = delta'/3 guarantees ratio error <= eps'' with confidence >= 1 - delta'.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.lemma2_ratio_estimate_and_union_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem lemma2_ratio_estimate_and_union_bound : (∀ {ε ε' a b c aT bT cT : ℝ},\n    0 < ε →\n      ε < ε' →\n        ε' < 1 →\n          0 ≤ a →\n            a ≤ 1 →\n              0 ≤ b →\n                b ≤ 1 →\n                  0 ≤ c →\n                    c ≤ 1 →\n                      ε' < b →\n                        ε' < c →\n                          |a - aT| ≤ ε →\n                            |b - bT| ≤ ε →\n                              |c - cT| ≤ ε →\n                                b ≠ 0 ∧\n                                  c ≠ 0 ∧\n                                    ε' - ε ≤ bT ∧\n                                      ε' - ε ≤ cT ∧\n                                        bT ≠ 0 ∧\n                                          cT ≠ 0 ∧\n                                            |a / (b * c) - aT / (bT * cT)| ≤ (3 + ε) * ε / (ε' ^ 2 * (ε' - ε) ^ 2)) ∧\n  (∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n      (aT bT cT : Ω → ℝ) {ε ε' a b c δ : ℝ},\n      0 < ε →\n        ε < ε' →\n          ε' < 1 →\n            0 ≤ a →\n              a ≤ 1 →\n                0 ≤ b →\n                  b ≤ 1 →\n                    0 ≤ c →\n                      c ≤ 1 →\n                        ε' < b →\n                          ε' < c →\n                            QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | ε < |a - aT ω|} ≤ δ →\n                              QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | ε < |b - bT ω|} ≤ δ →\n                                QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | ε < |c - cT ω|} ≤ δ →\n                                  1 - 3 * δ ≤\n                                    QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n                                      {ω |\n                                        |a / (b * c) - aT ω / (bT ω * cT ω)| ≤ (3 + ε) * ε / (ε' ^ 2 * (ε' - ε) ^ 2)}) ∧\n    ∀ {ε' ε'' : ℝ},\n      0 < ε' →\n        ε' < 1 →\n          0 < ε'' →\n            ε'' ≤ 1 →\n              have ε := (ε' / 2) ^ 4 * ε'';\n              0 < ε ∧ ε < ε' ∧ (3 + ε) * ε / (ε' ^ 2 * (ε' - ε) ^ 2) ≤ ε''",
+          "note": "Appendix B Lemma 2 Eqs. (43)-(52): deterministic ratio error bound, 1 - 3 delta union-bound failure budget, and exact precision substitution eps = (eps'/2)^4 eps''."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 5.2, Theorem 1, Eq. (37), pp. 11-12; Section 5.3, p. 13; Appendix C, Eqs. (60)-(62), p. 19; Appendix E, Lemma 3 & Theorem 1, Eqs. (65)-(92), pp. 21-24",
+      "statement": "The Gaussian non-classical depth tau(Sigma) = (1 - sup {s | Sigma > s I}) / 2 is monotone non-increasing under partial trace (Lemma 3 Part 1, Eqs. (77)-(78)) and under partial overlap (Lemma 3 Part 2, Eqs. (80)-(92)), proved via orthogonal congruence invariance, direct-sum minimum, Schur complement A - B (C - s I)^{-1} B^T > s I, operator monotonicity of symmetric PD inversion (C - s I)^{-1} >= C^{-1}, and block-inverse comparison C^{-1} >= (Pi C Pi)^+. Uniform loss eta scales non-classical depth linearly as tau |-> eta tau (p. 13, App. C Eq. (60)/(62)). Combining Lemma 2, Lemma 3, and repaired spectral bounds yields Theorem 1 (Eqs. (37), (65)-(75)): total sample count bounded by (1536 / (eps^2 eps'^8 (1 - tau)^{4k+2})) ln(6/delta), which is polynomial in m in both logarithmic regimes k = O(log m) (at arbitrary tau <= 1/2) and tau = O(log m / k).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.lemma3_part1_partial_trace_monotonicity",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem lemma3_part1_partial_trace_monotonicity : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] (A : Matrix ι₁ ι₁ ℝ) (B : Matrix ι₁ ι₂ ℝ)\n  (C : Matrix ι₂ ι₂ ℝ),\n  have Sig := Matrix.fromBlocks A B B.transpose C;\n  (∀ (s : ℝ),\n      QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound Sig s →\n        QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound A s ∧\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound C s) ∧\n    ∀ [Nonempty ι₁] [Nonempty ι₂],\n      {s | QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound Sig s}.Nonempty →\n        QatlibQuantumMachineLearning.Papers.PhaseNegQK24.gaussianDepth A ≤\n            QatlibQuantumMachineLearning.Papers.PhaseNegQK24.gaussianDepth Sig ∧\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.gaussianDepth C ≤\n            QatlibQuantumMachineLearning.Papers.PhaseNegQK24.gaussianDepth Sig",
+          "note": "Appendix E Lemma 3 Part 1 (Eqs. (77)-(78)): Gaussian non-classical depth monotonicity under partial trace."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.matPD_inv_antitone",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem matPD_inv_antitone : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P Q : Matrix ι ι ℝ),\n  QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound P 0 →\n    Q.IsSymm →\n      (∀ (v : ι → ℝ), v ⬝ᵥ P.mulVec v ≤ v ⬝ᵥ Q.mulVec v) →\n        QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound Q 0 ∧\n          ∀ (w : ι → ℝ), w ⬝ᵥ Q⁻¹.mulVec w ≤ w ⬝ᵥ P⁻¹.mulVec w",
+          "note": "Appendix E Eq. (86): operator monotonicity of symmetric positive-definite matrix inversion (0 < P <= Q -> Q^{-1} <= P^{-1})."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.blockPD_inv_ge_projInv",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem blockPD_inv_ge_projInv : ∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n  [inst_3 : DecidableEq ι₂] (C₁ : Matrix ι₁ ι₁ ℝ) (C₂ : Matrix ι₁ ι₂ ℝ) (C₃ : Matrix ι₂ ι₂ ℝ),\n  QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound (Matrix.fromBlocks C₁ C₂ C₂.transpose C₃) 0 →\n    have C := Matrix.fromBlocks C₁ C₂ C₂.transpose C₃;\n    have CprojInv := Matrix.fromBlocks C₁⁻¹ 0 0 0;\n    QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound C₁ 0 ∧\n      ∀ (w : ι₁ ⊕ ι₂ → ℝ), w ⬝ᵥ CprojInv.mulVec w ≤ w ⬝ᵥ C⁻¹.mulVec w",
+          "note": "Appendix E Eqs. (87)-(91): block-inverse comparison C^{-1} >= fromBlocks C_1^{-1} 0 0 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.lemma3_part2_partial_overlap_monotonicity",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem lemma3_part2_partial_overlap_monotonicity : (∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (M O : Matrix ι ι ℝ) (s : ℝ),\n    QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound M s →\n      O.transpose * O = 1 →\n        O * O.transpose = 1 →\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound (O * M * O.transpose) s) ∧\n  (∀ {ι₁ : Type u_2} {ι₂ : Type u_3} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] (M : Matrix ι₁ ι₁ ℝ)\n      (M' : Matrix ι₂ ι₂ ℝ) (s s' : ℝ),\n      QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound M s →\n        QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound M' s' →\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound (Matrix.fromBlocks M 0 0 M')\n            (min s s')) ∧\n    ∀ {ιA : Type u_4} {ι₁ : Type u_5} {ι₂ : Type u_6} [inst : Fintype ιA] [inst_1 : Fintype ι₁] [inst_2 : Fintype ι₂]\n      [DecidableEq ιA] [inst_4 : DecidableEq ι₁] [inst_5 : DecidableEq ι₂] (A : Matrix ιA ιA ℝ)\n      (B : Matrix ιA (ι₁ ⊕ ι₂) ℝ) (C₁ : Matrix ι₁ ι₁ ℝ) (C₂ : Matrix ι₁ ι₂ ℝ) (C₃ : Matrix ι₂ ι₂ ℝ) {s : ℝ},\n      0 ≤ s →\n        have C := Matrix.fromBlocks C₁ C₂ C₂.transpose C₃;\n        have Sig3 := Matrix.fromBlocks A B B.transpose C;\n        have CprojInv := Matrix.fromBlocks C₁⁻¹ 0 0 0;\n        have Sig2 := A - B * CprojInv * B.transpose;\n        QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound Sig3 s →\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound (C - s • 1) 0 ∧\n            QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound (A - B * (C - s • 1)⁻¹ * B.transpose)\n                s ∧\n              QatlibQuantumMachineLearning.Papers.PhaseNegQK24.MatStrictLowerBound Sig2 s",
+          "note": "Appendix E Lemma 3 Part 2 (Eqs. (80)-(92)): orthogonal congruence invariance, direct-sum minimum, Schur complement A - B(C - s I)^{-1} B^T > s I, and partial-overlap depth monotonicity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.theorem1_complexity_and_logarithmic_regimes",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem theorem1_complexity_and_logarithmic_regimes : (∀ (η t : ℝ), (1 - (η * t + (1 - η))) / 2 = η * ((1 - t) / 2)) ∧\n  (∀ (k : ℕ) {τ ε ε' δ : ℝ},\n      0 ≤ τ →\n        τ ≤ 1 / 2 →\n          0 < ε →\n            0 < ε' →\n              0 < δ →\n                δ ≤ 1 →\n                  have s := 1 - 2 * τ;\n                  have εsub := (ε' / 2) ^ 4 * ε;\n                  2 / (s + 1) = 1 / (1 - τ) ∧\n                    ((2 / (s + 1)) ^ (k + 1)) ^ 2 + ((2 / (s + 1)) ^ (k + 1)) ^ 2 + ((2 / (s + 1)) ^ (2 * k + 1)) ^ 2 ≤\n                        3 / (1 - τ) ^ (4 * k + 2) ∧\n                      2 / εsub ^ 2 *\n                            (((2 / (s + 1)) ^ (k + 1)) ^ 2 + ((2 / (s + 1)) ^ (k + 1)) ^ 2 +\n                              ((2 / (s + 1)) ^ (2 * k + 1)) ^ 2) *\n                          Real.log (6 / δ) ≤\n                        1536 / (ε ^ 2 * ε' ^ 8 * (1 - τ) ^ (4 * k + 2)) * Real.log (6 / δ)) ∧\n    (∀ {k : ℕ} {m c τ : ℝ},\n        1 ≤ m →\n          0 ≤ c → 0 ≤ τ → τ ≤ 1 / 2 → ↑k ≤ c * Real.log m → 1 / (1 - τ) ^ (4 * k + 2) ≤ 4 * m ^ (4 * c * Real.log 2)) ∧\n      ∀ {k : ℕ} {m c τ : ℝ},\n        1 ≤ k →\n          1 ≤ m →\n            0 ≤ c →\n              0 ≤ τ → τ ≤ 1 / 2 → τ ≤ c * Real.log m / ↑k → 1 / (1 - τ) ^ (4 * k + 2) ≤ 4 * m ^ (8 * c * Real.log 2)",
+          "note": "Section 5.3 uniform loss scaling tau |-> eta tau & Theorem 1 Eqs. (37), (65)-(75): exact Algorithm 2 complexity bound and both polynomial-time logarithmic regimes k = O(log m) and tau = O(log m / k)."
+        }
+      ]
+    }
+  ],
+  "errata_findings": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "locator": "Section 4.1, Eq. (21) and inline inequality two lines below, p. 6",
+      "summary": "Section 4.1 Eq. (21) and the inequality two lines below (p. 6) claim that for a bounded positive POVM element A with (-t)-ordered phase-space representation W_A^(-t), the estimator range satisfies R(E) <= 2 N(W_rho^(t)) R(W_A^(-t)) and pi^n max_mu |W_A^(-t)(mu)| <= R(W_A^(-t)). Both inequalities are false whenever W_A^(-t) does not straddle zero: (1) for A = I (W_I^(-t) = 1/pi^n), R(W_I) = 0 < 1 = pi^n max |W_I|, and with N = 2 and signed W_rho attaining both signs, R(E) = 4 > 0 = 2 N R(W_I); (2) even for the non-constant 1-mode Husimi POVM A = (2/3) I + (1/3) |0><0| (W_A^(-1) in [2/(3 pi), 1/pi]), R(W_A) = 1/3 < 1 = pi max |W_A| and E(mu_1) - E(mu_2) = 10/3 > 4/3 = 2 N R(W_A).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.erratum_e001_range_bound_eq21_false",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem erratum_e001_range_bound_eq21_false : have Nvol := 2;\nhave R_WI := Real.pi * (1 / Real.pi - 1 / Real.pi);\nhave E_I_pos := Real.pi * Nvol * 1 * (1 / Real.pi);\nhave E_I_neg := Real.pi * Nvol * -1 * (1 / Real.pi);\nhave R_WA := Real.pi * (1 / Real.pi - 2 / (3 * Real.pi));\nhave E_A_pos := Real.pi * Nvol * 1 * (1 / Real.pi);\nhave E_A_neg := Real.pi * Nvol * -1 * (2 / (3 * Real.pi));\n(R_WI = 0 ∧ Real.pi * (1 / Real.pi) = 1 ∧ R_WI < Real.pi * (1 / Real.pi) ∧ 2 * Nvol * R_WI < E_I_pos - E_I_neg) ∧\n  R_WA = 1 / 3 ∧\n    R_WA < Real.pi * (1 / Real.pi) ∧\n      E_A_pos - E_A_neg = 10 / 3 ∧ 2 * Nvol * R_WA = 4 / 3 ∧ 2 * Nvol * R_WA < E_A_pos - E_A_neg"
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "locator": "Section 4.2, Eqs. (23)-(24), p. 7",
+      "summary": "Section 4.2 Eqs. (23)-(24) (p. 7) claim -2(1 - t)/(pi (1 + t)^2) <= W_{A_1}^(-t)(mu) <= 2/(pi (1 + t)) under merely ||A_1|| <= 1 (0 <= A_1 <= I) and t >= 0. This fails in two independent ways: (1) for every t in [0, 1), the rank-2 positive POVM element A_1 = |0, mu><0, mu| + |2, mu><2, mu| satisfies 0 <= A_1 <= I (||A_1|| = 1) yet W_{A_1}^(-t)(mu) = lambda_0(t) + lambda_2(t) > 2/(pi (1 + t)) (giving 4/pi > 2/pi at t = 0); (2) for every t > 1, the printed lower bound -2(1 - t)/(pi (1 + t)^2) = 2(t - 1)/(pi (1 + t)^2) is strictly positive, violated by A_1 = 0 (W = 0) and at t = 3 even by the rank-1 Fock projector |2, mu><2, mu| (lambda_2(3) = 1/(8 pi) < 1/(4 pi)).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.erratum_e002_eq23_eq24_operator_norm_and_t_gt_1",
+          "module": "QatlibQuantumMachineLearning.Papers.PhaseNegQK24.PhaseSpaceAndGaussianDepth",
+          "statement": "theorem erratum_e002_eq23_eq24_operator_norm_and_t_gt_1 : (∀ {t : ℝ},\n    0 ≤ t →\n      t < 1 →\n        2 / (Real.pi * (1 + t)) <\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig t 0 +\n            QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig t 2) ∧\n  (QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 0 0 +\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 0 2 =\n        4 / Real.pi ∧\n      2 / Real.pi < 4 / Real.pi) ∧\n    (∀ {t : ℝ}, 1 < t → 0 < -(2 * (1 - t) / (Real.pi * (1 + t) ^ 2))) ∧\n      QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 3 2 = 1 / (8 * Real.pi) ∧\n        -(2 * (1 - 3) / (Real.pi * (1 + 3) ^ 2)) = 1 / (4 * Real.pi) ∧\n          QatlibQuantumMachineLearning.Papers.PhaseNegQK24.deltaEig 3 2 < -(2 * (1 - 3) / (Real.pi * (1 + 3) ^ 2))"
+        }
+      ]
+    }
+  ],
+  "notes": "13 key PDF pages visually verified (p-01, p-04..p-08, p-11..p-12, p-18, p-21..p-24). Lemma 2 (App. B), Lemma 3 (App. E), uniform loss scaling (§5.3 & App. C), and Theorem 1 complexity & logarithmic regimes are proved in full (Grade A); confirmed counterexample errata e001 (Eq. (21) & p. 6 range bound) and e002 (Eqs. (23)-(24) operator-norm & t > 1 violations) cap c001 and c002 at Grade B, with all repaired theorems proved separately."
+}

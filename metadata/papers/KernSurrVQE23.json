@@ -1,0 +1,739 @@
+{
+  "id": "KernSurrVQE23",
+  "title": "Faster variational quantum algorithms with quantum kernel-based surrogate models",
+  "authors": [
+    "Alistair W. R. Smith",
+    "A. J. Paige",
+    "M. S. Kim"
+  ],
+  "year": "2023",
+  "venue": "arXiv:2211.01134v2",
+  "arxiv_id": "2211.01134",
+  "doi": "10.48550/arXiv.2211.01134",
+  "cite_key": "KernSurrVQE23",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2211.01134v2",
+    "version": "v2",
+    "sha256": "0cfa37155bd65bf1a3f74cece01e803aae7fac1aaf5a2cb9a7d858b84dab4b0c"
+  },
+  "summary": "Introduces Gaussian-process surrogate models for variational quantum algorithms whose kernels are a state kernel (squared state overlap) and a unitary kernel (normalized squared Hilbert-Schmidt overlap of ansatz unitaries). This development proves the single Pauli-rotation conjugation identity, expands the ansatz-prepared density operator into the tensor product of (1, sin, cos) Fourier coordinates, derives the positive-semidefinite Gram forms and explicit feature maps for both the state kernel (k_s = v(θ')ᵀSv(θ), φ_s = Qv) and unitary kernel (k_u = v(θ')ᵀTv(θ), φ_u = Bv), proves exact VQE energy linearity in v(θ) and in φ_s(θ) (both with invertible Q and unconditionally for any factor QᵀQ = S), and proves the feature-space dimension upper bounds: min(3^p, 4^n), the refined Appendix B recursion d_s^(n,p) = min(4^n, 3 d_s^(n,p-1), 4^n/2 + d_s^(n,p-1)), the real-amplitude ansatz bound (4^n + 2^n)/2 (= 136 at n = 4), and the Appendix C unitary-kernel bound min(4^(2n) - 2(4^n - 1), 3^p). It also records erratum e001 documenting the omitted 1/2^n factor in Appendix A and Section VIII A for the average energy trace offset. Empirical Bayesian-VQE speed and accuracy are outside the theorem scope.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section III A, Eqs. (2), (4)–(8), pp. 3–5; Appendix A, Eqs. (A1)–(A8), pp. 26–28",
+      "statement": "For the p-parameter Pauli-rotation ansatz U(θ) = R_{p+1} ∏_{q=p}^{1} e^{-iP_q θ_q/2} R_q with Hermitian Pauli operators P_q² = I and unitaries R_q, the state kernel k_s(θ, θ') = |⟨0|U(θ')†U(θ)|0⟩|² = Tr{ρ(θ')ρ(θ)} equals v(θ')ᵀSv(θ), where v(θ) = ⊗_q (1, sin θ_q, cos θ_q) ∈ ℝ^{3^p} and S_ij = ⟪ρ0|s_i†s_j|ρ0⟫ is a positive-semidefinite Gram matrix of vectorized Hermitian operators. Hence k_s is a positive-semidefinite kernel with unit diagonal, and its feature map is φ_s(θ) = Qv(θ) for any Q with Q†Q = S. The single-rotation identity behind the expansion is e^{-iPθ/2} A e^{iPθ/2} = ½[(A + PAP) + sin θ · i(AP − PA) + cos θ (A − PAP)].",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III B, Eq. (11), p. 5",
+      "statement": "The exact VQE energy E(θ) = ⟨0|U(θ)†HU(θ)|0⟩ = hᵀv(θ) with h_i = ⟪R_{p+1}†HR_{p+1}|s_i|ρ0⟫, so the energy is a linear function in the state-kernel feature space (E(θ) = hᵀQ⁻¹φ_s(θ) whenever Q is invertible).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section III A, Eqs. (3), (9), (10), pp. 3–5",
+      "statement": "The unitary kernel k_u(θ, θ') = |Tr{U(θ')†U(θ)}/d|² = v(θ')ᵀTv(θ) with T_ij = Tr{s_i†s_j}/d² a positive-semidefinite Gram matrix; k_u is a positive-semidefinite kernel with unit diagonal and feature map φ_u(θ) = Bv(θ), B†B = T.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section VI, pp. 16–17; Appendix B, Eq. (B3), p. 29; Appendix C, Eqs. (C2)–(C4), pp. 29–30",
+      "statement": "The state-kernel feature-space dimension satisfies dim F_s ≤ min(3^p, d²) with d = 2^n, because Hermitian d×d operators span a real space of dimension d²; the refined recursion is d_s^(n,p) = min(4^n, 3 d_s^(n,p−1), 4^n/2 + d_s^(n,p−1)) with d_s^(n,0) = 1, and real-amplitude ansatzes are bounded by Σ_{j=0}^{⌊n/2⌋} C(n, 2j) 3^{n−2j} = (4^n + 2^n)/2, which is 136 at n = 4. The unitary-kernel dimension is bounded by d_u^(n,p) = min(4^{2n} − 2(4^n − 1), 3^p). These are upper bounds; the attainable rank may be lower.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_pauliRot",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (B1): single Pauli-rotation conjugation splits any Hermitian operator into commuting, cross, and anticommuting branches weighted by 1, sin t, cos t."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_pauliRot_sum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Summed three-branch form of the single Pauli-rotation identity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState_eq_feature_sum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eqs. (A5) and (B1): expands the ansatz-prepared density operator into the 3^p tensor product of (1, sin, cos) coordinates."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_conj_invariant",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A, p. 26: the outer fixed unitary R_{p+1} cancels in the state kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_pure_overlap",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (2): for a pure initial state, the state kernel equals the squared ket overlap |⟨ψ|U(θ')†U(θ)|ψ⟩|²."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_mulVec",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (7): the state kernel equals the quadratic Gram form v(θ')ᵀ S v(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_sum",
+      "claims": [
+        "c001"
+      ],
+      "note": "Expanded double-sum form of Eq. (7)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (7): the state-kernel feature Gram matrix S is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_gram_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Every finite sample Gram matrix of the state kernel k_s is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_self_eq_one",
+      "claims": [
+        "c001"
+      ],
+      "note": "On any idempotent trace-one input state, the state kernel has unit diagonal."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_featureMap",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8): any matrix Q with QᵀQ = S yields the state-kernel feature map φ_s(θ) = Qv(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.exists_stateFeatureMap",
+      "claims": [
+        "c001"
+      ],
+      "note": "Eq. (8): constructs a real symmetric PSD factor Q with QᵀQ = S and k_s(θ, θ') = φ_s(θ')·φ_s(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_pure_expectation",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (1): identifies the trace energy with the ket expectation Re ⟨Uψ|H|Uψ⟩ for pure initial states."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_feature_linear",
+      "claims": [
+        "c002"
+      ],
+      "note": "Eq. (11): the exact VQE energy E(θ) equals hᵀ v(θ) with explicit operator weights h."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_featureMap_inv",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III B: whenever Q is left-invertible, E(θ) = hᵀ Q⁻¹ φ_s(θ) (likewise E(θ) = hᵀ B⁻¹ φ_u(θ))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_featureMap_linear",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section III B: unconditionally for any factor QᵀQ = S, even when S is rank-deficient, E(θ) is linear in φ_s(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.mean_energy_trace_normalization_audit",
+      "claims": [
+        "c002"
+      ],
+      "note": "Erratum e001 witness: Tr(R† H R (I/2^n)) = Tr(H)/2^n, refuting the printed omission of 1/2^n in Appendix A and Section VIII A."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliObs_conj_sum_eq_norm_sq",
+      "claims": [
+        "c003"
+      ],
+      "note": "Pauli-basis completeness identity 2⁻ⁿ ∑_a Tr((V P_a V†)(U P_a U†)) = |Tr(V†U)|²."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_gram_posSemidef",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (3): every finite sample Gram matrix of the unitary kernel k_u is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_self_eq_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (3): the unitary kernel has unit diagonal on unitary ansatzes."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_mul_left_unitary",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix A, p. 27: the outer fixed unitary R_{p+1} cancels in the unitary kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram_posSemidef",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (9): the unitary-kernel Gram matrix T is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_mulVec",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (9) and (A10): the unitary kernel of the inner ansatz equals v(θ')ᵀ T v(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_full_eq_mulVec",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eqs. (9) and (A10): with outer unitary R_{p+1}, the full ansatz unitary kernel equals v(θ')ᵀ T v(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_featureMap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (10): any matrix B with BᵀB = T yields the unitary-kernel feature map φ_u(θ) = Bv(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.exists_unitaryFeatureMap",
+      "claims": [
+        "c003"
+      ],
+      "note": "Eq. (10): constructs a real symmetric PSD factor B with BᵀB = T and k_u(θ, θ') = φ_u(θ')·φ_u(θ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_three_pow",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI: the state-kernel Gram matrix has rank at most 3^p."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_four_pow",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI: on an n-qubit register, the state-kernel Gram matrix has rank at most 4^n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_min",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI: combined upper bound rank S ≤ min(3^p, 4^n)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_finrank",
+      "claims": [
+        "c004"
+      ],
+      "note": "General submodule upper bound: if all feature operators lie in V, then rank S ≤ finrank ℝ V."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_stateDimBound",
+      "claims": [
+        "c004"
+      ],
+      "note": "Eq. (18) and Appendix B, Eq. (B3): proves rank S ≤ d_s^(n,p) = min(4^n, 3 d_s^(n,p-1), 4^n/2 + d_s^(n,p-1))."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realPauliCount_eq",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI, p. 17: proves ∑_{j=0}^{⌊n/2⌋} C(n, 2j) 3^{n-2j} = (4^n + 2^n)/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realPauliCount_four",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI, p. 17: evaluates the real-amplitude count to 136 at n = 4."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_real_bound",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI, p. 17: proves rank S ≤ (4^n + 2^n)/2 for real-amplitude ansatzes."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.card_unitarySupportIdx",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix C: counts the block-diagonal unital trace-preserving Pauli superoperator support as 4^(2n) - 2(4^n - 1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram_rank_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section VI, Eq. (19), and Appendix C, Eqs. (C2)–(C4): proves rank T ≤ min(4^(2n) - 2(4^n - 1), 3^p)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary_unitary",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Unitarity of the layered Pauli-rotation ansatz unitary."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCross_mat",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Matrix formula for the commutator cross-branch operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchMinus_mat",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Matrix formula for the anticommuting branch operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp_smul",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Branch operators are real-linear under scalar multiplication."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp_sum",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Branch operators commute with finite sums."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchPlus_mat",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Matrix formula for the commuting branch operator."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_add",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Conjugation distributes over Hermitian matrix addition."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_mat",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Underlying matrix formula for Hermitian conjugation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_mul",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Conjugation composes with matrix multiplication."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_one",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Conjugation by the identity matrix is the identity map."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_smul",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Conjugation is real-linear under scalar multiplication."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_sum",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Conjugation commutes with finite sums."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord_snoc",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Snoc factorization of the 3^p trigonometric feature vector."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec_apply",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Coordinate formula for flattened matrix vectorization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.inner_flatVec",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Euclidean inner product of flattened matrices equals Hilbert-Schmidt trace inner product."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.inner_sum_smul",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Bilinearity helper for inner products of weighted finite sums."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.inner_unitaryFeature",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Inner product of unitary Pauli features equals normalized squared trace overlap."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_conjTranspose",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Adjoint formula for a Pauli rotation matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_expand",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Explicit cos/sin expansion of a Pauli rotation matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_mul_conjTranspose_explicit",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Explicit U U† = I verification for a Pauli rotation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_unitary",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Pauli rotation U† U = I unitarity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pureDensity_apply",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Entry formula for the pure-state density operator |ψ⟩⟨ψ|."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_eq_smul_gram",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Explicit scaled Gram-matrix representation of S."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_symm",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Symmetry of the state-kernel feature Gram matrix S."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.sum_snoc_three",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Snoc splitting of sums over Fin (p + 1) → Fin 3."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.traceFeature_conjMat",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Unitary invariance of traceFeature under conjMat."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.traceFeature_eq_inner",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Identification of traceFeature with the real inner product on HermitianMat."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature_apply",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Entry formula for the vectorized unitary-channel Pauli feature."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Expanded trace-overlap identity for the unitary kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_re",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Real-part representation of the unitary kernel."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Algebraic linearity and composition identities for Hermitian conjugation `conjMat`, Pauli-rotation generators `pauliRot`, and the three-branch decomposition operators.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Unitarity of `pauliRot` and `ansatzUnitary`, and snoc/three-term summation identities for the tensor-product trigonometric feature coordinates `featureCoord`.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Real Hilbert-Schmidt inner-product and flat-vectorization identities (`traceFeature`, `flatVec`, `pureDensity`, and `stateFeatureGram` Gram-matrix structure).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "Vectorized Pauli-superoperator inner-product and real-part extraction helpers for the unitary kernel (`unitaryFeature`, `unitaryKernel`).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "summary": "Appendix A (p. 27, after Eq. (A15)) writes E_θ[E(θ)] = h_0 ≈ Tr{R_{p+1}† H R_{p+1} I / 2^n} = Tr{H}, and Section VIII A (p. 19) repeats E_θ[E(θ)] = Tr{H} and H' = H - Tr{H} I. The factor 1/2^n is dropped: the exact value is Tr{H}/2^n (and the centered Hamiltonian is H' = H - (Tr{H}/2^n) I). This omission does not affect the main linearity statement E(θ) = hᵀ v(θ) of Eq. (11).",
+      "source": {
+        "locator": "Appendix A, text following Eq. (A15), p. 27; Section VIII A, p. 19",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2211.01134v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "By cyclicity and linearity of trace, Tr(R_{p+1}† H R_{p+1} (I / 2^n)) = Tr(H) / 2^n for every unitary R_{p+1}. On a 1-qubit register with H = I, Tr(I (I / 2)) = 1 ≠ 2 = Tr(I)."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.mean_energy_trace_normalization_audit"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "relations": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "Pauli-rotation conjugation, Fourier feature expansion, positive-semidefinite Gram forms and feature maps for the state and unitary kernels, linearity of exact VQE energy in the feature space, and all feature-space dimension upper bounds (basic, refined recursion, real-amplitude, and unitary).",
+      "boundary": "All four scoped mathematical claims c001–c004 are fully proved under the paper's exact assumptions, including the explicit PSD square-root feature maps, unconditional energy linearity even for rank-deficient S, the refined Appendix B recursion d_s^(n,p), the real-amplitude bound (4^n+2^n)/2 (= 136 at n=4), and the Appendix C unitary-kernel bound min(4^(2n)-2(4^n-1), 3^p). Empirical Bayesian-VQE speed and MPS approximation experiments are outside the theorem scope; erratum e001 records a printed 1/2^n omission in the mean-energy offset.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState_eq_feature_sum",
+          "coverage": "full",
+          "note": "Proves the 3^p Fourier tensor-product expansion of the ansatz state."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.card_unitarySupportIdx",
+          "coverage": "partial_support",
+          "note": "Counts the unital trace-preserving Pauli superoperator support as 4^(2n) - 2(4^n - 1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_pauliRot",
+          "coverage": "full",
+          "note": "Proves the exact Eq. (B1) single Pauli-rotation conjugation identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_featureMap_inv",
+          "coverage": "full",
+          "note": "Proves E(θ) = hᵀ Q⁻¹ φ_s(θ) whenever Q is left-invertible."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_featureMap_linear",
+          "coverage": "generalization",
+          "note": "Proves E(θ) is linear in φ_s(θ) for any QᵀQ = S even without invertibility."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_feature_linear",
+          "coverage": "full",
+          "note": "Proves E(θ) = hᵀ v(θ) with explicit weights h (Eq. (11))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_pure_expectation",
+          "coverage": "partial_support",
+          "note": "Connects trace energy to the ket expectation ⟨ψ|U†HU|ψ⟩."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.exists_stateFeatureMap",
+          "coverage": "full",
+          "note": "Constructs a real symmetric PSD factor Q with QᵀQ = S."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.exists_unitaryFeatureMap",
+          "coverage": "full",
+          "note": "Constructs a real symmetric PSD factor B with BᵀB = T."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliObs_conj_sum_eq_norm_sq",
+          "coverage": "partial_support",
+          "note": "Proves the Pauli-basis Hilbert-Schmidt overlap identity for unitary channels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realPauliCount_eq",
+          "coverage": "full",
+          "note": "Proves the real-Pauli binomial sum equals (4^n + 2^n)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realPauliCount_four",
+          "coverage": "partial_support",
+          "note": "Evaluates the n = 4 real-amplitude bound to 136."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_posSemidef",
+          "coverage": "full",
+          "note": "Proves S is a positive-semidefinite Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_finrank",
+          "coverage": "partial_support",
+          "note": "Bounds rank S by the real dimension of any containing Hermitian submodule."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_four_pow",
+          "coverage": "partial_support",
+          "note": "Proves rank S ≤ 4^n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_min",
+          "coverage": "full",
+          "note": "Proves rank S ≤ min(3^p, 4^n)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_real_bound",
+          "coverage": "full",
+          "note": "Proves rank S ≤ (4^n + 2^n)/2 for real-amplitude ansatzes."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_stateDimBound",
+          "coverage": "full",
+          "note": "Proves the refined recursion rank S ≤ d_s^(n,p) of Eq. (18) / Eq. (B3)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_three_pow",
+          "coverage": "partial_support",
+          "note": "Proves rank S ≤ 3^p."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_conj_invariant",
+          "coverage": "partial_support",
+          "note": "Shows outer R_{p+1} cancels in the state kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_featureMap",
+          "coverage": "full",
+          "note": "Proves k_s(θ, θ') = φ_s(θ')·φ_s(θ) for any QᵀQ = S (Eq. (8))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_mulVec",
+          "coverage": "full",
+          "note": "Proves k_s(θ, θ') = v(θ')ᵀ S v(θ) (Eq. (7))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_pure_overlap",
+          "coverage": "full",
+          "note": "Identifies the pure-state trace overlap with |⟨ψ|U(θ')†U(θ)|ψ⟩|² (Eq. (2))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_gram_posSemidef",
+          "coverage": "full",
+          "note": "Proves k_s is a positive-semidefinite kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_self_eq_one",
+          "coverage": "full",
+          "note": "Proves unit diagonal for idempotent trace-one inputs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram_posSemidef",
+          "coverage": "full",
+          "note": "Proves T is a positive-semidefinite Gram matrix (Eq. (9))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram_rank_le",
+          "coverage": "full",
+          "note": "Proves rank T ≤ min(4^(2n) - 2(4^n - 1), 3^p) (Eq. (19), Appendix C)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_featureMap",
+          "coverage": "full",
+          "note": "Proves k_u(θ, θ') = φ_u(θ')·φ_u(θ) for any BᵀB = T (Eq. (10))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_mulVec",
+          "coverage": "full",
+          "note": "Proves k_u(θ, θ') = v(θ')ᵀ T v(θ) (Eqs. (9), (A10))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_full_eq_mulVec",
+          "coverage": "full",
+          "note": "Proves k_u = v(θ')ᵀ T v(θ) including the outer unitary R_{p+1}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_gram_posSemidef",
+          "coverage": "full",
+          "note": "Proves every finite unitary-kernel Gram matrix is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_mul_left_unitary",
+          "coverage": "partial_support",
+          "note": "Shows outer R_{p+1} cancels in the unitary kernel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_self_eq_one",
+          "coverage": "full",
+          "note": "Proves unit diagonal for unitary ansatzes."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The original theoretical claims are exact finite-dimensional trigonometric feature-space identities and rank bounds; empirical Bayesian-VQE scaling curves are outside formal theorem scope."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The scoped claims analyze abstract Pauli-rotation ansatz unitaries rather than introducing a new gate-compilation or depth-optimization theorem; MPS contraction in Section V / VIII C is an empirical approximation scheme."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper does not prove a formal shot-complexity or query-complexity theorem; quantum-circuit-execution savings over SPSA/SGD are demonstrated numerically."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "eb0537a9a21012f1b83d9ad45581bcd1f42c6b9b"
+  }
+}

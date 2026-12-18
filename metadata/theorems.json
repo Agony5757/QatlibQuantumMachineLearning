@@ -46912,6 +46912,1032 @@
     "statement": "theorem eq4_eq14_to_eq16_ry_group_and_born_normalization : ∀ {n : ℕ} (θ₁ θ₂ : ℝ) (θ : Fin n → ℝ) (σ : (Fin n → Bool) ≃ (Fin n → Bool)),\n  QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate θ₁ *\n        QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate θ₂ =\n      QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryGate (θ₁ + θ₂) ∧\n    (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp (Real.pi / 2) false = 1 / √2 ∧\n        QatlibQuantumMachineLearning.Papers.InitDistQGAN23.ryAmp (Real.pi / 2) true = 1 / √2) ∧\n      (∀ (x : Fin n → Bool), 0 ≤ QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ x) ∧\n        ∑ x, QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ x = 1 ∧\n          (QatlibQuantumMachineLearning.Papers.InitDistQGAN23.bornDist θ fun x => false) = ∏ i, Real.cos (θ i / 2) ^ 2 ∧\n            ∑ y, QatlibQuantumMachineLearning.Papers.InitDistQGAN23.relabeled θ σ y = 1",
     "statement_sha256": "a1190f4d85467a7058e845356aa19b558fa7f281df311319df6449049fdb6aac"
   },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState_eq_feature_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eqs. (A5) and (B1): the ansatz-prepared operator expands as\n`2^{-p} Σ_σ v_σ(θ) O_σ`, a product of Fourier coordinates and fixed feature operators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem ansatzState_eq_feature_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (θ : Fin p → ℝ) (ρ0 : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState P R θ ρ0 =\n    (1 / 2) ^ p •\n      ∑ σ,\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ σ •\n          QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureOps p P hP R ρ0 σ",
+    "statement_sha256": "fcaac8451f3ef6ea0c8ff104d2d1045f7e01d618f2a5f49635aabe8e7b60eb98"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary_unitary": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "The inner ansatz of Eq. (4) is unitary when every rotation is by a Hermitian involution\nand every fixed gate is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem ansatzUnitary_unitary : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ),\n  (∀ (q : Fin p), (P q).conjTranspose = P q) →\n    (∀ (q : Fin p), P q * P q = 1) →\n      ∀ (R : Fin p → Matrix d d ℂ),\n        (∀ (q : Fin p), (R q).conjTranspose * R q = 1) →\n          ∀ (θ : Fin p → ℝ),\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ).conjTranspose *\n                QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ =\n              1",
+    "statement_sha256": "8438d8777697ea44346d3bccd73aacf24b6a9372f1730f1201f96c5af04bb548"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCross_mat": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem branchCross_mat : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCross P hP A) = Complex.I • (↑A * P - P * ↑A)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem branchCross_mat : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCross P hP A) = Complex.I • (↑A * P - P * ↑A)",
+    "statement_sha256": "84f651bd8d4a654647e417d16aa36c4fcf4665ffedfc6fe4ceb30424a9420395"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchMinus_mat": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem branchMinus_mat : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchMinus P hP A) = ↑A - P * ↑A * P",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem branchMinus_mat : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchMinus P hP A) = ↑A - P * ↑A * P",
+    "statement_sha256": "e51dc6f5d4d3a70cd6364fcc4dca5adcd9eaca47eb8d96ac42ee57c27517a213"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp_smul": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem branchOp_smul : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (k : Fin 3) (c : ℝ)\n  (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k (c • A) =\n    c • QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem branchOp_smul : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (k : Fin 3) (c : ℝ)\n  (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k (c • A) =\n    c • QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k A",
+    "statement_sha256": "c6600d42682dada1fceaf3522aa41af46ca2299a17642146734287bc621f94bf"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem branchOp_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (k : Fin 3)\n  {ι : Type u_2} [inst_2 : Fintype ι] (f : ι → HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k (∑ i, f i) =\n    ∑ i, QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k (f i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem branchOp_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (k : Fin 3)\n  {ι : Type u_2} [inst_2 : Fintype ι] (f : ι → HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k (∑ i, f i) =\n    ∑ i, QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k (f i)",
+    "statement_sha256": "a306d2d5223f5fbd591f887233c860648455fe0a03c94e1667313d9420a5c88b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchPlus_mat": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem branchPlus_mat : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchPlus P hP A) = ↑A + P * ↑A * P",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem branchPlus_mat : ∀ {d : Type u_1} [inst : Fintype d] (P : Matrix d d ℂ) (hP : P.conjTranspose = P) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchPlus P hP A) = ↑A + P * ↑A * P",
+    "statement_sha256": "4f25b57a5ef08138c6d548694e6ff200e9840a23c1e913f69c12863a2c4324e0"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.card_unitarySupportIdx": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "theorem card_unitarySupportIdx : ∀ (n : ℕ),\n  Fintype.card (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitarySupportIdx n) = 4 ^ (2 * n) - 2 * (4 ^ n - 1)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem card_unitarySupportIdx : ∀ (n : ℕ),\n  Fintype.card (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitarySupportIdx n) = 4 ^ (2 * n) - 2 * (4 ^ n - 1)",
+    "statement_sha256": "b082ca83c734aef20318e6f65e19c472bf7281a8a46e646710c2f190db3a5144"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_add": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem conjMat_add : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W : Matrix d d ℂ) (A B : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (A + B) =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A +\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W B",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem conjMat_add : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W : Matrix d d ℂ) (A B : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (A + B) =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A +\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W B",
+    "statement_sha256": "f1f1450997c0df26858664a2378772a03f526dd58c9277f00700f6b20f66f67b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_mat": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem conjMat_mat : ∀ {d : Type u_1} [inst : Fintype d] (W : Matrix d d ℂ) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A) = W * ↑A * W.conjTranspose",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem conjMat_mat : ∀ {d : Type u_1} [inst : Fintype d] (W : Matrix d d ℂ) (A : HermitianMat d ℂ),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A) = W * ↑A * W.conjTranspose",
+    "statement_sha256": "c4dd79f3988a2ceb9b99b8a81e97bc7a3c97292e80e6b4ee650c4fd9bebe199e"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_mul": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Conjugation by a product is the composition of the conjugations.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem conjMat_mul : ∀ {d : Type u_1} [inst : Fintype d] (W V : Matrix d d ℂ) (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat (W * V) A =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat V A)",
+    "statement_sha256": "306880612711f8c5d1650e11b9693a8a0e5ef8c900adb20311d9b30a33d52e99"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem conjMat_one : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat 1 A = A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem conjMat_one : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat 1 A = A",
+    "statement_sha256": "03db9bd6ef55c57c309ad8b335a7d512b010078d886e200251e1f3b30f7351d3"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_pauliRot": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (B1): conjugation by a Pauli rotation splits a Hermitian operator into the\ncommuting, cross, and anticommuting branches weighted by `1`, `sin t`, `cos t`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem conjMat_pauliRot : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {P : Matrix d d ℂ} (hP : P.conjTranspose = P) (t : ℝ)\n  (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot P t) A =\n    (1 / 2) •\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchPlus P hP A +\n          Real.sin t • QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCross P hP A +\n        Real.cos t • QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchMinus P hP A)",
+    "statement_sha256": "582354d86be14841879e1b0cbf37b85244ec3e283050020cf355161152451959"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_pauliRot_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (B1) in summed form: conjugation by a Pauli rotation is the branch average.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem conjMat_pauliRot_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {P : Matrix d d ℂ} (hP : P.conjTranspose = P) (t : ℝ)\n  (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot P t) A =\n    (1 / 2) •\n      ∑ k,\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCoord k t •\n          QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchOp P hP k A",
+    "statement_sha256": "84c500939e5183e783290f326b7fecdda4c82ff5d981e2ab24858674328ad12e"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_smul": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem conjMat_smul : ∀ {d : Type u_1} [inst : Fintype d] (W : Matrix d d ℂ) (c : ℝ) (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (c • A) =\n    c • QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem conjMat_smul : ∀ {d : Type u_1} [inst : Fintype d] (W : Matrix d d ℂ) (c : ℝ) (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (c • A) =\n    c • QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A",
+    "statement_sha256": "757c090af64952da514567565089c39a488db6755e828d2e98f53f6c5937e691"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem conjMat_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W : Matrix d d ℂ) {ι : Type u_2} [inst_2 : Fintype ι]\n  (f : ι → HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (∑ i, f i) =\n    ∑ i, QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (f i)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem conjMat_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (W : Matrix d d ℂ) {ι : Type u_2} [inst_2 : Fintype ι]\n  (f : ι → HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (∑ i, f i) =\n    ∑ i, QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W (f i)",
+    "statement_sha256": "5c3c97bf14ec281488c9e9456ea71fd6e9bd5adcb5e7d39e9a23d46d0617da81"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_featureMap_inv": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Section III B: when `Q` is left-invertible (`Qinv * Q = 1`), the exact VQE energy satisfies\n`E(θ) = hᵀ Q⁻¹ φ_s(θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem energy_eq_featureMap_inv : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} {ι : Type u_2} [inst_2 : Fintype ι]\n  (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ)\n  (ρ0 H : HermitianMat d ℂ) (Rlast : Matrix d d ℂ) (Q : Matrix ι (Fin p → Fin 3) ℝ) (Qinv : Matrix (Fin p → Fin 3) ι ℝ),\n  Qinv * Q = 1 →\n    ∀ (θ : Fin p → ℝ),\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature H\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat Rlast\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState P R θ ρ0)) =\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energyWeights H Rlast P hP R ρ0 ⬝ᵥ\n          Qinv.mulVec (Q.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ))",
+    "statement_sha256": "67c8e0846c226fed0daa96fffff25f92e2e65f2d20e7507a6c0071e2efb5c797"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_featureMap_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Section III B: even when `S` is rank-deficient and `Q` is not invertible, for any factor `Q`\nwith `Qᵀ Q = S` the exact VQE energy `E(θ)` is a linear functional of `φ_s(θ) = Q v(θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem energy_eq_featureMap_linear : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} {ι : Type u_2} [inst_2 : Fintype ι]\n  (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ)\n  (ρ0 H : HermitianMat d ℂ) (Rlast : Matrix d d ℂ) (Q : Matrix ι (Fin p → Fin 3) ℝ),\n  Q.transpose * Q = QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 →\n    ∃ w,\n      ∀ (θ : Fin p → ℝ),\n        QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature H\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat Rlast\n              (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState P R θ ρ0)) =\n          w ⬝ᵥ Q.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "fe07894ff095fe81e8e4306b4927e37f1bbdc4a812a3f65a12af0deaa13fd9c4"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_feature_linear": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (11): the exact energy `Tr(H ρ(θ))` is linear in the state-kernel feature coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem energy_eq_feature_linear : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (ρ0 H : HermitianMat d ℂ)\n  (Rlast : Matrix d d ℂ) (θ : Fin p → ℝ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature H\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat Rlast\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState P R θ ρ0)) =\n    ∑ σ,\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energyWeights H Rlast P hP R ρ0 σ *\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ σ",
+    "statement_sha256": "ae0f5cb451de8af09e085086d81f1ac13da1d40dc9730dc8599756a02b693376"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.energy_eq_pure_expectation": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (1): for a pure initial state `ρ0 = |ψ⟩⟨ψ|`, the trace energy `Tr(H U ρ0 U†)` equals the\nket expectation value `Re ⟨U ψ| H |U ψ⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem energy_eq_pure_expectation : ∀ {d : Type u_1} [inst : Fintype d] (H : HermitianMat d ℂ) (U : Matrix d d ℂ) (ψ : d → ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature H\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat U\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pureDensity ψ)) =\n    (star (U.mulVec ψ) ⬝ᵥ (↑H).mulVec (U.mulVec ψ)).re",
+    "statement_sha256": "a21e4e840690395e1e2e632f987a2d695d2b588175c599bcb8c734e238ff85db"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.exists_stateFeatureMap": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (8): because `S` is real symmetric positive semidefinite, a square matrix factor `Q` with\n`Qᵀ Q = S` and feature map `φ_s(θ) = Q v(θ)` always exists.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem exists_stateFeatureMap : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ),\n  ∃ Q,\n    Q.transpose * Q = QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 ∧\n      ∀ (θ θ' : Fin p → ℝ),\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ' =\n          Q.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ') ⬝ᵥ\n            Q.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "0cf7b3ae46a2a5a5dec3a023f41d14a3b4df28b487ed4bc486a4b5e746f94803"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.exists_unitaryFeatureMap": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Eq. (10): because `T` is real symmetric positive semidefinite, a square matrix factor\n`B` with `Bᵀ B = T` and feature map `φ_u(θ) = B v(θ)` always exists.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem exists_unitaryFeatureMap : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  ∃ B,\n    B.transpose * B = QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram P hP R ∧\n      ∀ (θ θ' : Fin p → ℝ),\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ')\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ) =\n          B.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ') ⬝ᵥ\n            B.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "22fc3bea666e41d703656961ac0ec2992ad3eaa3e802fad9a2714b9ce4c773d1"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord_snoc": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem featureCoord_snoc : ∀ {p : ℕ} (θ : Fin (p + 1) → ℝ) (σ : Fin p → Fin 3) (k : Fin 3),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ (Fin.snoc σ k) =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord (fun q => θ q.castSucc) σ *\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCoord k (θ (Fin.last p))",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem featureCoord_snoc : ∀ {p : ℕ} (θ : Fin (p + 1) → ℝ) (σ : Fin p → Fin 3) (k : Fin 3),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ (Fin.snoc σ k) =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord (fun q => θ q.castSucc) σ *\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.branchCoord k (θ (Fin.last p))",
+    "statement_sha256": "c4436f36c3154963569b851dfedebdd3950a861d22e50e7d645d3e6743137522"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec_apply": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem flatVec_apply : ∀ {d : Type u_1} (A : Matrix d d ℂ) (p : d × d),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec A).ofLp p = A p.2 p.1",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem flatVec_apply : ∀ {d : Type u_1} (A : Matrix d d ℂ) (p : d × d),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec A).ofLp p = A p.2 p.1",
+    "statement_sha256": "3a29f205e811f43a85e1b607ca521ca37e958f6ec04d1b320cc293f9eee86d7a"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.inner_flatVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem inner_flatVec : ∀ {d : Type u_1} [inst : Fintype d] (A B : Matrix d d ℂ),\n  inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec A)\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec B) =\n    (A.conjTranspose * B).trace",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem inner_flatVec : ∀ {d : Type u_1} [inst : Fintype d] (A B : Matrix d d ℂ),\n  inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec A)\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec B) =\n    (A.conjTranspose * B).trace",
+    "statement_sha256": "e0f7b37fdd482d282a9d209a30491bbc3353d1d77b2800d88799a62bfe63c8ca"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.inner_sum_smul": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem inner_sum_smul : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] {l : Type u_3} [inst_2 : Fintype l]\n  (a b : l → ℂ) (ψ : l → E),\n  inner ℂ (∑ i, a i • ψ i) (∑ j, b j • ψ j) = ∑ j, ∑ i, b j * star (a i) * inner ℂ (ψ i) (ψ j)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem inner_sum_smul : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] {l : Type u_3} [inst_2 : Fintype l]\n  (a b : l → ℂ) (ψ : l → E),\n  inner ℂ (∑ i, a i • ψ i) (∑ j, b j • ψ j) = ∑ j, ∑ i, b j * star (a i) * inner ℂ (ψ i) (ψ j)",
+    "statement_sha256": "c5e92d5b1f3beedeadb7e12e873fe4e56ff3e3d0108086cea5ac8c732967bcf5"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.inner_unitaryFeature": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem inner_unitaryFeature : ∀ {d : Type u_1} [inst : Fintype d] (U V : Matrix d d ℂ),\n  inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature U)\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature V) =\n    inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U)\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec V) *\n      star\n        (inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U)\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec V))",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem inner_unitaryFeature : ∀ {d : Type u_1} [inst : Fintype d] (U V : Matrix d d ℂ),\n  inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature U)\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature V) =\n    inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U)\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec V) *\n      star\n        (inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U)\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec V))",
+    "statement_sha256": "fb4ca7ff2aae6e79a8104a785736a0c432d5499d72a6ab1d6b81c46cfac4dc83"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.mean_energy_trace_normalization_audit": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Appendix A, p. 27, and Section VIII A, p. 19: `Tr(R† H R (I / 2^n)) = Tr(H) / 2^n`,\nand at `n = 1, H = I` this equals `1 ≠ 2 = Tr(I)`, witnessing the omitted `1 / 2^n`\nfactor in the printed equations `Tr(R† H R I / 2^n) = Tr(H)` and `H' = H - Tr(H) I`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem mean_energy_trace_normalization_audit : ∀ {n : ℕ} (H : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  {Rlast : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  Rlast * Rlast.conjTranspose = 1 →\n    (Rlast.conjTranspose * H * Rlast * (1 / 2) ^ n • 1).trace = H.trace / 2 ^ n ∧\n      (1 * (1 / 2) ^ 1 • 1).trace ≠ Matrix.trace 1",
+    "statement_sha256": "44eaaac0a1955020958526dadb4bb04ab57e8a9a5fee51b4c33f09de8b4c4c1a"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliObs_conj_sum_eq_norm_sq": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Pauli-basis completeness yields the Hilbert-Schmidt overlap identity\n`2⁻ⁿ ∑_a Tr((V P_a V†)(U P_a U†)) = |Tr(V† U)|²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem pauliObs_conj_sum_eq_norm_sq : ∀ {n : ℕ} (U V : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (1 / 2) ^ n *\n      ∑ a,\n        QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat V\n            (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a))\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat U\n            (QatlibQuantumMachineLearning.Papers.TraceQKernel23.pauliObs a)) =\n    ‖(V.conjTranspose * U).trace‖ ^ 2",
+    "statement_sha256": "53d85821fde6125b97d0d71b61bb62aafddc10090539006f8e774a4aeae52e64"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_conjTranspose": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem pauliRot_conjTranspose : ∀ {d : Type u_1} [inst : DecidableEq d] {P : Matrix d d ℂ},\n  P.conjTranspose = P →\n    ∀ (t : ℝ),\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot P t).conjTranspose =\n        ↑(Real.cos (t / 2)) • 1 + Complex.I • ↑(Real.sin (t / 2)) • P",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem pauliRot_conjTranspose : ∀ {d : Type u_1} [inst : DecidableEq d] {P : Matrix d d ℂ},\n  P.conjTranspose = P →\n    ∀ (t : ℝ),\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot P t).conjTranspose =\n        ↑(Real.cos (t / 2)) • 1 + Complex.I • ↑(Real.sin (t / 2)) • P",
+    "statement_sha256": "0cd2f0849ad163ec04c92fba746c159f3edc6497a3c78e683a8ec4bcf7c37bf7"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_expand": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem pauliRot_expand : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (c s : ℂ) (P M : Matrix d d ℂ),\n  (c • 1 - Complex.I • s • P) * M * (c • 1 + Complex.I • s • P) =\n    (c * c) • M + (Complex.I * c * s) • (M * P - P * M) + (s * s) • (P * M * P)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem pauliRot_expand : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (c s : ℂ) (P M : Matrix d d ℂ),\n  (c • 1 - Complex.I • s • P) * M * (c • 1 + Complex.I • s • P) =\n    (c * c) • M + (Complex.I * c * s) • (M * P - P * M) + (s * s) • (P * M * P)",
+    "statement_sha256": "6d07622e2baf6fc448ba2132d375ce8e75c7c5035864f0d10a80782cc294666f"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_mul_conjTranspose_explicit": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem pauliRot_mul_conjTranspose_explicit : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (c s : ℂ) (P : Matrix d d ℂ),\n  (c • 1 + Complex.I • s • P) * (c • 1 - Complex.I • s • P) = (c * c) • 1 + (s * s) • (P * P)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem pauliRot_mul_conjTranspose_explicit : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] (c s : ℂ) (P : Matrix d d ℂ),\n  (c • 1 + Complex.I • s • P) * (c • 1 - Complex.I • s • P) = (c * c) • 1 + (s * s) • (P * P)",
+    "statement_sha256": "43cc0d4fbe7a5ca3872a9692a1938386b38f088dc7457a37c8e97775dd9e1c4b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot_unitary": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "A Pauli rotation by a Hermitian involution is unitary.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem pauliRot_unitary : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {P : Matrix d d ℂ},\n  P.conjTranspose = P →\n    P * P = 1 →\n      ∀ (t : ℝ),\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot P t).conjTranspose *\n            QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pauliRot P t =\n          1",
+    "statement_sha256": "b02f4b014d09994b5a554c1b80de00ee6e040a46df2d06bc3c2f049d402f53d3"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pureDensity_apply": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem pureDensity_apply : ∀ {d : Type u_1} (ψ : d → ℂ) (i j : d),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pureDensity ψ) i j = ψ i * star (ψ j)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem pureDensity_apply : ∀ {d : Type u_1} (ψ : d → ℂ) (i j : d),\n  ↑(QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pureDensity ψ) i j = ψ i * star (ψ j)",
+    "statement_sha256": "2c444aaa0faba758721b4398506e9807b241a4a74ea395a159b7774b75b66193"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realPauliCount_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "The count of `n`-qubit Pauli strings with an even number of `Y` factors equals\n`∑_{j=0}^{⌊n/2⌋} C(n, 2j) 3^{n - 2j} = (4^n + 2^n) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem realPauliCount_eq : ∀ (n : ℕ), ∑ j ∈ Finset.range (n / 2 + 1), n.choose (2 * j) * 3 ^ (n - 2 * j) = (4 ^ n + 2 ^ n) / 2",
+    "statement_sha256": "8e8cc7e578d0287b0a34edc1f318cc03fe0dca2792a2bda57bc992577d243212"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realPauliCount_four": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Section VI, p. 17: for `n = 4` qubits, the real-amplitude upper bound is `136`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem realPauliCount_four : ∑ j ∈ Finset.range (4 / 2 + 1), Nat.choose 4 (2 * j) * 3 ^ (4 - 2 * j) = 136",
+    "statement_sha256": "20971157f72afa857a1219acbc2f78c0f83b05502a890a612a4556a14ad0825b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_eq_smul_gram": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem stateFeatureGram_eq_smul_gram : ∀ {d : Type u_1} [inst : Fintype d] {p : ℕ} (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 =\n    (1 / 2) ^ (2 * p) • Matrix.gram ℝ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureOps p P hP R ρ0)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_eq_smul_gram : ∀ {d : Type u_1} [inst : Fintype d] {p : ℕ} (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 =\n    (1 / 2) ^ (2 * p) • Matrix.gram ℝ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureOps p P hP R ρ0)",
+    "statement_sha256": "be3eb310195548ad7624a15d12130be9454a1c16bc3518e6a581207c76cf5bcb"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (7): `S` is a positive-semidefinite Gram matrix of Hermitian operators.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_posSemidef : ∀ {d : Type u_1} [inst : Fintype d] {p : ℕ} (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).PosSemidef",
+    "statement_sha256": "633e7eb45698d7df8350e5d1ccf22f55316a3b5ffc77433715d52c158ab2d452"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_finrank": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "If every feature operator `featureOps p P hP R ρ0 σ` belongs to a real submodule `V`,\nthen the state-kernel Gram matrix `S` has rank at most `Module.finrank ℝ V`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_rank_le_finrank : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ)\n  (V : Submodule ℝ (HermitianMat d ℂ)),\n  (∀ (σ : Fin p → Fin 3), QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureOps p P hP R ρ0 σ ∈ V) →\n    (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).rank ≤ Module.finrank ℝ ↥V",
+    "statement_sha256": "6a7502bc6968f546ed71e6a3deda01af18e7689f4b03ab68037329b56e9f6aa8"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_four_pow": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Section VI and the Pauli expansion of the trace pairing: on an `n`-qubit register the\nstate-kernel feature space has dimension at most `4^n`, the number of Hermitian coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_rank_le_four_pow : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (ρ0 : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).rank ≤ 4 ^ n",
+    "statement_sha256": "2604fbbb418aef9e5042993d88d8d12a4f6a9b018cab682ff8d8ea76b24516e2"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_min": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Basic Section VI bound: `rank S ≤ min(3^p, 4^n)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_rank_le_min : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (ρ0 : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).rank ≤ min (3 ^ p) (4 ^ n)",
+    "statement_sha256": "38a8c3292d12515b70b056639b9b9f6ba35fabb6fce6e723a191a368b6e31aa9"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_real_bound": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Section VI, p. 17: for a real-amplitude ansatz (real initial state `ρ0`, real fixed\nunitaries `R_q`, and purely imaginary Hermitian generators `P_q` such as `R_Y` rotations),\nthe state-kernel feature-space dimension is bounded by `(4^n + 2^n) / 2`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_rank_le_real_bound : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q),\n  (∀ (q : Fin p) (x y : Qatlib.Foundations.PureStateMath.Reg n), (P q x y).re = 0) →\n    ∀ (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      (∀ (q : Fin p) (x y : Qatlib.Foundations.PureStateMath.Reg n), (R q x y).im = 0) →\n        ∀ {ρ0 : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n          ρ0 ∈ QatlibQuantumMachineLearning.Papers.KernSurrVQE23.realHermitianSubmodule n →\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).rank ≤ (4 ^ n + 2 ^ n) / 2",
+    "statement_sha256": "5d3aebd190a645f0742fc6dc0e5ed2ebd107fa308fa4735baa3496049039ff9e"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_stateDimBound": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Section VI, Eq. (18), and Appendix B, Eq. (B3): for an `n`-qubit ansatz with `p`\nparameterized Pauli rotations `P_q = pauliWord (w q)`, the rank of the state-kernel Gram\nmatrix satisfies the refined recursion upper bound `d_s^{(n, p)}`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_rank_le_stateDimBound : ∀ {n p : ℕ} (w : Fin p → Fin n → Fin 4)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (ρ0 : HermitianMat (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram\n        (fun q => Qatlib.Concepts.PauliClifford.PauliBasis.pauliWord (w q)) ⋯ R ρ0).rank ≤\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateDimBound n p",
+    "statement_sha256": "5fa1c691806a5541c31954fbd5a8dbe20a6d347d278c9b2bf2ded508acd83388"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_rank_le_three_pow": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Section VI: the state-kernel feature space has dimension at most `3^p`, the number of\nFourier coordinates.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_rank_le_three_pow : ∀ {d : Type u_1} [inst : Fintype d] {p : ℕ} (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).rank ≤ 3 ^ p",
+    "statement_sha256": "6ceca8ea74a1f753a47ffcb346e69069aee800b0e19d9fcf8fa0718bb009b17d"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram_symm": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem stateFeatureGram_symm : ∀ {d : Type u_1} [inst : Fintype d] {p : ℕ} (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ) (σ τ : Fin p → Fin 3),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 σ τ =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 τ σ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem stateFeatureGram_symm : ∀ {d : Type u_1} [inst : Fintype d] {p : ℕ} (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ) (σ τ : Fin p → Fin 3),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 σ τ =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 τ σ",
+    "statement_sha256": "dde7f2be1ede4d8b3f5cf997dcd6de847c6aadd887e5287b1e2a791bbd2fe2eb"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_conj_invariant": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "The outer fixed unitary `R_{p+1}` cancels in the state kernel, matching Appendix A, p. 26.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_conj_invariant : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P R : Fin p → Matrix d d ℂ)\n  (ρ0 : HermitianMat d ℂ) {Rlast : Matrix d d ℂ},\n  Rlast.conjTranspose * Rlast = 1 →\n    ∀ (θ θ' : Fin p → ℝ),\n      QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat Rlast\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState P R θ' ρ0))\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat Rlast\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzState P R θ ρ0)) =\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ'",
+    "statement_sha256": "29b1422ac5b4d313c0ad17ad1788a39db107de1b4e950e6fce44821cc9a3e32b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_featureMap": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (8): any matrix factor `Q` satisfying `Qᵀ Q = S` gives an explicit state-kernel feature\nmap `φ_s(θ) = Q v(θ)` whose Euclidean inner product reproduces `k_s(θ, θ')`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_eq_featureMap : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} {ι : Type u_2} [inst_2 : Fintype ι]\n  (P : Fin p → Matrix d d ℂ) (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ)\n  (ρ0 : HermitianMat d ℂ) (Q : Matrix ι (Fin p → Fin 3) ℝ),\n  Q.transpose * Q = QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 →\n    ∀ (θ θ' : Fin p → ℝ),\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ' =\n        Q.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ') ⬝ᵥ\n          Q.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "4761cd633790d6b9e2b9cc8216154e3b1619f3192c5b546f27c97db2502c722f"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_mulVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (7): the state kernel is the Gram form `v(θ')ᵀ S v(θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_eq_mulVec : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ) (θ θ' : Fin p → ℝ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ' =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ' ⬝ᵥ\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0).mulVec\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "f9440e51b82e29c5bf736223f3d558954d55fe5691e5b4a71b4f282df350a779"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_pure_overlap": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (2): for a pure initial state `ρ0 = |ψ⟩⟨ψ|`, the state kernel equals the squared state\noverlap `|⟨ψ|U(θ')†U(θ)|ψ⟩|²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_eq_pure_overlap : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P R : Fin p → Matrix d d ℂ) (ψ : d → ℂ)\n  (θ θ' : Fin p → ℝ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.pureDensity ψ) θ θ' =\n    ‖star ((QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ').mulVec ψ) ⬝ᵥ\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ).mulVec ψ‖ ^\n      2",
+    "statement_sha256": "c6085e554fad282b884396a7e9295ea9c107d0aaed849dca542ad6cc4833c0a8"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_eq_sum": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem stateKernel_eq_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ) (θ θ' : Fin p → ℝ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ' =\n    ∑ σ,\n      ∑ τ,\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ' σ *\n            QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 σ τ *\n          QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ τ",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_eq_sum : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q) (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ) (θ θ' : Fin p → ℝ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ' =\n    ∑ σ,\n      ∑ τ,\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ' σ *\n            QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateFeatureGram P hP R ρ0 σ τ *\n          QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ τ",
+    "statement_sha256": "1008999fb9d7f62197bbb3ca9b0aa4bebc60add409e748a4384fef47355115c4"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_gram_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Every finite Gram matrix of the state kernel is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_gram_posSemidef : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ),\n  (∀ (q : Fin p), (P q).conjTranspose = P q) →\n    ∀ (R : Fin p → Matrix d d ℂ) (ρ0 : HermitianMat d ℂ) {l : Type u_2} [Fintype l] (pts : l → Fin p → ℝ),\n      (Matrix.of fun i j =>\n          QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 (pts i) (pts j)).PosSemidef",
+    "statement_sha256": "10f501b3072691edb0c144460f784c3339b7b7ea2cc043d10d51159b4d8a5b53"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel_self_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "On an idempotent trace-one input the state kernel has unit diagonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem stateKernel_self_eq_one : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {p : ℕ} (P : Fin p → Matrix d d ℂ),\n  (∀ (q : Fin p), (P q).conjTranspose = P q) →\n    (∀ (q : Fin p), P q * P q = 1) →\n      ∀ (R : Fin p → Matrix d d ℂ),\n        (∀ (q : Fin p), (R q).conjTranspose * R q = 1) →\n          ∀ (θ : Fin p → ℝ) {ρ0 : HermitianMat d ℂ},\n            ↑ρ0 * ↑ρ0 = ↑ρ0 →\n              (↑ρ0).trace = 1 → QatlibQuantumMachineLearning.Papers.KernSurrVQE23.stateKernel P R ρ0 θ θ = 1",
+    "statement_sha256": "37020e788f6a778999d00e6d4179f0ff94e8ba0a944d7510fdbcdcbb15e53154"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.sum_snoc_three": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem sum_snoc_three : ∀ {p : ℕ} {M : Type u_2} [inst : AddCommMonoid M] (f : (Fin (p + 1) → Fin 3) → M), ∑ σ, f σ = ∑ σ, ∑ k, f (Fin.snoc σ k)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem sum_snoc_three : ∀ {p : ℕ} {M : Type u_2} [inst : AddCommMonoid M] (f : (Fin (p + 1) → Fin 3) → M), ∑ σ, f σ = ∑ σ, ∑ k, f (Fin.snoc σ k)",
+    "statement_sha256": "2217ae1aa50931dbda40303d24763d05c66977c2abfb85c8db64aaaf186931b4"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.traceFeature_conjMat": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Cyclic invariance of the trace pairing under unitary conjugation.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem traceFeature_conjMat : ∀ {d : Type u_1} [inst : Fintype d] (H : HermitianMat d ℂ) (W : Matrix d d ℂ) (A : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature H\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W A) =\n    QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.conjMat W.conjTranspose H) A",
+    "statement_sha256": "9c43b5dfc8ff45550bf9beee5a8eb6ee56609917345f3e9eac03666a2b5d5f83"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.traceFeature_eq_inner": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem traceFeature_eq_inner : ∀ {d : Type u_1} [inst : Fintype d] (A B : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature A B = inner ℝ A B",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s003"
+      }
+    ],
+    "statement": "theorem traceFeature_eq_inner : ∀ {d : Type u_1} [inst : Fintype d] (A B : HermitianMat d ℂ),\n  QatlibQuantumMachineLearning.Papers.TraceQKernel23.traceFeature A B = inner ℝ A B",
+    "statement_sha256": "8806284bda7d219902e2a2db0ddf90561c06b5fbcc2fb160ad3ac9fac92e9c57"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Eq. (9): `T` is a positive-semidefinite Gram matrix.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryFeatureGram_posSemidef : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram P hP R).PosSemidef",
+    "statement_sha256": "0930bbee458df0e9dc260970e890f2707c12756952b402fdcc336320eaa7b4f9"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram_rank_le": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Section VI, Eq. (19), and Appendix C, Eqs. (C2)–(C4): the unitary-kernel feature space\ndimension is bounded by `min(4^(2n) - 2(4^n - 1), 3^p)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryFeatureGram_rank_le : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q),\n  (∀ (q : Fin p), P q * P q = 1) →\n    ∀ (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ),\n      (∀ (q : Fin p), (R q).conjTranspose * R q = 1) →\n        (∀ (q : Fin p), R q * (R q).conjTranspose = 1) →\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram P hP R).rank ≤\n            min (4 ^ (2 * n) - 2 * (4 ^ n - 1)) (3 ^ p)",
+    "statement_sha256": "60cd1bcc4c0f196b013c712658fd135bd6d995eaf3bc88a943617abd8b5b3082"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature_apply": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem unitaryFeature_apply : ∀ {d : Type u_1} (U : Matrix d d ℂ) (p : (d × d) × d × d),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature U).ofLp p =\n    (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U).ofLp p.1 *\n      star ((QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U).ofLp p.2)",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem unitaryFeature_apply : ∀ {d : Type u_1} (U : Matrix d d ℂ) (p : (d × d) × d × d),\n  (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature U).ofLp p =\n    (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U).ofLp p.1 *\n      star ((QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U).ofLp p.2)",
+    "statement_sha256": "87c6531038bda7b2b0733139b65bcda15be16114444052441643e7ee056fa433"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem unitaryKernel_eq : ∀ {d : Type u_1} [inst : Fintype d] (U V : Matrix d d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel U V =\n    ‖inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U)\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec V)‖ ^\n        2 /\n      ↑(Fintype.card d) ^ 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem unitaryKernel_eq : ∀ {d : Type u_1} [inst : Fintype d] (U V : Matrix d d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel U V =\n    ‖inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec U)\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.flatVec V)‖ ^\n        2 /\n      ↑(Fintype.card d) ^ 2",
+    "statement_sha256": "16321dba4065f9493947aaf79badb4c491f347ee6a95109fcae45b532b787842"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_featureMap": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Eq. (10): any matrix factor `B` satisfying `Bᵀ B = T` gives a unitary-kernel feature\nmap `φ_u(θ) = B v(θ)` reproducing `k_u(θ, θ')`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryKernel_eq_featureMap : ∀ {n p : ℕ} {ι : Type u_1} [inst : Fintype ι]\n  (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (B : Matrix ι (Fin p → Fin 3) ℝ),\n  B.transpose * B = QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram P hP R →\n    ∀ (θ θ' : Fin p → ℝ),\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ')\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ) =\n        B.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ') ⬝ᵥ\n          B.mulVec (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "bca5684cef3c0bd44c17b45061892e48949de939afc37ca970bb3185a2f43930"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_mulVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Eqs. (9) and (A10): the unitary kernel of the Pauli-rotation ansatz equals the quadratic\nGram form `v(θ')ᵀ T v(θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryKernel_eq_mulVec : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (θ θ' : Fin p → ℝ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ')\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ) =\n    QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ' ⬝ᵥ\n      (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram P hP R).mulVec\n        (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "8eaefce453e9d6cd61b4c1149e58c71c16a2098a79c4f33d59f7e49a7b68e5bb"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_eq_re": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "theorem unitaryKernel_eq_re : ∀ {d : Type u_1} [inst : Fintype d] (U V : Matrix d d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel U V =\n    (inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature U)\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature V)).re /\n      ↑(Fintype.card d) ^ 2",
+    "note_source": "formal_statement",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "KernSurrVQE23",
+        "supplemental": "s004"
+      }
+    ],
+    "statement": "theorem unitaryKernel_eq_re : ∀ {d : Type u_1} [inst : Fintype d] (U V : Matrix d d ℂ),\n  QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel U V =\n    (inner ℂ (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature U)\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeature V)).re /\n      ↑(Fintype.card d) ^ 2",
+    "statement_sha256": "c0f85252bfca279830bf5170bfbf02ecd69589e5fd16755a699c29149bff0249"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_full_eq_mulVec": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Eqs. (9)–(10): with an outer fixed unitary `R_{p+1}`, the full ansatz unitary kernel\nstill equals `v(θ')ᵀ T v(θ)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryKernel_full_eq_mulVec : ∀ {n p : ℕ} (P : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  (hP : ∀ (q : Fin p), (P q).conjTranspose = P q)\n  (R : Fin p → Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ)\n  {Rlast : Matrix (Qatlib.Foundations.PureStateMath.Reg n) (Qatlib.Foundations.PureStateMath.Reg n) ℂ},\n  Rlast.conjTranspose * Rlast = 1 →\n    ∀ (θ θ' : Fin p → ℝ),\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel\n          (Rlast * QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ')\n          (Rlast * QatlibQuantumMachineLearning.Papers.KernSurrVQE23.ansatzUnitary p P R θ) =\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ' ⬝ᵥ\n          (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryFeatureGram P hP R).mulVec\n            (QatlibQuantumMachineLearning.Papers.KernSurrVQE23.featureCoord θ)",
+    "statement_sha256": "04cfffb03b999f6c0c101c598d88ad9416165a3f023dcb2dfb8f53f4bd5b106b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_gram_posSemidef": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "Eq. (3): every finite Gram matrix of the unitary kernel is positive semidefinite.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryKernel_gram_posSemidef : ∀ {d : Type u_1} [inst : Fintype d] {l : Type u_2} [Fintype l] (U : l → Matrix d d ℂ),\n  (Matrix.of fun i j => QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel (U i) (U j)).PosSemidef",
+    "statement_sha256": "908deff5cfbc40d5895d228487d3620ce3ef514b0ba558003a3b4a7ea443c85b"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_mul_left_unitary": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/UnitaryAndDimensionBounds.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.UnitaryAndDimensionBounds",
+    "note": "Left multiplication by a fixed unitary `R_{p+1}` cancels in the unitary kernel.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryKernel_mul_left_unitary : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {Rlast : Matrix d d ℂ},\n  Rlast.conjTranspose * Rlast = 1 →\n    ∀ (U V : Matrix d d ℂ),\n      QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel (Rlast * V) (Rlast * U) =\n        QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel V U",
+    "statement_sha256": "cfc9f949323ae9e51a5029490ebab557570e1445e054e16df087e0eb1ca644c5"
+  },
+  "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel_self_eq_one": {
+    "file": "QatlibQuantumMachineLearning/Papers/KernSurrVQE23/FeatureSpace.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.KernSurrVQE23.FeatureSpace",
+    "note": "A unitary ansatz has unit unitary-kernel diagonal.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "KernSurrVQE23"
+      }
+    ],
+    "statement": "theorem unitaryKernel_self_eq_one : ∀ {d : Type u_1} [inst : Fintype d] [inst_1 : DecidableEq d] {U : Matrix d d ℂ},\n  U ∈ 𝐔[d] → 0 < Fintype.card d → QatlibQuantumMachineLearning.Papers.KernSurrVQE23.unitaryKernel U U = 1",
+    "statement_sha256": "23569fa3deb44c824225cb65c792cf2ebd72210d1e7195211ffc07e7b416b7f0"
+  },
   "QatlibQuantumMachineLearning.Papers.KernelAccuracy.axis_hit_probability_eq": {
     "file": "QatlibQuantumMachineLearning/Papers/KernelAccuracy/QuantileCoverage.lean",
     "module": "QatlibQuantumMachineLearning.Papers.KernelAccuracy.QuantileCoverage",

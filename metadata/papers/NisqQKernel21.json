@@ -1,0 +1,631 @@
+{
+  "id": "NisqQKernel21",
+  "title": "Towards understanding the power of quantum kernels in the NISQ era",
+  "authors": [
+    "Xinbiao Wang",
+    "Yuxuan Du",
+    "Yong Luo",
+    "Dacheng Tao"
+  ],
+  "year": "2021",
+  "venue": "arXiv:2103.16774v2",
+  "arxiv_id": "2103.16774",
+  "doi": "10.48550/arXiv.2103.16774",
+  "cite_key": "NisqQKernel21",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2103.16774v2",
+    "version": "v2",
+    "sha256": "e032e21c3d56dc4982800a846966864aec41a350a50a8c114580bf02b8b315f2"
+  },
+  "summary": "Analyzes how depolarizing circuit noise and finite-shot measurement error degrade the generalization performance of NISQ quantum kernels and evaluates spectral PSD calibration methods for indefinite noisy Gram matrices. This development proves the noiseless PSD fidelity kernel properties, Lemma 2 circuit-depth depolarization compression p = 1 - (1 - p̃)^{L_Q}, exact depolarized entry bias p|W_ij - 1/2^N| <= p(1 - 1/2^N), and repaired two-sided Lemma 5 concentration (c001, Grade B due to confirmed erratum e001); proves repaired strict-contraction Lemma 6 inverse perturbation, repaired Lemma 4 inverse concentration on repairedC2 > 0, Theorem 1 quadratic-form perturbation, and asymptotic shot/noise regimes m = C n^3 -> 0, m = n -> infty, and noise ceiling (c002, Grade B due to confirmed errata e002 and e004); proves RKHS dual-norm attainment, two-sided empirical Rademacher saturation with universal 1/sqrt(3) lower bound and exact 1/sqrt(2) at n = 2, and Appendix D.2 noisy inverse-error saturation lower bound and n^{1/4}/sqrt(c2) ratio (c003, Grade B for universal 1/sqrt(3) vs Haagerup 1/sqrt(2)); and proves Lemma 7 clipping and nearest-PSD optimality, Lemma 8 flipping Frobenius and Eq. (6) inverse Frobenius improvements, PSD validity of spectrum shifting, and geometry vs. inverse-error separation (c004, Grade B due to confirmed erratum e003 refuting Lemma 9 Eq. (68) and Lemma 1 Eq. (7) for spectrum shifting).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 2, Eqs. (1)-(3), pp. 2-3; Appendix C.1, Lemma 2, Eq. (14), pp. 12-13; Appendix C.4, Lemma 5, Eqs. (32), (38)-(45), pp. 15-17",
+      "statement": "The ideal N-qubit quantum fidelity kernel W_ij = Tr(ρ_i ρ_j) lies in [0, 1], has unit diagonal on pure states, and yields PSD Gram matrices (Section 2, Eq. (1)). Applying an N-qubit depolarizing channel with per-layer rate p̃ after each of L_Q unitary layers commutes with unitary conjugation and compresses to a single depolarizing channel with effective rate p = 1 - (1 - p̃)^{L_Q} (Lemma 2, Eq. (14)). Under depolarization and m independent measurement shots, the noisy kernel entries concentrate around the ideal kernel W_ij with depolarized bias |W_ij - W̃_ij| = p|W_ij - 1/2^N| <= p(1 - 1/2^N) and two-sided Hoeffding tail 2 exp(-δ^2 m / 2) (repaired Lemma 5).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 2, Theorem 1, Eqs. (4)-(5), pp. 3-4; Appendix C.2, Lemma 3, Eqs. (15)-(21), pp. 13-14; Appendix C.3, Lemma 4, Eqs. (22)-(31), pp. 14-15; Appendix C.5, Lemma 6, Eqs. (46)-(48), p. 18",
+      "statement": "For invertible ideal kernel matrix W and noisy estimate Ŵ satisfying strict contraction ‖W^{-1}(Ŵ - W)‖_2 < 1, Ŵ is automatically nonsingular and satisfies ‖Ŵ^{-1}‖_2 <= ‖W^{-1}‖_2 / (1 - ‖W^{-1}(W - Ŵ)‖_2) and ‖W^{-1} - Ŵ^{-1}‖_2 <= ‖W^{-1}‖_2^2 ‖W - Ŵ‖_2 / (1 - ‖W^{-1}(W - Ŵ)‖_2) (repaired Lemma 6). Combining entrywise concentration with the union bound yields high-probability invertibility and inverse spectral error bound (1/c2)(n/sqrt(m)) whenever repairedC2 > 0 (repaired Lemma 4), bounding the quadratic-form generalization perturbation sqrt(|Y^T Ŵ^{-1} Y|) <= sqrt(‖Ŵ^{-1} - W^{-1}‖_2 ‖Y‖_2^2) + sqrt(Y^T W^{-1} Y) (Theorem 1). Asymptotically, the shot-noise error sqrt(n / sqrt(C n^3)) -> 0 for m = C n^3, diverges as n / sqrt(n) -> infty for m = n, and repairedC2 <= 0 above the noise ceiling p >= 1/(n c_W (1 - 1/2^N)).",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 2, p. 4; Appendix D.2, Theorem 4, Eqs. (49)-(53), pp. 19-20",
+      "statement": "For a finite-dimensional RKHS ball of radius Λ with Gram matrix W, the empirical Rademacher complexity satisfies dual-norm attainment R̂_D(H) = (Λ/n) E_σ[‖∑_i σ_i Φ(x_i)‖_2], the exact upper bound Λ sqrt(Tr(W)) / n, and a matching Θ(Λ sqrt(Tr(W)) / n) lower bound (Theorem 4, Eq. (50), proved universally with constant 1/sqrt(3) via exact fourth moments and sharply with 1/sqrt(2) at n = 2). Under uniform entrywise inverse perturbation |(W^{-1} - Ŵ^{-1})_ij| >= ε, the spectral inverse error satisfies sqrt(sqrt(n) ε) <= sqrt(‖W^{-1} - Ŵ^{-1}‖_F / sqrt(n)) <= sqrt(‖W^{-1} - Ŵ^{-1}‖_2), matching the Theorem 1 scaling up to the factor n^{1/4}/sqrt(c2) (Appendix D.2, Eqs. (51)-(53)).",
+      "aspects": [
+        "math",
+        "asymptotic"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 3, Lemma 1, Eqs. (6)-(7), pp. 5-6; Appendix E, Lemmas 7-9, Eqs. (54)-(71), pp. 21-24",
+      "statement": "For any PSD ideal kernel W and real symmetric noisy kernel A, both spectrum clipping Ŵ_c (Lemma 7, Eq. (57)) and spectrum flipping Ŵ_f (Lemma 8, Eq. (64)) yield PSD matrices strictly no farther in Frobenius norm from W than A (‖W - Ŵ_◇‖_F <= ‖W - A‖_F); moreover Ŵ_c is the unique nearest PSD projection of A, and for strictly PD W and invertible A, Ŵ_f is nonsingular and improves inverse Frobenius error ‖W^{-1} - Ŵ_f^{-1}‖_F <= ‖W^{-1} - A^{-1}‖_F (Eq. (6)). Spectrum shifting Ŵ_s is PSD, but both Ŵ_c and Ŵ_s are singular whenever A has a negative eigenvalue, and even among strictly PD matrices Frobenius closeness does not imply inverse Frobenius closeness (separating Eqs. (6) and (7)).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.idealKernelEntry_bounds",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2 Eq. (1): ideal quantum fidelity kernel entries lie in [0, 1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.idealKernelEntry_pure_self",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2 Eq. (1): unit diagonal W_ii = 1 on pure states."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.idealKernelMat_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2 Eq. (1): positive semidefiniteness of the ideal fidelity Gram matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizeMat_unitary_conj",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix C.1: unitary equivariance of the N-qubit depolarizing channel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizeMat_comp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix C.1: composition law of sequential depolarizing channels."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma2_depolarize_compression",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix C.1 Lemma 2 Eq. (14): L_Q-layer depolarizing compression p = 1 - (1 - p̃)^{L_Q}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizedKernelEntry_eq",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 2 / Appendix C.4: exact formula W̃_ij = (1 - p) W_ij + p / 2^N."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizedKernel_bias_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Repaired Appendix C.4 Eq. (43): exact bias |W_ij - W̃_ij| = p|W_ij - 1/2^N| <= p(1 - 1/2^N)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma5_repaired_concentration",
+      "claims": [
+        "c001"
+      ],
+      "note": "Repaired Lemma 5 Eqs. (32), (45): two-sided Hoeffding concentration with bias p(1 - 1/2^N) and factor 2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma6_repaired_inverse_perturbation",
+      "claims": [
+        "c002"
+      ],
+      "note": "Repaired Appendix C.5 Lemma 6 Eqs. (46)-(48): strict contraction implies IsUnit B and inverse perturbation bounds."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma4_repaired_inverse_concentration",
+      "claims": [
+        "c002"
+      ],
+      "note": "Repaired Appendix C.3 Lemma 4: high-probability invertibility and inverse spectral error bound on repairedC2 > 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.thm1_quadratic_form_perturbation",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 2 Theorem 1 / Appendix C.2 Eqs. (18)-(21): quadratic-form perturbation bound without invalid Krein identity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.thm1_asymptotic_shot_and_noise_regimes",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 2 Theorem 1 regimes: m = C n^3 -> 0, m = n -> infty, and noise ceiling repairedC2 <= 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.rkhs_dual_norm_attainment",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2: exact RKHS ball dual-norm attainment for empirical Rademacher complexity."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.rkhs_rademacher_two_sided_saturation",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 Theorem 4 Eq. (50): exact upper bound Λ sqrt(Tr(W))/n and universal 1/sqrt(3) lower bound."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.rkhs_rademacher_two_point_sharp",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 Theorem 4 Eq. (50): exact sharp 1/sqrt(2) constant at n = 2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.appendix_D2_noisy_saturation_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D.2 Eqs. (51)-(53): noisy inverse-error saturation lower bound and exact n^{1/4}/sqrt(c2) ratio."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma7_spectralClip_frob_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix E Lemma 7 Eq. (57) & Lemma 1 Eq. (7) for Ŵ_c: PSD and Frobenius improvement."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralClip_nearest_psd",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section 3: nearest-PSD Frobenius projection optimality of spectrum clipping Ŵ_c."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma8_spectralFlip_frob_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Appendix E Lemma 8 Eq. (64) & Lemma 1 Eq. (7) for Ŵ_f: PSD and Frobenius improvement."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralFlip_inv_frob_le",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section 3 Eq. (6) for Ŵ_f: nonsingularity and inverse Frobenius improvement ‖W^{-1} - Ŵ_f^{-1}‖_F <= ‖W^{-1} - A^{-1}‖_F."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralShift_posSemidef",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section 3 / Appendix E: spectrum shifting Ŵ_s = A + |min(λ_min(A), 0)| I is PSD."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.geometry_vs_inverse_separation",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section 3 Eqs. (6)-(7) separation: singularity of Ŵ_c and Ŵ_s under negative eigenvalues, plus PD counterexample where Frobenius closeness does not imply inverse Frobenius closeness."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.frobNormSq_nonneg",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Nonnegativity of squared Frobenius norm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.frobNorm_nonneg",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Nonnegativity of Frobenius norm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.frobNorm_sq",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Identity (frobNorm M)^2 = frobNormSq M."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralNorm_nonneg",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Nonnegativity of Euclidean operator spectral norm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralNorm_sub_comm",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Symmetry spectralNorm (A - B) = spectralNorm (B - A)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralNorm_add_le",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Triangle inequality for spectral norm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralNorm_mul_le",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Submultiplicativity of spectral norm."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralNorm_mulVec_le",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Operator norm bound on Euclidean matrix-vector products."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralNorm_le_frobNorm",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Inequality spectralNorm M <= frobNorm M."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.frobNorm_le_sqrt_mul_spectralNorm",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Inequality frobNorm M <= sqrt(n) * spectralNorm M."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_eq43_depol_bias_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample proving erratum e001 part 1: Eq. (43) p(W_ij + 1/2^{N+1}) fails on orthogonal states |0^N⟩, |1,0^{N-1}⟩."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_eq32_missing_factor_two",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Counterexample proving erratum e001 part 2: Eq. (32) omits the two-sided Hoeffding factor 2 (violated at m=1, p=0, W_ij=1/2, δ=1/2)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_lemma6_nonstrict_and_c2_zero",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Counterexample proving erratum e002: Lemma 6 non-strict <= 1 gives 1 - 1 = 0 denominator at A=I, B=2I and Z=0 is singular at c2=0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_lemma3_krein_norm_counterexample",
+      "claims": [],
+      "supplemental": "s003",
+      "note": "Counterexample proving erratum e004: Lemma 3 Krein identity fails on Ŵ = diag(1,-1), Y = (1,1) with |Y^T Ŵ^{-1} Y| = 0 < 2 = α̂^T Ŵ^* α̂ and Tr(Ŵ^*) > Tr(Ŵ)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_lemma9_spectralShift_strictly_worse",
+      "claims": [],
+      "supplemental": "s004",
+      "note": "Universal identity & 2x2 counterexample proving erratum e003: spectrum shifting strictly increases Frobenius error ‖W - (A+sI)‖_F^2 = ‖W - A‖_F^2 + n s^2 whenever Tr(W) = Tr(A) and s > 0."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary Frobenius and Euclidean spectral matrix-norm inequalities used across the inverse perturbation and calibration proofs.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying confirmed source erratum e001 in Lemma 5 (Eq. (43) depolarizing bias formula and Eq. (32) missing Hoeffding factor 2).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "s003",
+      "statement": "Formal Lean counterexamples certifying confirmed source errata e002 (Lemma 6 non-strict contraction & c2 = 0 singularity) and e004 (Lemma 3 Krein-to-RKHS quadratic-form identification and trace inflation).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s004",
+      "statement": "Formal Lean refutation (universal identity and explicit 2x2 witness) certifying confirmed source erratum e003 against Lemma 9 Eq. (68) and Lemma 1 Eq. (7) for spectrum shifting Ŵ_s.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Lemma 5 Eq. (43) misstates the depolarized kernel bias as p(W_ij + 1/2^{N+1}) instead of p|W_ij - 1/2^N| <= p(1 - 1/2^N), and Eq. (32) omits the factor 2 in the two-sided Hoeffding tail bound.",
+      "source": {
+        "locator": "Appendix C.4, Lemma 5, Eq. (32), p. 15 and Eqs. (43)-(45), p. 17",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2103.16774v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "(1) For any N >= 1 and p > 0, take orthogonal computational basis states ρ = |0^N⟩⟨0^N| and σ = |1,0^{N-1}⟩⟨1,0^{N-1}|, where W_ij = 0. Both the standard depolarized entry Tr(𝒩_p(ρ)σ) = p/2^N and the literal matrix-product reading Tr(𝒩_p(ρσ)) = p/2^N yield true bias p/2^N > p/2^{N+1} = p(W_ij + 1/2^{N+1}), strictly refuting Eq. (43). (2) With m = 1, p = 0, W_ij = 1/2, δ = 1/2, any {0,1}-valued shot V satisfies |1/2 - V| = 1/2 >= δ/2 = 1/4 almost surely (probability 1), strictly exceeding Eq. (32)'s printed RHS exp(-δ^2 m / 2) = exp(-1/8) < 1. Repaired in lemma5_repaired_concentration with bias p(1 - 1/2^N) and factor 2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NisqQKernel21/DepolarizationAndPerturbation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_eq43_depol_bias_counterexample"
+        },
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NisqQKernel21/DepolarizationAndPerturbation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_eq32_missing_factor_two"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix C.5 Lemma 6 assumes the non-strict bound ‖A^{-1}(A - B)‖_2 <= 1, under which the denominator 1 - ‖A^{-1}(A - B)‖_2 vanishes even for nonsingular A, B, and Lemma 4's boundary c2 = 0 permits singular Ŵ = 0.",
+      "source": {
+        "locator": "Appendix C.3 Lemma 4, pp. 14-15; Appendix C.5 Lemma 6, Eqs. (46)-(48), p. 18",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2103.16774v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Taking 1x1 matrices A = 1 and B = 2•1 gives both A and B nonsingular with ‖A^{-1}(B - A)‖_2 = 1, so the Lemma 6 denominator 1 - ‖A^{-1}(A - B)‖_2 = 0 while ‖A^{-1} - B^{-1}‖_2 = 1/2. Moreover Z = 0 satisfies ‖A - Z‖_2 = 1 (matching c2 = 0) and is singular, so Ŵ^{-1} fails to exist without strict contraction < 1 (repairedC2 > 0). Repaired in lemma6_repaired_inverse_perturbation and lemma4_repaired_inverse_concentration."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NisqQKernel21/DepolarizationAndPerturbation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_lemma6_nonstrict_and_c2_zero"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix E Lemma 9 Eq. (68) and Section 3 Lemma 1 Eq. (7) claim that spectrum shifting Ŵ_s satisfies ‖W - Ŵ_s‖_F <= ‖W - Ŵ‖_F, whereas under the stated trace condition Tr(W) = Tr(Ŵ) any positive shift s > 0 strictly increases Frobenius error.",
+      "source": {
+        "locator": "Section 3, Lemma 1, Eq. (7), p. 5; Appendix E, Lemma 9, Eqs. (68)-(71), pp. 23-24",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2103.16774v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For every n >= 1, real symmetric W, A with Tr(W) = Tr(A), and shift s > 0, expanding the trace yields the exact identity ‖W - (A + s I)‖_F^2 = ‖W - A‖_F^2 + n s^2 > ‖W - A‖_F^2 (in fact matching the opposite sign inadvertently obtained in the paper's own Eq. (71)!). Explicitly, for W = I_2, A = [[1, 3/2], [3/2, 1]] (Tr(W) = Tr(A) = 2, eigenvalues 5/2 and -1/2), and A_s = A + (1/2) I_2 (PSD), ‖W - A‖_F^2 = 9/2 < 5 = ‖W - A_s‖_F^2."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NisqQKernel21/SpectralCalibration.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_lemma9_spectralShift_strictly_worse"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Appendix C.2 Lemma 3 Eq. (17) equates the indefinite Krein quadratic form |Y^T Ŵ^{-1} Y| with the associated RKHS squared norm α̂^T Ŵ^* α̂ (and uses Tr(Ŵ^*) <= Tr(Ŵ)) when bounding the generalization error of indefinite noisy kernels.",
+      "source": {
+        "locator": "Appendix C.2, Lemma 3, Eqs. (15)-(17), pp. 13-14",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2103.16774v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take Ŵ = diag(1, -1), associated positive kernel Ŵ^* = |Ŵ| = I_2, Y = (1, 1), and α̂ = Ŵ^{-1} Y = (1, -1). Then |Y^T Ŵ^{-1} Y| = |Y^T α̂| = 0 < 2 = α̂^T Ŵ^* α̂, and along the null cone α(t) = (t, t), |α(t)^T Ŵ α(t)| = 0 while α(t)^T Ŵ^* α(t) = 2 t^2 is unbounded. Furthermore, for any symmetric matrix Ŵ with a negative eigenvalue λ_{i0} < 0, Tr(Ŵ^*) = ∑ |λ_i| > ∑ λ_i = Tr(Ŵ). Theorem 1's algebraic quadratic-form perturbation is proved directly in thm1_quadratic_form_perturbation without Lemma 3's false identification."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NisqQKernel21/DepolarizationAndPerturbation.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.erratum_lemma3_krein_norm_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Noiseless PSD fidelity kernel, Lemma 2 depolarization compression, repaired Lemma 5 entry concentration (c001); repaired Lemmas 6 & 4 inverse perturbation/concentration and Theorem 1 quadratic-form perturbation (c002); Theorem 4 RKHS Rademacher saturation and Appendix D.2 noisy saturation lower bound (c003); Lemma 7 clipping, Lemma 8 flipping (direct & inverse Frobenius), shifting PSD validity, and geometry vs. inverse-error separation (c004).",
+      "boundary": "c001, c002, and c004 are capped at substantial (Grade B) due to confirmed Lean-verified source counterexamples e001-e004, with all valid and repaired statements proved. c003 is substantial (Grade B) because the universal lower constant proved from first principles is 1/sqrt(3) (matching sharp 1/sqrt(2) at n = 2) rather than Haagerup's 1/sqrt(2) for all n >= 3.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.appendix_D2_noisy_saturation_bound",
+          "coverage": "full",
+          "note": "Proves Appendix D.2 Eqs. (51)-(53) noisy inverse-error saturation lower bound and exact n^{1/4}/sqrt(c2) ratio."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizeMat_comp",
+          "coverage": "full",
+          "note": "Proves depolarizing channel composition law."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizeMat_unitary_conj",
+          "coverage": "full",
+          "note": "Proves unitary equivariance of N-qubit depolarizing channel."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizedKernelEntry_eq",
+          "coverage": "full",
+          "note": "Proves exact depolarized kernel entry (1 - p) W_ij + p / 2^N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.depolarizedKernel_bias_bound",
+          "coverage": "full",
+          "note": "Proves exact bias |W_ij - W̃_ij| = p|W_ij - 1/2^N| <= p(1 - 1/2^N)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.geometry_vs_inverse_separation",
+          "coverage": "full",
+          "note": "Proves singularity of Ŵ_c and Ŵ_s under negative eigenvalues and PD separation between Frobenius and inverse Frobenius closeness."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.idealKernelEntry_bounds",
+          "coverage": "full",
+          "note": "Proves ideal fidelity kernel entries lie in [0, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.idealKernelEntry_pure_self",
+          "coverage": "full",
+          "note": "Proves unit diagonal on pure states."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.idealKernelMat_posSemidef",
+          "coverage": "full",
+          "note": "Proves Gram PSD for ideal quantum fidelity kernels."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma2_depolarize_compression",
+          "coverage": "full",
+          "note": "Proves Lemma 2 Eq. (14) circuit-depth depolarization compression p = 1 - (1 - p̃)^{L_Q}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma4_repaired_inverse_concentration",
+          "coverage": "restricted",
+          "note": "Proves repaired Lemma 4 inverse concentration on repairedC2 > 0 (e001 & e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma5_repaired_concentration",
+          "coverage": "restricted",
+          "note": "Proves repaired Lemma 5 concentration with bias p(1 - 1/2^N) and factor 2 (Eqs. (32) and (43) refuted in e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma6_repaired_inverse_perturbation",
+          "coverage": "restricted",
+          "note": "Proves repaired Lemma 6 under strict contraction < 1, deriving IsUnit B automatically (non-strict <= 1 refuted in e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma7_spectralClip_frob_le",
+          "coverage": "full",
+          "note": "Proves Lemma 7 Eq. (57) PSD and Frobenius improvement for spectrum clipping Ŵ_c."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma8_spectralFlip_frob_le",
+          "coverage": "full",
+          "note": "Proves Lemma 8 Eq. (64) PSD and Frobenius improvement for spectrum flipping Ŵ_f."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.rkhs_dual_norm_attainment",
+          "coverage": "full",
+          "note": "Proves exact RKHS ball dual-norm attainment for empirical Rademacher complexity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.rkhs_rademacher_two_point_sharp",
+          "coverage": "full",
+          "note": "Proves exact sharp 1/sqrt(2) Rademacher constant at n = 2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.rkhs_rademacher_two_sided_saturation",
+          "coverage": "restricted",
+          "note": "Proves exact upper bound Λ sqrt(Tr(W))/n and universal 1/sqrt(3) lower constant via exact 4th-moment Paley-Zygmund (vs Haagerup 1/sqrt(2) cited in Eq. (50))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralClip_nearest_psd",
+          "coverage": "full",
+          "note": "Proves nearest-PSD Frobenius optimality of Ŵ_c."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralFlip_inv_frob_le",
+          "coverage": "full",
+          "note": "Proves Section 3 Eq. (6) nonsingularity and inverse Frobenius improvement for Ŵ_f."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.spectralShift_posSemidef",
+          "coverage": "full",
+          "note": "Proves PSD validity of spectrum shifting Ŵ_s (Lemma 9 Frobenius improvement refuted in e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.thm1_quadratic_form_perturbation",
+          "coverage": "restricted",
+          "note": "Proves Theorem 1 algebraic quadratic-form perturbation directly without Lemma 3's false Krein-RKHS identity (refuted in e004)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "B",
+      "target": "Asymptotic Theorem 1 shot-scaling regimes (vanishing perturbation at m = C n^3 and divergence at m = n) and exact Appendix D.2 n^{1/4}/sqrt(c2) saturation separation ratio.",
+      "boundary": "Both Theorem 1 Filter.Tendsto limits (c002) and the exact Appendix D.2 scaling ratio (c003) are proved in full; c002 is capped at Grade B because Theorem 1's underlying c2 constant reflects repaired Lemma 4/5 bounds (e001, e002).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.appendix_D2_noisy_saturation_bound",
+          "coverage": "full",
+          "note": "Proves exact n^{1/4}/sqrt(c2) ratio between Theorem 1 upper scaling and Appendix D.2 lower scaling."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.thm1_asymptotic_shot_and_noise_regimes",
+          "coverage": "restricted",
+          "note": "Proves Filter.Tendsto limits sqrt(n / sqrt(C n^3)) -> 0 and n / sqrt(n) -> infty together with the repaired noise ceiling repairedC2 <= 0."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2103.16774v2 treats data-encoding layers U_E^(l) abstractly as general N-qubit unitaries with uniform per-layer depolarizing noise and does not prove a concrete gate-synthesis circuit theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Finite-shot measurement budgets m and circuit-depth depolarizing noise scaling p = 1 - (1 - p̃)^{L_Q} in Lemma 2, Lemma 5, Lemma 4, and Theorem 1's m = O(n^3) vs m < n and noise-ceiling thresholds.",
+      "boundary": "Exact depth compression p = 1 - (1 - p̃)^{L_Q} and shot/noise thresholds are proved under the repaired Lemma 4/5 constants (factor 2 and 1 - 1/2^N), capping resource at Grade B due to e001 and e002.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma2_depolarize_compression",
+          "coverage": "full",
+          "note": "Proves exact depth scaling p = 1 - (1 - p̃)^{L_Q} across L_Q unitary layers."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma4_repaired_inverse_concentration",
+          "coverage": "restricted",
+          "note": "Proves repaired n, m, p, δ inverse perturbation budget on repairedC2 > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.lemma5_repaired_concentration",
+          "coverage": "restricted",
+          "note": "Proves repaired m-shot Hoeffding tail 2 exp(-δ^2 m / 2) with depolarizing bias p(1 - 1/2^N)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NisqQKernel21.thm1_asymptotic_shot_and_noise_regimes",
+          "coverage": "restricted",
+          "note": "Proves m = C n^3 vanishing regime, m = n diverging regime, and noise ceiling p >= 1/(n c_W (1 - 1/2^N))."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "0c804a9f559c24082825f61a1869ebc1dd3952b4",
+    "note": "Source arXiv:2103.16774v2 reviewed and verified across all 4 claims (c001, c002, c004 Grade B due to confirmed Lean-verified source counterexamples e001-e004 with repaired theorems; c003 Grade B for universal 1/sqrt(3) lower constant vs Haagerup 1/sqrt(2), with exact 1/sqrt(2) at n = 2 and exact Appendix D.2 noisy saturation bounds)."
+  },
+  "relations": []
+}

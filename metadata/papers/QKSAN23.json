@@ -1,0 +1,299 @@
+{
+  "id": "QKSAN23",
+  "title": "QKSAN: A Quantum Kernel Self-Attention Network",
+  "authors": [
+    "Ren-Xin Zhao",
+    "Jinjing Shi",
+    "Xuelong Li"
+  ],
+  "year": "2023",
+  "venue": "arXiv:2308.13422v2 (2023)",
+  "arxiv_id": "2308.13422",
+  "doi": "10.48550/arXiv.2308.13422",
+  "cite_key": "QKSAN23",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2308.13422v2",
+    "version": "v2",
+    "sha256": "6f40338f77bb84daf4c663fc59c2c233b610b8e21d7f622b68fdfa4126f28428"
+  },
+  "summary": "Proposes a Quantum Kernel Self-Attention Network (QKSAN) combining an all-zero-projector query-key overlap (QKSAS) with Deferred Measurement Principle (DMP) conditional control and mid-circuit measurement. This formalization proves the exact query-key overlap identity |<Q|K>|^2 = <0|S^H P_0 S|0> = <0|S P_0 S^H|0> = ||P_0 S|0>||^2 in [0, 1], diagonal identity, and Eq. (14) amplitude-encoding normalization in full (c001, Grade A); proves exact unconditional equality of both unnormalized branches (including zero-probability branches), branch probabilities, and final Register-2 observable expectations between coherent |z_0>-control and classical feed-forward while certifying confirmed erratum e001 on Eq. (22) pairwise control / unpaired R_X(pi) and Table 1 CR_Y control-wire mismatch (c002, Grade B); proves live-register accounting distinguishing parallel peakQubits = 2n from repaired sequential mid-circuit reset-and-reuse peakQubits = n while certifying confirmed erratum e002 refuting the parallel halved-qubit claim (c003, Grade B); and proves projector expectation bounds E in [0, 1] and the repaired centered threshold decoder sgn(E - tau) while certifying confirmed erratum e003 refuting Eqs. (28)-(29)'s degenerate sgn(<Phi|P|Phi>) decoder (c004, Grade B).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1, Definitions 3.1-3.5 and Eqs. (11)-(17), (20)-(21), pp. 4-5",
+      "statement": "Given unitary data encoders U_phi(w_i), U_phi(w_j) and unitary query/key ansatze U(theta_1), U(theta_2) acting on |0> (Section 3.1 Definitions 3.1-3.5 and Eqs. (11)-(17), (20)-(21)), the composed operator S = U_phi(w_j)^H U(theta_2)^H U(theta_1) U_phi(w_i) is unitary, its adjoint is S^H = U_phi(w_i)^H U(theta_1)^H U(theta_2) U_phi(w_j), and the squared query-key overlap |<Q(w_i)|K(w_j)>|^2 equals the exact ground-state projector expectation <0|S^H P_0 S|0> = <0|S P_0 S^H|0> = ||P_0 (S |0>)||^2 in [0, 1], attaining 1 when w_i = w_j and U(theta_1) = U(theta_2). Moreover, Eq. (14) amplitude encoding x |-> x / ||x||_2 yields a unit-norm state for every nonzero complex vector x.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.2, Definition 3.6, Eq. (22), Examples 3.1-3.2, Eqs. (23)-(24), pp. 5-6; Table 1, p. 3",
+      "statement": "For any finite-dimensional bipartite state |psi> in H_1 x H_2, ground-state projector P_0 = |z_0><z_0| and complement P_perp = I_1 - P_0, unitary U on H_2, and observable M on H_2 (Section 3.2 Definition 3.6 and Examples 3.1-3.2, Eqs. (23)-(24)), the coherent |z_0>-controlled gate C_0(U) = P_0 (x) U + P_perp (x) I_2 followed by measuring Register 1 in {P_0, P_perp} produces the exact same unnormalized post-measurement branch vectors (P_0 (x) I_2)(C_0(U)|psi>) = (I_1 (x) U)(P_0 (x) I_2)|psi> and (P_perp (x) I_2)(C_0(U)|psi>) = (P_perp (x) I_2)|psi>, branch probabilities p_0, p_perp (summing to ||psi||^2, including zero-probability branches), and final Register-2 observable expectations as measuring Register 1 first and applying U classically conditioned on outcome z_0; on product input (S|0>_1) (x) |T>_2, the two branches reduce to (<0|S|0>|0>_1) (x) (U|T>_2) with probability |<0|S|0>|^2 and (P_perp S|0>_1) (x) |T>_2. Auditing Section 3.2 Eq. (22) and Table 1 (p. 3) reveals confirmed erratum e001: Eq. (22) uses pairwise single-qubit controls R_X[c] CR_Y[c, c+n] instead of multi-qubit |0>^{x n} control (firing on non-ground |0,1>_1|0,0>_2 for n = 2 and mapping |0>_1 -> -i|1>_1 via unpaired R_X(pi)), and Table 1's 4x4 CR_Y matrix places R_Y(theta) on {|01>, |11>} (bottom-qubit control), contradicting Table 1's own CNOT matrix and top-control circuit diagram.",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Abstract, p. 1; Section 4, Step 3, Figs. 5-6 and Eqs. (25)-(27), pp. 6-7",
+      "statement": "Distinguishing concurrent register allocation before mid-circuit measurement M1 from qubits released after M1 (Section 4 Figures 5-6 and Eqs. (25)-(27)), the parallel QKSAN circuit allocates Register 1 (n qubits) and Register 2 (n qubits) concurrently prior to M1 so liveBeforeM1 = 2n, releasedByM1 = n, liveAfterM1 = n, and peakQubits = max(2n, n) = 2n (4 qubits in Fig. 6), whereas a repaired sequential mid-circuit reset-and-reuse schedule (valid because Register 1 and Register 2 are separable before M1, preparing |T>_2 only after measuring and resetting Register 1) achieves peakQubits = n. Auditing the Abstract (p. 1) and Section 4 Step 3 (p. 7) reveals confirmed erratum e002: the parallel Fig. 5 / Fig. 6 / Eq. (26) circuit releases n qubits after M1 but does not halve peak concurrent qubit demand (n < 2n for every n >= 1; 2 < 4 in Fig. 6).",
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 4, Steps 4-5, Eqs. (28)-(29), p. 7",
+      "statement": "For any unit vector |Phi> and orthogonal projector P (Section 4 Steps 4-5, Eqs. (28)-(29)), the expectation E = <Phi|P|Phi> = ||P|Phi>||^2 is real and lies in [0, 1]. Auditing Eqs. (28)-(29) reveals confirmed erratum e003: applying the raw sign function sgn(E) to a nonnegative projector expectation always yields sgn(E) in {0, 1} and never -1, forcing squared error >= 1 (and = 4 whenever E > 0) for any y = -1 sample, classifying (1/10)|0> + (sqrt(99)/10)|1> (E = 1/100) as +1, and fixing binary accuracy on any balanced {0, 1} dataset with E_i > 0 at loss = 1/2 identically. Separately, we prove the repaired centered threshold decoder sgn(E - tau) for any tau in (0, 1) (e.g., tau = 1/2, corresponding to the Pauli-Z expectation <Phi|(2 P - I)|Phi> = 2 E - 1 in [-1, 1]) attains both {-1, +1} and achieves zero squared error on orthogonal basis states |0>, |1>.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.dmp_coherent_vs_feedforward_equivalence",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 3.2 Definition 3.6 & Examples 3.1-3.2 (Eqs. (23)-(24)): unconditional equality of both unnormalized branches (including zero-probability branches), branch probabilities, and Register-2 observable expectations between coherent |z_0>-control and classical feed-forward, plus product-state specialization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e001_eq22_control_mismatch_and_tab1_cry",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e001 (Section 3.2 Eq. (22) & Table 1 p. 3): Eq. (22) pairwise CR_Y fires on non-ground |0,1>_1|0,0>_2 and unpaired R_X(pi) maps |0>_1 -> -i|1>_1 annihilated by P_0; Table 1 4x4 CR_Y acts on {|01>, |11>} contradicting CNOT and top-wire control."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e002_parallel_peak_qubits_not_halved",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e002 (Abstract p. 1 & Section 4 Step 3 p. 7): parallel DMP circuit has peakQubits = 2n > n for every n >= 1 (4 > 2 in Fig. 6), refuting the claim that parallel mid-circuit release halves peak qubit demand."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e003_sign_decoder_nonnegative_projector_degenerate",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e003 (Section 4 Eqs. (28)-(29) p. 7): sgn(<Phi|P|Phi>) in {0, 1} never outputs -1, gives sgn(1/100) = 1 on (1/10)|0> + (sqrt(99)/10)|1>, and fixes balanced {0, 1} binary MSE at 1/2 identically whenever E_i > 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.innerC_conj_and_adjoint",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Conjugate symmetry and matrix-adjoint identity <u, A v> = <A^H u, v> for finite-dimensional complex inner products."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.innerC_self_eq_normSqC",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Self inner product <u, u> = (normSqC u : C) and nonnegativity of normSqC."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.orthoProj_expect_eq_normSq",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Orthogonal projector expectation identity <psi, P psi> = ||P psi||^2 in [0, ||psi||^2]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.qksas_query_key_overlap_and_probability",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 3.1 Definitions 3.1-3.5 & Eqs. (11)-(17), (20)-(21): S unitarity, |<Q|K>|^2 = <0|S^H P_0 S|0> = <0|S P_0 S^H|0> = ||P_0 S|0>||^2 in [0, 1], diagonal identity = 1, and Eq. (14) amplitude-encoding normalization."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.register_accounting_parallel_vs_sequential_reuse",
+      "claims": [
+        "c003"
+      ],
+      "note": "Section 4 Figs. 5-6 & Eqs. (25)-(27): live-register accounting showing parallel peakQubits = 2n (4 in Fig. 6) with n qubits released at M1 vs. repaired sequential mid-circuit reset-and-reuse peakQubits = n."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.repaired_projector_expectation_and_centered_decoder",
+      "claims": [
+        "c004"
+      ],
+      "note": "Repaired Section 4 Steps 4-5 (Eqs. (28)-(29)): projector expectation E in [0, 1] and centered threshold decoder sgn(E - tau) (tau in (0, 1), e.g., tau = 1/2 / Pauli Z = 2 P - I) spanning {-1, +1} with zero error on |0>, |1>."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.unitary_preserves_innerC_and_closed",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Unitary preservation of inner products and norms, plus closure under multiplication and conjugate transpose."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary finite-dimensional complex inner-product, unitary-preservation, and orthogonal-projector expectation lemmas supporting c001-c004.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying all three confirmed source errata: e001 (Eq. (22) pairwise CR_Y / unpaired R_X(pi) and Table 1 CR_Y control mismatch), e002 (parallel DMP peakQubits = 2n > n refuting halved qubit demand), and e003 (Eqs. (28)-(29) sgn(<Phi|P|Phi>) nonnegativity degeneracy).",
+      "aspects": [
+        "math",
+        "circuit",
+        "resource"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Two circuit/gate specification errors in Section 3.2 Eq. (22) and Table 1 (p. 3): (1) Eq. (22) writes the n-qubit ground-state-controlled unitary as prod_{c=0}^{n-1} R_X[c] CR_Y[c, c+n], which applies pairwise single-qubit controls and unpaired R_X(pi) gates rather than a multi-qubit |0>^{x n}-controlled operation; for n = 2 and theta = pi, it fires on the non-ground basis state |0,1>_1 |0,0>_2 |-> |0,1>_1 |1,0>_2 (disagreeing with coherentCtrl), and an unpaired R_X(pi) maps |0>_1 |-> -i|1>_1 which is annihilated by P_0; (2) Table 1 (p. 3) prints a 4x4 CR_Y matrix whose R_Y(theta) block acts on {|01>, |11>} (bottom wire controlling top wire), contradicting Table 1's own CNOT matrix (acting on {|10>, |11>}) and the top-wire-control diagram (tab1CRY pi |01> = |11> != |01> = stdCRY pi |01>).",
+      "source": {
+        "locator": "Section 3.2, Eq. (22), p. 5; Table 1, p. 3",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2308.13422v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-03.png and p-05.png. Formalized counterexample erratum_e001_eq22_control_mismatch_and_tab1_cry proves both the n = 2 Eq. (22) non-ground firing / unpaired R_X(pi) annihilation and the Table 1 4x4 CR_Y control-wire contradiction. Exact DMP equivalence for true multi-qubit |z_0>-control C_0(U) is proved separately in dmp_coherent_vs_feedforward_equivalence."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e001_eq22_control_mismatch_and_tab1_cry"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "The Abstract (p. 1) and Section 4 Step 3 (p. 7) claim that mid-circuit measurement M1 in the parallel DMP circuit (Figs. 5-6, Eq. (26)) halves quantum qubit demand ('release half of quantum resources'). In the parallel architecture, Register 1 (n qubits) and Register 2 (n qubits) are both live concurrently before M1, so peak concurrent qubit width is 2n (4 qubits in Fig. 6), not n (n < 2n for all n >= 1; 2 < 4 in Fig. 6). Halving peak width to n requires a sequential mid-circuit reset-and-reuse schedule preparing Register 2 only after measuring and resetting Register 1.",
+      "source": {
+        "locator": "Abstract, p. 1; Section 4, Step 3, Figs. 5-6 and Eq. (26), pp. 6-7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2308.13422v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-01.png, p-06.png, and p-07.png. Formalized counterexample erratum_e002_parallel_peak_qubits_not_halved proves n < 2n = peakQubits for all n >= 1 and 2 < 4 in Fig. 6. Exact parallel vs. repaired sequential reset-and-reuse live-register accounting is proved separately in register_accounting_parallel_vs_sequential_reuse."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e002_parallel_peak_qubits_not_halved"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 4 Eqs. (28)-(29) (p. 7) define the binary class prediction as sgn(<Phi|P|Phi>) for a projector P = |0><0| with expectation E = <Phi|P|Phi> in [0, 1]. Because E >= 0 unconditionally, sgn(E) in {0, 1} can never output -1 (forcing (sgn(E) - (-1))^2 >= 1 and = 4 whenever E > 0); on the normalized state (1/10)|0> + (sqrt(99)/10)|1> (with E = 1/100), sgn(E) = 1; and on any balanced {0, 1} binary dataset with E_i > 0, the empirical MSE equals 1/2 identically regardless of learned parameters. Restoring {-1, +1} discrimination requires a centered observable/threshold sgn(E - tau) (e.g., tau = 1/2 / Pauli Z = 2P - I).",
+      "source": {
+        "locator": "Section 4, Steps 4-5, Eqs. (28)-(29), p. 7",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2308.13422v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF page p-07.png. Formalized counterexample erratum_e003_sign_decoder_nonnegative_projector_degenerate proves sgn(<Phi|P|Phi>) in {0, 1}, the (1/10)|0> + (sqrt(99)/10)|1> witness, and constant 1/2 MSE on any balanced {0, 1} dataset with E_i > 0. The repaired centered threshold decoder sgn(E - tau) is proved separately in repaired_projector_expectation_and_centered_decoder."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e003_sign_decoder_nonnegative_projector_degenerate"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "QKSAS query-key overlap identity & amplitude normalization (c001); DMP coherent vs. feed-forward branch/expectation equivalence (c002); live-register accounting (c003); and projector expectation & binary decoder (c004).",
+      "boundary": "c001 is proved in full (Grade A). c002-c004 are capped at Grade B due to three confirmed Lean-certified counterexample errata (e001 Eq. (22) & Table 1 CR_Y, e002 parallel peak qubits not halved, e003 nonnegative projector sign decoder degeneracy); exact coherent-vs-feed-forward equivalence, sequential reuse accounting, and centered threshold decoding are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.dmp_coherent_vs_feedforward_equivalence",
+          "coverage": "restricted",
+          "note": "Exact coherent |z_0>-control vs. classical feed-forward branch and expectation equivalence (repaired multi-qubit control; correcting e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.qksas_query_key_overlap_and_probability",
+          "coverage": "full",
+          "note": "Section 3.1 query-key overlap identity, diagonal identity, and amplitude normalization proved in full."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.register_accounting_parallel_vs_sequential_reuse",
+          "coverage": "restricted",
+          "note": "Exact live-register accounting separating parallel peakQubits = 2n from repaired sequential reuse peakQubits = n (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.repaired_projector_expectation_and_centered_decoder",
+          "coverage": "restricted",
+          "note": "Projector expectation bounds and repaired centered threshold decoder sgn(E - tau) (correcting e003)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2308.13422v2 establishes finite-dimensional circuit-overlap, deferred-measurement, register-accounting, and decoder identities rather than an asymptotic limiting-regime theorem."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Controlled-unitary DMP circuit implementation vs. classical feed-forward (c002) and parallel vs. mid-circuit-reset circuit schedule (c003).",
+      "boundary": "c002 and c003 circuit claims are capped at Grade B due to confirmed errata e001 (Eq. (22) pairwise CR_Y / unpaired R_X(pi) and Table 1 4x4 CR_Y control-wire mismatch) and e002 (parallel Fig. 5 / Fig. 6 circuit holds 2n qubits live before M1); the exact multi-qubit |z_0>-controlled operator and sequential mid-circuit reuse schedule are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.dmp_coherent_vs_feedforward_equivalence",
+          "coverage": "restricted",
+          "note": "Exact bipartite quantum-instrument equivalence for true multi-qubit |z_0>-control C_0(U) (correcting e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.register_accounting_parallel_vs_sequential_reuse",
+          "coverage": "restricted",
+          "note": "Parallel vs. sequential mid-circuit reset-and-reuse register schedule accounting (correcting e002)."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Concurrent qubit demand before and after mid-circuit measurement M1 in parallel vs. sequential-reuse QKSAN schedules (c003).",
+      "boundary": "c003 resource claim is capped at Grade B due to confirmed erratum e002: the parallel Fig. 5 / Fig. 6 circuit releases n qubits at M1 but still requires peakQubits = 2n concurrent qubits (4 in Fig. 6); achieving peakQubits = n requires the repaired sequential reset-and-reuse schedule proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.QKSAN23.register_accounting_parallel_vs_sequential_reuse",
+          "coverage": "restricted",
+          "note": "Live-register count before/after M1 distinguishing parallel peakQubits = 2n from repaired sequential reuse peakQubits = n (correcting e002)."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "ee835a74160c5f283af3da0b13996b500052c49c",
+    "note": "Source arXiv:2308.13422v2 reviewed across rendered PDF pages p-01..p-08 and all 4 claims (c001 Grade A; c002-c004 Grade B due to three confirmed Lean-certified counterexample errata e001-e003; exact coherent-vs-feed-forward equivalence, sequential reuse accounting, and centered threshold decoding proved separately; math/circuit/resource Grade B, asymptotic not_applicable, paper_rank B)."
+  },
+  "relations": []
+}

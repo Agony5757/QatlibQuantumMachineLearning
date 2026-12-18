@@ -66238,6 +66238,175 @@
     "statement": "theorem erratum_e002_eqE2_ks_negative_radicand : have α := 5 / 100;\nhave s := 500;\nReal.log (α / 2) / s < 0 ∧ 0 < Real.log (2 / α) / s ∧ Real.log (2 / α) / s = -(Real.log (α / 2) / s)",
     "statement_sha256": "d0a130aa21260cc854a90f3568ca72a2dab8f15559544936b7a73bed8ae91490"
   },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.dmp_coherent_vs_feedforward_equivalence": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Section 3.2 Definition 3.6 & Examples 3.1–3.2 (Eqs. (23)–(24), pp. 5–6)**:\nFor ANY bipartite state `Φ : ι₁ × ι₂ → ℂ`, distinguished ground state `z₀ : ι₁`, unitary\n`U_DMP : Matrix ι₂ ι₂ ℂ`, and register-2 observable `M : Matrix ι₂ ι₂ ℂ`, let\n`C₀ = coherentCtrl z₀ U_DMP = (P₀ ⊗ U_DMP) + (P_⊥ ⊗ I₂)`. Then:\n1. Exact equality of BOTH unnormalized post-measurement branches (coherent control followed by\n   measurement `{P₀ ⊗ I₂, P_⊥ ⊗ I₂}` vs. intermediate measurement followed by classical feed-forward\n   `I₁ ⊗ U_DMP` on outcome `z₀`), valid unconditionally including zero-probability branches:\n   - Ground branch: `(P₀ ⊗ I₂) (C₀ Φ) = (I₁ ⊗ U_DMP) ((P₀ ⊗ I₂) Φ)`;\n   - Complementary branch: `(P_⊥ ⊗ I₂) (C₀ Φ) = (P_⊥ ⊗ I₂) Φ`.\n2. Exact equality of branch probabilities (`p₀^coh = p₀^ff`, `p_⊥^coh = p_⊥^ff`, `p₀ + p_⊥ = ‖Φ‖²`).\n3. Exact equality of final register-2 observable expectations:\n   `⟨C₀ Φ | (I₁ ⊗ M) | C₀ Φ⟩ = ⟨ψ₀ | (I₁ ⊗ M) | ψ₀⟩ + ⟨ψ_⊥ | (I₁ ⊗ M) | ψ_⊥⟩`\n   (where `ψ₀ = (I₁ ⊗ U_DMP) ((P₀ ⊗ I₂) Φ)` and `ψ_⊥ = (P_⊥ ⊗ I₂) Φ`).\n4. Specialization to the Step 2–3 product state `Φ = ψ₁ ⊗ T` (Eqs. (26)–(27)) with `‖ψ₁‖² = 1`:\n   `p₀ = |ψ₁(z₀)|²`, `p_⊥ = 1 - p₀`, and\n   `⟨C₀ (ψ₁ ⊗ T) | (I₁ ⊗ M) | C₀ (ψ₁ ⊗ T)⟩ = p₀ ⟨U_DMP T | M | U_DMP T⟩ + (1 - p₀) ⟨T | M | T⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "QKSAN23"
+      }
+    ],
+    "statement": "theorem dmp_coherent_vs_feedforward_equivalence : (∀ {ι₁ : Type u_1} {ι₂ : Type u_2} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n    [inst_3 : DecidableEq ι₂] (z₀ : ι₁) (U M : Matrix ι₂ ι₂ ℂ) (Φ : ι₁ × ι₂ → ℂ),\n    QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U →\n      have P₀ :=\n        QatlibQuantumMachineLearning.Papers.QKSAN23.opReg1 (QatlibQuantumMachineLearning.Papers.QKSAN23.ketProj z₀);\n      have Pperp :=\n        QatlibQuantumMachineLearning.Papers.QKSAN23.opReg1 (QatlibQuantumMachineLearning.Papers.QKSAN23.compProj z₀);\n      have C₀ := QatlibQuantumMachineLearning.Papers.QKSAN23.coherentCtrl z₀ U;\n      have U₂ := QatlibQuantumMachineLearning.Papers.QKSAN23.opReg2 U;\n      have M₂ := QatlibQuantumMachineLearning.Papers.QKSAN23.opReg2 M;\n      have ψ₀ := U₂.mulVec (P₀.mulVec Φ);\n      have ψperp := Pperp.mulVec Φ;\n      P₀.mulVec (C₀.mulVec Φ) = ψ₀ ∧\n        Pperp.mulVec (C₀.mulVec Φ) = ψperp ∧\n          QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (P₀.mulVec (C₀.mulVec Φ)) =\n              QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (P₀.mulVec Φ) ∧\n            QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (Pperp.mulVec (C₀.mulVec Φ)) =\n                QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (Pperp.mulVec Φ) ∧\n              QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (P₀.mulVec Φ) +\n                    QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (Pperp.mulVec Φ) =\n                  QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC Φ ∧\n                QatlibQuantumMachineLearning.Papers.QKSAN23.innerC (C₀.mulVec Φ) (M₂.mulVec (C₀.mulVec Φ)) =\n                  QatlibQuantumMachineLearning.Papers.QKSAN23.innerC ψ₀ (M₂.mulVec ψ₀) +\n                    QatlibQuantumMachineLearning.Papers.QKSAN23.innerC ψperp (M₂.mulVec ψperp)) ∧\n  ∀ {ι₁ : Type u_3} {ι₂ : Type u_4} [inst : Fintype ι₁] [inst_1 : Fintype ι₂] [inst_2 : DecidableEq ι₁]\n    [inst_3 : DecidableEq ι₂] (z₀ : ι₁) (U M : Matrix ι₂ ι₂ ℂ) (ψ₁ : ι₁ → ℂ) (T : ι₂ → ℂ),\n    QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U →\n      QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC ψ₁ = 1 →\n        have C₀ := QatlibQuantumMachineLearning.Papers.QKSAN23.coherentCtrl z₀ U;\n        have M₂ := QatlibQuantumMachineLearning.Papers.QKSAN23.opReg2 M;\n        have p₀ := Complex.normSq (ψ₁ z₀);\n        QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC\n              ((QatlibQuantumMachineLearning.Papers.QKSAN23.opReg1\n                    (QatlibQuantumMachineLearning.Papers.QKSAN23.ketProj z₀)).mulVec\n                (QatlibQuantumMachineLearning.Papers.QKSAN23.prodVec ψ₁ T)) =\n            p₀ * QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC T ∧\n          QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC\n                ((QatlibQuantumMachineLearning.Papers.QKSAN23.opReg1\n                      (QatlibQuantumMachineLearning.Papers.QKSAN23.compProj z₀)).mulVec\n                  (QatlibQuantumMachineLearning.Papers.QKSAN23.prodVec ψ₁ T)) =\n              (1 - p₀) * QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC T ∧\n            QatlibQuantumMachineLearning.Papers.QKSAN23.innerC\n                (C₀.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.prodVec ψ₁ T))\n                (M₂.mulVec (C₀.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.prodVec ψ₁ T))) =\n              ↑p₀ * QatlibQuantumMachineLearning.Papers.QKSAN23.innerC (U.mulVec T) (M.mulVec (U.mulVec T)) +\n                ↑(1 - p₀) * QatlibQuantumMachineLearning.Papers.QKSAN23.innerC T (M.mulVec T)",
+    "statement_sha256": "bbca18148fb958df2e36099583c4795f8e3a131519be5316c1cb24b7ca6673bb"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e001_eq22_control_mismatch_and_tab1_cry": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Confirmed Erratum `e001`** (Table 1, p. 3; Section 3.2 Definition 3.6 Eq. (22), p. 5):\n1. **Eq. (22) multi-qubit control mismatch (`n = 2` qubits per register, 4 qubits total)**:\n   Eq. (22) defines `CU_DMP(θ₄) = ⊗_{c=0}^{n-1} (R_X[c] CR_Y[c, c+n])`, applying pairwise single-qubit\n   controls instead of a multi-qubit `|0⟩^{⊗ n}` control. On the non-ground register-1 basis state\n   `|0, 1⟩₁ ⊗ |0, 0⟩₂` (which lies in `P_⊥` since `(0, 1) ≠ (0, 0)`), the pairwise `|0⟩`-controlled\n   product `C₀ R_Y(π)[0, 2] ⊗ C₀ R_Y(π)[1, 3]` STILL flips register-2 qubit 0 (`|0, 0⟩₂ ↦ |1, 0⟩₂`),\n   violating Example 3.1's action `C₀(U_DMP) |1̃⟩₁ |Φ⁻⟩₂ = |1̃⟩₁ |Φ⁻⟩₂`.\n2. **Eq. (22) unpaired `R_X[c]` mismatch**: applying `R_X(π)` on register 1 without matching\n   `R_X(π)ᴴ` maps `|0⟩₁ ↦ -i |1⟩₁`, annihilating the ground-state projection `P₀ (R_X(π) |0⟩₁) = 0`.\n3. **Table 1 `CR_Y` matrix error (p. 3)**: Table 1's `tab1CRY` places `R_Y(θ)` on `{|01⟩, |11⟩}`\n   instead of `{|10⟩, |11⟩}` (contradicting both Table 1's `tab1CNOT` immediately below and Table 1's\n   own circuit diagram with control on the top wire). At `θ = π`:\n   `tab1CRY π |01⟩ = |11⟩ ≠ |01⟩ = stdCRY π |01⟩`, while `tab1CRY π |10⟩ = |10⟩ ≠ |11⟩ = stdCRY π |10⟩`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e001_eq22_control_mismatch_and_tab1_cry : (have pairwiseCtrl :=\n    Matrix.of fun p q =>\n      if p.1 = q.1 then\n        (if p.1.1 = 0 then QatlibQuantumMachineLearning.Papers.QKSAN23.ryMat Real.pi p.2.1 q.2.1\n          else if p.2.1 = q.2.1 then 1 else 0) *\n          if p.1.2 = 0 then QatlibQuantumMachineLearning.Papers.QKSAN23.ryMat Real.pi p.2.2 q.2.2\n          else if p.2.2 = q.2.2 then 1 else 0\n      else 0;\n  have nonGround := QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet ((0, 1), 0, 0);\n  (0, 1) ≠ (0, 0) ∧\n    pairwiseCtrl.mulVec nonGround ((0, 1), 1, 0) = 1 ∧\n      pairwiseCtrl.mulVec nonGround ((0, 1), 0, 0) = 0 ∧ pairwiseCtrl.mulVec nonGround ≠ nonGround) ∧\n  ((QatlibQuantumMachineLearning.Papers.QKSAN23.rxMat Real.pi).mulVec\n        (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 0) =\n      fun i => if i = 1 then -Complex.I else 0) ∧\n    (QatlibQuantumMachineLearning.Papers.QKSAN23.ketProj 0).mulVec\n          ((QatlibQuantumMachineLearning.Papers.QKSAN23.rxMat Real.pi).mulVec\n            (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 0)) =\n        0 ∧\n      QatlibQuantumMachineLearning.Papers.QKSAN23.tab1CNOT.mulVec\n            (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1) =\n          QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1 ∧\n        QatlibQuantumMachineLearning.Papers.QKSAN23.tab1CNOT.mulVec\n              (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 2) =\n            QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 3 ∧\n          (QatlibQuantumMachineLearning.Papers.QKSAN23.stdCRY Real.pi).mulVec\n                (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1) =\n              QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1 ∧\n            (QatlibQuantumMachineLearning.Papers.QKSAN23.stdCRY Real.pi).mulVec\n                  (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 2) =\n                QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 3 ∧\n              (QatlibQuantumMachineLearning.Papers.QKSAN23.tab1CRY Real.pi).mulVec\n                    (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1) =\n                  QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 3 ∧\n                (QatlibQuantumMachineLearning.Papers.QKSAN23.tab1CRY Real.pi).mulVec\n                      (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 2) =\n                    QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 2 ∧\n                  QatlibQuantumMachineLearning.Papers.QKSAN23.tab1CRY Real.pi ≠\n                    QatlibQuantumMachineLearning.Papers.QKSAN23.stdCRY Real.pi",
+    "statement_sha256": "06c71cdf834669f5da5cea8fc9a80083554e5e4d295ab7b1519116a52e05332a"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e002_parallel_peak_qubits_not_halved": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Confirmed Erratum `e002`** (Abstract, p. 1; Section 4 Step 3, p. 7; Fig. 5–6):\nRefutes the claim that the parallel Fig. 5 / Fig. 6 / Eq. (26) DMP circuit \"slashes the quantum\nresource demand for QKSAN in computation by half\":\nFor EVERY `n ≥ 1`, because Step 2 (Eq. (26)) prepares `|Ψ⟩₁ ⊗ |Φ⟩₂` concurrently on two `n`-qubit\nregisters prior to M1, the peak concurrent qubit demand is `2 n > n = liveAfterM1` (concretely\n`4 > 2` in the 4-qubit IBM Qiskit Fig. 6 circuit). Mid-circuit measurement M1 only releases `n`\nqubits *after* peak allocation; halving peak width requires sequential mid-circuit reset-and-reuse.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_parallel_peak_qubits_not_halved : (∀ (n : ℕ),\n    1 ≤ n →\n      (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).liveAfterM1 <\n          (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).peakQubits ∧\n        (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).peakQubits =\n          2 * (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).liveAfterM1) ∧\n  (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule 2).liveAfterM1 = 2 ∧\n    (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule 2).peakQubits = 4 ∧\n      (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule 2).liveAfterM1 <\n        (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule 2).peakQubits",
+    "statement_sha256": "6e11f6fa77764e49cc92c80a2c2640399d4b20a2d275f8ee945867e55b749536"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.erratum_e003_sign_decoder_nonnegative_projector_degenerate": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Confirmed Erratum `e003`** (Section 4 Step 4–5 Eqs. (28)–(29), p. 7):\nEq. (28) defines `E = ⟨Φ|₂ P |Φ⟩₂` for a projection operator `P`, and Eq. (29) computes the MSE\ncost `f = (1/m) ∑ [y_i - sgn(E)]²`. Because every orthogonal projector satisfies `E ≥ 0`:\n1. `realSgn E` NEVER outputs `-1` (`realSgn E = 0 ∨ realSgn E = 1`), so for any bipolar label\n   `y = -1`, `(-1 - realSgn E)² ≥ 1` (and `= 4` whenever `E > 0`).\n2. For EVERY state with strictly positive overlap `E > 0` — including the explicit normalized\n   single-qubit state `|Φ_ε⟩ = (1/10)|0⟩ + (√99/10)|1⟩` whose `|0⟩⟨0|` expectation is `E = 1/100`\n   (99% in `|1⟩`!) — `realSgn E = 1` identically!\n3. Consequently, on any balanced binary `{0, 1}` dataset (`m = 2 k` examples, `k` with `y = 0` and\n   `k` with `y = 1`) where all outputs have nonzero projector overlap `E_i > 0`, Eq. (29)'s decoder\n   outputs constant `+1`, misclassifying 100% of class-0 examples and giving exact loss `1/2`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e003_sign_decoder_nonnegative_projector_degenerate : (∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : Matrix ι ι ℂ) (Φ : ι → ℂ),\n    QatlibQuantumMachineLearning.Papers.QKSAN23.IsOrthoProj P →\n      have E := (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Φ (P.mulVec Φ)).re;\n      0 ≤ E ∧\n        (QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E = 0 ∨\n            QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E = 1) ∧\n          QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E ≠ -1 ∧\n            1 ≤ (-1 - QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E) ^ 2 ∧\n              (0 < E →\n                QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E = 1 ∧\n                  (-1 - QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E) ^ 2 = 4)) ∧\n  (have Φ := ![1 / 10, ↑(√99 / 10)];\n    have P₀ := QatlibQuantumMachineLearning.Papers.QKSAN23.ketProj 0;\n    have E := (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Φ (P₀.mulVec Φ)).re;\n    QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC Φ = 1 ∧\n      E = 1 / 100 ∧ QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn E = 1) ∧\n    ∀ {k : ℕ} (E : Fin (2 * k) → ℝ),\n      1 ≤ k →\n        (∀ (i : Fin (2 * k)), 0 < E i) →\n          have y := fun i => if ↑i < k then 0 else 1;\n          (∑ i, (y i - QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E i)) ^ 2) / ↑(2 * k) = 1 / 2",
+    "statement_sha256": "e2c174b0aa97d30aef3d1bc5cdfa02f2ebf98c0f5e65962fd6300cbeb585e46e"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.innerC_conj_and_adjoint": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "Conjugate symmetry `⟨u | v⟩ = conj ⟨v | u⟩` and adjoint identity `⟨A u | v⟩ = ⟨u | Aᴴ v⟩`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem innerC_conj_and_adjoint : ∀ {ι : Type u_1} [inst : Fintype ι] (A : Matrix ι ι ℂ) (u v : ι → ℂ),\n  QatlibQuantumMachineLearning.Papers.QKSAN23.innerC u v =\n      star (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC v u) ∧\n    QatlibQuantumMachineLearning.Papers.QKSAN23.innerC (A.mulVec u) v =\n      QatlibQuantumMachineLearning.Papers.QKSAN23.innerC u (A.conjTranspose.mulVec v)",
+    "statement_sha256": "de78287913d0d555b30790812fd24ec6bada6e8e9c924fe0101726180a3f418c"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.innerC_self_eq_normSqC": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "Exact relation `⟨u | u⟩ = (‖u‖² : ℂ)` and nonnegativity `0 ≤ ‖u‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem innerC_self_eq_normSqC : ∀ {ι : Type u_1} [inst : Fintype ι] (u : ι → ℂ),\n  QatlibQuantumMachineLearning.Papers.QKSAN23.innerC u u = ↑(QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC u) ∧\n    0 ≤ QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC u",
+    "statement_sha256": "60e5bd7ef86e5ee0863edcae8d2759b59b3d9a247b4ad940bbf1a4fcc14d7553"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.orthoProj_expect_eq_normSq": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "Orthogonal projection identity: for `Pᴴ = P = P²`, `⟨Φ | P Φ⟩ = (‖P Φ‖² : ℂ)` and\n`0 ≤ ‖P Φ‖² ≤ ‖Φ‖²`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem orthoProj_expect_eq_normSq : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : Matrix ι ι ℂ),\n  QatlibQuantumMachineLearning.Papers.QKSAN23.IsOrthoProj P →\n    ∀ (Φ : ι → ℂ),\n      QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Φ (P.mulVec Φ) =\n          ↑(QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (P.mulVec Φ)) ∧\n        0 ≤ QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (P.mulVec Φ) ∧\n          QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (P.mulVec Φ) ≤\n            QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC Φ",
+    "statement_sha256": "470ae5093cd5329072737d3aa9e176b244651687636cc293da2db9e98b0a6ecb"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.qksas_query_key_overlap_and_probability": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Section 3.1 Definitions 3.1–3.5 & Eqs. (11)–(17), (20)–(21) (pp. 4–5)**:\nGiven unitary feature-map encodings `Uφi, Uφj` and variational layers `U₁, U₂` on a register of\nbasis `ι` with ground state `z₀ : ι`, let `|Q⟩ = U₁ Uφi |z₀⟩`, `|K⟩ = U₂ Uφj |z₀⟩`, and\n`S = Uφjᴴ U₂ᴴ U₁ Uφi`. Then:\n1. `S` is unitary, and `⟨K | Q⟩ = ⟨z₀ | S | z₀⟩` with `|⟨Q | K⟩|² = |⟨K | Q⟩|² = |⟨z₀ | S | z₀⟩|²`.\n2. Ground-state measurement probability identity (Eq. (21)):\n   `⟨z₀ | Sᴴ P₀ S | z₀⟩ = (|⟨Q | K⟩|² : ℂ)` and `‖P₀ (S |z₀⟩)‖² = |⟨Q | K⟩|² ∈ [0, 1]`,\n   and this equals the transposed expression `⟨z₀ | S P₀ Sᴴ | z₀⟩` printed in Def. 3.5's proof.\n3. Diagonal self-attention identity: when `Uφi = Uφj` and `U₁ = U₂`, `|⟨Q | K⟩|² = 1`.\n4. Amplitude-coding normalization (Eq. (14)): for any nonzero `w : Fin l → ℝ` with `l ≤ 2^n`,\n   embedding `α_c = w_c / √(∑ d, w_d²)` (and `0` for `c ≥ l`) yields exact unit norm `∑ α_c² = 1`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "QKSAN23"
+      }
+    ],
+    "statement": "theorem qksas_query_key_overlap_and_probability : (∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (z₀ : ι) (Uφi Uφj U₁ U₂ : Matrix ι ι ℂ),\n    QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary Uφi →\n      QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary Uφj →\n        QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U₁ →\n          QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U₂ →\n            have Q := (U₁ * Uφi).mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀);\n            have K := (U₂ * Uφj).mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀);\n            have S := Uφj.conjTranspose * U₂.conjTranspose * U₁ * Uφi;\n            have P₀ := QatlibQuantumMachineLearning.Papers.QKSAN23.ketProj z₀;\n            QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary S ∧\n              QatlibQuantumMachineLearning.Papers.QKSAN23.innerC K Q =\n                  QatlibQuantumMachineLearning.Papers.QKSAN23.innerC\n                    (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)\n                    (S.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)) ∧\n                Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q K) =\n                    Complex.normSq\n                      (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC\n                        (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)\n                        (S.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀))) ∧\n                  QatlibQuantumMachineLearning.Papers.QKSAN23.innerC\n                        (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)\n                        ((S.conjTranspose * P₀ * S).mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)) =\n                      ↑(Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q K)) ∧\n                    QatlibQuantumMachineLearning.Papers.QKSAN23.innerC\n                          (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)\n                          ((S * P₀ * S.conjTranspose).mulVec\n                            (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀)) =\n                        ↑(Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q K)) ∧\n                      QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC\n                            (P₀.mulVec (S.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀))) =\n                          Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q K) ∧\n                        0 ≤ Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q K) ∧\n                          Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q K) ≤ 1) ∧\n  (∀ {ι : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] (z₀ : ι) (Uφ U₁ : Matrix ι ι ℂ),\n      QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary Uφ →\n        QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U₁ →\n          have Q := (U₁ * Uφ).mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet z₀);\n          Complex.normSq (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Q Q) = 1) ∧\n    ∀ {l n : ℕ} (w : Fin l → ℝ),\n      l ≤ 2 ^ n →\n        (∃ c, w c ≠ 0) →\n          have denom := √(∑ d, w d ^ 2);\n          have amp := fun c => if h : ↑c < l then w ⟨↑c, h⟩ / denom else 0;\n          0 < denom ∧ ∑ c, amp c ^ 2 = 1",
+    "statement_sha256": "77d8e8570dd56a58ea671f699fdb831bf568ae0a9d13922af1caeeea98c09b36"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.register_accounting_parallel_vs_sequential_reuse": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Section 4 Fig. 5, Fig. 6 & Eqs. (25)–(27) (pp. 6–7): Live-Register Accounting**:\nFor any register width `n ≥ 1`:\n1. In the parallel two-register circuit of Fig. 5 / Fig. 6 / Eq. (26):\n   `liveBeforeM1 = 2 n`, `releasedByM1 = n`, `liveAfterM1 = n` (`liveBeforeM1 - releasedByM1 = liveAfterM1`),\n   and `peakQubits = 2 n` (`4` qubits in Fig. 6 for `n = 2`).\n2. In the repaired sequential mid-circuit reset-and-reuse schedule (valid because Register 1 and\n   Register 2 are unentangled before M1 in Eq. (26)):\n   `liveBeforeM1 = n`, `liveAfterM1 = n`, and `peakQubits = n`, achieving the 2× peak-width reduction\n   `2 * (sequentialReuseQKSANSchedule n).peakQubits = (parallelQKSANSchedule n).peakQubits`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "QKSAN23"
+      }
+    ],
+    "statement": "theorem register_accounting_parallel_vs_sequential_reuse : ∀ (n : ℕ),\n  (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).liveBeforeM1 = 2 * n ∧\n    (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).releasedByM1 = n ∧\n      (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).liveAfterM1 = n ∧\n        (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).liveBeforeM1 -\n              (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).releasedByM1 =\n            (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).liveAfterM1 ∧\n          (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).peakQubits = 2 * n ∧\n            (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule 2).peakQubits = 4 ∧\n              (QatlibQuantumMachineLearning.Papers.QKSAN23.sequentialReuseQKSANSchedule n).peakQubits = n ∧\n                2 * (QatlibQuantumMachineLearning.Papers.QKSAN23.sequentialReuseQKSANSchedule n).peakQubits =\n                  (QatlibQuantumMachineLearning.Papers.QKSAN23.parallelQKSANSchedule n).peakQubits",
+    "statement_sha256": "a4ab807d33c940d62653bdf35d8330025456864039ce5de311d53b309d321e4c"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.repaired_projector_expectation_and_centered_decoder": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "**Repaired Section 4 Step 4–5 Eqs. (28)–(29) (p. 7): Projector Expectation Range & Centered\nThreshold Decoder**:\n1. For ANY orthogonal projector `P` (`Pᴴ = P, P² = P`) and ANY normalized state `Φ` (`‖Φ‖² = 1`),\n   the expectation `E = (⟨Φ | P | Φ⟩).re` satisfies `⟨Φ | P | Φ⟩ = (E : ℂ)` and `0 ≤ E ≤ 1`.\n2. Replacing the degenerate decoder `sgn(E)` with a centered threshold decoder `sgn(E - τ)` for\n   `τ ∈ (0, 1)` (e.g., `τ = 1/2`, equivalently `sgn(⟨Φ | Z | Φ⟩)` for Pauli `Z = 2 P - I`):\n   - Takes `+1` when `E > τ` and `-1` when `E < τ`;\n   - On single-qubit eigenstates `|0⟩` (`E = 1`) and `|1⟩` (`E = 0`) under `P₀ = |0⟩⟨0|` and\n     `τ = 1/2`, yields exact bipolar predictions `+1` and `-1` with zero squared-error loss on\n     labels `y ∈ {+1, -1}` (and `2 E - 1 = ⟨Φ | (2 P₀ - I) | Φ⟩` recovers Pauli-Z expectation).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "QKSAN23"
+      }
+    ],
+    "statement": "theorem repaired_projector_expectation_and_centered_decoder : (∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (P : Matrix ι ι ℂ) (Φ : ι → ℂ),\n    QatlibQuantumMachineLearning.Papers.QKSAN23.IsOrthoProj P →\n      QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC Φ = 1 →\n        have E := (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Φ (P.mulVec Φ)).re;\n        QatlibQuantumMachineLearning.Papers.QKSAN23.innerC Φ (P.mulVec Φ) = ↑E ∧ 0 ≤ E ∧ E ≤ 1) ∧\n  (∀ {τ E : ℝ},\n      0 < τ →\n        τ < 1 →\n          (τ < E → QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E - τ) = 1) ∧\n            (E < τ → QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E - τ) = -1)) ∧\n    have P₀ := QatlibQuantumMachineLearning.Papers.QKSAN23.ketProj 0;\n    have E0 :=\n      (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 0)\n          (P₀.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 0))).re;\n    have E1 :=\n      (QatlibQuantumMachineLearning.Papers.QKSAN23.innerC (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1)\n          (P₀.mulVec (QatlibQuantumMachineLearning.Papers.QKSAN23.basisKet 1))).re;\n    E0 = 1 ∧\n      E1 = 0 ∧\n        QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E0 - 1 / 2) = 1 ∧\n          QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E1 - 1 / 2) = -1 ∧\n            (1 - QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E0 - 1 / 2)) ^ 2 +\n                (-1 - QatlibQuantumMachineLearning.Papers.QKSAN23.realSgn (E1 - 1 / 2)) ^ 2 =\n              0",
+    "statement_sha256": "138cbc8bb9a34fd112306926c3a8b2bc02e098673ac31598058e8b0dacde9017"
+  },
+  "QatlibQuantumMachineLearning.Papers.QKSAN23.unitary_preserves_innerC_and_closed": {
+    "file": "QatlibQuantumMachineLearning/Papers/QKSAN23/KernelSelfAttentionAndDMP.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.QKSAN23.KernelSelfAttentionAndDMP",
+    "note": "Unitary matrices preserve `innerC` and `normSqC`, and form a group under multiplication and `ᴴ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "QKSAN23",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem unitary_preserves_innerC_and_closed : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (U V : Matrix ι ι ℂ),\n  QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U →\n    QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary V →\n      ∀ (u v : ι → ℂ),\n        QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary U.conjTranspose ∧\n          QatlibQuantumMachineLearning.Papers.QKSAN23.IsUnitary (U * V) ∧\n            QatlibQuantumMachineLearning.Papers.QKSAN23.innerC (U.mulVec u) (U.mulVec v) =\n                QatlibQuantumMachineLearning.Papers.QKSAN23.innerC u v ∧\n              QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC (U.mulVec u) =\n                QatlibQuantumMachineLearning.Papers.QKSAN23.normSqC u",
+    "statement_sha256": "ea2460760f138e88011328b17bcb38fd93aaaa112269ec7510ddafb334f7ebb7"
+  },
   "QatlibQuantumMachineLearning.Papers.QNNCapacity19.eq1_capacity_pigeonhole_bound": {
     "file": "QatlibQuantumMachineLearning/Papers/QNNCapacity19/CapacityBoundAndInterpolation.lean",
     "module": "QatlibQuantumMachineLearning.Papers.QNNCapacity19.CapacityBoundAndInterpolation",

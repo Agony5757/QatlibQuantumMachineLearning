@@ -1,0 +1,397 @@
+{
+  "id": "OpValQKernel25",
+  "title": "Position: Quantum Kernel Machines Should Move Beyond Scalar-Valued Kernels to Realize Their Potential",
+  "authors": [
+    "Hachem Kadri",
+    "Joachim Tomasi",
+    "Yuka Hashimoto",
+    "Sandrine Anthoine"
+  ],
+  "year": "2026",
+  "venue": "Proceedings of the 43rd International Conference on Machine Learning (ICML 2026, PMLR 306); arXiv:2506.03779v2",
+  "arxiv_id": "2506.03779",
+  "doi": "10.48550/arXiv.2506.03779",
+  "cite_key": "OpValQKernel25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2506.03779v2",
+    "version": "v2",
+    "sha256": "7542098742de93be0f7ff96df1b97f2b15d49cb473ea75aceb8bfec83353e769"
+  },
+  "summary": "Advocates moving quantum kernel machines from scalar-valued kernels to operator-valued kernels (OVKs) via partial-trace entanglement K(x, z) = Tr_X(U_{YX} (rho_Y otimes rho_X(x, z)) U_{YX}^dagger) (Definition 3.1 Eq. (1)) and proposes a swap-test circuit implementation (Appendix D Eqs. (2)-(10)) alongside Choi-matrix channel estimation experiments (Appendix B). This development proves the block-Gram PSD characterization of Definition A.1, derives an explicit Kraus decomposition and complete-positivity block-Gram preservation theorem showing that Definition 3.1 Eq. (1) yields a valid PSD OVK whenever the input feature family is block-PSD (in particular for factorized quantum feature encodings) (c001, Grade B due to confirmed erratum e001); proves the finite-input Theorem A.3 bijection between PSD OVKs and unique vector-valued RKHSs (under standard argument order z |-> K(z, x) y), Remark 3.2 separable-unitary factorization, Remark 3.3 scalar fidelity trace identity, and CPTP validity of the Appendix B bit-flip and dephasing channels (c002, Grade B due to confirmed erratum e002); and proves the Appendix D Eqs. (2)-(8) swap-test state evolution, post-selection probability (1 + |<psi_z|psi_x>|^2)/2, exact partial trace, and density-matrix validity (c003, Grade B due to confirmed erratum e001). Two Lean-verified counterexamples certify that entrywise density validity in Definition 3.1 Eq. (1) and Appendix D Eqs. (8)-(10) fails Definition A.1 block positivity under a non-separable SWAP unitary (e001, quadratic form -1 < 0 on 1-qubit orthogonal states) and that Remark 3.3's product rho_X(x) rho_X(z) is non-Hermitian for non-commuting pure states such as |0> and |+> (e002).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1, Definition 3.1 and Eq. (1), p. 5; Appendix A, Definition A.1, p. 15",
+      "statement": "A matrix-valued kernel K : X x X -> M_d(C) satisfies Definition A.1 (positive semi-definite operator-valued kernel) if and only if its block Gram matrix [K(x_i, x_j)] is Hermitian positive semidefinite. For any fixed Hermitian positive semidefinite output state rho_Y and any joint unitary U_{YX}, the quantum operator-valued kernel map Phi(A) = Tr_X(U_{YX} (rho_Y otimes A) U_{YX}^dagger) of Definition 3.1 Eq. (1) is adjoint-preserving, admits an explicit finite Kraus decomposition Phi(A) = sum_l V_l A V_l^dagger, and is completely positive, hence preserves block Gram positive semidefiniteness for every block-PSD input feature family A(x, z). In particular, every factorized feature encoding A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z) induces a valid PSD quantum OVK.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.1, Remarks 3.2-3.3, p. 5; Appendix A, Definitions A.1-A.2 and Theorem A.3, p. 15; Appendix B, Table 1, p. 16",
+      "statement": "Every finite-input PSD operator-valued kernel K : X x X -> M_d(C) stands in bijection with a unique vector-valued reproducing kernel Hilbert space H_K of functions X -> C^d satisfying the reproducing property <f(x), y> = <f, K(., x) y>_{H_K} (Theorem A.3, under standard argument order z |-> K(z, x) y; Appendix A Def. A.2(i) prints reversed K(x, z) y). Under a separable unitary U_{YX} = U_Y otimes U_X (Remark 3.2), Eq. (1) factors as Tr(A(x, z)) U_Y rho_Y U_Y^dagger. For pure-state feature products A(x, z) = rho_X(x) rho_X(z) with rho_X(x) = |psi_x><psi_x| (Remark 3.3), Tr(rho_X(x) rho_X(z)) = |<psi_x|psi_z>|^2 recovers the scalar fidelity kernel (though rho_X(x) rho_X(z) is non-Hermitian for non-commuting states; see erratum e002). In Appendix B, the single-qubit bit-flip and dephasing channels used for Choi-matrix regression are valid CPTP maps.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix D, Figures 7-8 and Eqs. (2)-(10), pp. 17-18",
+      "statement": "Starting from |0>_a |psi_z>_Z |psi_x>_X, the swap-test circuit (H_a otimes I_{ZX}) CSWAP_{a,ZX} (H_a otimes I_{ZX}) prepares |Psi_3> = (1/2)|0>_a(|psi_z>|psi_x> + |psi_x>|psi_z>) + (1/2)|1>_a(|psi_z>|psi_x> - |psi_x>|psi_z>) (Eq. (5)). Measuring the ancilla in |0>_a succeeds with probability (1 + |<psi_z|psi_x>|^2)/2 in [1/2, 1] (Figure 7 and Eq. (7)), and tracing out register Z from the post-selected state yields the exact symmetric Hermitian unit-trace positive semidefinite density matrix sigma_{x,z} = (|psi_x><psi_x| + |psi_z><psi_z| + <psi_z|psi_x>|psi_x><psi_z| + <psi_x|psi_z>|psi_z><psi_x|) / (2(1 + |<psi_z|psi_x>|^2)) (Eq. (8)). However, feeding this density-matrix family into Definition 3.1 Eq. (1) with a non-separable unitary (Eq. (10)) does not in general yield a PSD operator-valued kernel (see erratum e001).",
+      "aspects": [
+        "math",
+        "circuit"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.isPsdOVK_iff_blockMatrix_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Appendix A Def. A.1: equivalence between OVK PSD condition and Hermitian PSD block Gram matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_conjTranspose",
+      "claims": [
+        "c001"
+      ],
+      "note": "Definition 3.1 Eq. (1): adjoint preservation Phi(A^dagger) = Phi(A)^dagger."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_kraus_decomp",
+      "claims": [
+        "c001"
+      ],
+      "note": "Definition 3.1 Eq. (1): explicit finite Kraus decomposition of Tr_X(U_{YX} (rho_Y otimes A) U_{YX}^dagger)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_preserves_block_posSemidef",
+      "claims": [
+        "c001"
+      ],
+      "note": "Repaired Definition 3.1 Eq. (1): complete positivity preserves block Gram PSD from block-PSD input features."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovk_valid_from_factorized_features",
+      "claims": [
+        "c001"
+      ],
+      "note": "Sufficient condition for valid quantum OVK: factorized feature maps A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.eval_inj",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A Def. A.2: evaluation map on finite vector-valued RKHS is injective."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.rep_mem",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A Def. A.2(i): feature functions z |-> K(z, x) y belong to the vector-valued RKHS."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.rep_eval",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A Def. A.2: explicit evaluation identity for reproducing representers K(., x) y."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.reproducing",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A Def. A.2(ii): vector-valued reproducing property <f(x), y> = <f, K(., x) y>."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.ovk_rkhs_bijection_finite",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix A Theorem A.3: finite-input bijection between PSD operator-valued kernels and unique vector-valued RKHSs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.remark32_separable_unitary",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 3.1 Remark 3.2: separable unitary U_Y otimes U_X factors Eq. (1) into Tr(A) U_Y rho_Y U_Y^dagger."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.remark33_scalar_fidelity",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section 3.1 Remark 3.3: trace of pure-state product rho_X(x) rho_X(z) recovers scalar fidelity |<psi_x|psi_z>|^2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.appendixB_bitflip_dephasing_cptp",
+      "claims": [
+        "c002"
+      ],
+      "note": "Appendix B (p. 16): bit-flip and dephasing channels are completely positive trace-preserving maps."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D Eqs. (2)-(5): exact swap-test circuit state evolution |Psi_3>."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_postselect_prob",
+      "claims": [
+        "c003"
+      ],
+      "note": "Figure 7 and Appendix D Eq. (7): exact ancilla-|0> post-selection probability (1 + |<psi_z|psi_x>|^2)/2 in [1/2, 1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_partialTrace_eq_eq8",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D Eqs. (7)-(8): exact partial trace over Z of the post-selected swap-test state."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestFeatureMat_isDensity",
+      "claims": [
+        "c003"
+      ],
+      "note": "Appendix D Eq. (8): post-selected swap-test matrix sigma_{x,z} is Hermitian, positive semidefinite, and trace 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swap2Mat_unitary_and_nonseparable",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "2-qubit SWAP gate is unitary and strictly non-separable (cannot be written as U_Y otimes U_X)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_swap2_eq",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Exact identity Tr_X(SWAP (rho_Y otimes A) SWAP^dagger) = A for every trace-1 output state rho_Y."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.erratum_def31_and_eq8_non_psd_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Refutation of confirmed erratum e001: 1-qubit orthogonal states with SWAP and Appendix D Eq. (8) yield density blocks yet negative quadratic form -1 < 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.erratum_remark33_rho_product_nonhermitian",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Refutation of confirmed erratum e002: on |0> and |+>, rho_0 rho_+ has trace 1/2 but is not Hermitian, hence not a density operator."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Unitarity and strict non-separability of the 2-qubit SWAP gate together with the exact partial-trace identity Tr_X(SWAP (rho_Y otimes A) SWAP^dagger) = A for unit-trace rho_Y.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying confirmed source errata e001 (non-PSD failure of Definition 3.1 Eq. (1) and Appendix D Eqs. (8)-(10) under SWAP) and e002 (non-Hermiticity of Remark 3.3 state product rho_X(x) rho_X(z)).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Definition 3.1 Eq. (1) (p. 5) defines a quantum operator-valued kernel from an arbitrary family of density operators rho_X(x, z), and Appendix D Eqs. (8)-(10) (pp. 17-18) instantiate rho_X(x, z) via a post-selected swap test, without requiring the input family [rho_X(x_i, x_j)]_{i,j} to form a block-PSD matrix. Entrywise density validity does not imply Definition A.1 block positivity.",
+      "source": {
+        "locator": "Section 3.1, Definition 3.1 Eq. (1), p. 5; Appendix D, Eqs. (8)-(10), pp. 17-18",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.03779v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take 1-qubit orthogonal inputs |psi_0> = |0>, |psi_1> = |1>, output state rho_Y = |0><0|, and the non-separable joint unitary U_{YX} = SWAP. Appendix D Eq. (8) produces valid density matrices sigma_{0,0} = |0><0|, sigma_{1,1} = |1><1|, and sigma_{0,1} = sigma_{1,0} = I/2. Because Tr_X(SWAP (rho_Y otimes A) SWAP^dagger) = A whenever Tr(rho_Y) = 1, the resulting kernel is K(x_i, x_j) = sigma_{x_i, x_j}. Evaluating the Definition A.1 quadratic form on y_0 = 2|1>, y_1 = -|1> gives <y_0, K(0,0) y_0> + <y_0, K(0,1) y_1> + <y_1, K(1,0) y_0> + <y_1, K(1,1) y_1> = 0 - 1 - 1 + 1 = -1 < 0, violating Definition A.1 and precluding any vector-valued RKHS by Theorem A.3. Validity is restored by requiring the input family A(x, z) itself to be block-PSD (e.g., factorized A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z)), as proved in qovkMap_preserves_block_posSemidef and qovk_valid_from_factorized_features."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/OpValQKernel25/SwapTestAndErratum.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.erratum_def31_and_eq8_non_psd_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 3.1 Remark 3.3 (p. 5) takes rho_X(x, z) = rho_X(x) rho_X(z) as an instance of the density operator rho_X(x, z) in Definition 3.1 Eq. (1). However, the product of two density matrices is not Hermitian (hence not a density operator) whenever rho_X(x) and rho_X(z) do not commute.",
+      "source": {
+        "locator": "Section 3.1, Remark 3.3, p. 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.03779v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For 1-qubit pure states |0> and |+> = (|0> + |1>)/sqrt(2), rho_0 = |0><0| and rho_+ = |+><+| are valid density matrices with Tr(rho_0 rho_+) = 1/2 = |<0|+>|^2, matching the scalar fidelity kernel value in Remark 3.3. Yet (rho_0 rho_+)_{0,1} = 1/2 while (rho_0 rho_+)_{1,0} = 0, so (rho_0 rho_+)^dagger != rho_0 rho_+; thus rho_X(x) rho_X(z) is neither Hermitian nor a density operator, and cannot be prepared as a physical quantum input state in Eq. (1) when U_{YX} is entangling."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/OpValQKernel25/SwapTestAndErratum.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.erratum_remark33_rho_product_nonhermitian"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Definition A.1 block-Gram PSD equivalence, complete positivity and Kraus decomposition of Definition 3.1 Eq. (1) on block-PSD/factorized inputs (c001); finite-input Theorem A.3 vector-valued RKHS bijection, Remarks 3.2-3.3 specializations, and Appendix B CPTP noise channels (c002); and Appendix D Eqs. (2)-(8) swap-test algebra and density-matrix validity (c003).",
+      "boundary": "All repaired positive theorems (CP block-Gram preservation, finite RKHS bijection, separable/scalar reductions, Appendix B CPTP channels, and Appendix D Eqs. (2)-(8) swap-test density output) are proved in full; c001 and c003 are capped at Grade B by confirmed erratum e001 (missing block-PSD hypothesis in Def. 3.1 & App. D Eq. (10), refuted via SWAP) and c002 is capped at Grade B by confirmed erratum e002 (Remark 3.3 non-Hermitian state product rho_X(x) rho_X(z), plus Def. A.2(i) reversed-argument typo).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.eval_inj",
+          "coverage": "full",
+          "note": "Proves injectivity of RKHS evaluation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.rep_eval",
+          "coverage": "full",
+          "note": "Proves representer evaluation identity."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.rep_mem",
+          "coverage": "full",
+          "note": "Proves feature functions z |-> K(z, x) y belong to H_K."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.reproducing",
+          "coverage": "full",
+          "note": "Proves vector-valued reproducing property."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.appendixB_bitflip_dephasing_cptp",
+          "coverage": "full",
+          "note": "Proves Appendix B bit-flip and dephasing channels are CPTP."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.isPsdOVK_iff_blockMatrix_posSemidef",
+          "coverage": "full",
+          "note": "Proves Def. A.1 OVK PSD <-> Hermitian PSD block Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.ovk_rkhs_bijection_finite",
+          "coverage": "full",
+          "note": "Proves Theorem A.3 finite-input bijection between PSD OVKs and unique vector-valued RKHSs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_conjTranspose",
+          "coverage": "full",
+          "note": "Proves adjoint preservation of Def. 3.1 Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_kraus_decomp",
+          "coverage": "full",
+          "note": "Proves finite Kraus decomposition of Def. 3.1 Eq. (1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_preserves_block_posSemidef",
+          "coverage": "restricted",
+          "note": "Proves repaired Def. 3.1 Eq. (1) preserves block Gram PSD under block-PSD input hypothesis (omitted in source, see e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovk_valid_from_factorized_features",
+          "coverage": "restricted",
+          "note": "Proves factorized features A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z) yield valid PSD quantum OVKs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.remark32_separable_unitary",
+          "coverage": "full",
+          "note": "Proves Remark 3.2 factorization under separable U_Y otimes U_X."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.remark33_scalar_fidelity",
+          "coverage": "restricted",
+          "note": "Proves Remark 3.3 trace identity Tr(rho_X(x) rho_X(z)) = |<psi_x|psi_z>|^2 (while e002 refutes rho_X(x) rho_X(z) being a density operator)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestFeatureMat_isDensity",
+          "coverage": "full",
+          "note": "Proves Appendix D Eq. (8) output matrix sigma_{x,z} is Hermitian, PSD, and trace 1 (while e001 refutes Eq. (10) kernel PSD)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3_eq",
+          "coverage": "full",
+          "note": "Proves Appendix D Eqs. (2)-(5) exact swap-test state |Psi_3>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_partialTrace_eq_eq8",
+          "coverage": "full",
+          "note": "Proves Appendix D Eqs. (7)-(8) exact post-selected partial trace."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_postselect_prob",
+          "coverage": "full",
+          "note": "Proves Figure 7 and Eq. (7) post-selection probability (1 + |<psi_z|psi_x>|^2)/2 in [1/2, 1]."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2506.03779v2 is a position paper formulating operator-valued quantum kernels and a finite-register swap-test circuit without asymptotic scaling theorems."
+    },
+    "circuit": {
+      "rank": "B",
+      "target": "Appendix D Figures 7-8 and Eqs. (2)-(10) three-register Hadamard + CSWAP swap-test quantum circuit evolution, ancilla-|0> post-selection probability, and post-selected register partial trace (c003).",
+      "boundary": "The circuit state evolution |Psi_3>, post-selection probability (1 + |<psi_z|psi_x>|^2)/2, and exact partial trace Eq. (8) are proved in full; c003 is capped at Grade B overall because Appendix D Eq. (10) claims feeding the circuit output into Eq. (1) yields a valid PSD OVK (refuted by confirmed erratum e001).",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3_eq",
+          "coverage": "full",
+          "note": "Proves exact gate-level state evolution of (H otimes I) CSWAP (H otimes I) on |0>|psi_z>|psi_x>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_partialTrace_eq_eq8",
+          "coverage": "full",
+          "note": "Proves exact post-selected partial trace Eq. (8) over register Z."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_postselect_prob",
+          "coverage": "full",
+          "note": "Proves exact ancilla-|0> measurement probability (1 + |<psi_z|psi_x>|^2)/2."
+        }
+      ]
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2506.03779v2 proves no sample-complexity, shot-overhead, or gate-count scaling theorem."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "45c121d60ef96106552459acd052970a38f92063",
+    "note": "Source arXiv:2506.03779v2 reviewed and verified across all 3 claims (c001, c002, c003 Grade B; paper_rank B). Confirmed Lean counterexamples certify e001 (Def. 3.1 Eq. (1) and App. D Eqs. (8)-(10) fail block-Gram PSD under non-separable SWAP; repaired by requiring block-PSD/factorized input features) and e002 (Remark 3.3 rho_X(x) rho_X(z) is non-Hermitian for non-commuting pure states)."
+  },
+  "relations": []
+}

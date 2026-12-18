@@ -1,0 +1,201 @@
+{
+  "track": "D01",
+  "arxiv_id": "2506.03779v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2506.03779v2",
+    "version": "v2",
+    "sha256": "7542098742de93be0f7ff96df1b97f2b15d49cb473ea75aceb8bfec83353e769"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section 3.1, Definition 3.1 and Eq. (1), p. 5; Appendix A, Definition A.1, p. 15",
+      "statement": "A matrix-valued kernel K : X x X -> M_d(C) satisfies Definition A.1 (positive semi-definite operator-valued kernel) if and only if its block Gram matrix [K(x_i, x_j)] is Hermitian positive semidefinite. For any fixed Hermitian positive semidefinite output state rho_Y and any joint unitary U_{YX}, the quantum operator-valued kernel map Phi(A) = Tr_X(U_{YX} (rho_Y otimes A) U_{YX}^dagger) of Definition 3.1 Eq. (1) is adjoint-preserving, admits an explicit finite Kraus decomposition Phi(A) = sum_l V_l A V_l^dagger, and is completely positive, hence preserves block Gram positive semidefiniteness for every block-PSD input feature family A(x, z). In particular, every factorized feature encoding A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z) induces a valid PSD quantum OVK.",
+      "status": "partial",
+      "gap": "Confirmed source erratum e001 refuted with formal SWAP counterexample; repaired CP block-Gram preservation and factorized-feature validity proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.isPsdOVK_iff_blockMatrix_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem isPsdOVK_iff_blockMatrix_posSemidef : ∀ {n d : ℕ} (K : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ),\n  QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK K ↔\n    (QatlibQuantumMachineLearning.Papers.OpValQKernel25.blockMatrix K).PosSemidef",
+          "note": "Appendix A Def. A.1: equivalence between OVK PSD condition and Hermitian PSD block Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_conjTranspose",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem qovkMap_conjTranspose : ∀ {p m : ℕ} {ρY : Matrix (Fin p) (Fin p) ℂ},\n  ρY.IsHermitian →\n    ∀ (U : Matrix (Fin p × Fin m) (Fin p × Fin m) ℂ) (A : Matrix (Fin m) (Fin m) ℂ),\n      QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY U A.conjTranspose =\n        (QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY U A).conjTranspose",
+          "note": "Definition 3.1 Eq. (1): adjoint preservation Phi(A^dagger) = Phi(A)^dagger."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_kraus_decomp",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem qovkMap_kraus_decomp : ∀ {p m : ℕ} {ρY : Matrix (Fin p) (Fin p) ℂ} (hρY : ρY.IsHermitian) (U : Matrix (Fin p × Fin m) (Fin p × Fin m) ℂ)\n  (A : Matrix (Fin m) (Fin m) ℂ),\n  have UY := ↑hρY.eigenvectorUnitary;\n  QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY U A =\n    ∑ r,\n      ∑ k,\n        ↑(hρY.eigenvalues r) •\n          (QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkKrausOp U UY r k * A *\n            (QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkKrausOp U UY r k).conjTranspose)",
+          "note": "Definition 3.1 Eq. (1): explicit finite Kraus decomposition of Tr_X(U_{YX} (rho_Y otimes A) U_{YX}^dagger)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap_preserves_block_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem qovkMap_preserves_block_posSemidef : ∀ {n p m : ℕ} {ρY : Matrix (Fin p) (Fin p) ℂ},\n  ρY.PosSemidef →\n    ∀ (U : Matrix (Fin p × Fin m) (Fin p × Fin m) ℂ) {σ : Fin n → Fin n → Matrix (Fin m) (Fin m) ℂ},\n      QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK σ →\n        QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK fun i j =>\n          QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY U (σ i j)",
+          "note": "Repaired Definition 3.1 Eq. (1): complete positivity preserves block Gram PSD from block-PSD input features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovk_valid_from_factorized_features",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem qovk_valid_from_factorized_features : ∀ {n p m r : ℕ} {ρY : Matrix (Fin p) (Fin p) ℂ},\n  ρY.PosSemidef →\n    ∀ (U : Matrix (Fin p × Fin m) (Fin p × Fin m) ℂ) (Φ : Fin n → Matrix (Fin r) (Fin m) ℂ),\n      (QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK fun i j => (Φ i).conjTranspose * Φ j) ∧\n        QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK fun i j =>\n          QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY U ((Φ i).conjTranspose * Φ j)",
+          "note": "Sufficient condition for valid quantum OVK: factorized feature maps A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z)."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 3.1, Remarks 3.2-3.3, p. 5; Appendix A, Definitions A.1-A.2 and Theorem A.3, p. 15; Appendix B, Table 1, p. 16",
+      "statement": "Every finite-input PSD operator-valued kernel K : X x X -> M_d(C) stands in bijection with a unique vector-valued reproducing kernel Hilbert space H_K of functions X -> C^d satisfying the reproducing property <f(x), y> = <f, K(., x) y>_{H_K} (Theorem A.3, under standard argument order z |-> K(z, x) y; Appendix A Def. A.2(i) prints reversed K(x, z) y). Under a separable unitary U_{YX} = U_Y otimes U_X (Remark 3.2), Eq. (1) factors as Tr(A(x, z)) U_Y rho_Y U_Y^dagger. For pure-state feature products A(x, z) = rho_X(x) rho_X(z) with rho_X(x) = |psi_x><psi_x| (Remark 3.3), Tr(rho_X(x) rho_X(z)) = |<psi_x|psi_z>|^2 recovers the scalar fidelity kernel (though rho_X(x) rho_X(z) is non-Hermitian for non-commuting states; see erratum e002). In Appendix B, the single-qubit bit-flip and dephasing channels used for Choi-matrix regression are valid CPTP maps.",
+      "status": "partial",
+      "gap": "Confirmed source erratum e002 refuted with formal |0>, |+> counterexample (and Def. A.2(i) argument-order typo noted); Theorem A.3 finite-input RKHS bijection, Remark 3.2 factorization, Remark 3.3 fidelity trace identity, and Appendix B CPTP channels proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.eval_inj",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem eval_inj : ∀ {n p : ℕ} {K : Fin n → Fin n → Matrix (Fin p) (Fin p) ℂ}\n  (self : QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS K) (u v : Fin self.ambDim → ℂ),\n  self.memH u → self.memH v → self.eval u = self.eval v → u = v",
+          "note": "Appendix A Def. A.2: evaluation map on finite vector-valued RKHS is injective."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.rep_mem",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem rep_mem : ∀ {n p : ℕ} {K : Fin n → Fin n → Matrix (Fin p) (Fin p) ℂ}\n  (self : QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS K) (x : Fin n) (y : Fin p → ℂ),\n  self.memH (self.rep x y)",
+          "note": "Appendix A Def. A.2(i): feature functions z |-> K(z, x) y belong to the vector-valued RKHS."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.rep_eval",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem rep_eval : ∀ {n p : ℕ} {K : Fin n → Fin n → Matrix (Fin p) (Fin p) ℂ}\n  (self : QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS K) (x z : Fin n) (y : Fin p → ℂ),\n  self.eval (self.rep x y) z = (K z x).mulVec y",
+          "note": "Appendix A Def. A.2: explicit evaluation identity for reproducing representers K(., x) y."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS.reproducing",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem reproducing : ∀ {n p : ℕ} {K : Fin n → Fin n → Matrix (Fin p) (Fin p) ℂ}\n  (self : QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS K) (f : Fin self.ambDim → ℂ),\n  self.memH f → ∀ (x : Fin n) (y : Fin p → ℂ), star (self.rep x y) ⬝ᵥ f = star y ⬝ᵥ self.eval f x",
+          "note": "Appendix A Def. A.2(ii): vector-valued reproducing property <f(x), y> = <f, K(., x) y>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.ovk_rkhs_bijection_finite",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem ovk_rkhs_bijection_finite : ∀ {n p : ℕ} (K : Fin n → Fin n → Matrix (Fin p) (Fin p) ℂ),\n  Nonempty (QatlibQuantumMachineLearning.Papers.OpValQKernel25.FiniteVectorRKHS K) ↔\n    QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK K",
+          "note": "Appendix A Theorem A.3: finite-input bijection between PSD operator-valued kernels and unique vector-valued RKHSs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.remark32_separable_unitary",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem remark32_separable_unitary : ∀ {p m : ℕ} (ρY AY : Matrix (Fin p) (Fin p) ℂ) {BX : Matrix (Fin m) (Fin m) ℂ},\n  BX ∈ Matrix.unitaryGroup (Fin m) ℂ →\n    ∀ (A : Matrix (Fin m) (Fin m) ℂ),\n      QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) AY BX)\n            A =\n          A.trace • (AY * ρY * AY.conjTranspose) ∧\n        QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap ρY (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 BX)\n            A =\n          A.trace • ρY",
+          "note": "Section 3.1 Remark 3.2: separable unitary U_Y otimes U_X factors Eq. (1) into Tr(A) U_Y rho_Y U_Y^dagger."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.remark33_scalar_fidelity",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem remark33_scalar_fidelity : ∀ {m : ℕ} {BX : Matrix (Fin m) (Fin m) ℂ},\n  BX ∈ Matrix.unitaryGroup (Fin m) ℂ →\n    ∀ (φx φz : Fin m → ℂ),\n      QatlibQuantumMachineLearning.Papers.OpValQKernel25.qovkMap 1 (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 BX)\n          (QatlibQuantumMachineLearning.Papers.OpValQKernel25.pureDensity φx *\n            QatlibQuantumMachineLearning.Papers.OpValQKernel25.pureDensity φz)\n          0 0 =\n        ↑(Complex.normSq (star φz ⬝ᵥ φx))",
+          "note": "Section 3.1 Remark 3.3: trace of pure-state product rho_X(x) rho_X(z) recovers scalar fidelity |<psi_x|psi_z>|^2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.appendixB_bitflip_dephasing_cptp",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.OperatorValuedKernel",
+          "statement": "theorem appendixB_bitflip_dephasing_cptp : ∀ {a : ℝ},\n  0 ≤ a →\n    a ≤ 1 →\n      (∀ (σ : Matrix (Fin 2) (Fin 2) ℂ),\n          (QatlibQuantumMachineLearning.Papers.OpValQKernel25.bitFlipChannel a σ).trace = σ.trace) ∧\n        (∀ (σ : Matrix (Fin 2) (Fin 2) ℂ),\n            (QatlibQuantumMachineLearning.Papers.OpValQKernel25.dephasingChannel a σ).trace = σ.trace) ∧\n          ∀ {n : ℕ} (B : Fin n → Fin n → Matrix (Fin 2) (Fin 2) ℂ),\n            QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK B →\n              (QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK fun i j =>\n                  QatlibQuantumMachineLearning.Papers.OpValQKernel25.bitFlipChannel a (B i j)) ∧\n                QatlibQuantumMachineLearning.Papers.OpValQKernel25.IsPsdOVK fun i j =>\n                  QatlibQuantumMachineLearning.Papers.OpValQKernel25.dephasingChannel a (B i j)",
+          "note": "Appendix B (p. 16): bit-flip and dephasing channels are completely positive trace-preserving maps."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Appendix D, Figures 7-8 and Eqs. (2)-(10), pp. 17-18",
+      "statement": "Starting from |0>_a |psi_z>_Z |psi_x>_X, the swap-test circuit (H_a otimes I_{ZX}) CSWAP_{a,ZX} (H_a otimes I_{ZX}) prepares |Psi_3> = (1/2)|0>_a(|psi_z>|psi_x> + |psi_x>|psi_z>) + (1/2)|1>_a(|psi_z>|psi_x> - |psi_x>|psi_z>) (Eq. (5)). Measuring the ancilla in |0>_a succeeds with probability (1 + |<psi_z|psi_x>|^2)/2 in [1/2, 1] (Figure 7 and Eq. (7)), and tracing out register Z from the post-selected state yields the exact symmetric Hermitian unit-trace positive semidefinite density matrix sigma_{x,z} = (|psi_x><psi_x| + |psi_z><psi_z| + <psi_z|psi_x>|psi_x><psi_z| + <psi_x|psi_z>|psi_z><psi_x|) / (2(1 + |<psi_z|psi_x>|^2)) (Eq. (8)). However, feeding this density-matrix family into Definition 3.1 Eq. (1) with a non-separable unitary (Eq. (10)) does not in general yield a PSD operator-valued kernel (see erratum e001).",
+      "status": "partial",
+      "gap": "Confirmed source erratum e001 refuted with formal SWAP counterexample against Eq. (10); Appendix D Eqs. (2)-(8) swap-test state evolution, post-selection probability, exact partial trace, and density-matrix validity proved in full.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.SwapTestAndErratum",
+          "statement": "theorem swapTestPsi3_eq : ∀ {m : ℕ} (ψz ψx : Fin m → ℂ) (z x : Fin m),\n  QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3 ψz ψx (false, z, x) =\n      1 / 2 * (ψz z * ψx x + ψx z * ψz x) ∧\n    QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3 ψz ψx (true, z, x) =\n      1 / 2 * (ψz z * ψx x - ψx z * ψz x)",
+          "note": "Appendix D Eqs. (2)-(5): exact swap-test circuit state evolution |Psi_3>."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_postselect_prob",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.SwapTestAndErratum",
+          "statement": "theorem swapTest_postselect_prob : ∀ {m : ℕ} {ψz ψx : Fin m → ℂ},\n  star ψz ⬝ᵥ ψz = 1 →\n    star ψx ⬝ᵥ ψx = 1 →\n      ∑ z, ∑ x, Complex.normSq (QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3 ψz ψx (false, z, x)) =\n          (1 + Complex.normSq (star ψz ⬝ᵥ ψx)) / 2 ∧\n        1 / 2 ≤ (1 + Complex.normSq (star ψz ⬝ᵥ ψx)) / 2",
+          "note": "Figure 7 and Appendix D Eq. (7): exact ancilla-|0> post-selection probability (1 + |<psi_z|psi_x>|^2)/2 in [1/2, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTest_partialTrace_eq_eq8",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.SwapTestAndErratum",
+          "statement": "theorem swapTest_partialTrace_eq_eq8 : ∀ {m : ℕ} {ψx ψz : Fin m → ℂ},\n  star ψx ⬝ᵥ ψx = 1 →\n    star ψz ⬝ᵥ ψz = 1 →\n      have p0 := (1 + Complex.normSq (star ψz ⬝ᵥ ψx)) / 2;\n      (Matrix.of fun a b =>\n          (↑p0)⁻¹ *\n            ∑ z,\n              QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3 ψz ψx (false, z, a) *\n                star (QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestPsi3 ψz ψx (false, z, b))) =\n        QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestFeatureMat ψx ψz",
+          "note": "Appendix D Eqs. (7)-(8): exact partial trace over Z of the post-selected swap-test state."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestFeatureMat_isDensity",
+          "module": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.SwapTestAndErratum",
+          "statement": "theorem swapTestFeatureMat_isDensity : ∀ {m : ℕ} {ψx ψz : Fin m → ℂ},\n  star ψx ⬝ᵥ ψx = 1 →\n    star ψz ⬝ᵥ ψz = 1 →\n      (QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestFeatureMat ψx ψz).PosSemidef ∧\n        (QatlibQuantumMachineLearning.Papers.OpValQKernel25.swapTestFeatureMat ψx ψz).trace = 1",
+          "note": "Appendix D Eq. (8): post-selected swap-test matrix sigma_{x,z} is Hermitian, positive semidefinite, and trace 1."
+        }
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001",
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Definition 3.1 Eq. (1) (p. 5) defines a quantum operator-valued kernel from an arbitrary family of density operators rho_X(x, z), and Appendix D Eqs. (8)-(10) (pp. 17-18) instantiate rho_X(x, z) via a post-selected swap test, without requiring the input family [rho_X(x_i, x_j)]_{i,j} to form a block-PSD matrix. Entrywise density validity does not imply Definition A.1 block positivity.",
+      "source": {
+        "locator": "Section 3.1, Definition 3.1 Eq. (1), p. 5; Appendix D, Eqs. (8)-(10), pp. 17-18",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.03779v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Take 1-qubit orthogonal inputs |psi_0> = |0>, |psi_1> = |1>, output state rho_Y = |0><0|, and the non-separable joint unitary U_{YX} = SWAP. Appendix D Eq. (8) produces valid density matrices sigma_{0,0} = |0><0|, sigma_{1,1} = |1><1|, and sigma_{0,1} = sigma_{1,0} = I/2. Because Tr_X(SWAP (rho_Y otimes A) SWAP^dagger) = A whenever Tr(rho_Y) = 1, the resulting kernel is K(x_i, x_j) = sigma_{x_i, x_j}. Evaluating the Definition A.1 quadratic form on y_0 = 2|1>, y_1 = -|1> gives <y_0, K(0,0) y_0> + <y_0, K(0,1) y_1> + <y_1, K(1,0) y_0> + <y_1, K(1,1) y_1> = 0 - 1 - 1 + 1 = -1 < 0, violating Definition A.1 and precluding any vector-valued RKHS by Theorem A.3. Validity is restored by requiring the input family A(x, z) itself to be block-PSD (e.g., factorized A(x, z) = sum_r Lambda_r(x)^dagger Lambda_r(z)), as proved in qovkMap_preserves_block_posSemidef and qovk_valid_from_factorized_features."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/OpValQKernel25/SwapTestAndErratum.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.erratum_def31_and_eq8_non_psd_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 3.1 Remark 3.3 (p. 5) takes rho_X(x, z) = rho_X(x) rho_X(z) as an instance of the density operator rho_X(x, z) in Definition 3.1 Eq. (1). However, the product of two density matrices is not Hermitian (hence not a density operator) whenever rho_X(x) and rho_X(z) do not commute.",
+      "source": {
+        "locator": "Section 3.1, Remark 3.3, p. 5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2506.03779v2"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "For 1-qubit pure states |0> and |+> = (|0> + |1>)/sqrt(2), rho_0 = |0><0| and rho_+ = |+><+| are valid density matrices with Tr(rho_0 rho_+) = 1/2 = |<0|+>|^2, matching the scalar fidelity kernel value in Remark 3.3. Yet (rho_0 rho_+)_{0,1} = 1/2 while (rho_0 rho_+)_{1,0} = 0, so (rho_0 rho_+)^dagger != rho_0 rho_+; thus rho_X(x) rho_X(z) is neither Hermitian nor a density operator, and cannot be prepared as a physical quantum input state in Eq. (1) when U_{YX} is entangling."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/OpValQKernel25/SwapTestAndErratum.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.OpValQKernel25.erratum_remark33_rho_product_nonhermitian"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "open_obligations": [],
+  "checked_metadata_sha256": "7c0287dba771fe9639074efa9db812186b67011709b890d3075ac19da4376f94",
+  "library_commit": "45c121d60ef96106552459acd052970a38f92063"
+}

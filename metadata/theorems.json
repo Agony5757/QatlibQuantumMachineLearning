@@ -72326,6 +72326,343 @@
     "statement": "theorem schatten2_sq_oneQubit_diff : ∀ (ρ σ : Matrix (Fin 2) (Fin 2) ℂ),\n  ρ.IsHermitian →\n    σ.IsHermitian →\n      ρ.trace = 1 →\n        σ.trace = 1 →\n          ((ρ - σ).conjTranspose * (ρ - σ)).trace.re =\n            2 * (((ρ 0 0).re - (σ 0 0).re) ^ 2 + ((ρ 0 1).re - (σ 0 1).re) ^ 2 + ((ρ 0 1).im - (σ 0 1).im) ^ 2)",
     "statement_sha256": "b7eccf2728780c9d561789633ec6bec01b74afb65b84c36815969961939b04a8"
   },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulli_hoeffding_subG": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Centered Bernoulli Hoeffding sub-Gaussian lemma:\nfor `p ∈ [0, 1]`, the centered Bernoulli random variable `X(b) = (if b then 1 else 0) - p`\nis `SubG(1 / 4)` (and its negation `p - (if b then 1 else 0)` is also `SubG(1 / 4)`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem bernoulli_hoeffding_subG : ∀ {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1),\n  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG\n      (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulliDist p hp0 hp1)\n      (fun b => (if b = true then 1 else 0) - p) (1 / 4) ∧\n    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG\n      (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulliDist p hp0 hp1)\n      (fun b => p - if b = true then 1 else 0) (1 / 4)",
+    "statement_sha256": "07cfda04eed40ebc7a308312e377d16e51f272d58d5a1d3a612191b6798aa5a2"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e001_fact1_bernoulli_subG_false": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Confirmed Erratum `e001`** (Section II Fact 1, p. 3):\nFact 1 claims that `Z = X/N - p` with `X ~ Bin(N, p)` satisfies `Z ~ SubG(σ^2)` for ANY\n`σ^2 ≥ Var(Z)`. This is FALSE for asymmetric Bernoulli distributions (contradicting the paper's\nown Kearns–Saul optimal variance proxy Eq. (C6)): at `N = 1`, `p = 1/4`, `Var(Z) = 3/16`, yet at\n`s = 2`, `E[exp(2 Z)] = (1/4) exp(3/2) + (3/4) exp(-1/2) > exp(3/8) = exp((1/2) 2^2 Var(Z))`,\nso `¬ IsSubG (bernoulliDist (1/4)) Z (3/16)`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e001_fact1_bernoulli_subG_false : have hp0 := QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e001_fact1_bernoulli_subG_false._proof_1;\nhave hp1 := QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e001_fact1_bernoulli_subG_false._proof_2;\nhave d := QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulliDist (1 / 4) hp0 hp1;\nhave Z := fun b => (if b = true then 1 else 0) - 1 / 4;\nQatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar d Z = 3 / 16 ∧\n  (Real.exp (2 ^ 2 * (3 / 16) / 2) < d.expect fun b => Real.exp (2 * Z b)) ∧\n    ¬QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG d Z\n        (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar d Z)",
+    "statement_sha256": "288e9e43d3247cbf263af0f2f6f0514a231422d6d140b9c81f121cd393fdfb79"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e002_corollary21_misclassified_reliability_false": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Confirmed Erratum `e002`** (Section IV Corollary 2.1 Eqs. (26)–(28), p. 8; Appendix E Proof\nEqs. (E7)–(E8), p. 21):\nCorollary 2.1 defines `γ* = argmax_γ {ε_γ(f*) = ε_0(f*)}` (which only constrains margins of\n*correctly classified* points) and claims that `N ≥ (c^2 / (2 γ*^2)) ‖β*‖_2^2 log(1/δ)` implies\n`R_δ(f^(N), f*) = 1` (every datapoint has reliability `≥ 1 - δ`).\nCounterexample (`m = 1` support vector `β* = (1)`, `b* = -51/100`, `y_1 = y_2 = +1`,\n`K*(x_1, x_sv) = 1`, `K*(x_2, x_sv) = 1/2`, GATES `c = 1`, `δ = e^{-2}`, `N = 5`):\n- `g*(x_1) = 49/100 > 0` (correctly classified) and `g*(x_2) = -1/100 < 0` (misclassified), so\n  `γ* = 49/100` satisfies `ε_{γ*}(f*) = ε_0(f*) = 1/2`;\n- `N = 5` strictly satisfies Eq. (28) (`(1 / (2 * (49/100)^2)) * 1 * log(1 / e^{-2}) = 10000/2401 ≤ 5`);\n- yet on `x_2`, `K^(5)(x_2, x_sv) = Bin(5, 1/2) / 5`, so `g^(5)(x_2) = k/5 - 51/100` has the same\n  negative sign as `g*(x_2)` iff `k ≤ 2`, which occurs with exact probability `1/2 < 1 - e^{-2} = 1 - δ`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e002_corollary21_misclassified_reliability_false : have γStar := 49 / 100;\nhave δ := Real.exp (-2);\nhave N := 5;\nhave p5 :=\n  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun x =>\n    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.fairBoolDist;\nhave g5x2 := fun ω => (∑ j, if ω j = true then 1 else 0) / 5 - 51 / 100;\nhave gStarX2 := 1 / 2 - 51 / 100;\n(1 - 51 / 100 = γStar ∧ gStarX2 < 0) ∧\n  1 ^ 2 / (2 * γStar ^ 2) * 1 ^ 2 * Real.log (1 / δ) ≤ ↑N ∧\n    QatlibQuantumMachineLearning.Concepts.Probability.eventProb p5 {ω | 0 < g5x2 ω * gStarX2} = 1 / 2 ∧\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb p5 {ω | 0 < g5x2 ω * gStarX2} < 1 - δ",
+    "statement_sha256": "156cd95717f3e17f5384933291b41311c9805fa82769f71483bcd43853ed78dd"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e003_theorem3_symmetric_variance_factor2": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Confirmed Erratum `e003`** (Section V.A Theorem 3 suff-chance-2, p. 10; Appendix E Eqs.\n(E11)–(E12), p. 22):\nIn `R = -(1/2) β^T ΔK^(N) β = -(1/2) ∑_{i, j} ΔK_{ij}^(N) β_i β_j`, the proof treats all `m^2`\nentries `ΔK_{ij}` as independent, yielding variance-proxy weight `(1/4) ‖β‖_2^4` and threshold\n`t' = (c / (4 √N)) ‖β‖_2^2 κ(δ₂)` (Eq. (E12)). When the estimated training kernel matrix is\nsymmetric (`K_{ij} = K_{ji}` shared for `i < j`, even with exact diagonal `K_{ii} = 1`), the true\noff-diagonal squared-coefficient sum is `∑_{i < j} β_i^2 β_j^2 = (1/2)(‖β‖_2^4 - ∑_i β_i^4)`, which\nstrictly exceeds `(1/4) ‖β‖_2^4` for every `m ≥ 3` at `β = 1`!\nConcrete counterexample (`m = 5`, `M = 10` off-diagonal pairs, `K*_{ii} = 1`, `K*_{ij} = 1/2`\nrealized by `|φ_i⟩ = (1/√2)|0⟩ + (1/√2)|i⟩` in `ℂ^6`, `β = (1, 1, 1, 1, 1)`, `N = 1`, `c = 1`\nGATES, `δ₂ = e^{-5}`):\n- Printed Eq. (E12) threshold is `t' = (1/4) * 5 * √(2 * 5) < 4`;\n- Yet `Pr[R > t'] ≥ Pr[Bin(10, 1/2) ≥ 9] = 11 / 1024 > e^{-5} = δ₂`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e003_theorem3_symmetric_variance_factor2 : have δ₂ := Real.exp (-5);\nhave tPrinted := 1 / 4 * 5 * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa δ₂;\nhave p10 :=\n  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun x =>\n    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.fairBoolDist;\nhave R := fun ω => ∑ k, QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.radHalf (ω k);\n25 / 4 < 10 ∧\n  tPrinted < 4 ∧\n    QatlibQuantumMachineLearning.Concepts.Probability.eventProb p10 {ω | 4 ≤ R ω} = 11 / 1024 ∧\n      δ₂ < QatlibQuantumMachineLearning.Concepts.Probability.eventProb p10 {ω | tPrinted < R ω}",
+    "statement_sha256": "49017dd04b0f61d1215250fec6298e87df3d2ce1cf21bc04a620c8c9812720c2"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e004_theorem4_optimizer_dependence_counterexample": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Confirmed Erratum `e004`** (Section V.B Theorem 4 Eq. (38), p. 12; Section V.C Corollary 4.1\nEq. (45), p. 14; Appendix E Proof Eqs. (E14)–(E18), p. 22):\nTheorem 4 applies fixed-vector Lemma 1 to `(K* - K̂) β` and `β^T (K* - K̂) β` and concludes\n`Pr[J_rob^* ≤ Ĵ_rob^*] ≥ 1 - δ₁' - δ₂'`, overlooking that the minimizer `β̂*(K̂)` depends on the\nrandom matrix `K̂` (and that the diagonal shift `α = (c/(2√N)) κ(δ₂) + Δ(δ₂', T)` does not grow\nwith `m`, whereas `λ_min(K̂ - K*) = -Θ(√m / √T)`).\nUsing the explicit valid quantum kernel `K* = (1/2) I + (1/2) J` (`|⟨φ_a|φ_b⟩|^2 = 1/2` for `a ≠ b`,\n`1` on the diagonal) and `T = 1` symmetric GATES measurements `K̂(ω) = K* + symGatesNoiseMat ω`:\n1. Exact quantum kernel realizability: the unit vectors `φ_a : Fin (n + 2) → ℝ` defined by\n   `φ_a(0) = 1 / 2^{1/4}`, `φ_a(a + 1) = √(1 - 1 / √2)` (else `0`) satisfy `⟨φ_a, φ_a⟩^2 = 1`\n   and `⟨φ_a, φ_b⟩^2 = (1 / √2)^2 = 1/2` for all `a ≠ b`.\n2. For EVERY `α ≥ 0` and `n ≥ 1` with `4 (1 + 2 α) < √n`, the `K̂`-dependent vector\n   `v(ω) = (√n / 2, -E_{0, 1}, ..., -E_{0, n})` satisfies\n   `Pr[v(ω)^T (K̂(ω) + α I) v(ω) < 0] ≥ 1 - 4 / √n - 8 / n`.\n3. Whenever `v^T (K̂ + α I) v < 0`, for EVERY target bound `B : ℝ` (in particular `B = 0 ≤ J_rob^*`),\n   BOTH `ShofaR-Est` (Eqs. (39)–(41)) and `L1-ShofaR-Est` (Eqs. (45)–(46)) admit a feasible point\n   `(β, b, ξ, t)` with objective `C ∑ ξ_i + t < B` (unbounded below, violating Eq. (38) and Eq. (45))!\n4. Concrete instantiation at `m = 145` (`n = 144, √n = 12`), `N = 100`, `T = 1`, `c = 1` (GATES),\n   `δ₂ = δ₁' = δ₂' = 1/4`: `α = (1/(2√100)) κ(1/4) + (1/(2√1)) κ(1/4) < 1`, hence `4(1 + 2 α) < 12`\n   and `Pr[ShofaR-Est & L1-ShofaR-Est unbounded below (< 0)] ≥ 11/18 > 1/2 = 1 - δ₁' - δ₂'`!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e004_theorem4_optimizer_dependence_counterexample : (∀ (n : ℕ),\n    have s0 := √(1 / √2);\n    have s1 := √(1 - 1 / √2);\n    have φ := fun a k => if k = 0 then s0 else if k = a.succ then s1 else 0;\n    ∀ (a b : Fin (n + 1)), (∑ k, φ a k * φ b k) ^ 2 = if a = b then 1 else 1 / 2) ∧\n  (∀ (n : ℕ) {α : ℝ},\n      1 ≤ n →\n        0 ≤ α →\n          4 * (1 + 2 * α) < √↑n →\n            let ι := Fin n ⊕ { p // p.1 < p.2 };\n            have dist :=\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun x =>\n                QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.fairBoolDist;\n            have KStar := Matrix.of fun a b => if a = b then 1 else 1 / 2;\n            have KHat := fun ω => KStar + QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.symGatesNoiseMat ω;\n            have v := fun ω i =>\n              Fin.cases (√↑n / 2) (fun j => -QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.radHalf (ω (Sum.inl j)))\n                i;\n            1 - 4 / √↑n - 8 / ↑n ≤\n              QatlibQuantumMachineLearning.Concepts.Probability.eventProb dist\n                {ω | v ω ⬝ᵥ (KHat ω + α • 1).mulVec (v ω) < 0}) ∧\n    (∀ {m : ℕ} {C r₁ α : ℝ} (y : Fin m → ℝ) (KHat : Matrix (Fin m) (Fin m) ℝ) (v : Fin m → ℝ),\n        0 ≤ C →\n          0 ≤ r₁ →\n            v ⬝ᵥ (KHat + α • 1).mulVec v < 0 →\n              ∀ (B : ℝ),\n                ∃ β b ξ t,\n                  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShofaRFeas y KHat r₁ α β b ξ t ∧\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.L1ShofaRFeas y KHat r₁ α β b ξ t ∧\n                      C * ∑ i, ξ i + t < B) ∧\n      have α :=\n        1 / (2 * √100) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa (1 / 4) +\n          1 / (2 * √1) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa (1 / 4);\n      0 ≤ α ∧ 4 * (1 + 2 * α) < √144 ∧ 1 / 2 < 1 - 4 / √144 - 8 / 144",
+    "statement_sha256": "cfa48828763e7f8aa98980b85cb4307fa106e5432ee7fba43ab6bbee757cf4c6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e005_theorem5_factor2_and_eqG2_inconsistency": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Confirmed Erratum `e005`** (Appendix F Theorem 5 Eq. (F1), p. 22; Appendix G Eq. (G2), p. 23):\n1. Theorem 5 Eq. (F1) omits the factor of `2` inside `log` for the two-sided Frobenius entrywise\n   bound `|K_{ij}^(N) - K*_{ij}| ≤ ε / √(m_sv M)`. At `m_sv = M = 1`, `c = 1` (GATES), `K* = 1/2`,\n   `ε = 1/4`, `N = 1`, `δ = e^{-1/8} ∈ (0, 1)`: printed Eq. (F1) RHS equals\n   `(1 / (2 (1/4)^2)) * 1 * 1 * log(1 / e^{-1/8}) = 1 ≤ N`, yet `K^(1) ∈ {0, 1}` deterministically\n   satisfies `|K^(1) - 1/2| = 1/2 > 1/4 = ε`, so `Pr[‖K^(1) - K*‖_F ≤ 1/4] = 0 < 1 - δ`!\n2. Appendix G Eq. (G2) (`K_{ij}^{(dev)} = (1 - λ_i λ_j) K_{ij} + λ_i λ_j / d`) is algebraically\n   inconsistent with Appendix G Eq. (G1) (`D_λ[ρ] = (1 - λ) ρ + (λ / d) I`), swapping error rate\n   `λ` and survival `1 - λ`. On 1-qubit `ρ = |0⟩⟨0|` (`d = 2`, `K = Tr(ρ^2) = 1`):\n   - at `λ_i = λ_j = 1/2`, true `Tr[D_{1/2}[ρ] D_{1/2}[ρ]] = 5/8 ≠ 7/8` (printed Eq. (G2));\n   - at `λ_i = 1, λ_j = 0`, true `Tr[D_1[ρ] D_0[ρ]] = 1/2 ≠ 1` (printed Eq. (G2))!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s002"
+      }
+    ],
+    "statement": "theorem erratum_e005_theorem5_factor2_and_eqG2_inconsistency : (have δ := Real.exp (-(1 / 8));\n  have ε := 1 / 4;\n  have K1 := fun b => if b = true then 1 else 0;\n  0 < δ ∧\n    δ < 1 ∧\n      1 ^ 2 / (2 * ε ^ 2) * 1 * 1 * Real.log (1 * 1 / δ) = 1 ∧\n        QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.fairBoolDist {b | |K1 b - 1 / 2| ≤ ε} =\n            0 ∧\n          QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.fairBoolDist {b | |K1 b - 1 / 2| ≤ ε} <\n            1 - δ) ∧\n  have ρ0 := !![1, 0; 0, 0];\n  ρ0.trace = 1 ∧\n    (ρ0 * ρ0).trace = 1 ∧\n      (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.depolChannel (1 / 2) ρ0 *\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.depolChannel (1 / 2) ρ0).trace =\n          5 / 8 ∧\n        (1 - 1 / 2 * (1 / 2)) * 1 + 1 / 2 * (1 / 2) * (1 / 2) = 7 / 8 ∧\n          5 / 8 ≠ 7 / 8 ∧\n            (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.depolChannel 1 ρ0 *\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.depolChannel 0 ρ0).trace =\n                1 / 2 ∧\n              (1 - 1 * 0) * 1 + 1 * 0 * (1 / 2) = 1 ∧ 1 / 2 ≠ 1",
+    "statement_sha256": "cbb7179e979652ad78ca736d636328d23ff6826d931d8d61bbdd5755f886e805"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.eventProb_mono": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Finite-distribution monotonicity of `eventProb`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem eventProb_mono : ∀ {Ω : Type u_1} [inst : Fintype Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {S T : Finset Ω},\n  S ⊆ T →\n    QatlibQuantumMachineLearning.Concepts.Probability.eventProb p S ≤\n      QatlibQuantumMachineLearning.Concepts.Probability.eventProb p T",
+    "statement_sha256": "c30681df50b6a44ed2d4d436ce91a1358024832065813ffaae84d411d559c654"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_expect_coord": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Marginal expectation of a single coordinate under `finProdDist`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem finProdDist_expect_coord : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype Ω]\n  (p : ι → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (i₀ : ι) (f : Ω → ℝ),\n  ((QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p).expect fun ω => f (ω i₀)) = (p i₀).expect f",
+    "statement_sha256": "2612805d0d857624bbdd4c774985cebf1d954f881aab1e8066e7b95ecb0d0dea"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_expect_pair": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Marginal expectation of a product of two distinct coordinates under `finProdDist`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem finProdDist_expect_pair : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype Ω]\n  (p : ι → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) {i₁ i₂ : ι},\n  i₁ ≠ i₂ →\n    ∀ (f₁ f₂ : Ω → ℝ),\n      ((QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p).expect fun ω => f₁ (ω i₁) * f₂ (ω i₂)) =\n        (p i₁).expect f₁ * (p i₂).expect f₂",
+    "statement_sha256": "20e7389ece46ac8d403a69a5b1f769fe36d1c5fd93cadf4bf3db64a4bbeb82f1"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_expect_prod": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Product expectation identity for `finProdDist`:\n`E[∏ i, g i (ω i)] = ∏ i, E_{p i}[g i]`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem finProdDist_expect_prod : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype Ω]\n  (p : ι → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (g : ι → Ω → ℝ),\n  ((QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p).expect fun ω => ∏ i, g i (ω i)) =\n    ∏ i, (p i).expect (g i)",
+    "statement_sha256": "5658eb8491ba023243c5d7885bdca7639dc07bad396a8d6b3e28baf42ed67996"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_fair_rad_mul_indep": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Involution zero-expectation lemma for i.i.d. fair Rademacher coordinates:\nif `g : (ι → Bool) → ℝ` does not depend on coordinate `i₀`, then `E[radHalf (ω i₀) * g ω] = 0`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem finProdDist_fair_rad_mul_indep : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (i₀ : ι) (g : (ι → Bool) → ℝ),\n  (∀ (ω : ι → Bool), g (Function.update ω i₀ !ω i₀) = g ω) →\n    ((QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun x =>\n            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.fairBoolDist).expect\n        fun ω => QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.radHalf (ω i₀) * g ω) =\n      0",
+    "statement_sha256": "7481e9206289f1ec586a5c3685e128edfa8cb9cdd30fc8458141e0d8b0c6fe30"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_linear_subG": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Independent linear combination closure for sub-Gaussian variables (Fact 2 part 2 & App. C):\nif `X i ~ SubG(σSq i)` under `p i`, then `Y(ω) = ∑ i, a i * X i (ω i)` is\n`SubG(∑ i, (a i)^2 * σSq i)` under `finProdDist p`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem finProdDist_linear_subG : ∀ {ι : Type u_1} {Ω : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype Ω]\n  (p : ι → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (X : ι → Ω → ℝ) (σSq a : ι → ℝ),\n  (∀ (i : ι), QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG (p i) (X i) (σSq i)) →\n    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG\n      (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p) (fun ω => ∑ i, a i * X i (ω i))\n      (∑ i, a i ^ 2 * σSq i)",
+    "statement_sha256": "69e4c0b8007fc875504db647d1adc05889320e8495d5bc909b911003b7e46608"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.gates_swap_mean_var_and_subG": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Section III.B, Definition 7 Eq. (20), `(GATES)`, `(SWAP)`, `(UM)`, & Appendix C Eqs. (C3)–(C5)**\n(Exact unbiasedness, exact variances, variance domination `Var(GATES) ≤ Var(SWAP)`, universal\nsub-Gaussian constants `c = 1` vs `c = 2`, and Appendix B Eq. (B2) independent noise additivity):\nFor any true kernel value `K* ∈ [0, 1]` and `N ≥ 1` independent shots:\n1. GATES (`K_G = (1/N) ∑ B_k(K*)`): `E[K_G] = K*`, `Var[K_G] = K*(1 - K*)/N ≤ 1/(4N)`, and\n   `ΔK_G = K* - K_G ~ SubG(1^2 / (4 N))` (`c = 1`).\n2. SWAP (`K_S = (2/N) ∑ B_k((1 + K*)/2) - 1`): `E[K_S] = K*`, `Var[K_S] = (1 - (K*)^2)/N ≤ 1/N`,\n   and `ΔK_S = K* - K_S ~ SubG(2^2 / (4 N))` (`c = 2`).\n3. Variance domination (Eq. (C4)): `K*(1 - K*)/N ≤ (1 - (K*)^2)/N`.\n4. Appendix B Eq. (B2): if `Δ_shot ~ SubG(c^2/(4N))` and `Δ_other ~ SubG(σ_other^2)` are\n   independent, then `Δ_shot + Δ_other ~ SubG(c^2/(4N) + σ_other^2)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem gates_swap_mean_var_and_subG : (∀ {N : ℕ},\n    1 ≤ N →\n      ∀ {K : ℝ} (hK0 : 0 ≤ K) (hK1 : K ≤ 1),\n        have pG :=\n          QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun x =>\n            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulliDist K hK0 hK1;\n        have KG := fun ω => (∑ j, if ω j = true then 1 else 0) / ↑N;\n        have hS0 := ⋯;\n        have hS1 := ⋯;\n        have pS :=\n          QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun x =>\n            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulliDist ((1 + K) / 2) hS0 hS1;\n        have KS := fun ω => (2 / ↑N * ∑ j, if ω j = true then 1 else 0) - 1;\n        pG.expect KG = K ∧\n          QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar pG KG = K * (1 - K) / ↑N ∧\n            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar pG KG ≤ 1 ^ 2 / (4 * ↑N) ∧\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG pG (fun ω => K - KG ω) (1 ^ 2 / (4 * ↑N)) ∧\n                pS.expect KS = K ∧\n                  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar pS KS = (1 - K ^ 2) / ↑N ∧\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar pS KS ≤ 2 ^ 2 / (4 * ↑N) ∧\n                      QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG pS (fun ω => K - KS ω)\n                          (2 ^ 2 / (4 * ↑N)) ∧\n                        QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar pG KG ≤\n                          QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finVar pS KS) ∧\n  ∀ {Ω : Type u_1} [inst : Fintype Ω] (p1 p2 : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (X1 X2 : Ω → ℝ)\n    {σ1Sq σ2Sq : ℝ},\n    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p1 X1 σ1Sq →\n      QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p2 X2 σ2Sq →\n        QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG\n          (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist fun i => if i = 0 then p1 else p2)\n          (fun ω => X1 (ω 0) + X2 (ω 1)) (σ1Sq + σ2Sq)",
+    "statement_sha256": "1fc030d1517ff7cc84c37206c56f1ceda79741aaa233b5607003836c0dbdd681"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.l2_le_l1": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Elementary `ℓ₂ ≤ ℓ₁` norm inequality `√(∑ β_j^2) ≤ ∑ |β_j|`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem l2_le_l1 : ∀ {m : ℕ} (β : Fin m → ℝ), √(∑ j, β j ^ 2) ≤ ∑ j, |β j|",
+    "statement_sha256": "fbf4c3776f74d57fca7073c37a0e9d314d446e062483f4aa0b33caee4bbd4453"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.markov_finDist_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Finite-distribution Markov inequality for a nonnegative random variable.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem markov_finDist_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (Y : Ω → ℝ),\n  (∀ (ω : Ω), 0 ≤ Y ω) →\n    ∀ {t : ℝ}, 0 < t → QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | t ≤ Y ω} ≤ p.expect Y / t",
+    "statement_sha256": "5031df9fe52856c412fd7945f60575a11d1922134a912ac423be2f313d321a23"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.remark3_and_repaired_shofar_est_uniform": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Section V.B Remark 3 (Eq. (37), p. 12) & Repaired Uniform Operator-Norm Theorem 4 / Corollary 4.1**:\n1. Remark 3 (Eq. (37)): for `Δ(δ, T) = (c / (2 √T)) κ(δ)` and `ΔK_{ij}^(T) ~ SubG(c^2/(4T))`,\n   `Pr[|K*_{ij} - K̂_{ij}| ≥ Δ(δ, T)] ≤ 2 δ`.\n2. Repaired Uniform Dominance for Data-Dependent Minimizers: on any outcome where\n   `∀ i j, |K*_{ij} - K̂_{ij}| ≤ Δ_u`, BOTH row norms `‖(K* - K̂)_i‖_2 ≤ √m Δ_u` and quadratic\n   forms `|β^T (K* - K̂) β| ≤ m Δ_u ‖β‖_2^2` hold SIMULTANEOUSLY for EVERY `β ∈ ℝ^m` (including\n   any `K̂`-dependent minimizer `β̂*(K̂)`!). Consequently:\n   - `K* ⪰ 0 ⇒ K̂ + (m Δ_u) I ⪰ 0` (automatic convexity!), and\n   - every feasible point `(β, b, ξ, t)` of uniform `ShofaR-Est` (`r₁ + √m Δ_u`, `r₂ + m Δ_u`) or\n     uniform `L1-ShofaR-Est` (`r₁ + √m Δ_u`, `r₂ + m Δ_u`) is feasible for `ShofaR(K*)` (resp.\n     `L1-ShofaR(K*)`) with identical objective, so `J_rob^* ≤ Ĵ_rob^{unif,*}` and\n     `J_{L1-rob}^* ≤ Ĵ_{L1-rob}^{unif,*}`!\n3. High-probability uniform event: with `Δ_u = (c / (2 √T)) √(2 log(2 m^2 / δ'))`, the uniform\n   entrywise event `∀ i j, |K*_{ij} - K̂_{ij}| ≤ Δ_u` holds with probability at least `1 - δ'`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c004"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem remark3_and_repaired_shofar_est_uniform : (∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n    (ΔK : Ω → ℝ) {c δ : ℝ} {T : ℕ},\n    0 < c →\n      0 < δ →\n        δ ≤ 1 →\n          1 ≤ T →\n            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p ΔK (c ^ 2 / (4 * ↑T)) →\n              have Δ := c / (2 * √↑T) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa δ;\n              QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | Δ ≤ |ΔK ω|} ≤ 2 * δ) ∧\n  (∀ {m : ℕ} (y : Fin m → ℝ) (KStar KHat : Matrix (Fin m) (Fin m) ℝ) {r₁ r₂ Δu : ℝ},\n      0 ≤ Δu →\n        (∀ (i : Fin m), y i = 1 ∨ y i = -1) →\n          (∀ (i j : Fin m), |KStar i j - KHat i j| ≤ Δu) →\n            ((∀ (v : Fin m → ℝ), 0 ≤ v ⬝ᵥ KStar.mulVec v) →\n                ∀ (v : Fin m → ℝ), 0 ≤ v ⬝ᵥ (KHat + (↑m * Δu) • 1).mulVec v) ∧\n              (∀ (β : Fin m → ℝ) (b : ℝ) (ξ : Fin m → ℝ) (t : ℝ),\n                  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShofaRFeas y KHat (r₁ + √↑m * Δu) (r₂ + ↑m * Δu) β\n                      b ξ t →\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShofaRFeas y KStar r₁ r₂ β b ξ t) ∧\n                ∀ (β : Fin m → ℝ) (b : ℝ) (ξ : Fin m → ℝ) (t : ℝ),\n                  QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.L1ShofaRFeas y KHat (r₁ + √↑m * Δu) (r₂ + ↑m * Δu)\n                      β b ξ t →\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.L1ShofaRFeas y KStar r₁ r₂ β b ξ t) ∧\n    ∀ {m : ℕ} {Ω : Type u_2} [inst : Fintype Ω] [DecidableEq Ω]\n      (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (ΔK : Fin m → Fin m → Ω → ℝ) {c δ' : ℝ} {T : ℕ},\n      1 ≤ m →\n        0 < c →\n          0 < δ' →\n            δ' ≤ 1 →\n              1 ≤ T →\n                (∀ (i j : Fin m),\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p (ΔK i j) (c ^ 2 / (4 * ↑T))) →\n                  have Δu :=\n                    c / (2 * √↑T) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa (δ' / (2 * ↑m ^ 2));\n                  1 - δ' ≤\n                    QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | ∀ (i j : Fin m), |ΔK i j ω| ≤ Δu}",
+    "statement_sha256": "6645cc7f932c796d5cfba7cd49bdc08eaf9402f0232bac4291e728eb2fb5cca4"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.repaired_theorem5_and_appendixG_depolarizing_shift": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Repaired Appendix F Theorem 5 (Eqs. (F1)–(F2)) & Repaired Appendix G Device Noise / Spectral\nShift (Eqs. (G1), (G4)–(G5))**:\n1. Repaired Theorem 5 (with the missing factor `2` inside `log`): for `m_sv ≥ 1`, `M ≥ 1`, `ε > 0`,\n   `δ ∈ (0, 1]`, `c > 0`, `N ≥ 1`, if each entry `ΔK_{ij}` is `SubG(c^2 / (4 N))` and\n   `N ≥ (c^2 / (2 ε^2)) * m_sv * M * log(2 * m_sv * M / δ)`, then\n   `Pr[∑_{i, j} (ΔK_{ij})^2 ≤ ε^2] ≥ 1 - δ`!\n2. Repaired Appendix G Depolarizing Trace Formula (correcting Eq. (G2) from Eq. (G1)):\n   for `d ≥ 1` and trace-1 matrices `ρ_i, ρ_j : Matrix (Fin d) (Fin d) ℂ`,\n   `Tr[D_{λ_i}[ρ_i] * D_{λ_j}[ρ_j]] = (1 - λ_i)(1 - λ_j) Tr[ρ_i * ρ_j] + (1 - (1 - λ_i)(1 - λ_j)) / d`,\n   with exact linear bias-mitigation inversion whenever `(1 - λ_i)(1 - λ_j) ≠ 0`.\n3. Appendix G Spectral Shift PSD (Eqs. (G4)–(G5)): for any real symmetric matrix `K̂` satisfying\n   `∀ v, κ_min (v ⬝ᵥ v) ≤ v ⬝ᵥ K̂.mulVec v`, `spectralShift K̂ κ_min` is symmetric and positive\n   semidefinite (`∀ v, 0 ≤ v ⬝ᵥ (spectralShift K̂ κ_min).mulVec v`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c005"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem repaired_theorem5_and_appendixG_depolarizing_shift : (∀ {mSv M N : ℕ} {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω]\n    (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (ΔK : Fin mSv → Fin M → Ω → ℝ) {c ε δ : ℝ},\n    1 ≤ mSv →\n      1 ≤ M →\n        1 ≤ N →\n          0 < c →\n            0 < ε →\n              0 < δ →\n                δ ≤ 1 →\n                  (∀ (i : Fin mSv) (j : Fin M),\n                      QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p (ΔK i j) (c ^ 2 / (4 * ↑N))) →\n                    ↑N ≥ c ^ 2 / (2 * ε ^ 2) * ↑mSv * ↑M * Real.log (2 * ↑mSv * ↑M / δ) →\n                      1 - δ ≤\n                        QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n                          {ω | ∑ i, ∑ j, ΔK i j ω ^ 2 ≤ ε ^ 2}) ∧\n  (∀ {d : ℕ},\n      1 ≤ d →\n        ∀ (ρ₁ ρ₂ : Matrix (Fin d) (Fin d) ℂ) (lam₁ lam₂ : ℝ),\n          ρ₁.trace = 1 →\n            ρ₂.trace = 1 →\n              have Kdev :=\n                (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.depolChannel lam₁ ρ₁ *\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.depolChannel lam₂ ρ₂).trace;\n              have s := (1 - lam₁) * (1 - lam₂);\n              Kdev = ↑s * (ρ₁ * ρ₂).trace + ↑((1 - s) / ↑d) ∧\n                (s ≠ 0 → (ρ₁ * ρ₂).trace = (Kdev - ↑((1 - s) / ↑d)) / ↑s)) ∧\n    ∀ {m : ℕ} (KHat : Matrix (Fin m) (Fin m) ℝ) (κMin : ℝ),\n      KHat.transpose = KHat →\n        (∀ (v : Fin m → ℝ), κMin * v ⬝ᵥ v ≤ v ⬝ᵥ KHat.mulVec v) →\n          (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.spectralShift KHat κMin).transpose =\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.spectralShift KHat κMin ∧\n            ∀ (v : Fin m → ℝ),\n              0 ≤ v ⬝ᵥ (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.spectralShift KHat κMin).mulVec v",
+    "statement_sha256": "1dea87ef16a9f2fad4ab98bc4e045d245d45177281bfb849a6c3520e8b600888"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.subG_chernoff_and_lemma1": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Fact 2 & Lemma 1 (Section II, Eqs. (2)–(4), p. 3)**:\nFor any `Y ~ SubG(V)` with `V > 0`:\n1. One-sided Chernoff tail: for `t ≥ 0`, `Pr[Y ≥ t] ≤ exp(-t^2 / (2 V))` (and `Pr[Y ≤ -t] ≤ exp(-t^2 / (2 V))`).\n2. Two-sided Chernoff tail: for `t ≥ 0`, `Pr[|Y| ≥ t] ≤ 2 exp(-t^2 / (2 V))`.\n3. Lemma 1 (Eqs. (3)–(4)): for `δ ∈ (0, 1]` and `t ≥ √V * κ(δ)` (where `κ(δ) = √(2 log(1/δ))`),\n   `Pr[Y ≥ t] ≤ δ` (and `Pr[|Y| ≥ t] ≤ 2 δ`).",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c001"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem subG_chernoff_and_lemma1 : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (Y : Ω → ℝ) {V : ℝ},\n  0 < V →\n    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p Y V →\n      (∀ {t : ℝ},\n          0 ≤ t →\n            QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | t ≤ Y ω} ≤ Real.exp (-t ^ 2 / (2 * V)) ∧\n              QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | t ≤ -Y ω} ≤\n                  Real.exp (-t ^ 2 / (2 * V)) ∧\n                QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | t ≤ |Y ω|} ≤\n                  2 * Real.exp (-t ^ 2 / (2 * V))) ∧\n        ∀ {δ t : ℝ},\n          0 < δ →\n            δ ≤ 1 →\n              √V * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa δ ≤ t →\n                QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | t ≤ Y ω} ≤ δ ∧\n                  QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | t ≤ |Y ω|} ≤ 2 * δ",
+    "statement_sha256": "82275ebf7997dbe7eb98e2d41e9a87d866972f08d53e1a455fb7446ce49f81f6"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.subG_tail_le_delta_nonneg": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "Sub-Gaussian tail bound for `0 ≤ V` (including degenerate `V = 0`):\nif `Z ~ SubG(V)` and `2 V log(1 / δ) ≤ bound^2`, then `Pr[bound < Z] ≤ δ`, and if `0 < bound`\nthen also `Pr[bound ≤ Z] ≤ δ`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [],
+        "paper_id": "ShotFrugalQK22",
+        "supplemental": "s001"
+      }
+    ],
+    "statement": "theorem subG_tail_le_delta_nonneg : ∀ {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω] (dist : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n  (Z : Ω → ℝ) {V bound δ : ℝ},\n  0 ≤ V →\n    0 < δ →\n      δ ≤ 1 →\n        QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG dist Z V →\n          2 * V * Real.log (1 / δ) ≤ bound ^ 2 →\n            0 ≤ bound →\n              QatlibQuantumMachineLearning.Concepts.Probability.eventProb dist {ω | bound < Z ω} ≤ δ ∧\n                (0 < bound → QatlibQuantumMachineLearning.Concepts.Probability.eventProb dist {ω | bound ≤ Z ω} ≤ δ)",
+    "statement_sha256": "4b219b96b6223a5a66f2f342d81fa9e2e4f51392b0c24aaa13378dbb6c463864"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem1_pointwise_reliability_and_ties": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Section III.C Theorem 1 (Eq. (21), p. 7; Appendix E Eqs. (E1)–(E2), p. 21)**\n(Pointwise reliability for nonzero score, with explicit separate treatment of tied scores):\n1. Nonzero score (`g* ≠ 0`, `y ∈ {-1, +1}`, `γ = y * g*`, `c > 0`, `δ ∈ (0, 1]`, `N ≥ 1`):\n   if the support-vector perturbations `ΔK_j` are independent `SubG(c^2 / (4 N))` and\n   `N ≥ (1 / 2) * (c * ‖β*‖_2 / γ)^2 * log(1 / δ)`, then\n   `Pr[g^(N) * g* ≤ 0] ≤ δ` (hence reliability `Pr[g^(N) * g* > 0] ≥ 1 - δ`).\n2. Tied score (`g* = 0`): `γ = y * g* = 0`, Eq. (21)'s denominator vanishes, and the strict\n   opposite-sign event `{g^(N) * g* < 0}` has probability `0` for every `N`, while sign agreement\n   depends purely on the tie-breaking convention for `sgn(0)`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem theorem1_pointwise_reliability_and_ties : (∀ {m : ℕ} {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω]\n    (p : Fin m → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (ΔK : Fin m → Ω → ℝ) (β : Fin m → ℝ)\n    {c y gStar δ : ℝ} {N : ℕ},\n    0 < c →\n      y = 1 ∨ y = -1 →\n        gStar ≠ 0 →\n          0 < δ →\n            δ ≤ 1 →\n              1 ≤ N →\n                (∀ (j : Fin m),\n                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG (p j) (ΔK j) (c ^ 2 / (4 * ↑N))) →\n                  have γ := y * gStar;\n                  have normSq := ∑ j, β j ^ 2;\n                  have gN := fun ω => gStar - ∑ j, β j * ΔK j (ω j);\n                  ↑N ≥ 1 / 2 * (c ^ 2 * normSq / γ ^ 2) * Real.log (1 / δ) →\n                    QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n                          (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p) {ω | gN ω * gStar ≤ 0} ≤\n                        δ ∧\n                      1 - δ ≤\n                        QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n                          (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p) {ω | 0 < gN ω * gStar}) ∧\n  ∀ {Ω : Type u_2} [inst : Fintype Ω] [DecidableEq Ω] (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n    (gN : Ω → ℝ) (y : ℝ),\n    y * 0 = 0 ∧ QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | gN ω * 0 < 0} = 0",
+    "statement_sha256": "158ccd8171a8f09d9aa684e9a60270e0296f2d34a9e1e01b3f25e4a97d6ce65d"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem2_margin_error_remark2_and_corollaries": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Section IV Theorem 2 (Eqs. (24)–(25)), Remark 2 (Eq. (29)), Corollaries 2.2 & 2.3 (pp. 8, 23),\nand Repaired Corollary 2.1**:\n1. Theorem 2: On a finite probability space where for each datapoint `i : Fin M` (`M ≥ 1`), the\n   margin perturbation `y_i ∑_j β_j ΔK_{ij}` is `SubG(c^2 ‖β‖_2^2 / (4 N))`, if `γ > 0`,\n   `δ ∈ (0, 1]`, and `N ≥ (c^2 / (2 γ^2)) ‖β‖_2^2 log(M / δ)`, then with probability at least\n   `1 - δ`, every point with `y_i g*(x_i) ≥ γ` satisfies `y_i g^(N)(x_i) > 0`, so\n   `S_0[f^(N)] ⊆ S_γ[f*]` and `ε_0(f^(N)) ≤ ε_γ(f*)`.\n   Setting `γ = 1` gives Corollary 2.3 (`ε_0(f^(N)) ≤ ε_1(f*)`, Eqs. (F6)–(F7)); when\n   `ε_{γ*}(f*) = 0`, this gives Corollary 2.2 (`ε_0(f^(N)) = 0`).\n2. Remark 2 (Eq. (29)): If `β_j = y_j α_j` with `y_j ∈ {-1, +1}`, `0 ≤ α_j ≤ C` on a support-vector\n   set `S` of size `m_sv`, and `α_j = 0` outside `S`, then `‖β‖_2^2 ≤ m_sv C^2`.\n3. Repaired Corollary 2.1: If `γ_abs > 0` lower-bounds `|g*(x_i)|` for EVERY datapoint `i` (both\n   correctly classified and misclassified!), then `N ≥ (c^2 / (2 γ_abs^2)) ‖β‖_2^2 log(1 / δ)`\n   ensures pointwise reliability `Pr[g^(N)(x_i) g*(x_i) > 0] ≥ 1 - δ` for every `i : Fin M`.",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c002"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem theorem2_margin_error_remark2_and_corollaries : (∀ {M : ℕ} {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω]\n    (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (y gStar : Fin M → ℝ) (gN : Fin M → Ω → ℝ)\n    {c normSq γ δ : ℝ} {N : ℕ},\n    1 ≤ M →\n      0 < c →\n        0 ≤ normSq →\n          0 < γ →\n            0 < δ →\n              δ ≤ 1 →\n                1 ≤ N →\n                  (∀ (i : Fin M),\n                      QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p (fun ω => y i * (gStar i - gN i ω))\n                        (c ^ 2 * normSq / (4 * ↑N))) →\n                    ↑N ≥ c ^ 2 / (2 * γ ^ 2) * normSq * Real.log (↑M / δ) →\n                      1 - δ ≤\n                        QatlibQuantumMachineLearning.Concepts.Probability.eventProb p\n                          {ω |\n                            {i | y i * gN i ω ≤ 0} ⊆ {i | y i * gStar i < γ} ∧\n                              ↑{i | y i * gN i ω ≤ 0}.card / ↑M ≤ ↑{i | y i * gStar i < γ}.card / ↑M}) ∧\n  (∀ {m : ℕ} (S : Finset (Fin m)) (y α : Fin m → ℝ) {C : ℝ},\n      0 ≤ C →\n        (∀ (j : Fin m), y j = 1 ∨ y j = -1) →\n          (∀ j ∈ S, 0 ≤ α j ∧ α j ≤ C) → (∀ j ∉ S, α j = 0) → ∑ j, (y j * α j) ^ 2 ≤ ↑S.card * C ^ 2) ∧\n    ∀ {M : ℕ} {Ω : Type u_2} [inst : Fintype Ω] [DecidableEq Ω]\n      (p : Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (gStar : Fin M → ℝ) (gN : Fin M → Ω → ℝ)\n      {c normSq γAbs δ : ℝ} {N : ℕ},\n      0 < c →\n        0 ≤ normSq →\n          0 < γAbs →\n            0 < δ →\n              δ ≤ 1 →\n                1 ≤ N →\n                  (∀ (i : Fin M), γAbs ≤ |gStar i|) →\n                    (∀ (i : Fin M),\n                        QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG p (fun ω => gStar i - gN i ω)\n                          (c ^ 2 * normSq / (4 * ↑N))) →\n                      ↑N ≥ c ^ 2 / (2 * γAbs ^ 2) * normSq * Real.log (1 / δ) →\n                        ∀ (i : Fin M),\n                          1 - δ ≤\n                            QatlibQuantumMachineLearning.Concepts.Probability.eventProb p {ω | 0 < gN i ω * gStar i}",
+    "statement_sha256": "f110e1ddc49415e1f1bba89ef5572a38f68a40f2328635d1428d1d653830be83"
+  },
+  "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem3_shofar_and_corollary31_l1_repaired": {
+    "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+    "module": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShotFrugalAndShofaR",
+    "note": "**Section V.A Theorem 3, Section V.C Corollary 3.1, & Appendices D–E**\n(PRIMAL-2 equivalence, L1 relaxation `‖β‖_2 ≤ ‖β‖_1`, PSD convexity, independent-`m^2` ShofaR,\nand repaired symmetric shared-entry ShofaR with exact `√2` shift factor):\n1. `PRIMAL-2` equivalence: for `C ≥ 0`, every `PRIMAL-2` feasible `(β, b, ξ, t)` satisfies\n   `primalObj C y K β b ≤ C ∑ ξ_i + t`, with equality achieved at the canonical slack choice.\n2. L1 relaxation (`‖β‖_2 ≤ ‖β‖_1`): for `r₁ ≥ 0`, every `L1ShofaRFeas` point is `ShofaRFeas`\n   with the same objective (`J_rob^* ≤ J_{L1-rob}^*`), and if `K* ⪰ 0` and `r₂ ≥ 0`, the quadratic\n   matrix `K* + r₂ I` is positive semidefinite (`v^T (K* + r₂ I) v ≥ 0`).\n3. Independent `m^2`-entry Theorem 3 & Corollary 3.1: when all `m^2` entries `ΔK_{ij}` are\n   independent `SubG(c^2/(4N))`, any deterministic `ShofaR` (or `L1-ShofaR`) feasible point with\n   `r₁ = (c/(2√N)) κ(δ₁/m)`, `r₂ = (c/(2√N)) κ(δ₂)` is `PRIMAL-2(K^(N))`-feasible (hence bounds\n   `J*(K^(N)) ≤ C ∑ ξ_i + t`) with probability at least `1 - δ₁ - δ₂`.\n4. Repaired Symmetric Shared-Entry Theorem 3 & Corollary 3.1 (`K_{ij} = K_{ji}` shared for `i ≤ j`):\n   exact variance-proxy identity `∑_i (β_i^2 / 2)^2 + ∑_{i < j} (β_i β_j)^2 = (1/4)(2 ‖β‖_2^4 - ∑_i β_i^4) ≤ (1/2) ‖β‖_2^4`,\n   so replacing `r₂` by `r₂^{sym} = (√2 * c / (2 √N)) κ(δ₂)` restores `Pr[Primal2Feas(K^(N))] ≥ 1 - δ₁ - δ₂`\n   for EVERY deterministic `ShofaR` / `L1-ShofaR` feasible point!",
+    "note_source": "docstring",
+    "paper_links": [
+      {
+        "claims": [
+          "c003"
+        ],
+        "paper_id": "ShotFrugalQK22"
+      }
+    ],
+    "statement": "theorem theorem3_shofar_and_corollary31_l1_repaired : (∀ {m : ℕ} {C : ℝ} (y : Fin m → ℝ) (K : Matrix (Fin m) (Fin m) ℝ) (β : Fin m → ℝ) (b : ℝ) (ξ : Fin m → ℝ) (t : ℝ),\n    0 ≤ C →\n      (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.Primal2Feas y K β b ξ t →\n          QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.primalObj C y K β b ≤ C * ∑ i, ξ i + t) ∧\n        have ξ0 := fun i => max 0 (1 - y i * (K.mulVec β i + b));\n        have t0 := 1 / 2 * β ⬝ᵥ K.mulVec β;\n        QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.Primal2Feas y K β b ξ0 t0 ∧\n          C * ∑ i, ξ0 i + t0 = QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.primalObj C y K β b) ∧\n  (∀ {m : ℕ} (y : Fin m → ℝ) (K : Matrix (Fin m) (Fin m) ℝ) {r₁ r₂ : ℝ} (β : Fin m → ℝ) (b : ℝ) (ξ : Fin m → ℝ) (t : ℝ),\n      √(∑ j, β j ^ 2) ≤ ∑ j, |β j| ∧\n        (0 ≤ r₁ →\n            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.L1ShofaRFeas y K r₁ r₂ β b ξ t →\n              QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShofaRFeas y K r₁ r₂ β b ξ t) ∧\n          ((∀ (v : Fin m → ℝ), 0 ≤ v ⬝ᵥ K.mulVec v) → 0 ≤ r₂ → ∀ (v : Fin m → ℝ), 0 ≤ v ⬝ᵥ (K + r₂ • 1).mulVec v)) ∧\n    (∀ {m : ℕ} {Ω : Type u_1} [inst : Fintype Ω] [DecidableEq Ω]\n        (p : Fin m × Fin m → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω) (ΔK : Fin m × Fin m → Ω → ℝ)\n        (y : Fin m → ℝ) (KStar : Matrix (Fin m) (Fin m) ℝ) (β : Fin m → ℝ) (b : ℝ) (ξ : Fin m → ℝ) (t : ℝ) {c δ₁ δ₂ : ℝ}\n        {N : ℕ},\n        1 ≤ m →\n          0 < c →\n            0 < δ₁ →\n              δ₁ ≤ 1 →\n                0 < δ₂ →\n                  δ₂ ≤ 1 →\n                    1 ≤ N →\n                      (∀ (i : Fin m), y i = 1 ∨ y i = -1) →\n                        (∀ (e : Fin m × Fin m),\n                            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG (p e) (ΔK e) (c ^ 2 / (4 * ↑N))) →\n                          have r₁ := c / (2 * √↑N) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa (δ₁ / ↑m);\n                          have r₂ := c / (2 * √↑N) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa δ₂;\n                          have KN := fun ω i j => KStar i j - ΔK (i, j) (ω (i, j));\n                          QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShofaRFeas y KStar r₁ r₂ β b ξ t →\n                            1 - δ₁ - δ₂ ≤\n                              QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n                                (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p)\n                                {ω | QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.Primal2Feas y (KN ω) β b ξ t}) ∧\n      ∀ {m : ℕ} {Ω : Type u_2} [inst : Fintype Ω] [DecidableEq Ω]\n        (p : { e // e.1 ≤ e.2 } → Qatlib.Concepts.MonteCarloMean.FinDistBounds.FinDist Ω)\n        (ΔU : { e // e.1 ≤ e.2 } → Ω → ℝ) (y : Fin m → ℝ) (KStar : Matrix (Fin m) (Fin m) ℝ) (β : Fin m → ℝ) (b : ℝ)\n        (ξ : Fin m → ℝ) (t : ℝ) {c δ₁ δ₂ : ℝ} {N : ℕ},\n        1 ≤ m →\n          0 < c →\n            0 < δ₁ →\n              δ₁ ≤ 1 →\n                0 < δ₂ →\n                  δ₂ ≤ 1 →\n                    1 ≤ N →\n                      (∀ (i : Fin m), y i = 1 ∨ y i = -1) →\n                        (∀ (e : { e // e.1 ≤ e.2 }),\n                            QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.IsSubG (p e) (ΔU e) (c ^ 2 / (4 * ↑N))) →\n                          have symNoise := fun ω i j =>\n                            if h : i ≤ j then ΔU ⟨(i, j), h⟩ (ω ⟨(i, j), h⟩) else ΔU ⟨(j, i), ⋯⟩ (ω ⟨(j, i), ⋯⟩);\n                          have Ksym := fun ω i j => KStar i j - symNoise ω i j;\n                          have r₁ := c / (2 * √↑N) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa (δ₁ / ↑m);\n                          have r₂Sym :=\n                            √2 * c / (2 * √↑N) * QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.kappa δ₂;\n                          ∑ e, (if (↑e).1 = (↑e).2 then 1 / 2 * β (↑e).1 ^ 2 else β (↑e).1 * β (↑e).2) ^ 2 =\n                              1 / 4 * (2 * (∑ j, β j ^ 2) ^ 2 - ∑ j, β j ^ 4) ∧\n                            (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.ShofaRFeas y KStar r₁ r₂Sym β b ξ t →\n                              1 - δ₁ - δ₂ ≤\n                                QatlibQuantumMachineLearning.Concepts.Probability.eventProb\n                                  (QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist p)\n                                  {ω |\n                                    QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.Primal2Feas y (Ksym ω) β b ξ t})",
+    "statement_sha256": "58365fc853c4b63a0aefce8002e4936176f52128d869394fec2091c69966ce22"
+  },
   "QatlibQuantumMachineLearning.Papers.SmallInitBP24.MatrixOpNorm.add_le": {
     "file": "QatlibQuantumMachineLearning/Papers/SmallInitBP24/SmallAngleGradient.lean",
     "module": "QatlibQuantumMachineLearning.Papers.SmallInitBP24.SmallAngleGradient",

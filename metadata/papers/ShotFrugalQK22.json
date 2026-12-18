@@ -1,0 +1,458 @@
+{
+  "id": "ShotFrugalQK22",
+  "title": "Shot-frugal and Robust quantum kernel classifiers",
+  "authors": [
+    "Abhay Shastry",
+    "Abhijith Jayakumar",
+    "Apoorva D. Patel",
+    "Chiranjib Bhattacharyya"
+  ],
+  "year": "2022",
+  "venue": "arXiv:2210.06971v3 (2023)",
+  "arxiv_id": "2210.06971",
+  "doi": "10.48550/arXiv.2210.06971",
+  "cite_key": "ShotFrugalQK22",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2210.06971v3",
+    "version": "v3",
+    "sha256": "b5b64563052d6cdcc94e8d67f931f1b403fd80d243c4d0be553460af528efa2a"
+  },
+  "summary": "Develops finite-shot reliability bounds and Shot-frugal and Robust (ShofaR / L1-ShofaR) chance-constrained SVM programs for quantum kernel classifiers under sampling and depolarizing noise. This formalization proves GATES/SWAP unbiasedness, exact variances, variance domination Eq. (C4), Hoeffding sub-Gaussian (UM) Eq. (20), Fact 2, Lemma 1 (Eqs. (2)-(4)), and App. B Eq. (B2) while certifying confirmed erratum e001 refuting Fact 1's Var(Z) sub-Gaussianity claim (c001, Grade B); proves Theorem 1 (Eq. (21)) pointwise reliability with tied-score treatment, Theorem 2 (Eqs. (24)-(25)) finite union bound, Remark 2 Eq. (29), Corollaries 2.2-2.3, and repaired Corollary 2.1 under gamma_abs <= min_i |g*(x_i)| while certifying confirmed erratum e002 refuting Corollary 2.1 on misclassified points (c002, Grade B); proves PRIMAL-2 equivalence, L1 relaxation (J_rob^* <= J_{L1-rob}^*), PSD convexity, independent-m^2 Theorem 3 / Corollary 3.1, and repaired symmetric shared-entry ShofaR with exact sqrt(2) shift factor while certifying confirmed erratum e003 on symmetric variance correlation (c003, Grade B); proves Remark 3 Eq. (37) and repaired uniform operator-norm ShofaR-Est / L1-ShofaR-Est dominance valid for K_hat-dependent minimizers while certifying confirmed erratum e004 refuting Theorem 4 Eq. (38) and Corollary 4.1 Eq. (45) via a realizable m = 145 pure-state quantum kernel counterexample (c004, Grade B); and proves repaired Appendix F Theorem 5 (with factor 2 inside log), exact Appendix G Eq. (G1) depolarizing trace & bias-mitigation inversion, and Eqs. (G4)-(G5) PSD spectral shift while certifying confirmed erratum e005 on Theorem 5's missing factor 2 and Eq. (G2)'s algebraic inconsistency with Eq. (G1) (c005, Grade B).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section II, Fact 1, Fact 2, Lemma 1, Eqs. (2)-(4), p. 3; Section III.C, Assumptions 1a-c & Uncertainty Model (UM), Eq. (20), p. 6; Appendix B Eq. (B2), p. 18; Appendix C, Eqs. (C1)-(C6), pp. 19-20",
+      "statement": "Under finite-shot estimation of quantum kernel entries with N circuit evaluations, GATES (c = 1, unbiased with variance K*(1 - K*)/N) and SWAP (c = 2, unbiased with variance (1 - (K*)^2)/N) satisfy the exact variance domination Eq. (C4) and Hoeffding sub-Gaussian uncertainty model (UM) Delta K_ij ~ SubG(c^2/(4N)) (Eq. (20)); independent zero-mean sub-Gaussian noise sums additively (Fact 2, Appendix B Eq. (B2)) and yields Chernoff tail concentration and Lemma 1 (Eqs. (2)-(4)) for inner products and quadratic forms. Auditing Section II Fact 1 (p. 3) reveals confirmed erratum e001: the claim that Z = X/N - p ~ SubG(sigma^2) for every sigma^2 >= Var(Z) is false (refuted at N = 1, p = 1/4, s = 2 where Var(Z) = 3/16 yet E[exp(2 Z)] > exp(3/8)); all valid Hoeffding sub-Gaussian bounds (variance proxy c^2/(4N)), Fact 2, Lemma 1, and Appendix B-C variance relations are proved separately.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section IV, Theorem 1 Eq. (21), Theorem 2 Eqs. (24)-(25), Remark 2 Eq. (29), Corollaries 2.1-2.3 Eqs. (26)-(30), pp. 7-10; Appendix E, Eqs. (E1)-(E8), pp. 20-21",
+      "statement": "Under the independent sub-Gaussian uncertainty model (UM), Theorem 1 (Eq. (21)) proves that any point with nonzero ideal score g*(x) != 0 achieves classification reliability Pr[f^(N)(x) = f*(x)] >= 1 - exp(-2 N g*(x)^2 / (c^2 ||beta*||_2^2)), with separate treatment of exact ties g*(x) = 0; Theorem 2 (Eqs. (24)-(25)) bounds the finite-dataset empirical error rate by the margin error eps_gamma(f*) with high probability (via union bound), Remark 2 (Eq. (29)) bounds ||beta*||_2^2 <= m_sv C^2, and Corollaries 2.2-2.3 specialize the shot budget. Auditing Corollary 2.1 (Eqs. (26)-(28), p. 8; App. E Eqs. (E7)-(E8), p. 21) reveals confirmed erratum e002: defining gamma* = argmax_gamma {eps_gamma(f*) = eps_0(f*)} ignores misclassified points (where y_i g*(x_i) < 0), so N >= (c^2/(2 gamma*^2)) ||beta*||_2^2 log(1/delta) does NOT ensure R_delta(f^(N), f*) = 1 (explicit 2-point counterexample at N = 5, delta = e^{-2}, gamma* = 49/100 where x_2 has exact reliability 1/2 < 1 - e^{-2}); repaired Corollary 2.1 is proved separately under gamma_abs <= min_i |g*(x_i)|.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section V.A, PRIMAL-2 Eq. (33), Theorem 3 Eq. (35), pp. 10-12; Section V.C, Corollary 3.1 Eq. (44), p. 14; Appendix D Eqs. (D1)-(D8), p. 20; Appendix E, Eqs. (E9)-(E13), pp. 21-22",
+      "statement": "PRIMAL-2 (Eq. (33)) is equivalent to the primal SVM objective (App. D), the L1 relaxation ||beta||_2 <= ||beta||_1 yields L1-ShofaR feasibility => ShofaR feasibility (J_rob^* <= J_{L1-rob}^*), and adding a nonnegative diagonal shift r_2 I to a PSD kernel K* preserves PSD convexity. When all m^2 kernel entries have independent SubG(c^2/(4N)) noise, any fixed ShofaR (or L1-ShofaR) feasible point satisfies the noisy PRIMAL-2 constraints with probability at least 1 - delta_1 - delta_2 (Theorem 3, Corollary 3.1). Auditing symmetric kernel matrices K_ij = K_ji reveals confirmed erratum e003: Theorem 3 (suff-chance-2) and App. E Eqs. (E11)-(E12) treat all m^2 entries as independent, omitting the factor-of-2 variance inflation from pairing Delta K_ij = Delta K_ji (refuted at m = 5, N = 1, c = 1, delta_2 = e^{-5} where printed t' = (5/4) sqrt(10) < 4 yet Pr[R > t'] >= 11/1024 > e^{-5}); repaired symmetric Theorem 3 and Corollary 3.1 with the exact sqrt(2) diagonal shift factor are proved separately.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section V.B, Remark 3 Eq. (37), Theorem 4 Eqs. (38)-(41), pp. 12-13; Section V.C, Corollary 4.1 Eqs. (45)-(46), p. 14; Appendix E, Eqs. (E14)-(E18), p. 22",
+      "statement": "Remark 3 (Eq. (37)) gives a two-sided confidence interval for the fixed-vector quadratic form beta^T (K* - K_hat) beta using T independent kernel measurements. Auditing Section V.B Theorem 4 (Eq. (38)), Corollary 4.1 (Eq. (45)), and Appendix E Eqs. (E14)-(E18) reveals confirmed erratum e004: applying fixed-vector Lemma 1 to the K_hat-dependent minimizer beta_hat*(K_hat) with an m-independent diagonal shift alpha fails because lambda_min(K_hat - K*) = -Theta(sqrt(m/T)); on the explicit realizable pure-state quantum kernel K* = (1/2) I + (1/2) J with T = 1 GATES noise, a K_hat-dependent witness v(K_hat) makes v^T (K_hat + alpha I) v < 0 with probability >= 1 - 4/sqrt(m-1) - 8/(m-1), rendering both ShofaR-Est and L1-ShofaR-Est unbounded below (< 0 <= J_rob^*) (concretely at m = 145, N = 100, T = 1, delta_2 = delta_1' = delta_2' = 1/4: alpha < 1 and Pr >= 11/18 > 1/2 = 1 - delta_1' - delta_2'). Separately, we prove repaired uniform operator-norm ShofaR-Est and L1-ShofaR-Est dominance bounds valid simultaneously for all K_hat-dependent minimizers with automatic PSD preservation.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "Appendix F, Theorem 5 Eq. (F1), pp. 22-23; Appendix G, Eqs. (G1)-(G5), pp. 23-24",
+      "statement": "Appendix F Theorem 5 bounds the shot count N required for uniform kernel-entry estimation |K^(N)(x_i, x_j) - K*(x_i, x_j)| <= eps across m_sv M pairs, and Appendix G models single-qubit/global depolarizing noise D_lambda[rho] = (1 - lambda) rho + (lambda/d) I (Eq. (G1)), bias mitigation, and PSD spectral shifting (Eqs. (G4)-(G5)). Auditing Appendices F-G reveals confirmed erratum e005 in two parts: (1) Theorem 5 Eq. (F1) omits the factor 2 inside log for the two-sided Hoeffding bound (refuted at m_sv = M = 1, c = 1, K* = 1/2, eps = 1/4, N = 1, delta = e^{-1/8} where Eq. (F1) holds yet Pr[|K^(1) - 1/2| <= 1/4] = 0 < 1 - delta); (2) Appendix G Eq. (G2) prints (1 - lambda_i lambda_j) K_ij + lambda_i lambda_j / d, which is algebraically inconsistent with Eq. (G1) (refuted on |0><0| in d = 2 at lambda_i = lambda_j = 1/2 giving 5/8 != 7/8 and at lambda_i = 1, lambda_j = 0 giving 1/2 != 1). Separately, we prove repaired Theorem 5 with the factor 2 inside log, the exact Eq. (G1) depolarizing trace identity (1 - lambda_i)(1 - lambda_j) K_ij + (1 - (1 - lambda_i)(1 - lambda_j))/d with exact bias-mitigation inversion, and Appendix G Eqs. (G4)-(G5) PSD spectral shifting.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.bernoulli_hoeffding_subG",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Exact finite-distribution Hoeffding sub-Gaussian bound (sigma^2 = 1/4) for any Bernoulli(p) random variable."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e001_fact1_bernoulli_subG_false",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e001 (Section II, Fact 1, p. 3; Appendix C, Eq. (C6), p. 20): Section II Fact 1 (p. 3) claims that for a binomial average Z = X/N - p, Z is sub-Gaussian with parameter sigma^2 for any sigma^2 >= Var(Z) = p(1 - p)/N. This is false whenever p !..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e002_corollary21_misclassified_reliability_false",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e002 (Section IV, Corollary 2.1, Eqs. (26)-(28), p. 8; Appendix E, Eqs. (E7)-(E8), p. 21): Section IV Corollary 2.1 (Eqs. (26)-(28)) defines gamma* = argmax_gamma {eps_gamma(f*) = eps_0(f*)} (which only inspects correctly classified points y_i g*(x_i) > 0) and claims N >..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e003_theorem3_symmetric_variance_factor2",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e003 (Section V.A, Theorem 3 (suff-chance-2), p. 11; Appendix E, Eqs. (E11)-(E12), pp. 21-22): Section V.A Theorem 3 (suff-chance-2) and Appendix E Eqs. (E11)-(E12) apply Fact 2 to sum_{i,j=1}^m beta_i beta_j Delta K_ij as though all m^2 entries were independent, giving vari..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e004_theorem4_optimizer_dependence_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e004 (Section V.B, Theorem 4, Eqs. (38)-(41), pp. 12-13; Section V.C, Corollary 4.1, Eqs. (45)-(46), p. 14; Appendix E, Eqs. (E14)-(E18), p. 22): Section V.B Theorem 4 (Eq. (38)), Corollary 4.1 (Eq. (45)), and Appendix E Eqs. (E14)-(E18) apply fixed-vector Lemma 1 to the random minimizer beta_hat*(K_hat) and conclude Pr[J_ro..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e005_theorem5_factor2_and_eqG2_inconsistency",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e005 (Appendix F, Theorem 5, Eq. (F1), pp. 22-23; Appendix G, Eqs. (G1)-(G2), p. 23): Two independent errors in Appendices F-G: (1) Appendix F Theorem 5 Eq. (F1) states N >= (c^2/(2 eps^2)) log(m_sv M / delta) for the two-sided event max |K^(N) - K*| <= eps, omittin..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.eventProb_mono",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Monotonicity of finite-distribution event probability under Finset inclusion."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_expect_coord",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Single-coordinate expectation identity on finite product distributions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_expect_pair",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Factorization of expectation for products of two distinct coordinates on finite product distributions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_expect_prod",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Factorization of expectation of products over independent coordinates on finite product distributions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_fair_rad_mul_indep",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Zero-mean orthogonality for a fair Rademacher coordinate multiplied by a function independent of that coordinate."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.finProdDist_linear_subG",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Sub-Gaussianity of weighted linear combinations of independent zero-mean sub-Gaussian coordinates (Fact 2 / App. B Eq. (B2) core)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.gates_swap_mean_var_and_subG",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section III.C Eq. (20) & Appendix C Eqs. (C1)-(C5): GATES (c = 1) and SWAP (c = 2) unbiasedness, exact variances, variance domination Eq. (C4), and Hoeffding sub-Gaussian (UM) parameter c^2/(4N)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.l2_le_l1",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Euclidean l2-to-l1 norm inequality sqrt(sum x_i^2) <= sum |x_i| supporting L1-ShofaR relaxation."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.markov_finDist_nonneg",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Finite-distribution Markov inequality for nonnegative random variables."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.remark3_and_repaired_shofar_est_uniform",
+      "claims": [
+        "c004"
+      ],
+      "note": "Section V.B Remark 3 Eq. (37) two-sided confidence interval and repaired uniform operator-norm ShofaR-Est / L1-ShofaR-Est dominance valid for K_hat-dependent minimizers with PSD preservation (correcting e004)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.repaired_theorem5_and_appendixG_depolarizing_shift",
+      "claims": [
+        "c005"
+      ],
+      "note": "Repaired Appendix F Theorem 5 Eq. (F1) with missing factor 2 inside log, exact Appendix G Eq. (G1) depolarizing trace formula & bias-mitigation inversion, and Eqs. (G4)-(G5) PSD spectral shift (correcting e005)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.subG_chernoff_and_lemma1",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section II Fact 2 & Lemma 1 (Eqs. (2)-(4)) & Appendix B Eq. (B2): independent sub-Gaussian additivity, Chernoff tail bounds, and fixed-vector linear/quadratic concentration."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.subG_tail_le_delta_nonneg",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Standard sub-Gaussian one-sided Chernoff tail bound Pr[Z >= t] <= delta when 2 sigma^2 log(1/delta) <= t^2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem1_pointwise_reliability_and_ties",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section IV Theorem 1 Eq. (21) & Appendix E Eqs. (E1)-(E3): exact pointwise classification reliability for g*(x) != 0 and separate treatment of tied scores g*(x) = 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem2_margin_error_remark2_and_corollaries",
+      "claims": [
+        "c002"
+      ],
+      "note": "Section IV Theorem 2 Eqs. (24)-(25), Remark 2 Eq. (29), Corollaries 2.2-2.3, and repaired Corollary 2.1 under gamma_abs <= min_i |g*(x_i)| (correcting e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem3_shofar_and_corollary31_l1_repaired",
+      "claims": [
+        "c003"
+      ],
+      "note": "Section V.A PRIMAL-2 equivalence & Theorem 3, Section V.C Corollary 3.1 L1 relaxation & PSD convexity, independent-m^2 ShofaR, and repaired symmetric shared-entry ShofaR with exact sqrt(2) shift factor (correcting e003)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary finite-distribution probability, product-expectation, Markov, Bernoulli Hoeffding sub-Gaussianity, independent linear-combination sub-Gaussianity, and l2-to-l1 norm lemmas supporting c001-c005.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying all five confirmed source errata: e001 (Fact 1 Var(Z) sub-Gaussianity), e002 (Corollary 2.1 misclassified-point reliability), e003 (Theorem 3 symmetric variance factor 2), e004 (Theorem 4 & Corollary 4.1 K_hat-dependent minimizer unboundedness on realizable pure-state kernel), and e005 (Theorem 5 missing factor 2 inside log & Appendix G Eq. (G2) inconsistency with Eq. (G1)).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "Section II Fact 1 (p. 3) claims that for a binomial average Z = X/N - p, Z is sub-Gaussian with parameter sigma^2 for any sigma^2 >= Var(Z) = p(1 - p)/N. This is false whenever p != 1/2: for N = 1, p = 1/4 (Var(Z) = 3/16) and s = 2, exact evaluation gives E[exp(2 Z)] = (1/4) exp(3/2) + (3/4) exp(-1/2) > exp(3/8) = exp(2^2 * (3/16) / 2), violating the sub-Gaussian MGF inequality.",
+      "source": {
+        "locator": "Section II, Fact 1, p. 3; Appendix C, Eq. (C6), p. 20",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.06971v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-03.png and p-20.png. Formalized counterexample erratum_e001_fact1_bernoulli_subG_false proves E[exp(2 Z)] > exp(2^2 Var(Z) / 2) at N = 1, p = 1/4, s = 2. The valid Hoeffding sub-Gaussian bound (sigma^2 = c^2/(4N)) is proved separately in bernoulli_hoeffding_subG and gates_swap_mean_var_and_subG."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e001_fact1_bernoulli_subG_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section IV Corollary 2.1 (Eqs. (26)-(28)) defines gamma* = argmax_gamma {eps_gamma(f*) = eps_0(f*)} (which only inspects correctly classified points y_i g*(x_i) > 0) and claims N >= (c^2/(2 gamma*^2)) ||beta*||_2^2 log(1/delta) guarantees R_delta(f^(N), f*) = 1 (reliability >= 1 - delta on every datapoint). On a 2-point dataset with m = 1 support vector beta* = (1), b* = -51/100, y_1 = y_2 = +1, K*(x_1) = 1, K*(x_2) = 1/2, c = 1, delta = e^{-2}, N = 5: g*(x_1) = 49/100 > 0 and g*(x_2) = -1/100 < 0, so gamma* = 49/100 satisfies eps_{gamma*}(f*) = eps_0(f*) = 1/2 and N = 5 satisfies Eq. (28) (10000/2401 <= 5), yet x_2 has exact classification reliability 1/2 < 1 - e^{-2} = 1 - delta.",
+      "source": {
+        "locator": "Section IV, Corollary 2.1, Eqs. (26)-(28), p. 8; Appendix E, Eqs. (E7)-(E8), p. 21",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.06971v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-08.png and p-21.png. Formalized counterexample erratum_e002_corollary21_misclassified_reliability_false proves both Eq. (28) satisfaction and exact reliability 1/2 < 1 - e^{-2} on x_2. Repaired Corollary 2.1 under gamma_abs <= min_i |g*(x_i)| is proved separately in theorem2_margin_error_remark2_and_corollaries."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e002_corollary21_misclassified_reliability_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Section V.A Theorem 3 (suff-chance-2) and Appendix E Eqs. (E11)-(E12) apply Fact 2 to sum_{i,j=1}^m beta_i beta_j Delta K_ij as though all m^2 entries were independent, giving variance proxy (c^2/(4N)) ||beta||_2^4 and shift r_2 = (c/(2 sqrt(N))) kappa(delta_2). For a symmetric estimated kernel matrix K_ij = K_ji (measuring only the upper triangle), pairing i < j with j > i doubles the off-diagonal sum 2 beta_i beta_j Delta K_ij and inflates the off-diagonal variance proxy by factor 2 (shift by sqrt(2)). Refuted concretely at m = 5 (M = 10 off-diagonal pairs, K*_ii = 1, K*_ij = 1/2, beta = 1, N = 1, c = 1, delta_2 = e^{-5}): the printed threshold is t' = (5/4) sqrt(10) < 4, yet Pr[R > t'] >= Pr[Bin(10, 1/2) >= 9] = 11/1024 > e^{-5} = delta_2.",
+      "source": {
+        "locator": "Section V.A, Theorem 3 (suff-chance-2), p. 11; Appendix E, Eqs. (E11)-(E12), pp. 21-22",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.06971v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-11.png, p-21.png, and p-22.png. Formalized counterexample erratum_e003_theorem3_symmetric_variance_factor2 proves exact tail probability 11/1024 > e^{-5} above the printed Theorem 3 threshold at m = 5. Both the independent-m^2 theorem and the repaired symmetric theorem with exact sqrt(2) shift factor are proved separately in theorem3_shofar_and_corollary31_l1_repaired."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e003_theorem3_symmetric_variance_factor2"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Section V.B Theorem 4 (Eq. (38)), Corollary 4.1 (Eq. (45)), and Appendix E Eqs. (E14)-(E18) apply fixed-vector Lemma 1 to the random minimizer beta_hat*(K_hat) and conclude Pr[J_rob^* <= J_hat_rob^*] >= 1 - delta_1' - delta_2' using an m-independent diagonal shift alpha = (c/(2 sqrt(N))) kappa(delta_2) + (c/(2 sqrt(T))) kappa(delta_2'). Because beta_hat* depends on K_hat and lambda_min(K_hat - K*) = -Theta(sqrt(m/T)), the shifted matrix K_hat + alpha I is indefinite with high probability for large m, making both ShofaR-Est and L1-ShofaR-Est unbounded below (< 0 <= J_rob^*). On the explicit pure-state quantum kernel |phi_a> = 2^{-1/4} |0> + sqrt(1 - 1/sqrt(2)) |a+1> in R^{m+1} (K* = (1/2) I + (1/2) J) with T = 1 GATES noise, the K_hat-dependent vector v(K_hat) achieves v^T (K_hat + alpha I) v < 0 with probability >= 1 - 4/sqrt(m-1) - 8/(m-1); concretely at m = 145, N = 100, T = 1, c = 1, delta_2 = delta_1' = delta_2' = 1/4, alpha < 1 and Pr[unbounded below (< 0)] >= 11/18 > 1/2 = 1 - delta_1' - delta_2'.",
+      "source": {
+        "locator": "Section V.B, Theorem 4, Eqs. (38)-(41), pp. 12-13; Section V.C, Corollary 4.1, Eqs. (45)-(46), p. 14; Appendix E, Eqs. (E14)-(E18), p. 22",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.06971v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-12.png, p-14.png, and p-22.png. Formalized counterexample erratum_e004_theorem4_optimizer_dependence_counterexample proves pure-state realizability, general-n Markov+Chebyshev negative curvature probability >= 1 - 4/sqrt(n) - 8/n, unbounded-below feasibility of both ShofaR-Est and L1-ShofaR-Est, and the concrete m = 145 numerical violation 11/18 > 1/2. Repaired uniform operator-norm ShofaR-Est / L1-ShofaR-Est dominance is proved separately in remark3_and_repaired_shofar_est_uniform."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e004_theorem4_optimizer_dependence_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "summary": "Two independent errors in Appendices F-G: (1) Appendix F Theorem 5 Eq. (F1) states N >= (c^2/(2 eps^2)) log(m_sv M / delta) for the two-sided event max |K^(N) - K*| <= eps, omitting the factor 2 inside the logarithm; at m_sv = M = 1, c = 1, K* = 1/2, eps = 1/4, N = 1, delta = e^{-1/8}, Eq. (F1) holds (1 <= 1) yet K^(1) in {0, 1} so Pr[|K^(1) - 1/2| <= 1/4] = 0 < 1 - e^{-1/8} = 1 - delta. (2) Appendix G Eq. (G2) states K_tilde_ij = (1 - lambda_i lambda_j) K_ij + lambda_i lambda_j / d after defining D_lambda[rho] = (1 - lambda) rho + (lambda/d) I in Eq. (G1), algebraically swapping survival and error rates (the exact trace of D_{lambda_i}[rho_i] D_{lambda_j}[rho_j] is (1 - lambda_i)(1 - lambda_j) K_ij + (1 - (1 - lambda_i)(1 - lambda_j))/d); on |0><0| in d = 2, Eq. (G2) disagrees at lambda_i = lambda_j = 1/2 (7/8 != 5/8) and at lambda_i = 1, lambda_j = 0 (1 != 1/2).",
+      "source": {
+        "locator": "Appendix F, Theorem 5, Eq. (F1), pp. 22-23; Appendix G, Eqs. (G1)-(G2), p. 23",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.06971v3"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-22.png, p-23.png, and p-24.png. Formalized counterexample erratum_e005_theorem5_factor2_and_eqG2_inconsistency proves both refutations (exact zero-probability violation of Eq. (F1) and explicit d = 2 matrix-trace refutations of Eq. (G2)). Repaired Theorem 5 (with factor 2 inside log), exact Eq. (G1) depolarizing trace & inversion, and Eqs. (G4)-(G5) PSD spectral shifting are proved separately in repaired_theorem5_and_appendixG_depolarizing_shift."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/ShotFrugalQK22/ShotFrugalAndShofaR.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.erratum_e005_theorem5_factor2_and_eqG2_inconsistency"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Finite-shot sub-Gaussian uncertainty model & Lemma 1 (c001); Theorems 1-2 reliability & margin-error bounds (c002); PRIMAL-2, ShofaR & L1-ShofaR chance-constraint bounds (c003); Remark 3 & ShofaR-Est / L1-ShofaR-Est estimated-kernel bounds (c004); and Appendix F Theorem 5 & Appendix G depolarizing bias-mitigation and PSD shift (c005).",
+      "boundary": "All five claims c001-c005 are capped at Grade B due to five confirmed Lean-certified counterexample errata (e001-e005); every valid original statement and every repaired theorem (Hoeffding (UM), repaired Corollary 2.1, repaired symmetric sqrt(2) ShofaR, repaired uniform operator-norm ShofaR-Est, repaired Theorem 5 with factor 2, and exact Eq. (G1) depolarizing trace & inversion) is proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.gates_swap_mean_var_and_subG",
+          "coverage": "restricted",
+          "note": "Section III.C Eq. (20) & App. C Eqs. (C1)-(C5): GATES/SWAP unbiasedness, exact variances, variance domination Eq. (C4), and Hoeffding sub-Gaussian (UM) parameter c^2/(4N) (correcting Fact 1 e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.remark3_and_repaired_shofar_est_uniform",
+          "coverage": "restricted",
+          "note": "Section V.B Remark 3 Eq. (37) two-sided confidence interval and repaired uniform operator-norm ShofaR-Est / L1-ShofaR-Est dominance valid for K_hat-dependent minimizers with PSD preservation (correcting e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.repaired_theorem5_and_appendixG_depolarizing_shift",
+          "coverage": "restricted",
+          "note": "Repaired Appendix F Theorem 5 Eq. (F1) with factor 2 inside log, exact Appendix G Eq. (G1) depolarizing trace & bias-mitigation inversion, and Eqs. (G4)-(G5) PSD spectral shift (correcting e005)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.subG_chernoff_and_lemma1",
+          "coverage": "full",
+          "note": "Section II Fact 2 & Lemma 1 (Eqs. (2)-(4)) & App. B Eq. (B2): independent sub-Gaussian additivity, Chernoff tail bounds, and fixed-vector linear/quadratic concentration."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem1_pointwise_reliability_and_ties",
+          "coverage": "full",
+          "note": "Section IV Theorem 1 Eq. (21) & App. E Eqs. (E1)-(E3): exact pointwise classification reliability for g*(x) != 0 and separate tied-score treatment."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem2_margin_error_remark2_and_corollaries",
+          "coverage": "restricted",
+          "note": "Section IV Theorem 2 Eqs. (24)-(25), Remark 2 Eq. (29), Corollaries 2.2-2.3, and repaired Corollary 2.1 under gamma_abs <= min_i |g*(x_i)| (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem3_shofar_and_corollary31_l1_repaired",
+          "coverage": "restricted",
+          "note": "Section V.A PRIMAL-2 equivalence & Theorem 3, Section V.C Corollary 3.1 L1 relaxation & PSD convexity, independent-m^2 ShofaR, and repaired symmetric shared-entry ShofaR with exact sqrt(2) shift factor (correcting e003)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2210.06971v3 proves non-asymptotic finite-shot concentration, reliability, and chance-constrained robust SVM bounds rather than an asymptotic big-O / limiting-regime theorem."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2210.06971v3 treats GATES and SWAP test circuits abstractly through their Bernoulli outcome probabilities K* and (1 + K*)/2 rather than proving a gate-count or circuit-compilation theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Finite-shot sample complexity and sub-Gaussian variance proxy scaling c^2/(4N) for GATES vs SWAP (c001), margin-dependent shot budgets for classification reliability (c002), shot-frugal chance-constrained shift budgets in ShofaR / L1-ShofaR (c003) and ShofaR-Est (c004), and uniform kernel-entry estimation & depolarizing noise-mitigation shot budgets (c005).",
+      "boundary": "All five resource bounds c001-c005 are capped at Grade B due to confirmed errata e001-e005 affecting the sub-Gaussian variance proxy (Fact 1), Corollary 2.1 margin shot budget, Theorem 3 symmetric shift factor (sqrt(2)), Theorem 4 estimated-kernel shift scaling in m, and Theorem 5's missing factor 2 inside log; all repaired shot budgets are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.gates_swap_mean_var_and_subG",
+          "coverage": "restricted",
+          "note": "Exact GATES (c = 1) vs SWAP (c = 2) variance domination Eq. (C4) and Hoeffding sub-Gaussian shot-budget proxy c^2/(4N) (correcting e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.remark3_and_repaired_shofar_est_uniform",
+          "coverage": "restricted",
+          "note": "Remark 3 T-shot confidence interval and repaired uniform operator-norm ShofaR-Est shift budget scaling with m and T (correcting e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.repaired_theorem5_and_appendixG_depolarizing_shift",
+          "coverage": "restricted",
+          "note": "Repaired Theorem 5 shot budget (c^2/(2 eps^2)) log(2 m_sv M / delta) and Appendix G depolarizing bias-mitigation scaling (correcting e005)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem1_pointwise_reliability_and_ties",
+          "coverage": "full",
+          "note": "Theorem 1 Eq. (21) pointwise shot-complexity scaling N >= (c^2/(2 g*(x)^2)) ||beta*||_2^2 log(1/delta)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem2_margin_error_remark2_and_corollaries",
+          "coverage": "restricted",
+          "note": "Theorem 2, Remark 2, Corollaries 2.2-2.3, and repaired Corollary 2.1 shot budgets (correcting e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ShotFrugalQK22.theorem3_shofar_and_corollary31_l1_repaired",
+          "coverage": "restricted",
+          "note": "Independent-m^2 and repaired symmetric sqrt(2) ShofaR / L1-ShofaR shot-dependent robustness budgets (correcting e003)."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "1d370856ef354cc6dadcdbccfe09bdbdc539284c",
+    "note": "Source arXiv:2210.06971v3 reviewed across 15 visually verified PDF pages and all 5 claims (c001-c005 Grade B due to five confirmed Lean-certified counterexample errata e001-e005; all repaired theorems proved separately; math Grade B, resource Grade B, asymptotic/circuit not_applicable, paper_rank B)."
+  },
+  "relations": []
+}

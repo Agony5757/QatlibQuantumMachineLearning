@@ -1,0 +1,145 @@
+{
+  "paper_id": "EntTensorKern26",
+  "source_sha256": "ff22b475c19766d544b1cf5115bcdb96e89f49a03379d3020d5ea7588760f8de",
+  "library_commit": "5a413d0955ecb3c827362d919e4803ed3f8e7a01",
+  "dimensions": {
+    "math": {
+      "target": "Finite PSD-core ETK validity, the identity-core product formula, and the squared-overlap embedding quantum kernel representation (Sections III.B and IV).",
+      "boundary": "Proves conjugate symmetry, finite Gram positivity, the local product formula, and the fixed-core squared-overlap kernel through a doubled PSD core. The general alternating-layer circuit standard form and its Choi/vectorization reduction remain open, as do the Mercer decomposition and generalization results.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_hermitian": {
+              "coverage": "generalization",
+              "note": "Proves conjugate symmetry for arbitrary finite complex Hermitian cores, specializing to the paper's real symmetric case."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_gram_posSemidef": {
+              "coverage": "generalization",
+              "note": "Proves every finite complex PSD-core Gram matrix positive semidefinite, hence the paper's real validity statement."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_one": {
+              "coverage": "generalization",
+              "note": "Proves the identity-core formula for any finite number of complex local feature maps, including the real case in the paper."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_normSq": {
+              "coverage": "restricted",
+              "note": "Proves the squared state-overlap form for the fixed-core local-feature model."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_doubled": {
+              "coverage": "restricted",
+              "note": "Gives an exact doubled-core ETK representation; the general alternating-circuit reduction is not yet constructed."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_gram_posSemidef": {
+              "coverage": "restricted",
+              "note": "Proves validity of the fixed-core squared-overlap kernel."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "target": "Naive O(d^(2N)) and MPO O(d^2 chi^2 N) evaluation costs from Section III.C.",
+      "boundary": "Proves the explicit dense count D^2 + D <= 2D^2 and its uniform-local-dimension form 2 d^(2N). The MPO contraction algorithm, its bond-dimension bound, and polynomial-bond-dimension efficiency consequence remain open.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications_le": {
+              "coverage": "restricted",
+              "note": "Exact dense matrix-vector plus dot-product multiplication bound, including D = 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.uniform_denseMultiplications_le": {
+              "coverage": "restricted",
+              "note": "Specializes the dense bound to D = d^N and exponent 2N."
+            }
+          }
+        }
+      }
+    },
+    "circuit": {
+      "target": "The Section IV representation of embedding quantum kernels using local data encodings and data-independent unitaries.",
+      "boundary": "Formalizes the fixed-core state overlap, its squared modulus, and the doubled-core ETK validity theorem. The decomposition of an arbitrary data-dependent circuit into alternating standard-form layers and the subsequent tensor-network/Choi reduction remain open.",
+      "claims": {
+        "c003": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_normSq": {
+              "coverage": "restricted",
+              "note": "Identifies the local fixed-core kernel with squared state overlap."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_doubled": {
+              "coverage": "restricted",
+              "note": "Provides the ETK representation for the fixed-core local encoding case."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_gram_posSemidef": {
+              "coverage": "restricted",
+              "note": "Establishes kernel validity without assuming extra circuit axioms."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "target": "Multiplication resources for dense and MPO-based ETK evaluation in Section III.C.",
+      "boundary": "Counts D^2 matrix-vector multiplications plus D inner-product multiplications and proves the 2 d^(2N) uniform bound. MPO bond-dimension resources and the locally purified MPO construction remain open.",
+      "claims": {
+        "c004": {
+          "core": true,
+          "extent": "substantial",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications_le": {
+              "coverage": "restricted",
+              "note": "Provides the explicit dense resource count and constant-factor upper bound."
+            },
+            "QatlibQuantumMachineLearning.Papers.EntTensorKern26.uniform_denseMultiplications_le": {
+              "coverage": "restricted",
+              "note": "Expresses the dense resource bound in the paper's d and N parameters."
+            }
+          }
+        }
+      }
+    }
+  },
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "Section III.B, Eqs. (25)–(32): PSD-core ETK definition, feature-space validity, and identity-core product specialization": ["c001", "c002"],
+      "Section III.C, Eqs. (33)–(34): naive dense and MPO evaluation complexity": ["c004"],
+      "Section IV, Eqs. (40)–(52), and Appendices C–D: standard-form embedding circuits and ETK representation": ["c003"]
+    },
+    "checks": {
+      "c001": {
+        "test": "Expanded <F(x)|C|F(x')> as a finite double sum and checked the factorization Gram = A^dagger C A. Hermitian conjugation gives the reversed kernel value, and PSD congruence proves every finite Gram matrix PSD. The complex statement specializes to the paper's real symmetric setting; no counterexample or missing sign was found.",
+        "errata": []
+      },
+      "c002": {
+        "test": "At C = I the core double sum collapses to one tensor-index sum. Conjugation distributes over the finite local product and Fintype.prod_sum converts the tensor-index sum into the product of local inner products. The empty-site case reduces to the empty product as expected.",
+        "errata": []
+      },
+      "c003": {
+        "test": "For the fixed-core local encoding model, z * conj(z) = Complex.normSq(z) and the doubled identity <v tensor conj(v)|C tensor conj(C)|w tensor conj(w)> = z * conj(z) were recomputed. Kronecker products preserve PSD cores, giving valid Gram matrices. The general alternating-layer and Choi argument was reviewed but is outside the proved boundary.",
+        "errata": []
+      },
+      "c004": {
+        "test": "Dense matrix-vector evaluation uses D^2 multiplications and the following dot product uses D, so the total is D^2 + D <= 2D^2 for every natural D, including zero. Substitution D = d^N gives 2 d^(2N), matching the naive asymptotic claim. The separate MPO contraction bound remains unproved.",
+        "errata": []
+      }
+    }
+  }
+}

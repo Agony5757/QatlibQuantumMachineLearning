@@ -1,0 +1,127 @@
+{
+  "track": "D01",
+  "arxiv_id": "2503.20683v3",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2503.20683v3",
+    "version": "v3",
+    "sha256": "ff22b475c19766d544b1cf5115bcdb96e89f49a03379d3020d5ea7588760f8de"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "Section III.B, Eqs. (25)–(32), pp. 7–8",
+      "statement": "For finite local feature maps and a positive-semidefinite core C on their tensor-product feature space, K_C(x,x') = <F(x)|C|F(x')> is conjugate-symmetric and every finite Gram matrix is positive semidefinite; equivalently, a factor C = B^dagger B presents the kernel through the transformed feature BF(x).",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_hermitian",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem etkValue_hermitian : ∀ {N : ℕ} {d : Fin N → ℕ} {X : Type u_1}\n  {C :\n    Matrix (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d) ℂ},\n  C.IsHermitian →\n    ∀ (F : (k : Fin N) → X → Fin (d k) → ℂ) (x x' : X),\n      QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue C F x x' =\n        (starRingEnd ℂ) (QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue C F x' x)",
+          "note": "Conjugate symmetry of the ETK inner product for every Hermitian core."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem etkValue_gram_posSemidef : ∀ {N : ℕ} {d : Fin N → ℕ} {X : Type u_1} {m : ℕ}\n  {C :\n    Matrix (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d) ℂ},\n  C.PosSemidef →\n    ∀ (F : (k : Fin N) → X → Fin (d k) → ℂ) (x : Fin m → X),\n      Matrix.PosSemidef fun a b => QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue C F (x a) (x b)",
+          "note": "Positive semidefiniteness of every finite ETK Gram matrix for a PSD core."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore_hermitian",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem ipCore_hermitian : ∀ {ι : Type u_1} [inst : Fintype ι] {C : Matrix ι ι ℂ},\n  C.IsHermitian →\n    ∀ (v w : ι → ℂ),\n      QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore C v w =\n        (starRingEnd ℂ) (QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore C w v)",
+          "note": "Supporting general finite-index inner-product conjugate symmetry."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem ipCore_gram_posSemidef : ∀ {ι : Type u_1} [inst : Fintype ι] {m : ℕ} {C : Matrix ι ι ℂ},\n  C.PosSemidef →\n    ∀ (v : Fin m → ι → ℂ),\n      Matrix.PosSemidef fun a b => QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore C (v a) (v b)",
+          "note": "Supporting factorization of a finite Gram matrix as A^dagger C A."
+        }
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section III.B, Eqs. (28)–(29) and the identity-core specialization, pp. 7–8",
+      "statement": "When C is the identity, the ETK reduces to the product of the N local kernels: K_I(x,x') = product_k <F^(k)(x)|F^(k)(x')>.",
+      "status": "proved",
+      "gap": "",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue_one",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem etkValue_one : ∀ {N : ℕ} {d : Fin N → ℕ} {X : Type u_1} (F : (k : Fin N) → X → Fin (d k) → ℂ) (x x' : X),\n  QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue 1 F x x' =\n    ∏ k, QatlibQuantumMachineLearning.Papers.EntTensorKern26.localInner F F k x x'",
+          "note": "The identity core recovers the finite product of local inner products."
+        }
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section IV, Eqs. (40)–(52), and Appendices C–D, pp. 9–12 and 23–27",
+      "statement": "Embedding quantum kernels defined by local data encodings and data-independent unitaries have squared state-overlap form and admit an ETK representation; in the general standard form, alternating local diagonal encodings and fixed unitaries yield an ETK through tensor-network and Choi/vectorization manipulations.",
+      "status": "partial",
+      "gap": "The fixed-core squared-overlap and doubled-core ETK representation is proved; the general alternating-layer circuit standard form and Choi/vectorization reduction remain open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_normSq",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem unitaryKernel_eq_normSq : ∀ {N : ℕ} {d : Fin N → ℕ} {X : Type u_1}\n  (C :\n    Matrix (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d) ℂ)\n  (F : (k : Fin N) → X → Fin (d k) → ℂ) (x x' : X),\n  QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel C F x x' =\n    ↑(Complex.normSq (QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkValue C F x x'))",
+          "note": "The fixed-core overlap kernel equals the squared complex norm of the state overlap."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_eq_doubled",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem unitaryKernel_eq_doubled : ∀ {N : ℕ} {d : Fin N → ℕ} {X : Type u_1}\n  (C :\n    Matrix (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d) ℂ)\n  (F : (k : Fin N) → X → Fin (d k) → ℂ) (x x' : X),\n  QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel C F x x' =\n    QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledCore C)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledFeature\n        (QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkFeature F x))\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledFeature\n        (QatlibQuantumMachineLearning.Papers.EntTensorKern26.etkFeature F x'))",
+          "note": "The squared-modulus overlap kernel is an ETK with doubled core and feature vectors."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel_gram_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem unitaryKernel_gram_posSemidef : ∀ {N : ℕ} {d : Fin N → ℕ} {X : Type u_1} {m : ℕ}\n  {C :\n    Matrix (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.TensorIdx d) ℂ},\n  C.PosSemidef →\n    ∀ (F : (k : Fin N) → X → Fin (d k) → ℂ) (x : Fin m → X),\n      Matrix.PosSemidef fun a b => QatlibQuantumMachineLearning.Papers.EntTensorKern26.unitaryKernel C F (x a) (x b)",
+          "note": "Finite Gram matrices of the squared-modulus overlap kernel are positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledCore_posSemidef",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem doubledCore_posSemidef : ∀ {ι : Type u_1} [inst : Fintype ι] {C : Matrix ι ι ℂ},\n  C.PosSemidef → (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledCore C).PosSemidef",
+          "note": "Supporting positive semidefiniteness of the Kronecker-doubled core."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore_doubled",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem ipCore_doubled : ∀ {ι : Type u_1} [inst : Fintype ι] (C : Matrix ι ι ℂ) (v w : ι → ℂ),\n  QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledCore C)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledFeature v)\n      (QatlibQuantumMachineLearning.Papers.EntTensorKern26.doubledFeature w) =\n    QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore C v w *\n      (starRingEnd ℂ) (QatlibQuantumMachineLearning.Papers.EntTensorKern26.ipCore C v w)",
+          "note": "Supporting doubled-inner-product squared-modulus identity."
+        }
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section III.C, Eqs. (33)–(34), pp. 8–9",
+      "statement": "Naive dense evaluation of an N-site ETK with uniform local dimension d costs O(d^(2N)) multiplications, while an MPO core of bond dimension chi admits contraction with O(d^2 chi^2 N) multiplications; locally purified cores ensure positive semidefiniteness by construction.",
+      "status": "partial",
+      "gap": "The explicit dense multiplication count and 2 d^(2N) bound are proved; MPO contraction complexity and locally purified MPO resource accounting remain open.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications_le",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem denseMultiplications_le : ∀ (D : ℕ), QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications D ≤ 2 * D ^ 2",
+          "note": "Dense matrix-vector evaluation followed by a dot product uses D^2 + D <= 2D^2 multiplications."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.uniform_denseMultiplications_le",
+          "module": "QatlibQuantumMachineLearning.Papers.EntTensorKern26.EntangledTensorKernel",
+          "statement": "theorem uniform_denseMultiplications_le : ∀ (d N : ℕ), QatlibQuantumMachineLearning.Papers.EntTensorKern26.denseMultiplications (d ^ N) ≤ 2 * d ^ (2 * N)",
+          "note": "At uniform local dimension d, the dense ETK multiplication bound is 2 d^(2N)."
+        }
+      ]
+    }
+  ],
+  "status": "checked_locally",
+  "evidence": {
+    "lean_commit": "5a413d0955ecb3c827362d919e4803ed3f8e7a01",
+    "consumer_check": "Compiled /home/agony/.qatlas-lean-lib/tmp/b33-etk/Consumer.lean with lake env lean; all 12 public theorems were applied and their axiom closures contained only propext, Classical.choice, and Quot.sound."
+  },
+  "errata": [],
+  "supplemental_results": []
+}

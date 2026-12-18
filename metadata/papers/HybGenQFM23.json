@@ -1,0 +1,455 @@
+{
+  "id": "HybGenQFM23",
+  "title": "Hybrid Genetic Optimisation for Quantum Feature Map Design",
+  "authors": [
+    "Rowan Pellow-Jarman",
+    "Anban Pillay",
+    "Ilya Sinayskiy",
+    "Francesco Petruccione"
+  ],
+  "year": "2023",
+  "venue": "arXiv:2302.02980v1 (2023)",
+  "arxiv_id": "2302.02980",
+  "doi": "10.48550/arXiv.2302.02980",
+  "cite_key": "HybGenQFM23",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2302.02980v1",
+    "version": "v1",
+    "sha256": "8c0ade62d39dcc1a1d8787d382e3954c1af791709295fa8986ddf316839f27e0"
+  },
+  "summary": "Formalizes and audits the kernel-evaluation counts behind the analytical cost statements of arXiv:2302.02980v1 for genetic quantum feature-map design with kernel-target alignment. Proves that the Gram matrix of a symmetric kernel with unit diagonal on n points requests exactly choose n 2 = (n² − n)/2 evaluations (c001, Grade A); that a equal blocks request a ((n/a)² − n/a)/2 = n²/(2a) − n/2 evaluations against (n² − n)/2, or a (n/a)² = n²/a against n² without symmetry (c002, Grade A); that the speedup is a (n − 1)/(n − a), strictly above a for n > a > 1, decreasing in n and tending to a (c003, Grade A); that unequal blocks of sizes n_i request Σ_i choose n_i 2 = (Σ_i n_i² − n)/2, so the printed formula is a lower bound with remainder Σ_i (a n_i − n)²/(2a²) that vanishes exactly for equal blocks (r (a − r)/(2a) for balanced blocks with n = a q + r) and never exceeds the exact count (c004, Grade A); that the COBYLA budget 100 (n² − n)/2, the search total 100 + 15 · 1199 = 18085 Gram matrices and the fractions 10000/18085 ≈ 55% and 100/18085 ≈ 0.55% are correct (c005, Grade A); and that the whole-dataset Gram matrix, computed with (n² − n)/2 evaluations, serves every training/testing split because a restricted Gram matrix depends only on the cached pairs (c006, Grade A). All counts are overlap evaluations for one fixed feature map, independent of shots and of the empirical accuracy and margin statistics.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§2.1.2, p. 9 (Gram matrix of a noise-free quantum kernel)",
+      "statement": "To train a QSVM on n training points the n × n Gram matrix K with K_ij = k(x_i, x_j) is needed. For a noise-free kernel the symmetry k(x_i, x_j) = k(x_j, x_i) and the unit diagonal k(x_i, x_i) = 1 hold: the n diagonal entries require no kernel evaluation and each off-diagonal entry has a symmetric partner, so only (n² − n)/2 kernel evaluations must be performed to construct K.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§2.4, p. 13 (approximated kernel-target alignment)",
+      "statement": "For n training points the kernel-target-alignment approximation divides the points into a disjoint complementary subsets of size roughly n/a and averages the alignment over the subsets. Without the kernel properties the exact alignment needs n² kernel evaluations and the approximation a (n/a)² = n²/a, a factor a; with the kernel properties the exact alignment needs (n² − n)/2 = n²/2 − n/2 evaluations and the approximation a ((n/a)² − n/a)/2 = n²/(2a) − n/2.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§2.4, p. 13 (speedup of the approximation); a = 5 in all experiments",
+      "statement": "With the kernel properties, the factor by which the block approximation of the kernel-target alignment speeds up its evaluation is larger than a but approaches a as the number n of training points increases.",
+      "aspects": [
+        "math",
+        "asymptotic",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "§2.4, p. 13 ('subsets of size roughly n/a')",
+      "statement": "The kernel evaluations requested by the block approximation are the unordered off-diagonal pairs inside the blocks: with block sizes n_1, ..., n_a summing to n the approximation requests Σ_i choose(n_i, 2) against choose(n, 2) for the whole training set. For equally sized blocks this equals the printed n²/(2a) − n/2; for unequal sizes the printed formula is a lower bound whose remainder (Σ_i n_i² − n²/a)/2 vanishes exactly when all blocks are equally large, and the block count never exceeds the exact count (n² − n)/2.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c005",
+      "locator": "§2.4, p. 15 (COBYLA budget); §3, p. 18 ('only half a percent')",
+      "statement": "The COBYLA cost functions for RMSE and kernel-target alignment each require a Gram matrix per evaluation, so the 100 allowed evaluations of one solution cost 100 (n² − n)/2 kernel evaluations, at most as many as the fitness evaluation of the first generation of 100 solutions of the genetic algorithm; the 1199 subsequent generations add 15 × 1199 = 17985 Gram-matrix evaluations to the 100 of the first one, giving 18085, so post-training the entire final population (100 × 100 = 10000 Gram matrices) requires roughly 55% of the kernel evaluations of the genetic optimization of accuracy or of the exact alignment, and training a single solution only half a percent.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c006",
+      "locator": "§3, p. 19 (averaging accuracy over subsets; Gram-matrix cache)",
+      "statement": "Averaging a metric over arbitrary choices of training and testing subsets of a dataset of n points requires at most (n² − n)/2 kernel evaluations in the worst case, because the Gram matrix of the entire dataset can be computed once and used as a cache to look up the kernel output for any pair of points.",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_evaluations_full",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.1.2: the requested off-diagonal pairs of n points number choose n 2 = (n² − n)/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.requestedPairs_card",
+      "claims": [
+        "c001",
+        "c004",
+        "c006"
+      ],
+      "note": "Cardinality of the requested pairs of a point set s: choose |s| 2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.mem_requestedPairs",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "Characterisation of the requested pairs (i, j) with i < j in s."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.cast_choose_two",
+      "claims": [
+        "c001",
+        "c004",
+        "c006"
+      ],
+      "note": "choose n 2 = (n² − n)/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gramOf_symmetric",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "The Gram matrix built from a symmetric kernel is symmetric."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gramOf_one",
+      "claims": [
+        "c001",
+        "c006"
+      ],
+      "note": "The Gram matrix has unit diagonal."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_pairs_card",
+      "claims": [
+        "c002",
+        "c004"
+      ],
+      "note": "For disjoint blocks the requested pairs of the approximation number Σ_i choose |b_i| 2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.requestedPairs_mono",
+      "claims": [
+        "c004",
+        "c006"
+      ],
+      "note": "Requested pairs are monotone in the point set."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.requestedPairs_disjoint",
+      "claims": [
+        "c004"
+      ],
+      "note": "Disjoint point sets request disjoint pairs."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_equal",
+      "claims": [
+        "c002"
+      ],
+      "note": "§2.4: for a | n the a blocks request a ((n/a)² − n/a)/2 = n²/(2a) − n/2 evaluations; without symmetry a (n/a)² = n²/a."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_factor",
+      "claims": [
+        "c003"
+      ],
+      "note": "Exact over approximated count equals a (n − 1)/(n − a) for n > a > 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_gt",
+      "claims": [
+        "c003"
+      ],
+      "note": "The speedup a (n − 1)/(n − a) is strictly larger than a for n > a > 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_tendsto",
+      "claims": [
+        "c003"
+      ],
+      "note": "a (n − 1)/(n − a) → a as n → ∞."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_antitone",
+      "claims": [
+        "c003"
+      ],
+      "note": "The speedup decreases as n grows."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_example",
+      "claims": [
+        "c003"
+      ],
+      "note": "n = 210, a = 5: exact count 21945, approximation 4305, speedup 5.09…."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_unequal",
+      "claims": [
+        "c004"
+      ],
+      "note": "Blocks of sizes n_i request Σ_i choose n_i 2 = (Σ_i n_i² − n)/2 evaluations."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.lagrange_blocks",
+      "claims": [
+        "c004"
+      ],
+      "note": "Lagrange identity Σ_i (a n_i − n)² = a (a Σ_i n_i² − n²)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_remainder",
+      "claims": [
+        "c004"
+      ],
+      "note": "Remainder (Σ n_i² − n²/a)/2 = Σ (a n_i − n)²/(2a²) ≥ 0, zero iff every block has n/a points."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_balanced",
+      "claims": [
+        "c004"
+      ],
+      "note": "Balanced blocks with n = a q + r: count (a q² + 2 r q + r − n)/2, remainder r (a − r)/(2a)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_le_full",
+      "claims": [
+        "c004"
+      ],
+      "note": "The block approximation never requests more than (n² − n)/2 evaluations."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.remainder_example",
+      "claims": [
+        "c004"
+      ],
+      "note": "n = 42, a = 5: blocks 9, 9, 8, 8, 8 request 156 evaluations against the printed 777/5 = 155.4; remainder 3/5."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.cobyla_budget",
+      "claims": [
+        "c005"
+      ],
+      "note": "§2.4 p. 15: 100 evaluations cost 100 (n² − n)/2; 100 + 15 · 1199 = 18085; 100 · 100 = 10000 Gram matrices."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.training_fractions",
+      "claims": [
+        "c005"
+      ],
+      "note": "§2.4 p. 15 and §3 p. 18: 10000/18085 lies between 55% and 56%; 100/18085 between half a percent and 0.6%."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_cache_covers",
+      "claims": [
+        "c006"
+      ],
+      "note": "§3 p. 19: the requested pairs of any split are among the choose n 2 = (n² − n)/2 pairs of the whole dataset."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_cache_sound",
+      "claims": [
+        "c006"
+      ],
+      "note": "A cached whole-dataset Gram matrix gives the same restricted Gram matrix as the kernel."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gramOf_dependson",
+      "claims": [
+        "c006"
+      ],
+      "note": "The Gram matrix restricted to s depends only on the kernel on the requested pairs of s."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.approximated_search_cheaper_than_training",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Observation: for the approximated alignment (a = 5) on the n = 210 training split the whole search (18085 × 4305) costs less than post-training the population (10000 × 21945); the paper's 55% statement is restricted to approaches 1 and 2."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Observation (not claimed in the paper): for the approximated kernel-target alignment with a = 5 the genetic search pays n²/(2a) − n/2 per Gram matrix, so on the n = 210 training split the whole search (18085 × 4305 kernel evaluations) costs less than post-training the final population (10000 × 21945); the paper's 55% statement correctly restricts itself to the accuracy and exact-alignment approaches.",
+      "aspects": [
+        "resource"
+      ]
+    }
+  ],
+  "errata": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "The counting identities behind the cost statements: choose n 2 = (n² − n)/2 requested pairs (§2.1.2), the block counts a (n/a)² = n²/a and a ((n/a)² − n/a)/2 = n²/(2a) − n/2 (§2.4), the speedup a (n − 1)/(n − a) (§2.4), the general block count Σ_i choose n_i 2 and its remainder for unequal sizes, the budget arithmetic 100 + 15 · 1199 = 18085 and the fractions 55% and 0.55% (§2.4 p. 15, §3 p. 18), and the Gram-matrix cache (§3 p. 19) (c001-c006).",
+      "boundary": "Fully proved for all six claims. The counts are numbers of distinct unordered off-diagonal overlaps for one fixed feature map under exact symmetry and unit diagonal; shots per evaluation, finite-sample noise and the empirical accuracy and margin comparisons of §3 carry no formal target.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_balanced",
+          "coverage": "full",
+          "note": "Balanced blocks n = a q + r: remainder r (a − r)/(2a)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_equal",
+          "coverage": "full",
+          "note": "§2.4: equal blocks request a ((n/a)² − n/a)/2 = n²/(2a) − n/2 (with symmetry) or a (n/a)² = n²/a (without)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_le_full",
+          "coverage": "full",
+          "note": "Never more than (n² − n)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_unequal",
+          "coverage": "full",
+          "note": "Σ_i choose n_i 2 = (Σ_i n_i² − n)/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_pairs_card",
+          "coverage": "partial_support",
+          "note": "Disjoint blocks request the disjoint union of their pairs."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_remainder",
+          "coverage": "full",
+          "note": "Remainder Σ_i (a n_i − n)²/(2a²) ≥ 0 with equality iff all blocks have n/a points."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.cobyla_budget",
+          "coverage": "full",
+          "note": "100 (n² − n)/2 per trained solution; 100 + 15 · 1199 = 18085; 100 · 100 = 10000."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_cache_covers",
+          "coverage": "full",
+          "note": "Any split's pairs are among the choose n 2 pairs of the whole set."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_cache_sound",
+          "coverage": "full",
+          "note": "The cached Gram matrix reproduces every restricted Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_evaluations_full",
+          "coverage": "full",
+          "note": "§2.1.2: exactly choose n 2 = (n² − n)/2 requested evaluations for the n × n Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.requestedPairs_card",
+          "coverage": "partial_support",
+          "note": "choose |s| 2 requested pairs for any point set s."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_antitone",
+          "coverage": "full",
+          "note": "Decreasing in n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_factor",
+          "coverage": "full",
+          "note": "Speedup a (n − 1)/(n − a)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_gt",
+          "coverage": "full",
+          "note": "Larger than a for n > a > 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_tendsto",
+          "coverage": "full",
+          "note": "Tends to a as n → ∞."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.training_fractions",
+          "coverage": "full",
+          "note": "10000/18085 ∈ [55%, 56%); 100/18085 ∈ [0.5%, 0.6%)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "A",
+      "target": "The speedup of the block approximation is larger than a but approaches a as the number of training points grows (§2.4 p. 13) (c003).",
+      "boundary": "Fully proved: the speedup a (n − 1)/(n − a) is strictly above a for n > a > 1, decreases in n and tends to a.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_antitone",
+          "coverage": "full",
+          "note": "Monotone approach from above."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_tendsto",
+          "coverage": "full",
+          "note": "a (n − 1)/(n − a) → a as n → ∞."
+        }
+      ]
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The feature-map circuit encoding (5-bit gate strings, Table 1) and the NSGA-II design procedure are recalled from Altares-López et al. (2021); arXiv:2302.02980v1 adds no circuit-level statement, and its circuit results (Fig. 3) are empirical outputs of the search."
+    },
+    "resource": {
+      "rank": "A",
+      "target": "Numbers of kernel evaluations: (n² − n)/2 for the exact Gram matrix (§2.1.2), n²/a and n²/(2a) − n/2 for the block approximation with speedup a (n − 1)/(n − a) (§2.4), the COBYLA budget 100 (n² − n)/2 against 18085 and 10000 Gram matrices with fractions 55% and 0.55% (§2.4 p. 15, §3 p. 18), and (n² − n)/2 cached evaluations for all splits (§3 p. 19) (c001-c006).",
+      "boundary": "Fully proved as exact counts of distinct unordered off-diagonal overlaps for one fixed feature map. Each count is a Gram-matrix-level cost: the number of shots per overlap, the classical SVM training cost and the empirical accuracy or margin outcomes are outside these statements.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_equal",
+          "coverage": "full",
+          "note": "n²/a (no symmetry) or n²/(2a) − n/2 (symmetry) evaluations for the approximation."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.block_count_unequal",
+          "coverage": "full",
+          "note": "Σ_i choose n_i 2 evaluations for unequal blocks."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.cobyla_budget",
+          "coverage": "full",
+          "note": "100 (n² − n)/2 per solution; 18085 and 10000 Gram matrices."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_cache_covers",
+          "coverage": "full",
+          "note": "At most (n² − n)/2 evaluations for all splits."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.gram_evaluations_full",
+          "coverage": "full",
+          "note": "choose n 2 = (n² − n)/2 evaluations per Gram matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.remainder_example",
+          "coverage": "full",
+          "note": "n = 42, a = 5: 156 evaluations against the printed 155.4."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_example",
+          "coverage": "full",
+          "note": "n = 210, a = 5: 21945 against 4305 evaluations."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.speedup_gt",
+          "coverage": "full",
+          "note": "Speedup above a; a (n − 1)/(n − a) exactly."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.HybGenQFM23.training_fractions",
+          "coverage": "full",
+          "note": "55.3% of the search for the whole population, 0.55% for one solution."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "447e66fe325fe43bc732498d8f4d3461f3e1e47c"
+  },
+  "relations": []
+}

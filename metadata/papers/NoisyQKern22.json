@@ -1,0 +1,304 @@
+{
+  "id": "NoisyQKern22",
+  "title": "Quantum Kernel Method in the Presence of Noise",
+  "authors": [
+    "Salman Beigi"
+  ],
+  "year": "2022",
+  "venue": "arXiv:2210.08476v1 (2022)",
+  "arxiv_id": "2210.08476",
+  "doi": "10.48550/arXiv.2210.08476",
+  "cite_key": "NoisyQKern22",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2210.08476v1",
+    "version": "v1",
+    "sha256": "1101ffda4dc1c5d35f1b59f29659861b3e40c702fdd5ee19ba8e53294e7818d8"
+  },
+  "summary": "Analyzes generalization error of regularized quantum kernel methods under global depolarizing noise and finite-shot SWAP-test Gram estimation. This formalization proves Section 1 Remark 1 simplification and the symmetric PD operator-monotone inverse chain (K_hat + lambda I)^{-1} <= 2(K_tilde + lambda I)^{-1} in full (c001, Grade A); proves the exact depolarizing Gram identity K_tilde = (1 - q) K + (q / D) J (all-ones matrix J, q = 1 - (1 - p)^2), PSDness of (q / D) J, and repaired regularized inverse comparison (K_hat + lambda I)^{-1} <= (2/(1-p)^2)(K + lambda I)^{-1} while certifying confirmed erratum e001 refuting Eq. (4) (I/D vs J/D) and p. 6's intermediate inverse inequality on a 2-sample orthogonal counterexample (c002, Grade B); proves the unbiased symmetric SWAP-test estimator over unordered pairs i <= j, exact basis normalization N I, corrected Matrix Hoeffding shot bound 32 N / lambda^2 log(2 N / delta), and an unconditional finite-space entrywise Hoeffding + Frobenius/operator-norm shot bound while certifying confirmed erratum e002 on SWAP-test centering, |K_tilde_ij - R_hat| <= 1 violation, diagonal omission, and ordered-pair double-counting (c003, Grade B); and proves resolvent perturbation, 1-Lipschitz clipping stability, and a repaired joint 1 - delta generalization bound applying Theorem 1 to the sample-independent noisy feature map x |-> rho_tilde_x while certifying confirmed erratum e003 refuting p. 5's application of Theorem 1 to the random training matrix K_hat + (lambda/2) I (c004, Grade B).",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "Section 1, Remark 1, pp. 2-3; Section 3, operator-monotone inverse step, p. 6",
+      "statement": "For nonnegative reals a, b, sqrt(a) + sqrt(b) <= sqrt(2(a+b)) <= 2 sqrt(a+b), and for any real symmetric PSD matrix W and lambda > 0 with lambda' = max(1, lambda), W + lambda^2 I <= lambda'(W + lambda I) yields lambda^2 y^T (W + lambda I)^{-2} y + y^T (W + lambda I)^{-1} W (W + lambda I)^{-1} y <= lambda' y^T (W + lambda I)^{-1} y (Remark 1). Furthermore, by operator antitonicity of symmetric PD inversion, whenever symmetric K_tilde >= 0, symmetric K_hat, and lambda > 0 satisfy K_tilde <= K_hat + (lambda/2) I (Eq. (5)), K_hat + lambda I is symmetric PD and (K_hat + lambda I)^{-1} <= 2 (K_tilde + lambda I)^{-1}.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "Section 2, Eq. (3), p. 4; Section 3, Eq. (4), p. 4; Section 3, regularized inverse comparison, p. 6",
+      "statement": "Under single-copy global depolarizing noise rho_tilde_i = (1 - p) rho_i + (p / D) I (Eq. (3), 0 <= p < 1, q = 1 - (1 - p)^2), every noisy Gram entry equals K_tilde_ij = Tr(rho_tilde_i rho_tilde_j) = (1 - q) K_ij + q / D, giving the exact matrix identity K_tilde = (1 - q) K + (q / D) J where J is the all-ones matrix (not the identity I). Auditing Section 3 Eq. (4) and p. 6 reveals confirmed erratum e001: Eq. (4) falsely states K_tilde = (1 - q) K + (q / D) I and p. 6 uses it to write (K_hat + lambda I)^{-1} <= 2((1 - q) K + (lambda + q/D) I)^{-1}, both refuted on an explicit 2-sample orthogonal pair (D = 2, p = 1/2, K_tilde_{0,1} = 3/8 != 0, and on v = (1, -1)^T: 8/3 > 32/13). Separately, because (q / D) J is symmetric PSD, we prove the repaired identity and repaired regularized inverse comparison (K_hat + lambda I)^{-1} <= (2 / (1 - p)^2) (K + lambda I)^{-1}.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "Section 2, p. 3; Section 3, SWAP-test estimator, Theorem 3, Eq. (5), pp. 4-5",
+      "statement": "Estimating K_tilde_ij = Tr(rho_tilde_i rho_tilde_j) via m independent SWAP tests on unordered pairs i <= j (including diagonal i = j) using the unbiased centered Rademacher outcome R = 1 - 2 B in {-1, +1} yields a symmetric unbiased matrix estimator K_hat (E[K_hat] = K_tilde) with exact basis normalization sum_{i<j}(E_ii + E_jj) + sum_i E_ii = N I and sharp deviation bound |K_tilde_ij - R| <= 1 + K_tilde_ij <= 2. Auditing pp. 3-5 reveals confirmed erratum e002: (1) raw SWAP-test Bernoulli output is biased (E[B] = (1 - k)/2 != k); (2) unbiased R in {-1, +1} violates |K_tilde_ij - R| <= 1 and (X_ij^(k))^2 <= (1/m^2)(E_ii + E_jj) whenever K_tilde_ij > 0; (3) defining K_hat only for i != j omits noisy diagonal entries K_tilde_ii = 5/8 not in {0, 1}; and (4) summing symmetric E_ij over all ordered i != j gives 2(N - 1) I > N I for N >= 3. Separately, we prove the corrected Matrix Hoeffding variance parameter sigma^2 = 4 N / m and shot bound m >= (32 N / lambda^2) log(2 N / delta), plus an unconditional finite-product-space entrywise Hoeffding + Frobenius/operator-norm shot bound m >= (2 N^2 / eps^2) log(2 N (N + 1) / delta).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "Section 2, Theorem 2, p. 4; Section 3, Eq. (6) & Remark 2, pp. 5-6",
+      "statement": "Applying Theorem 1 to the sample-independent deterministic noisy quantum feature map x |-> rho_tilde_x (rather than the random training matrix K_hat + (lambda/2) I) together with exact resolvent perturbation ||alpha_hat - alpha_tilde||_2 <= (2 eps / lambda^2) ||y||_2, 1-Lipschitz clipping stability, and the repaired depolarizing inverse comparison yields a rigorous joint-probability (1 - delta) generalization bound with explicit Gram and test-overlap perturbation terms 2 eps N / lambda^2 + 2 eps_test N / lambda. Auditing p. 5 bottom and Eq. (6) reveals confirmed erratum e003: PSDness of the random sample-dependent training matrix K_hat + (lambda/2) I does not define a sample-independent feature map or determine test predictions (zero-extension of any PSD training matrix W = B^T B on Fin M gives generalization error >= 1 - N / M -> 1 while the printed RKHS complexity term is 1 / (N + 1) -> 0, and even the boundary K_hat = K_tilde - (lambda/2) I of Eq. (5) shifts predictor weights by a constant 1/12 independent of N).",
+      "aspects": [
+        "math",
+        "resource"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.dotProduct_cauchy_schwarz",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Finite-dimensional Cauchy-Schwarz inequality for dot products and Euclidean l2 norms."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.erratum_e001_eq4_identity_vs_allones_counterexample",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e001 (Section 3, Eq. (4), p. 4; Section 3, inverse comparison step, p. 6): Section 3 Eq. (4) claims K_tilde = (1 - q) K + (q / D) I (identity matrix I) instead of (1 - q) K + (q / D) J (all-ones matrix J), and p. 6 uses Eq. (4) to write (K_hat + lambda I)..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.erratum_e002_swap_centering_diagonal_and_hoeffding_bound_false",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e002 (Section 2, p. 3; Section 3, SWAP-test estimator and Matrix Hoeffding proof, pp. 4-5): Four coupled errors in the SWAP-test estimator and Matrix Hoeffding derivation (pp. 3-5): (1) calling the SWAP-test output a Bernoulli variable with expectation K_tilde_ij fails si..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.erratum_e003_random_gram_extension_test_prediction_false",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "Formal Lean counterexample for e003 (Section 3, p. 5 bottom & p. 6 Eq. (6)): Page 5 claims that on event (5) where K_hat + (lambda/2) I >= 0, this random training matrix can be plugged directly into Theorem 1 (Huang et al. [3]) to obtain a generalizing test..."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.finProdDist_expect_prod",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Factorization of expectation of products over independent coordinates on finite product distributions."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.iid_mean_subG_and_tail",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Sub-Gaussianity (sigma^2 / m) and two-sided Chernoff tail bound for the empirical mean of m i.i.d. SubG(sigma^2) variables."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.remark1_and_operator_monotone_bound",
+      "claims": [
+        "c001"
+      ],
+      "note": "Section 1 Remark 1 (pp. 2-3) & Section 3 operator-monotone inverse chain (p. 6): scalar root bound, W + lambda^2 I <= lambda'(W + lambda I), Remark 1 quadratic bound, and (K_hat + lambda I)^{-1} <= 2(K_tilde + lambda I)^{-1}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_depolarizing_gram_and_inverse_comparison",
+      "claims": [
+        "c002"
+      ],
+      "note": "Repaired Section 2 Eq. (3), Section 3 Eq. (4) & p. 6: exact noisy Gram formula K_tilde = (1 - q) K + (q / D) J with q = 1 - (1 - p)^2, PSDness of (q / D) J, and repaired regularized inverse comparison (correcting e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_generalization_resolvent_and_joint_budget",
+      "claims": [
+        "c004"
+      ],
+      "note": "Repaired Section 2 Theorem 2 & Section 3 Eq. (6): 1-Lipschitz clipping, exact resolvent perturbation ||alpha_hat - alpha_tilde||_2 <= (2 eps / lambda^2) ||y||_2, pointwise test stability, and joint 1 - delta generalization bound via the deterministic noisy feature map x |-> rho_tilde_x (correcting e003)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_swap_estimator_symmetrization_and_shot_bound",
+      "claims": [
+        "c003"
+      ],
+      "note": "Repaired Section 2 p. 3 & Section 3 pp. 4-5: unbiased symmetric SWAP-test estimator over unordered i <= j, exact basis normalization N I, corrected Matrix Hoeffding shot bound 32 N / lambda^2 log(2 N / delta), and unconditional finite-space entrywise Frobenius/operator-norm shot bound (correcting e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.swapBoolDist_subG",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Exact Hoeffding sub-Gaussian MGF bound (sigma^2 = 1) for centered [-1, 1]-valued SWAP-test variables."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.symmPD_inv",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Invertibility and symmetry of the inverse of a real symmetric positive-definite matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.symmPD_inv_antitone",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Operator antitonicity of symmetric positive-definite matrix inversion (0 < P <= Q -> Q^{-1} <= P^{-1})."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.symmPD_inv_l2_bound",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Coercive l2 operator-norm bound ||A^{-1} v||_2 <= (1/c) ||v||_2 for symmetric matrices satisfying A >= c I."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "statement": "Auxiliary Cauchy-Schwarz, symmetric PD matrix inversion/antitonicity/coercivity, finite product-expectation, and SWAP-test sub-Gaussian Hoeffding lemmas supporting c001-c004.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "s002",
+      "statement": "Formal Lean counterexamples certifying all three confirmed source errata: e001 (Eq. (4) I/D vs J/D and p. 6 intermediate inverse inequality), e002 (SWAP-test centering, |K_tilde_ij - R_hat| <= 1 violation, diagonal omission, and ordered-pair double-counting), and e003 (invalid Theorem 1 application to random sample-dependent training matrix K_hat + (lambda/2) I).",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "Section 3 Eq. (4) claims K_tilde = (1 - q) K + (q / D) I (identity matrix I) instead of (1 - q) K + (q / D) J (all-ones matrix J), and p. 6 uses Eq. (4) to write (K_hat + lambda I)^{-1} <= 2((1 - q) K + (lambda + q/D) I)^{-1}. On N = 2, D = 2 orthogonal pure states rho_0 = |0><0|, rho_1 = |1><1| with p = 1/2 (q = 3/4), lambda = 1: exact K_tilde_{0,1} = 3/8 != 0 = ((1 - q) K + (q/D) I)_{0,1}; on v = (1, -1)^T, v^T (K_tilde + lambda I) v = 5/2 < 13/4 = v^T M_print v; and at the Eq. (5) boundary K_hat = K_tilde - (lambda/2) I, v^T (K_hat + lambda I)^{-1} v = 8/3 > 32/13 = 2 v^T M_print^{-1} v.",
+      "source": {
+        "locator": "Section 3, Eq. (4), p. 4; Section 3, inverse comparison step, p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.08476v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-4.png and p-6.png. Formalized counterexample erratum_e001_eq4_identity_vs_allones_counterexample proves the 2-sample off-diagonal disagreement and refutes p. 6's intermediate inverse inequality. The exact K_tilde = (1 - q) K + (q / D) J formula and repaired regularized inverse comparison via J >= 0 are proved separately in repaired_depolarizing_gram_and_inverse_comparison."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisyQKern22/NoisyGramAndGeneralization.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.erratum_e001_eq4_identity_vs_allones_counterexample"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "summary": "Four coupled errors in the SWAP-test estimator and Matrix Hoeffding derivation (pp. 3-5): (1) calling the SWAP-test output a Bernoulli variable with expectation K_tilde_ij fails since E[B] = (1 - k)/2 != k for all k != 1/3; (2) the unbiased centered estimator R_hat = 1 - 2 B in {-1, +1} violates |K_tilde_ij - R_hat| <= 1 on outcome -1 for every K_tilde_ij > 0 (at k = 3/8, (X_{01})^2 exceeds (1/m^2)(E_00 + E_11) on e_0), forcing sigma^2 = 4 N / m and a 4x larger Matrix Hoeffding constant 32 N / lambda^2; (3) defining K_hat only for i != j omits depolarized diagonal entries K_tilde_ii = 5/8 not in {0, 1}, breaking E[K_hat] = K_tilde; and (4) summing symmetric E_ij = E_ji over ordered i != j yields 2(N - 1) I > N I for every N >= 3.",
+      "source": {
+        "locator": "Section 2, p. 3; Section 3, SWAP-test estimator and Matrix Hoeffding proof, pp. 4-5",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.08476v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-3.png, p-4.png, and p-5.png. Formalized counterexample erratum_e002_swap_centering_diagonal_and_hoeffding_bound_false certifies all four failures. The unbiased unordered-pair + diagonal symmetric estimator, corrected Matrix Hoeffding shot bound 32 N / lambda^2 log(2 N / delta), and unconditional entrywise Frobenius/operator-norm shot bound are proved separately in repaired_swap_estimator_symmetrization_and_shot_bound."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisyQKern22/NoisyGramAndGeneralization.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.erratum_e002_swap_centering_diagonal_and_hoeffding_bound_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "summary": "Page 5 claims that on event (5) where K_hat + (lambda/2) I >= 0, this random training matrix can be plugged directly into Theorem 1 (Huang et al. [3]) to obtain a generalizing test predictor h(x) satisfying Eq. (6). This is invalid because Theorem 1 requires a sample-independent feature map x |-> phi_x on the entire domain, whereas a PSD N x N training matrix W does not determine test overlaps: for any N >= 1, M > N, constant state rho_x = |0><0| (K = J_N), O = I (f(x) = 1), and any PSD training matrix W = B^T B, the zero-extended feature map phi(x_i) = B e_i, phi(x) = 0 (unseen x >= N) has exact training Gram W yet yields generalization error >= 1 - N / M -> 1 while y^T (K + I)^{-1} y / N = 1 / (N + 1) -> 0. Moreover, even at the exact boundary K_hat = K_tilde - (lambda/2) I of Eq. (5) on K = I_N, lambda = 1, y = 1/2, the empirical predictor shifts weights by a constant 1/12 independent of N.",
+      "source": {
+        "locator": "Section 3, p. 5 bottom & p. 6 Eq. (6)",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2210.08476v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Visually verified on rendered PDF pages p-5.png and p-6.png. Formalized counterexample erratum_e003_random_gram_extension_test_prediction_false proves both the zero-extension generalization failure and the constant 1/12 boundary shift. The repaired joint generalization bound applying Theorem 1 to the deterministic noisy feature map x |-> rho_tilde_x with explicit resolvent perturbation is proved separately in repaired_generalization_resolvent_and_joint_budget."
+      },
+      "lean_evidence": [
+        {
+          "file": "QatlibQuantumMachineLearning/Papers/NoisyQKern22/NoisyGramAndGeneralization.lean",
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.erratum_e003_random_gram_extension_test_prediction_false"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "B",
+      "target": "Remark 1 & operator-monotone inverse chain (c001); depolarizing Gram matrix identity & regularized inverse comparison (c002); unbiased symmetric SWAP-test matrix concentration (c003); and resolvent stability & joint generalization bound (c004).",
+      "boundary": "c001 is proved in full (Grade A). c002-c004 are capped at Grade B due to three confirmed Lean-certified counterexample errata (e001 Eq. (4) I/D vs J/D, e002 SWAP-test centering/diagonal/Hoeffding bound, e003 random Gram extension to test points); all repaired theorems are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.remark1_and_operator_monotone_bound",
+          "coverage": "full",
+          "note": "Section 1 Remark 1 & Section 3 operator-monotone inverse chain proved in full."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_depolarizing_gram_and_inverse_comparison",
+          "coverage": "restricted",
+          "note": "Exact K_tilde = (1 - q) K + (q / D) J, PSDness of (q / D) J, and repaired regularized inverse comparison (correcting e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_generalization_resolvent_and_joint_budget",
+          "coverage": "restricted",
+          "note": "Resolvent perturbation, 1-Lipschitz clipping stability, and repaired joint 1 - delta generalization bound via deterministic noisy feature map x |-> rho_tilde_x (correcting e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_swap_estimator_symmetrization_and_shot_bound",
+          "coverage": "restricted",
+          "note": "Unbiased symmetric unordered-pair + diagonal SWAP estimator, N I basis normalization, corrected Matrix Hoeffding bound, and unconditional finite-space entrywise Frobenius/operator-norm bound (correcting e002)."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2210.08476v1 proves non-asymptotic finite-sample regularized inverse, SWAP-test shot-count, and generalization bounds rather than an asymptotic limiting-regime theorem."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "arXiv:2210.08476v1 abstracts state preparation under global depolarizing noise and SWAP-test Bernoulli measurements without proving a discrete gate-count or circuit-compilation theorem."
+    },
+    "resource": {
+      "rank": "B",
+      "target": "Per-entry SWAP-test shot complexity m(N, lambda, delta) for matrix concentration (c003) and joint shot/sample generalization error scaling (c004).",
+      "boundary": "c003 and c004 resource bounds are capped at Grade B due to confirmed errata e002 (4x factor in Matrix Hoeffding shot constant 32 N / lambda^2 vs printed 8 N / lambda^2, plus diagonal estimation) and e003 (explicit Gram/test-overlap resolvent perturbation budget required to control test predictions); repaired shot budgets are proved separately.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_generalization_resolvent_and_joint_budget",
+          "coverage": "restricted",
+          "note": "Joint 1 - delta generalization error budget with explicit training-Gram and test-overlap perturbation costs 2 eps N / lambda^2 + 2 eps_test N / lambda (correcting e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NoisyQKern22.repaired_swap_estimator_symmetrization_and_shot_bound",
+          "coverage": "restricted",
+          "note": "Corrected Matrix Hoeffding shot budget 32 N / lambda^2 log(2 N / delta) and unconditional entrywise shot budget 2 N^2 / eps^2 log(2 N (N + 1) / delta) (correcting e002)."
+        }
+      ]
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "63857ce573a3a9525e5d30e37109349c68f2a884",
+    "note": "Source arXiv:2210.08476v1 reviewed across all 6 visually verified PDF pages and all 4 claims (c001 Grade A; c002-c004 Grade B due to three confirmed Lean-certified counterexample errata e001-e003; all repaired theorems proved separately; math Grade B, resource Grade B, asymptotic/circuit not_applicable, paper_rank B)."
+  },
+  "relations": []
+}

@@ -1,0 +1,391 @@
+{
+  "paper_id": "GraphQFM22",
+  "source_sha256": "4849e048a5f1012daec63c672fb2a505e0e9caa5ec41ba329aab04c8477cfa24",
+  "library_commit": "5ddec54879da6189e515b34cd4203021e224acf1",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§II, p. 4: Eq. (3), the Jensen–Shannon divergence of excitation histograms, its range [0, log 2], JS(P, P) = 0 and its maximality on disjoint supports": [
+        "c001"
+      ],
+      "§III.D, p. 7: Eq. (5), the binomial padding distribution b^{(p)}_{ΔN} and the convolution P̃ᵢ = Pᵢ ∗ b_{ΔN}, the distribution obtained by adding ΔN non-interacting qubits": [
+        "c002"
+      ],
+      "§III.D, p. 7: the probability assignment of an added isolated qubit (|0⟩ with probability p, |1⟩ with probability 1 − p, p = sin²(πΩT))": [
+        "c003"
+      ],
+      "§III.A, p. 5: Eq. (4), the quantum evolution kernel K(G, G') = exp[−JS(P, P')], whose kernel matrix is always positive definite": [
+        "c004"
+      ],
+      "§III.D, p. 7: Eq. (6), the size-compensated kernel K_conv(Gᵢ, Gⱼ) = exp[−JS(P̃ᵢ, Pⱼ)], used for the SVM of Fig. 4d and as K₁ in Eq. (7)": [
+        "c005"
+      ],
+      "§III.E, p. 8: Eq. (7), the geometric difference g₁₂ = ‖√K₂ (K₁)⁻¹ √K₂‖∞ with K₁ = K_conv": [
+        "c006"
+      ],
+      "§III.D, p. 6, and Appendix F.2, p. 14: Eq. (F9), the size kernel K_size(G₁, G₂) = exp[−γ(|G₁| − |G₂|)²]": [
+        "c007"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Read Eq. (3) and the following sentence on p. 4 in both extraction modes. With H(P) = −Σ p_k log p_k and M = (P₁ + P₂)/2, 2 JS = KL(P₁ ‖ M) + KL(P₂ ‖ M) ≥ 0 by Gibbs' inequality, so JS ≥ 0 and JS(P, P) = 0; since P₁, P₂ ≤ 2M pointwise, KL(Pᵢ ‖ M) ≤ log 2, so JS ≤ log 2; KL = 0 forces P₁ = M = P₂, so JS = 0 iff P₁ = P₂; and JS = log 2 iff the supports are disjoint (the pointwise gaps Σ P log 2 − P log(P/M) vanish). All four properties of Eq. (3) are formalized; no erratum.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Read Eq. (5) and the preceding construction on p. 7 in both extraction modes. b^{(p)}_m(n) = C(m, n) pⁿ(1 − p)^{m−n} is a probability distribution because Σ_n C(m, n) pⁿ(1−p)^{m−n} = (p + 1 − p)^m = 1, and the binomial laws are closed under convolution by Vandermonde's identity Σ_k C(a, k) C(b, n − k) = C(a + b, n), so Bin(Nᵢ) ∗ Bin(ΔN) = Bin(Nᵢ + ΔN): the histogram of Nᵢ independent atoms padded by ΔN independent ones is the histogram of Nᵢ + ΔN independent atoms. Normalization and the convolution law are formalized (also rechecked numerically for Nᵢ ≤ 4, ΔN ≤ 3); the derivation of the binomial law from ΔN independent Born measurements is a modeling step not formalized; no erratum.",
+        "errata": []
+      },
+      "c003": {
+        "test": "Read the sentence following Eq. (5) on p. 7 in both extraction modes. It assigns |0⟩ probability p and |1⟩ probability 1 − p, with p = sin²(πΩT) ≈ 0.768. Eq. (5) itself gives b_1^{(p)}(1) = p and b_1^{(p)}(0) = 1 − p for a single added qubit, i.e. the excitation probability is p; the two conventions are swapped and agree only at p = 1/2. Numerically sin²(π · 1 MHz · 0.66 µs) = 0.768 is the Rabi excitation probability sin²(ΩT/2), consistent with Eq. (5) and with the sentence's p but not with its assignment to |0⟩. The single-qubit law of Eq. (5) is formalized; the assignment of the sentence is refuted.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c004": {
+        "test": "Read Eq. (4) and the following sentence on p. 5 in both extraction modes. For histograms 0 < K = exp(−JS) ≤ 1, K is symmetric, K = 1 iff the histograms coincide and K = 1/2 on disjoint supports: formalized. Since JS(P, P) = 0, two coincident histograms (e.g. a repeated graph) give equal rows and the kernel matrix is singular, so 'the kernel matrix is always positive definite' fails; it is positive semidefinite at most (400 random Gram matrices of exp(−JS) had nonnegative eigenvalues, consistent with [53], which is not reproved here). The elementary properties are formalized, the positive-definiteness assertion is refuted.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c005": {
+        "test": "Read Eq. (6) on p. 7, the caption of Fig. 4 on p. 6 and Table I on p. 6 in both extraction modes. P̃ᵢ = Pᵢ ∗ b^{(p)}_{ΔN} and K_conv = exp(−JS(P̃ᵢ, Pⱼ)). On three graphs of sizes 1, 1, 2 with histograms P₁ = (1, 0), P₂ = (0, 1), P₃ = (1/2, 1/2, 0) and p = 1/2 the paddings are P̃₁ = (1/2, 1/2, 0) = P₃ and P̃₂ = (0, 1/2, 1/2), so K₁₂ = exp(−log 2) = 1/2, K₁₃ = 1 and K₂₃ = c = exp(−(log 2)/2) ≈ 0.707 (numerically rechecked); the kernel matrix [[1, 1/2, 1], [1/2, 1, c], [1, c, 1]] has determinant −(c − 1/2)² < 0 and quadratic form 4 − 6c < 0 at (3, 1, −3), so K_conv is not positive semidefinite and cannot serve as the kernel K₁ of Eq. (7) without further qualification. The construction and the entries are formalized; the use of K_conv as a kernel is refuted.",
+        "errata": [
+          "e003"
+        ]
+      },
+      "c006": {
+        "test": "Read Eq. (7) and the following paragraph on p. 8 and Eq. (G1) on p. 16 in both extraction modes. (K₁)⁻¹ exists only for an invertible K₁. For two histograms P, Q with k = K(P, Q) the matrix is [[1, k], [k, 1]] with determinant 1 − k², positive iff P ≠ Q; for coincident histograms it is 0 and the matrix is not a unit. Invertibility on distinct histograms and non-invertibility on coincident ones are formalized; the spectral norm and the value of g₁₂ are not formalized.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c007": {
+        "test": "Read the size-kernel paragraph of §III.D on p. 6, the caption of Fig. 4 and Eq. (F9) on p. 14 in both extraction modes. K_size(x, y) = exp(−γ(x − y)²) = exp(−γx²) exp(−γy²) exp(2γxy) with exp(2γxy) = Σ_n (2γ)ⁿ/n! (xy)ⁿ, so for γ ≥ 0 every quadratic form Σ_{ij} cᵢcⱼ K(xᵢ, xⱼ) is the limit of the sums Σ_n (2γ)ⁿ/n! (Σᵢ cᵢ e^{−γxᵢ²} xᵢⁿ)² ≥ 0: the size kernel is positive semidefinite. Formalized in full (γ ≥ 0; the paper uses γ = 0.1); no erratum.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "The Jensen–Shannon divergence of excitation histograms and its range, Eq. (3) (§II, p. 4; c001); the binomial padding law and its convolution, Eq. (5) (§III.D, p. 7; c002); the isolated-qubit probability assignment following Eq. (5) (§III.D, p. 7; c003); the quantum evolution kernel exp(−JS) and the positive definiteness of its matrix, Eq. (4) (§III.A, p. 5; c004); the size-compensated kernel of Eq. (6) (§III.D, p. 7; c005); the geometric difference and the inverse of K₁, Eq. (7) (§III.E, p. 8; c006); and the size kernel exp(−γ(|G₁| − |G₂|)²) (§III.D, p. 6 and Appendix F.2, Eq. (F9); c007).",
+      "boundary": "c001, c002 and c007 are Grade A. c003 is Grade C: confirmed erratum e001 refutes the assignment of p to |0⟩ and 1 − p to |1⟩; under Eq. (5) the single added qubit has P(|1⟩) = p. c004 is Grade C: the elementary properties of K = exp(−JS) (positivity, symmetry, 0 < K ≤ 1, K = 1 iff the histograms coincide, K = 1/2 on disjoint supports) are proved, positive semidefiniteness of exp(−JS) itself is cited from Bai–Hancock and not reproved, and confirmed erratum e002 refutes 'always positive definite' (coincident histograms give a singular matrix). c005 is Grade C: the padding is constructed as a convolution and evaluated on a three-graph sample, and confirmed erratum e003 shows that the size-compensated kernel is not positive semidefinite. c006 is Grade C: invertibility of the 2×2 kernel matrix is proved for two distinct histograms, and confirmed erratum e004 shows that (K₁)⁻¹ does not exist for coincident histograms; the spectral norm and the geometric difference itself are not formalized. The derivation of the binomial law of Eq. (5) from ΔN independent Born measurements (the sum of i.i.d. Bernoulli variables) and the independence of the added atoms from the graph are modeling assumptions of the paper and are not formalized; the classification experiments, the SVM-ϑ kernel, the noise model and the geometric-difference estimates of Table II are outside the formal target.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.IsDist.nonneg": {
+              "coverage": "full",
+              "note": "Histograms are nonnegative (IsDist.nonneg), the standing hypothesis of Eq. (3)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.IsDist.sum": {
+              "coverage": "full",
+              "note": "Histograms sum to one (IsDist.sum)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.IsDist.midpoint": {
+              "coverage": "full",
+              "note": "The mixture (P₁ + P₂)/2 is again a histogram: H((P₁ + P₂)/2) in Eq. (3) is an entropy of a distribution."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.midpoint_nonneg": {
+              "coverage": "partial_support",
+              "note": "The mixture (P₁ + P₂)/2 is nonnegative."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.midpoint_pos_of_left": {
+              "coverage": "partial_support",
+              "note": "The mixture is positive wherever P₁ is positive: needed to split log(P₁/((P₁+P₂)/2))."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.midpoint_pos_of_right": {
+              "coverage": "partial_support",
+              "note": "The mixture is positive wherever P₂ is positive."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.two_mul_midpoint": {
+              "coverage": "partial_support",
+              "note": "2·((P₁ + P₂)/2)(k) = P₁(k) + P₂(k)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.midpoint_apply": {
+              "coverage": "partial_support",
+              "note": "Entrywise formula for the mixture used in the explicit computations."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.midpoint_le_two_left": {
+              "coverage": "partial_support",
+              "note": "P₁ ≤ 2·(P₁ + P₂)/2 pointwise, the hypothesis of the log 2 bound for KL(P₁ ‖ (P₁+P₂)/2)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.midpoint_le_two_right": {
+              "coverage": "partial_support",
+              "note": "P₂ ≤ 2·(P₁ + P₂)/2 pointwise."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kl_term_lower": {
+              "coverage": "full",
+              "note": "Gibbs' inequality, pointwise form a − b ≤ a log(a/b) for a ≥ 0 < b > 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.mul_log_div": {
+              "coverage": "partial_support",
+              "note": "a log(a/b) = a log a − a log b, which turns the KL divergence against the mixture into entropy differences."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.klDivergence_nonneg": {
+              "coverage": "full",
+              "note": "Gibbs' inequality KL(P ‖ M) ≥ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kl_term_le_log_two": {
+              "coverage": "partial_support",
+              "note": "Pointwise bound P(k) log(P(k)/M(k)) ≤ P(k) log 2 when P(k) ≤ 2M(k)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.klDivergence_sub_log_two": {
+              "coverage": "partial_support",
+              "note": "The gap log 2 − KL(P ‖ M) as a sum of pointwise gaps."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.klDivergence_sub_log_two_nonneg": {
+              "coverage": "partial_support",
+              "note": "log 2 − KL(P ‖ M) ≥ 0 when P ≤ 2M pointwise."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.klDivergence_le_log_two": {
+              "coverage": "full",
+              "note": "KL(P ‖ M) ≤ log 2 when P ≤ 2M pointwise, the bound behind JS ≤ log 2."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.eq_of_klDivergence_eq_zero": {
+              "coverage": "full",
+              "note": "Equality case of Gibbs' inequality: KL(P ‖ M) = 0 implies P = M."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.two_mul_jsDivergence": {
+              "coverage": "full",
+              "note": "2 JS(P₁, P₂) = KL(P₁ ‖ M) + KL(P₂ ‖ M) with M = (P₁ + P₂)/2, the entropy form of Eq. (3)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_nonneg": {
+              "coverage": "full",
+              "note": "JS(P₁, P₂) ≥ 0: the lower end of [0, log 2] of Eq. (3)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_symm": {
+              "coverage": "full",
+              "note": "JS(P₁, P₂) = JS(P₂, P₁)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_le_log_two": {
+              "coverage": "full",
+              "note": "JS(P₁, P₂) ≤ log 2: the upper end of the range stated after Eq. (3)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_self": {
+              "coverage": "full",
+              "note": "JS(P, P) = 0 as stated after Eq. (3)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_eq_zero_iff": {
+              "coverage": "full",
+              "note": "JS(P₁, P₂) = 0 if and only if P₁ = P₂."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.klDivergence_midpoint_eq_log_two_of_disjoint": {
+              "coverage": "partial_support",
+              "note": "KL(P ‖ (P+Q)/2) = log 2 when Q vanishes on the support of P."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_eq_log_two_iff": {
+              "coverage": "full",
+              "note": "JS(P₁, P₂) = log 2 if and only if P₁ and P₂ have disjoint supports: JS is maximal exactly then, as stated after Eq. (3)."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.binomPdf_sum": {
+              "coverage": "full",
+              "note": "Eq. (5) defines a probability distribution: Σ_{n=0}^{ΔN} b^{(p)}_{ΔN}(n) = 1 (binomial theorem with p + (1 − p) = 1)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.binomPdf_conv": {
+              "coverage": "full",
+              "note": "Convolution law Bin(a) ∗ Bin(b) = Bin(a + b) (Vandermonde): the histogram of Nᵢ independent atoms padded by ΔN independent atoms is the histogram of Nᵢ + ΔN independent atoms."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.binomPdf_mul": {
+              "coverage": "partial_support",
+              "note": "Pointwise product identity b_a(k) b_b(n − k) = C(a,k)C(b,n−k) pⁿ (1−p)^{a−k+b−(n−k)} behind the convolution law."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.binomPdf_eq_zero_of_lt": {
+              "coverage": "partial_support",
+              "note": "b^{(p)}_m(n) = 0 for n > m, so padding by zero atoms or beyond the support contributes nothing."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.binomPdf_one_one": {
+              "coverage": "restricted",
+              "note": "Under Eq. (5) the single added isolated qubit is found with one excitation with probability b_1(p)(1) = p, i.e. P(|1⟩) = p."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.binomPdf_one_zero": {
+              "coverage": "restricted",
+              "note": "Under Eq. (5) the single added isolated qubit is found with zero excitations with probability b_1(p)(0) = 1 − p, i.e. P(|0⟩) = 1 − p."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_pos": {
+              "coverage": "full",
+              "note": "K(P, P') = exp(−JS(P, P')) > 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_symm": {
+              "coverage": "full",
+              "note": "K(P, P') = K(P', P): the kernel matrix of Eq. (4) is symmetric."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_le_one": {
+              "coverage": "full",
+              "note": "K(P, P') ≤ 1 for histograms, since JS ≥ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_self": {
+              "coverage": "full",
+              "note": "K(G, G) = 1: the diagonal of the kernel matrix of Eq. (4)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_eq_one_iff": {
+              "coverage": "full",
+              "note": "K(P, P') = 1 if and only if P = P'."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_lt_one_of_ne": {
+              "coverage": "full",
+              "note": "K(P, P') < 1 for distinct histograms P ≠ P'."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_disjoint": {
+              "coverage": "full",
+              "note": "K(P, P') = 1/2 when P and P' have disjoint supports."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kerMat_apply": {
+              "coverage": "partial_support",
+              "note": "Kernel matrix K_{ij} = κ(v_i, v_j) of a kernel κ on a finite sample."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.padHist_self": {
+              "coverage": "full",
+              "note": "Padding a histogram by zero atoms returns it unchanged, so K_conv(G, G) = 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kconvGraphKernel_apply_le": {
+              "coverage": "full",
+              "note": "Eq. (6) as a kernel on graphs of different sizes: for N_i ≤ N_j the smaller histogram is padded up to N_j."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kconvGraphKernel_apply_gt": {
+              "coverage": "full",
+              "note": "For N_i > N_j the roles are exchanged: the smaller histogram Pⱼ is padded up to N_i."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.padHist_sampleP1": {
+              "coverage": "restricted",
+              "note": "On the sample: padding the one-atom histogram (1, 0) by one atom with p = 1/2 gives (1/2, 1/2, 0)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.padHist_sampleP2": {
+              "coverage": "restricted",
+              "note": "On the sample: padding the one-atom histogram (0, 1) by one atom with p = 1/2 gives (0, 1/2, 1/2)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kconvKernel_sampleP1_sampleP3": {
+              "coverage": "restricted",
+              "note": "K_conv(G₁, G₃) = 1 on the sample: the padded histogram of G₁ is the histogram of G₃."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernel_sampleP1_sampleP2": {
+              "coverage": "restricted",
+              "note": "K(G₁, G₂) = K_conv(G₁, G₂) = 1/2 on the sample (disjoint supports)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kconvKernel_sampleP2_sampleP3": {
+              "coverage": "restricted",
+              "note": "K_conv(G₂, G₃) = exp(−(log 2)/2) on the sample."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.exp_half_log_two_gt": {
+              "coverage": "partial_support",
+              "note": "exp(−(log 2)/2) > 2/3: the numerical fact that makes the witness vector effective."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.sampleP1_dist": {
+              "coverage": "partial_support",
+              "note": "The histogram (1, 0) of a one-atom graph."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.sampleP2_dist": {
+              "coverage": "partial_support",
+              "note": "The histogram (0, 1) of a one-atom graph."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.sampleP3_dist": {
+              "coverage": "partial_support",
+              "note": "The histogram (1/2, 1/2, 0) of a two-atom graph."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.entropy_quarter_half_quarter": {
+              "coverage": "partial_support",
+              "note": "Entropy of the mixture (1/4, 1/2, 1/4) of the sample, used to evaluate Eq. (6)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.entropy_zero_half_half": {
+              "coverage": "partial_support",
+              "note": "Entropy of the padded histogram (0, 1/2, 1/2)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.entropy_half_half_zero": {
+              "coverage": "partial_support",
+              "note": "Entropy of the histogram (1/2, 1/2, 0)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.jsDivergence_half_shift": {
+              "coverage": "partial_support",
+              "note": "JS((0, 1/2, 1/2), (1/2, 1/2, 0)) = (log 2)/2: the off-diagonal entry K_conv(G₂, G₃)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.kerMat_apply": {
+              "coverage": "partial_support",
+              "note": "Kernel matrix K_{ij} = κ(v_i, v_j) of a kernel κ on a finite sample."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.quadForm_eq_dotProduct": {
+              "coverage": "partial_support",
+              "note": "The quadratic form xᵀKx = Σ_{ij} x_i K_{ij} x_j equals the dot product x ⬝ᵥ (K x)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.posSemidef_iff_quadForm": {
+              "coverage": "partial_support",
+              "note": "A real matrix is positive semidefinite exactly when it is symmetric and xᵀKx ≥ 0 for all x (Mathlib's Matrix.PosSemidef)."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernelMat_det_pair": {
+              "coverage": "restricted",
+              "note": "The 2×2 kernel matrix of two histograms has determinant 1 − K(P, Q)²."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.qekKernelMat_det_pair_pos": {
+              "coverage": "restricted",
+              "note": "For two distinct histograms the 2×2 quantum evolution kernel matrix is invertible (determinant 1 − K² > 0), so (K₁)⁻¹ in Eq. (7) exists on such a sample."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.sizeKernel_KernelPSD": {
+              "coverage": "full",
+              "note": "K_size(x, y) = exp(−γ(x − y)²) is a positive semidefinite kernel for γ ≥ 0: every finite kernel matrix is positive semidefinite (Eq. (F9) defines a kernel)."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.sizeKernel_posSemidef": {
+              "coverage": "full",
+              "note": "The kernel matrix of the size kernel on any finite sample of sizes is positive semidefinite for γ ≥ 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.tendsto_expPartial": {
+              "coverage": "partial_support",
+              "note": "The partial sums Σ_{n<N} zⁿ/n! converge to exp z."
+            },
+            "QatlibQuantumMachineLearning.Papers.GraphQFM22.sum_mul_sq_swap": {
+              "coverage": "partial_support",
+              "note": "Finite interchange of the sums Σ_n f(n)(Σ_i w_i x_iⁿ)² = Σ_{ij} Σ_n f(n) w_i w_j x_iⁿ x_jⁿ used to expand the kernel matrix."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The paper proves no asymptotic statement: it defines kernels from measured excitation histograms and reports F1-scores on PTC-FM; no convergence rate, sample complexity or scaling theorem is stated.",
+      "claims": {}
+    },
+    "circuit": {
+      "reason": "The paper makes no circuit-level statement: the feature map is the analog Rydberg dynamics of a neutral atom array (a laser pulse sequence on a register) and no gate counts, circuit depth or compilation analysis is given.",
+      "claims": {}
+    },
+    "resource": {
+      "reason": "The paper states no cost statement with a formal target: the F1-scores, the number of SLM patterns and the batching of the dataset are experimental parameters, and no bound on the number of feature-map evaluations or training cost is proved.",
+      "claims": {}
+    }
+  }
+}

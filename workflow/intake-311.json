@@ -5229,7 +5229,31 @@
         "Derive the law of the total excitation count after padding from independent single-qubit Born measurements. Reconcile the two p conventions, prove normalization and show that for noninteracting identical sites the padded distributions coincide.",
         "Distinguish PSD of the original exponential Jensen–Shannon kernel from the separately size-adjusted comparison. Audit positive definiteness and invertibility for repeated or coincident histograms before applying Eq. (7)."
       ],
-      "proof_status": "pending"
+      "proof_status": "published",
+      "paper_id": "GraphQFM22",
+      "coverage_record": "metadata/papers/GraphQFM22.json",
+      "coverage_audit": {
+        "checked_metadata_sha256": "ec24729907e7fd8a9ed3d32b81370339aad5a135b702de049c365575714ff373",
+        "metadata_lean_commit": "5ddec54879da6189e515b34cd4203021e224acf1",
+        "source_review": "workflow/source-reviews/GraphQFM22.json",
+        "score_review": "workflow/source-reviews/GraphQFM22-score.json",
+        "proved": [
+          "c001 · §II, p. 4: Eq. (3): the Jensen–Shannon divergence of Eq. (3): 0 ≤ JS ≤ log 2, JS(P, P) = 0, JS = 0 iff the histograms coincide and JS = log 2 iff their supports are disjoint, through Gibbs' inequality and its equality case (JsKernelAudit.lean) [Grade A].",
+          "c002 · §III.D, p. 7: Eq. (5): the binomial padding law of Eq. (5): b^{(p)}_{ΔN} is a probability distribution and Bin(a) ∗ Bin(b) = Bin(a + b) by Vandermonde, so padding N independent atoms with ΔN independent ones gives the histogram of N + ΔN independent atoms (JsKernelAudit.lean) [Grade A].",
+          "c007 · §III.D, p. 6; Appendix F.2, p. 14: Eq. (F9): the size kernel exp(−γ(x − y)²) of Fig. 4c and Eq. (F9) is positive semidefinite for γ ≥ 0, by the power series of exp(2γxy) (JsKernelAudit.lean) [Grade A]."
+        ],
+        "partial": [
+          "c003 · §III.D, p. 7: the sentence following Eq. (5): the single-qubit law implied by Eq. (5): the added isolated qubit has one excitation with probability b_1(p)(1) = p and zero excitations with probability 1 − p (JsKernelAudit.lean) [Grade C].",
+          "c003 Grade C: confirmed erratum e001 refutes the probability assignment of the sentence following Eq. (5) (Eq. (5) gives P(|1⟩) = p, the sentence gives 1 − p; both readings agree only at p = 1/2); only the single-qubit law of Eq. (5) is proved.",
+          "c004 · §III.A, p. 5: Eq. (4): the quantum evolution kernel exp(−JS) of Eq. (4): 0 < K ≤ 1, symmetry, K = 1 iff the histograms coincide, K = 1/2 on disjoint supports, and kernel matrices in quadratic-form form (JsKernelAudit.lean) [Grade C].",
+          "c004 Grade C: the elementary properties of K = exp(−JS) are proved, positive semidefiniteness of exp(−JS) is cited from Bai–Hancock and not reproved, and confirmed erratum e002 refutes 'always positive definite' (coincident histograms give the singular matrix [[1, 1], [1, 1]]).",
+          "c005 · §III.D, p. 7: Eq. (6): the size-compensated kernel of Eq. (6) as a padding convolution on graphs of different sizes, evaluated on the three-graph sample (entries 1, 1/2 and c = exp(−(log 2)/2)) (JsKernelAudit.lean) [Grade C].",
+          "c005 Grade C: confirmed erratum e003 refutes the use of the size-compensated kernel as a kernel: on three graphs of sizes 1, 1, 2 with histograms (1,0), (0,1), (1/2,1/2,0) and p = 1/2 the kernel matrix of Eq. (6) has determinant −(c − 1/2)² < 0 and quadratic form 4 − 6c < 0 at (3, 1, −3); only the padding construction and the entries on the sample are proved.",
+          "c006 · §III.E, p. 8: Eq. (7): the 2×2 kernel matrix of two histograms has determinant 1 − K², positive for distinct histograms, so (K₁)⁻¹ of Eq. (7) exists on such a sample (JsKernelAudit.lean) [Grade C].",
+          "c006 Grade C: confirmed erratum e004 shows that (K₁)⁻¹ of Eq. (7) does not exist for coincident histograms; invertibility is proved for two distinct histograms, and the spectral norm and the geometric difference itself are not formalized."
+        ],
+        "open": []
+      }
     },
     {
       "arxiv_id": "2507.03689",

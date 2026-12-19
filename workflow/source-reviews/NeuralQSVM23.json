@@ -1,0 +1,152 @@
+{
+  "track": "D01",
+  "arxiv_id": "2308.08467v2",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2308.08467v2",
+    "version": "v2",
+    "sha256": "2d7c9e04912bad596363b1074a5d1a257cdc621dfeff177d7635ce214ce44953"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "§2.4, p. 4 (RKHS of a quantum kernel: H, its norm, Γ and ker(Γ)^⊥)",
+      "statement": "For a quantum feature map Φ(x) = U(x)|0_N⟩⟨0_N|U(x)† with kernel K the reproducing kernel Hilbert space of K is H = {Tr(M†Φ(·)) : M ∈ M_N} with norm ‖f‖_H = inf{‖M‖_F : M ∈ M_N, f = Tr(M†Φ(·))}. The canonical map Γ : M_N → H, M ↦ Tr(M†Φ(·)), is R-linear and surjective, and for every M ∈ M_N, ‖Γ(M)‖_H ≤ ‖M‖_F with equality if and only if M ∈ ker(Γ)^⊥. H is also described as the set of finite sums Σ_i α_i ⟨0_N|U†(z_i)U(·)|0_N⟩ of kernel sections.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma_apply",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem gamma_apply : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Φ : X → V) (M : V)\n  (x : X), (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M x = inner ℝ M (Φ x)",
+          "note": "Γ(M) = ⟨M, Φ(·)⟩ is the Frobenius pairing Tr(M†Φ(·)) of §2.4; Γ is R-linear by construction and Tr(M Φ(·)) of Figure 1 is this pairing."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_eq_projection",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem quotNorm_eq_projection : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]\n  [inst_2 : FiniteDimensional ℝ V] (Φ : X → V) (M : V),\n  (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ)\n        ((QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).kerᗮ.starProjection M) =\n      (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M ∧\n    ‖(QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).kerᗮ.starProjection M‖ ≤ ‖M‖ ∧\n      QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm Φ\n          ((QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M) =\n        ‖(QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).kerᗮ.starProjection M‖",
+          "note": "§2.4: the orthogonal projection of M onto ker(Γ)^⊥ represents Γ M, has norm ≤ ‖M‖ and its norm is the infimum ‖Γ(M)‖; the infimum is attained."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_eq_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem quotNorm_eq_iff : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n  (Φ : X → V) (M : V),\n  QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm Φ\n        ((QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M) =\n      ‖M‖ ↔\n    M ∈ (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).kerᗮ",
+          "note": "§2.4: ‖Γ(M)‖ = ‖M‖ if and only if M ∈ ker(Γ)^⊥."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.exists_quotNorm_representative",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem exists_quotNorm_representative : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n  (Φ : X → V) {f : X → ℝ},\n  f ∈ (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).range →\n    ∃ M,\n      (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M = f ∧\n        QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm Φ f = ‖M‖",
+          "note": "Every f ∈ H has a representative in ker(Γ)^⊥ of exactly the norm ‖f‖_H."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.range_gamma_eq_span",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem range_gamma_eq_span : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n  (Φ : X → V) {f : X → ℝ},\n  f ∈ (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).range ↔\n    ∃ s α, f = ∑ z ∈ s, α z • (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) (Φ z)",
+          "note": "§2.4: H equals the set of finite sums Σ_i α_i ⟨0_N|U†(z_i)U(·)|0_N⟩ of kernel sections."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c002",
+      "locator": "§2.2 Eq. (2), p. 3; §3 Eq. (3), p. 5 (replacing H by M_N in the optimization problem)",
+      "statement": "Optimizing the neural support vector machine over the RKHS (problem (2): minimize λ/2 ‖f‖²_H + (1/m) Σ_i max(0, 1 − y_i f(F_θ(x_i))) over f ∈ H and θ ∈ R^L, λ > 0) is equivalent to optimizing the neural quantum support vector machine over the Hermitian matrices (problem (3): minimize λ/2 ‖M‖²_F + (1/m) Σ_i max(0, 1 − y_i ⟨0_N|U†(F_θ(x_i)) M U(F_θ(x_i))|0_N⟩) over M ∈ M_N and θ ∈ R^L): by the decomposition M_N = ker(Γ) ⊕ ker(Γ)^⊥ and the properties of Γ from §2.4, the two problems have the same infimal value, and every pair (f, θ) with f ∈ H is matched by the representative of f in ker(Γ)^⊥ with the same hinge term and regularizer λ‖f‖²_H/2.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.objectives_coincide",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem objectives_coincide : ∀ {X : Type u_1} {V : Type u_2} {Θ : Type u_3} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]\n  [FiniteDimensional ℝ V] (Φ : X → V) {lam : ℝ},\n  0 ≤ lam →\n    ∀ (J : (X → ℝ) → Θ → ℝ),\n      sInf {x | ∃ M θ, lam / 2 * ‖M‖ ^ 2 + J ((QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M) θ = x} =\n        sInf\n          {x |\n            ∃ f ∈ (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).range,\n              ∃ θ, lam / 2 * QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm Φ f ^ 2 + J f θ = x}",
+          "note": "§3 p. 5: for λ ≥ 0 and every loss J the infimum over (M, θ) of λ‖M‖²/2 + J(Γ M, θ) equals the infimum over f ∈ H and the shared θ of λ‖f‖²_H/2 + J(f, θ); the hinge loss of problems (2) and (3) is such a J."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.exists_quotNorm_representative",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem exists_quotNorm_representative : ∀ {X : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [FiniteDimensional ℝ V]\n  (Φ : X → V) {f : X → ℝ},\n  f ∈ (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ).range →\n    ∃ M,\n      (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) M = f ∧\n        QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm Φ f = ‖M‖",
+          "note": "Every f ∈ H has a representative in ker(Γ)^⊥ of exactly the norm ‖f‖_H."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "§2.3, p. 4 (quantum kernels); §3 Figure 1, p. 6 (Tr(M Φ(F_θ(x)))); Algorithms 1-3, pp. 8-10",
+      "statement": "The feature map Φ(x) = U(x)|0_N⟩⟨0_N|U(x)† is Hermitian with Tr Φ(x) = 1 for unitary U(x), and K(x, z) = ⟨Φ(x), Φ(z)⟩_F = Tr(Φ(x)†Φ(z)) = |⟨0_N|U†(x)U(z)|0_N⟩|² is a symmetric positive semidefinite kernel with K(x, x) = 1. The decision function of a neural quantum support vector machine is the trace evaluation g(x) = Tr(M Φ(F_θ(x))) of the Hermitian matrix M = Σ_s c_s Φ(w_s) built from the stored (Algorithm 1) or recomputed (Algorithms 2 and 3) embeddings, and it equals the normalized kernel sum Σ_s c_s K(w_s, x).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_eq_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem qKernel_eq_trace : ∀ {X : Type u_1} {d : ℕ} [inst : NeZero d] (U : X → Matrix (Fin d) (Fin d) ℂ) (x z : X),\n  ((QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature U x).conjTranspose *\n          QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature U z).trace.re =\n    QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel U x z",
+          "note": "§2.3: Tr(Φ(x)†Φ(z)) = |⟨0|U†(x)U(z)|0⟩|² = K(x, z)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_psd",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem qKernel_psd : ∀ {X : Type u_1} {d t : ℕ} [inst : NeZero d] (U : X → Matrix (Fin d) (Fin d) ℂ) (c : Fin t → ℝ) (w : Fin t → X),\n  ∑ i, ∑ j, c i * c j * QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel U (w i) (w j) =\n    ∑ k, ∑ l, Complex.normSq (∑ i, ↑(c i) * star (U (w i) k 0) * U (w i) l 0)",
+          "note": "§2.3: Σ_{i,j} c_i c_j K(w_i, w_j) = Σ_{k,l} |(Σ_i c_i Φ(w_i))_{kl}|² ≥ 0, so K is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem qFeature_eq : ∀ {X : Type u_1} {d : ℕ} [inst : NeZero d] (U : X → Matrix (Fin d) (Fin d) ℂ) (x : X),\n  U x * QatlibQuantumMachineLearning.Papers.NeuralQSVM23.e00 * (U x).conjTranspose =\n    QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature U x",
+          "note": "§2.3: Φ(x) = U(x)|0⟩⟨0|U(x)†."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_hermitian",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem qFeature_hermitian : ∀ {X : Type u_1} {d : ℕ} [inst : NeZero d] (U : X → Matrix (Fin d) (Fin d) ℂ) (x : X),\n  (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature U x).conjTranspose =\n    QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature U x",
+          "note": "§2.3: Φ(x) lies in the Hermitian matrices M_N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_trace",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem qFeature_trace : ∀ {X : Type u_1} {d : ℕ} [inst : NeZero d] (U : X → Matrix (Fin d) (Fin d) ℂ),\n  (∀ (x : X), U x ∈ Matrix.unitaryGroup (Fin d) ℂ) →\n    ∀ (x : X), (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature U x).trace = 1",
+          "note": "§2.3: Tr Φ(x) = 1 for unitary U(x)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.decision_eq_pairing",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem decision_eq_pairing : ∀ {X : Type u_1} {V : Type u_2} {t : ℕ} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Φ : X → V)\n  (c : Fin t → ℝ) (w : Fin t → X) (z : X),\n  (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) (∑ s, c s • Φ (w s)) z = ∑ s, c s * inner ℝ (Φ (w s)) (Φ z)",
+          "note": "Figure 1, Algorithms 1-3: g(x) = Tr(M Φ(x)) = Σ_s c_s K(w_s, x) for M = Σ_s c_s Φ(w_s)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.decision_stored_eq_recomputed",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem decision_stored_eq_recomputed : ∀ {X : Type u_1} {V : Type u_2} {t : ℕ} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (Φ : X → V)\n  (c : Fin t → ℝ) (w w' : Fin t → X),\n  (∀ (s : Fin t), w s = w' s) →\n    ∀ (z : X),\n      (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) (∑ s, c s • Φ (w s)) z =\n        (QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma Φ) (∑ s, c s • Φ (w' s)) z",
+          "note": "Stored embeddings (Algorithm 1) and recomputed embeddings (Algorithms 2-3) enter g only through M = Σ_s c_s Φ(w_s)."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c004",
+      "locator": "§3, Algorithm 3, p. 10 (θ-update of the kernel alignment); Algorithm 4, p. 11 (Part 1)",
+      "statement": "In the kernel-alignment objectives of Algorithms 3 and 4 the batch denominators are positive: for a batch A of size k, Σ_{i,j∈A} K(x_i, x_j)² ≥ k, so √(k Σ_{i,j∈A} K(x_i, x_j)²) ≥ k > 0 in Algorithm 4, and with nonnegative coefficients the weighted sums Σ_{i,j∈A} α_iα_j = (Σ_i α_i)² and Σ_{i,j∈A} α_iα_j K(x_i, x_j)² vanish exactly when all α_i vanish; this is the only degenerate case of the first fraction of Algorithm 3, the one for which the paper replaces it by 0.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.batch_kernel_sq_ge",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem batch_kernel_sq_ge : ∀ {k : ℕ} {X : Type u_1} (K : X → X → ℝ) (w : Fin k → X), (∀ (z : X), K z z = 1) → ↑k ≤ ∑ i, ∑ j, K (w i) (w j) ^ 2",
+          "note": "Algorithms 3-4: Σ_{i,j∈A} K(x_i, x_j)² ≥ |A| for a kernel with unit diagonal, so √(k Σ K²) ≥ k > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.sum_alpha_alpha_zero_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem sum_alpha_alpha_zero_iff : ∀ {k : ℕ} (α : Fin k → ℝ), (∀ (i : Fin k), 0 ≤ α i) → (∑ i, ∑ j, α i * α j = 0 ↔ ∀ (i : Fin k), α i = 0)",
+          "note": "Algorithm 3: Σ_{i,j∈A} α_iα_j = (Σ_i α_i)² vanishes exactly for zero coefficients (α_i ≥ 0)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.weighted_kernel_sq_zero_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.QuotientNormObjectives",
+          "statement": "theorem weighted_kernel_sq_zero_iff : ∀ {k : ℕ} {X : Type u_1} (K : X → X → ℝ) (w : Fin k → X) (α : Fin k → ℝ),\n  (∀ (i : Fin k), 0 ≤ α i) →\n    (∀ (z : X), K z z = 1) → (∑ i, ∑ j, α i * α j * K (w i) (w j) ^ 2 = 0 ↔ ∀ (i : Fin k), α i = 0)",
+          "note": "Algorithm 3: Σ_{i,j∈A} α_iα_jK_{ij}² vanishes exactly for zero coefficients (α_i ≥ 0, unit diagonal); the only degenerate case of the first fraction."
+        }
+      ],
+      "gap": ""
+    }
+  ],
+  "errata_findings": [],
+  "notes": "All 16 PDF pages were extracted (layout-preserving and raw); the statements on pp. 3, 4, 5, 6, 8, 9, 10 and 11 were confirmed with both extraction modes, and the modulus bars of the kernel formula on p. 4, which text extraction drops, were confirmed by a pixel scan of the rendered formula. Every analytical statement of §§2.3-2.4 and §3 was re-derived and holds, so no erratum is recorded. The training algorithms are referred to [SR23] by the paper; the experiments of §4 are empirical and carry no formal target."
+}

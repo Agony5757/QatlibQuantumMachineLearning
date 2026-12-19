@@ -1,0 +1,390 @@
+{
+  "id": "NeuralQSVM23",
+  "title": "On Neural Quantum Support Vector Machines",
+  "authors": [
+    "Lars Simon",
+    "Manuel Radons"
+  ],
+  "year": "2023",
+  "venue": "arXiv:2308.08467v2 (2023)",
+  "arxiv_id": "2308.08467",
+  "doi": "10.48550/arXiv.2308.08467",
+  "cite_key": "NeuralQSVM23",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2308.08467v2",
+    "version": "v2",
+    "sha256": "2d7c9e04912bad596363b1074a5d1a257cdc621dfeff177d7635ce214ce44953"
+  },
+  "summary": "Formalizes and audits the analytical content of arXiv:2308.08467v2, the neural quantum support vector machine of Simon and Radons. On a finite-dimensional real inner product space standing for the Hermitian matrices M_N with the Frobenius pairing, proves that the RKHS of a quantum kernel is the range of Γ : M ↦ Tr(M†Φ(·)) with the quotient norm inf{‖M‖ : Γ M = f}, that the infimum is attained by the orthogonal projection onto ker(Γ)^⊥, that ‖Γ(M)‖ ≤ ‖M‖ with equality exactly for M ∈ ker(Γ)^⊥, and that the RKHS is the span of the kernel sections (c001, Grade A); that for λ ≥ 0 the regularized objectives over the RKHS and over M_N with the shared neural parameters have the same infimum, every f being matched by its minimum-norm representative (c002, Grade A); that Φ(x) = U(x)|0⟩⟨0|U(x)† is Hermitian of unit trace, that K(x, z) = Tr(Φ(x)†Φ(z)) = |⟨0|U†(x)U(z)|0⟩|² is symmetric, has unit diagonal and is positive semidefinite, and that the decision function Tr(M Φ(x)) of Algorithms 1-3 is the normalized kernel sum of the stored or recomputed embeddings (c003, Grade A); and that the alignment denominators of Algorithms 3 and 4 are positive, Σ_{i,j∈A} K_{ij}² ≥ |A|, the weighted sums vanishing exactly for zero coefficients, the one case the paper replaces by 0 (c004, Grade A). The training algorithms themselves, their SPSA gradient estimation and convergence are referred to [SR23] by the paper and are not formal targets.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§2.4, p. 4 (RKHS of a quantum kernel: H, its norm, Γ and ker(Γ)^⊥)",
+      "statement": "For a quantum feature map Φ(x) = U(x)|0_N⟩⟨0_N|U(x)† with kernel K the reproducing kernel Hilbert space of K is H = {Tr(M†Φ(·)) : M ∈ M_N} with norm ‖f‖_H = inf{‖M‖_F : M ∈ M_N, f = Tr(M†Φ(·))}. The canonical map Γ : M_N → H, M ↦ Tr(M†Φ(·)), is R-linear and surjective, and for every M ∈ M_N, ‖Γ(M)‖_H ≤ ‖M‖_F with equality if and only if M ∈ ker(Γ)^⊥. H is also described as the set of finite sums Σ_i α_i ⟨0_N|U†(z_i)U(·)|0_N⟩ of kernel sections.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§2.2 Eq. (2), p. 3; §3 Eq. (3), p. 5 (replacing H by M_N in the optimization problem)",
+      "statement": "Optimizing the neural support vector machine over the RKHS (problem (2): minimize λ/2 ‖f‖²_H + (1/m) Σ_i max(0, 1 − y_i f(F_θ(x_i))) over f ∈ H and θ ∈ R^L, λ > 0) is equivalent to optimizing the neural quantum support vector machine over the Hermitian matrices (problem (3): minimize λ/2 ‖M‖²_F + (1/m) Σ_i max(0, 1 − y_i ⟨0_N|U†(F_θ(x_i)) M U(F_θ(x_i))|0_N⟩) over M ∈ M_N and θ ∈ R^L): by the decomposition M_N = ker(Γ) ⊕ ker(Γ)^⊥ and the properties of Γ from §2.4, the two problems have the same infimal value, and every pair (f, θ) with f ∈ H is matched by the representative of f in ker(Γ)^⊥ with the same hinge term and regularizer λ‖f‖²_H/2.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§2.3, p. 4 (quantum kernels); §3 Figure 1, p. 6 (Tr(M Φ(F_θ(x)))); Algorithms 1-3, pp. 8-10",
+      "statement": "The feature map Φ(x) = U(x)|0_N⟩⟨0_N|U(x)† is Hermitian with Tr Φ(x) = 1 for unitary U(x), and K(x, z) = ⟨Φ(x), Φ(z)⟩_F = Tr(Φ(x)†Φ(z)) = |⟨0_N|U†(x)U(z)|0_N⟩|² is a symmetric positive semidefinite kernel with K(x, x) = 1. The decision function of a neural quantum support vector machine is the trace evaluation g(x) = Tr(M Φ(F_θ(x))) of the Hermitian matrix M = Σ_s c_s Φ(w_s) built from the stored (Algorithm 1) or recomputed (Algorithms 2 and 3) embeddings, and it equals the normalized kernel sum Σ_s c_s K(w_s, x).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c004",
+      "locator": "§3, Algorithm 3, p. 10 (θ-update of the kernel alignment); Algorithm 4, p. 11 (Part 1)",
+      "statement": "In the kernel-alignment objectives of Algorithms 3 and 4 the batch denominators are positive: for a batch A of size k, Σ_{i,j∈A} K(x_i, x_j)² ≥ k, so √(k Σ_{i,j∈A} K(x_i, x_j)²) ≥ k > 0 in Algorithm 4, and with nonnegative coefficients the weighted sums Σ_{i,j∈A} α_iα_j = (Σ_i α_i)² and Σ_{i,j∈A} α_iα_j K(x_i, x_j)² vanish exactly when all α_i vanish; this is the only degenerate case of the first fraction of Algorithm 3, the one for which the paper replaces it by 0.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma_apply",
+      "claims": [
+        "c001",
+        "c002",
+        "c003"
+      ],
+      "note": "Γ(M) = ⟨M, Φ(·)⟩ is the Frobenius pairing Tr(M†Φ(·)) of §2.4; Γ is R-linear by construction and Tr(M Φ(·)) of Figure 1 is this pairing."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.bddBelow_quotNormSet",
+      "claims": [
+        "c001"
+      ],
+      "note": "The set of representative norms is bounded below by 0, so ‖f‖ is its infimum."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_le",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "‖Γ(M)‖ ≤ ‖M‖ for every M."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.le_quotNorm",
+      "claims": [
+        "c001"
+      ],
+      "note": "Any lower bound of the norms of all representatives of f bounds ‖f‖ from below."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_eq_projection",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "§2.4: the orthogonal projection of M onto ker(Γ)^⊥ represents Γ M, has norm ≤ ‖M‖ and its norm is the infimum ‖Γ(M)‖; the infimum is attained."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_eq_iff",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.4: ‖Γ(M)‖ = ‖M‖ if and only if M ∈ ker(Γ)^⊥."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_nonneg",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "The quotient norm is nonnegative on the range of Γ, so squaring preserves the inequality ‖Γ(M)‖ ≤ ‖M‖."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.exists_quotNorm_representative",
+      "claims": [
+        "c001",
+        "c002"
+      ],
+      "note": "Every f ∈ H has a representative in ker(Γ)^⊥ of exactly the norm ‖f‖_H."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.range_gamma_eq_span",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.4: H equals the set of finite sums Σ_i α_i ⟨0_N|U†(z_i)U(·)|0_N⟩ of kernel sections."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.objectives_coincide",
+      "claims": [
+        "c002"
+      ],
+      "note": "§3 p. 5: for λ ≥ 0 and every loss J the infimum over (M, θ) of λ‖M‖²/2 + J(Γ M, θ) equals the infimum over f ∈ H and the shared θ of λ‖f‖²_H/2 + J(f, θ); the hinge loss of problems (2) and (3) is such a J."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.overlap_apply",
+      "claims": [
+        "c003"
+      ],
+      "note": "⟨0|U†(x)U(z)|0⟩ as the sum Σ_i conj(U(x)_{i0}) U(z)_{i0}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_apply",
+      "claims": [
+        "c003"
+      ],
+      "note": "Entries Φ(x)_{ik} = U(x)_{i0} conj(U(x)_{k0}) of the rank-one feature matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_eq",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: Φ(x) = U(x)|0⟩⟨0|U(x)†."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_hermitian",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: Φ(x) lies in the Hermitian matrices M_N."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_trace",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: Tr Φ(x) = 1 for unitary U(x)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_self",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: K(x, x) = 1 for unitary U(x)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_symm",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: K(x, z) = K(z, x)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_nonneg",
+      "claims": [
+        "c003"
+      ],
+      "note": "K(x, z) = |⟨0|U†(x)U(z)|0⟩|² ≥ 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_eq_trace",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: Tr(Φ(x)†Φ(z)) = |⟨0|U†(x)U(z)|0⟩|² = K(x, z)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_psd",
+      "claims": [
+        "c003"
+      ],
+      "note": "§2.3: Σ_{i,j} c_i c_j K(w_i, w_j) = Σ_{k,l} |(Σ_i c_i Φ(w_i))_{kl}|² ≥ 0, so K is positive semidefinite."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.decision_eq_pairing",
+      "claims": [
+        "c003"
+      ],
+      "note": "Figure 1, Algorithms 1-3: g(x) = Tr(M Φ(x)) = Σ_s c_s K(w_s, x) for M = Σ_s c_s Φ(w_s)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.decision_stored_eq_recomputed",
+      "claims": [
+        "c003"
+      ],
+      "note": "Stored embeddings (Algorithm 1) and recomputed embeddings (Algorithms 2-3) enter g only through M = Σ_s c_s Φ(w_s)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.batch_kernel_sq_ge",
+      "claims": [
+        "c004"
+      ],
+      "note": "Algorithms 3-4: Σ_{i,j∈A} K(x_i, x_j)² ≥ |A| for a kernel with unit diagonal, so √(k Σ K²) ≥ k > 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.sum_alpha_alpha_zero_iff",
+      "claims": [
+        "c004"
+      ],
+      "note": "Algorithm 3: Σ_{i,j∈A} α_iα_j = (Σ_i α_i)² vanishes exactly for zero coefficients (α_i ≥ 0)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.weighted_kernel_sq_zero_iff",
+      "claims": [
+        "c004"
+      ],
+      "note": "Algorithm 3: Σ_{i,j∈A} α_iα_jK_{ij}² vanishes exactly for zero coefficients (α_i ≥ 0, unit diagonal); the only degenerate case of the first fraction."
+    }
+  ],
+  "supplemental_results": [],
+  "errata": [],
+  "coverage_claims": {
+    "math": {
+      "rank": "A",
+      "target": "The RKHS realization of a quantum kernel through Γ with the quotient norm, the minimum-norm representative in ker(Γ)^⊥ and the span of kernel sections (§2.4 p. 4); the equality of the infima of problems (2) and (3) with shared θ (§2.2 p. 3, §3 p. 5); the kernel identity K = Tr(Φ(x)†Φ(z)) = |⟨0|U†(x)U(z)|0⟩|² with symmetry, unit diagonal and positive semidefiniteness, and the trace-evaluation decision function as a normalized kernel sum (§2.3 p. 4, Figure 1 p. 6, Algorithms 1-3 pp. 8-10); the positivity of the alignment denominators of Algorithms 3-4 (pp. 10-11) (c001-c004).",
+      "boundary": "Fully proved for all four claims in a general finite-dimensional real inner product space standing for M_N with the Frobenius pairing; the quantum section fixes Φ(x) = U(x)|0⟩⟨0|U(x)† and U(x) unitary. Outside the formal target: the C∞-smoothness of K and of F (regularity assumptions), the fact that Φ(x) is positive semidefinite (the paper sets this set aside because it is not a vector space), the identity dim_R M_N = 4^N, and the training algorithms, SPSA gradient estimation and convergence that the paper refers to [SR23].",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.batch_kernel_sq_ge",
+          "coverage": "full",
+          "note": "Algorithms 3-4: Σ_{i,j∈A} K(x_i, x_j)² ≥ |A| for a kernel with unit diagonal, so √(k Σ K²) ≥ k > 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.bddBelow_quotNormSet",
+          "coverage": "partial_support",
+          "note": "The set of representative norms is bounded below by 0, so ‖f‖ is its infimum."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.decision_eq_pairing",
+          "coverage": "full",
+          "note": "Figure 1, Algorithms 1-3: g(x) = Tr(M Φ(x)) = Σ_s c_s K(w_s, x) for M = Σ_s c_s Φ(w_s)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.decision_stored_eq_recomputed",
+          "coverage": "full",
+          "note": "Stored embeddings (Algorithm 1) and recomputed embeddings (Algorithms 2-3) enter g only through M = Σ_s c_s Φ(w_s)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.exists_quotNorm_representative",
+          "coverage": "full",
+          "note": "Every f ∈ H has a representative in ker(Γ)^⊥ of exactly the norm ‖f‖_H."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.gamma_apply",
+          "coverage": "partial_support",
+          "note": "Γ(M) = ⟨M, Φ(·)⟩ is the Frobenius pairing Tr(M†Φ(·)) of §2.4; Γ is R-linear by construction and Tr(M Φ(·)) of Figure 1 is this pairing."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.le_quotNorm",
+          "coverage": "partial_support",
+          "note": "Any lower bound of the norms of all representatives of f bounds ‖f‖ from below."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.objectives_coincide",
+          "coverage": "generalization",
+          "note": "§3 p. 5: for λ ≥ 0 and every loss J the infimum over (M, θ) of λ‖M‖²/2 + J(Γ M, θ) equals the infimum over f ∈ H and the shared θ of λ‖f‖²_H/2 + J(f, θ); the hinge loss of problems (2) and (3) is such a J."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.overlap_apply",
+          "coverage": "partial_support",
+          "note": "⟨0|U†(x)U(z)|0⟩ as the sum Σ_i conj(U(x)_{i0}) U(z)_{i0}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_apply",
+          "coverage": "partial_support",
+          "note": "Entries Φ(x)_{ik} = U(x)_{i0} conj(U(x)_{k0}) of the rank-one feature matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_eq",
+          "coverage": "full",
+          "note": "§2.3: Φ(x) = U(x)|0⟩⟨0|U(x)†."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_hermitian",
+          "coverage": "full",
+          "note": "§2.3: Φ(x) lies in the Hermitian matrices M_N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qFeature_trace",
+          "coverage": "full",
+          "note": "§2.3: Tr Φ(x) = 1 for unitary U(x)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_eq_trace",
+          "coverage": "full",
+          "note": "§2.3: Tr(Φ(x)†Φ(z)) = |⟨0|U†(x)U(z)|0⟩|² = K(x, z)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_nonneg",
+          "coverage": "partial_support",
+          "note": "K(x, z) = |⟨0|U†(x)U(z)|0⟩|² ≥ 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_psd",
+          "coverage": "full",
+          "note": "§2.3: Σ_{i,j} c_i c_j K(w_i, w_j) = Σ_{k,l} |(Σ_i c_i Φ(w_i))_{kl}|² ≥ 0, so K is positive semidefinite."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_self",
+          "coverage": "full",
+          "note": "§2.3: K(x, x) = 1 for unitary U(x)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.qKernel_symm",
+          "coverage": "full",
+          "note": "§2.3: K(x, z) = K(z, x)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_eq_iff",
+          "coverage": "full",
+          "note": "§2.4: ‖Γ(M)‖ = ‖M‖ if and only if M ∈ ker(Γ)^⊥."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_eq_projection",
+          "coverage": "full",
+          "note": "§2.4: the orthogonal projection of M onto ker(Γ)^⊥ represents Γ M, has norm ≤ ‖M‖ and its norm is the infimum ‖Γ(M)‖; the infimum is attained."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_le",
+          "coverage": "partial_support",
+          "note": "‖Γ(M)‖ ≤ ‖M‖ for every M."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.quotNorm_nonneg",
+          "coverage": "partial_support",
+          "note": "The quotient norm is nonnegative on the range of Γ, so squaring preserves the inequality ‖Γ(M)‖ ≤ ‖M‖."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.range_gamma_eq_span",
+          "coverage": "full",
+          "note": "§2.4: H equals the set of finite sums Σ_i α_i ⟨0_N|U†(z_i)U(·)|0_N⟩ of kernel sections."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.sum_alpha_alpha_zero_iff",
+          "coverage": "full",
+          "note": "Algorithm 3: Σ_{i,j∈A} α_iα_j = (Σ_i α_i)² vanishes exactly for zero coefficients (α_i ≥ 0)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.NeuralQSVM23.weighted_kernel_sq_zero_iff",
+          "coverage": "full",
+          "note": "Algorithm 3: Σ_{i,j∈A} α_iα_jK_{ij}² vanishes exactly for zero coefficients (α_i ≥ 0, unit diagonal); the only degenerate case of the first fraction."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper proves no asymptotic statement: it has no convergence rate, sample-complexity or scaling theorem; SPSA gradient estimation is cited from [Spa92] and the validity of the training algorithms is referred to [SR23]."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The unitary U is only assumed C∞-smooth with U(x) unitary for all x, in practice a parametrized N-qubit circuit; the paper makes no circuit-level statement (no gate counts, encoding or noise analysis), and the experiments of §4 are empirical."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper states no cost statement: no bound on kernel evaluations, shots or runtime; the denominator audit only establishes that the alignment fractions are well-defined, and the training budgets of §4 are empirical settings."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "6fc6f16fa0e83338f0afd9e6bfd04d3d1c1c6d22"
+  },
+  "relations": []
+}

@@ -1,0 +1,550 @@
+{
+  "id": "TriHybQSVM25",
+  "title": "A Triple-Hybrid Quantum Support Vector Machine Using Classical, Quantum Gate-based and Quantum Annealing-based Computing",
+  "authors": [
+    "Juan C. Boschero",
+    "Ward van der Schoot",
+    "Niels M. P. Neumann"
+  ],
+  "year": "2025",
+  "venue": "arXiv:2511.05237v1 (2025)",
+  "arxiv_id": "2511.05237",
+  "doi": "10.48550/arXiv.2511.05237",
+  "cite_key": "TriHybQSVM25",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2511.05237v1",
+    "version": "v1",
+    "sha256": "1e3f876a443857531d0e2d700d3fafabb3904fa004e473334c3396c02842d69e"
+  },
+  "summary": "Formalizes and audits the analytical content of arXiv:2511.05237v1, a support vector machine whose kernel is sampled on a gate-based quantum computer and whose dual is supposed to be solved by quantum annealing. For the soft-margin primal min ½‖w‖² + C Σ ξ_i in a real inner product space, proves that the Lagrangian with multipliers α, μ ≥ 0 equals the dual objective Σ α_i − ½ Σ α_iα_j y_iy_j⟨x_i,x_j⟩ plus Σ (C − α_i − μ_i) ξ_i once w = Σ α_i y_i x_i and Σ α_i y_i = 0 are substituted, and that stationarity in the slacks gives the box 0 ≤ α ≤ C (c001, Grade B): the paper prints Eq. (6) with the wrong sign on Σ μ_i ξ_i and without the coupling − α_i ξ_i, lists the partial derivative with respect to ξ nowhere, and states Eqs. (4), (6) and (8) as minimizations over the multipliers without the box and balance constraints (erratum e001); on two antipodal points with opposite labels the printed minimization of Eq. (8) is unbounded below, whereas the corrected dual attains ½ at α = (½, ½). Transcribes Algorithm 1 exactly: its matrix is −½ (1 + y_m y_l K_ml) off the diagonal and zero on the diagonal, so with the full-sum energy convention the annealer minimizes −E*(α) − ½ (Σ α_i)², where E* = ½ α_yᵀKα_y − Σ α_i is the QUBO of the discretized dual: it maximizes the dual objective augmented by a reward for the number of selected support vectors, over all bit strings without the balance constraint (c002, Grade C); on two identical embeddings with opposite labels the matrix vanishes identically and every bit string is optimal, while the discretized dual has the unique binary optimum α = (1, 1) (erratum e002). Proves the corrected encoding E_P = E* + P (Σ α_i y_i)² over binary α: for a positive semidefinite kernel with entries in [0, 1] and P > N + N²/2 the minimizers of E_P over all bit strings exist and are exactly the balanced binary minimizers of E*, i.e. the maximizers of the dual objective over the binary grid (c003, Grade A). The datasets, the simulated annealer, the COBYLA training loop and the accuracy comparisons of §4 are empirical; the recovery of the bias in line 16 and the continuous relaxation of the dual are outside the formal target.",
+  "claims": [
+    {
+      "id": "c001",
+      "locator": "§2.1 Eq. (4), p. 5; Eq. (6), p. 6; §2.2 Eqs. (7)–(8), p. 6 (Lagrangians, stationarity conditions and the dual)",
+      "statement": "For the soft-margin primal min ½‖w‖² + C Σ ξ_i under y_i(⟨w,x_i⟩+b) ≥ 1 − ξ_i and ξ_i ≥ 0 (Eq. (5)) the paper introduces Lagrange multipliers α_i ≥ 0 and slack multipliers μ_i and prints the Lagrangians (4) (separable case) and (6) as minimizations over w, b, α (and ξ, μ). Taking the partial derivatives of the Lagrangian with respect to b, w_j and μ_j gives the stationarity conditions Σ_i α_i y_i = 0, w_j = Σ_i α_i y_i x_ij (Eq. (7)) and ξ_i = 0, and substituting w = Σ_i α_i y_i x_i into Eq. (6) yields the dual (8): minimize Σ_i α_i − ½ α_yᵀ K α_y over w, b, α with K_ij = ⟨x_i, x_j⟩ and α_y the element-wise product of α and y. The prediction for a new point x is f(x) = sign(Σ_i α_i y_i ⟨x_i, x⟩).",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c002",
+      "locator": "§2.2 Eq. (9), pp. 6–7 (QUBO formulation of the dual); §3.2, Algorithm 1 lines 1–17, p. 9 (Solve QUBO)",
+      "statement": "From the dual (8) a QUBO formulation is obtained and displayed as ½ yᵀ·K·y (Eq. (9)), with K the kernel K_ij = |⟨Φ(x_i)|Φ(x_j)⟩|² sampled on a gate-based quantum computer. Algorithm 1 builds the QUBO matrix by initializing Q as the zero N×N matrix and, for each n ≠ m, setting kerneltot ← X_labels[n]·X_labels[m], then kerneltot ← kerneltot + kval with kval = |⟨Φ(X_data[m])|Φ(X_data[n])⟩|², and Q[m,n] ← −½·kerneltot·X_labels[m]·X_labels[n]; the dictionary {(i,j) : Q[i,j]} is sampled with a (simulated) quantum annealer to obtain α, and β is recovered as the average over n of X_labels[n] − Σ_m α_m X_labels[m] K_mn. The α returned by the annealer are the dual coefficients of Eq. (8), i.e. Algorithm 1's QUBO is a formulation of the dual whose solution trains the classifier.",
+      "aspects": [
+        "math"
+      ]
+    },
+    {
+      "id": "c003",
+      "locator": "§2.2 Eq. (8), p. 6 and §3.2 Algorithm 1 lines 13–15, p. 9 (corrected binary encoding of the dual; repair of e002, stated as a separate target)",
+      "statement": "Corrected binary encoding of the dual (8), stated as a separate target: discretize α to the binary cube {0,1}^N (box 0 ≤ α_i ≤ 1) and penalize the balance constraint, E_P(α) = E*(α) + P (Σ_i α_i y_i)² with E*(α) = ½ Σ_{i,j} α_i α_j y_i y_j K_ij − Σ_i α_i. For labels y_i ∈ {−1, 1}, a positive semidefinite kernel K with entries K_ij ∈ [0, 1] (in particular a normalized quantum kernel) and penalty P > N + N²/2, the binary minimizers of E_P exist and are exactly the balanced binary minimizers of E*, i.e. the maximizers of the dual objective Σ_i α_i − ½ α_yᵀ K α_y over the binary grid; a QUBO solver minimizing E_P over all bit strings therefore returns a discretized dual solution.",
+      "aspects": [
+        "math"
+      ]
+    }
+  ],
+  "theorem_bindings": [
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quadForm_sum_smul",
+      "claims": [
+        "c001"
+      ],
+      "note": "‖Σ_i a_i • x_i‖² = Σ_{i,j} a_i a_j ⟨x_i, x_j⟩: the quadratic term of Eq. (8) obtained from the stationary w of Eq. (7)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quadForm_pairing",
+      "claims": [
+        "c001"
+      ],
+      "note": "Σ_i a_i ⟨Σ_j a_j • x_j, x_i⟩ = Σ_{i,j} a_i a_j ⟨x_i, x_j⟩: the coupling term of the Lagrangian at the stationary w."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.lagrangian_eq_dual",
+      "claims": [
+        "c001"
+      ],
+      "note": "§2.2: substituting w = Σ α_i y_i x_i (Eq. (7)) with Σ α_i y_i = 0 into the Lagrangian gives the objective of Eq. (8) plus the decoupled slack terms Σ (C − α_i − μ_i) ξ_i; proved for the Lagrangian of Eq. (6) with the sign of Σ μ_i ξ_i and the coupling − α_i ξ_i corrected (e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.box_of_stationary",
+      "claims": [
+        "c001"
+      ],
+      "note": "Stationarity in ξ_j (α_j + μ_j = C with μ_j ≥ 0), the condition missing from the paper's list of partial derivatives, gives the box constraint α_j ≤ C."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.antipodalX_apply",
+      "claims": [
+        "c001"
+      ],
+      "note": "The two antipodal training points x = (u, −u) of the counterexample data are y_i • u with labels y = (1, −1)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.oppositeY_labels",
+      "claims": [
+        "c001"
+      ],
+      "note": "The labels (1, −1) of the counterexample data lie in {−1, 1}."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.antipodalX_inner",
+      "claims": [
+        "c001"
+      ],
+      "note": "Gram matrix of the antipodal data with ‖u‖ = 1: ⟨x_i, x_j⟩ = y_i y_j."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualObjective_antipodal",
+      "claims": [
+        "c001"
+      ],
+      "note": "On the antipodal data the objective of Eq. (8) at α = (a, b) is s − s²/2 with s = a + b."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.eq8_corrected_dual_le",
+      "claims": [
+        "c001"
+      ],
+      "note": "Corrected dual on the example: under the balance constraint Σ α_i y_i = 0 the objective of Eq. (8) is at most ½ (the maximization direction, with the constraints the paper omits)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.eq8_corrected_dual_attained",
+      "claims": [
+        "c001"
+      ],
+      "note": "The corrected dual attains ½ at α = (½, ½), which lies in the box 0 ≤ α ≤ 1 for C = 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1Q_apply",
+      "claims": [
+        "c002"
+      ],
+      "note": "Algorithm 1 lines 5–9 assign Q[m,l] = −½ (y_l y_m + K_ml) y_m y_l for m ≠ l and leave the diagonal at 0: the exact transcription of the loop, whose output is not a QUBO of the dual (e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1Q_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "For labels in {−1, 1} Algorithm 1's matrix is −½ (1 + y_m y_l K_ml) off the diagonal and 0 on the diagonal: the label product survives as the additive constant 1 and the diagonal entry that carries the linear term of the dual QUBO E* is missing."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1_energy_eq",
+      "claims": [
+        "c002"
+      ],
+      "note": "For a kernel with unit diagonal and binary α the QUBO energy of Algorithm 1's matrix is −E*(α) − ½ (Σ α_i)² with E* = ½ α_yᵀKα_y − Σ α_i: the annealer maximizes the dual objective augmented by the reward ½ (Σ α_i)² for the number of selected support vectors, over all bit strings without the balance constraint."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_identical_embeddings",
+      "claims": [
+        "c002"
+      ],
+      "note": "The discretized dual on two identical embeddings with opposite labels is E*(α) = ½ (α_1 − α_2)² − (α_1 + α_2), the quantity Algorithm 1's energy would have to reproduce."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_binary_min",
+      "claims": [
+        "c002"
+      ],
+      "note": "On that data the discretized dual is bounded below by −2 on binary vectors, so its minimizers are the maximizers of the dual objective on the binary grid."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.label_sq",
+      "claims": [
+        "c002"
+      ],
+      "note": "y_i² = 1 for labels in {−1, 1}: simplifies the label factors of Algorithm 1's matrix."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.binary_sq",
+      "claims": [
+        "c002",
+        "c003"
+      ],
+      "note": "α_i² = α_i for binary coefficients, which absorbs the diagonal of a QUBO into its linear term; with a zero diagonal Algorithm 1's matrix carries no linear term of its own, the linear part of its energy arising from the additive constant 1."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.encode_IsBinary",
+      "claims": [
+        "c003"
+      ],
+      "note": "Boolean vectors encode as binary coefficient vectors in {0,1}^N."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.IsBinary_eq_encode",
+      "claims": [
+        "c003"
+      ],
+      "note": "Every binary vector is the encoding of its support, so the bit strings of a QUBO solver are exactly the binary vectors."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.binary_nonneg",
+      "claims": [
+        "c003"
+      ],
+      "note": "Binary coefficients satisfy 0 ≤ α_i."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.binary_le_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "Binary coefficients satisfy α_i ≤ 1: the box 0 ≤ α ≤ 1 of the discretized dual."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.sum_binary_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "Σ α_i ≤ N for binary α, the bound behind the penalty threshold N + N²/2."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quadForm_nonneg",
+      "claims": [
+        "c003"
+      ],
+      "note": "The quadratic form v ↦ Σ_{i,j} v_i K_ij v_j of a positive semidefinite kernel is nonnegative on α_y."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_ge",
+      "claims": [
+        "c003"
+      ],
+      "note": "E*(α) ≥ −Σ α_i ≥ −N for a positive semidefinite kernel and binary α."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_le",
+      "claims": [
+        "c003"
+      ],
+      "note": "E*(α) ≤ N²/2 for binary α and kernel entries in [0, 1]."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.balanced_mem_int",
+      "claims": [
+        "c003"
+      ],
+      "note": "Σ β_i y_i is an integer for labels in {−1, 1} and binary β, so the balance constraint is Σ β_i y_i = 0."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.violation_sq_ge_one",
+      "claims": [
+        "c003"
+      ],
+      "note": "An unbalanced binary α has (Σ α_i y_i)² ≥ 1, so the penalty of an infeasible vector is at least P."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.penalizedQubo_infeasible_gt",
+      "claims": [
+        "c003"
+      ],
+      "note": "For a positive semidefinite kernel with entries in [0, 1] and P > N + N²/2 every balanced binary β has E_P(β) < E_P(α) for each unbalanced binary α."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.exists_balanced_binary_minimizer",
+      "claims": [
+        "c003"
+      ],
+      "note": "The discretized dual has a minimizer over the balanced binary vectors (the set contains 0 and is finite)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.penalizedQubo_min_iff",
+      "claims": [
+        "c003"
+      ],
+      "note": "For P > N + N²/2 a binary β minimizes E_P over all binary vectors if and only if it is balanced and minimizes E* over the balanced binary vectors, i.e. maximizes the dual objective of Eq. (8) over the binary grid inside the box."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.printedLagrangian_affine",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "The Lagrangian printed in Eq. (6) is affine in each slack ξ_j with slope C + μ_j > 0, so it has no stationary point in ξ_j and the box constraint α_j ≤ C cannot be derived from it (e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.eq8_printed_minimization_unbounded",
+      "claims": [],
+      "supplemental": "s001",
+      "note": "Printed as a minimization over the multipliers, the objective of Eq. (8) is unbounded below on two antipodal points with opposite labels (α = (t, t) gives 2t − 2t²) (e001)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1Q_identical_embeddings_opposite_labels",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "On two training points with identical embeddings and opposite labels the matrix produced by Algorithm 1 is identically zero (e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quboEnergy_identical_embeddings_opposite_labels",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "With that matrix the QUBO energy is identically zero, so every bit string is optimal for the annealer while the discretized dual has the unique binary optimum α = (1, 1) (e002)."
+    },
+    {
+      "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_binary_optimum",
+      "claims": [],
+      "supplemental": "s002",
+      "note": "On the same data the discretized dual E* reaches −2 exactly at α = (1, 1) among binary vectors (e002)."
+    }
+  ],
+  "supplemental_results": [
+    {
+      "id": "s001",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Formal Lean counterexamples certifying confirmed erratum e001: the Lagrangian printed in Eq. (6) is affine in each slack with slope C + μ_j > 0 and admits no stationarity in ξ, and the minimization over α ≥ 0 printed in Eq. (8) is unbounded below on two antipodal points with opposite labels, where the corrected dual (box 0 ≤ α ≤ 1 and balance) attains ½ at α = (½, ½)."
+    },
+    {
+      "id": "s002",
+      "aspects": [
+        "math"
+      ],
+      "statement": "Formal Lean counterexample certifying confirmed erratum e002: on two training points with identical embeddings and opposite labels the QUBO matrix produced by Algorithm 1 is identically zero, so every bit string is optimal for the annealer, while the discretized dual has the unique binary optimum α = (1, 1) of energy −2."
+    }
+  ],
+  "errata": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "summary": "§2.1–2.2 (pp. 5–6) print the soft-margin SVM Lagrangians (4) and (6) as minimizations over the multipliers (α, and in (6) also ξ and μ), although the Lagrangian must be maximized in α, μ ≥ 0 for the dual; Eq. (6) carries the term + Σ μ_i ξ_i with the wrong sign and omits the coupling − Σ α_i ξ_i of the constraints, so as printed ∂L/∂ξ_j = C + μ_j > 0 and the list of partial derivatives (with respect to b, w_j, μ_j) omits the stationarity condition in ξ_j from which the box constraint 0 ≤ α_j ≤ C follows; Eq. (8) is stated as min over w, b, α of Σ α_i − ½ α_yᵀKα_y without the box constraint and the balance constraint Σ α_i y_i = 0, keeps w and b as variables although neither appears, and minimizes the negative of the dual objective. Counterexample: for the two antipodal points x = (u, −u) with labels y = (1, −1), ‖u‖ = 1, the printed minimization over α ≥ 0 is unbounded below (α = (t, t) gives 2t − 2t²), whereas the corrected dual with C = 1 attains ½ at α = (½, ½).",
+      "source": {
+        "locator": "§2.1 Eq. (4), p. 5; Eq. (6), p. 6; §2.2 partial derivatives and Eq. (8), p. 6",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2511.05237v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified on the fixed PDF with layout-preserving and raw text extraction of pp. 5–6: Eq. (4) reads min over w, b, α_i; Eq. (6) reads min over w, b, α_i, ξ_i, μ_i with the terms +C Σ ξ_i + Σ μ_i ξ_i − Σ α_i y_i(⟨w,x_i⟩+b) + Σ α_i; the derivative list contains ∂/∂b, ∂/∂w_j and ∂/∂μ_j only; Eq. (8) reads min over w, b, α_i. Formalized by printedLagrangian_affine (the printed Eq. (6) is affine in each slack with slope C + μ_j > 0, hence has no stationary point in ξ_j and yields no box constraint) and eq8_printed_minimization_unbounded (the printed minimization of Eq. (8) is unbounded below on the antipodal data); lagrangian_eq_dual and box_of_stationary prove the corrected derivation and eq8_corrected_dual_le / eq8_corrected_dual_attained the corrected dual on the same data."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.printedLagrangian_affine",
+          "file": "QatlibQuantumMachineLearning/Papers/TriHybQSVM25/DualQuboAudit.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.eq8_printed_minimization_unbounded",
+          "file": "QatlibQuantumMachineLearning/Papers/TriHybQSVM25/DualQuboAudit.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "summary": "§2.2 Eq. (9) displays the QUBO formulation of the dual as ½ yᵀ·K·y, a constant that contains no optimization variable, and Algorithm 1 (p. 9, lines 3–12) does not build the QUBO of Eq. (8) either: line 5 sets kerneltot ← y_l y_m, line 8 adds the kernel value, and line 9 assigns Q[m,l] ← −½ kerneltot y_m y_l only for m ≠ l, so Q[m,l] = −½ (1 + y_m y_l K_ml) off the diagonal and Q[m,m] = 0. With the full-sum energy convention the annealer minimizes E_Q(α) = Σ_{m,l} Q[m,l] α_m α_l = −E*(α) − ½ (Σ α_i)², where E*(α) = ½ α_yᵀKα_y − Σ α_i is the QUBO of the discretized dual: it maximizes the dual objective of Eq. (8) augmented by a reward ½ (Σ α_i)² for the number of selected support vectors, over all bit strings without the balance constraint Σ α_i y_i = 0, and the diagonal entry that carries the linear term of E* is missing from the matrix, so the minimizer of Algorithm 1's QUBO is not a solution of the dual. Counterexample: two training points with identical embeddings and opposite labels (K ≡ 1, y = (1, −1)) give Q ≡ 0, every bit string is optimal for the annealer, whereas the discretized dual has the unique binary optimum α = (1, 1) of energy −2.",
+      "source": {
+        "locator": "§2.2 Eq. (9), pp. 6–7; §3.2 Algorithm 1 lines 3–15, p. 9",
+        "evidence_urls": [
+          "https://arxiv.org/pdf/2511.05237v1"
+        ]
+      },
+      "assessment": {
+        "status": "confirmed",
+        "basis": "Verified on the fixed PDF with layout-preserving and raw text extraction of pp. 6–7 and 9: Eq. (9) prints ½ yᵀ·K·y; Algorithm 1 line 5 reads kerneltot ← X_labels[n] X_labels[m], line 6 'if m ≠ n', line 7 kval ← |⟨Φ(X_data[m])|Φ(X_data[n])⟩|², line 8 kerneltot ← kerneltot + kval, line 9 Q[m,n] ← −½ kerneltot X_labels[m] X_labels[n], and no line assigns a diagonal entry. Formalized by alg1Q_identical_embeddings_opposite_labels (Q ≡ 0), quboEnergy_identical_embeddings_opposite_labels (the energy is identically zero) and dualQubo_binary_optimum (the discretized dual has the unique binary optimum α = (1,1)); alg1Q_eq and alg1_energy_eq prove the general closed form of the matrix and of its energy."
+      },
+      "lean_evidence": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1Q_identical_embeddings_opposite_labels",
+          "file": "QatlibQuantumMachineLearning/Papers/TriHybQSVM25/DualQuboAudit.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quboEnergy_identical_embeddings_opposite_labels",
+          "file": "QatlibQuantumMachineLearning/Papers/TriHybQSVM25/DualQuboAudit.lean"
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_binary_optimum",
+          "file": "QatlibQuantumMachineLearning/Papers/TriHybQSVM25/DualQuboAudit.lean"
+        }
+      ],
+      "repair": {
+        "status": "unrepaired"
+      }
+    }
+  ],
+  "coverage_claims": {
+    "math": {
+      "rank": "C",
+      "target": "The Lagrangian of the soft-margin primal, its stationarity conditions, the box constraint and the dual objective of Eq. (8) (§2.1–2.2, pp. 5–6; c001); the exact QUBO matrix and energy produced by Algorithm 1 and their relation to the discretized dual (§2.2 Eq. (9), §3.2 Algorithm 1, pp. 6–9; c002); and the corrected binary encoding E_P = E* + P (Σ α_i y_i)² with the penalty threshold P > N + N²/2 (c003).",
+      "boundary": "c003 is proved in full (Grade A): for labels in {−1, 1}, a positive semidefinite kernel with entries in [0, 1] and P > N + N²/2, the binary minimizers of E_P exist and are exactly the balanced binary minimizers of E*. c001 is capped at Grade B by confirmed erratum e001: the substitution step and the box constraint are proved for the corrected Lagrangian, and the printed Eqs. (4), (6) and (8) are refuted (unbounded below on antipodal data), so the derivation as printed is not a proof of the dual. c002 is Grade C: only the exact transcription of Algorithm 1's output is proved, and the claimed reduction to the dual is refuted by confirmed erratum e002 (Q ≡ 0 on identical embeddings with opposite labels); no corrected version of Algorithm 1 itself is proved, the corrected encoding being the separate claim c003. Outside the formal target: the continuous dual and strong duality (the paper invokes KKT conditions without stating a constraint qualification), the recovery of the bias β in line 16 of Algorithm 1, the heuristic behaviour of the (simulated) annealer, and the COBYLA loop over the kernel parameters.",
+      "covered_by": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.IsBinary_eq_encode",
+          "coverage": "partial_support",
+          "note": "Every binary vector is the encoding of its support, so the bit strings of a QUBO solver are exactly the binary vectors."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1Q_apply",
+          "coverage": "restricted",
+          "note": "Algorithm 1 lines 5–9 assign Q[m,l] = −½ (y_l y_m + K_ml) y_m y_l for m ≠ l and leave the diagonal at 0: the exact transcription of the loop, whose output is not a QUBO of the dual (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1Q_eq",
+          "coverage": "restricted",
+          "note": "For labels in {−1, 1} Algorithm 1's matrix is −½ (1 + y_m y_l K_ml) off the diagonal and 0 on the diagonal: the label product survives as the additive constant 1 and the diagonal entry that carries the linear term of the dual QUBO E* is missing."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.alg1_energy_eq",
+          "coverage": "restricted",
+          "note": "For a kernel with unit diagonal and binary α the QUBO energy of Algorithm 1's matrix is −E*(α) − ½ (Σ α_i)² with E* = ½ α_yᵀKα_y − Σ α_i: the annealer maximizes the dual objective augmented by the reward ½ (Σ α_i)² for the number of selected support vectors, over all bit strings without the balance constraint."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.antipodalX_apply",
+          "coverage": "partial_support",
+          "note": "The two antipodal training points x = (u, −u) of the counterexample data are y_i • u with labels y = (1, −1)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.antipodalX_inner",
+          "coverage": "partial_support",
+          "note": "Gram matrix of the antipodal data with ‖u‖ = 1: ⟨x_i, x_j⟩ = y_i y_j."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.balanced_mem_int",
+          "coverage": "partial_support",
+          "note": "Σ β_i y_i is an integer for labels in {−1, 1} and binary β, so the balance constraint is Σ β_i y_i = 0."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.binary_le_one",
+          "coverage": "partial_support",
+          "note": "Binary coefficients satisfy α_i ≤ 1: the box 0 ≤ α ≤ 1 of the discretized dual."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.binary_nonneg",
+          "coverage": "partial_support",
+          "note": "Binary coefficients satisfy 0 ≤ α_i."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.binary_sq",
+          "coverage": "partial_support",
+          "note": "α_i² = α_i for binary coefficients, which absorbs the diagonal of a QUBO into its linear term; with a zero diagonal Algorithm 1's matrix carries no linear term of its own, the linear part of its energy arising from the additive constant 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.box_of_stationary",
+          "coverage": "partial_support",
+          "note": "Stationarity in ξ_j (α_j + μ_j = C with μ_j ≥ 0), the condition missing from the paper's list of partial derivatives, gives the box constraint α_j ≤ C."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualObjective_antipodal",
+          "coverage": "partial_support",
+          "note": "On the antipodal data the objective of Eq. (8) at α = (a, b) is s − s²/2 with s = a + b."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_binary_min",
+          "coverage": "restricted",
+          "note": "On that data the discretized dual is bounded below by −2 on binary vectors, so its minimizers are the maximizers of the dual objective on the binary grid."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_ge",
+          "coverage": "partial_support",
+          "note": "E*(α) ≥ −Σ α_i ≥ −N for a positive semidefinite kernel and binary α."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_identical_embeddings",
+          "coverage": "restricted",
+          "note": "The discretized dual on two identical embeddings with opposite labels is E*(α) = ½ (α_1 − α_2)² − (α_1 + α_2), the quantity Algorithm 1's energy would have to reproduce."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.dualQubo_le",
+          "coverage": "partial_support",
+          "note": "E*(α) ≤ N²/2 for binary α and kernel entries in [0, 1]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.encode_IsBinary",
+          "coverage": "partial_support",
+          "note": "Boolean vectors encode as binary coefficient vectors in {0,1}^N."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.eq8_corrected_dual_attained",
+          "coverage": "restricted",
+          "note": "The corrected dual attains ½ at α = (½, ½), which lies in the box 0 ≤ α ≤ 1 for C = 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.eq8_corrected_dual_le",
+          "coverage": "restricted",
+          "note": "Corrected dual on the example: under the balance constraint Σ α_i y_i = 0 the objective of Eq. (8) is at most ½ (the maximization direction, with the constraints the paper omits)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.exists_balanced_binary_minimizer",
+          "coverage": "full",
+          "note": "The discretized dual has a minimizer over the balanced binary vectors (the set contains 0 and is finite)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.label_sq",
+          "coverage": "partial_support",
+          "note": "y_i² = 1 for labels in {−1, 1}: simplifies the label factors of Algorithm 1's matrix."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.lagrangian_eq_dual",
+          "coverage": "restricted",
+          "note": "§2.2: substituting w = Σ α_i y_i x_i (Eq. (7)) with Σ α_i y_i = 0 into the Lagrangian gives the objective of Eq. (8) plus the decoupled slack terms Σ (C − α_i − μ_i) ξ_i; proved for the Lagrangian of Eq. (6) with the sign of Σ μ_i ξ_i and the coupling − α_i ξ_i corrected (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.oppositeY_labels",
+          "coverage": "partial_support",
+          "note": "The labels (1, −1) of the counterexample data lie in {−1, 1}."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.penalizedQubo_infeasible_gt",
+          "coverage": "full",
+          "note": "For a positive semidefinite kernel with entries in [0, 1] and P > N + N²/2 every balanced binary β has E_P(β) < E_P(α) for each unbalanced binary α."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.penalizedQubo_min_iff",
+          "coverage": "full",
+          "note": "For P > N + N²/2 a binary β minimizes E_P over all binary vectors if and only if it is balanced and minimizes E* over the balanced binary vectors, i.e. maximizes the dual objective of Eq. (8) over the binary grid inside the box."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quadForm_nonneg",
+          "coverage": "partial_support",
+          "note": "The quadratic form v ↦ Σ_{i,j} v_i K_ij v_j of a positive semidefinite kernel is nonnegative on α_y."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quadForm_pairing",
+          "coverage": "partial_support",
+          "note": "Σ_i a_i ⟨Σ_j a_j • x_j, x_i⟩ = Σ_{i,j} a_i a_j ⟨x_i, x_j⟩: the coupling term of the Lagrangian at the stationary w."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.quadForm_sum_smul",
+          "coverage": "partial_support",
+          "note": "‖Σ_i a_i • x_i‖² = Σ_{i,j} a_i a_j ⟨x_i, x_j⟩: the quadratic term of Eq. (8) obtained from the stationary w of Eq. (7)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.sum_binary_le",
+          "coverage": "partial_support",
+          "note": "Σ α_i ≤ N for binary α, the bound behind the penalty threshold N + N²/2."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.TriHybQSVM25.violation_sq_ge_one",
+          "coverage": "partial_support",
+          "note": "An unbalanced binary α has (Σ α_i y_i)² ≥ 1, so the penalty of an infeasible vector is at least P."
+        }
+      ]
+    },
+    "asymptotic": {
+      "rank": "not_applicable",
+      "reason": "The paper proves no asymptotic statement: §2 restates the SVM dual and §3–4 describe datasets, a simulated annealer and empirical accuracy comparisons, with no convergence rate, sample complexity or scaling theorem."
+    },
+    "circuit": {
+      "rank": "not_applicable",
+      "reason": "The kernel circuit that samples K_ij = |⟨Φ(x_i)|Φ(x_j)⟩|² is only simulated with Qiskit's Aer; the paper makes no circuit-level statement (no gate counts, depth or encoding analysis), and the annealer is simulated with D-Wave's simulated quantum annealing."
+    },
+    "resource": {
+      "rank": "not_applicable",
+      "reason": "The paper states no cost statement: no bound on kernel samples, annealing time or runtime; the budgets of §3–4 are empirical settings of the simulation."
+    }
+  },
+  "coverage_review": {
+    "status": "reviewed",
+    "library_commit": "f384dc745186089568575e219dcc676527464d1a"
+  },
+  "relations": []
+}

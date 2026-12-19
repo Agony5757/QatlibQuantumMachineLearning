@@ -1,0 +1,477 @@
+{
+  "track": "D01",
+  "arxiv_id": "2509.02795v6",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2509.02795v6",
+    "version": "v6",
+    "sha256": "adb3cf742f2254b3b67bec3c09f9bc04299040de32850e2610263263319ae46e"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "§II.B Eq. (7), p. 4 (Hall's formula for d/dt e^{X(t)}); Eq. (9), p. 4 (the tangent vector U'(0) = e^{L(p)} L̇(γ)(0)); Eq. (10), p. 4 (the commuting case)",
+      "statement": "For a smooth matrix-valued curve X(t) of skew-Hermitian matrices, Hall's theorem 5.4 gives d/dt e^{X(t)} = e^{X(t)} Σ_q (−1)^q/(q+1)! ad^q_{X(t)}(X'(t)) (Eq. (7)), where ad_X(Y) = [X, Y]. Applied to U(γ(t)) for a feature map U(p) = exp L(p) satisfying Assumption 4 along a smooth path γ with γ(0) = p, this gives dU(γ(t))/dt|_{t=0} = U(p) L̇(γ)(0), where L̇(γ)(0) denotes the repeated infinite sum obtained from the BCH formula (Eq. (9)). If the generators L₁, …, L_n are pairwise commutative (Assumption 11), Eq. (9) simplifies to d/dt exp(L(γ(t)))|_{t=0} = exp(L(p)) L̇(γ)(0) (Eq. (10)).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_diagonal_hasMatDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_diagonal_hasMatDerivAt : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (x x' : n → ℝ → ℂ) (t₀ : ℝ),\n  (∀ (i : n), HasDerivAt (x i) (x' i t₀) t₀) →\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.HasMatDerivAt\n      (fun t => NormedSpace.exp (Matrix.diagonal fun i => x i t))\n      (NormedSpace.exp (Matrix.diagonal fun i => x i t₀) * Matrix.diagonal fun i => x' i t₀) t₀",
+          "note": "§II.B Eq. (10) for diagonal paths: if X(t) = diag(x_i(t)) is entrywise differentiable at t₀, then exp X(t) is entrywise differentiable with derivative exp X(t₀) · X'(t₀), the commutative case of Hall's formula (7)/(9)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_diagonal",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_diagonal : ∀ {n : Type u_1} [inst : Fintype n] [inst_1 : DecidableEq n] (v : n → ℂ),\n  NormedSpace.exp (Matrix.diagonal v) = Matrix.diagonal fun i => Complex.exp (v i)",
+          "note": "exp(diag v) = diag(exp v) for diagonal matrices (Mathlib's Matrix.exp_diagonal, topological exponential)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_apply_pi",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_apply_pi : ∀ {n : Type u_1} [Fintype n] (v : n → ℂ) (i : n), NormedSpace.exp v i = Complex.exp (v i)",
+          "note": "exp of a vector (n → ℂ) is the entrywise complex exponential: the commuting generators act independently on the diagonal."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.hasDerivAt_coe",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem hasDerivAt_coe : ∀ (s : ℝ), HasDerivAt (fun s => ↑s) 1 s",
+          "note": "The coercion ℝ → ℂ has derivative 1."
+        }
+      ],
+      "gap": "Grade C: only the commuting (diagonal) case of Eqs. (7)–(10) is proved; Hall's general series (7) and its BCH rearrangement (9) are cited, not reproved."
+    },
+    {
+      "id": "c002",
+      "locator": "§II.D Lemma 13, Proposition 14 and Eq. (15), p. 5",
+      "statement": "Let M be a Riemannian manifold and U(p) = exp L(p) a feature map for which Assumption 11 holds (Assumption 4: M is an embedded manifold, p ↦ U(p) is bijective and the f_k are smooth; the L_k commute pairwise). Then for all p ∈ M the tangent spaces are isomorphic, T_pM ≅ T_{U(p)}U(M) (Eq. (15)): the linear map κ : T_pM → T_{U(p)}U(M) sends v_j ∂/∂x_j (p) to exp(L(p)) Σ_i v_j ∂f_i/∂x_j (p) L_i, its image lies in T_{U(p)}U(M), and with the map ν that inverts the coefficients it is an isomorphism.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_pauliZ_hasMatDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_pauliZ_hasMatDerivAt : ∀ (g g' : ℝ → ℝ) (t : ℝ),\n  HasDerivAt g (g' t) t →\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.HasMatDerivAt\n      (fun s => NormedSpace.exp (g s • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ))\n      (g' t •\n        (NormedSpace.exp (g t • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ))\n      t",
+          "note": "The velocity of s ↦ exp(g(s) L) at t is g'(t) e^{g(t) L} L (Eq. (10) with one generator): the map κ of Eq. (15) is κ(v) = v f'(t) e^{f(t) L} L."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU_hasMatDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem cubicU_hasMatDerivAt : ∀ (t : ℝ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.HasMatDerivAt QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU\n    ((3 * t ^ 2) •\n      (NormedSpace.exp (t ^ 3 • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ))\n    t",
+          "note": "For f(t) = t³ the map of Eq. (15) sends v ↦ 3t² v e^{t³ L} L: the velocity of the cubic feature map."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU_injective",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem cubicU_injective : ∀ {t s : ℝ},\n  t ∈ Set.Ioo (-1 / 2) (1 / 2) →\n    s ∈ Set.Ioo (-1 / 2) (1 / 2) →\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU t = QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU s →\n        t = s",
+          "note": "The cubic feature map U(t) = exp(t³ L) is injective on (−1/2, 1/2): Assumption 4 (bijective onto its image, smooth) holds for M = (−1/2, 1/2), and Assumption 11 holds (one generator)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_pauliZ_injective",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_pauliZ_injective : ∀ {a b : ℝ},\n  |a - b| < 2 * Real.pi →\n    NormedSpace.exp (a • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) =\n        NormedSpace.exp (b • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) →\n      a = b",
+          "note": "exp(a L) = exp(b L) with |a − b| < 2π implies a = b for L = i σ_z."
+        }
+      ],
+      "gap": "Confirmed erratum e001: the cubic-angle feature map satisfies Assumptions 4 and 11 but the map κ of Eq. (15) vanishes at t = 0, so T_pM ≅ T_{U(p)}U(M) fails at the origin; only the velocity formula and the injectivity of U are proved."
+    },
+    {
+      "id": "c003",
+      "locator": "§II.E Eq. (18), p. 6; the bracket computation following Remark 19, p. 6; Proposition 20 and Eq. (21), p. 6",
+      "statement": "Eq. (9) is rewritten as the bracket-type derivative (18) of exp(Σ_j g_j E_j e^{L(p)}) in the directions Σ_j h_j E_j. For two tangent vectors with single root matrices, [e^{L(p)} E_i, e^{L(p)} E_j] = e^{L(p)}(E_i e^{L(p)} E_j − E_j e^{L(p)} E_i) = (e^{L(p)})²((e^{L(p)})† E_i e^{L(p)} E_j − (e^{L(p)})† E_j e^{L(p)} E_i) = (e^{L(p)})² [E_i, E_j] = (e^{L(p)})² c^k_ij E_k, using (e^{L})† = e^{−L} and the equalities e^{L} L̇(γ)(0)(e^{L})† = L̇(γ)(0) and (e^{L})† L̇(γ)(0) e^{L} = L̇(γ)(0) of Remark 19. For general m, n the same holds for vectors in the 'semi-closed Lie subalgebra' generated by the tangent space, and the Lie algebra generated from the tangent vector space has the general form U_p = ⊕_{l=1}^∞ (e^{L(p)})^l su_{L(p)} (Proposition 20, Eq. (21)).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator_jacobi",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem commutator_jacobi : ∀ {n : Type u_1} [inst : Fintype n] (X Y Z : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X\n          (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator Y Z) +\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator Y\n          (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator Z X) +\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator Z\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) =\n    0",
+          "note": "Jacobi identity of the matrix commutator: the Lie algebra structure of su(N) that the dynamic Lie algebra of Prop. 20 is generated under."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator_skewHermitian",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem commutator_skewHermitian : ∀ {n : Type u_1} [inst : Fintype n] {X Y : Matrix n n ℂ},\n  X.conjTranspose = -X →\n    Y.conjTranspose = -Y →\n      (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y).conjTranspose =\n        -QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y",
+          "note": "The bracket of skew-Hermitian matrices is skew-Hermitian: su(N) is closed under the commutator, so roots generated under brackets stay in su(N) (§II.C)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator_add_left",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem commutator_add_left : ∀ {n : Type u_1} [inst : Fintype n] (X Y Z : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator (X + Y) Z =\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Z +\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator Y Z",
+          "note": "Additivity of the bracket in the first entry (the 'linear property of the commutator' invoked after Eq. (18))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator_smul_left",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem commutator_smul_left : ∀ {n : Type u_1} [inst : Fintype n] (c : ℂ) (X Y : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator (c • X) Y =\n    c • QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y",
+          "note": "Scalar linearity of the bracket in the first entry."
+        }
+      ],
+      "gap": "Confirmed erratum e002: the bracket identity [e^L E_i, e^L E_j] = (e^L)² [E_i, E_j] behind Eq. (18) fails for L = (π/2) i σ_z, E_i = i σ_x, E_j = i σ_y; only the Lie-algebra identities of the commutator are proved, and the decomposition U_p = ⊕_l (e^L)^l su_L of Prop. 20 is not formalized."
+    },
+    {
+      "id": "c004",
+      "locator": "§III Claim 25, p. 7; Eq. (27), p. 7",
+      "statement": "For H, K ∈ U_p = ⊕_{l=1}^∞ (e^{L(p)})^l su_{L(p)} with the trace form g_su, one has g_su(H, H) ∈ ℝ and g_su(H, K) = g_su(K, H) (Claim 25). Consequently g(H, L) = (1/2N)(Tr(H† L) + Tr(L† H)) (Eq. (27)) has the properties of a Riemannian metric on the tangent spaces; for computation g(H, L) is the real part of g_su(H, L).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace_symm",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem realTrace_symm : ∀ {n : Type u_1} [inst : Fintype n] (X Y : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace X Y =\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace Y X",
+          "note": "Re Tr(X† Y) = Re Tr(Y† X): the symmetry of the real trace form, Eq. (27) up to the constant 1/(2N)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace_self_eq_zero_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem realTrace_self_eq_zero_iff : ∀ {n : Type u_1} [inst : Fintype n] {X : Matrix n n ℂ},\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace X X = 0 ↔ X = 0",
+          "note": "Re Tr(X† X) = 0 if and only if X = 0: definiteness of the real trace form (Eq. (27))."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace_self_nonneg",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem realTrace_self_nonneg : ∀ {n : Type u_1} [inst : Fintype n] (X : Matrix n n ℂ), 0 ≤ QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace X X",
+          "note": "Re Tr(X† X) ≥ 0: positivity of the real trace form (Eq. (27)), hence g_su(H, H) ∈ ℝ for every matrix H."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace_add_left",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem realTrace_add_left : ∀ {n : Type u_1} [inst : Fintype n] (X Y Z : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace (X + Y) Z =\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace X Z +\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace Y Z",
+          "note": "Additivity of Re Tr(·, ·) in the first entry (Eq. (27))."
+        }
+      ],
+      "gap": "Confirmed erratum e003 caps the claim at Grade B: Eq. (27), the real trace metric, is proved in full, while Claim 25's symmetry of the complex trace form on ⊕_l (e^L)^l su_L is refuted (Tr(H† K) = 1 + i ≠ 1 − i = Tr(K† H))."
+    },
+    {
+      "id": "c005",
+      "locator": "§III.A Claim 32, Eq. (33)–(34) and Claim 35, p. 9; Eqs. (36)–(37), Remark 38 and Eqs. (39)–(40), p. 10",
+      "statement": "For X, Y, Z ∈ U_p that satisfy Assumption 22, ⟨(ad_X)Y, Z⟩ = −⟨Y, (ad_X)Z⟩ (Claim 32). The Levi-Civita connection on U(M) is ∇_X Y = ½ (ad_X)Y = ½ [X, Y] (Eq. (34)); it is metric compatible in the sense that for smooth vector fields X, Y, Z ∈ Γ(TU(M)) X g(X, Y) = 0 = g(∇_X Y, Z) + g(Y, ∇_X Z) (Claim 35). With the curvature tensor R_XY := ∇_[X,Y] − ∇_Y ∇_X + ∇_X ∇_Y (Eq. (36)), following Milnor one has R_XY = ¼ ad_[X,Y] (Eq. (37)), and for orthonormal X, Y the sectional curvature κ(X, Y) = ⟨R_XY X, Y⟩ = ¼ ⟨[X, Y], [X, Y]⟩ (Eq. (40)).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.metric_compat_skewHermitian",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem metric_compat_skewHermitian : ∀ {n : Type u_1} [inst : Fintype n] {X Y Z : Matrix n n ℂ},\n  X.conjTranspose = -X →\n    Y.conjTranspose = -Y →\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace (QatlibQuantumMachineLearning.Papers.GeodQFM25.nabla X Y)\n            Z +\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace Y\n            (QatlibQuantumMachineLearning.Papers.GeodQFM25.nabla X Z) =\n        0",
+          "note": "§III.A: for skew-Hermitian fields X, Y, ⟨½[X, Y], Z⟩ + ⟨Y, ½[X, Z]⟩ = 0: the bracket connection (Eq. (34)) is metric compatible on the Lie algebra (the second equality of Claim 35)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim32_skewHermitian",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim32_skewHermitian : ∀ {n : Type u_1} [inst : Fintype n] {X Y Z : Matrix n n ℂ},\n  X.conjTranspose = -X →\n    Y.conjTranspose = -Y →\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n          (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) Z =\n        -QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace Y\n            (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Z)",
+          "note": "§III.A Claim 32 in its valid setting: for skew-Hermitian X, Y and arbitrary Z, ⟨[X, Y], Z⟩ = −⟨Y, [X, Z]⟩, i.e. ad_X is skew-symmetric with respect to the real trace form."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.curvatureOpposite_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem curvatureOpposite_eq : ∀ {n : Type u_1} [inst : Fintype n] (X Y Z : Matrix n n ℂ),\n  -QatlibQuantumMachineLearning.Papers.GeodQFM25.curvatureMilnor X Y Z =\n    (1 / 4) •\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) Z",
+          "note": "§III.A Eq. (37): under the sign convention opposite to Milnor's, R_XY = ¼ ad_[X,Y]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.curvatureMilnor_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem curvatureMilnor_eq : ∀ {n : Type u_1} [inst : Fintype n] (X Y Z : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.curvatureMilnor X Y Z =\n    -(1 / 4) •\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) Z",
+          "note": "§III.A: with Milnor's convention R(X,Y)Z = ∇_X ∇_Y Z − ∇_Y ∇_X Z − ∇_[X,Y] Z and ∇_X Y = ½ [X, Y] (Eq. (34)), R_XY = −¼ ad_[X,Y]."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.sectional_opposite",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem sectional_opposite : ∀ {n : Type u_1} [inst : Fintype n] {X Y : Matrix n n ℂ},\n  X.conjTranspose = -X →\n    Y.conjTranspose = -Y →\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n          (-QatlibQuantumMachineLearning.Papers.GeodQFM25.curvatureMilnor X Y X) Y =\n        1 / 4 *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n            (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y)\n            (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y)",
+          "note": "§III.A Eq. (40): for skew-Hermitian X, Y, ⟨R(X,Y)X, Y⟩ = ¼ ⟨[X, Y], [X, Y]⟩ with the opposite sign convention."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket_smul_right",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem lieBracket_smul_right : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {X Y : E → E} {df : E →L[ℝ] ℝ}\n  {dX dY : E →L[ℝ] E} {p : E},\n  HasFDerivAt f df p →\n    HasFDerivAt X dX p →\n      HasFDerivAt Y dY p →\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket X (fun q => f q • Y q) p =\n          f p • QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket X Y p + df (X p) • Y p",
+          "note": "Leibniz rule in the second entry for the Lie bracket of smooth vector fields: [X, fY] = f [X, Y] + (Xf) Y, so ∇_X (fY) = f ∇_X Y + ½ (Xf) Y for ∇_X Y = ½ [X, Y] (Eq. (34))."
+        }
+      ],
+      "gap": "Grade B with confirmed errata e004–e007: the invariant-field results are proved (Claim 32 and metric compatibility for skew-Hermitian fields, Milnor's curvature −¼ ad_[X,Y], the opposite convention ¼ ad_[X,Y] of Eq. (37) and the sectional term (40), the Leibniz rule in the second entry), while Eq. (36) as printed (¾ ad_[X,Y]), Claim 32 for Assumption-22 elements, the vector-field form of Eq. (34) as an affine connection and X g(X, Y) = 0 of Claim 35 are refuted."
+    },
+    {
+      "id": "c006",
+      "locator": "§III Proposition 28, p. 8",
+      "statement": "For a quantum feature map that satisfies Assumption 4, every geodesic on U(M), γ_U : [a, b] → U(M), has the form γ_U(·) = exp(L(γ(·))) for a geodesic γ(·) on M: geodesics on M and U(M) are in bijection, and in particular any geodesic γ(·) on the data manifold is also a geodesic on U(M) (for the induced metric).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.geodesic1D_const_speed",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem geodesic1D_const_speed : ∀ (ρ ρ' σ σ' σ'' : ℝ → ℝ),\n  (∀ (t : ℝ), HasDerivAt σ (σ' t) t) →\n    (∀ (t : ℝ), HasDerivAt σ' (σ'' t) t) →\n      (∀ (x : ℝ), HasDerivAt ρ (ρ' x) x) →\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.Geodesic1D ρ ρ' σ σ' σ'' →\n          (∀ (t : ℝ), 0 < ρ (σ t)) → ∀ (t : ℝ), HasDerivAt (fun s => ρ (σ s) * σ' s ^ 2) 0 t",
+          "note": "Geodesics of a one-dimensional metric ρ(x) dx² have constant speed: along a solution σ'' + (ρ' ∘ σ)/(2 ρ ∘ σ) (σ')² = 0 the quantity ρ(σ(t)) σ'(t)² is constant."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngle_metric",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem cubicAngle_metric : ∀ (t : ℝ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n      (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t)\n      (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t) =\n    2 * (1 + 3 * t ^ 2) ^ 2",
+          "note": "The metric of the curve t ↦ exp((t + t³) L): Re Tr(U'(t), U'(t)) = 2 (1 + 3t²)², so the speed is not constant."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel_hasMatDerivAt",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem cubicAngleVel_hasMatDerivAt : ∀ (t : ℝ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.HasMatDerivAt\n    (fun s => NormedSpace.exp ((s + s ^ 3) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ))\n    (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t) t",
+          "note": "The velocity of t ↦ exp((t + t³) L) is (1 + 3t²) e^{(t + t³) L} L."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace_exp_pauliZ_mul",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem realTrace_exp_pauliZ_mul : ∀ (s : ℝ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n      (NormedSpace.exp (s • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ)\n      (NormedSpace.exp (s • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) =\n    2",
+          "note": "⟨e^{sL} L, e^{sL} L⟩ = ⟨L, L⟩ = 2: the metric is constant along the one-parameter subgroup, so the induced metric on U(M) is c · (θ'(t))² dt² for a curve θ ↦ exp(θ L)."
+        }
+      ],
+      "gap": "Confirmed erratum e008: geodesics of M need not be geodesics of U(M); the constant-speed characterization of one-dimensional geodesics and the pullback metric along a one-parameter subgroup are proved, the geodesic correspondence of Prop. 28 is refuted."
+    },
+    {
+      "id": "c007",
+      "locator": "§IV.A Eq. (48)–(49), p. 12 (volume of U(M)); Eq. (50)–(52), pp. 12–13 (energy density and energy)",
+      "statement": "Coupling the volume formula Vol(H) = ∫_H √|det α(∂_i, ∂_j)| dx¹ ∧ … ∧ dx^h (Eq. (48)) with the pullback metric of U, the volume of U(M) takes the form Vol(U(M)) = ∫_M ∏_{k=1}^{n'} (Σ_{i=1}^{m_k} C_i^k(x)) dx¹ ∧ … ∧ dx^m (Eq. (49)), where the C_i^k are the coefficient functions of the frame expansion (46) of the partials of U. For a C¹ map W : (Q, q) → (S, s) the energy density is e(W) = ½ |dW|²_{T*Q ⊗ W*TS} (Eq. (50)), and for the feature map e(U) = ½ Σ_{α,β=1}^m l^{αβ} g(∂U/∂x^α, ∂U/∂x^β) (Eq. (51)); the energy functional is E(U) = ∫_M e(U)(x) dVol(M) (Eq. (52)).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngle_energy_density",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem cubicAngle_energy_density : ∀ (t : ℝ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t)\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t) /\n      2 =\n    (1 + 3 * t ^ 2) ^ 2",
+          "note": "§IV.A Eq. (51) for the cubic-angle map on the Euclidean line: e(U)(t) = ½ g(U'(t), U'(t)) = (1 + 3t²)², the standard energy density formula."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.frame_orthonormal",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem frame_orthonormal : QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx =\n    2 ∧\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy =\n      2 ∧\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy =\n      0",
+          "note": "The frame i σ_x, i σ_y of su(2) is orthonormal for g = Re Tr(·, ·)/2 (the orthonormal frame of Remark 47 in the one-qubit case)."
+        }
+      ],
+      "gap": "Confirmed erratum e009: the volume element (49) is refuted (length element 5 versus 12); only the energy density (51) in the one-dimensional case and the orthonormal frame are proved; the general volume and energy integrals are not formalized."
+    }
+  ],
+  "errata_findings": [
+    {
+      "id": "e001",
+      "claims": [
+        "c002"
+      ],
+      "classification": "counterexample",
+      "locator": "§II.D Proposition 14 and Eq. (15), p. 5",
+      "summary": "§II.D Prop. 14 (Eq. (15), p. 5) asserts T_pM ≅ T_{U(p)}U(M) through the map κ(v_j ∂/∂x_j) = exp(L(p)) Σ_i v_j ∂f_i/∂x_j (p) L_i for every feature map satisfying Assumption 11, whose hypotheses (Assumption 4) only require M to be an embedded manifold, p ↦ U(p) bijective and the f_k smooth. The map κ is the differential of the feature map; a smooth bijection need not be an immersion. Counterexample: on M = (−1/2, 1/2) with one generator L = i σ_z and f(t) = t³ the feature map U(t) = exp(t³ L) is smooth and injective (t³, s³ ∈ (−1/8, 1/8) cannot differ by a multiple of 2π), so Assumptions 4 and 11 hold, but κ(v) = 3t² v e^{t³ L} L vanishes at t = 0: κ is not injective and (15) fails at the origin.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU_hasMatDerivAt_zero",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem cubicU_hasMatDerivAt_zero : QatlibQuantumMachineLearning.Papers.GeodQFM25.HasMatDerivAt QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicU 0 0",
+          "note": "The derivative of the cubic feature map U(t) = exp(t³ L) at t = 0 is the zero matrix, although U is smooth and injective on (−1/2, 1/2): the map κ of Eq. (15) sends the nonzero tangent vector 1 ∈ T₀ℝ to 0 and is not injective (e001)."
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "locator": "§II.E Eq. (18) and the bracket computation following Remark 19, p. 6; Proposition 20, Eq. (21), p. 6",
+      "summary": "§II.E, p. 6: after Eq. (18) the paper derives, for two tangent vectors with single root matrices, [e^{L} E_i, e^{L} E_j] = e^{L}(E_i e^{L} E_j − E_j e^{L} E_i) = (e^{L})²((e^{L})† E_i e^{L} E_j − (e^{L})† E_j e^{L} E_i) = (e^{L})² [E_i, E_j] = (e^{L})² c^k_ij E_k, and uses it to obtain the dynamic Lie algebra U_p = ⊕_l (e^{L})^l su_L of Prop. 20. The step (e^{L})† E_i e^{L} = E_i uses the commutativity of the operators (Remark 19), which Assumption 11 grants only for the generators L_k, under which [E_i, E_j] = 0 anyway; for roots E_i that do not commute with L the identity is false. Counterexample: L = (π/2) i σ_z, E_i = i σ_x, E_j = i σ_y (e^L = L): [e^L E_i, e^L E_j] = 2i σ_z, whereas (e^L)² [E_i, E_j] = −2i σ_z.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.eq18_lhs",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem eq18_lhs : QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n    (QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ * QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx)\n    (QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ * QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy) =\n  (2 * Complex.I) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ",
+          "note": "For L = (π/2) i σ_z, E_i = i σ_x, E_j = i σ_y the bracket of the tangent vectors is [e^L E_i, e^L E_j] = 2i σ_z (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.eq18_rhs",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem eq18_rhs : QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ * QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ *\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy =\n  -(2 * Complex.I) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ",
+          "note": "The right-hand side of the bracket identity following Eq. (18), (e^L)² [E_i, E_j], equals −2i σ_z for the same data (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.eq18_fails",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem eq18_fails : QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n    (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx)\n    (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy) ≠\n  NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n      NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) *\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy",
+          "note": "[e^L E_i, e^L E_j] ≠ (e^L)² [E_i, E_j] for L = (π/2) i σ_z, E_i = i σ_x, E_j = i σ_y: the bracket identity behind Eq. (18) and Prop. 20 fails in the noncommutative case, the step (e^L)† E e^L = E requiring E to commute with L (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_halfPi_pauliZ",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_halfPi_pauliZ : NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ) =\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ",
+          "note": "exp((π/2) i σ_z) = i σ_z: the value of e^L for the counterexample L = (π/2) i σ_z (e002)."
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c004"
+      ],
+      "classification": "counterexample",
+      "locator": "§III Claim 25, p. 7",
+      "summary": "§III Claim 25, p. 7: for H, K ∈ ⊕_{l=1}^∞ (e^{L(p)})^l su_{L(p)} the complex trace form g_su satisfies g_su(H, H) ∈ ℝ and g_su(H, K) = g_su(K, H). The reality of g_su(H, H) = Tr(H† H) holds for every matrix, but the symmetry fails once H and K are taken from different components e^{lL} su_L, because the components are not orthogonal for the trace form. Counterexample: L = (π/2) i diag(0, 1, −1, 0), H₁ = i(E₀₁ + E₁₀) ∈ su(4), H = e^L H₁ ∈ e^L su_L and K = e^{2L} H₁ ∈ e^{2L} su_L: Tr(H† K) = 1 + i and Tr(K† H) = 1 − i, so g_su(H, K) ≠ g_su(K, H).",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim25_asymmetric",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim25_asymmetric : ((NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) *\n            QatlibQuantumMachineLearning.Papers.GeodQFM25.s01).conjTranspose *\n        (NormedSpace.exp (Real.pi • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.s01)).trace =\n    1 + Complex.I ∧\n  ((NormedSpace.exp (Real.pi • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) *\n            QatlibQuantumMachineLearning.Papers.GeodQFM25.s01).conjTranspose *\n        (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.s01)).trace =\n    1 - Complex.I",
+          "note": "Tr(H† K) = 1 + i and Tr(K† H) = 1 − i: g_su(H, K) ≠ g_su(K, H) on ⊕_l (e^L)^l su_L, so Claim 25's symmetry fails (e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim25_witness_matrices",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim25_witness_matrices : NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) *\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.s01 =\n    !![0, Complex.I, 0, 0; -1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] ∧\n  NormedSpace.exp (Real.pi • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) *\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.s01 =\n    !![0, Complex.I, 0, 0; -Complex.I, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0]",
+          "note": "The Assumption-22 elements H = e^L H₁ and K = e^{2L} H₁, H₁ = i(E₀₁ + E₁₀), with L = (π/2) i diag(0, 1, −1, 0) (e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_halfPi_l01",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_halfPi_l01 : NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) =\n  Matrix.diagonal ![1, Complex.I, -Complex.I, 1]",
+          "note": "exp((π/2) L) = diag(1, i, −i, 1) for L = (π/2) i diag(0, 1, −1, 0) (e003)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_pi_l01",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_pi_l01 : NormedSpace.exp (Real.pi • QatlibQuantumMachineLearning.Papers.GeodQFM25.l01) = Matrix.diagonal ![1, -1, -1, 1]",
+          "note": "exp(π L) = diag(1, −1, −1, 1) = exp(2 · (π/2) L) for the same L (e003)."
+        }
+      ]
+    },
+    {
+      "id": "e004",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "locator": "§III.A Eqs. (36)–(37), p. 10; Remark 38, p. 10",
+      "summary": "§III.A, p. 10: with the curvature tensor defined as R_XY := ∇_[X,Y] − ∇_Y ∇_X + ∇_X ∇_Y (Eq. (36)) and ∇_X Y = ½ [X, Y] (Eq. (34)), the paper simplifies it to R_XY = ¼ ad_[X,Y] (Eq. (37)). Evaluated as printed, ∇_[X,Y] = ½ ad_[X,Y] and ∇_X ∇_Y − ∇_Y ∇_X = ¼(ad_X ad_Y − ad_Y ad_X) = ¼ ad_[X,Y], so Eq. (36) gives ¾ ad_[X,Y]; Milnor's convention R(X,Y)Z = ∇_X ∇_Y Z − ∇_Y ∇_X Z − ∇_[X,Y] Z gives −¼ ad_[X,Y], and only the sign convention opposite to Milnor's gives the ¼ ad_[X,Y] of Eq. (37). Counterexample: for X = i σ_x, Y = i σ_y, Z = i σ_x in su(2) the printed operator and ¼ ad_[X,Y] differ, since [[X, Y], Z] = −4i σ_x ≠ 0.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.curvaturePrinted_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem curvaturePrinted_eq : ∀ {n : Type u_1} [inst : Fintype n] (X Y Z : Matrix n n ℂ),\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.curvaturePrinted X Y Z =\n    (3 / 4) •\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) Z",
+          "note": "With ∇_X Y = ½ [X, Y], the operator printed in Eq. (36), R_XY = ∇_[X,Y] − ∇_Y ∇_X + ∇_X ∇_Y, equals ¾ ad_[X,Y] (e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.curvaturePrinted_ne_quarter",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem curvaturePrinted_ne_quarter : ∀ {n : Type u_1} [inst : Fintype n] {X Y Z : Matrix n n ℂ},\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n        (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) Z ≠\n      0 →\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.curvaturePrinted X Y Z ≠\n      (1 / 4) •\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n          (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator X Y) Z",
+          "note": "The printed curvature operator differs from ¼ ad_[X,Y] whenever [[X, Y], Z] ≠ 0: Eq. (36) is inconsistent with Eq. (37) (e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator_iSx_iSy",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem commutator_iSx_iSy : QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy =\n  (2 * Complex.I) • QatlibQuantumMachineLearning.Papers.GeodQFM25.pauliZ",
+          "note": "[i σ_x, i σ_y] = 2i σ_z for the su(2) witness (e004)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator_double_iSx_ne",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem commutator_double_iSx_ne : QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n    (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy)\n    QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx ≠\n  0",
+          "note": "[[i σ_x, i σ_y], i σ_x] ≠ 0: the double bracket of the witness is nonzero, so the inconsistency of Eq. (36) with (37) is effective (e004)."
+        }
+      ]
+    },
+    {
+      "id": "e005",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "locator": "§III.A Claim 32, p. 9; Assumption 22, p. 6",
+      "summary": "§III.A Claim 32, p. 9: for X, Y, Z ∈ U_p that satisfy Assumption 22 (X_i = (e^{L(p)})^l L_{X_i} with L_{X_i} skew-Hermitian) one has ⟨(ad_X)Y, Z⟩ = −⟨Y, (ad_X)Z)⟩, i.e. ad_X is skew-symmetric for the metric. This holds when X, Y are themselves skew-Hermitian (the trace form is invariant under the bracket) but not for elements of the form e^L L_X with L_X not commuting with L. Counterexample: L = (π/2) i diag(1, −1, 0, 0), X = e^L i(E₀₁ − E₁₀), Y = e^L i(E₀₁ + E₁₀), Z = e^L i diag(1, 1, −2, 0) (Assumption 22 holds, l = 1) and g = Re Tr(·, ·)/2: ⟨[X, Y], Z⟩ = 2 = ⟨Y, [X, Z]⟩, so ⟨(ad_X)Y, Z⟩ ≠ −⟨Y, (ad_X)Z⟩.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim32_fails",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim32_fails : QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n      (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n        (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.a01)\n        (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.s01))\n      (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.d2) =\n    4 ∧\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n      (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.s01)\n      (QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator\n        (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.a01)\n        (NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n          QatlibQuantumMachineLearning.Papers.GeodQFM25.d2)) =\n    4",
+          "note": "⟨[X, Y], Z⟩ = 2 and ⟨Y, [X, Z]⟩ = 2 for g = Re Tr(·, ·)/2: Claim 32 fails for Assumption-22 elements (e005)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim32_witness_matrices",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim32_witness_matrices : NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.a01 =\n    !![0, -1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] ∧\n  NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.s01 =\n      !![0, -1, 0, 0; 1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] ∧\n    NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) *\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.d2 =\n      Matrix.diagonal ![-1, 1, -2 * Complex.I, 0]",
+          "note": "The Assumption-22 elements X = e^L i(E₀₁ − E₁₀), Y = e^L i(E₀₁ + E₁₀), Z = e^L i diag(1, 1, −2, 0) with L = (π/2) i diag(1, −1, 0, 0) (e005)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim32_witness_brackets",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim32_witness_brackets : QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator !![0, -1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0]\n      !![0, -1, 0, 0; 1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] =\n    !![-2, 0, 0, 0; 0, 2, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0] ∧\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.commutator !![0, -1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0]\n      (Matrix.diagonal ![-1, 1, -2 * Complex.I, 0]) =\n    !![0, -2, 0, 0; 2, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0]",
+          "note": "[X, Y] = diag(−2, 2, 0, 0) and [X, Z] = (−2, 0, 2, 0)-off-diagonal for the witness (e005)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.exp_halfPi_d1",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem exp_halfPi_d1 : NormedSpace.exp ((Real.pi / 2) • QatlibQuantumMachineLearning.Papers.GeodQFM25.d1) =\n  Matrix.diagonal ![Complex.I, -Complex.I, 1, 1]",
+          "note": "exp((π/2) L) = diag(i, −i, 1, 1) for L = (π/2) i diag(1, −1, 0, 0) (e005)."
+        }
+      ]
+    },
+    {
+      "id": "e006",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "locator": "§III.A Eq. (34), p. 9 (and the paragraph preceding it on vector fields); Claim 35, p. 9",
+      "summary": "§III.A Eq. (34), p. 9: for smooth vector fields X, Y ∈ Γ(TU(M)) the Levi-Civita connection is ∇_X Y = ½ (ad_X)Y = ½ [X, Y], and Claim 35 is stated for smooth vector fields. With [X, Y] the Lie bracket of vector fields this is not an affine connection: it is not C^∞-linear in X, since [fX, Y] = f[X, Y] − (Yf) X. Counterexample: on ℝ² with X ≡ (1, 0), Y ≡ (0, 1) and f = p₂, [fX, Y](0, 1) = −(1, 0) while f(0, 1) [X, Y](0, 1) = 0. The identity is valid only when X, Y are elements of the Lie algebra (constant fields); the Leibniz rule in the second entry, [X, fY] = f[X, Y] + (Xf) Y, does hold.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.eq34_notTensorial",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem eq34_notTensorial : QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket (fun q => q.2 • (1, 0)) (fun x => (0, 1)) (0, 1) = (-1, 0) ∧\n  QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket (fun x => (1, 0)) (fun x => (0, 1)) (0, 1) = (0, 0)",
+          "note": "On ℝ² with X ≡ (1, 0), Y ≡ (0, 1), f = p₂: [fX, Y](0, 1) = −(1, 0) while f(0, 1)[X, Y](0, 1) = 0, so ∇_X Y = ½ [X, Y] is not C^∞-linear in X and Eq. (34) does not define an affine connection on Γ(TU(M)) (e006)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket_smul_left",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem lieBracket_smul_left : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : E → ℝ} {X Y : E → E} {df : E →L[ℝ] ℝ}\n  {dX dY : E →L[ℝ] E} {p : E},\n  HasFDerivAt f df p →\n    HasFDerivAt X dX p →\n      HasFDerivAt Y dY p →\n        QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket (fun q => f q • X q) Y p =\n          f p • QatlibQuantumMachineLearning.Papers.GeodQFM25.lieBracket X Y p - df (Y p) • X p",
+          "note": "For smooth vector fields [fX, Y] = f [X, Y] − (Yf) X: the Lie bracket is not C^∞-linear in the first entry (e006)."
+        }
+      ]
+    },
+    {
+      "id": "e007",
+      "claims": [
+        "c005"
+      ],
+      "classification": "counterexample",
+      "locator": "§III.A Claim 35, p. 9",
+      "summary": "§III.A Claim 35, p. 9: for smooth vector fields X, Y, Z ∈ Γ(TU(M)) and ∇_X Y of Eq. (34), 'X g(X, Y) = 0 = g(∇_X Y, Z) + g(Y, ∇_X Z)'. The second equality is the metric compatibility of the bracket connection on the Lie algebra; the first one, that the derivative of g(X, Y) along X vanishes, is not a property of a Levi-Civita connection (Koszul's identity gives X g(Y, Z) = g(∇_X Y, Z) + g(Y, ∇_X Z) for three independent fields) and fails already in dimension one. Counterexample: on U(M) for U(t) = exp((t + t³) L), with the velocity field X = U' and Y = X, g(X, X)(t) = (1 + 3t²)² (for g = Re Tr/2, L = i σ_z) and the derivative along X = U' is d/dt (1 + 3t²)² = 12 t (1 + 3t²), which is 21/2 ≠ 0 at t = 1/2.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.claim35_fails",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem claim35_fails : deriv\n    (fun t =>\n      QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n          (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t)\n          (QatlibQuantumMachineLearning.Papers.GeodQFM25.cubicAngleVel t) /\n        2)\n    (1 / 2) ≠\n  0",
+          "note": "On the one-dimensional U(M) of the cubic-angle map with X = U' and Y = X, the derivative of g(X, X)(t) = (1 + 3t²)² along X is 21/2 ≠ 0 at t = 1/2: X g(X, Y) = 0 of Claim 35 fails (e007)."
+        }
+      ]
+    },
+    {
+      "id": "e008",
+      "claims": [
+        "c006"
+      ],
+      "classification": "counterexample",
+      "locator": "§III Proposition 28 and its proof, p. 8",
+      "summary": "§III Prop. 28, p. 8: for a quantum feature map satisfying Assumption 4 every geodesic on U(M) has the form exp(L(γ(·))) for a geodesic γ on M; the proof begins 'it is clear that any geodesic γ(·) on the data manifold is also a geodesic on U(M)'. A smooth bijection onto its image does not carry geodesics to geodesics: the pullback metric of U(M) is c · (f'(t))² dt² on a one-dimensional domain, whose geodesics are the curves of constant speed c σ'(t)² f'(σ(t))². Counterexample: for M = (−1/2, 1/2), L = i σ_z and f(t) = t + t³ (Assumption 4 holds) the pullback metric is ρ(t) = (1 + 3t²)² dt² up to the constant ⟨L, L⟩, the Euclidean geodesic t ↦ t violates the geodesic equation σ'' + (ρ' ∘ σ)/(2ρ ∘ σ) (σ')² = 0 at t = 1/2, where ρ' = 21/2, and its speed (1 + 3t²)² is not constant.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.prop28_fails",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem prop28_fails : (∀ (t : ℝ), HasDerivAt (fun s => (1 + 3 * s ^ 2) ^ 2) (12 * t * (1 + 3 * t ^ 2)) t) ∧\n  ¬QatlibQuantumMachineLearning.Papers.GeodQFM25.Geodesic1D (fun s => (1 + 3 * s ^ 2) ^ 2)\n      (fun t => 12 * t * (1 + 3 * t ^ 2)) (fun t => t) (fun x => 1) fun x => 0",
+          "note": "For U(t) = exp((t + t³) L) the pullback metric is ρ(t) = (1 + 3t²)² dt² with ρ'(1/2) = 21/2; the image of the Euclidean geodesic t ↦ t violates the geodesic equation at t = 1/2: geodesics of M need not be geodesics of U(M) (e008)."
+        }
+      ]
+    },
+    {
+      "id": "e009",
+      "claims": [
+        "c007"
+      ],
+      "classification": "counterexample",
+      "locator": "§IV.A Eqs. (48)–(49), p. 12",
+      "summary": "§IV.A Eq. (49), p. 12: 'the formula for the volume is of the form Vol(U(M)) = ∫_M ∏_{k=1}^{n'} (Σ_{i=1}^{m_k} C_i^k(x)) dx¹ ∧ … ∧ dx^m', with C_i^k the coefficient functions of the frame expansion (46) of the partials of U. The volume element of the induced metric is √det(g(∂_α U, ∂_β U)) (Eq. (48)), the square root of the Gram determinant of the partials, which for one partial dU = Σ_k (Σ_i C_i^k) E_k with an orthonormal frame E_k is √(Σ_k (Σ_i C_i^k)²), not the product of the coefficient sums. Counterexample: for dU = 3 E₁ + 4 E₂ with the orthonormal frame E₁ = i σ_x, E₂ = i σ_y of su(2) the induced length element is √(3² + 4²) = 5, whereas Eq. (49) gives 3 · 4 = 12.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.GeodQFM25.volume49_fails",
+          "module": "QatlibQuantumMachineLearning.Papers.GeodQFM25.FeatureMapGeometryAudit",
+          "statement": "theorem volume49_fails : √(QatlibQuantumMachineLearning.Papers.GeodQFM25.realTrace\n          (3 • QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx +\n            4 • QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy)\n          (3 • QatlibQuantumMachineLearning.Papers.GeodQFM25.iSx +\n            4 • QatlibQuantumMachineLearning.Papers.GeodQFM25.iSy) /\n        2) =\n    5 ∧\n  3 * 4 = 12",
+          "note": "For dU = 3 E₁ + 4 E₂ with the orthonormal frame E₁ = i σ_x, E₂ = i σ_y the induced length element is √(g(dU, dU)) = 5, while the product of sums of Eq. (49) gives 3 · 4 = 12 (e009)."
+        }
+      ]
+    }
+  ],
+  "notes": "All 16 PDF pages were extracted (layout-preserving and raw); Assumptions 4, 11 and 22, Lemma 13, Props. 14, 20 and 28, Claims 25, 32 and 35 and Eqs. (7)–(10), (15), (18), (27), (34), (36)–(40), (48)–(52) were confirmed with both extraction modes and the witnesses were rechecked numerically in exact arithmetic. c004 (Eq. (27)) and c005 (the bracket connection in its invariant-field setting) are Grade B; c001, c002, c003, c006 and c007 are Grade C. Nine confirmed counterexample errata: e001 (the tangent map of Prop. 14 is not injective for a cubic angle), e002 (the bracket identity behind Eq. (18) and Prop. 20 fails in the noncommutative case), e003 (Claim 25's symmetry of the complex trace form), e004 (Eq. (36) gives ¾ ad, not ¼), e005 (Claim 32 for Assumption-22 elements), e006 (Eq. (34) with vector-field brackets is not an affine connection), e007 (X g(X, Y) = 0 of Claim 35), e008 (Prop. 28) and e009 (the volume element (49)). The harmonic maps of §IV.B, the Ricci and scalar curvature (41)–(43), the Poincaré half-plane example and the computational illustrations carry no formal target."
+}

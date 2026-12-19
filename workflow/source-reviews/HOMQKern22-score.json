@@ -1,0 +1,848 @@
+{
+  "paper_id": "HOMQKern22",
+  "source_sha256": "7e796057cb7e31f316356d117eb68c60384b527ec845e43679509e4ffc74f297",
+  "library_commit": "d43ee82be9868f4dc5e6cc83f9e33b85034efe23",
+  "extraction": {
+    "kind": "original_theory",
+    "contributions": {
+      "§III, pp. 3–4: Eqs. (9), (12)–(14) and (16), the temporal-mode encoding of a feature vector into a single photon and the evaluation of the kernel as |Σ α_n*(x') α_n(x)|²": [
+        "c001"
+      ],
+      "§III, p. 4: Eq. (15), the bunching probability P(2, 0) + P(0, 2) as the overlap |⟨Φ(x', t')|Φ(x, t)⟩|²": [
+        "c002"
+      ],
+      "§III, p. 4: Eq. (17), the normalized coincidence count as 1 − |⟨Φ(x', t')|Φ(x, t)⟩|²": [
+        "c003"
+      ],
+      "§III, pp. 4–5: Eqs. (18)–(19), the beam-splitter transformation of the two-photon input": [
+        "c004"
+      ],
+      "§IV.A, pp. 4–5: Eqs. (20)–(24), the kernel mean embedding, the quantum feature mean and the MMD as 2 CC": [
+        "c005"
+      ],
+      "§IV.A, p. 5: Eqs. (25)–(26), the HOM classifier as half the difference of two MMD values": [
+        "c006"
+      ],
+      "§IV.A, p. 5: Eq. (27), the single-comparison decision boundary calibrated to MMD(P, Q)": [
+        "c007"
+      ],
+      "§II, pp. 2–3: Eqs. (2)–(5), the Gram matrix of kernel entries is positive semi-definite and the kernel of the temporal encoding is the overlap of two encodings": [
+        "c008"
+      ]
+    },
+    "checks": {
+      "c001": {
+        "test": "Read Eqs. (9)–(14) and (16) on pp. 3–4 in both extraction modes. For orthonormal modes {u_n} the overlap of Σ α_n(x') u_n and Σ α_n(x) u_n is Σ_n α_n(x')* α_n(x), so Eq. (16) restates the kernel of Eq. (5), and the encoding (14) is normalized exactly when Σ |α_n|² = 1, the normalization stated after Eq. (13). Eq. (16) prints the modulus without the square (see e006); the Hermite–Gaussian orthogonality of Eqs. (10)–(12) is cited from [45] and taken as a hypothesis. Formalized for a finite orthonormal family with the Dirac inner product; the continuous-time integral and the creation-operator formalism are not formalized.",
+        "errata": []
+      },
+      "c002": {
+        "test": "Read Eq. (15) and the preceding sentence on p. 4 in both extraction modes. Direct computation from the output of Eq. (19): the bunching part in each port has weight 2 + 2|⟨u|v⟩|² and the coincidence part 4 − 4|⟨u|v⟩|² (total 8), so P(2,0) + P(0,2) = (1 + |⟨u|v⟩|²)/2 and P(1,1) = (1 − |⟨u|v⟩|²)/2; orthogonal photons bunch in half of the events against 0 predicted, identical photons give 1 = 1. Rechecked in pure Python for 200 random unit pairs (largest deviation 8·10⁻¹⁶) and for the orthogonal and identical pairs. The right-hand side of Eq. (15) is the visibility 2P(2,0) + 2P(0,2) − 1. The correct probability is formalized; Eq. (15) as a probability identity is refuted.",
+        "errata": [
+          "e001"
+        ]
+      },
+      "c003": {
+        "test": "Read Eq. (17) and the preceding paragraph on p. 4 in both extraction modes. The coincidence probability is (1 − |⟨u|v⟩|²)/2, at most ½, and coincidence and bunching probabilities sum to one, so dividing by the total number of counts leaves it unchanged; orthogonal photons give ½ against 1 predicted, identical photons 0 = 0. The rescaled dip 2·CC = 1 − |⟨u|v⟩|² is what the paper's normalization measures. Rechecked numerically as for c002. The correct probability and the rescaling are formalized; Eq. (17) as a probability identity is refuted.",
+        "errata": [
+          "e002"
+        ]
+      },
+      "c004": {
+        "test": "Read Eqs. (18)–(19) and the sentence after Eq. (19) on pp. 4–5 in both extraction modes. In first quantization the symmetrized input is (|0_u 1_v⟩ + |1_v 0_u⟩)/√2; applying the normalized Hadamard to the ports of both photons gives 1/√8 times eight product terms, which group into the port-0 bunching pair, minus the port-1 bunching pair, and the coincidence difference |1_u 0_v⟩ − |0_u 1_v⟩ + |0_v 1_u⟩ − |1_v 0_u⟩, i.e. Eq. (19) with |2_{u,v}⟩|0⟩ ↔ the bunching pair of port 0 and |0⟩|2_{u,v}⟩ ↔ that of port 1. The output is normalized (weight 8 before the factor 1/√8), the input is normalized, and the relative sign of the coincidence part depends on which input port receives the minus sign. Fully formalized in the first-quantized model.",
+        "errata": []
+      },
+      "c005": {
+        "test": "Read Eqs. (20)–(24) on pp. 4–5 in both extraction modes. For unit means ‖μ_P − μ_Q‖² = 2 − 2 Re⟨μ_P|μ_Q⟩, while 2 CC = 2 − 2|⟨μ_P|μ_Q⟩|²; the two agree exactly when Re⟨μ_P|μ_Q⟩ = |⟨μ_P|μ_Q⟩|² (for real overlap o only at o = 0 and o = 1). Opposite phases give 4 against 0, overlap 3/5 gives 4/5 against 32/25 (rechecked in pure Python); orthogonal means give 2 = 2. The fidelity distance is half the squared Hilbert–Schmidt distance of the rank-one projectors (checked for 100 random pairs). Eq. (23) is the square of Eq. (22) without the real part (e006), and Eq. (21)'s 1/N_P does not normalize the mean (e007; Appendix A normalizes). The corrected identities are formalized; Eq. (24) in general is refuted.",
+        "errata": [
+          "e003",
+          "e006",
+          "e007"
+        ]
+      },
+      "c006": {
+        "test": "Read Eqs. (25)–(26) and the following sentence on p. 5 in both extraction modes. With Eq. (24), MMD(x, Q) = 2(1 − |⟨Φ(x)|μ_Q⟩|²) and MMD(x, P) = 2(1 − |⟨Φ(x)|μ_P⟩|²), so ½(MMD(x, Q) − MMD(x, P)) = |⟨Φ(x)|μ_P⟩|² − |⟨Φ(x)|μ_Q⟩|², the negative of Eq. (26). At x = μ_P with c = |⟨μ_P|μ_Q⟩|² < 1 Eq. (25) gives 1 − c > 0 (class Q by its sign rule) and Eq. (26) gives c − 1 < 0 (class P); rechecked in pure Python for c = 0, 0.25, 0.6. The inconsistency is formalized; one of the two equations has the wrong sign.",
+        "errata": [
+          "e004"
+        ]
+      },
+      "c007": {
+        "test": "Read Eq. (27) and the preceding paragraph on p. 5 in both extraction modes. The calibration MMD(x, Q) = ½ MMD(P, Q) under Eq. (24) gives |⟨Φ(x)|μ_Q⟩|² = (1 + c)/2 with c = |⟨μ_P|μ_Q⟩|², not (1 − c)/2. The unit bisector m of two unit means has fidelity (1 + 2r + c)/(2 + 2r), r = Re⟨μ_P|μ_Q⟩, with each mean, so Eq. (26) gives 0 there; Eq. (27) assigns m to class Q for every r ≥ 0, and its threshold equals the bisector fidelity only for r = 0 and c = 0 (rechecked in pure Python for r = 0, 0.25, 0.5). The corrected threshold and the bisector analysis are formalized; Eq. (27) as the boundary of Eq. (26) is refuted.",
+        "errata": [
+          "e005"
+        ]
+      },
+      "c008": {
+        "test": "Read Eqs. (2)–(5) on pp. 2–3 in both extraction modes. For any complex coefficients c_m, Σ_{m,n} c_m c_n* k(x_m, x_n) = ‖Σ_m c_m Φ(x_m)‖² ≥ 0 with k(x_m, x_n) = ⟨Φ(x_n)|Φ(x_m)⟩ (the conjugate on the second index, as in Eq. (3)), so the Gram matrix of the temporal-mode kernel is positive semi-definite and the Moore–Aronszajn existence of the feature map (cited from [35]) applies. Fully formalized.",
+        "errata": []
+      }
+    }
+  },
+  "dimensions": {
+    "math": {
+      "target": "The temporal-mode kernel and its HOM evaluation: the overlap of two single-photon encodings through orthonormal modes (Eqs. (9), (12)–(14), (16), pp. 3–4; c001) and the positive semi-definiteness of its Gram matrix (Eqs. (3)–(5), pp. 2–3; c008); the bunching and coincidence probabilities behind Eqs. (15) and (17) (p. 4; c002, c003) and the two-photon output of Eq. (19) (pp. 4–5; c004); the MMD of Eqs. (20)–(24) between the class means (pp. 4–5; c005); the classifier of Eqs. (25)–(27) (p. 5; c006, c007).",
+      "boundary": "c001, c004 and c008 are Grade A: for orthonormal modes the overlap is Σ α_n(x')* α_n(x) with unit norm exactly when Σ |α_n|² = 1, the Gram matrix is positive semi-definite, and the balanced beam splitter maps the input of Eq. (18) to the normalized eight-term output of Eq. (19) with coincidence weight 4 − 4|⟨u|v⟩|² and bunching weight 2 + 2|⟨u|v⟩|² in each port. c002 and c003 are Grade C: confirmed errata e001 and e002 refute Eqs. (15) and (17) as statements about the measured probabilities, which are (1 + |⟨u|v⟩|²)/2 and (1 − |⟨u|v⟩|²)/2; they are exact only for identical photons, and Eq. (17) holds for the coincidence rate rescaled by ½. c005 is Grade C: confirmed erratum e003 refutes Eq. (24) except when Re⟨μ_P|μ_Q⟩ = |⟨μ_P|μ_Q⟩|² (exact for orthogonal means), e006 records that Eqs. (22)–(23) mix a norm with its square and drop the real part, and e007 that Eq. (21) needs normalized means (assumed in Appendix A and in all Lean statements). c006 is Grade C: confirmed erratum e004 shows that Eq. (25) is the negative of Eq. (26) under Eq. (24). c007 is Grade C: confirmed erratum e005 shows that the threshold of Eq. (27) is not the boundary of Eq. (26) calibrated to MMD(P, Q), which lies at (1 + |⟨μ_P|μ_Q⟩|²)/2. The model is first-quantized: wavefunctions are functions on two ports times a finite set of internal modes with the Dirac inner product; the Hermite–Gaussian mode functions (Eqs. (10)–(12)), the continuous-mode creation operators (Eqs. (6)–(8), (14)) and the Fock-state normalization of |2_{u,v}⟩ for non-orthogonal u, v are not formalized.",
+      "claims": {
+        "c001": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_mode_expansion": {
+              "coverage": "full",
+              "note": "Eq. (16): for an orthonormal family {u_n} the overlap of Σ α_n(x') u_n and Σ α_n(x) u_n is Σ_n α_n(x')* α_n(x)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_mode_expansion_self": {
+              "coverage": "full",
+              "note": "The encoding of Eq. (14) has unit norm exactly when Σ_n |α_n|² = 1, the normalization of Eq. (13)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_conj": {
+              "coverage": "partial_support",
+              "note": "Conjugate symmetry of the kernel: k(x, x') = k(x', x)*."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_add_left": {
+              "coverage": "partial_support",
+              "note": "Additivity of the kernel overlap in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_add_right": {
+              "coverage": "partial_support",
+              "note": "Additivity of the kernel overlap in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_sub_left": {
+              "coverage": "partial_support",
+              "note": "Subtractivity in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_sub_right": {
+              "coverage": "partial_support",
+              "note": "Subtractivity in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_smul_left": {
+              "coverage": "partial_support",
+              "note": "Conjugate homogeneity in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_smul_right": {
+              "coverage": "partial_support",
+              "note": "Homogeneity in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_smul_smul_real": {
+              "coverage": "partial_support",
+              "note": "A common real factor rescales the overlap by its square."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_sum_left": {
+              "coverage": "partial_support",
+              "note": "The overlap of a finite superposition is the sum of the overlaps."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_sum_right": {
+              "coverage": "partial_support",
+              "note": "The overlap with a finite superposition is the sum of the overlaps."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_add_self": {
+              "coverage": "partial_support",
+              "note": "‖f + g‖² = ‖f‖² + ‖g‖² + 2 Re⟨f|g⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_sub_self": {
+              "coverage": "partial_support",
+              "note": "‖f − g‖² = ‖f‖² + ‖g‖² − 2 Re⟨f|g⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_neg_left": {
+              "coverage": "partial_support",
+              "note": "Sign change of the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_neg_right": {
+              "coverage": "partial_support",
+              "note": "Sign change of the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_neg_self": {
+              "coverage": "partial_support",
+              "note": "‖−f‖ = ‖f‖."
+            }
+          }
+        },
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchRate_eq": {
+              "coverage": "full",
+              "note": "The total bunching probability of Eq. (19) is (1 + |⟨u|v⟩|²)/2 for unit u, v: the corrected Eq. (15)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_zero": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 0 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_one": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 1 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.normSq_ip_helpers": {
+              "coverage": "partial_support",
+              "note": "|⟨u|v⟩|² = ⟨u|v⟩⟨v|u⟩: the overlap of the two wave functions."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincRate_eq": {
+              "coverage": "full",
+              "note": "The raw coincidence probability of Eq. (19) is (1 − |⟨u|v⟩|²)/2 for unit u, v: the corrected Eq. (17)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincProb": {
+              "coverage": "full",
+              "note": "The coincidence sector of the output carries the weight (1 − |⟨u|v⟩|²)/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincRate_le_half": {
+              "coverage": "full",
+              "note": "The coincidence probability never exceeds ½, the rate of distinguishable photons."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.normSq_ip_helpers": {
+              "coverage": "partial_support",
+              "note": "|⟨u|v⟩|² = ⟨u|v⟩⟨v|u⟩: the overlap of the two wave functions."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_add_left": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are additive in the first factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_add_right": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are additive in the second factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_sub_left": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are subtractive in the first factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_sub_right": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are subtractive in the second factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hsign_zero_left": {
+              "coverage": "partial_support",
+              "note": "Hadamard sign of column 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hsign_one_left": {
+              "coverage": "partial_support",
+              "note": "Hadamard sign of column 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hbs_atPort_zero": {
+              "coverage": "full",
+              "note": "A photon entering port 0 leaves symmetrically over both output ports: the beam-splitter action behind Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hbs_atPort_one": {
+              "coverage": "full",
+              "note": "A photon entering port 1 acquires a minus sign on output port 1: the beam-splitter action behind Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.sum_hsign": {
+              "coverage": "partial_support",
+              "note": "The one-photon beam-splitter action is the Hadamard transform of the ports."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_tp": {
+              "coverage": "full",
+              "note": "The two-photon beam splitter B ⊗ B acts on a product wavefunction photon by photon."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_add": {
+              "coverage": "partial_support",
+              "note": "B ⊗ B is additive on two-photon wavefunctions."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_smul": {
+              "coverage": "partial_support",
+              "note": "B ⊗ B is homogeneous on two-photon wavefunctions."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_homInput": {
+              "coverage": "full",
+              "note": "Eq. (19): B ⊗ B maps the input |1_u⟩|1_v⟩ + |1_v⟩|1_u⟩ to the Hadamard image of both photons."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homOutput_eq": {
+              "coverage": "full",
+              "note": "Eq. (19) with the overall factor 1/√8 that normalizes the output state."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_add": {
+              "coverage": "partial_support",
+              "note": "The coincidence projection is additive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_sub": {
+              "coverage": "partial_support",
+              "note": "The coincidence projection is subtractive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_smul": {
+              "coverage": "partial_support",
+              "note": "The coincidence projection is homogeneous."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_add": {
+              "coverage": "partial_support",
+              "note": "The bunching projection of a port is additive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_sub": {
+              "coverage": "partial_support",
+              "note": "The bunching projection of a port is subtractive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_smul": {
+              "coverage": "partial_support",
+              "note": "The bunching projection of a port is homogeneous."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_tp_self": {
+              "coverage": "partial_support",
+              "note": "Two photons in the same port never contribute to the coincidence sector."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_tp_ne": {
+              "coverage": "partial_support",
+              "note": "Two photons in different ports contribute to the coincidence sector."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_tp_self": {
+              "coverage": "partial_support",
+              "note": "Two photons in port p contribute to the bunching sector of p."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_tp_left_ne": {
+              "coverage": "partial_support",
+              "note": "A product state whose first photon is outside port r does not bunch in r."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_tp_right_ne": {
+              "coverage": "partial_support",
+              "note": "A product state whose second photon is outside port r does not bunch in r."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_add_bunch": {
+              "coverage": "full",
+              "note": "The coincidence sector and the two bunching sectors partition the output: the probabilities behind Eqs. (15) and (17) sum to one."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homRaw_expand": {
+              "coverage": "full",
+              "note": "The eight-term expansion of the output of Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_homRaw": {
+              "coverage": "full",
+              "note": "The coincidence part of Eq. (19) is |1_u⟩|1_v⟩ − |1_v⟩|1_u⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_zero_homRaw": {
+              "coverage": "full",
+              "note": "The port-0 bunching part of Eq. (19) is |2_{u,v}⟩|0⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_one_homRaw": {
+              "coverage": "full",
+              "note": "The port-1 bunching part of Eq. (19) is −|0⟩|2_{u,v}⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homRaw_decomp": {
+              "coverage": "full",
+              "note": "Decomposition of the output of Eq. (19) into its coincidence and bunching parts."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.port_zero_ne_one": {
+              "coverage": "partial_support",
+              "note": "The two output ports are distinct."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.port_one_ne_zero": {
+              "coverage": "partial_support",
+              "note": "The two output ports are distinct."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_atPort_self": {
+              "coverage": "partial_support",
+              "note": "Modes in the same port overlap through their internal wavefunctions."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_atPort_ne": {
+              "coverage": "partial_support",
+              "note": "Modes in different ports are orthogonal."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_atPort": {
+              "coverage": "partial_support",
+              "note": "Inner product of two port modes: the port overlap structure of the one-photon space."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.sqrt_eight": {
+              "coverage": "partial_support",
+              "note": "√8 = 2√2: the normalization of Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.one_div_sqrt_mul_self": {
+              "coverage": "partial_support",
+              "note": "(1/√s)² = 1/s: the normalization factors."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_tp": {
+              "coverage": "partial_support",
+              "note": "The inner product of product wavefunctions factorizes."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_add_left": {
+              "coverage": "partial_support",
+              "note": "Additivity of the two-photon inner product in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_add_right": {
+              "coverage": "partial_support",
+              "note": "Additivity of the two-photon inner product in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_sub_left": {
+              "coverage": "partial_support",
+              "note": "Subtractivity of the two-photon inner product in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_sub_right": {
+              "coverage": "partial_support",
+              "note": "Subtractivity of the two-photon inner product in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_smul_left": {
+              "coverage": "partial_support",
+              "note": "Conjugate homogeneity of the two-photon inner product."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_smul_right": {
+              "coverage": "partial_support",
+              "note": "Homogeneity of the two-photon inner product."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_smul_smul_real": {
+              "coverage": "partial_support",
+              "note": "A common real factor rescales the two-photon inner product by its square."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_neg_neg": {
+              "coverage": "partial_support",
+              "note": "⟨−W|−W⟩ = ⟨W|W⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_self_normSq": {
+              "coverage": "partial_support",
+              "note": "⟨W|W⟩ is the sum of the squared magnitudes of the wavefunction."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_self_re": {
+              "coverage": "partial_support",
+              "note": "The real part of ⟨W|W⟩ is a sum of squared magnitudes."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_self_re_nonneg": {
+              "coverage": "partial_support",
+              "note": "⟨W|W⟩ is nonnegative."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homInput_norm": {
+              "coverage": "full",
+              "note": "The input |1_u⟩|1_v⟩ + |1_v⟩|1_u⟩ of Eq. (18) is normalized for unit u, v."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincRaw_norm": {
+              "coverage": "full",
+              "note": "The coincidence part of Eq. (19) has weight 4 − 4|⟨u|v⟩|²."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_norm": {
+              "coverage": "full",
+              "note": "The bunching part of Eq. (19) in either port has weight 2 + 2|⟨u|v⟩|²."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homRaw_norm": {
+              "coverage": "full",
+              "note": "The eight-term output of Eq. (19) has weight 8."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homOutput_norm": {
+              "coverage": "full",
+              "note": "The output state of Eq. (19) is normalized."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_zero": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 0 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_one": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 1 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincProb": {
+              "coverage": "full",
+              "note": "The coincidence sector of the output carries the weight (1 − |⟨u|v⟩|²)/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homProb_total": {
+              "coverage": "full",
+              "note": "The coincidence and bunching probabilities of Eq. (19) sum to one."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homProb_nonneg": {
+              "coverage": "partial_support",
+              "note": "Both probabilities are nonnegative."
+            }
+          }
+        },
+        "c005": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.mmd_sq_unit": {
+              "coverage": "full",
+              "note": "Eq. (23) for unit means and with the real part: ‖μ_P − μ_Q‖² = 2 − 2 Re⟨μ_P|μ_Q⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.mmd_orthogonal": {
+              "coverage": "full",
+              "note": "Eq. (24) holds for orthogonal means: the squared distance is 2 = 2(1 − |⟨μ_P|μ_Q⟩|²)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.projector_distance": {
+              "coverage": "full",
+              "note": "The fidelity distance 1 − |⟨u|v⟩|² is half the squared Hilbert–Schmidt distance of the projectors |u⟩⟨u| and |v⟩⟨v|."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.frob_proj_proj": {
+              "coverage": "full",
+              "note": "⟨P_u|P_v⟩_HS = |⟨u|v⟩|² for rank-one projectors."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.frob_sub_self": {
+              "coverage": "partial_support",
+              "note": "Expansion of the squared Hilbert–Schmidt distance of two operators."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.conj_ip": {
+              "coverage": "partial_support",
+              "note": "The conjugate overlap is Σ u_j v_j*."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.conj_add_real": {
+              "coverage": "partial_support",
+              "note": "z + z* = 2 Re z."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_add_self_unit": {
+              "coverage": "partial_support",
+              "note": "‖μ_P + μ_Q‖² = 2 + 2 Re⟨μ_P|μ_Q⟩ for unit means."
+            }
+          }
+        },
+        "c006": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.eq25_eq_neg_eq26": {
+              "coverage": "restricted",
+              "note": "Under Eq. (24) the half difference of Eq. (25) evaluates to f_P − f_Q, the negative of Eq. (26)."
+            }
+          }
+        },
+        "c007": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.half_mmd_threshold": {
+              "coverage": "restricted",
+              "note": "The calibration MMD(x, Q) = MMD(P, Q)/2 puts the boundary at f_Q = (1 + c)/2 with c = |⟨μ_P|μ_Q⟩|², not at the (1 − c)/2 of Eq. (27)."
+            }
+          }
+        },
+        "c008": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.gram_quad": {
+              "coverage": "full",
+              "note": "Eq. (3): the quadratic form of the Gram matrix of overlaps is ‖Σ c_m Φ(x_m)‖²."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.gram_posSemidef": {
+              "coverage": "full",
+              "note": "Eq. (3): the Gram matrix of kernel entries of the temporal encoding is positive semi-definite."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_self_normSq": {
+              "coverage": "partial_support",
+              "note": "⟨f|f⟩ is the sum of the squared magnitudes."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_self_re": {
+              "coverage": "partial_support",
+              "note": "The real part of ⟨f|f⟩ is a sum of squares."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_self_re_nonneg": {
+              "coverage": "partial_support",
+              "note": "⟨f|f⟩ is nonnegative."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.re_sum_ofReal": {
+              "coverage": "partial_support",
+              "note": "The real part of a sum of real numbers is the sum."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.cast_sum_real": {
+              "coverage": "partial_support",
+              "note": "The cast of a sum of real numbers is the sum of the casts."
+            }
+          }
+        }
+      }
+    },
+    "asymptotic": {
+      "reason": "The paper proves no asymptotic statement: Eqs. (15)–(27) are finite algebraic identities for two photons, two class means and one data point, the SGD update of Eq. (28) is a heuristic without a convergence claim, and the note that orthogonal encoding 'could be measured with very few single photon measurements' (after Eq. (27)) gives no bound.",
+      "claims": {}
+    },
+    "circuit": {
+      "target": "The photonic two-photon interferometer: the bunching and coincidence detection probabilities after a 50:50 beam splitter (Eqs. (15) and (17), p. 4; c002, c003) and the beam-splitter transformation of the input |1_{Φ'}⟩|1_Φ⟩ into the state of Eq. (19) (pp. 4–5; c004).",
+      "boundary": "c004 is Grade A: the balanced beam splitter acts on each photon through the Hadamard matrix on the ports, the input of Eq. (18) is normalized, the output is the normalized eight-term state of Eq. (19) = 1/√8 times the Hadamard image of both photons, decomposed as |2_{u,v}⟩|0⟩ − |0⟩|2_{u,v}⟩ + |1_u⟩|1_v⟩ − |1_v⟩|1_u⟩ with coincidence and bunching parts whose weights are 4 − 4|⟨u|v⟩|² and 2 + 2|⟨u|v⟩|²; the sign convention (which input port receives the minus sign) fixes the relative sign of the coincidence part. c002 and c003 are Grade C: confirmed errata e001 and e002 show that the detection probabilities are (1 + |⟨u|v⟩|²)/2 and (1 − |⟨u|v⟩|²)/2, not the right-hand sides of Eqs. (15) and (17); the corrected probabilities are proved. Photon loss, detector efficiency, the time delay dt of Fig. 2 and the Hermite–Gaussian mode shapes are not formalized.",
+      "claims": {
+        "c002": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchRate_eq": {
+              "coverage": "full",
+              "note": "The total bunching probability of Eq. (19) is (1 + |⟨u|v⟩|²)/2 for unit u, v: the corrected Eq. (15)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_zero": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 0 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_one": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 1 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.normSq_ip_helpers": {
+              "coverage": "partial_support",
+              "note": "|⟨u|v⟩|² = ⟨u|v⟩⟨v|u⟩: the overlap of the two wave functions."
+            }
+          }
+        },
+        "c003": {
+          "core": true,
+          "extent": "restricted",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincRate_eq": {
+              "coverage": "full",
+              "note": "The raw coincidence probability of Eq. (19) is (1 − |⟨u|v⟩|²)/2 for unit u, v: the corrected Eq. (17)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincProb": {
+              "coverage": "full",
+              "note": "The coincidence sector of the output carries the weight (1 − |⟨u|v⟩|²)/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincRate_le_half": {
+              "coverage": "full",
+              "note": "The coincidence probability never exceeds ½, the rate of distinguishable photons."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.normSq_ip_helpers": {
+              "coverage": "partial_support",
+              "note": "|⟨u|v⟩|² = ⟨u|v⟩⟨v|u⟩: the overlap of the two wave functions."
+            }
+          }
+        },
+        "c004": {
+          "core": true,
+          "extent": "full",
+          "evidence": {
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_add_left": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are additive in the first factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_add_right": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are additive in the second factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_sub_left": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are subtractive in the first factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.tp_sub_right": {
+              "coverage": "partial_support",
+              "note": "Product wavefunctions are subtractive in the second factor."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hsign_zero_left": {
+              "coverage": "partial_support",
+              "note": "Hadamard sign of column 0."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hsign_one_left": {
+              "coverage": "partial_support",
+              "note": "Hadamard sign of column 1."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hbs_atPort_zero": {
+              "coverage": "full",
+              "note": "A photon entering port 0 leaves symmetrically over both output ports: the beam-splitter action behind Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.hbs_atPort_one": {
+              "coverage": "full",
+              "note": "A photon entering port 1 acquires a minus sign on output port 1: the beam-splitter action behind Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.sum_hsign": {
+              "coverage": "partial_support",
+              "note": "The one-photon beam-splitter action is the Hadamard transform of the ports."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_tp": {
+              "coverage": "full",
+              "note": "The two-photon beam splitter B ⊗ B acts on a product wavefunction photon by photon."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_add": {
+              "coverage": "partial_support",
+              "note": "B ⊗ B is additive on two-photon wavefunctions."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_smul": {
+              "coverage": "partial_support",
+              "note": "B ⊗ B is homogeneous on two-photon wavefunctions."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bsTwo_homInput": {
+              "coverage": "full",
+              "note": "Eq. (19): B ⊗ B maps the input |1_u⟩|1_v⟩ + |1_v⟩|1_u⟩ to the Hadamard image of both photons."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homOutput_eq": {
+              "coverage": "full",
+              "note": "Eq. (19) with the overall factor 1/√8 that normalizes the output state."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_add": {
+              "coverage": "partial_support",
+              "note": "The coincidence projection is additive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_sub": {
+              "coverage": "partial_support",
+              "note": "The coincidence projection is subtractive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_smul": {
+              "coverage": "partial_support",
+              "note": "The coincidence projection is homogeneous."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_add": {
+              "coverage": "partial_support",
+              "note": "The bunching projection of a port is additive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_sub": {
+              "coverage": "partial_support",
+              "note": "The bunching projection of a port is subtractive."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_smul": {
+              "coverage": "partial_support",
+              "note": "The bunching projection of a port is homogeneous."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_tp_self": {
+              "coverage": "partial_support",
+              "note": "Two photons in the same port never contribute to the coincidence sector."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_tp_ne": {
+              "coverage": "partial_support",
+              "note": "Two photons in different ports contribute to the coincidence sector."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_tp_self": {
+              "coverage": "partial_support",
+              "note": "Two photons in port p contribute to the bunching sector of p."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_tp_left_ne": {
+              "coverage": "partial_support",
+              "note": "A product state whose first photon is outside port r does not bunch in r."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_tp_right_ne": {
+              "coverage": "partial_support",
+              "note": "A product state whose second photon is outside port r does not bunch in r."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_add_bunch": {
+              "coverage": "full",
+              "note": "The coincidence sector and the two bunching sectors partition the output: the probabilities behind Eqs. (15) and (17) sum to one."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homRaw_expand": {
+              "coverage": "full",
+              "note": "The eight-term expansion of the output of Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coinc_homRaw": {
+              "coverage": "full",
+              "note": "The coincidence part of Eq. (19) is |1_u⟩|1_v⟩ − |1_v⟩|1_u⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_zero_homRaw": {
+              "coverage": "full",
+              "note": "The port-0 bunching part of Eq. (19) is |2_{u,v}⟩|0⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_one_homRaw": {
+              "coverage": "full",
+              "note": "The port-1 bunching part of Eq. (19) is −|0⟩|2_{u,v}⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homRaw_decomp": {
+              "coverage": "full",
+              "note": "Decomposition of the output of Eq. (19) into its coincidence and bunching parts."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.port_zero_ne_one": {
+              "coverage": "partial_support",
+              "note": "The two output ports are distinct."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.port_one_ne_zero": {
+              "coverage": "partial_support",
+              "note": "The two output ports are distinct."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_atPort_self": {
+              "coverage": "partial_support",
+              "note": "Modes in the same port overlap through their internal wavefunctions."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_atPort_ne": {
+              "coverage": "partial_support",
+              "note": "Modes in different ports are orthogonal."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip_atPort": {
+              "coverage": "partial_support",
+              "note": "Inner product of two port modes: the port overlap structure of the one-photon space."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.sqrt_eight": {
+              "coverage": "partial_support",
+              "note": "√8 = 2√2: the normalization of Eq. (19)."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.one_div_sqrt_mul_self": {
+              "coverage": "partial_support",
+              "note": "(1/√s)² = 1/s: the normalization factors."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_tp": {
+              "coverage": "partial_support",
+              "note": "The inner product of product wavefunctions factorizes."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_add_left": {
+              "coverage": "partial_support",
+              "note": "Additivity of the two-photon inner product in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_add_right": {
+              "coverage": "partial_support",
+              "note": "Additivity of the two-photon inner product in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_sub_left": {
+              "coverage": "partial_support",
+              "note": "Subtractivity of the two-photon inner product in the first argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_sub_right": {
+              "coverage": "partial_support",
+              "note": "Subtractivity of the two-photon inner product in the second argument."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_smul_left": {
+              "coverage": "partial_support",
+              "note": "Conjugate homogeneity of the two-photon inner product."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_smul_right": {
+              "coverage": "partial_support",
+              "note": "Homogeneity of the two-photon inner product."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_smul_smul_real": {
+              "coverage": "partial_support",
+              "note": "A common real factor rescales the two-photon inner product by its square."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_neg_neg": {
+              "coverage": "partial_support",
+              "note": "⟨−W|−W⟩ = ⟨W|W⟩."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_self_normSq": {
+              "coverage": "partial_support",
+              "note": "⟨W|W⟩ is the sum of the squared magnitudes of the wavefunction."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_self_re": {
+              "coverage": "partial_support",
+              "note": "The real part of ⟨W|W⟩ is a sum of squared magnitudes."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.ip2_self_re_nonneg": {
+              "coverage": "partial_support",
+              "note": "⟨W|W⟩ is nonnegative."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homInput_norm": {
+              "coverage": "full",
+              "note": "The input |1_u⟩|1_v⟩ + |1_v⟩|1_u⟩ of Eq. (18) is normalized for unit u, v."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincRaw_norm": {
+              "coverage": "full",
+              "note": "The coincidence part of Eq. (19) has weight 4 − 4|⟨u|v⟩|²."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunch_norm": {
+              "coverage": "full",
+              "note": "The bunching part of Eq. (19) in either port has weight 2 + 2|⟨u|v⟩|²."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homRaw_norm": {
+              "coverage": "full",
+              "note": "The eight-term output of Eq. (19) has weight 8."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homOutput_norm": {
+              "coverage": "full",
+              "note": "The output state of Eq. (19) is normalized."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_zero": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 0 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.bunchProb_one": {
+              "coverage": "full",
+              "note": "The probability that both photons leave through port 1 is (1 + |⟨u|v⟩|²)/4."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.coincProb": {
+              "coverage": "full",
+              "note": "The coincidence sector of the output carries the weight (1 − |⟨u|v⟩|²)/2."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homProb_total": {
+              "coverage": "full",
+              "note": "The coincidence and bunching probabilities of Eq. (19) sum to one."
+            },
+            "QatlibQuantumMachineLearning.Papers.HOMQKern22.homProb_nonneg": {
+              "coverage": "partial_support",
+              "note": "Both probabilities are nonnegative."
+            }
+          }
+        }
+      }
+    },
+    "resource": {
+      "reason": "The paper states no resource bound: the photon-count remark after Eq. (27) is qualitative, the simulation of Appendix A reports hyper-parameters (learning rates, noise, 1000 iterations) and Fig. 5 plots the training curve without a cost or sample-complexity statement.",
+      "claims": {}
+    }
+  }
+}

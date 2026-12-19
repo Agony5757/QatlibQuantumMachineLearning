@@ -1,0 +1,386 @@
+{
+  "track": "D01",
+  "arxiv_id": "2507.03689v4",
+  "source": {
+    "kind": "paper",
+    "url": "https://arxiv.org/pdf/2507.03689v4",
+    "version": "v4",
+    "sha256": "244cd8266c1720aed2cba982ad592ea0d4a97bf6af7f3766ad37431b673f0c7b"
+  },
+  "core_targets": [
+    {
+      "id": "c001",
+      "locator": "§II.A, p. 3: Eq. (5) and the sentence before it",
+      "statement": "Iterating the C-then-P layers of the CPMap reduces the number of active qubits by approximately half at each layer (n ↦ n/2), which lets n qubits encode roughly 2n features. More precisely, the maximum number of features that can be encoded on n qubits follows the meta-Fibonacci sequence with parameter s = 0, a(N) = a(N − a(N − 1)) + a(N − 1 − a(N − 2)) (Eq. (5)), with a(1) = a(2) = 1.",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_not_capacity",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_not_capacity : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 8 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 8 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp 8",
+          "note": "a₈ = 4 for every sequence satisfying Eq. (5), whereas eight qubits encode fifteen features (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_not_qubits",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_not_qubits : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 16 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 16 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 16 ∧\n          a 6 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 6 ∧\n            a 2 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 2",
+          "note": "Eq. (5) gives a₁₆ = 8, a₆ = 4 and a₂ = 1, whereas sixteen, six and two features need nine, three and two qubits (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_never_qubitsFor",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_never_qubitsFor : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        ¬∀ (F : ℕ), 1 ≤ F → a F = QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor F",
+          "note": "No sequence satisfying Eq. (5) for all N ≥ 3 equals the qubit requirement of the CPMap on all feature counts (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_table_ne_qubits",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_table_ne_qubits : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 30 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 16 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 16 ∧\n          a 21 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 21 ∧\n            a 22 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 22 ∧\n              a 30 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 30",
+          "note": "The Table V counts 12, 12, 16 for 21, 22, 30 features equal a₂₁, a₂₂, a₃₀ but ten, eleven and fifteen qubits suffice, and its 9 for 16 features contradicts a₁₆ = 8 (e001)."
+        }
+      ],
+      "gap": "c001 Grade C: confirmed erratum e001 refutes Eq. (5) — every sequence satisfying the recurrence has a₂ = 1, a₆ = a₈ = 4, a₁₆ = 8, a₂₁ = a₂₂ = 12, a₃₀ = 16 against the capacities of 2, 8, 9, 10, 11, 15 qubits, and no such sequence equals the qubit requirement on all feature counts; the correct capacity is formalized under c005."
+    },
+    {
+      "id": "c002",
+      "locator": "§II.A, pp. 4–5: Eqs. (8)–(11), Fig. 1(a) and Fig. 3",
+      "statement": "At each layer ℓ a subset S_ℓ of active qubits encodes a batch of features x_ℓ via U_Z(x_ℓ); S_0 is all of the qubits and each subsequent S_ℓ is half of the previous one. The even and odd pairings E_ℓ^(0), E_ℓ^(1) of S_ℓ, chosen as nearest neighbours in Fig. 1(a), define C[E] = ∏_{{i,j}∈E} C_{i,j} and P[E] = ∏_{{i,j}∈E} P_{i,j} over disjoint pairs of fixed two-qubit unitaries (Eq. (8)); the layer acts as L_ℓ(x) = P[E_ℓ^(1)] C[E_ℓ^(1)] C[E_ℓ^(0)] D_{S_ℓ}(x_{B_ℓ}) H_{S_ℓ} (Eq. (9)), the feature map is U_CP(x) = L_L(x) ⋯ L_1(x) with |ψ_CP(x)⟩ = U_CP(x)|0⟩^{⊗n} (Eq. (10)), and the fidelity quantum kernel is K_CP(x, x') = |⟨ψ_CP(x)|ψ_CP(x')⟩|² (Eq. (11)).",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.pairs_card",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem pairs_card : ∀ {w : ℕ},\n  1 ≤ w →\n    (QatlibQuantumMachineLearning.Papers.ResEffQK25.evenPairs w ∪\n          QatlibQuantumMachineLearning.Papers.ResEffQK25.oddPairs w).card =\n      w - 1",
+          "note": "The two sweeps of a path of w qubits touch w − 1 distinct pairs; the open path has no wrap-around pair."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.evenPairs_matching",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem evenPairs_matching : ∀ (w : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.IsMatching (QatlibQuantumMachineLearning.Papers.ResEffQK25.evenPairs w)",
+          "note": "The even sweep is a matching: its two-qubit gates act on disjoint pairs, as Eq. (8) requires."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.oddPairs_matching",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem oddPairs_matching : ∀ (w : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.IsMatching (QatlibQuantumMachineLearning.Papers.ResEffQK25.oddPairs w)",
+          "note": "The odd sweep is a matching."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.disjoint_pairs_commute",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem disjoint_pairs_commute : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] [inst_2 : Fintype β]\n  [inst_3 : DecidableEq β] (U : Matrix α α ℂ) (V : Matrix β β ℂ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.tensorLeft U *\n      QatlibQuantumMachineLearning.Papers.ResEffQK25.tensorRight V =\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.tensorRight V *\n      QatlibQuantumMachineLearning.Papers.ResEffQK25.tensorLeft U",
+          "note": "Unitaries acting on disjoint tensor factors commute, so the products C[E] and P[E] of Eq. (8) do not depend on the order of the pairs."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c003",
+      "locator": "§II.A, p. 5: Eq. (12) and the sentence before it; Fig. 3, p. 4",
+      "statement": "With C costing three CNOT gates (Fig. 3) and P two, and with C applied to all active pairs and P to half as many pairs inside each layer, the per-layer CNOT cost at active width |S_ℓ| = n/2^ℓ is CNOT_ℓ = 3·n/2^ℓ + 2·n/2^{ℓ+1} = 4n/2^ℓ (Eq. (12)).",
+      "status": "partial",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerPath_le : ∀ (w : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath w ≤\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper w",
+          "note": "On the nearest-neighbour path the per-layer cost 3(w − 1) + 2⌊w/2⌋ is at most the 4w of Eq. (12), strictly less for every nonempty layer."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing_le",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerRing_le : ∀ (w : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing w ≤\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper w",
+          "note": "With periodic boundaries the per-layer cost is at most 4w."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing_eq_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerRing_eq_iff : ∀ (w : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing w =\n      QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper w ↔\n    w % 2 = 0",
+          "note": "With periodic boundaries the cost of Eq. (12) equals the count of the periodic circuit exactly for even active widths."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp_paper",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem costUp_paper : ∀ (n : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper n =\n    4 * QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp n",
+          "note": "Eq. (15) for the formula of Eq. (12): the total cost is four times the feature capacity."
+        }
+      ],
+      "gap": "c003 Grade C: confirmed erratum e002 shows that Eq. (12) counts w C gates on a nearest-neighbour path of w − 1 pairs (overcharge 3 + w mod 2 per nonempty layer, four CNOTs for a gateless width-one layer, 60 against 47 CNOTs on eight qubits, 56 with periodic boundaries); the formula is proved as an upper bound only."
+    },
+    {
+      "id": "c004",
+      "locator": "§II.A, p. 5: Eqs. (13)–(15); p. 6: the limit L → ∞",
+      "statement": "Summing L full layers gives CNOT_{≤L} = Σ_{ℓ=0}^{L−1} 4n/2^ℓ = 8n(1 − 2^{−L}) (Eq. (13)); the number of features encoded after L layers is F_L = Σ_{ℓ=0}^{L−1} n/2^ℓ = 2n(1 − 2^{−L}) (Eq. (14)), so the CNOT count can be written as CNOT_{≤L} = 4F_L (Eq. (15)); in the limit L → ∞ (i.e. F → 2n), CNOT_total → 8n = 4F.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq13",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq13 : ∀ (n : ℝ) (L : ℕ), ∑ ℓ ∈ Finset.range L, 4 * n / 2 ^ ℓ = 8 * n * (1 - (1 / 2) ^ L)",
+          "note": "Eq. (13): Σ_{ℓ<L} 4n/2^ℓ = 8n(1 − 2^{−L})."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq14",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq14 : ∀ (n : ℝ) (L : ℕ), ∑ ℓ ∈ Finset.range L, n / 2 ^ ℓ = 2 * n * (1 - (1 / 2) ^ L)",
+          "note": "Eq. (14): F_L = Σ_{ℓ<L} n/2^ℓ = 2n(1 − 2^{−L})."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq15",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq15 : ∀ (n : ℝ) (L : ℕ), ∑ ℓ ∈ Finset.range L, 4 * n / 2 ^ ℓ = 4 * ∑ ℓ ∈ Finset.range L, n / 2 ^ ℓ",
+          "note": "Eq. (15): CNOT_{≤L} = 4F_L."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq_limit",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq_limit : ∀ (n : ℝ), Filter.Tendsto (fun L => ∑ ℓ ∈ Finset.range L, 4 * n / 2 ^ ℓ) Filter.atTop (nhds (8 * n))",
+          "note": "In the limit L → ∞ the cost of Eq. (13) tends to 8n."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp_le_four_capUp",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem costUp_le_four_capUp : ∀ (f : ℕ → ℕ),\n  (∀ (w : ℕ), f w ≤ 4 * w) →\n    ∀ (n : ℕ),\n      QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp f n ≤\n        4 * QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp n",
+          "note": "The corrected statement of Eqs. (13)–(15): any per-layer cost bounded by 4w gives a total cost of at most four times the number of encoded features."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c005",
+      "locator": "§II.A, p. 3 (n ↦ n/2, roughly 2n features); p. 5: the 8-qubit example; Fig. 1(a), p. 4; Appendix C, Table V, p. 19",
+      "statement": "Halving the active set at each layer lets n qubits encode roughly 2n features, with F → 2n as the number of layers grows. An 8-qubit CPMap encodes F = 15 features, with active sets reduced as |S_1| = 8, |S_2| = 4, |S_3| = 2, |S_4| = 1 (Fig. 1(a): each layer applies the even/odd C sweeps and a selective P and passes the retained wires forward). Table V uses 9 qubits for 16 features and 12, 12 and 16 qubits for 21, 22 and 30 features.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp_eight",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem capUp_eight : QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp 8 = 15",
+          "note": "Eight qubits encode fifteen features: the instance of p. 5 and Fig. 1(a)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.widthListUp_eight",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem widthListUp_eight : QatlibQuantumMachineLearning.Papers.ResEffQK25.widthListUp 8 = [8, 4, 2, 1]",
+          "note": "The active sets of the 8-qubit instance are 8, 4, 2, 1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp_two_pow",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem capUp_two_pow : ∀ (k : ℕ), QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp (2 ^ k) = 2 ^ (k + 1) - 1",
+          "note": "2^k qubits encode 2^(k+1) − 1 features: the exact form of 'roughly 2n'."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor_two_pow_sub_one",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem qubitsFor_two_pow_sub_one : ∀ (k : ℕ), QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor (2 ^ (k + 1) - 1) = 2 ^ k",
+          "note": "2^(k+1) − 1 features need exactly 2^k qubits; no smaller register suffices."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor_sixteen",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem qubitsFor_sixteen : QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 16 = 9",
+          "note": "Sixteen features need nine qubits, the count of Table V."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c006",
+      "locator": "§II.A.1, p. 6: Resource Complexity; Fig. 2, p. 5",
+      "statement": "Encoding a data point with F features using the ZZFeatureMap typically requires n = F qubits and approximately O(F²) two-qubit entangling operations, so the circuit depth grows linearly and the CNOT count quadratically with the number of features (Fig. 2). CPMap encodes F features with substantially fewer qubits, n ≈ F/2 (cf. Eq. (15)), and exhibits approximately linear growth of the entangling cost, O(F) two-qubit operations in the ideal (pre-compilation) circuit.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.zzCNOT_eq",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem zzCNOT_eq : ∀ (F : ℕ), QatlibQuantumMachineLearning.Papers.ResEffQK25.zzCNOT F = F * (F - 1)",
+          "note": "The ZZFeatureMap on F qubits needs F(F − 1)/2 ZZ gates of two CNOTs each, i.e. F(F − 1) CNOTs: the quadratic count of §II.A.1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor_le_half",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem qubitsFor_le_half : ∀ (F : ℕ), 1 ≤ F → QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor F ≤ (F + 1) / 2 + 1",
+          "note": "qubitsFor F ≤ (F + 1)/2 + 1: the claim n ≈ F/2 of §II.A.1."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.div_three_le_qubitsFor",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem div_three_le_qubitsFor : ∀ (F : ℕ), F / 3 ≤ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor F",
+          "note": "F/3 ≤ qubitsFor F: a lower bound on the qubits needed for F features."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.cpmapCost_linear",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem cpmapCost_linear : ∀ (F : ℕ),\n  1 ≤ F →\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath\n        (QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor F) ≤\n      6 * F + 18",
+          "note": "The CPMap for F features needs at most 6F + 18 CNOTs: the linear count O(F) of §II.A.1."
+        }
+      ],
+      "gap": ""
+    },
+    {
+      "id": "c007",
+      "locator": "Appendix H, p. 26: Eq. (H1) and Fig. 20",
+      "statement": "The coherence pressure of a compiled hardware circuit is η = t_gate / min(T_1, T_2) (Eq. (H1)), where t_gate denotes the median gate-schedule duration per shot and T_1, T_2 the median relaxation and dephasing times from the backend properties. With the reported averages T_1 = 177.4 µs, T_2 = 123.3 µs and median schedule durations of about 6–16 µs (Fig. 20), η remains well below unity across all tested feature dimensions, so the compiled gate schedule fits within the coherence window.",
+      "status": "proved",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eta_lt_one_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eta_lt_one_iff : ∀ {t T1 T2 : ℝ}, 0 < min T1 T2 → (t / min T1 T2 < 1 ↔ t < min T1 T2)",
+          "note": "Eq. (H1): η < 1 exactly when the schedule is shorter than the coherence window min(T_1, T_2)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eta_bound",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eta_bound : ∀ {t T1 T2 : ℝ}, t ≤ 16 → 123.3 ≤ T1 → 123.3 ≤ T2 → t / min T1 T2 ≤ 16 / 123.3",
+          "note": "With T_1, T_2 ≥ 123.3 µs and t_gate ≤ 16 µs, η ≤ 16/123.3."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eta_below_unity",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eta_below_unity : ∀ {t T1 T2 : ℝ}, t ≤ 16 → 123.3 ≤ T1 → 123.3 ≤ T2 → t / min T1 T2 < 1",
+          "note": "η < 1 under the reported medians: the schedule fits within the coherence window."
+        }
+      ],
+      "gap": ""
+    }
+  ],
+  "errata_findings": [
+    {
+      "id": "e001",
+      "claims": [
+        "c001"
+      ],
+      "classification": "counterexample",
+      "locator": "§II.A, p. 3: Eq. (5) and the sentence before it; Fig. 1(a), p. 4; p. 5: the 8-qubit example; Appendix C, Table V, p. 19",
+      "summary": "§II.A, p. 3: after 'n ↦ n/2 … allows n qubits to encode roughly 2n features' the paper states that 'the maximum number of features that can be encoded on n qubits follows the meta-Fibonacci sequence with parameter s = 0', a(N) = a(N − a(N − 1)) + a(N − 1 − a(N − 2)) (Eq. (5)) with a(1) = a(2) = 1. The recurrence does not describe the capacity of the construction: every such sequence has a₂ = 1, a₃ = 2, a₆ = 4, a₈ = 4, a₁₆ = 8, a₂₁ = a₂₂ = 12 and a₃₀ = 16, whereas by the paper's own layer widths n, ⌈n/2⌉, …, 1 two qubits encode three features, three qubits six, eight qubits fifteen (Fig. 1(a): 'a CPMap with 8 qubits encoding 15 features'), sixteen features need nine qubits and 21, 22 and 30 features need ten, eleven and fifteen. Counterexample: a(8) = 4 ≠ 15. The counts of Table V (12, 12, 16 for 21, 22 and 30 features) coincide with the sequence and overshoot the needed registers by two, one and one qubits, while its 9 for 16 features follows the capacity and contradicts a(16) = 8.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_values",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_values : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 8 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 3 = 2 ∧ a 4 = 2 ∧ a 5 = 3 ∧ a 6 = 4 ∧ a 7 = 4 ∧ a 8 = 4",
+          "note": "Every sequence satisfying Eq. (5) has a₃ = 2, a₄ = 2, a₅ = 3, a₆ = a₇ = a₈ = 4 (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_values16",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_values16 : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 16 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 9 = 5 ∧ a 10 = 6 ∧ a 11 = 6 ∧ a 12 = 7 ∧ a 13 = 8 ∧ a 14 = 8 ∧ a 15 = 8 ∧ a 16 = 8",
+          "note": "Every sequence satisfying Eq. (5) has a₉ = 5, a₁₀ = a₁₁ = 6, a₁₂ = 7 and a₁₃ = a₁₄ = a₁₅ = a₁₆ = 8 (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_sixteen",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_sixteen : ∀ (a : ℕ → ℕ),\n  a 1 = 1 → a 2 = 1 → (∀ (N : ℕ), 3 ≤ N → N ≤ 16 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) → a 16 = 8",
+          "note": "Eq. (5) gives a₁₆ = 8, whereas sixteen features need nine qubits (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_values30",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_values30 : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 30 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) → a 21 = 12 ∧ a 22 = 12 ∧ a 30 = 16",
+          "note": "Eq. (5) gives a₂₁ = a₂₂ = 12 and a₃₀ = 16, the qubit counts of Table V (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_not_capacity",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_not_capacity : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 8 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 8 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp 8",
+          "note": "a₈ = 4 for every sequence satisfying Eq. (5), whereas eight qubits encode fifteen features (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_not_qubits",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_not_qubits : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 16 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 16 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 16 ∧\n          a 6 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 6 ∧\n            a 2 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 2",
+          "note": "Eq. (5) gives a₁₆ = 8, a₆ = 4 and a₂ = 1, whereas sixteen, six and two features need nine, three and two qubits (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_never_qubitsFor",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_never_qubitsFor : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        ¬∀ (F : ℕ), 1 ≤ F → a F = QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor F",
+          "note": "No sequence satisfying Eq. (5) for all N ≥ 3 equals the qubit requirement of the CPMap on all feature counts (e001)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eq5_table_ne_qubits",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eq5_table_ne_qubits : ∀ (a : ℕ → ℕ),\n  a 1 = 1 →\n    a 2 = 1 →\n      (∀ (N : ℕ), 3 ≤ N → N ≤ 30 → a N = a (N - a (N - 1)) + a (N - 1 - a (N - 2))) →\n        a 16 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 16 ∧\n          a 21 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 21 ∧\n            a 22 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 22 ∧\n              a 30 ≠ QatlibQuantumMachineLearning.Papers.ResEffQK25.qubitsFor 30",
+          "note": "The Table V counts 12, 12, 16 for 21, 22, 30 features equal a₂₁, a₂₂, a₃₀ but ten, eleven and fifteen qubits suffice, and its 9 for 16 features contradicts a₁₆ = 8 (e001)."
+        }
+      ]
+    },
+    {
+      "id": "e002",
+      "claims": [
+        "c003"
+      ],
+      "classification": "counterexample",
+      "locator": "§II.A, p. 5: Eq. (12) and the sentence before it; Fig. 1(a), p. 4; Fig. 3, p. 4",
+      "summary": "§II.A, p. 5: Eq. (12) gives the per-layer CNOT cost as CNOT_ℓ = 3·n/2^ℓ + 2·n/2^{ℓ+1} = 4n/2^ℓ, counting C on 'all active pairs' as if a layer of active width w = n/2^ℓ contained w C gates of three CNOTs. The pairs are chosen as nearest neighbours (Fig. 1(a)), and the two sweeps of a nearest-neighbour chain of w qubits touch only w − 1 distinct pairs (there is no wrap-around pair), so the layer costs 3(w − 1) + 2⌊w/2⌋, which is 4w − 3 for even w and 4w − 4 for odd w; a layer of active width one has no two-qubit gate at all but is charged four CNOTs. On eight qubits Eqs. (12)–(13) sum to 60 CNOTs, where the nearest-neighbour circuit uses 47 and the circuit with periodic boundaries 56. The formula is an upper bound; the identities of Eqs. (13)–(15) and the limit 8n = 4F hold for the formula and as bounds CNOT ≤ 4F for the circuits, so the O(F) conclusion of §II.A.1 is unaffected.",
+      "lean": [
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath_one",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerPath_one : QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath 1 = 0",
+          "note": "A layer of active width one has no two-qubit gate on the path (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing_one",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerRing_one : QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing 1 = 0",
+          "note": "A layer of active width one has no two-qubit gate with periodic boundaries either (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper_one",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerPaper_one : QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper 1 = 4",
+          "note": "Eq. (12) charges four CNOTs to a layer of active width one (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath_eq_iff",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerPath_eq_iff : ∀ (w : ℕ),\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath w =\n      QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper w ↔\n    w = 0",
+          "note": "On the open path the cost of Eq. (12) is exact only for the empty layer (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper_sub_path",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem layerPaper_sub_path : ∀ (w : ℕ),\n  1 ≤ w →\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper w -\n        QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath w =\n      3 + w % 2",
+          "note": "Eq. (12) overcharges every nonempty path layer by three CNOTs for even widths and four for odd widths (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp_path_eight",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem costUp_path_eight : QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath 8 = 47",
+          "note": "The 8-qubit nearest-neighbour circuit uses 47 CNOTs (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp_ring_eight",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem costUp_ring_eight : QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing 8 = 56",
+          "note": "The 8-qubit periodic circuit uses 56 CNOTs (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp_paper_eight",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem costUp_paper_eight : QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper 8 = 60",
+          "note": "Eq. (12) sums to 60 CNOTs on eight qubits (e002)."
+        },
+        {
+          "fqn": "QatlibQuantumMachineLearning.Papers.ResEffQK25.eight_qubits_counts",
+          "module": "QatlibQuantumMachineLearning.Papers.ResEffQK25.CpMapResourceAudit",
+          "statement": "theorem eight_qubits_counts : QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPath 8 <\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing 8 ∧\n  QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerRing 8 <\n      QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper\n        8 ∧\n    QatlibQuantumMachineLearning.Papers.ResEffQK25.costUp QatlibQuantumMachineLearning.Papers.ResEffQK25.layerPaper 8 =\n      4 * QatlibQuantumMachineLearning.Papers.ResEffQK25.capUp 8",
+          "note": "On eight qubits 47 < 56 < 60: the path circuit, the periodic circuit and the formula of Eq. (12) (e002)."
+        }
+      ]
+    },
+    {
+      "id": "e003",
+      "claims": [
+        "c002"
+      ],
+      "classification": "typo",
+      "locator": "§II.A, p. 4: 'The subset S_0 is chosen to be all of the qubits'; p. 5: the sentence before Eq. (12), the 8-qubit example and Eqs. (9), (10), (13), (14)",
+      "summary": "§II.A, pp. 4–5: the layer indexing is inconsistent. Page 4 sets S_0 to be all of the qubits and p. 5 says 'At each layer ℓ = 0, 1, 2, …, the active width is given by |S_ℓ| = n/2^ℓ', but the 8-qubit example on p. 5 reads '|S_1| = 8, |S_2| = 4, |S_3| = 2, |S_4| = 1' (active width n at ℓ = 1), Eq. (9)–(10) index the layers 1, …, L (U_CP = L_L ⋯ L_1) while Eqs. (13)–(14) sum over ℓ = 0, …, L − 1. The widths themselves (8, 4, 2, 1) are consistent; only the index origin shifts.",
+      "lean": []
+    }
+  ],
+  "notes": "All 26 PDF pages were extracted (layout-preserving and raw); the Eq. (5) paragraph (p. 3), the Fig. 1 and Fig. 3 captions (p. 4), Eqs. (8)–(15) and the 8-qubit example (p. 5), the limit sentence and §II.A.1 (p. 6), Table V (p. 19, page image) and Appendix H with Fig. 20 (p. 26) were confirmed with both extraction modes, and the witnesses were rechecked in pure Python (the meta-Fibonacci sequence up to N = 40, the capacities and minimal registers up to n = 64, the CNOT counts of path and periodic circuits up to n = 32). c004, c005, c006 and c007 are Grade A; c002 is Grade B; c001 and c003 are Grade C. Three errata: e001 (confirmed counterexample: Eq. (5) is not the capacity of the construction), e002 (confirmed counterexample: Eq. (12) overcounts the C gates of a nearest-neighbour layer), e003 (typo: inconsistent layer indexing). The classification experiments, the noisy simulations and the transpiled circuit depths carry no formal target."
+}
